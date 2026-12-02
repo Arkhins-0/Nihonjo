@@ -1,0 +1,60 @@
+package com.arkhins.nihonjo.presentation.screen.main.screen.course.home
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import kotlinx.datetime.LocalDate
+import com.arkhins.nihonjo.core.course.JlptLevel
+import com.arkhins.nihonjo.core.course.TodayCards
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.home.CourseScreenContract.ScreenState
+
+@Composable
+fun CourseScreenUI(
+    state: State<ScreenState>,
+    onTargetSelected: (JlptLevel) -> Unit,
+    onExamDateSelected: (LocalDate) -> Unit,
+    onKanjiWritingChanged: (Boolean) -> Unit,
+    onSaveSetup: () -> Unit,
+    onEditSetup: () -> Unit,
+    onCancelEdit: () -> Unit,
+    onStopCourse: () -> Unit,
+    onStudyMore: () -> Unit,
+    onStudyKanji: (TodayCards<String>) -> Unit,
+    onStudyKanjiWriting: (TodayCards<String>) -> Unit,
+    onStudyVocab: (TodayCards<Long>) -> Unit,
+    onStudyGrammar: () -> Unit,
+    onOpenReading: (passageId: String) -> Unit,
+    onOpenGrammarList: (JlptLevel) -> Unit,
+    onOpenReadingList: (JlptLevel) -> Unit,
+    onOpenExam: () -> Unit = {}
+) {
+
+    when (val current = state.value) {
+        ScreenState.Loading -> CourseLoading()
+
+        is ScreenState.Setup -> CourseSetupUI(
+            state = current,
+            onTargetSelected = onTargetSelected,
+            onExamDateSelected = onExamDateSelected,
+            onKanjiWritingChanged = onKanjiWritingChanged,
+            onSave = onSaveSetup,
+            onCancel = onCancelEdit
+        )
+
+        is ScreenState.Started -> CourseDashboardUI(
+            dashboard = current.dashboard,
+            onEdit = onEditSetup,
+            onStop = onStopCourse,
+            onStudyMore = onStudyMore,
+            onStudyKanji = onStudyKanji,
+            onStudyKanjiWriting = onStudyKanjiWriting,
+            onStudyVocab = onStudyVocab,
+            onStudyGrammar = onStudyGrammar,
+            onOpenReading = onOpenReading,
+            onOpenGrammarList = onOpenGrammarList,
+            onOpenReadingList = onOpenReadingList,
+            onOpenExam = onOpenExam
+        )
+    }
+
+}

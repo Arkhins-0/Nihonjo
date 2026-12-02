@@ -1,0 +1,9 @@
+# Not part of the deployed site
+/test
+/README.md
+
+# Secrets: never upload
+*firebase-adminsdk*.json
+*service-account*.json
+.env
+.env.*

@@ -1,0 +1,15 @@
+package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
+
+@Composable
+fun StatsScreen(
+    viewModel: StatsScreenContract.ViewModel = getMultiplatformViewModel(),
+    header: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope.() -> Unit = {}
+) {
+
+    StatsScreenUI(state = viewModel.state.collectAsState(), header = header)
+
+}

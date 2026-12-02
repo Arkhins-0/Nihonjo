@@ -1,0 +1,126 @@
+<resources>
+
+    <string name="study_category_letter">Letter</string>
+    <string name="study_category_vocab">Vocab</string>
+    <string name="practice_type_writing">Writing</string>
+    <string name="practice_type_flashcard">Flashcards</string>
+    <string name="practice_type_reading_picker">Reading Picker</string>
+
+    <string name="srs_status_new">New</string>
+    <string name="srs_status_due">Due</string>
+    <string name="srs_status_done">Done</string>
+
+    <string name="dialog_apply">Apply</string>
+    <string name="dialog_cancel">Cancel</string>
+
+    <string name="vocab_card_missing_meaning">[No meaning]</string>
+    <string name="error_unknown">Unknown error</string>
+
+    <string name="update_snackbar_title">The app was updated</string>
+    <string name="update_snackbar_action">Changes</string>
+
+    <string name="general_dashboard_header_streak_current">Current Streak</string>
+    <string name="general_dashboard_header_streak_longest">Longest Streak</string>
+    <string name="general_dashboard_header_reviews">Reviews Today</string>
+
+    <string name="general_dashboard_study_target_title">Study Targets</string>
+    <string name="general_dashboard_study_target_edit">Edit</string>
+    <string name="general_dashboard_study_target_daily_limit">Daily Limit</string>
+    <string name="general_dashboard_study_target_empty">Select</string>
+    <string name="general_dashboard_study_target_no_decks">No decks. Click to create</string>
+    <string name="general_dashboard_study_target_nothing_left">Nothing left to study today</string>
+
+    <string name="general_dashboard_social">Social</string>
+    <string name="general_dashboard_downloads">Downloads</string>
+    <string name="general_dashboard_tutorial">Tutorial</string>
+
+    <string name="social_telegram">Telegram</string>
+    <string name="social_instagram">Instagram</string>
+
+    <string name="setting_daily_reset_time_item">Daily Reset Time</string>
+
+
+
+
+
+
+
+
+
+    <string name="common_dashboard_deck_details">Details</string>
+    <string name="common_dashboard_deck_edit">Edit</string>
+
+    <string name="practice_new_cards_config_title">New cards order</string>
+    <string name="practice_new_cards_config_subtitle">Position of new cards in the practice queue</string>
+    <string name="practice_new_cards_config_first">First</string>
+    <string name="practice_new_cards_config_last">Last</string>
+    <string name="practice_new_cards_config_mixed">Mixed</string>
+
+    <string name="practice_summary_header_time">Time Spent</string>
+    <string name="practice_summary_header_reviews">Cards Reviewed</string>
+    <string name="practice_summary_header_accuracy">Accuracy</string>
+    <string name="practice_summary_item_insights">Total Reviews %1$s・Next Review %2$s</string>
+    <string name="practice_summary_empty">No reviews</string>
+    <string name="practice_summary_button">Finish</string>
+
+    <string name="save_letters_dialog_title">Add letters to deck</string>
+    <string name="save_letters_dialog_contains">Already contains: %1$s</string>
+    <string name="save_word_dialog_title">Add %1$s to vocab deck</string>
+    <string name="save_word_dialog_contains_hint">Already contains</string>
+    <string name="save_word_dialog_create_deck_button">Create New Deck</string>
+    <string name="save_word_dialog_create_deck_title_hint">Enter deck title here...</string>
+    <string name="save_word_dialog_saving_state_message">Adding</string>
+    <string name="save_word_dialog_completed_state_message">Added</string>
+    <string name="save_word_dialog_button_cancel">Cancel</string>
+    <string name="save_word_dialog_button_add">Add</string>
+
+    <string name="migration_dialog_title">Finalizing Update</string>
+    <string name="migration_dialog_loading_data">Loading data...</string>
+    <string name="migration_dialog_migrating_vocab_cards">Updating vocab cards...</string>
+    <string name="migration_dialog_saving_changes">Applying changes...</string>
+
+    <string name="vocab_card_title">Vocab Card</string>
+    <string name="vocab_card_kanji">Kanji Reading</string>
+    <string name="vocab_card_kana">Kana reading</string>
+    <string name="vocab_card_meaning">Meaning</string>
+    <string name="vocab_card_dictionary_meaning">Use dictionary meaning</string>
+    <string name="vocab_card_action_save">Save</string>
+    <string name="vocab_card_action_edit">Edit</string>
+    <string name="vocab_card_action_add">Add</string>
+    <string name="vocab_card_invalid_kanji">Kanji reading enabled but empty</string>
+    <string name="vocab_card_invalid_kana">Kana reading is empty</string>
+    <string name="vocab_card_invalid_meaning">Meaning is empty</string>
+
+
+
+
+    <string name="account_visit_website">View on Web</string>
+    <string name="account_delete">Delete Account</string>
+
+
+
+    <string name="sponsor_recent_donations_title">Recent Donations</string>
+    <string name="sponsor_recent_donations_error">Error: %1$s</string>
+
+    <string-array name="sponsor_recent_donations_messages">
+        <item>A generous soul donated %1$s¥! Much appreciated!</item>
+        <item>A kind user donated %1$s¥! May your kanji mastery flourish.</item>
+        <item>Someone just donated %1$s¥! More kanji knowledge for everyone!</item>
+        <item>Someone just dropped %1$s¥ into the donation box! ありがとう!</item>
+        <item>Someone contributed %1$s¥! It will help spreading kanji knowledge even more!</item>
+        <item>A generous supporter donated %1$s¥! Keeping Nihonjo open for all.</item>
+        <item>Thanks to a %1$s¥ donation, Nihonjo continues to grow!</item>
+        <item>A generous donation of %1$s¥! More kanji, fewer paywalls!</item>
+        <item>Even kanji radicals appreciate radical generosity—thanks for %1$s¥!</item>
+        <item>Heroes like you keep Nihonjo free—thank you for %1$s¥!</item>
+        <item>Nihonjo bows in gratitude for your %1$s¥ contribution!</item>
+        <item>Someone’s generosity added %1$s¥ to the fund!</item>
+        <item>A diligent learner contributed %1$s¥! May your reviews always be correct.</item>
+    </string-array>
+
+    <string name="info_no_data_letter">No data found for letter %1$s</string>
+    <string name="info_no_data_vocab">No data found for vocab %1$s</string>
+    <string name="info_no_data_copy">Copy</string>
+    <string name="info_no_data_jisho">Search on Jisho</string>
+
+</resources>

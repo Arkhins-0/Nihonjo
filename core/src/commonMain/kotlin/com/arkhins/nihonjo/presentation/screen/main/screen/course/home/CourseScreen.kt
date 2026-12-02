@@ -1,0 +1,61 @@
+package com.arkhins.nihonjo.presentation.screen.main.screen.course.home
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import com.arkhins.nihonjo.core.course.TodayCards
+import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
+import com.arkhins.nihonjo.presentation.common.ScreenVocabPracticeType
+import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
+import com.arkhins.nihonjo.presentation.screen.main.MainDestination
+import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeScreenConfiguration
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabPracticeScreenConfiguration
+
+/** Home tab of the JLPT course: setup the first time, then today's plan and progress. */
+@Composable
+fun CourseScreen(
+    mainNavigationState: MainNavigationState,
+    viewModel: CourseScreenContract.ViewModel = getMultiplatformViewModel()
+) {
+
+    CourseScreenUI(
+        state = viewModel.state.collectAsState(),
+        onTargetSelected = { viewModel.selectTarget(it) },
+        onExamDateSelected = { viewModel.selectExamDate(it) },
+        onKanjiWritingChanged = { viewModel.setKanjiWriting(it) },
+        onSaveSetup = { viewModel.saveSetup() },
+        onEditSetup = { viewModel.editSetup() },
+        onCancelEdit = { viewModel.cancelEdit() },
+        onStopCourse = { viewModel.stopCourse() },
+        onStudyMore = { viewModel.studyMore() },
+        onStudyKanji = { cards ->
+            mainNavigationState.navigate(letterPractice(cards, ScreenLetterPracticeType.Reading))
+        },
+        onStudyKanjiWriting = { cards ->
+            mainNavigationState.navigate(letterPractice(cards, ScreenLetterPracticeType.Writing))
+        },
+        onStudyVocab = { cards ->
+            val configuration = VocabPracticeScreenConfiguration(
+                cards = cards.all.map { (id, deck) -> VocabPracticeScreenConfiguration.Card(id, deck) },
+                practiceType = ScreenVocabPracticeType.Flashcard
+            )
+            mainNavigationState.navigate(MainDestination.VocabPractice(configuration))
+        },
+        onStudyGrammar = { mainNavigationState.navigate(MainDestination.GrammarStudy()) },
+        onOpenReading = { passageId -> mainNavigationState.navigate(MainDestination.ReadingPassage(passageId)) },
+        onOpenGrammarList = { level -> mainNavigationState.navigate(MainDestination.GrammarList(level.number)) },
+        onOpenReadingList = { level -> mainNavigationState.navigate(MainDestination.ReadingList(level.number)) },
+        onOpenExam = { mainNavigationState.navigate(MainDestination.Exam) }
+    )
+
+}
+
+private fun letterPractice(
+    cards: TodayCards<String>,
+    type: ScreenLetterPracticeType
+): MainDestination = MainDestination.LetterPractice(
+    LetterPracticeScreenConfiguration(
+        practiceType = type,
+        cards = cards.all.map { (letter, deck) -> LetterPracticeScreenConfiguration.Card(letter, deck) }
+    )
+)

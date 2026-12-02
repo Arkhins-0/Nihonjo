@@ -1,0 +1,76 @@
+package com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_list
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.arkhins.nihonjo.core.course.JlptLevel
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CoursePage
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseRow
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.readingKindLabel
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_list.ReadingListScreenContract.ReadingListItem
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_list.ReadingListScreenContract.ScreenState
+
+@Composable
+fun ReadingListScreenUI(
+    level: JlptLevel,
+    state: State<ScreenState>,
+    navigateBack: () -> Unit,
+    onPassageClick: (ReadingListItem) -> Unit
+) {
+    val loaded = state.value as? ScreenState.Loaded
+
+    CoursePage(
+        title = "${level.label} reading",
+        subtitle = loaded?.let { "${it.readCount} of ${it.items.size} read" },
+        glyph = "読",
+        onBack = navigateBack
+    ) {
+        when {
+            loaded == null -> item { CourseLoading(Modifier.padding(top = 48.dp)) }
+
+            loaded.items.isEmpty() -> item {
+                Text(
+                    text = "No reading passages for ${level.label} in this version yet.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 32.dp, vertical = 16.dp)
+                )
+            }
+
+            else -> items(loaded.items, key = { it.id }) { passage ->
+                CourseRow(
+                    title = passage.title,
+                    description = readingKindLabel(passage.kind),
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    onClick = { onPassageClick(passage) },
+                    trailing = {
+                        if (passage.bestScore != null) {
+                            Text(
+                                text = "${passage.bestScore} / ${passage.questions}",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Rounded.ChevronRight,
+                                contentDescription = null,
+                                modifier = Modifier.size(24.dp),
+                                tint = MaterialTheme.colorScheme.outline
+                            )
+                        }
+                    }
+                )
+            }
+        }
+    }
+}

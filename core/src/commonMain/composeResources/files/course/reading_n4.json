@@ -1,0 +1,763 @@
+{
+  "level": "N4",
+  "passages": [
+    {
+      "id": "n4-r01",
+      "title": "会社のメール",
+      "kind": "short",
+      "text": "林[はやし]さん\n\nあしたの会議[かいぎ]は十時からの予定[よてい]でしたが、部長[ぶちょう]が急に出張[しゅっちょう]することになったので、あさっての午後二時に変[か]わりました。部長は、あさっての朝、出張から帰ってくるそうです。\n\n会議の資料[しりょう]は、今日中[きょうじゅう]に五人分[ごにんぶん]コピーして、会議室[かいぎしつ]の机[つくえ]の上に置[お]いておいてください。会議室のかぎは、受付[うけつけ]で借りてください。何か質問があれば、わたしに電話してください。\n\n山本",
+      "translation": "Mr. Hayashi,\n\nTomorrow's meeting was scheduled for ten o'clock, but because the department manager suddenly has to go on a business trip, it has been changed to two o'clock the day after tomorrow. I hear the manager will come back from the trip on the morning of that day.\n\nPlease make five copies of the meeting materials today and leave them on the desk in the meeting room. Please borrow the meeting room key at reception. If you have any questions, please call me.\n\nYamamoto",
+      "vocab": [
+        {
+          "word": "会議",
+          "reading": "かいぎ",
+          "meaning": "meeting"
+        },
+        {
+          "word": "予定",
+          "reading": "よてい",
+          "meaning": "plan, schedule"
+        },
+        {
+          "word": "部長",
+          "reading": "ぶちょう",
+          "meaning": "department manager"
+        },
+        {
+          "word": "出張",
+          "reading": "しゅっちょう",
+          "meaning": "business trip"
+        },
+        {
+          "word": "資料",
+          "reading": "しりょう",
+          "meaning": "materials, documents"
+        },
+        {
+          "word": "今日中",
+          "reading": "きょうじゅう",
+          "meaning": "by the end of today"
+        },
+        {
+          "word": "机",
+          "reading": "つくえ",
+          "meaning": "desk"
+        },
+        {
+          "word": "五人分",
+          "reading": "ごにんぶん",
+          "meaning": "enough for five people"
+        }
+      ],
+      "questions": [
+        {
+          "question": "林[はやし]さんは、今日 何をしなければなりませんか。",
+          "choices": [
+            "部長と いっしょに 出張に 行く",
+            "会議の 資料を コピーして、机の 上に 置いておく",
+            "山本さんに 電話を かける",
+            "十時から 会議に 出る"
+          ],
+          "answer": 1,
+          "explanation": "Yamamoto asks him to copy the materials 今日中 and leave them on the desk. Calling is only needed if he has questions, and the meeting has moved from tomorrow at ten to the day after tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "n4-r02",
+      "title": "古い自転車",
+      "kind": "short",
+      "text": "先月、駅の近くに住んでいる友だちから、古い自転車をもらった。少しさびているが、まだ十分に乗[の]れる。\n\n今までは毎朝バスで会社に行っていたが、今は自転車で通[かよ]っている。バスより時間がかかるけれど、朝の空気が気持ちよくて、体の調子[ちょうし]もよくなった。バス代も使わなくなったので、とても助[たす]かっている。これからも、雨の日以外は、できるだけ自転車で通うつもりだ。",
+      "translation": "Last month I got an old bicycle from a friend who lives near the station. It is a little rusty, but it can still be ridden just fine.\n\nUntil now I took the bus to work every morning, but now I commute by bike. It takes longer than the bus, but the morning air feels good, and my health has improved too. I also no longer spend money on bus fares, which is a big help. From now on, too, I plan to cycle to work as much as possible, except on rainy days.",
+      "vocab": [
+        {
+          "word": "自転車",
+          "reading": "じてんしゃ",
+          "meaning": "bicycle"
+        },
+        {
+          "word": "さびる",
+          "reading": "さびる",
+          "meaning": "to rust"
+        },
+        {
+          "word": "十分",
+          "reading": "じゅうぶん",
+          "meaning": "enough, sufficiently"
+        },
+        {
+          "word": "通う",
+          "reading": "かよう",
+          "meaning": "to commute, to go regularly"
+        },
+        {
+          "word": "調子",
+          "reading": "ちょうし",
+          "meaning": "condition, shape"
+        },
+        {
+          "word": "助かる",
+          "reading": "たすかる",
+          "meaning": "to be a help, to be saved (trouble/money)"
+        }
+      ],
+      "questions": [
+        {
+          "question": "この人が自転車で会社に行くようになって、よかったことは何ですか。",
+          "choices": [
+            "バスより 早く 会社に 着くように なった",
+            "体の 調子が よくなって、バス代も かからなく なった",
+            "駅の 近くに 住めるように なった",
+            "新しい 自転車を 買うことが できた"
+          ],
+          "answer": 1,
+          "explanation": "The writer says 体の調子もよくなった and バス代も使わなくなった. Cycling actually takes longer than the bus (バスより時間がかかる), and the bike is an old one received from a friend, not a new one."
+        }
+      ]
+    },
+    {
+      "id": "n4-r03",
+      "title": "ごみの出し方",
+      "kind": "notice",
+      "text": "さくらマンションのみなさんへ\n\nごみを出す日\n・燃[も]えるごみ：月曜日と木曜日\n・プラスチック：水曜日\n・びん・かん：第[だい]二、第四金曜日\n・古い紙（新聞・雑誌[ざっし]）：第一土曜日\n\nごみは、その日の朝八時までに、一階の入口の横[よこ]に出してください。前の日の夜には出さないでください。夜に出すと、カラスがごみを食べてしまいます。\n\n管理人[かんりにん]",
+      "translation": "To all residents of Sakura Mansion\n\nGarbage days\n- Burnable garbage: Mondays and Thursdays\n- Plastic: Wednesdays\n- Bottles and cans: second and fourth Fridays\n- Old paper (newspapers, magazines): first Saturday\n\nPlease put your garbage out beside the first-floor entrance by 8 a.m. on the collection day. Do not put it out the night before. If you put it out at night, crows will eat the garbage.\n\nThe building manager",
+      "vocab": [
+        {
+          "word": "燃えるごみ",
+          "reading": "もえるごみ",
+          "meaning": "burnable garbage"
+        },
+        {
+          "word": "びん",
+          "reading": "びん",
+          "meaning": "bottle"
+        },
+        {
+          "word": "かん",
+          "reading": "かん",
+          "meaning": "can"
+        },
+        {
+          "word": "第二",
+          "reading": "だいに",
+          "meaning": "the second"
+        },
+        {
+          "word": "雑誌",
+          "reading": "ざっし",
+          "meaning": "magazine"
+        },
+        {
+          "word": "横",
+          "reading": "よこ",
+          "meaning": "side, beside"
+        },
+        {
+          "word": "管理人",
+          "reading": "かんりにん",
+          "meaning": "building manager, caretaker"
+        }
+      ],
+      "questions": [
+        {
+          "question": "今日は第[だい]二金曜日です。何を出すことができますか。",
+          "choices": [
+            "燃えるごみ",
+            "プラスチック",
+            "びん・かん",
+            "古い 新聞"
+          ],
+          "answer": 2,
+          "explanation": "Bottles and cans go out on the second and fourth Fridays (第二、第四金曜日). Old newspapers are only on the first Saturday."
+        },
+        {
+          "question": "ごみを出すとき、気をつけなければならないことは何ですか。",
+          "choices": [
+            "前の 日の 夜に 出すこと",
+            "管理人に ごみを わたすこと",
+            "朝 八時から 出すこと",
+            "朝 八時までに 入口の 横に 出すこと"
+          ],
+          "answer": 3,
+          "explanation": "その日の朝八時までに、一階の入口の横に出してください. Putting it out the night before is exactly what is forbidden, and the deadline is by eight, not from eight."
+        }
+      ]
+    },
+    {
+      "id": "n4-r04",
+      "title": "はじめてのアルバイト",
+      "kind": "medium",
+      "text": "わたしは大学一年生のとき、はじめてアルバイトをしました。家の近くのコンビニで、週に三回、夕方から夜まで働[はたら]きました。\n\nはじめは、とても大変[たいへん]でした。レジの使い方をなかなか覚[おぼ]えられませんでしたし、お客[きゃく]さんの言っていることがわからなくて、何度も店長に聞きに行きました。でも、店長はいつも「ゆっくりでいいよ」と言ってくれました。\n\n三か月ぐらいたつと、仕事にもなれて、お客さんと話すのが楽しくなりました。毎晩[まいばん]来るおじいさんは、わたしの名前を覚えて、「今日もがんばってるね」と声[こえ]をかけてくれるようになりました。\n\nアルバイトで、わたしはお金をもらうことの大変さを知りました。そして、人と話すことが前より好きになりました。",
+      "translation": "I did a part-time job for the first time when I was a first-year university student. I worked at a convenience store near my home three times a week, from evening until night.\n\nAt first it was very hard. I just couldn't learn how to use the register, and I often didn't understand what customers were saying, so I went to ask the manager many times. But the manager always told me, 'Take your time.'\n\nAfter about three months I got used to the work, and talking with customers became fun. An old man who came every night learned my name and started greeting me with, 'Working hard again today, huh?'\n\nThrough the job I learned how hard it is to earn money. And I came to like talking with people more than before.",
+      "vocab": [
+        {
+          "word": "働く",
+          "reading": "はたらく",
+          "meaning": "to work"
+        },
+        {
+          "word": "大変",
+          "reading": "たいへん",
+          "meaning": "hard, tough"
+        },
+        {
+          "word": "覚える",
+          "reading": "おぼえる",
+          "meaning": "to learn, to memorize, to remember"
+        },
+        {
+          "word": "お客さん",
+          "reading": "おきゃくさん",
+          "meaning": "customer"
+        },
+        {
+          "word": "店長",
+          "reading": "てんちょう",
+          "meaning": "store manager"
+        },
+        {
+          "word": "なれる",
+          "reading": "なれる",
+          "meaning": "to get used to"
+        },
+        {
+          "word": "毎晩",
+          "reading": "まいばん",
+          "meaning": "every night"
+        },
+        {
+          "word": "声をかける",
+          "reading": "こえをかける",
+          "meaning": "to speak to, to greet"
+        }
+      ],
+      "questions": [
+        {
+          "question": "はじめ、この人が大変だったことは何ですか。",
+          "choices": [
+            "夜 おそくまで 働かなければ ならなかったこと",
+            "店長が やさしく なかったこと",
+            "レジの 使い方や お客さんの 言うことが わからなかったこと",
+            "お客さんと 話すのが きらいだったこと"
+          ],
+          "answer": 2,
+          "explanation": "The second paragraph says she couldn't learn the register and didn't understand customers. The manager was kind (ゆっくりでいいよ), and late-night work is not mentioned as a difficulty."
+        },
+        {
+          "question": "この人がアルバイトをして、変[か]わったことは何ですか。",
+          "choices": [
+            "人と 話すことが 前より 好きに なった",
+            "お金を たくさん もらえるように なった",
+            "店長に なることが できた",
+            "コンビニで 買い物を しなく なった"
+          ],
+          "answer": 0,
+          "explanation": "The last sentence: 人と話すことが前より好きになりました. She learned that earning money is hard, not that she earned a lot."
+        }
+      ]
+    },
+    {
+      "id": "n4-r05",
+      "title": "電話のメモ",
+      "kind": "short",
+      "text": "マイクさんへ\n\n12時ごろ、ABC旅行の田中さんから電話がありました。来週の京都[きょうと]旅行のホテルのことで、話したいことがあるそうです。マイクさんの携帯[けいたい]にも電話したそうですが、出なかったそうです。\n\n田中さんは今日5時まで会社にいるので、5時までに電話をしてください、と言っていました。電話番号[ばんごう]は03-1234-5678です。\n\n12:10　佐藤[さとう]",
+      "translation": "To Mike,\n\nAround twelve o'clock, Mr. Tanaka from ABC Travel called. He says there is something he wants to talk to you about regarding the hotel for next week's Kyoto trip. He says he also called your mobile phone, but you didn't answer.\n\nHe said he will be at his office until five today, so please call him by five. His phone number is 03-1234-5678.\n\n12:10, Sato",
+      "vocab": [
+        {
+          "word": "旅行",
+          "reading": "りょこう",
+          "meaning": "travel, trip"
+        },
+        {
+          "word": "〜そうです",
+          "reading": "そうです",
+          "meaning": "I hear that ~ (hearsay)"
+        },
+        {
+          "word": "番号",
+          "reading": "ばんごう",
+          "meaning": "number"
+        },
+        {
+          "word": "〜までに",
+          "reading": "までに",
+          "meaning": "by (a deadline)"
+        },
+        {
+          "word": "携帯",
+          "reading": "けいたい",
+          "meaning": "mobile phone"
+        }
+      ],
+      "questions": [
+        {
+          "question": "マイクさんは、何をしなければなりませんか。",
+          "choices": [
+            "5時までに 田中さんに 電話する",
+            "5時までに ABC旅行へ 行く",
+            "来週、田中さんと ホテルへ 行く",
+            "12時ごろ 佐藤さんに 電話する"
+          ],
+          "answer": 0,
+          "explanation": "Tanaka asked for a call back by five (5時までに電話をしてください). Twelve o'clock is when Tanaka called, and Sato is the person who wrote the memo."
+        }
+      ]
+    },
+    {
+      "id": "n4-r06",
+      "title": "料理教室のお知らせ",
+      "kind": "notice",
+      "text": "市民[しみん]センター　料理教室のお知らせ\n\n「やさしい和食[わしょく]を作りましょう」\n\n日時：6月14日（土）午前10時～午後1時\n場所：市民センター　2階　料理室\nお金：1,000円（材料[ざいりょう]のお金です）\n人数[にんずう]：20人\n\n申[もう]し込[こ]み：6月7日（土）までに、電話かメールで申し込んでください。申し込む人が多いときは、早く申し込んだ人から20人までです。\n\nエプロンとタオルを持ってきてください。作った料理は、みんなでいっしょに食べます。",
+      "translation": "Community Center - Cooking Class Notice\n\n'Let's Make Easy Japanese Food'\n\nDate and time: Saturday, June 14, 10 a.m. - 1 p.m.\nPlace: Community Center, 2nd floor, cooking room\nFee: 1,000 yen (for ingredients)\nCapacity: 20 people\n\nApplication: Please apply by phone or e-mail by Saturday, June 7. If many people apply, the first 20 to apply will be accepted.\n\nPlease bring an apron and a towel. We will all eat the food we make together.",
+      "vocab": [
+        {
+          "word": "市民",
+          "reading": "しみん",
+          "meaning": "citizen, city resident"
+        },
+        {
+          "word": "和食",
+          "reading": "わしょく",
+          "meaning": "Japanese cuisine"
+        },
+        {
+          "word": "日時",
+          "reading": "にちじ",
+          "meaning": "date and time"
+        },
+        {
+          "word": "材料",
+          "reading": "ざいりょう",
+          "meaning": "ingredients, materials"
+        },
+        {
+          "word": "人数",
+          "reading": "にんずう",
+          "meaning": "number of people"
+        },
+        {
+          "word": "申し込む",
+          "reading": "もうしこむ",
+          "meaning": "to apply, to sign up"
+        },
+        {
+          "word": "エプロン",
+          "reading": "エプロン",
+          "meaning": "apron"
+        }
+      ],
+      "questions": [
+        {
+          "question": "この料理教室に出たい人は、どうしなければなりませんか。",
+          "choices": [
+            "6月14日に 市民センターで 申し込む",
+            "6月7日までに 電話か メールで 申し込む",
+            "6月7日までに 1,000円を はらう",
+            "材料を 買って 持っていく"
+          ],
+          "answer": 1,
+          "explanation": "申し込み: 6月7日（土）までに、電話かメールで申し込んでください. The 1,000 yen is the ingredient fee; the notice does not say it must be paid by June 7, and the ingredients are not brought by participants."
+        },
+        {
+          "question": "この料理教室について、正しいものはどれですか。",
+          "choices": [
+            "料理教室は 午後だけです",
+            "作った 料理は 家に 持って 帰ります",
+            "だれでも、当日 行けば 出られます",
+            "申し込んでも、出られない ことが あります"
+          ],
+          "answer": 3,
+          "explanation": "If many people apply, only the first 20 are accepted, so someone who applies may not get a place. The class starts at 10 a.m., the food is eaten together on the spot, and an application in advance is required."
+        }
+      ]
+    },
+    {
+      "id": "n4-r07",
+      "title": "電車の中で",
+      "kind": "medium",
+      "text": "先週の金曜日、会社の帰りに、電車の中でスマホをなくしました。家に着いてから、かばんの中を見ましたが、どこにもありませんでした。スマホの中には、家族の写真や友だちの電話番号[ばんごう]がたくさん入っています。とても心配[しんぱい]になりました。\n\nすぐに妻[つま]の電話を借りて、駅に電話しました。駅の人は「今はまだありませんが、見つかったら連絡[れんらく]します」と言いました。\n\n次[つぎ]の日の朝、駅から電話がありました。若[わか]い男の人が、電車のいすの上にあったスマホを、駅に持ってきてくれたそうです。わたしはすぐに駅へ取[と]りに行きました。\n\nその人の名前はわかりませんでしたが、本当[ほんとう]にうれしかったです。わたしも、だれかが困[こま]っていたら、助[たす]けてあげたいと思いました。",
+      "translation": "Last Friday, on my way home from work, I lost my smartphone on the train. After I got home I looked in my bag, but it wasn't anywhere. My phone has lots of family photos and friends' phone numbers in it. I got very worried.\n\nI immediately borrowed my wife's phone and called the station. The station staff said, 'We don't have it yet, but we'll contact you if it's found.'\n\nThe next morning the station called me. Apparently a young man had brought the phone, which had been on a train seat, to the station. I went to the station right away to pick it up.\n\nI didn't learn that person's name, but I was really happy. I thought that I, too, want to help someone if they are in trouble.",
+      "vocab": [
+        {
+          "word": "なくす",
+          "reading": "なくす",
+          "meaning": "to lose"
+        },
+        {
+          "word": "心配",
+          "reading": "しんぱい",
+          "meaning": "worry"
+        },
+        {
+          "word": "妻",
+          "reading": "つま",
+          "meaning": "(my) wife"
+        },
+        {
+          "word": "連絡",
+          "reading": "れんらく",
+          "meaning": "contact, getting in touch"
+        },
+        {
+          "word": "若い",
+          "reading": "わかい",
+          "meaning": "young"
+        },
+        {
+          "word": "取りに行く",
+          "reading": "とりにいく",
+          "meaning": "to go to pick up"
+        },
+        {
+          "word": "困る",
+          "reading": "こまる",
+          "meaning": "to be in trouble"
+        },
+        {
+          "word": "助ける",
+          "reading": "たすける",
+          "meaning": "to help"
+        }
+      ],
+      "questions": [
+        {
+          "question": "この人は、どうして心配[しんぱい]になりましたか。",
+          "choices": [
+            "スマホに 家族の 写真や 友だちの 電話番号が 入っていたから",
+            "駅の 人が スマホを 見つけて くれなかったから",
+            "妻の 電話が 使えなかったから",
+            "会社に スマホを わすれたから"
+          ],
+          "answer": 0,
+          "explanation": "Right before とても心配になりました, he explains that the phone holds family photos and friends' numbers. The station did find it, and it was lost on the train, not at the office."
+        },
+        {
+          "question": "スマホを駅に持ってきたのは、だれですか。",
+          "choices": [
+            "この 人の 妻",
+            "駅の 人",
+            "この 人の 友だち",
+            "若い 男の 人"
+          ],
+          "answer": 3,
+          "explanation": "若い男の人が、電車のいすの上にあったスマホを、駅に持ってきてくれたそうです. The station staff only phoned him."
+        },
+        {
+          "question": "この人は、このことのあと、どう思いましたか。",
+          "choices": [
+            "電車の 中では スマホを 使わないように したい",
+            "持ってきて くれた 人に 会って お礼を 言いたい",
+            "困って いる 人が いたら、助けて あげたい",
+            "スマホの 写真を 全部 けしたい"
+          ],
+          "answer": 2,
+          "explanation": "The final sentence: だれかが困っていたら、助けてあげたいと思いました. He does not know the man's name, and the text never says he wants to meet him."
+        }
+      ]
+    },
+    {
+      "id": "n4-r08",
+      "title": "妹[いもうと]からのメモ",
+      "kind": "short",
+      "text": "お兄ちゃんへ\n\n今日、お母さんから荷物[にもつ]が届[とど]くことになっているけど、わたしは夜までアルバイトで、家にいません。お兄ちゃんは3時ごろ帰ってくるって言ってたよね。\n\nもし5時になっても荷物が来なかったら、この番号[ばんごう]に電話して、明日[あした]の午前にもう一度持ってきてもらうように頼[たの]んでね。荷物の中には、お母さんが作ったおかしが入っているそうだよ。楽しみだね。\n\nあや",
+      "translation": "To my big brother,\n\nA package from Mom is supposed to arrive today, but I have my part-time job until night and won't be home. You said you'd be back around three, right?\n\nIf the package still hasn't come by five, please call this number and ask them to bring it again tomorrow morning. Apparently there are sweets Mom made in the package. Can't wait!\n\nAya",
+      "vocab": [
+        {
+          "word": "荷物",
+          "reading": "にもつ",
+          "meaning": "package, luggage"
+        },
+        {
+          "word": "届く",
+          "reading": "とどく",
+          "meaning": "to arrive, to be delivered"
+        },
+        {
+          "word": "〜ことになっている",
+          "reading": "ことになっている",
+          "meaning": "is scheduled/supposed to ~"
+        },
+        {
+          "word": "番号",
+          "reading": "ばんごう",
+          "meaning": "number"
+        },
+        {
+          "word": "頼む",
+          "reading": "たのむ",
+          "meaning": "to ask, to request"
+        }
+      ],
+      "questions": [
+        {
+          "question": "お兄さんは、5時になっても荷物[にもつ]が来なかったら、何をしますか。",
+          "choices": [
+            "夜、あやさんに 電話する",
+            "お母さんに 電話して、もう一度 送って もらう",
+            "電話して、明日の 午前に もう一度 持ってきて もらう",
+            "明日の 午前、自分で 荷物を 取りに 行く"
+          ],
+          "answer": 2,
+          "explanation": "Aya asks him to call the number and ask for redelivery tomorrow morning (明日の午前にもう一度持ってきてもらうように頼んでね). The call is to the delivery number, not to Mom or to Aya."
+        }
+      ]
+    },
+    {
+      "id": "n4-r09",
+      "title": "朝の時間",
+      "kind": "short",
+      "text": "わたしは前は、夜おそくまで起きていて、朝はいつもぎりぎりまでねていました。でも、去年から、毎朝5時半に起きるようにしています。朝は静[しず]かで、勉強がよくできるからです。\n\nはじめはねむくて大変[たいへん]でしたが、夜11時までにねるようにしたら、だんだん楽になりました。今は、朝の1時間が、一日の中でいちばん大切な時間です。",
+      "translation": "I used to stay up late at night and always sleep until the last minute in the morning. But since last year I have been making a point of getting up at 5:30 every morning. That's because mornings are quiet and I can study well.\n\nAt first I was sleepy and it was hard, but once I started going to bed by 11 p.m., it gradually got easier. Now that hour in the morning is the most important time of my day.",
+      "vocab": [
+        {
+          "word": "ぎりぎり",
+          "reading": "ぎりぎり",
+          "meaning": "at the last moment, just barely"
+        },
+        {
+          "word": "〜ようにする",
+          "reading": "ようにする",
+          "meaning": "to make a point of ~"
+        },
+        {
+          "word": "静か",
+          "reading": "しずか",
+          "meaning": "quiet"
+        },
+        {
+          "word": "ねむい",
+          "reading": "ねむい",
+          "meaning": "sleepy"
+        },
+        {
+          "word": "だんだん",
+          "reading": "だんだん",
+          "meaning": "gradually"
+        }
+      ],
+      "questions": [
+        {
+          "question": "この人が朝早く起きるようにしたのは、どうしてですか。",
+          "choices": [
+            "夜 おそくまで 起きて いられないから",
+            "夜 11時までに ねなければ ならないから",
+            "朝は 静かで、勉強が よく できるから",
+            "朝 早く 仕事が あるから"
+          ],
+          "answer": 2,
+          "explanation": "朝は静かで、勉強がよくできるからです gives the reason. Going to bed by 11 is what made early rising easier, not the reason for starting it."
+        }
+      ]
+    },
+    {
+      "id": "n4-r10",
+      "title": "先生への手紙",
+      "kind": "medium",
+      "text": "田中先生\n\nお元気ですか。日本で一年間、日本語を教えていただいて、本当[ほんとう]にありがとうございました。\n\n国に帰ってから、もう三か月になります。今は、町の旅行会社で働[はたら]いています。日本から来るお客[きゃく]さんの案内[あんない]をする仕事です。毎日日本語を使うので、日本で勉強したことがとても役[やく]に立っています。でも、敬語[けいご]はまだむずかしくて、ときどきまちがえてしまいます。\n\n先週、日本人のお客さんに「日本語が上手ですね。どこで勉強したんですか」と聞かれました。先生のクラスで勉強したと話すことができて、とてもうれしかったです。\n\n来年の春、休みを取[と]って日本へ遊[あそ]びに行くつもりです。そのとき、また先生に会えたらうれしいです。\n\nリー・ミン",
+      "translation": "Dear Ms. Tanaka,\n\nHow are you? Thank you very much for teaching me Japanese for a year in Japan.\n\nIt has already been three months since I went back to my country. I now work at a travel company in my town. My job is guiding customers who come from Japan. I use Japanese every day, so what I studied in Japan is very useful. But honorific language is still difficult, and I sometimes make mistakes.\n\nLast week a Japanese customer asked me, 'Your Japanese is very good. Where did you study it?' I was very happy to be able to say that I studied in your class.\n\nNext spring I plan to take some time off and visit Japan. I would be happy if I could see you again then.\n\nLi Min",
+      "vocab": [
+        {
+          "word": "〜ていただく",
+          "reading": "ていただく",
+          "meaning": "to (humbly) receive the favor of ~"
+        },
+        {
+          "word": "旅行会社",
+          "reading": "りょこうがいしゃ",
+          "meaning": "travel company"
+        },
+        {
+          "word": "案内",
+          "reading": "あんない",
+          "meaning": "guiding, showing around"
+        },
+        {
+          "word": "役に立つ",
+          "reading": "やくにたつ",
+          "meaning": "to be useful"
+        },
+        {
+          "word": "敬語",
+          "reading": "けいご",
+          "meaning": "honorific language"
+        },
+        {
+          "word": "まちがえる",
+          "reading": "まちがえる",
+          "meaning": "to make a mistake"
+        },
+        {
+          "word": "つもり",
+          "reading": "つもり",
+          "meaning": "intention, plan"
+        }
+      ],
+      "questions": [
+        {
+          "question": "リーさんは今、どんな仕事をしていますか。",
+          "choices": [
+            "国で 日本語を 教える 仕事",
+            "日本から 来た お客さんを 案内する 仕事",
+            "日本へ 行く 人の 旅行を 考える 仕事",
+            "日本の 会社で 通訳を する 仕事"
+          ],
+          "answer": 1,
+          "explanation": "日本から来るお客さんの案内をする仕事です. She works at a travel company in her own town, guiding visitors from Japan; she does not teach Japanese."
+        },
+        {
+          "question": "リーさんについて、正しいものはどれですか。",
+          "choices": [
+            "敬語は もう まちがえなく なった",
+            "国に 帰ってから 一年に なる",
+            "先週、田中先生に 会った",
+            "来年の 春、日本へ 行く つもりだ"
+          ],
+          "answer": 3,
+          "explanation": "来年の春、休みを取って日本へ遊びに行くつもりです. She still makes mistakes with keigo, she has been back for three months (she studied in Japan for one year), and last week she met a Japanese customer, not the teacher."
+        }
+      ]
+    },
+    {
+      "id": "n4-r11",
+      "title": "美術館[びじゅつかん]の案内[あんない]",
+      "kind": "notice",
+      "text": "みどり市[し]美術館[びじゅつかん]\n\n開館時間：午前9時30分～午後5時（入館は午後4時30分まで）\n休館日：毎週月曜日（月曜日が祝日[しゅくじつ]のときは、次[つぎ]の火曜日）\n\n入館料\n・大人：800円\n・大学生・高校生：500円\n・中学生以下：無料[むりょう]\n・65さい以上：400円\n\n※毎月第[だい]一日曜日は、だれでも無料です。\n※20人以上のグループは、一人100円安くなります。",
+      "translation": "Midori City Art Museum\n\nOpening hours: 9:30 a.m. - 5 p.m. (last admission 4:30 p.m.)\nClosed: every Monday (when Monday is a national holiday, the following Tuesday)\n\nAdmission\n- Adults: 800 yen\n- University and high school students: 500 yen\n- Junior high school students and younger: free\n- 65 and over: 400 yen\n\n* Admission is free for everyone on the first Sunday of every month.\n* Groups of 20 or more get 100 yen off per person.",
+      "vocab": [
+        {
+          "word": "美術館",
+          "reading": "びじゅつかん",
+          "meaning": "art museum"
+        },
+        {
+          "word": "開館",
+          "reading": "かいかん",
+          "meaning": "opening (of a facility)"
+        },
+        {
+          "word": "入館料",
+          "reading": "にゅうかんりょう",
+          "meaning": "admission fee"
+        },
+        {
+          "word": "休館日",
+          "reading": "きゅうかんび",
+          "meaning": "closing day"
+        },
+        {
+          "word": "祝日",
+          "reading": "しゅくじつ",
+          "meaning": "national holiday"
+        },
+        {
+          "word": "以下",
+          "reading": "いか",
+          "meaning": "~ and under"
+        },
+        {
+          "word": "無料",
+          "reading": "むりょう",
+          "meaning": "free of charge"
+        }
+      ],
+      "questions": [
+        {
+          "question": "高校生のマリさんと、45さいのお母さんが、第[だい]二土曜日に行きます。二人でいくら はらいますか。",
+          "choices": [
+            "800円",
+            "1,000円",
+            "1,300円",
+            "1,600円"
+          ],
+          "answer": 2,
+          "explanation": "A high school student pays 500 yen and an adult pays 800 yen: 500 + 800 = 1,300 yen. The free day is the first Sunday, not the second Saturday, and two people is not a group of 20."
+        },
+        {
+          "question": "美術館に入ることができるのは、どれですか。",
+          "choices": [
+            "月曜日（祝日ではない）の 午前10時",
+            "火曜日の 午後4時45分",
+            "日曜日の 午前9時",
+            "水曜日の 午後2時"
+          ],
+          "answer": 3,
+          "explanation": "Wednesday at 2 p.m. is within opening hours. Mondays are closed, last admission is 4:30 p.m., and the museum does not open until 9:30 a.m."
+        }
+      ]
+    },
+    {
+      "id": "n4-r12",
+      "title": "日本のおべんとう",
+      "kind": "medium",
+      "text": "日本に来て、おどろいたことの一つは、おべんとうです。わたしの国では、昼ごはんは近くの店で買って食べる人が多いです。でも、日本では、毎朝自分でおべんとうを作って、会社や学校に持っていく人がたくさんいます。\n\nホストファミリーのお母さんも、毎朝早く起きて、家族みんなのおべんとうを作ります。わたしの分[ぶん]も作ってくれます。ごはんの上に、のりで顔[かお]がかいてあったこともあって、とてもかわいかったです。\n\nお母さんに「毎日大変[たいへん]じゃないですか」と聞くと、「前の日の晩[ばん]ごはんを少し多めに作って、次[つぎ]の日のおべんとうに入れるから、そんなに大変じゃないよ」と教えてくれました。\n\nわたしも来月から、自分でおべんとうを作ってみようと思っています。お金もあまりかからないし、体にもいいからです。",
+      "translation": "One of the things that surprised me when I came to Japan is bento lunches. In my country, many people buy lunch at a nearby shop and eat it. But in Japan, many people make a bento themselves every morning and take it to work or school.\n\nThe mother of my host family also gets up early every morning and makes bento for the whole family. She makes one for me too. Once there was a face drawn with seaweed on top of the rice, and it was really cute.\n\nWhen I asked her, 'Isn't it hard every day?', she told me, 'I make a little extra dinner the day before and put it in the next day's bento, so it's not that hard.'\n\nI'm thinking of trying to make my own bento from next month. It doesn't cost much, and it's good for my health.",
+      "vocab": [
+        {
+          "word": "おどろく",
+          "reading": "おどろく",
+          "meaning": "to be surprised"
+        },
+        {
+          "word": "おべんとう",
+          "reading": "おべんとう",
+          "meaning": "boxed lunch, bento"
+        },
+        {
+          "word": "分",
+          "reading": "ぶん",
+          "meaning": "portion, share"
+        },
+        {
+          "word": "のり",
+          "reading": "のり",
+          "meaning": "dried seaweed"
+        },
+        {
+          "word": "多め",
+          "reading": "おおめ",
+          "meaning": "a little more than usual"
+        },
+        {
+          "word": "晩ごはん",
+          "reading": "ばんごはん",
+          "meaning": "dinner"
+        }
+      ],
+      "questions": [
+        {
+          "question": "この人が日本に来て おどろいたのは、どんなことですか。",
+          "choices": [
+            "昼ごはんを 店で 買って 食べる 人が 多いこと",
+            "自分で おべんとうを 作って 持っていく 人が 多いこと",
+            "おべんとうの 値段が 高いこと",
+            "会社で おべんとうを 売って いること"
+          ],
+          "answer": 1,
+          "explanation": "In Japan many people make their own bento and take it with them, which is what surprised her. Buying lunch at shops is what people do in her own country."
+        },
+        {
+          "question": "お母さんが、おべんとう作りは大変[たいへん]じゃないと言うのは、どうしてですか。",
+          "choices": [
+            "朝 早く 起きるのが 好きだから",
+            "家族が 手伝って くれるから",
+            "店で おかずを 買って くるから",
+            "晩ごはんを 多めに 作って、次の 日の おべんとうに 入れるから"
+          ],
+          "answer": 3,
+          "explanation": "She says she makes extra dinner the day before and puts it in the next day's bento (前の日の晩ごはんを少し多めに作って…). Nothing is said about help from the family or buying side dishes."
+        },
+        {
+          "question": "この人は、これから何をしようと思っていますか。",
+          "choices": [
+            "来月から 自分で おべんとうを 作る",
+            "ホストファミリーに おべんとうを 作って あげる",
+            "国で おべんとうの 店を 開く",
+            "毎晩 晩ごはんを 作る 手伝いを する"
+          ],
+          "answer": 0,
+          "explanation": "わたしも来月から、自分でおべんとうを作ってみようと思っています. The other plans are not mentioned."
+        }
+      ]
+    }
+  ]
+}

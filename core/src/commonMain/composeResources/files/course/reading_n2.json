@@ -1,0 +1,1080 @@
+{
+  "level": "N2",
+  "passages": [
+    {
+      "id": "n2-r01",
+      "title": "廊下[ろうか]での雑談",
+      "kind": "short",
+      "text": "在宅勤務が広がって、会議の効率は確かに上がった。議題が決まっていて、終わればすぐに画面を閉じられる。しかし、その一方で失われたものもある。それは廊下[ろうか]や休憩室での何気ない雑談である。一見むだに見えるこうした会話の中で、私たちは同僚の得意分野を知り、困ったときに誰に相談すればよいかを学んできた。効率だけを基準に働き方を考えると、組織を支えている見えにくい部分を見落としてしまうのではないだろうか。",
+      "translation": "Since working from home became widespread, meetings have certainly become more efficient. The agenda is fixed, and when the meeting ends you can close the screen right away. On the other hand, something has also been lost: the casual chatting in corridors and break rooms. Through these conversations, which look like a waste of time at first glance, we have learned what our colleagues are good at and whom to consult when we are in trouble. If we think about ways of working using efficiency as the only standard, might we not overlook the hard-to-see parts that actually support an organization?",
+      "vocab": [
+        {
+          "word": "在宅勤務",
+          "reading": "ざいたくきんむ",
+          "meaning": "working from home"
+        },
+        {
+          "word": "効率",
+          "reading": "こうりつ",
+          "meaning": "efficiency"
+        },
+        {
+          "word": "議題",
+          "reading": "ぎだい",
+          "meaning": "agenda, topic of discussion"
+        },
+        {
+          "word": "何気ない",
+          "reading": "なにげない",
+          "meaning": "casual, unintentional"
+        },
+        {
+          "word": "雑談",
+          "reading": "ざつだん",
+          "meaning": "chat, small talk"
+        },
+        {
+          "word": "一見",
+          "reading": "いっけん",
+          "meaning": "at first glance"
+        },
+        {
+          "word": "見落とす",
+          "reading": "みおとす",
+          "meaning": "to overlook"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
+          "choices": [
+            "在宅勤務は会議の効率を下げるので、やめるべきだ。",
+            "雑談には、組織にとって役に立つ面がある。",
+            "雑談の時間を増やせば、会議の効率も上がる。",
+            "同僚の得意分野は、会議の中で知るべきだ。"
+          ],
+          "answer": 1,
+          "explanation": "The author says casual chats, which 'look like a waste at first glance', taught us colleagues' strengths and whom to ask for help, i.e. they support the organization in hard-to-see ways. Choice 1 reverses the text (meetings became MORE efficient). Choice 3 invents a cause-and-effect link. Choice 4 is not stated."
+        }
+      ]
+    },
+    {
+      "id": "n2-r02",
+      "title": "見積書[みつもりしょ]についてのメール",
+      "kind": "short",
+      "text": "株式会社みどり商事\n営業部　山本様\n\nいつもお世話になっております。北山工業の田中です。\n\n先日お送りいただいた見積書について、一点確認させてください。数量が「500個」となっておりますが、弊社からお願いしたのは「5,000個」でございます。お手数ですが、数量を訂正のうえ、改めてお送りいただけますでしょうか。なお、納期につきましては、前回ご提示いただいた日程で問題ございません。\n\n来週の社内会議で検討したいと考えておりますので、今週金曜日までにいただけますと幸いです。\nよろしくお願いいたします。",
+      "translation": "To: Mr./Ms. Yamamoto, Sales Department, Midori Shoji Co., Ltd.\n\nThank you as always for your support. This is Tanaka from Kitayama Industries.\n\nI would like to check one point in the quotation you sent us the other day. The quantity is listed as '500 units', but what our company requested was '5,000 units'. We are sorry for the trouble, but could you correct the quantity and send the quotation to us again? As for the delivery date, the schedule you proposed last time is fine.\n\nWe would like to discuss it at an internal meeting next week, so we would be grateful if we could receive it by this Friday.\nThank you very much.",
+      "vocab": [
+        {
+          "word": "見積書",
+          "reading": "みつもりしょ",
+          "meaning": "(price) quotation, estimate"
+        },
+        {
+          "word": "数量",
+          "reading": "すうりょう",
+          "meaning": "quantity"
+        },
+        {
+          "word": "弊社",
+          "reading": "へいしゃ",
+          "meaning": "our company (humble)"
+        },
+        {
+          "word": "訂正",
+          "reading": "ていせい",
+          "meaning": "correction"
+        },
+        {
+          "word": "納期",
+          "reading": "のうき",
+          "meaning": "delivery date, deadline"
+        },
+        {
+          "word": "提示",
+          "reading": "ていじ",
+          "meaning": "presentation, showing"
+        },
+        {
+          "word": "検討",
+          "reading": "けんとう",
+          "meaning": "examination, consideration"
+        }
+      ],
+      "questions": [
+        {
+          "question": "このメールで田中[たなか]さんが最[もっと]も伝[つた]えたいことは何[なに]か。",
+          "choices": [
+            "納期を前回の日程より早めてほしい。",
+            "来週の社内会議に参加してほしい。",
+            "注文する数量を500個に変更したい。",
+            "数量を直した見積書を金曜日までに送ってほしい。"
+          ],
+          "answer": 3,
+          "explanation": "Tanaka asks Yamamoto to correct the quantity (500 → 5,000) and resend the quotation, ideally by this Friday. The delivery date is explicitly fine as it is (choice 1 is wrong), the meeting is internal to Tanaka's company (choice 2), and 500 is the mistake, not the request (choice 3)."
+        }
+      ]
+    },
+    {
+      "id": "n2-r03",
+      "title": "地図[ちず]アプリと方向[ほうこう]感覚[かんかく]",
+      "kind": "short",
+      "text": "スマートフォンの地図アプリを使うようになってから、道に迷うことはほとんどなくなった。ところが先日、電池が切れた状態で知らない町を歩くことになり、自分が今どちらを向いているのかさえわからないことに気づいた。便利な道具は、私たちが本来持っていた力の代わりを果たしてくれる。それ自体は悪いことではない。ただ、道具に任せていることを自覚していないと、道具がなくなったときに何もできなくなる。大切なのは、使うか使わないかではなく、何を任せているのかを知っておくことだろう。",
+      "translation": "Since I started using a map app on my smartphone, I have almost never gotten lost. The other day, however, I had to walk around an unfamiliar town with a dead battery, and I realized I could not even tell which direction I was facing. Convenient tools take the place of abilities we originally had. That in itself is not a bad thing. But if we are not aware of what we are leaving to our tools, we become helpless when the tools are gone. What matters is probably not whether we use them or not, but knowing what we are entrusting to them.",
+      "vocab": [
+        {
+          "word": "方向感覚",
+          "reading": "ほうこうかんかく",
+          "meaning": "sense of direction"
+        },
+        {
+          "word": "電池が切れる",
+          "reading": "でんちがきれる",
+          "meaning": "(battery) to run out"
+        },
+        {
+          "word": "本来",
+          "reading": "ほんらい",
+          "meaning": "originally, by nature"
+        },
+        {
+          "word": "代わりを果たす",
+          "reading": "かわりをはたす",
+          "meaning": "to serve in place of"
+        },
+        {
+          "word": "任せる",
+          "reading": "まかせる",
+          "meaning": "to entrust, leave to"
+        },
+        {
+          "word": "自覚",
+          "reading": "じかく",
+          "meaning": "awareness (of oneself)"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]の考[かんが]えとして最[もっと]も適当[てきとう]なものはどれか。",
+          "choices": [
+            "地図アプリは方向感覚を悪くするので、使わないほうがいい。",
+            "電池が切れたときのために、紙の地図を持ち歩くべきだ。",
+            "道具に何を任せているのかを意識して使うことが大切だ。",
+            "便利な道具は人間の力の代わりをするので、悪いものだ。"
+          ],
+          "answer": 2,
+          "explanation": "The last sentence gives the point: what matters is 'not whether we use them or not, but knowing what we are entrusting to them'. Choice 1 contradicts 'not whether we use them'. Choice 2 (paper maps) is never mentioned. Choice 4 contradicts 'that in itself is not a bad thing'."
+        }
+      ]
+    },
+    {
+      "id": "n2-r04",
+      "title": "ほめ言葉[ことば]",
+      "kind": "short",
+      "text": "子どもをほめるとき、「頭がいいね」と言うより「よく頑張ったね」と言うほうがよいと言われる。能力をほめられた子どもは、その評価を失うことを恐れて、難しい課題を避けるようになることがあるからだ。一方、努力をほめられた子どもは、失敗しても次の工夫につなげやすい。ただし、結果が出ていないのに何でも「頑張ったね」と言えばよいわけではない。どこをどう工夫したのかを具体的に認めてこそ、ほめ言葉は子どもの次の挑戦を支える力になる。",
+      "translation": "It is said that when you praise a child, it is better to say 'You worked really hard' than 'You're so smart'. This is because children who are praised for their ability sometimes start avoiding difficult tasks, afraid of losing that evaluation. Children praised for their effort, on the other hand, find it easier to turn a failure into new ideas for next time. However, that does not mean you should say 'You worked hard' about everything even when there are no results. Only when you specifically acknowledge where and how the child tried something new does praise become a force that supports the child's next challenge.",
+      "vocab": [
+        {
+          "word": "能力",
+          "reading": "のうりょく",
+          "meaning": "ability"
+        },
+        {
+          "word": "評価",
+          "reading": "ひょうか",
+          "meaning": "evaluation, reputation"
+        },
+        {
+          "word": "課題",
+          "reading": "かだい",
+          "meaning": "task, assignment"
+        },
+        {
+          "word": "避ける",
+          "reading": "さける",
+          "meaning": "to avoid"
+        },
+        {
+          "word": "工夫",
+          "reading": "くふう",
+          "meaning": "device, ingenuity, trying a new way"
+        },
+        {
+          "word": "具体的",
+          "reading": "ぐたいてき",
+          "meaning": "concrete, specific"
+        },
+        {
+          "word": "挑戦",
+          "reading": "ちょうせん",
+          "meaning": "challenge"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]によると、ほめ言葉[ことば]が子[こ]どもの次[つぎ]の挑戦[ちょうせん]を支[ささ]えるためには、どうすることが必要[ひつよう]か。",
+          "choices": [
+            "能力の高さをはっきり認めること",
+            "結果が出たときだけほめること",
+            "子どもが工夫した点を具体的に認めること",
+            "失敗したときにも「頑張ったね」と言うこと"
+          ],
+          "answer": 2,
+          "explanation": "The final sentence uses 〜てこそ: only by 'specifically acknowledging where and how the child tried' does praise support the next challenge. Choice 4 is the trap: the author warns that simply saying 'You worked hard' about everything is not enough. Choice 1 is what the text says to avoid; choice 2 is not stated."
+        }
+      ]
+    },
+    {
+      "id": "n2-r05",
+      "title": "言葉[ことば]の意味[いみ]の変化[へんか]",
+      "kind": "medium",
+      "text": "「やばい」という言葉は、もともと危険や不都合な状況を表すものだった。それが今では、若い世代を中心に「とてもおいしい」「すばらしい」といった、よい意味でも使われている。こうした変化を「言葉の乱れ」として嘆[なげ]く人は少なくない。\n\nしかし、言葉の意味が変わるのは、決して珍しいことではない。ある時代に「誤用」とされた使い方が、やがて辞書に載り、標準的な意味として定着した例はいくらでもある。言葉は、使う人々の必要に応じて形を変えていくものなのである。\n\nとはいえ、何でも受け入れればよいというわけではない。同じ言葉が正反対の意味で使われるようになると、聞き手によって受け取り方が大きく異なる場合がある。若者どうしでは問題なく通じる「やばい」も、年配の取引先に向かって使えば、相手を戸惑わせるかもしれない。\n\n結局のところ、問われているのは言葉そのものの正しさではなく、相手と場面に合った言葉を選べるかどうかである。新しい使い方を否定する必要はないが、それがどこまで通じるのかを考える感覚は、どの世代にとっても欠かせないだろう。",
+      "translation": "The word 'yabai' originally described danger or an awkward situation. Today, however, mainly among younger people, it is also used with a positive meaning, such as 'really delicious' or 'amazing'. Quite a few people lament this kind of change as 'the corruption of the language'.\n\nBut it is by no means unusual for the meaning of a word to change. There are countless examples of usages that were considered 'mistakes' in one era but eventually made it into dictionaries and became established as standard meanings. Language is something that changes its form according to the needs of the people who use it.\n\nThat said, this does not mean we should accept everything. When the same word comes to be used with exactly opposite meanings, how it is understood can differ greatly depending on the listener. A 'yabai' that young people understand among themselves without any problem might confuse an older business client if used with them.\n\nIn the end, what is being questioned is not the correctness of the word itself, but whether we can choose words that suit the listener and the situation. There is no need to reject new usages, but a sense of how far they will be understood is probably essential for every generation.",
+      "vocab": [
+        {
+          "word": "不都合",
+          "reading": "ふつごう",
+          "meaning": "inconvenient, awkward"
+        },
+        {
+          "word": "乱れ",
+          "reading": "みだれ",
+          "meaning": "disorder, corruption"
+        },
+        {
+          "word": "嘆く",
+          "reading": "なげく",
+          "meaning": "to lament, grieve"
+        },
+        {
+          "word": "誤用",
+          "reading": "ごよう",
+          "meaning": "misuse"
+        },
+        {
+          "word": "定着",
+          "reading": "ていちゃく",
+          "meaning": "becoming established"
+        },
+        {
+          "word": "年配",
+          "reading": "ねんぱい",
+          "meaning": "elderly, older"
+        },
+        {
+          "word": "取引先",
+          "reading": "とりひきさき",
+          "meaning": "business client/partner"
+        },
+        {
+          "word": "戸惑う",
+          "reading": "とまどう",
+          "meaning": "to be confused, puzzled"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]は、言葉[ことば]の意味[いみ]が変[か]わることについて、どう考[かんが]えているか。",
+          "choices": [
+            "言葉の乱れであり、できるだけ防ぐべきだ。",
+            "昔からよくあることで、特別なことではない。",
+            "辞書に載るまでは、新しい意味で使うべきではない。",
+            "若い世代だけに見られる新しい現象だ。"
+          ],
+          "answer": 1,
+          "explanation": "Paragraph 2: 'it is by no means unusual for the meaning of a word to change' and there are countless past examples. Choice 1 is the view of the people the author is arguing against. Choices 3 and 4 are not the author's view."
+        },
+        {
+          "question": "筆者[ひっしゃ]が最[もっと]も言[い]いたいことは何[なに]か。",
+          "choices": [
+            "「やばい」をよい意味で使うのはやめるべきだ。",
+            "年配の人も新しい言葉の使い方を学ぶべきだ。",
+            "言葉の正しさは辞書によって決まる。",
+            "相手や場面に合わせて言葉を選ぶことが大切だ。"
+          ],
+          "answer": 3,
+          "explanation": "The conclusion (last paragraph): what matters is 'whether we can choose words that suit the listener and the situation'. The author says there is no need to reject new usages (so not choice 1), and never claims older people must learn them (choice 2) or that dictionaries decide correctness (choice 3)."
+        }
+      ]
+    },
+    {
+      "id": "n2-r06",
+      "title": "働[はたら]いた時間[じかん]と評価[ひょうか]",
+      "kind": "medium",
+      "text": "ある会社員から、こんな話を聞いた。彼は仕事を手早く片付けて毎日定時に帰っていたが、上司からは「やる気が見えない」と言われたという。一方、同じ量の仕事に夜遅くまでかかる同僚は「頑張っている」と評価されていた。\n\n長く働くことを熱心さの証拠とみなす考え方は、今も根強く残っている。しかし、本来評価されるべきなのは、どれだけの時間を使ったかではなく、何を成[な]し遂[と]げたかであるはずだ。同じ成果を短い時間で出せる人は、むしろ能力が高いと考えるべきだろう。\n\nもっとも、成果だけで人を評価するのも簡単ではない。仕事の中には、数字に表れにくいものも多いからだ。後輩の相談に乗る、トラブルを未然に防ぐといった働きは、成果として目に見えにくい。そのため、評価する側はつい、目に見えやすい「働いている時間」に頼ってしまうのである。\n\nつまり、長時間労働が評価される背景には、働く人の意識だけでなく、評価する側が仕事の中身を十分に見ていないという問題があるのだ。働き方を変えるには、まず評価する側が、部下一人一人の仕事を具体的に知る努力をする必要がある。",
+      "translation": "I heard this story from an office worker. He finished his work quickly and went home at the regular time every day, but his boss told him, 'I can't see any motivation in you.' Meanwhile, a colleague who took until late at night to do the same amount of work was praised for 'working hard'.\n\nThe idea that working long hours is proof of dedication is still deeply rooted. But what should really be evaluated is surely not how much time someone spent, but what they accomplished. Someone who can produce the same results in less time should, if anything, be considered more capable.\n\nAdmittedly, evaluating people only by results is not easy either, because much work does not show up easily in numbers. Contributions such as giving advice to junior colleagues or preventing trouble before it happens are hard to see as results. For that reason, evaluators end up relying on 'time spent working', which is easy to see.\n\nIn other words, behind the fact that long working hours are rewarded lies not only the mindset of workers, but also the problem that evaluators are not looking closely enough at the content of the work. To change how people work, evaluators must first make an effort to know concretely what each of their subordinates does.",
+      "vocab": [
+        {
+          "word": "手早い",
+          "reading": "てばやい",
+          "meaning": "quick, nimble"
+        },
+        {
+          "word": "定時",
+          "reading": "ていじ",
+          "meaning": "regular (finishing) time"
+        },
+        {
+          "word": "根強い",
+          "reading": "ねづよい",
+          "meaning": "deep-rooted"
+        },
+        {
+          "word": "成し遂げる",
+          "reading": "なしとげる",
+          "meaning": "to accomplish"
+        },
+        {
+          "word": "成果",
+          "reading": "せいか",
+          "meaning": "results, outcome"
+        },
+        {
+          "word": "未然に",
+          "reading": "みぜんに",
+          "meaning": "beforehand, before it happens"
+        },
+        {
+          "word": "背景",
+          "reading": "はいけい",
+          "meaning": "background"
+        },
+        {
+          "word": "部下",
+          "reading": "ぶか",
+          "meaning": "subordinate"
+        }
+      ],
+      "questions": [
+        {
+          "question": "評価[ひょうか]する側[がわ]が「働[はたら]いている時間[じかん]」に頼[たよ]ってしまうのはなぜか。",
+          "choices": [
+            "長く働く人のほうが、多くの成果を出すから",
+            "数字に表れにくい仕事が多く、成果が見えにくいから",
+            "定時に帰る人は、やる気がないことが多いから",
+            "部下が自分の働いた時間を毎日報告するから"
+          ],
+          "answer": 1,
+          "explanation": "Paragraph 3: much work 'does not show up easily in numbers', so evaluators rely on time worked, which is easy to see (そのため links the two). Choices 1 and 3 express the attitude the author criticizes; choice 4 is not mentioned."
+        },
+        {
+          "question": "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
+          "choices": [
+            "長時間労働をなくすには、働く人の意識を変えることが最も重要だ。",
+            "成果だけで人を評価するのが最も公平な方法だ。",
+            "評価する側が、部下の仕事の中身を知る努力をするべきだ。",
+            "定時に帰る人は、後輩の相談にもっと乗るべきだ。"
+          ],
+          "answer": 2,
+          "explanation": "The last paragraph says the problem lies 'not only in workers' mindset' but in evaluators not seeing the work, and that evaluators must first learn concretely what each subordinate does. Choice 1 is the partial trap (the author says 'not only' the workers' mindset). Choice 2 contradicts paragraph 3 ('not easy either')."
+        }
+      ]
+    },
+    {
+      "id": "n2-r07",
+      "title": "お土産[みやげ]の役割[やくわり]",
+      "kind": "medium",
+      "text": "旅行に行くと、職場や近所の人にお土産を買って帰る。日本ではごく当たり前の習慣だが、外国人の友人に話すと驚かれることが多い。旅先で、自分のためではなく他人に配る品物を選ぶのに長い時間を使うのが不思議だというのである。\n\n確かに、お土産選びは楽しいことばかりではない。何人分必要か、個別に包装されているか、日持ちするかなど、考えることが多く、負担に感じる人もいるだろう。それでも、この習慣がなかなかなくならないのはなぜだろうか。\n\n一つには、お土産が「留守の間お世話になりました」という気持ちを伝える役割を果たしているからだと考えられる。休暇を取れば、その間の仕事を誰かが引き受けてくれている。お土産は、そのことへの感謝を、わざわざ言葉にしなくても伝えられる便利な手段なのだ。\n\nまた、お土産は会話のきっかけにもなる。「どこに行ってきたの」「これ、おいしいね」というやりとりから、普段あまり話さない人とも自然に言葉を交わすことができる。小さなお菓子一つが、人と人との関係を少しなめらかにしているのである。",
+      "translation": "When people go on a trip, they buy souvenirs to bring back for people at work and in the neighbourhood. In Japan this is a completely ordinary custom, but foreign friends are often surprised when I tell them about it. They find it strange that, while travelling, people spend a long time choosing items to hand out to others rather than for themselves.\n\nCertainly, choosing souvenirs is not all fun. You have to think about many things, such as how many people you need them for, whether they are individually wrapped and whether they will keep, so some people probably find it a burden. Even so, why does this custom not disappear?\n\nOne reason may be that souvenirs serve to convey the feeling of 'thank you for looking after things while I was away'. When you take a holiday, someone takes over your work during that time. Souvenirs are a convenient way to express gratitude for that without having to put it into words.\n\nSouvenirs also become a trigger for conversation. Exchanges like 'Where did you go?' and 'This is delicious' let you talk naturally even with people you don't usually speak to much. A single small sweet makes relationships between people a little smoother.",
+      "vocab": [
+        {
+          "word": "お土産",
+          "reading": "おみやげ",
+          "meaning": "souvenir (gift brought back from a trip)"
+        },
+        {
+          "word": "旅先",
+          "reading": "たびさき",
+          "meaning": "travel destination"
+        },
+        {
+          "word": "包装",
+          "reading": "ほうそう",
+          "meaning": "wrapping, packaging"
+        },
+        {
+          "word": "日持ち",
+          "reading": "ひもち",
+          "meaning": "keeping (of food) for days"
+        },
+        {
+          "word": "負担",
+          "reading": "ふたん",
+          "meaning": "burden"
+        },
+        {
+          "word": "留守",
+          "reading": "るす",
+          "meaning": "absence (from home/work)"
+        },
+        {
+          "word": "引き受ける",
+          "reading": "ひきうける",
+          "meaning": "to take on, undertake"
+        },
+        {
+          "word": "言葉を交わす",
+          "reading": "ことばをかわす",
+          "meaning": "to exchange words, talk"
+        }
+      ],
+      "questions": [
+        {
+          "question": "外国人[がいこくじん]の友人[ゆうじん]が不思議[ふしぎ]に思[おも]うのは、どんなことか。",
+          "choices": [
+            "旅行先で、他人に配る品物を選ぶのに長い時間を使うこと",
+            "旅行から帰ると、職場の人に旅行の話をすること",
+            "日本のお土産が、一つずつ包装されていること",
+            "旅行中に、自分のための買い物をまったくしないこと"
+          ],
+          "answer": 0,
+          "explanation": "Paragraph 1 ends: they find it strange to spend a long time while travelling choosing items to give to others rather than for oneself. Individual wrapping (choice 3) is one of the things the traveller worries about, not what friends find strange. Choice 4 overstates the text."
+        },
+        {
+          "question": "筆者[ひっしゃ]によると、お土産[みやげ]にはどんな役割[やくわり]があるか。",
+          "choices": [
+            "旅行先の地域の経済を支える役割",
+            "休暇を取りやすい雰囲気を職場に作る役割",
+            "感謝の気持ちを伝えたり、会話のきっかけを作ったりする役割",
+            "自分が旅行したことを周りの人に知らせる役割"
+          ],
+          "answer": 2,
+          "explanation": "Paragraphs 3 and 4 give two roles: conveying thanks to those who covered for you, and starting conversations. Choices 1, 2 and 4 are not mentioned (choice 2 reverses the order: colleagues covering work is the reason for thanks, not a result of the gift)."
+        }
+      ]
+    },
+    {
+      "id": "n2-r08",
+      "title": "「〜する人[ひと]は〜である」",
+      "kind": "medium",
+      "text": "「朝食を食べる子どもは成績がよい」という調査結果を目にすることがある。これを見て、「朝食を食べさせれば成績が上がる」と考える人は多いだろう。しかし、この結論には注意が必要だ。\n\n二つの事柄が同時に見られるからといって、一方がもう一方の原因であるとは限らない。毎朝きちんと朝食をとる家庭は、生活のリズムが規則正しく、子どもの勉強にも目が行き届いている可能性がある。そうだとすれば、成績に影響しているのは朝食そのものではなく、家庭の生活習慣全体だということになる。\n\nもちろん、朝食に意味がないと言いたいわけではない。問題は、調査の結果をそのまま原因と結果の関係として受け取ってしまうことにある。ニュースや広告では「〜する人は〜である」という表現がよく使われるが、その多くは、二つの事柄が一緒に見られたという事実を示しているにすぎない。\n\n情報があふれる時代だからこそ、数字や調査結果を見たときには、「本当にそれが原因なのか」「ほかに理由は考えられないか」と一度立ち止まって考える習慣を持ちたいものである。",
+      "translation": "We sometimes see survey results saying that 'children who eat breakfast get good grades'. Many people who see this probably think, 'If I make my child eat breakfast, their grades will go up.' But we need to be careful with this conclusion.\n\nJust because two things are seen together does not necessarily mean that one causes the other. Families whose children eat breakfast properly every morning may have regular daily routines and may pay close attention to their children's studies as well. If so, what affects grades is not breakfast itself but the family's lifestyle habits as a whole.\n\nOf course, I am not saying breakfast is meaningless. The problem is taking survey results directly as a relationship of cause and effect. News and advertisements often use the expression 'people who do X are Y', but most of these merely show the fact that two things were observed together.\n\nPrecisely because we live in an age overflowing with information, when we see numbers or survey results, we should make a habit of stopping once to think: 'Is that really the cause?' 'Couldn't there be another reason?'",
+      "vocab": [
+        {
+          "word": "成績",
+          "reading": "せいせき",
+          "meaning": "grades, results"
+        },
+        {
+          "word": "事柄",
+          "reading": "ことがら",
+          "meaning": "matter, thing"
+        },
+        {
+          "word": "規則正しい",
+          "reading": "きそくただしい",
+          "meaning": "regular, orderly"
+        },
+        {
+          "word": "目が行き届く",
+          "reading": "めがいきとどく",
+          "meaning": "to pay close attention to"
+        },
+        {
+          "word": "影響",
+          "reading": "えいきょう",
+          "meaning": "influence"
+        },
+        {
+          "word": "〜にすぎない",
+          "reading": "〜にすぎない",
+          "meaning": "is merely ~"
+        },
+        {
+          "word": "あふれる",
+          "reading": "あふれる",
+          "meaning": "to overflow"
+        },
+        {
+          "word": "立ち止まる",
+          "reading": "たちどまる",
+          "meaning": "to stop (and think)"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]は「朝食[ちょうしょく]を食[た]べる子[こ]どもは成績[せいせき]がよい」という調査[ちょうさ]結果[けっか]について、どう述[の]べているか。",
+          "choices": [
+            "朝食が成績を上げる原因であることを示している。",
+            "家庭の生活習慣全体が成績に影響している可能性もある。",
+            "調査の方法が間違っているので、信用できない。",
+            "朝食は成績とはまったく関係がない。"
+          ],
+          "answer": 1,
+          "explanation": "Paragraph 2 suggests what affects grades may be 'the family's lifestyle habits as a whole' rather than breakfast. Choice 1 is exactly the hasty conclusion the author warns against. The author never says the survey method is wrong (3), and explicitly says 'I'm not saying breakfast is meaningless' (4)."
+        },
+        {
+          "question": "筆者[ひっしゃ]が最[もっと]も言[い]いたいことは何[なに]か。",
+          "choices": [
+            "子どもには毎朝必ず朝食を食べさせるべきだ。",
+            "ニュースや広告の調査結果は信じないほうがいい。",
+            "家庭の生活習慣を整えれば、成績は必ず上がる。",
+            "調査結果を見たら、すぐに原因と結果だと決めつけずに考えるべきだ。"
+          ],
+          "answer": 3,
+          "explanation": "The final paragraph is the conclusion: stop and ask whether something is really the cause. Choice 2 goes too far; the author does not say to distrust results, only not to read them as cause and effect. Choice 3 makes the same causal leap the author criticizes."
+        }
+      ]
+    },
+    {
+      "id": "n2-r09",
+      "title": "機械[きかい]翻訳[ほんやく]の時代[じだい]に外国語[がいこくご]を学[まな]ぶ意味[いみ]",
+      "kind": "long",
+      "text": "機械翻訳の精度が上がり、外国語で書かれたウェブサイトも、ボタン一つでほぼ不自由なく読めるようになった。旅行先で看板を撮影すれば、その場で日本語に変換してくれるアプリもある。こうした状況の中で、「これからの時代、苦労して外国語を学ぶ必要はあるのか」という疑問を耳にすることが増えた。\n\n確かに、情報を得るという目的だけを考えれば、外国語学習の必要性は以前より小さくなったと言えるかもしれない。必要な情報が何語で書かれていても、ある程度の内容は機械が教えてくれる。仕事で使う簡単なメールなら、翻訳ソフトの助けを借りて書くことも十分に可能だ。\n\nしかし、私は外国語を学ぶ意味がなくなったとは思わない。言葉を学ぶことは、単にある言語を別の言語に置き換える技術を身につけることではないからだ。\n\n例えば、日本語の「よろしくお願いします」にぴったり当たる表現は、多くの言語には存在しない。翻訳ソフトは、場面に応じてそれらしい訳を出してはくれるだろう。しかし、なぜその表現に当てはまる言葉がないのか、その言語を話す人々は同じ場面でどんな言葉を使い、どんな気持ちを込めるのか。そうしたことに気づけるのは、自分でその言語と格闘[かくとう]した人だけである。外国語を学ぶ過程で、私たちは、自分が当たり前だと思っていた考え方が、実は一つの見方にすぎないことを知るのだ。\n\nまた、機械を通した会話には、どうしても限界がある。翻訳された言葉は、意味としては正しくても、話し手の声の調子や冗談の面白さまでは伝えきれない。相手の言葉を直接理解し、たどたどしくても自分の言葉で返そうとする姿勢は、それ自体が相手への敬意として受け取られる。人と人との信頼関係は、正確な情報のやりとりだけで生まれるものではないのである。\n\nもちろん、機械翻訳を使うことを否定するつもりはない。限られた時間の中で多くの情報を処理するには、便利な道具を積極的に使えばよい。大切なのは、翻訳を道具として使いこなしながらも、外国語を学ぶことでしか得られないものがあると忘れないことだろう。外国語学習の目的は、「情報を得るため」から「他者と自分を知るため」へと、その重心を移しつつあるのかもしれない。",
+      "translation": "Machine translation has become more accurate, and websites written in foreign languages can now be read almost without difficulty at the press of a button. There are even apps that convert a sign into Japanese on the spot when you photograph it while travelling. In this situation, I hear more and more people asking, 'In the coming era, is there any need to struggle to learn a foreign language?'\n\nCertainly, if we consider only the purpose of obtaining information, it may be fair to say that the need to study foreign languages has become smaller than before. Whatever language the information we need is written in, a machine will tell us its content to a certain degree. Simple emails for work can also quite easily be written with the help of translation software.\n\nHowever, I do not think learning a foreign language has lost its meaning. This is because learning a language is not simply acquiring the skill of replacing one language with another.\n\nFor example, many languages have no expression that corresponds exactly to the Japanese 'yoroshiku onegai shimasu'. Translation software will probably give a plausible translation suited to the situation. But why is there no word that fits that expression? What words do speakers of that language use in the same situation, and what feelings do they put into them? Only people who have wrestled with that language themselves can notice such things. In the process of learning a foreign language, we discover that the way of thinking we took for granted is in fact just one point of view.\n\nMoreover, conversation through a machine inevitably has its limits. Even if translated words are correct in meaning, they cannot fully convey the speaker's tone of voice or how funny a joke is. The attitude of understanding the other person's words directly and trying to reply in your own words, however haltingly, is itself received as a sign of respect. Trust between people is not created only by exchanging accurate information.\n\nOf course, I have no intention of rejecting machine translation. To process a lot of information in limited time, we should actively use convenient tools. What matters is probably to make full use of translation as a tool while not forgetting that there are things that can be gained only by learning a foreign language. The purpose of foreign language study may be shifting its centre of gravity from 'obtaining information' to 'knowing others and ourselves'.",
+      "vocab": [
+        {
+          "word": "精度",
+          "reading": "せいど",
+          "meaning": "accuracy, precision"
+        },
+        {
+          "word": "看板",
+          "reading": "かんばん",
+          "meaning": "sign, signboard"
+        },
+        {
+          "word": "置き換える",
+          "reading": "おきかえる",
+          "meaning": "to replace"
+        },
+        {
+          "word": "格闘",
+          "reading": "かくとう",
+          "meaning": "struggle, wrestling (with)"
+        },
+        {
+          "word": "過程",
+          "reading": "かてい",
+          "meaning": "process"
+        },
+        {
+          "word": "たどたどしい",
+          "reading": "たどたどしい",
+          "meaning": "halting, faltering"
+        },
+        {
+          "word": "敬意",
+          "reading": "けいい",
+          "meaning": "respect"
+        },
+        {
+          "word": "重心",
+          "reading": "じゅうしん",
+          "meaning": "centre of gravity, emphasis"
+        }
+      ],
+      "questions": [
+        {
+          "question": "「外国語[がいこくご]学習[がくしゅう]の必要性[ひつようせい]は以前[いぜん]より小[ちい]さくなったと言[い]えるかもしれない」とあるが、なぜか。",
+          "choices": [
+            "外国語を話す人と直接会う機会が減ったから",
+            "機械翻訳によって、何語で書かれた情報でもある程度わかるようになったから",
+            "仕事で外国語のメールを書く必要がなくなったから",
+            "外国語を学ぶのに、以前より時間がかかるようになったから"
+          ],
+          "answer": 1,
+          "explanation": "The same paragraph explains: whatever language information is written in, machines tell us its content to a certain degree. Choice 3 distorts the text: emails can be written WITH the help of software, not that they are no longer needed."
+        },
+        {
+          "question": "筆者[ひっしゃ]によると、自分[じぶん]でその言語[げんご]と格闘[かくとう]した人[ひと]だけが気[き]づけることは何[なに]か。",
+          "choices": [
+            "翻訳ソフトの訳がいつも間違っていること",
+            "自分が当たり前だと思っていた考え方が、一つの見方にすぎないこと",
+            "「よろしくお願いします」は外国語に訳さないほうがいいこと",
+            "外国語では、日本語より気持ちを込めにくいこと"
+          ],
+          "answer": 1,
+          "explanation": "Paragraph 4 ends: through learning a language 'we discover that the way of thinking we took for granted is just one point of view'. The text says software gives 'plausible' translations, so choice 1 is wrong; choices 3 and 4 are not stated."
+        },
+        {
+          "question": "機械[きかい]を通[とお]した会話[かいわ]について、筆者[ひっしゃ]はどう述[の]べているか。",
+          "choices": [
+            "意味が正しく伝わらないので、使うべきではない。",
+            "正確な情報をやりとりできるので、信頼関係が生まれやすい。",
+            "相手への敬意を示すために、必ず使ったほうがいい。",
+            "声の調子や冗談の面白さなど、伝えきれないものがある。"
+          ],
+          "answer": 3,
+          "explanation": "Paragraph 5: even if the meaning is correct, it 'cannot fully convey the speaker's tone of voice or how funny a joke is'. Choice 1 reverses 'correct in meaning'; choice 2 contradicts 'trust is not created only by exchanging accurate information'."
+        },
+        {
+          "question": "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
+          "choices": [
+            "機械翻訳が発達したので、外国語学習はもう必要ない。",
+            "機械翻訳は不正確なので、できるだけ使わないほうがいい。",
+            "機械翻訳を使いながらも、外国語を学ぶ意味を忘れるべきではない。",
+            "外国語学習の一番の目的は、正確な情報を得ることだ。"
+          ],
+          "answer": 2,
+          "explanation": "The final paragraph: use translation actively as a tool, 'while not forgetting that there are things gained only by learning a foreign language'. Choice 1 is the view the author argues against; choice 2 contradicts 'I have no intention of rejecting machine translation'; choice 4 is the old purpose the author says is shifting."
+        }
+      ]
+    },
+    {
+      "id": "n2-r10",
+      "title": "駅前[えきまえ]の書店[しょてん]",
+      "kind": "long",
+      "text": "駅前にあった小さな書店が、先月閉店した。子どものころから通っていた店だったので、シャッターに貼られた閉店のお知らせを見たときは、思っていた以上に寂しかった。いつもレジに座っていた店主の顔は、今でもはっきりと思い出せる。\n\n書店の数は、全国的に減り続けているという。理由はいくつも挙げられる。インターネットで本を注文すれば翌日には届くし、電子書籍なら店に行く必要さえない。人口が減っている地域では、そもそも店を続けるだけの客が集まらない。正直に言えば、私自身も最近はほとんどの本をネットで買っていた。閉店を寂しく思う資格が自分にあるのかと考えると、少し後ろめたい気持ちになる。\n\nそれでも、町から書店がなくなることには、単に本を買う場所が一つ減る以上の意味があるように思う。\n\nネットで本を買うとき、私たちはたいてい、読みたい本の名前や分野を入力して検索する。おすすめの本も表示されるが、それは過去に買った本をもとに選ばれたものだ。つまり、ネットの書店は、私たちがすでに関心を持っているものを、より効率よく届けてくれる仕組みなのである。\n\n一方、町の書店では、目的の本を探しているうちに、まったく関心のなかった分野の棚の前で足を止めることがある。表紙に引かれて手に取った本が、その後の考え方を大きく変えることもある。私が今の仕事に就いたのも、高校生のときにあの駅前の書店で何気なく開いた一冊がきっかけだった。こうした偶然の出会いは、検索からはなかなか生まれない。検索するためには、まず自分が何を探しているのかを知っていなければならないからだ。\n\nもちろん、書店を守るためにネットで本を買うのをやめよう、と言いたいのではない。便利な仕組みを使うのは当然のことだ。ただ、必要なものだけを効率よく手に入れる生活は、裏を返せば、自分の関心の外にあるものに出会う機会を少しずつ失っていく生活でもある。そのことに自覚的であるかどうかで、私たちの世界の広がり方は変わってくるのではないだろうか。\n\n書店に限らず、図書館や美術館、あるいは知らない町の散歩でもよい。目的を持たずに歩き回れる場所を、自分の生活の中に意識して残しておくこと。それが、検索の時代に私たちが心がけるべきことなのかもしれない。",
+      "translation": "The small bookshop in front of the station closed last month. I had been going there since I was a child, so when I saw the closing notice stuck on the shutter, I felt lonelier than I had expected. I can still clearly picture the face of the owner who always sat at the register.\n\nThe number of bookshops is said to be falling across the country. Many reasons can be given. If you order a book online it arrives the next day, and with e-books you do not even need to go to a shop. In areas where the population is shrinking, there simply are not enough customers to keep a shop going. To be honest, I myself had recently been buying most of my books online. When I wonder whether I even have the right to feel sad about the closure, I feel a little guilty.\n\nEven so, I feel that bookshops disappearing from a town means more than simply one less place to buy books.\n\nWhen we buy books online, we usually search by typing in the title or subject of a book we want to read. Recommended books are also displayed, but they are chosen based on books we have bought in the past. In other words, online bookshops are a mechanism for delivering, more efficiently, things we are already interested in.\n\nIn a town bookshop, on the other hand, while looking for the book we came for, we sometimes stop in front of shelves in a field we had no interest in at all. A book we pick up because its cover caught our eye can greatly change the way we think afterwards. The reason I have my current job, too, was a book I casually opened in that bookshop by the station when I was in high school. Chance encounters like this rarely arise from a search, because to search, you must first know what you are looking for.\n\nOf course, I am not saying we should stop buying books online to protect bookshops. It is natural to use convenient systems. However, a life in which we efficiently obtain only what we need is, looked at from the other side, also a life in which we gradually lose opportunities to encounter things outside our interests. Whether or not we are aware of this may change how far our world expands.\n\nNot only bookshops: libraries, art museums, or even walks through unfamiliar towns will do. Consciously keeping places in our lives where we can wander without a purpose — that may be what we should keep in mind in the age of search.",
+      "vocab": [
+        {
+          "word": "閉店",
+          "reading": "へいてん",
+          "meaning": "closing (of a shop)"
+        },
+        {
+          "word": "挙げる",
+          "reading": "あげる",
+          "meaning": "to give (examples, reasons)"
+        },
+        {
+          "word": "電子書籍",
+          "reading": "でんししょせき",
+          "meaning": "e-book"
+        },
+        {
+          "word": "資格",
+          "reading": "しかく",
+          "meaning": "right, qualification"
+        },
+        {
+          "word": "後ろめたい",
+          "reading": "うしろめたい",
+          "meaning": "guilty, having a bad conscience"
+        },
+        {
+          "word": "棚",
+          "reading": "たな",
+          "meaning": "shelf"
+        },
+        {
+          "word": "裏を返せば",
+          "reading": "うらをかえせば",
+          "meaning": "looked at from the other side"
+        },
+        {
+          "word": "自覚的",
+          "reading": "じかくてき",
+          "meaning": "conscious, aware"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]が「少[すこ]し後[うし]ろめたい気持[きも]ちになる」のはなぜか。",
+          "choices": [
+            "自分も最近は、書店ではなくネットで本を買っていたから",
+            "閉店のお知らせを見るまで、その書店のことを忘れていたから",
+            "子どものころ、書店で本を買わずに読んでいたから",
+            "書店が減っている理由を、自分ではよく知らなかったから"
+          ],
+          "answer": 0,
+          "explanation": "Right before this line the author admits 'I myself had recently been buying most of my books online', and so wonders whether they have the right to feel sad. The other choices are not in the text."
+        },
+        {
+          "question": "筆者[ひっしゃ]によると、ネットの書店[しょてん]はどのような仕組[しく]みか。",
+          "choices": [
+            "利用者が関心を持っていない分野の本を紹介する仕組み",
+            "町の書店と同じように、偶然の出会いを生む仕組み",
+            "利用者がすでに関心を持っているものを効率よく届ける仕組み",
+            "過去に買った本を安く売り直す仕組み"
+          ],
+          "answer": 2,
+          "explanation": "Paragraph 4: recommendations are based on past purchases, so online shops 'deliver more efficiently things we are already interested in'. Choices 1 and 2 describe the town bookshop, which the author contrasts with online shops."
+        },
+        {
+          "question": "この文章[ぶんしょう]で筆者[ひっしゃ]が最[もっと]も言[い]いたいことは何[なに]か。",
+          "choices": [
+            "町の書店を守るため、本はできるだけ書店で買うべきだ。",
+            "関心の外にあるものに出会える場所を、意識して生活に残すべきだ。",
+            "ネットで本を買うと、読む本の量が減ってしまう。",
+            "ネットの書店は、おすすめの本の選び方を変えるべきだ。"
+          ],
+          "answer": 1,
+          "explanation": "The last paragraph states the conclusion: consciously keep places in your life where you can wander without a purpose. Choice 1 is explicitly denied ('I am not saying we should stop buying books online'). Choices 3 and 4 are not argued."
+        }
+      ]
+    },
+    {
+      "id": "n2-r11",
+      "title": "小学生[しょうがくせい]とスマートフォン",
+      "kind": "compare",
+      "text": "A\n\n小学生にスマートフォンを持たせることには、反対する声も多い。しかし、共働きの家庭が増えた今、子どもといつでも連絡が取れることの安心感は大きい。塾の帰りが遅くなったときや災害が起きたときにも、居場所を確認できるのは心強い。\nまた、これからの社会では、インターネットと無関係に生きることはできない。いずれ使うことになるのであれば、親の目が届く小学生のうちから、使い方を少しずつ学ばせたほうがよいのではないか。大切なのは、持たせるかどうかではなく、使う時間や場所について家庭でルールを決め、親子で話し合いながら守っていくことである。\n\nB\n\n子どもにスマートフォンを与える年齢は、年々下がっている。連絡手段としての便利さはわかるが、私は小学生に持たせることには慎重であるべきだと考える。\n夜遅くまで動画を見たりゲームをしたりして、睡眠時間が短くなっている子どもは少なくない。友達と外で遊んだり、直接顔を合わせて話したりする時間が減ることも心配だ。子ども同士のメッセージのやりとりから、いじめなどのトラブルが生まれる例もある。家庭でルールを決めればよいという意見もあるが、子どもがそれを守り続けるのは簡単ではない。連絡が目的なら、通話など機能を限った携帯電話で十分だろう。",
+      "translation": "A\n\nThere are many voices opposed to letting elementary school children have smartphones. But now that more households have two working parents, the peace of mind of being able to contact your child at any time is great. It is also reassuring to be able to check where they are when they come home late from cram school or when a disaster occurs.\nAlso, in the society of the future, it will be impossible to live without the internet. If they are going to use it eventually anyway, wouldn't it be better to have them learn how to use it little by little while they are in elementary school, when parents can still keep an eye on them? What matters is not whether to give them one, but deciding household rules about when and where it is used, and keeping to them while parents and children talk things over.\n\nB\n\nThe age at which children are given smartphones is falling year by year. I understand the convenience as a means of contact, but I believe we should be cautious about giving them to elementary school children.\nQuite a few children are getting less sleep because they watch videos or play games until late at night. I am also worried that time spent playing outside with friends or talking face to face will decrease. There are also cases where messages between children lead to trouble such as bullying. Some say it is enough to set household rules, but it is not easy for children to keep following them. If the purpose is contact, a mobile phone with limited functions, such as calling, should be enough.",
+      "vocab": [
+        {
+          "word": "共働き",
+          "reading": "ともばたらき",
+          "meaning": "both parents working"
+        },
+        {
+          "word": "安心感",
+          "reading": "あんしんかん",
+          "meaning": "sense of security"
+        },
+        {
+          "word": "塾",
+          "reading": "じゅく",
+          "meaning": "cram school"
+        },
+        {
+          "word": "居場所",
+          "reading": "いばしょ",
+          "meaning": "whereabouts"
+        },
+        {
+          "word": "心強い",
+          "reading": "こころづよい",
+          "meaning": "reassuring"
+        },
+        {
+          "word": "慎重",
+          "reading": "しんちょう",
+          "meaning": "cautious, careful"
+        },
+        {
+          "word": "いじめ",
+          "reading": "いじめ",
+          "meaning": "bullying"
+        },
+        {
+          "word": "機能",
+          "reading": "きのう",
+          "meaning": "function"
+        }
+      ],
+      "questions": [
+        {
+          "question": "AとBのどちらの文章[ぶんしょう]でも触[ふ]れられている点[てん]は何[なに]か。",
+          "choices": [
+            "スマートフォンが子どもの睡眠に与える影響",
+            "子どもと連絡が取れることの便利さ",
+            "災害が起きたときに居場所を確認できること",
+            "子ども同士のメッセージから起きるトラブル"
+          ],
+          "answer": 1,
+          "explanation": "A stresses the peace of mind of being able to contact children; B also says 'I understand the convenience as a means of contact'. Sleep (1) and trouble between children (4) appear only in B; disasters (3) only in A."
+        },
+        {
+          "question": "家庭[かてい]でルールを決[き]めることについて、AとBはどのように述[の]べているか。",
+          "choices": [
+            "AもBも、ルールを決めれば問題はないと述べている。",
+            "Aはルールは必要ないと述べ、Bはルールを厳しくするべきだと述べている。",
+            "Aはルールを決めて守ることが大切だと述べ、Bは子どもがルールを守り続けるのは難しいと述べている。",
+            "AもBも、ルールは子どもが自分で決めるべきだと述べている。"
+          ],
+          "answer": 2,
+          "explanation": "A ends: what matters is deciding household rules and keeping them. B responds to that idea: 'it is not easy for children to keep following them'. Choice 1 is true only for A."
+        }
+      ]
+    },
+    {
+      "id": "n2-r12",
+      "title": "週休[しゅうきゅう]3日制[せい]",
+      "kind": "compare",
+      "text": "A\n\n週に三日休める「週休3日制」を取り入れる企業が、少しずつ増えている。休みが一日増えれば、家族と過ごしたり、資格の勉強をしたりする時間が生まれる。十分に休んだ社員は、仕事にも意欲的に取り組めるだろう。限られた日数で仕事を終えなければならないとなれば、むだな会議や作業を見直すきっかけにもなる。制度によっては一日の労働時間が少し長くなる場合もあるが、まとまった休みが得られることの価値はそれ以上に大きい。働きやすい会社だという評判が広がれば、優秀な人材も集まりやすくなるはずだ。企業はこの制度を積極的に取り入れていくべきである。\n\nB\n\n週休3日制には魅力があるが、どの職場にも合うとは限らない。休みを増やしても給料を変えない場合、その分一日の労働時間を長くして調整する方法がとられることがある。一日十時間働く日が続けば、疲れがたまり、かえって集中力が落ちることも考えられる。また、客の対応や機械の管理など、毎日誰かがいなければならない仕事もある。こうした職場で一斉に休みを増やすのは現実的ではない。週休3日制は、会社が全員に一律に当てはめるのではなく、働く人が自分の事情に合わせて選べる制度として取り入れるのが望ましいのではないか。",
+      "translation": "A\n\nCompanies adopting a 'three-day weekend' system, in which employees get three days off a week, are gradually increasing. With one more day off, people gain time to spend with their families or study for qualifications. Employees who are well rested should be able to approach their work with enthusiasm too. Having to finish work in a limited number of days also becomes an opportunity to review pointless meetings and tasks. Depending on the system, daily working hours may become slightly longer, but the value of getting a solid block of time off is greater than that. If a company gains a reputation as a good place to work, talented people should be easier to attract. Companies should actively adopt this system.\n\nB\n\nThe three-day weekend is attractive, but it does not necessarily suit every workplace. When days off are increased without changing pay, this is sometimes adjusted for by making each working day longer. If days of ten hours' work continue, fatigue builds up, and concentration may actually drop. There are also jobs, such as serving customers or managing machinery, where someone has to be there every day. Increasing days off all at once in such workplaces is not realistic. Rather than the company applying the three-day weekend uniformly to everyone, wouldn't it be better to introduce it as a system that workers can choose according to their own circumstances?",
+      "vocab": [
+        {
+          "word": "取り入れる",
+          "reading": "とりいれる",
+          "meaning": "to adopt, introduce"
+        },
+        {
+          "word": "意欲的",
+          "reading": "いよくてき",
+          "meaning": "eager, motivated"
+        },
+        {
+          "word": "見直す",
+          "reading": "みなおす",
+          "meaning": "to review, reconsider"
+        },
+        {
+          "word": "評判",
+          "reading": "ひょうばん",
+          "meaning": "reputation"
+        },
+        {
+          "word": "人材",
+          "reading": "じんざい",
+          "meaning": "talented people, human resources"
+        },
+        {
+          "word": "調整",
+          "reading": "ちょうせい",
+          "meaning": "adjustment"
+        },
+        {
+          "word": "一斉に",
+          "reading": "いっせいに",
+          "meaning": "all at once, simultaneously"
+        },
+        {
+          "word": "一律に",
+          "reading": "いちりつに",
+          "meaning": "uniformly"
+        }
+      ],
+      "questions": [
+        {
+          "question": "AとBのどちらにも書[か]かれていることは何[なに]か。",
+          "choices": [
+            "週休3日制にすると、一日の労働時間が長くなる場合があること",
+            "週休3日制にすると、むだな会議が減ること",
+            "週休3日制は、毎日人が必要な職場には合わないこと",
+            "週休3日制にすると、優秀な人材が集まりやすくなること"
+          ],
+          "answer": 0,
+          "explanation": "A: 'depending on the system, daily working hours may become slightly longer'; B: pay is sometimes kept the same by making each day longer. Choices 2 and 4 appear only in A; choice 3 only in B."
+        },
+        {
+          "question": "週休[しゅうきゅう]3日制[せい]について、AとBはどのように述[の]べているか。",
+          "choices": [
+            "AもBも、すべての企業がすぐに取り入れるべきだと述べている。",
+            "Aは休みが増えると意欲が下がると述べ、Bは集中力が上がると述べている。",
+            "Aは給料を下げるべきだと述べ、Bは給料を変えるべきではないと述べている。",
+            "Aは企業が積極的に取り入れるべきだと述べ、Bは働く人が選べる形で取り入れるのが望ましいと述べている。"
+          ],
+          "answer": 3,
+          "explanation": "A's last sentence: companies should actively adopt it. B's last sentence: it should be a system workers can choose rather than one applied uniformly. Choice 2 reverses both texts."
+        }
+      ]
+    },
+    {
+      "id": "n2-r13",
+      "title": "「わかりやすさ」の危[あや]うさ",
+      "kind": "opinion",
+      "text": "最近、「わかりやすい説明」が何よりも求められているように感じる。テレビのニュースでは、複雑な問題が図や短い言葉でまとめられ、ビジネス書の多くは「一言で言えば」「三つのポイント」といった見出しで内容を整理している。忙しい人々にとって、短い時間で要点がつかめるのはありがたいことだろう。\n\nしかし、わかりやすさばかりを求めることには、危うさもあると私は考えている。\n\n物事の中には、そもそも簡単には説明できないものがある。例えば、ある政策の良し悪しは、誰の立場から見るかによって評価が変わる。ある人にとっての利益は、別の人にとっての損失かもしれない。こうした問題を「一言で」まとめようとすれば、どこかで必ず、こぼれ落ちるものが出てくる。わかりやすい説明とは、多くの場合、何かを切り捨てた説明なのである。\n\n問題なのは、切り捨てられた部分の存在に、受け手が気づきにくいことだ。わかりやすい説明を聞くと、私たちはそれで全体を理解したような気持ちになる。そして、自分が理解したと思った内容と違う意見に出会うと、相手のほうが間違っていると感じてしまう。わかりやすさは、ときに私たちから「もしかしたら自分は一部しか見ていないのかもしれない」と疑う機会を奪うのである。\n\nさらに言えば、すぐにはわからないという経験そのものにも価値がある。難しい文章を何度も読み返したり、答えの出ない問題についてあれこれ考えたりする時間は、効率という点から見ればむだに思えるかもしれない。しかし、そうした時間を通して、私たちは物事を多面的にとらえる力を身につけていくのではないか。\n\nもちろん、説明する側がわかりやすさを心がけることは大切だ。専門用語を並べただけの不親切な説明がよいと言うつもりはない。私が言いたいのは、受け手の側が「わかりやすい説明は全体の一部にすぎない」ということを意識しておく必要がある、ということだ。わかりやすい説明を入り口として、その奥にある複雑さに目を向けようとする姿勢こそが、今の時代に求められているのだと思う。",
+      "translation": "Lately I feel that 'easy-to-understand explanations' are demanded above all else. On TV news, complex problems are summed up with diagrams and short phrases, and many business books organize their content under headings like 'In a word' or 'Three key points'. For busy people, being able to grasp the main points in a short time is probably welcome.\n\nHowever, I believe there is also a danger in seeking only ease of understanding.\n\nSome things simply cannot be explained easily in the first place. For example, whether a certain policy is good or bad depends on whose standpoint you look at it from. What is a benefit for one person may be a loss for another. If you try to sum up such problems 'in a word', something will inevitably fall through the cracks somewhere. An easy-to-understand explanation is, in many cases, an explanation from which something has been cut away.\n\nThe problem is that the receiver finds it hard to notice that parts have been cut away. When we hear an easy explanation, we feel as though we have understood the whole thing. And when we encounter an opinion different from what we think we have understood, we feel that the other person is the one who is wrong. Ease of understanding sometimes robs us of the chance to doubt ourselves and think, 'Maybe I am seeing only part of it.'\n\nFurthermore, the experience of not understanding right away has value in itself. Time spent rereading a difficult text many times, or thinking this way and that about a problem with no answer, may seem wasteful in terms of efficiency. But isn't it through such time that we acquire the ability to see things from many sides?\n\nOf course, it is important for those who explain to try to be easy to understand. I do not mean that unhelpful explanations that just line up technical terms are good. What I want to say is that receivers need to be aware that 'an easy explanation is only part of the whole'. I think what our times demand is precisely the attitude of using an easy explanation as an entrance and trying to look at the complexity lying beyond it.",
+      "vocab": [
+        {
+          "word": "要点",
+          "reading": "ようてん",
+          "meaning": "main point, gist"
+        },
+        {
+          "word": "危うさ",
+          "reading": "あやうさ",
+          "meaning": "danger, riskiness"
+        },
+        {
+          "word": "良し悪し",
+          "reading": "よしあし",
+          "meaning": "good and bad, merits"
+        },
+        {
+          "word": "こぼれ落ちる",
+          "reading": "こぼれおちる",
+          "meaning": "to spill out, fall through the cracks"
+        },
+        {
+          "word": "切り捨てる",
+          "reading": "きりすてる",
+          "meaning": "to cut away, discard"
+        },
+        {
+          "word": "受け手",
+          "reading": "うけて",
+          "meaning": "receiver, recipient"
+        },
+        {
+          "word": "奪う",
+          "reading": "うばう",
+          "meaning": "to rob, take away"
+        },
+        {
+          "word": "多面的",
+          "reading": "ためんてき",
+          "meaning": "many-sided, multifaceted"
+        },
+        {
+          "word": "専門用語",
+          "reading": "せんもんようご",
+          "meaning": "technical term"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]によると、「わかりやすい説明[せつめい]」とはどのようなものか。",
+          "choices": [
+            "専門用語を使わずに、すべてを説明したもの",
+            "誰の立場から見ても、同じ評価になるもの",
+            "忙しい人だけのために作られたもの",
+            "多くの場合、何かを切り捨てて作られたもの"
+          ],
+          "answer": 3,
+          "explanation": "Paragraph 3 ends: 'An easy-to-understand explanation is, in many cases, an explanation from which something has been cut away.' Choice 1 is the opposite (it does NOT explain everything); choice 2 contradicts the policy example."
+        },
+        {
+          "question": "「疑[うたが]う機会[きかい]を奪[うば]う」とあるが、どういうことか。",
+          "choices": [
+            "わかりやすい説明を聞くと、全体を理解したと思い込み、自分の理解を疑わなくなる。",
+            "わかりやすい説明は間違いが多いので、聞き手は説明する人を疑うようになる。",
+            "わかりやすい説明を聞くと、違う意見を持つ人のことを疑わなくなる。",
+            "わかりやすい説明ばかり聞いていると、難しい文章を読む時間がなくなる。"
+          ],
+          "answer": 0,
+          "explanation": "In paragraph 4, we feel we have understood the whole, so we stop doubting that 'maybe I'm only seeing part of it'. It is our OWN understanding we stop doubting. Choice 3 reverses this: we actually think the person with a different opinion is wrong."
+        },
+        {
+          "question": "この文章[ぶんしょう]で筆者[ひっしゃ]が最[もっと]も言[い]いたいことは何[なに]か。",
+          "choices": [
+            "説明する側は、わかりやすさよりも正確さを優先すべきだ。",
+            "受け手は、わかりやすい説明が全体の一部にすぎないと意識すべきだ。",
+            "難しい文章を読む時間を、毎日必ず作るべきだ。",
+            "複雑な問題は、一言でまとめられるように整理すべきだ。"
+          ],
+          "answer": 1,
+          "explanation": "The author states it directly: 'What I want to say is that receivers need to be aware that an easy explanation is only part of the whole.' Choice 1 targets the explainer, but the author says explainers should still aim for clarity. Choice 4 is the opposite of the author's view."
+        }
+      ]
+    },
+    {
+      "id": "n2-r14",
+      "title": "市民[しみん]教養[きょうよう]講座[こうざ]のお知[し]らせ",
+      "kind": "notice",
+      "text": "さくら市　市民教養講座　受講生募集のお知らせ\n\nさくら市では、市民の皆様の学びを支援するため、下記の講座を開講します。\n\n【講座一覧】\n① はじめての家庭菜園　全4回（土曜 10:00〜12:00）定員20名　受講料2,000円（材料費込み）\n② 中国語入門　全8回（水曜 19:00〜20:30）定員15名　受講料4,000円（テキスト代別）\n③ スマートフォン活用講座　全3回（火曜 14:00〜15:30）定員12名　受講料無料　※65歳以上の方が対象\n④ 地域の歴史を歩く　全5回（日曜 9:00〜12:00）定員25名　受講料1,500円　※第3回は屋外での見学（雨天の場合は翌週に延期）\n\n【申込資格】\n市内に在住・在勤・在学の方（③は市内在住の方のみ）\n\n【申込方法】\n5月10日（金）までに、市のホームページの申込フォーム、または往復はがきでお申し込みください。往復はがきには、希望講座名（1枚につき1講座）、氏名、住所、電話番号、年齢を記入してください。電話での申込はお受けしていません。\n定員を超えた場合は抽選となります。結果は5月20日ごろまでにお知らせします。\n\n【受講料について】\n初回の講座の際に、会場でお支払いください。一度納めた受講料はお返しできません。\n\n問い合わせ：さくら市生涯学習課　電話012-345-6789（平日9:00〜17:00）",
+      "translation": "Sakura City Citizens' Culture Courses: Call for Participants\n\nTo support citizens' learning, Sakura City will open the following courses.\n\n[Course list]\n1. Home vegetable gardening for beginners: 4 sessions (Saturdays 10:00-12:00), capacity 20, fee 2,000 yen (materials included)\n2. Introduction to Chinese: 8 sessions (Wednesdays 19:00-20:30), capacity 15, fee 4,000 yen (textbook not included)\n3. Making the most of your smartphone: 3 sessions (Tuesdays 14:00-15:30), capacity 12, free. For people aged 65 or over\n4. Walking through local history: 5 sessions (Sundays 9:00-12:00), capacity 25, fee 1,500 yen. Session 3 is an outdoor tour (postponed to the following week if it rains)\n\n[Eligibility]\nPeople who live, work or study in the city (course 3: city residents only)\n\n[How to apply]\nApply by Friday 10 May via the application form on the city website or by return-paid postcard. On the postcard, write the name of the course you want (one course per postcard), your name, address, phone number and age. Applications by phone are not accepted.\nIf a course is oversubscribed, participants will be chosen by lottery. Results will be sent by around 20 May.\n\n[Fees]\nPlease pay at the venue at the first session. Fees cannot be refunded once paid.\n\nInquiries: Sakura City Lifelong Learning Division, tel. 012-345-6789 (weekdays 9:00-17:00)",
+      "vocab": [
+        {
+          "word": "受講",
+          "reading": "じゅこう",
+          "meaning": "attending a course"
+        },
+        {
+          "word": "定員",
+          "reading": "ていいん",
+          "meaning": "capacity, quota"
+        },
+        {
+          "word": "在住",
+          "reading": "ざいじゅう",
+          "meaning": "residing"
+        },
+        {
+          "word": "在勤",
+          "reading": "ざいきん",
+          "meaning": "working (at a place)"
+        },
+        {
+          "word": "往復はがき",
+          "reading": "おうふくはがき",
+          "meaning": "return-paid postcard"
+        },
+        {
+          "word": "抽選",
+          "reading": "ちゅうせん",
+          "meaning": "lottery, drawing"
+        },
+        {
+          "word": "延期",
+          "reading": "えんき",
+          "meaning": "postponement"
+        },
+        {
+          "word": "納める",
+          "reading": "おさめる",
+          "meaning": "to pay (a fee)"
+        }
+      ],
+      "questions": [
+        {
+          "question": "隣[となり]の市[し]に住[す]み、さくら市[し]の会社[かいしゃ]に勤[つと]めているリンさん（40歳[さい]）は、平日[へいじつ]の仕事[しごと]の後[あと]に受[う]けられる講座[こうざ]を申[もう]し込[こ]みたい。リンさんが申[もう]し込[こ]める講座[こうざ]はどれか。",
+          "choices": [
+            "②だけ",
+            "②と③",
+            "③だけ",
+            "申し込める講座はない"
+          ],
+          "answer": 0,
+          "explanation": "Lin works in the city, so he is eligible for courses 1, 2 and 4. Only course 2 (Wednesday 19:00) is on a weekday after work. Course 3 is a weekday afternoon, is for people 65 and over, and is open only to city residents."
+        },
+        {
+          "question": "申[もう]し込[こ]みについて、正[ただ]しいものはどれか。",
+          "choices": [
+            "電話でも申し込むことができる。",
+            "往復はがき1枚で、2つの講座に申し込むことができる。",
+            "受講料は、申し込むときにホームページで支払う。",
+            "往復はがきで申し込む場合は、年齢も書かなければならない。"
+          ],
+          "answer": 3,
+          "explanation": "The postcard must include course name, name, address, phone number and age. Phone applications are not accepted (1), it is one course per postcard (2), and fees are paid at the venue at the first session (3)."
+        }
+      ]
+    },
+    {
+      "id": "n2-r15",
+      "title": "資格[しかく]取得[しゅとく]支援[しえん]制度[せいど]のご案内[あんない]",
+      "kind": "notice",
+      "text": "資格取得支援制度のご案内（社内向け）\n\n社員の皆さんの能力向上を支援するため、資格取得にかかる費用を会社が補助します。\n\n【対象者】\n正社員および契約社員で、申請時点で勤続1年以上の方（試用期間中の方は対象外）\n\n【対象となる資格と補助内容】\nAランク（例：中小企業診断士、社会保険労務士）：受験料全額＋合格祝い金50,000円\nBランク（例：日商簿記2級、TOEIC 730点以上）：受験料全額＋合格祝い金10,000円\nCランク（例：日商簿記3級、ITパスポート）：受験料全額（祝い金なし）\n※対象資格の一覧は、社内ポータルサイトでご確認ください。\n※受験料の全額補助は、合格した場合に限ります。不合格の場合は、同じ資格について年1回まで受験料の半額を補助します。\n\n【申請方法】\n合格発表日から3か月以内に、申請書、合格証明書のコピー、受験料の領収書を人事部に提出してください。期限を過ぎた申請は受け付けられません。\n\n【その他】\n・業務時間内に受験する場合は、事前に上司の許可を得てください。\n・講座の受講料や参考書代は、補助の対象外です。\n\n問い合わせ：人事部　内線2214",
+      "translation": "Guide to the Qualification Support System (for employees)\n\nTo support employees in improving their skills, the company will subsidize the costs of obtaining qualifications.\n\n[Eligible employees]\nPermanent and contract employees who have worked for the company for at least one year at the time of application (employees on probation are not eligible)\n\n[Eligible qualifications and support]\nRank A (e.g. SME management consultant, labour and social security attorney): full exam fee + 50,000 yen congratulatory bonus for passing\nRank B (e.g. Nissho Bookkeeping Level 2, TOEIC 730 or above): full exam fee + 10,000 yen congratulatory bonus\nRank C (e.g. Nissho Bookkeeping Level 3, IT Passport): full exam fee (no bonus)\n* Check the list of eligible qualifications on the company portal site.\n* The full exam fee is covered only if you pass. If you fail, half of the exam fee is covered, up to once a year for the same qualification.\n\n[How to apply]\nWithin three months of the date results are announced, submit the application form, a copy of the certificate of passing and the receipt for the exam fee to the Human Resources Department. Late applications cannot be accepted.\n\n[Other]\n- If you take an exam during working hours, get your supervisor's permission in advance.\n- Course fees and the cost of study books are not covered.\n\nInquiries: Human Resources Department, ext. 2214",
+      "vocab": [
+        {
+          "word": "取得",
+          "reading": "しゅとく",
+          "meaning": "acquisition, obtaining"
+        },
+        {
+          "word": "補助",
+          "reading": "ほじょ",
+          "meaning": "subsidy, assistance"
+        },
+        {
+          "word": "勤続",
+          "reading": "きんぞく",
+          "meaning": "continuous service"
+        },
+        {
+          "word": "試用期間",
+          "reading": "しようきかん",
+          "meaning": "probation period"
+        },
+        {
+          "word": "受験料",
+          "reading": "じゅけんりょう",
+          "meaning": "exam fee"
+        },
+        {
+          "word": "祝い金",
+          "reading": "いわいきん",
+          "meaning": "congratulatory money"
+        },
+        {
+          "word": "領収書",
+          "reading": "りょうしゅうしょ",
+          "meaning": "receipt"
+        },
+        {
+          "word": "対象外",
+          "reading": "たいしょうがい",
+          "meaning": "not covered, ineligible"
+        }
+      ],
+      "questions": [
+        {
+          "question": "入社[にゅうしゃ]2年目[ねんめ]の正社員[せいしゃいん]の佐藤[さとう]さんは、日商[にっしょう]簿記[ぼき]2級[きゅう]に合格[ごうかく]した。受験料[じゅけんりょう]は8,000円[えん]だった。期限内[きげんない]に申請[しんせい]した場合[ばあい]、佐藤[さとう]さんが受[う]け取[と]れる金額[きんがく]はいくらか。",
+          "choices": [
+            "4,000円",
+            "8,000円",
+            "10,000円",
+            "18,000円"
+          ],
+          "answer": 3,
+          "explanation": "Sato has over a year of service, so he is eligible. Bookkeeping Level 2 is Rank B: full exam fee (8,000 yen) plus a 10,000 yen bonus, 18,000 yen in total. 4,000 yen would be the half-fee support for failing."
+        },
+        {
+          "question": "この制度[せいど]について、正[ただ]しいものはどれか。",
+          "choices": [
+            "試用期間中の社員も、合格すれば補助を受けられる。",
+            "不合格だった場合でも、受験料の一部が補助されることがある。",
+            "資格の勉強のための参考書代も補助される。",
+            "申請は、受験した日から3か月以内に行わなければならない。"
+          ],
+          "answer": 1,
+          "explanation": "If you fail, half of the exam fee is covered up to once a year. Probationary employees are excluded (1), study books are not covered (3), and the deadline counts from the results announcement date, not the exam date (4)."
+        }
+      ]
+    }
+  ]
+}

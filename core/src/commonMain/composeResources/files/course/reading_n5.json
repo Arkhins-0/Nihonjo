@@ -1,0 +1,642 @@
+{
+  "level": "N5",
+  "passages": [
+    {
+      "id": "n5-r01",
+      "title": "わたしの朝[あさ]",
+      "kind": "short",
+      "text": "わたしは毎朝[まいあさ]六時半に起[お]きます。顔[かお]を洗[あら]って、パンを食べます。コーヒーは飲みません。牛乳[ぎゅうにゅう]を飲みます。\n\n七時半に家[いえ]を出て、駅まで歩[ある]きます。それから、電車で学校へ行きます。でも、雨の日は、駅までバスで行きます。",
+      "translation": "I get up at six-thirty every morning. I wash my face and eat bread. I don't drink coffee. I drink milk.\n\nI leave home at seven-thirty and walk to the station. Then I go to school by train. But on rainy days, I go to the station by bus.",
+      "vocab": [
+        {
+          "word": "毎朝",
+          "reading": "まいあさ",
+          "meaning": "every morning"
+        },
+        {
+          "word": "起きる",
+          "reading": "おきる",
+          "meaning": "to get up, to wake up"
+        },
+        {
+          "word": "顔",
+          "reading": "かお",
+          "meaning": "face"
+        },
+        {
+          "word": "洗う",
+          "reading": "あらう",
+          "meaning": "to wash"
+        },
+        {
+          "word": "牛乳",
+          "reading": "ぎゅうにゅう",
+          "meaning": "milk"
+        },
+        {
+          "word": "歩く",
+          "reading": "あるく",
+          "meaning": "to walk"
+        }
+      ],
+      "questions": [
+        {
+          "question": "「わたし」は、雨の日、どうやって駅まで行きますか。",
+          "choices": [
+            "あるいて 行きます",
+            "でんしゃで 行きます",
+            "バスで 行きます",
+            "じてんしゃで 行きます"
+          ],
+          "answer": 2,
+          "explanation": "The last sentence says 雨の日は、駅までバスで行きます (on rainy days I go to the station by bus). Walking is what the writer does on normal days, and the train is used from the station to school, not to get to the station."
+        }
+      ]
+    },
+    {
+      "id": "n5-r02",
+      "title": "お母[かあ]さんのメモ",
+      "kind": "short",
+      "text": "ゆうこへ\n\nお母[かあ]さんは今日[きょう]、友だちと会[あ]いますから、帰[かえ]りは九時ごろになります。晩[ばん]ごはんは冷蔵庫[れいぞうこ]の中にあります。電子[でんし]レンジで温[あたた]めて食べてください。\n\nそれから、午後から雨ですから、外のせんたくものを中に入れてください。\n\n母より",
+      "translation": "To Yuko,\n\nI'm meeting a friend today, so I'll be back around nine. Your dinner is in the fridge. Please heat it in the microwave and eat it.\n\nAlso, it's going to rain from the afternoon, so please bring the laundry outside in.\n\nFrom Mom",
+      "vocab": [
+        {
+          "word": "帰り",
+          "reading": "かえり",
+          "meaning": "return, coming home"
+        },
+        {
+          "word": "晩ごはん",
+          "reading": "ばんごはん",
+          "meaning": "dinner"
+        },
+        {
+          "word": "冷蔵庫",
+          "reading": "れいぞうこ",
+          "meaning": "refrigerator"
+        },
+        {
+          "word": "電子レンジ",
+          "reading": "でんしレンジ",
+          "meaning": "microwave oven"
+        },
+        {
+          "word": "温める",
+          "reading": "あたためる",
+          "meaning": "to warm up, to heat"
+        },
+        {
+          "word": "せんたくもの",
+          "reading": "せんたくもの",
+          "meaning": "laundry"
+        }
+      ],
+      "questions": [
+        {
+          "question": "ゆうこさんは、何をしなければなりませんか。",
+          "choices": [
+            "晩ごはんを 作ります",
+            "九時に 母と 会います",
+            "れいぞうこに ごはんを 入れます",
+            "せんたくものを 中に 入れます"
+          ],
+          "answer": 3,
+          "explanation": "The memo asks 外のせんたくものを中に入れてください (please bring the laundry inside). Dinner is already made and in the fridge, so Yuko does not have to cook it or put it there; nine o'clock is only when her mother will come home."
+        }
+      ]
+    },
+    {
+      "id": "n5-r03",
+      "title": "さくらプール",
+      "kind": "notice",
+      "text": "さくらプール\n\n・あいている日：火曜日[かようび]から日曜日[にちようび]まで（月曜日[げつようび]は休み）\n・時間：午前九時から午後五時まで\n　土曜日[どようび]と日曜日は、午後六時まで あいています。\n・お金：大人[おとな] 400円、子ども（十二さいまで）200円\n\nプールの中で、食べたり飲んだりしないでください。",
+      "translation": "Sakura Pool\n\n- Open: Tuesday to Sunday (closed on Mondays)\n- Hours: 9 a.m. to 5 p.m.\n  On Saturdays and Sundays we are open until 6 p.m.\n- Price: adults 400 yen, children (up to 12 years old) 200 yen\n\nPlease do not eat or drink inside the pool.",
+      "vocab": [
+        {
+          "word": "あく",
+          "reading": "あく",
+          "meaning": "to be open"
+        },
+        {
+          "word": "休み",
+          "reading": "やすみ",
+          "meaning": "closed day, holiday"
+        },
+        {
+          "word": "大人",
+          "reading": "おとな",
+          "meaning": "adult"
+        },
+        {
+          "word": "子ども",
+          "reading": "こども",
+          "meaning": "child"
+        },
+        {
+          "word": "〜さい",
+          "reading": "さい",
+          "meaning": "~ years old"
+        }
+      ],
+      "questions": [
+        {
+          "question": "お父さんと十さいの子どもが、日曜日[にちようび]にプールへ行きます。二人で いくら はらいますか。",
+          "choices": [
+            "400円",
+            "600円",
+            "800円",
+            "200円"
+          ],
+          "answer": 1,
+          "explanation": "An adult pays 400 yen and a child up to 12 pays 200 yen, so 400 + 200 = 600 yen. 800 yen would be two adults; the price does not change on Sundays."
+        },
+        {
+          "question": "プールに 行くことが できないのは いつですか。",
+          "choices": [
+            "月曜日の 午前十時",
+            "火曜日の 午後四時",
+            "土曜日の 午後五時半",
+            "日曜日の 午前九時"
+          ],
+          "answer": 0,
+          "explanation": "The pool is closed on Mondays (月曜日は休み). Saturday at 5:30 p.m. is fine because on weekends it is open until 6 p.m."
+        }
+      ]
+    },
+    {
+      "id": "n5-r04",
+      "title": "きのうの日曜日[にちようび]",
+      "kind": "short",
+      "text": "きのうは日曜日[にちようび]でした。午前中は、へやのそうじをしました。午後は、友だちと新しいきっさてんへ行きました。その店のケーキは、とてもおいしかったです。でも、コーヒーは少し高かったです。夜は、家[いえ]で本を読みました。",
+      "translation": "Yesterday was Sunday. In the morning I cleaned my room. In the afternoon I went to a new coffee shop with a friend. The cake at that shop was very good. But the coffee was a little expensive. In the evening I read a book at home.",
+      "vocab": [
+        {
+          "word": "午前中",
+          "reading": "ごぜんちゅう",
+          "meaning": "during the morning"
+        },
+        {
+          "word": "そうじ",
+          "reading": "そうじ",
+          "meaning": "cleaning"
+        },
+        {
+          "word": "きっさてん",
+          "reading": "きっさてん",
+          "meaning": "coffee shop, café"
+        },
+        {
+          "word": "ケーキ",
+          "reading": "ケーキ",
+          "meaning": "cake"
+        }
+      ],
+      "questions": [
+        {
+          "question": "「わたし」は、きのうの午後、何をしましたか。",
+          "choices": [
+            "友だちと きっさてんへ 行きました",
+            "へやを そうじしました",
+            "家で 本を 読みました",
+            "一人で ケーキを 作りました"
+          ],
+          "answer": 0,
+          "explanation": "午後は、友だちと新しいきっさてんへ行きました. Cleaning was in the morning (午前中) and reading was at night (夜)."
+        }
+      ]
+    },
+    {
+      "id": "n5-r05",
+      "title": "友だちからのメール",
+      "kind": "short",
+      "text": "マリアさん\n\nあしたの映画[えいが]ですが、時間をかえてもいいですか。わたしは午前中にアルバイトがありますから、一時の映画は見ることができません。四時の映画はどうですか。三時半に駅の前で会[あ]いましょう。映画のあとで、いっしょに晩[ばん]ごはんを食べませんか。\n\nけい",
+      "translation": "Maria,\n\nAbout tomorrow's movie, is it OK if we change the time? I have my part-time job in the morning, so I can't see the one o'clock movie. How about the four o'clock movie? Let's meet in front of the station at three-thirty. Shall we have dinner together after the movie?\n\nKei",
+      "vocab": [
+        {
+          "word": "映画",
+          "reading": "えいが",
+          "meaning": "movie"
+        },
+        {
+          "word": "かえる",
+          "reading": "かえる",
+          "meaning": "to change"
+        },
+        {
+          "word": "アルバイト",
+          "reading": "アルバイト",
+          "meaning": "part-time job"
+        },
+        {
+          "word": "会う",
+          "reading": "あう",
+          "meaning": "to meet"
+        }
+      ],
+      "questions": [
+        {
+          "question": "けいさんとマリアさんは、あした 何時に 会[あ]いますか。",
+          "choices": [
+            "一時",
+            "四時",
+            "三時半",
+            "午前中"
+          ],
+          "answer": 2,
+          "explanation": "Kei writes 三時半に駅の前で会いましょう (let's meet at 3:30 in front of the station). Four o'clock is the start of the movie, and one o'clock is the movie Kei cannot go to."
+        }
+      ]
+    },
+    {
+      "id": "n5-r06",
+      "title": "はじめての雪[ゆき]",
+      "kind": "medium",
+      "text": "わたしはタイから来たリンです。去年[きょねん]の四月に日本へ来ました。タイはとても暑[あつ]い国ですから、わたしは雪[ゆき]を見たことがありませんでした。\n\n一月に、学校の友だちと、山の上の小さい町[まち]へ行きました。そこで、はじめて雪を見ました。とてもきれいでした。友だちと、雪で大きい人形[にんぎょう]を作[つく]りました。でも、手と足がとてもつめたくなりました。\n\n夜[よる]は、ホテルで温[あたた]かいスープを飲みました。おいしかったです。来年も、みんなでまた行きたいです。",
+      "translation": "I'm Lin, from Thailand. I came to Japan last April. Thailand is a very hot country, so I had never seen snow.\n\nIn January I went with friends from school to a small town up in the mountains. There I saw snow for the first time. It was very beautiful. My friends and I made a big doll out of snow. But my hands and feet got very cold.\n\nIn the evening we had warm soup at the hotel. It was delicious. I want to go there again with everyone next year.",
+      "vocab": [
+        {
+          "word": "去年",
+          "reading": "きょねん",
+          "meaning": "last year"
+        },
+        {
+          "word": "暑い",
+          "reading": "あつい",
+          "meaning": "hot (weather)"
+        },
+        {
+          "word": "雪",
+          "reading": "ゆき",
+          "meaning": "snow"
+        },
+        {
+          "word": "町",
+          "reading": "まち",
+          "meaning": "town"
+        },
+        {
+          "word": "人形",
+          "reading": "にんぎょう",
+          "meaning": "doll"
+        },
+        {
+          "word": "つめたい",
+          "reading": "つめたい",
+          "meaning": "cold (to the touch)"
+        },
+        {
+          "word": "温かい",
+          "reading": "あたたかい",
+          "meaning": "warm"
+        }
+      ],
+      "questions": [
+        {
+          "question": "リンさんは、どうして雪[ゆき]を見たことがありませんでしたか。",
+          "choices": [
+            "日本へ 来たのが 四月だったから",
+            "タイは とても あつい 国だから",
+            "山の 上の 町へ 行かなかったから",
+            "雪が すきでは なかったから"
+          ],
+          "answer": 1,
+          "explanation": "タイはとても暑い国ですから、雪を見たことがありませんでした. She did come to Japan in April, but that is not given as the reason."
+        },
+        {
+          "question": "リンさんは、山の上の町[まち]で 何をしましたか。",
+          "choices": [
+            "ホテルで つめたい スープを 飲みました",
+            "一人で 雪を 見に 行きました",
+            "友だちと 雪で 人形を 作りました",
+            "友だちに 手と 足を 見せました"
+          ],
+          "answer": 2,
+          "explanation": "友だちと、雪で大きい人形を作りました. The soup was warm (温かい), not cold, and she went with school friends, not alone."
+        }
+      ]
+    },
+    {
+      "id": "n5-r07",
+      "title": "先生からのお知[し]らせ",
+      "kind": "short",
+      "text": "みなさんへ\n\nあしたのテストは、九時から十一時までです。時間におくれないでください。いつもの教室[きょうしつ]ではありません。二階[にかい]の大きいへやでします。えんぴつとけしゴムを持[も]ってきてください。じしょは使[つか]ってはいけません。\n\n山田",
+      "translation": "To everyone,\n\nTomorrow's test is from nine to eleven. Please don't be late. It won't be in our usual classroom. It will be in the big room on the second floor. Please bring a pencil and an eraser. You may not use a dictionary.\n\nYamada",
+      "vocab": [
+        {
+          "word": "教室",
+          "reading": "きょうしつ",
+          "meaning": "classroom"
+        },
+        {
+          "word": "二階",
+          "reading": "にかい",
+          "meaning": "second floor"
+        },
+        {
+          "word": "えんぴつ",
+          "reading": "えんぴつ",
+          "meaning": "pencil"
+        },
+        {
+          "word": "けしゴム",
+          "reading": "けしゴム",
+          "meaning": "eraser"
+        },
+        {
+          "word": "じしょ",
+          "reading": "じしょ",
+          "meaning": "dictionary"
+        },
+        {
+          "word": "使う",
+          "reading": "つかう",
+          "meaning": "to use"
+        }
+      ],
+      "questions": [
+        {
+          "question": "学生は、あした 何を 持[も]っていきますか。",
+          "choices": [
+            "えんぴつと けしゴム",
+            "えんぴつと じしょ",
+            "けしゴムと じしょ",
+            "えんぴつと けしゴムと じしょ"
+          ],
+          "answer": 0,
+          "explanation": "えんぴつとけしゴムを持ってきてください. The dictionary may not be used (じしょは使ってはいけません), so students should not bring it for the test."
+        }
+      ]
+    },
+    {
+      "id": "n5-r08",
+      "title": "レストラン あおばの ランチ",
+      "kind": "notice",
+      "text": "レストラン あおば　ランチメニュー\n\nAランチ（カレーライス・サラダ）　700円\nBランチ（魚・ごはん・みそしる）　850円\nCランチ（ハンバーグ・パン・スープ）　900円\n\n・ランチは、午前十一時から午後二時までです。\n・ランチといっしょに飲むと、コーヒーとこうちゃは100円です。\n・水曜日[すいようび]は休みです。",
+      "translation": "Restaurant Aoba - Lunch Menu\n\nLunch A (curry and rice, salad) 700 yen\nLunch B (fish, rice, miso soup) 850 yen\nLunch C (hamburger steak, bread, soup) 900 yen\n\n- Lunch is served from 11 a.m. to 2 p.m.\n- Coffee or tea is 100 yen when you have it with a lunch.\n- Closed on Wednesdays.",
+      "vocab": [
+        {
+          "word": "ランチ",
+          "reading": "ランチ",
+          "meaning": "lunch (set)"
+        },
+        {
+          "word": "魚",
+          "reading": "さかな",
+          "meaning": "fish"
+        },
+        {
+          "word": "みそしる",
+          "reading": "みそしる",
+          "meaning": "miso soup"
+        },
+        {
+          "word": "こうちゃ",
+          "reading": "こうちゃ",
+          "meaning": "black tea"
+        },
+        {
+          "word": "いっしょに",
+          "reading": "いっしょに",
+          "meaning": "together (with)"
+        }
+      ],
+      "questions": [
+        {
+          "question": "アンさんは魚が好[す]きです。魚のランチを食べて、コーヒーも飲みます。いくら はらいますか。",
+          "choices": [
+            "750円",
+            "850円",
+            "950円",
+            "1000円"
+          ],
+          "answer": 2,
+          "explanation": "The fish lunch is Lunch B, 850 yen. Coffee with a lunch is 100 yen, so 850 + 100 = 950 yen. 850 yen forgets the coffee."
+        }
+      ]
+    },
+    {
+      "id": "n5-r09",
+      "title": "くつを買いました",
+      "kind": "short",
+      "text": "きのう、デパートへくつを買いに行きました。黒[くろ]いくつと白いくつがありました。黒いくつは八千円で、白いくつは五千円でした。\n\nわたしは白いくつがほしかったですが、わたしの足には少し小さかったです。それで、黒いくつを買いました。",
+      "translation": "Yesterday I went to a department store to buy shoes. There were black shoes and white shoes. The black shoes were 8,000 yen and the white shoes were 5,000 yen.\n\nI wanted the white shoes, but they were a little small for my feet. So I bought the black shoes.",
+      "vocab": [
+        {
+          "word": "デパート",
+          "reading": "デパート",
+          "meaning": "department store"
+        },
+        {
+          "word": "くつ",
+          "reading": "くつ",
+          "meaning": "shoes"
+        },
+        {
+          "word": "黒い",
+          "reading": "くろい",
+          "meaning": "black"
+        },
+        {
+          "word": "ほしい",
+          "reading": "ほしい",
+          "meaning": "to want (a thing)"
+        },
+        {
+          "word": "それで",
+          "reading": "それで",
+          "meaning": "so, therefore"
+        }
+      ],
+      "questions": [
+        {
+          "question": "「わたし」は、どうして黒[くろ]いくつを買いましたか。",
+          "choices": [
+            "白い くつより 安かったから",
+            "黒い くつが ほしかったから",
+            "白い くつが なかったから",
+            "白い くつは 足に 小さかったから"
+          ],
+          "answer": 3,
+          "explanation": "The writer wanted the white shoes, but they were a little small (少し小さかったです), so they bought the black ones (それで). The black shoes were more expensive, not cheaper, and the writer actually wanted the white pair."
+        }
+      ]
+    },
+    {
+      "id": "n5-r10",
+      "title": "わたしのしゅみ",
+      "kind": "short",
+      "text": "わたしのしゅみは、写真[しゃしん]をとることです。休みの日は、カメラを持[も]って公園[こうえん]へ行きます。そして、花や鳥[とり]の写真をたくさんとります。\n\n先週は、川の近[ちか]くで白い鳥の写真をとりました。とてもいい写真でしたから、大きくして、へやのかべにはりました。",
+      "translation": "My hobby is taking photos. On my days off I take my camera to the park. Then I take lots of pictures of flowers and birds.\n\nLast week I took a picture of a white bird near the river. It was a very good photo, so I made it bigger and put it up on the wall of my room.",
+      "vocab": [
+        {
+          "word": "しゅみ",
+          "reading": "しゅみ",
+          "meaning": "hobby"
+        },
+        {
+          "word": "写真",
+          "reading": "しゃしん",
+          "meaning": "photograph"
+        },
+        {
+          "word": "とる",
+          "reading": "とる",
+          "meaning": "to take (a photo)"
+        },
+        {
+          "word": "公園",
+          "reading": "こうえん",
+          "meaning": "park"
+        },
+        {
+          "word": "鳥",
+          "reading": "とり",
+          "meaning": "bird"
+        },
+        {
+          "word": "かべ",
+          "reading": "かべ",
+          "meaning": "wall"
+        },
+        {
+          "word": "はる",
+          "reading": "はる",
+          "meaning": "to stick, to put up"
+        }
+      ],
+      "questions": [
+        {
+          "question": "「わたし」は、先週 どこで 写真[しゃしん]をとりましたか。",
+          "choices": [
+            "川の ちかく",
+            "こうえん",
+            "じぶんの へや",
+            "山の 上"
+          ],
+          "answer": 0,
+          "explanation": "先週は、川の近くで白い鳥の写真をとりました. The park is where the writer usually goes, and the room is where the photo was put up, not where it was taken."
+        }
+      ]
+    },
+    {
+      "id": "n5-r11",
+      "title": "日本語のクラス",
+      "kind": "medium",
+      "text": "わたしは毎週[まいしゅう]、火曜日[かようび]と木曜日[もくようび]の夜[よる]、日本語のクラスに行きます。クラスには学生が八人います。アメリカ人、中国人、ベトナム人など、いろいろな国の人がいます。\n\n先生は田中[たなか]先生です。田中先生は、とてもやさしいです。でも、しゅくだいがたくさんあります。わたしは毎日、会社[かいしゃ]から帰[かえ]ってから、一時間ぐらい しゅくだいをします。\n\nクラスのあとで、ときどき、みんなで駅の前の店へ行って、ごはんを食べます。そのときも、日本語で話します。とても楽[たの]しいです。",
+      "translation": "Every week, on Tuesday and Thursday evenings, I go to a Japanese class. There are eight students in the class. There are people from many countries: Americans, Chinese, Vietnamese and so on.\n\nThe teacher is Ms. Tanaka. Ms. Tanaka is very kind. But there is a lot of homework. Every day, after I get home from work, I do about an hour of homework.\n\nAfter class we sometimes all go to a restaurant in front of the station and eat. We speak Japanese then, too. It's a lot of fun.",
+      "vocab": [
+        {
+          "word": "毎週",
+          "reading": "まいしゅう",
+          "meaning": "every week"
+        },
+        {
+          "word": "いろいろな",
+          "reading": "いろいろな",
+          "meaning": "various"
+        },
+        {
+          "word": "やさしい",
+          "reading": "やさしい",
+          "meaning": "kind, gentle"
+        },
+        {
+          "word": "しゅくだい",
+          "reading": "しゅくだい",
+          "meaning": "homework"
+        },
+        {
+          "word": "会社",
+          "reading": "かいしゃ",
+          "meaning": "company, office"
+        },
+        {
+          "word": "ときどき",
+          "reading": "ときどき",
+          "meaning": "sometimes"
+        },
+        {
+          "word": "楽しい",
+          "reading": "たのしい",
+          "meaning": "fun, enjoyable"
+        }
+      ],
+      "questions": [
+        {
+          "question": "クラスについて、ただしいものは どれですか。",
+          "choices": [
+            "クラスは 毎日 あります",
+            "学生は みんな アメリカ人です",
+            "しゅくだいは あまり ありません",
+            "いろいろな 国の 学生が います"
+          ],
+          "answer": 3,
+          "explanation": "The text says いろいろな国の人がいます. The class is only on Tuesdays and Thursdays, the students come from several countries, and there is a lot of homework (しゅくだいがたくさんあります)."
+        },
+        {
+          "question": "「わたし」は、いつ しゅくだいをしますか。",
+          "choices": [
+            "クラスの 前に、会社で します",
+            "会社から 帰った あとで します",
+            "クラスの あとで、店で します",
+            "火曜日と 木曜日の 夜だけ します"
+          ],
+          "answer": 1,
+          "explanation": "毎日、会社から帰ってから、一時間ぐらいしゅくだいをします. Going to the restaurant after class is for eating and talking, and the homework is done every day, not only on class days."
+        }
+      ]
+    },
+    {
+      "id": "n5-r12",
+      "title": "図書館[としょかん]からのお知[し]らせ",
+      "kind": "notice",
+      "text": "みどり図書館[としょかん]からのお知[し]らせ\n\n五月三日（水）から五月五日（金）まで、図書館は休みです。\n\nこの三日間に本をかえすときは、図書館の外にある白いはこに入れてください。でも、CDとDVDは、はこに入れないでください。五月六日からカウンターにかえしてください。\n\n五月六日（土）からは、いつもの時間（午前十時から午後六時まで）にあいています。",
+      "translation": "Notice from Midori Library\n\nThe library is closed from Wednesday, May 3 to Friday, May 5.\n\nIf you return books during these three days, please put them in the white box outside the library. However, please do not put CDs or DVDs in the box. Please return them at the counter from May 6.\n\nFrom Saturday, May 6, we are open at the usual hours (10 a.m. to 6 p.m.).",
+      "vocab": [
+        {
+          "word": "図書館",
+          "reading": "としょかん",
+          "meaning": "library"
+        },
+        {
+          "word": "お知らせ",
+          "reading": "おしらせ",
+          "meaning": "notice, announcement"
+        },
+        {
+          "word": "かえす",
+          "reading": "かえす",
+          "meaning": "to return (something)"
+        },
+        {
+          "word": "はこ",
+          "reading": "はこ",
+          "meaning": "box"
+        },
+        {
+          "word": "カウンター",
+          "reading": "カウンター",
+          "meaning": "counter, desk"
+        },
+        {
+          "word": "いつもの",
+          "reading": "いつもの",
+          "meaning": "usual"
+        }
+      ],
+      "questions": [
+        {
+          "question": "ジョンさんは、五月四日にDVDをかえしたいです。どうしますか。",
+          "choices": [
+            "五月四日に 白い はこに 入れます",
+            "五月四日に カウンターに かえします",
+            "五月六日に カウンターに かえします",
+            "五月六日に 白い はこに 入れます"
+          ],
+          "answer": 2,
+          "explanation": "The library is closed on May 4, and CDs and DVDs must not go in the box. They should be returned at the counter from May 6 (五月六日からカウンターにかえしてください)."
+        }
+      ]
+    }
+  ]
+}
