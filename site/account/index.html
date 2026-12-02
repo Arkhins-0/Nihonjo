@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account · Nihonjo</title>
+  <meta name="description" content="Sign in to your Nihonjo account, connect the app, or delete your account.">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/site.js" defer></script>
+  <script type="module" src="/assets/js/account.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nihonjo</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="/account/" aria-current="page">Account</a></li>
+        <li><a href="https://github.com/Arkhins-0/Nihonjo" rel="noopener">GitHub</a></li>
+        <li><a class="nav-cta" href="/downloads/">Download</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container auth-wrap">
+    <div class="auth-card" aria-live="polite">
+
+      <!-- Loading -->
+      <section id="view-loading">
+        <div class="spinner" role="status" aria-label="Loading"></div>
+      </section>
+
+      <!-- Sign-in isn't configured, or Firebase couldn't load -->
+      <section id="view-error" hidden>
+        <div class="auth-icon warn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5m0 3.5v.01M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        </div>
+        <h1>Sign-in unavailable</h1>
+        <p class="sub" id="error-text">Sign-in isn't available right now. Please try again later.</p>
+        <a class="btn btn-secondary btn-block" href="/">Back to home</a>
+      </section>
+
+      <!-- Signed out -->
+      <section id="view-signin" hidden>
+        <div class="auth-icon jp" aria-hidden="true">入</div>
+        <h1 id="signin-title">Sign in</h1>
+        <p class="sub" id="signin-sub">Sign in to your Nihonjo account.</p>
+
+        <p class="message info" id="signin-note" hidden></p>
+        <p class="message error" id="signin-error" role="alert" hidden></p>
+
+        <button class="btn btn-secondary btn-block" type="button" id="google-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.4-1.7 4.1-5.5 4.1-3.3 0-6-2.7-6-6.1s2.7-6.1 6-6.1c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.5 14.6 2.5 12 2.5 6.8 2.5 2.6 6.7 2.6 12s4.2 9.5 9.4 9.5c5.4 0 9-3.8 9-9.2 0-.6-.1-1.1-.2-1.6H12Z"/></svg>
+          Continue with Google
+        </button>
+
+        <div class="divider">or</div>
+
+        <form id="email-form" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" autocomplete="current-password" minlength="6" required>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="email-submit">Sign in</button>
+        </form>
+
+        <div class="auth-links">
+          <button class="link-btn" type="button" id="mode-toggle">Create an account</button>
+          <button class="link-btn" type="button" id="reset-btn">Forgot password?</button>
+        </div>
+      </section>
+
+      <!-- Signed in, opened directly -->
+      <section id="view-account" hidden>
+        <div class="auth-icon jp" aria-hidden="true">人</div>
+        <h1>Your account</h1>
+        <p class="sub">You're signed in on this browser.</p>
+        <div class="account-row" data-account></div>
+        <div class="stack">
+          <button class="btn btn-secondary btn-block" type="button" data-action="sign-out">Sign out</button>
+          <a class="btn btn-danger btn-block" href="/account/?delete=true">Delete account</a>
+        </div>
+      </section>
+
+      <!-- Opened from the app while already signed in on this browser -->
+      <section id="view-continue" hidden>
+        <div class="auth-icon jp" aria-hidden="true">続</div>
+        <h1>Connect the app</h1>
+        <p class="sub">Continue to sign the Nihonjo app in with this account.</p>
+        <div class="account-row" data-account></div>
+        <div class="stack">
+          <button class="btn btn-primary btn-block" type="button" id="continue-btn">Continue</button>
+          <button class="btn btn-secondary btn-block" type="button" data-action="switch">Use a different account</button>
+        </div>
+      </section>
+
+      <!-- Sending the sign-in to the app -->
+      <section id="view-handoff" hidden>
+        <div class="auth-icon" id="handoff-icon" aria-hidden="true"></div>
+        <h1 id="handoff-title">Connecting…</h1>
+        <p class="sub" id="handoff-text"></p>
+        <div class="stack">
+          <a class="btn btn-primary btn-block" id="open-app" href="#" hidden>Open Nihonjo</a>
+          <button class="btn btn-secondary btn-block" type="button" id="retry-btn" hidden>Try again</button>
+        </div>
+      </section>
+
+      <!-- Delete account -->
+      <section id="view-delete" hidden>
+        <div class="auth-icon warn jp" aria-hidden="true">消</div>
+        <h1>Delete account</h1>
+        <p class="sub">This permanently deletes your Nihonjo account. Study progress saved on your devices isn't affected. This can't be undone.</p>
+        <div class="account-row" data-account></div>
+        <p class="message error" id="delete-error" role="alert" hidden></p>
+        <div class="stack">
+          <button class="btn btn-danger btn-block" type="button" id="delete-btn">Delete my account</button>
+          <button class="btn btn-secondary btn-block" type="button" data-action="sign-out">Cancel and sign out</button>
+        </div>
+      </section>
+
+      <!-- Deleted -->
+      <section id="view-deleted" hidden>
+        <div class="auth-icon ok" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h1>Account deleted</h1>
+        <p class="sub">Your Nihonjo account has been deleted. If the app is still signed in, sign out from its Account screen.</p>
+        <a class="btn btn-secondary btn-block" href="/">Back to home</a>
+      </section>
+
+      <noscript>
+        <p class="message error">This page needs JavaScript to sign you in.</p>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nihonjo</a>
+          <p>Learn to write Japanese. Free, open source and offline.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="/downloads/">Downloads</a></li>
+          <li><a href="/account/">Account</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="https://github.com/Arkhins-0/Nihonjo" rel="noopener">GitHub</a></li>
+          <li><a href="https://t.me/arkhins" rel="noopener">Telegram</a></li>
+          <li><a href="https://www.instagram.com/arkhins/" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="footer-legal">
+        <p>© 2026 Arkhins. Nihonjo is free software under the <a href="https://github.com/Arkhins-0/Nihonjo/blob/main/LICENSE" rel="noopener">GPL-3.0</a>, based on <a href="https://github.com/syt0r/Kanji-Dojo" rel="noopener">Kanji Dojo</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // If the sign-in script can't load at all (blocked or offline), don't spin forever.
+    setTimeout(function () {
+      if (window.__nihonjoAccountReady) return;
+      document.getElementById("view-loading").hidden = true;
+      document.getElementById("error-text").textContent =
+        "The sign-in service couldn't be loaded. Check your connection or disable content blockers for this page, then reload.";
+      document.getElementById("view-error").hidden = false;
+    }, 12000);
+  </script>
+</body>
+</html>
