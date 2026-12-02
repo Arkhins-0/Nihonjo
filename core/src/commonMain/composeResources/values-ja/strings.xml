@@ -1,0 +1,109 @@
+<resources>
+
+    <string name="study_category_letter">文字</string>
+    <string name="study_category_vocab">単語</string>
+    <string name="practice_type_writing">書き取り</string>
+    <string name="practice_type_flashcard">フラッシュカード</string>
+    <string name="practice_type_reading_picker">読み取りピッカー</string>
+
+    <string name="srs_status_new">未習</string>
+    <string name="srs_status_due">復習</string>
+    <string name="srs_status_done">完了</string>
+
+    <string name="dialog_apply">適用</string>
+    <string name="dialog_cancel">キャンセル</string>
+
+    <string name="vocab_card_missing_meaning">[意味なし]</string>
+    <string name="error_unknown">不明なエラー</string>
+
+    <string name="update_snackbar_title">アプリが更新されました</string>
+    <string name="update_snackbar_action">変更点</string>
+
+    <string name="general_dashboard_header_streak_current">現在の連続記録</string>
+    <string name="general_dashboard_header_streak_longest">最長連続記録</string>
+    <string name="general_dashboard_header_reviews">今日の復習数</string>
+
+    <string name="general_dashboard_study_target_title">勉強目標</string>
+    <string name="general_dashboard_study_target_edit">編集</string>
+    <string name="general_dashboard_study_target_daily_limit">毎日の目標</string>
+    <string name="general_dashboard_study_target_empty">選択</string>
+    <string name="general_dashboard_study_target_no_decks">デッキなし。作成へ</string>
+    <string name="general_dashboard_study_target_nothing_left">今日はもう学習することがなし</string>
+
+    <string name="general_dashboard_social">ソーシャル</string>
+    <string name="general_dashboard_downloads">ダウンロード</string>
+    <string name="general_dashboard_tutorial">チュートリアル</string>
+
+    <string name="common_dashboard_deck_details">詳細</string>
+    <string name="common_dashboard_deck_edit">編集</string>
+
+    <string name="practice_new_cards_config_title">未習カードの順番</string>
+    <string name="practice_new_cards_config_subtitle">習カードが練習キューに入る位置</string>
+    <string name="practice_new_cards_config_first">最初</string>
+    <string name="practice_new_cards_config_last">最後</string>
+    <string name="practice_new_cards_config_mixed">ランダム</string>
+
+    <string name="vocab_card_title">カード</string>
+    <string name="vocab_card_kanji">漢字の読み方</string>
+    <string name="vocab_card_kana">かなの読み方</string>
+    <string name="vocab_card_meaning">意味</string>
+    <string name="vocab_card_dictionary_meaning">辞書の意味を使用</string>
+    <string name="vocab_card_action_save">保存</string>
+    <string name="vocab_card_action_edit">編集</string>
+    <string name="vocab_card_action_add">追加</string>
+    <string name="vocab_card_invalid_kanji">漢字の読みが有効ですが空です</string>
+    <string name="vocab_card_invalid_kana">かなの読みが空です</string>
+    <string name="vocab_card_invalid_meaning">意味が空です</string>
+
+    <string name="practice_summary_header_time">時間</string>
+    <string name="practice_summary_header_reviews">練習したカードの数</string>
+    <string name="practice_summary_header_accuracy">正解率</string>
+    <string name="practice_summary_item_insights">練習の数 %1$s・次の復習 %2$s</string>
+    <string name="practice_summary_empty">レビューなし</string>
+    <string name="practice_summary_button">終了</string>
+
+    <string name="save_word_dialog_title">「%1$s」を単語デッキに追加</string>
+    <string name="save_word_dialog_contains_hint">すでにあります</string>
+    <string name="save_word_dialog_create_deck_button">新しいデッキを作る</string>
+    <string name="save_word_dialog_create_deck_title_hint">ここにデッキのタイトルを入力...</string>
+    <string name="save_word_dialog_saving_state_message">追加中</string>
+    <string name="save_word_dialog_completed_state_message">追加完了</string>
+    <string name="save_word_dialog_button_cancel">キャンセル</string>
+    <string name="save_word_dialog_button_add">追加</string>
+
+    <string name="migration_dialog_title">アップデートの最終処理</string>
+    <string name="migration_dialog_loading_data">データを読み込み中...</string>
+    <string name="migration_dialog_migrating_vocab_cards">単語カードを更新中...</string>
+    <string name="migration_dialog_saving_changes">変更を適用中...</string>
+
+    <!-- Added: previously untranslated strings -->
+    <string name="social_telegram">Telegram</string>
+    <string name="social_instagram">Instagram</string>
+    <string name="setting_daily_reset_time_item">毎日のリセット時刻</string>
+    <string name="save_letters_dialog_title">デッキに文字を追加</string>
+    <string name="save_letters_dialog_contains">追加済み: %1$s</string>
+    <string name="account_visit_website">ウェブで表示</string>
+    <string name="account_delete">アカウントを削除</string>
+    <string name="sponsor_recent_donations_title">最近の寄付</string>
+    <string name="sponsor_recent_donations_error">エラー: %1$s</string>
+    <string-array name="sponsor_recent_donations_messages">
+        <item>心優しい方から%1$s円のご寄付をいただきました！本当にありがとうございます！</item>
+        <item>親切なユーザーから%1$s円のご寄付！あなたの漢字学習が実りますように。</item>
+        <item>%1$s円のご寄付をいただきました！みんなの漢字の知識がさらに広がります！</item>
+        <item>誰かが募金箱に%1$s円を入れてくれました！ありがとう！</item>
+        <item>%1$s円のご支援をいただきました！漢字の知識をもっと広める力になります！</item>
+        <item>寛大なサポーターから%1$s円のご寄付！Nihonjoをみんなに開かれたままにできます。</item>
+        <item>%1$s円のご寄付のおかげで、Nihonjoは成長を続けています！</item>
+        <item>%1$s円の温かいご寄付！漢字はもっと多く、有料の壁はもっと少なく！</item>
+        <item>部首もびっくりの太っ腹—%1$s円のご寄付ありがとうございます！</item>
+        <item>あなたのような方のおかげでNihonjoは無料のままです—%1$s円ありがとうございます！</item>
+        <item>Nihonjoより、%1$s円のご支援に心から感謝申し上げます！</item>
+        <item>誰かの優しさで、%1$s円が基金に加わりました！</item>
+        <item>熱心な学習者から%1$s円のご寄付！あなたの復習がいつも正解でありますように。</item>
+    </string-array>
+    <string name="info_no_data_letter">文字「%1$s」のデータが見つかりません</string>
+    <string name="info_no_data_vocab">単語「%1$s」のデータが見つかりません</string>
+    <string name="info_no_data_copy">コピー</string>
+    <string name="info_no_data_jisho">Jishoで検索</string>
+
+</resources>

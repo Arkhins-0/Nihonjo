@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nihonjo Dictionary</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Nihonjo <span>Dictionary editor</span></div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="letters" class="active">Kanji &amp; Kana</button>
+    <button data-tab="words">Words</button>
+    <button data-tab="sentences">Sentences</button>
+    <button data-tab="decks">Decks</button>
+    <button data-tab="checks">Checks</button>
+    <button data-tab="changes">Changes <span class="count" id="changes-count"></span></button>
+  </nav>
+  <div class="build">
+    <span class="status" id="status">…</span>
+    <button class="primary" id="build-btn" title="Write base + your edits into the app">Build for app</button>
+  </div>
+</header>
+
+<main>
+  <!-- Search + editor tabs (letters, words, sentences) share this layout -->
+  <section class="split" id="browse">
+    <aside class="list-pane">
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Search…" autocomplete="off">
+        <button id="new-btn" title="Add a new item">+ New</button>
+      </div>
+      <div class="hint" id="search-hint"></div>
+      <ul class="results" id="results"></ul>
+    </aside>
+    <section class="editor-pane" id="editor">
+      <div class="empty">Search on the left, or press <b>+ New</b>.</div>
+    </section>
+  </section>
+
+  <section class="page hidden" id="decks-page">
+    <div class="deck-cols">
+      <div><h3>Kanji decks</h3><ul class="deck-list" id="letter-decks"></ul></div>
+      <div><h3>Word decks</h3><ul class="deck-list" id="word-decks"></ul></div>
+      <div class="deck-members">
+        <h3 id="deck-title">Pick a deck</h3>
+        <div class="search-row hidden" id="deck-add-row">
+          <input id="deck-add-input" placeholder="Kanji or word id to add">
+          <button id="deck-add-btn">Add</button>
+        </div>
+        <ul class="results" id="deck-members"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="page hidden" id="checks-page">
+    <div class="page-head">
+      <p>Looks for duplicates, broken links and malformed entries in the base data plus your edits.</p>
+      <button class="primary" id="run-checks">Run checks</button>
+    </div>
+    <div id="checks-out"></div>
+  </section>
+
+  <section class="page hidden" id="changes-page">
+    <div class="page-head">
+      <p>Everything you changed. Stored in <code>dictionary/edits/*.json</code>; commit those files.</p>
+      <button id="reload-btn" title="Use this after editing the JSON files by hand">Reload from files</button>
+    </div>
+    <ul class="results" id="changes-list"></ul>
+  </section>
+</main>
+
+<div class="toast hidden" id="toast"></div>
+<datalist id="pos-list"></datalist>
+<script src="/app.js"></script>
+</body>
+</html>

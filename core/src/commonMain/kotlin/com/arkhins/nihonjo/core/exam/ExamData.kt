@@ -1,0 +1,187 @@
+package com.arkhins.nihonjo.core.exam
+
+import kotlinx.serialization.Serializable
+import com.arkhins.nihonjo.core.course.JlptLevel
+import com.arkhins.nihonjo.core.course.ReadingPassage
+
+/** The parts of a test, named and ordered like the JLPT. Listening is left out: the app has no sentence audio. */
+@Serializable
+enum class ExamSection(val label: String, val japanese: String) {
+    Vocabulary("Vocabulary", "文字・語彙"),
+    Grammar("Grammar", "文法"),
+    Reading("Reading", "読解")
+}
+
+/** Where a test's questions come from. */
+@Serializable
+enum class ExamPool(val label: String, val detail: String) {
+    Syllabus("JLPT syllabus", "Everything in the level, studied or not"),
+    Studied("What I've studied", "Only kanji, words and grammar you've already started")
+}
+
+/** What to build a test from. A mock exam is a fixed [ExamConfig.mock]; a custom test sets everything. */
+@Serializable
+data class ExamConfig(
+    val mock: Boolean,
+    val levelNumber: Int,
+    val sections: List<ExamSection>,
+    val questionCount: Int,
+    val minutes: Int?,
+    val pool: ExamPool
+) {
+    val level: JlptLevel get() = JlptLevel.of(levelNumber)
+
+    val title: String
+        get() = if (mock) "${level.label} mock exam" else "${level.label} custom test"
+
+    companion object {
+        fun mock(level: JlptLevel) = ExamConfig(
+            mock = true,
+            levelNumber = level.number,
+            sections = ExamSection.entries,
+            questionCount = MockShape.total,
+            minutes = MockShape.minutes(level),
+            pool = ExamPool.Syllabus
+        )
+    }
+}
+
+/** How a mock exam is put together: a shorter version of the real test's proportions. */
+object MockShape {
+    const val vocabulary = 18
+    const val grammar = 12
+    const val readingPassages = 3
+    const val total = vocabulary + grammar + 6
+
+    fun minutes(level: JlptLevel): Int = when (level) {
+        JlptLevel.N5 -> 25
+        JlptLevel.N4 -> 30
+        JlptLevel.N3 -> 35
+        JlptLevel.N2 -> 40
+        JlptLevel.N1 -> 45
+    }
+}
+
+/** What a question tests, for its instruction line and the review. */
+enum class QuestionKind(val instruction: String) {
+    WordReading("How is the word read?"),
+    WordWriting("Which kanji is used for this word?"),
+    WordMeaning("What does the word mean?"),
+    MeaningToWord("Which word has this meaning?"),
+    KanjiReading("Which is a reading of this kanji?"),
+    KanjiMeaning("What does this kanji mean?"),
+    GrammarCloze("Choose what fits the blank"),
+    GrammarOrder("Put the parts in order"),
+    ReadingQuestion("Answer from the passage")
+}
+
+/** The item a question is about, so a wrong answer can be sent back to review. */
+sealed interface ExamSource {
+    data class Kanji(val character: String) : ExamSource
+    data class Word(val id: Long) : ExamSource
+    data class Grammar(val pointId: String) : ExamSource
+    data object None : ExamSource
+}
+
+/**
+ * One question. Choice questions have [choices] and [answer]; ordering questions have
+ * [parts] (in the right order) with an optional [prefix] and [suffix] around them.
+ * Japanese text may hold furigana markup.
+ */
+data class ExamQuestion(
+    val id: String,
+    val section: ExamSection,
+    val kind: QuestionKind,
+    val prompt: String,
+    val promptIsJapanese: Boolean = true,
+    val choices: List<String> = emptyList(),
+    val choicesAreJapanese: Boolean = true,
+    val answer: Int = 0,
+    val parts: List<String> = emptyList(),
+    val prefix: String? = null,
+    val suffix: String? = null,
+    val passage: ReadingPassage? = null,
+    val explanation: String? = null,
+    val source: ExamSource = ExamSource.None
+) {
+    val isOrdering: Boolean get() = kind == QuestionKind.GrammarOrder
+
+    /** A choice is stored as a one-item list, an ordering as the part indices in the order picked. */
+    fun isCorrect(response: List<Int>?): Boolean = when {
+        response == null -> false
+        isOrdering -> response == parts.indices.toList()
+        else -> response == listOf(answer)
+    }
+}
+
+/** A built test, ready to take. */
+data class Exam(
+    val config: ExamConfig,
+    val questions: List<ExamQuestion>
+)
+
+// region Results and history
+
+@Serializable
+data class SectionScore(
+    val section: ExamSection,
+    val correct: Int,
+    val total: Int
+) {
+    val percent: Int get() = if (total == 0) 0 else correct * 100 / total
+}
+
+/** One finished test, kept on the Exam page and in backups. */
+@Serializable
+data class ExamAttempt(
+    val finishedAt: Long,
+    val title: String,
+    val levelNumber: Int,
+    val mock: Boolean,
+    val correct: Int,
+    val total: Int,
+    val passed: Boolean,
+    val sections: List<SectionScore>,
+    val seconds: Long
+) {
+    val percent: Int get() = if (total == 0) 0 else correct * 100 / total
+}
+
+@Serializable
+data class ExamHistory(
+    val attempts: List<ExamAttempt> = emptyList()
+) {
+    fun plus(attempt: ExamAttempt): ExamHistory =
+        ExamHistory((listOf(attempt) + attempts).take(MaxAttempts))
+
+    companion object {
+        const val MaxAttempts = 50
+    }
+}
+
+/**
+ * Estimated pass marks. The JLPT needs a total score per level and at least 19 of 60
+ * (about a third) in every section; this uses the same idea on percentages. It is an
+ * estimate from a shorter test, not the real scale.
+ */
+object PassMark {
+    const val sectionMinimum = 32
+
+    fun total(level: JlptLevel, mock: Boolean): Int = if (!mock) 60 else when (level) {
+        JlptLevel.N5 -> 45
+        JlptLevel.N4 -> 50
+        JlptLevel.N3 -> 53
+        JlptLevel.N2 -> 50
+        JlptLevel.N1 -> 56
+    }
+
+    fun passed(level: JlptLevel, mock: Boolean, sections: List<SectionScore>): Boolean {
+        val correct = sections.sumOf { it.correct }
+        val total = sections.sumOf { it.total }
+        if (total == 0) return false
+        val overall = correct * 100 / total
+        return overall >= total(level, mock) && sections.all { it.total == 0 || it.percent >= sectionMinimum }
+    }
+}
+
+// endregion

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Nihonjo
+Exec=nihonjo
+Icon=Nihonjo
+Type=Application
+Categories=Education;
+Terminal=false
+StartupNotify=true
+NoDisplay=false

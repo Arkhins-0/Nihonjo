@@ -1,0 +1,16 @@
+{
+  "name": "nihonjo-site",
+  "private": true,
+  "description": "nihonjo.arkhins.com: account sign-in page and the app's /api/v2 server (Vercel)",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2",
+    "pg": "^8.23.1"
+  }
+}

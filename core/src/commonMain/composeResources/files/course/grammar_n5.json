@@ -1,0 +1,5430 @@
+{
+  "level": "N5",
+  "points": [
+    {
+      "id": "n5-wa-desu",
+      "pattern": "〜は〜です",
+      "meaning": "A is B (polite 'is / am / are')",
+      "formation": [
+        "Noun 1 + は + Noun 2 + です"
+      ],
+      "explanation": "This is the most basic Japanese sentence. は marks the topic (what you are talking about), and です at the end means 'is / am / are' in a polite way. When は is used as this particle it is pronounced 'wa', not 'ha'. Japanese has no words for 'a' or 'the', and です does not change for 'I', 'you' or 'they'.",
+      "notes": "The topic is often dropped when it is obvious: 学生[がくせい]です。 alone can mean 'I am a student.'",
+      "examples": [
+        {
+          "ja": "私[わたし]は学生[がくせい]です。",
+          "en": "I am a student."
+        },
+        {
+          "ja": "田中[たなか]さんは先生[せんせい]です。",
+          "en": "Mr. Tanaka is a teacher."
+        },
+        {
+          "ja": "今日[きょう]は月曜日[げつようび]です。",
+          "en": "Today is Monday."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "私[わたし]＿＿アンナです。",
+          "choices": [
+            "は",
+            "へ",
+            "で",
+            "を"
+          ],
+          "answer": 0,
+          "en": "I am Anna."
+        },
+        {
+          "type": "cloze",
+          "sentence": "山田[やまだ]さんは医者[いしゃ]＿＿。",
+          "choices": [
+            "を",
+            "です",
+            "の",
+            "ます"
+          ],
+          "answer": 1,
+          "en": "Mr. Yamada is a doctor."
+        },
+        {
+          "type": "order",
+          "prefix": "はじめまして。",
+          "parts": [
+            "わたしは",
+            "ブラジル",
+            "じん",
+            "です"
+          ],
+          "suffix": "。",
+          "en": "Nice to meet you. I am Brazilian."
+        }
+      ]
+    },
+    {
+      "id": "n5-dewa-arimasen",
+      "pattern": "〜ではありません / 〜じゃありません",
+      "meaning": "is not / am not / are not (polite)",
+      "formation": [
+        "Noun + ではありません",
+        "Noun + じゃありません (more conversational)",
+        "Noun + じゃないです (casual-polite)"
+      ],
+      "explanation": "To say that something is NOT something, replace です with ではありません. じゃありません means exactly the same and is very common in speech; では sounds a little more formal. じゃないです is also polite and is heard a lot in conversation. The は in ではありません is pronounced 'wa'.",
+      "examples": [
+        {
+          "ja": "私[わたし]は先生[せんせい]ではありません。学生[がくせい]です。",
+          "en": "I'm not a teacher. I'm a student."
+        },
+        {
+          "ja": "あの人[ひと]は日本人[にほんじん]じゃありません。",
+          "en": "That person isn't Japanese."
+        },
+        {
+          "ja": "今日[きょう]は休[やす]みじゃないです。",
+          "en": "Today isn't a day off."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "ジョンさんはアメリカ人[じん]＿＿。イギリス人[じん]です。",
+          "choices": [
+            "です",
+            "でした",
+            "ではありません",
+            "ですか"
+          ],
+          "answer": 2,
+          "en": "John isn't American. He's British."
+        },
+        {
+          "type": "cloze",
+          "sentence": "それは水[みず]＿＿ありません。お茶[ちゃ]です。",
+          "choices": [
+            "を",
+            "が",
+            "に",
+            "じゃ"
+          ],
+          "answer": 3,
+          "en": "That's not water. It's tea."
+        },
+        {
+          "type": "order",
+          "prefix": "すみません、",
+          "parts": [
+            "わたしは",
+            "やまだ",
+            "では",
+            "ありません"
+          ],
+          "suffix": "。",
+          "en": "Sorry, I'm not Yamada."
+        }
+      ]
+    },
+    {
+      "id": "n5-ka-question",
+      "pattern": "〜か (question)",
+      "meaning": "question marker (?)",
+      "formation": [
+        "Polite sentence + か"
+      ],
+      "explanation": "To turn a polite statement into a yes/no question, simply add か at the end. The word order does not change. In Japanese writing a question usually ends with 。 rather than ?. Answer with はい (yes) or いいえ (no).",
+      "notes": "In casual speech か is usually dropped and the question is shown only by rising intonation.",
+      "examples": [
+        {
+          "ja": "山田[やまだ]さんは学生[がくせい]ですか。",
+          "en": "Is Mr. Yamada a student?"
+        },
+        {
+          "ja": "A：先生[せんせい]ですか。B：いいえ、先生[せんせい]じゃありません。",
+          "en": "A: Are you a teacher? B: No, I'm not."
+        },
+        {
+          "ja": "これは何[なん]ですか。",
+          "en": "What is this?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "あなたは日本人[にほんじん]です＿＿。",
+          "choices": [
+            "か",
+            "に",
+            "を",
+            "で"
+          ],
+          "answer": 0,
+          "en": "Are you Japanese?"
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：トムさんは先生[せんせい]ですか。B：＿＿、学生[がくせい]です。",
+          "choices": [
+            "はい",
+            "いいえ",
+            "ええ",
+            "そう"
+          ],
+          "answer": 1,
+          "en": "A: Is Tom a teacher? B: No, he's a student."
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "きょうは",
+            "やすみ",
+            "です",
+            "か"
+          ],
+          "suffix": "。",
+          "en": "Is today a day off?"
+        }
+      ]
+    },
+    {
+      "id": "n5-mo",
+      "pattern": "〜も",
+      "meaning": "also, too; (with a negative) not ... either",
+      "formation": [
+        "Noun + も (replaces は, が or を)",
+        "Noun + particle + も (にも, でも, とも, へも)"
+      ],
+      "explanation": "も means 'also' or 'too'. It takes the place of は, が or を: 私[わたし]は学生[がくせい]です becomes 私[わたし]も学生[がくせい]です ('I am a student too'). With other particles such as に or で, も is added after them (にも, でも). In a negative sentence も means 'not ... either'.",
+      "examples": [
+        {
+          "ja": "私[わたし]も学生[がくせい]です。",
+          "en": "I'm a student too."
+        },
+        {
+          "ja": "田中[たなか]さんは先生[せんせい]です。山本[やまもと]さんも先生[せんせい]です。",
+          "en": "Mr. Tanaka is a teacher. Mr. Yamamoto is a teacher too."
+        },
+        {
+          "ja": "私[わたし]は肉[にく]を食[た]べません。魚[さかな]も食[た]べません。",
+          "en": "I don't eat meat. I don't eat fish either."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "リーさんは中国人[ちゅうごくじん]です。ワンさん＿＿中国人[ちゅうごくじん]です。",
+          "choices": [
+            "か",
+            "へ",
+            "も",
+            "を"
+          ],
+          "answer": 2,
+          "en": "Ms. Lee is Chinese. Mr. Wang is Chinese too."
+        },
+        {
+          "type": "cloze",
+          "sentence": "日曜日[にちようび]は休[やす]みです。土曜日[どようび]＿＿休[やす]みです。",
+          "choices": [
+            "と",
+            "の",
+            "や",
+            "も"
+          ],
+          "answer": 3,
+          "en": "Sunday is a day off. Saturday is a day off too."
+        },
+        {
+          "type": "order",
+          "prefix": "マイクさんはアメリカ人[じん]です。",
+          "parts": [
+            "ケイトさん",
+            "も",
+            "アメリカじん",
+            "です"
+          ],
+          "suffix": "。",
+          "en": "Mike is American. Kate is American too."
+        }
+      ]
+    },
+    {
+      "id": "n5-no",
+      "pattern": "〜の〜",
+      "meaning": "'s; of (one noun describing another)",
+      "formation": [
+        "Noun 1 + の + Noun 2"
+      ],
+      "explanation": "の joins two nouns, and the first noun describes the second: 私[わたし]の本[ほん] 'my book', 日本[にほん]の車[くるま] 'a Japanese car', 日本語[にほんご]の先生[せんせい] 'a Japanese-language teacher'. It is like English ''s' or 'of', but it covers more: owner, origin, type and content. The main noun always comes last.",
+      "notes": "If the second noun is obvious it can be dropped: これは私[わたし]のです。 'This is mine.'",
+      "examples": [
+        {
+          "ja": "これは私[わたし]の本[ほん]です。",
+          "en": "This is my book."
+        },
+        {
+          "ja": "田中[たなか]さんは日本語[にほんご]の先生[せんせい]です。",
+          "en": "Ms. Tanaka is a Japanese teacher."
+        },
+        {
+          "ja": "それ、誰[だれ]のかさ？",
+          "en": "Whose umbrella is that?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "これは山田[やまだ]さん＿＿かばんです。",
+          "choices": [
+            "の",
+            "を",
+            "は",
+            "も"
+          ],
+          "answer": 0,
+          "en": "This is Mr. Yamada's bag."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：これは誰[だれ]の本[ほん]ですか。B：先生[せんせい]＿＿です。",
+          "choices": [
+            "で",
+            "の",
+            "を",
+            "に"
+          ],
+          "answer": 1,
+          "en": "A: Whose book is this? B: It's the teacher's."
+        },
+        {
+          "type": "order",
+          "prefix": "それは",
+          "parts": [
+            "わたしの",
+            "ともだちの",
+            "くるま",
+            "です"
+          ],
+          "suffix": "。",
+          "en": "That is my friend's car."
+        }
+      ]
+    },
+    {
+      "id": "n5-kore-sore-are",
+      "pattern": "これ・それ・あれ・どれ",
+      "meaning": "this one / that one (near you) / that one over there / which one",
+      "formation": [
+        "これ / それ / あれ + は + Noun + です",
+        "どれ + が + ... + ですか"
+      ],
+      "explanation": "これ, それ and あれ are words for things. これ is near the speaker, それ is near the listener, and あれ is far from both. どれ means 'which one' when there are three or more choices. These words stand alone; they are never put directly in front of a noun.",
+      "notes": "Because どれ is a question word, it takes が, not は: どれがあなたのですか。",
+      "examples": [
+        {
+          "ja": "これは私[わたし]のかばんです。",
+          "en": "This is my bag."
+        },
+        {
+          "ja": "それは何[なん]ですか。",
+          "en": "What is that (near you)?"
+        },
+        {
+          "ja": "どれが田中[たなか]さんのかさですか。",
+          "en": "Which one is Mr. Tanaka's umbrella?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：＿＿は何[なん]ですか。B：これは日本[にほん]のお菓子[かし]です。",
+          "choices": [
+            "これ",
+            "この",
+            "それ",
+            "どれ"
+          ],
+          "answer": 2,
+          "en": "A: What is that? B: This is a Japanese sweet."
+        },
+        {
+          "type": "cloze",
+          "sentence": "＿＿があなたのかさですか。",
+          "choices": [
+            "どこ",
+            "なに",
+            "どの",
+            "どれ"
+          ],
+          "answer": 3,
+          "en": "Which one is your umbrella?"
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "あれは",
+            "だれの",
+            "じてんしゃ",
+            "ですか"
+          ],
+          "suffix": "",
+          "en": "Whose bicycle is that over there?"
+        }
+      ]
+    },
+    {
+      "id": "n5-kono-sono-ano",
+      "pattern": "この・その・あの・どの + Noun",
+      "meaning": "this ~ / that ~ / that ~ over there / which ~",
+      "formation": [
+        "この / その / あの / どの + Noun"
+      ],
+      "explanation": "この, その, あの and どの work like これ, それ, あれ and どれ, but they must be followed directly by a noun: この本[ほん] 'this book', あの人[ひと] 'that person'. They can never stand alone. The distance rule is the same: こ = near me, そ = near you, あ = far from both, ど = which?",
+      "notes": "A common mistake is これ本[ほん]. Say この本[ほん] (before a noun) or これ (alone).",
+      "examples": [
+        {
+          "ja": "この本[ほん]はおもしろいです。",
+          "en": "This book is interesting."
+        },
+        {
+          "ja": "あの人[ひと]は誰[だれ]ですか。",
+          "en": "Who is that person?"
+        },
+        {
+          "ja": "どのかばんが好[す]き？",
+          "en": "Which bag do you like?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "＿＿かばんは私[わたし]のです。",
+          "choices": [
+            "この",
+            "ここ",
+            "これ",
+            "それは"
+          ],
+          "answer": 0,
+          "en": "This bag is mine."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：＿＿人[ひと]が田中[たなか]さんですか。B：あのめがねの人[ひと]です。",
+          "choices": [
+            "どれ",
+            "どの",
+            "どこ",
+            "だれ"
+          ],
+          "answer": 1,
+          "en": "A: Which person is Mr. Tanaka? B: That person with glasses."
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "その",
+            "ペンは",
+            "いくら",
+            "ですか"
+          ],
+          "suffix": "",
+          "en": "How much is that pen?"
+        }
+      ]
+    },
+    {
+      "id": "n5-koko-soko-asoko",
+      "pattern": "ここ・そこ・あそこ・どこ",
+      "meaning": "here / there (near you) / over there / where",
+      "formation": [
+        "ここ / そこ / あそこ + は + Place + です",
+        "Thing + は + どこ + ですか"
+      ],
+      "explanation": "These are words for places. ここ is where the speaker is, そこ is near the listener, あそこ is far from both, and どこ asks 'where?'. To ask where something is, say 'Thing は どこですか'. The polite versions こちら, そちら, あちら and どちら are often used in shops and offices.",
+      "examples": [
+        {
+          "ja": "ここは駅[えき]です。",
+          "en": "This place is the station."
+        },
+        {
+          "ja": "すみません、トイレはどこですか。",
+          "en": "Excuse me, where is the restroom?"
+        },
+        {
+          "ja": "A：銀行[ぎんこう]はどこですか。B：あそこです。",
+          "en": "A: Where is the bank? B: It's over there."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "すみません、駅[えき]は＿＿ですか。",
+          "choices": [
+            "だれ",
+            "どの",
+            "どこ",
+            "どれ"
+          ],
+          "answer": 2,
+          "en": "Excuse me, where is the station?"
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：私[わたし]のかさはどこですか。B：＿＿です。あなたのいすの下[した]です。",
+          "choices": [
+            "どこ",
+            "ここ",
+            "あれ",
+            "そこ"
+          ],
+          "answer": 3,
+          "en": "A: Where is my umbrella? B: It's there. Under your chair."
+        },
+        {
+          "type": "order",
+          "prefix": "すみません、",
+          "parts": [
+            "トイレは",
+            "どこ",
+            "です",
+            "か"
+          ],
+          "suffix": "。",
+          "en": "Excuse me, where is the restroom?"
+        }
+      ]
+    },
+    {
+      "id": "n5-nan-dare",
+      "pattern": "何[なに]・何[なん]・誰[だれ]",
+      "meaning": "what / who",
+      "formation": [
+        "Noun + は + 何[なん] / 誰[だれ] + ですか",
+        "何[なに] + を + Verb",
+        "誰[だれ] + が + Verb"
+      ],
+      "explanation": "何 means 'what'. It is read なん before です, before counters and before sounds starting with d, t or n (何[なん]ですか, 何[なん]時[じ]), and なに before particles like を and が (何[なに]を食[た]べますか). 誰[だれ] means 'who'; どなた is a more polite form. A question word goes in the same place in the sentence where the answer would go.",
+      "notes": "Never put は right after a question word; use が: 誰[だれ]が来[き]ますか。",
+      "examples": [
+        {
+          "ja": "それは何[なん]ですか。",
+          "en": "What is that?"
+        },
+        {
+          "ja": "あの人[ひと]は誰[だれ]ですか。",
+          "en": "Who is that person?"
+        },
+        {
+          "ja": "今朝[けさ]、何[なに]を食[た]べましたか。",
+          "en": "What did you eat this morning?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：これは＿＿ですか。B：日本[にほん]のお茶[ちゃ]です。",
+          "choices": [
+            "なん",
+            "だれ",
+            "どこ",
+            "いつ"
+          ],
+          "answer": 0,
+          "en": "A: What is this? B: It's Japanese tea."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：あの方[かた]は＿＿ですか。B：山田[やまだ]先生[せんせい]です。",
+          "choices": [
+            "どこ",
+            "どなた",
+            "なに",
+            "どれ"
+          ],
+          "answer": 1,
+          "en": "A: Who is that person? B: That's Professor Yamada."
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "あの",
+            "ひとは",
+            "だれ",
+            "ですか"
+          ],
+          "suffix": "",
+          "en": "Who is that person?"
+        }
+      ]
+    },
+    {
+      "id": "n5-deshita",
+      "pattern": "〜でした / 〜ではありませんでした",
+      "meaning": "was / was not (polite past of です)",
+      "formation": [
+        "Noun + でした (was)",
+        "Noun + ではありませんでした / じゃありませんでした (was not)"
+      ],
+      "explanation": "Japanese shows the past at the end of the sentence. です becomes でした for 'was / were', and ではありません becomes ではありませんでした for 'was not'. Nothing else in the sentence changes.",
+      "examples": [
+        {
+          "ja": "昨日[きのう]は雨[あめ]でした。",
+          "en": "It was rainy yesterday."
+        },
+        {
+          "ja": "父[ちち]は昔[むかし]、先生[せんせい]でした。",
+          "en": "My father was a teacher a long time ago."
+        },
+        {
+          "ja": "先週[せんしゅう]の金曜日[きんようび]は休[やす]みじゃありませんでした。",
+          "en": "Last Friday was not a day off."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "昨日[きのう]は日曜日[にちようび]＿＿。",
+          "choices": [
+            "ではありません",
+            "ます",
+            "でした",
+            "です"
+          ],
+          "answer": 2,
+          "en": "Yesterday was Sunday."
+        },
+        {
+          "type": "cloze",
+          "sentence": "去年[きょねん]、私[わたし]は学生[がくせい]＿＿。今[いま]は会社員[かいしゃいん]です。",
+          "choices": [
+            "じゃないです",
+            "ではありません",
+            "です",
+            "でした"
+          ],
+          "answer": 3,
+          "en": "Last year I was a student. Now I'm an office worker."
+        },
+        {
+          "type": "order",
+          "prefix": "きのうは",
+          "parts": [
+            "いい",
+            "てんき",
+            "では",
+            "ありませんでした"
+          ],
+          "suffix": "。",
+          "en": "Yesterday the weather wasn't good."
+        }
+      ]
+    },
+    {
+      "id": "n5-ne",
+      "pattern": "〜ね",
+      "meaning": "..., isn't it? / right? (looking for agreement)",
+      "formation": [
+        "Sentence + ね"
+      ],
+      "explanation": "ね at the end of a sentence asks the listener to agree, or shows that you share a feeling, like English 'isn't it?' or 'right?'. Use it when you think the listener knows or feels the same thing. It is very common and makes speech sound friendly.",
+      "examples": [
+        {
+          "ja": "今日[きょう]は暑[あつ]いですね。",
+          "en": "It's hot today, isn't it?"
+        },
+        {
+          "ja": "このケーキ、おいしいね。",
+          "en": "This cake is tasty, isn't it?"
+        },
+        {
+          "ja": "A：明日[あした]は休[やす]みですね。B：ええ、そうですね。",
+          "en": "A: Tomorrow's a day off, right? B: Yes, that's right."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：いい天気[てんき]です＿＿。B：そうですね。",
+          "choices": [
+            "ね",
+            "が",
+            "を",
+            "の"
+          ],
+          "answer": 0,
+          "en": "A: Nice weather, isn't it? B: Yes, it is."
+        },
+        {
+          "type": "cloze",
+          "sentence": "（友[とも]だちと花[はな]を見[み]て）きれいです＿＿。",
+          "choices": [
+            "か",
+            "ね",
+            "を",
+            "は"
+          ],
+          "answer": 1,
+          "en": "(Looking at flowers with a friend) They're pretty, aren't they?"
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "この",
+            "ラーメンは",
+            "おいしい",
+            "ですね"
+          ],
+          "suffix": "。",
+          "en": "This ramen is tasty, isn't it?"
+        }
+      ]
+    },
+    {
+      "id": "n5-yo",
+      "pattern": "〜よ",
+      "meaning": "I tell you; you know (giving new information)",
+      "formation": [
+        "Sentence + よ"
+      ],
+      "explanation": "よ at the end of a sentence tells the listener something you think they don't know, or makes your point stronger, like 'you know' or 'I'm telling you'. Compare the two: ね checks information you both share, よ gives new information. よね together means 'right?' when you are fairly sure.",
+      "notes": "Using よ too much can sound pushy, especially toward people above you.",
+      "examples": [
+        {
+          "ja": "あの店[みせ]は日曜日[にちようび]休[やす]みですよ。",
+          "en": "That shop is closed on Sundays, you know."
+        },
+        {
+          "ja": "A：これ、おいしい？B：うん、おいしいよ。",
+          "en": "A: Is this good? B: Yeah, it's good."
+        },
+        {
+          "ja": "あ、電車[でんしゃ]が来[き]ましたよ。",
+          "en": "Oh, the train is here!"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：駅[えき]はどこですか。B：あそこです＿＿。",
+          "choices": [
+            "か",
+            "を",
+            "よ",
+            "の"
+          ],
+          "answer": 2,
+          "en": "A: Where is the station? B: It's over there."
+        },
+        {
+          "type": "cloze",
+          "sentence": "（知[し]らない人[ひと]に）すみません、かばんが落[お]ちました＿＿。",
+          "choices": [
+            "を",
+            "か",
+            "ね",
+            "よ"
+          ],
+          "answer": 3,
+          "en": "(To a stranger) Excuse me, you dropped your bag."
+        },
+        {
+          "type": "order",
+          "prefix": "あの",
+          "parts": [
+            "レストランは",
+            "とても",
+            "おいしい",
+            "ですよ"
+          ],
+          "suffix": "。",
+          "en": "That restaurant is really good, you know."
+        }
+      ]
+    },
+    {
+      "id": "n5-da",
+      "pattern": "だ (plain copula)",
+      "meaning": "is / am / are (casual form of です)",
+      "formation": [
+        "Noun + だ (is)",
+        "Noun + じゃない / ではない (is not)",
+        "Noun + だった (was)",
+        "Noun + じゃなかった / ではなかった (was not)"
+      ],
+      "explanation": "だ is the plain, casual form of です. It is used with friends and family, and in diaries and essays. Its four basic forms are だ, じゃない, だった and じゃなかった. In casual questions だ is normally dropped: 学生[がくせい]？ ('Are you a student?').",
+      "notes": "Polite and plain pairs: です / だ, ではありません / ではない, でした / だった, ではありませんでした / ではなかった.",
+      "examples": [
+        {
+          "ja": "今日[きょう]は日曜日[にちようび]だ。",
+          "en": "Today is Sunday."
+        },
+        {
+          "ja": "昨日[きのう]は雨[あめ]だった。",
+          "en": "It was rainy yesterday."
+        },
+        {
+          "ja": "あの人[ひと]は先生[せんせい]じゃないよ。",
+          "en": "That person isn't a teacher."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：昨日[きのう]、休[やす]みだった？B：ううん、休[やす]み＿＿。",
+          "choices": [
+            "じゃなかった",
+            "だ",
+            "だった",
+            "じゃない"
+          ],
+          "answer": 0,
+          "en": "A: Were you off yesterday? B: No, I wasn't."
+        },
+        {
+          "type": "cloze",
+          "sentence": "あの人[ひと]は先生[せんせい]じゃない。学生[がくせい]＿＿。",
+          "choices": [
+            "ではありません",
+            "だ",
+            "じゃない",
+            "じゃなかった"
+          ],
+          "answer": 1,
+          "en": "That person isn't a teacher. He's a student."
+        },
+        {
+          "type": "order",
+          "prefix": "きのうは",
+          "parts": [
+            "わたしの",
+            "いもうとの",
+            "たんじょうび",
+            "だった"
+          ],
+          "suffix": "。",
+          "en": "Yesterday was my little sister's birthday."
+        }
+      ]
+    },
+    {
+      "id": "n5-masu",
+      "pattern": "〜ます",
+      "meaning": "polite verb ending (present / future)",
+      "formation": [
+        "Verb ます-stem + ます",
+        "食[た]べる → 食[た]べます, 行[い]く → 行[い]きます, する → します, 来[く]る → 来[き]ます"
+      ],
+      "explanation": "Japanese verbs come at the very end of the sentence. The ます form is the polite form, used with people you don't know well, teachers and coworkers. It covers both habits ('I eat') and the future ('I will eat'); the context tells you which. Beginners usually learn every verb in its ます form first.",
+      "notes": "The part before ます (食[た]べ, 行[い]き) is called the ます-stem. Many patterns are built on it.",
+      "examples": [
+        {
+          "ja": "毎朝[まいあさ]、パンを食[た]べます。",
+          "en": "I eat bread every morning."
+        },
+        {
+          "ja": "明日[あした]、東京[とうきょう]へ行[い]きます。",
+          "en": "I will go to Tokyo tomorrow."
+        },
+        {
+          "ja": "私[わたし]は毎日[まいにち]日本語[にほんご]を勉強[べんきょう]します。",
+          "en": "I study Japanese every day."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "毎日[まいにち]、本[ほん]を＿＿。",
+          "choices": [
+            "読むます",
+            "読ます",
+            "読みます",
+            "読まます"
+          ],
+          "answer": 2,
+          "en": "I read a book every day."
+        },
+        {
+          "type": "cloze",
+          "sentence": "日曜日[にちようび]はどこへ＿＿か。",
+          "choices": [
+            "行くます",
+            "行かます",
+            "行ます",
+            "行きます"
+          ],
+          "answer": 3,
+          "en": "Where will you go on Sunday?"
+        },
+        {
+          "type": "order",
+          "prefix": "今晩[こんばん]、",
+          "parts": [
+            "にほんの",
+            "えいがを",
+            "み",
+            "ます"
+          ],
+          "suffix": "。",
+          "en": "I'll watch a Japanese movie tonight."
+        }
+      ]
+    },
+    {
+      "id": "n5-masen",
+      "pattern": "〜ません",
+      "meaning": "do not / will not (polite negative)",
+      "formation": [
+        "Verb ます-stem + ません",
+        "食[た]べます → 食[た]べません"
+      ],
+      "explanation": "To make a polite verb negative, change ます to ません. Like ます, it covers both 'I don't (usually)' and 'I won't'. Add か to make a question: 行[い]きませんか. (Be careful: 〜ませんか is also used as an invitation; see that point.)",
+      "examples": [
+        {
+          "ja": "私[わたし]はお酒[さけ]を飲[の]みません。",
+          "en": "I don't drink alcohol."
+        },
+        {
+          "ja": "明日[あした]は学校[がっこう]へ行[い]きません。",
+          "en": "I won't go to school tomorrow."
+        },
+        {
+          "ja": "兄[あに]はテレビを見[み]ません。",
+          "en": "My older brother doesn't watch TV."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "私[わたし]は肉[にく]が好[す]きじゃありません。だから、肉[にく]を食[た]べ＿＿。",
+          "choices": [
+            "ません",
+            "ます",
+            "ました",
+            "ましょう"
+          ],
+          "answer": 0,
+          "en": "I don't like meat, so I don't eat it."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：毎朝[まいあさ]コーヒーを飲[の]みますか。B：いいえ、＿＿。",
+          "choices": [
+            "飲みます",
+            "飲みません",
+            "飲ません",
+            "飲むません"
+          ],
+          "answer": 1,
+          "en": "A: Do you drink coffee every morning? B: No, I don't."
+        },
+        {
+          "type": "order",
+          "prefix": "わたしは",
+          "parts": [
+            "にほんの",
+            "おさけを",
+            "のみ",
+            "ません"
+          ],
+          "suffix": "。",
+          "en": "I don't drink Japanese sake."
+        }
+      ]
+    },
+    {
+      "id": "n5-mashita",
+      "pattern": "〜ました / 〜ませんでした",
+      "meaning": "did / did not (polite past)",
+      "formation": [
+        "Verb ます-stem + ました (did)",
+        "Verb ます-stem + ませんでした (did not)"
+      ],
+      "explanation": "For the polite past, change ます to ました. For the past negative, change ます to ませんでした. Japanese has only one past tense, so 食[た]べました can mean 'ate', 'have eaten' or 'did eat'.",
+      "examples": [
+        {
+          "ja": "昨日[きのう]、映画[えいが]を見[み]ました。",
+          "en": "I watched a movie yesterday."
+        },
+        {
+          "ja": "今朝[けさ]は何[なに]も食[た]べませんでした。",
+          "en": "I didn't eat anything this morning."
+        },
+        {
+          "ja": "先週[せんしゅう]、京都[きょうと]へ行[い]きましたか。",
+          "en": "Did you go to Kyoto last week?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "昨日[きのう]、図書館[としょかん]で本[ほん]を読[よ]み＿＿。",
+          "choices": [
+            "ません",
+            "ましょう",
+            "ました",
+            "ます"
+          ],
+          "answer": 2,
+          "en": "I read a book at the library yesterday."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：週末[しゅうまつ]、テニスをしましたか。B：いいえ、＿＿。雨[あめ]でしたから。",
+          "choices": [
+            "しましょう",
+            "しません",
+            "しました",
+            "しませんでした"
+          ],
+          "answer": 3,
+          "en": "A: Did you play tennis on the weekend? B: No, I didn't. It was raining."
+        },
+        {
+          "type": "order",
+          "prefix": "きのう",
+          "parts": [
+            "あたらしい",
+            "くつを",
+            "かい",
+            "ました"
+          ],
+          "suffix": "。",
+          "en": "I bought new shoes yesterday."
+        }
+      ]
+    },
+    {
+      "id": "n5-wo",
+      "pattern": "〜を",
+      "meaning": "object marker",
+      "formation": [
+        "Noun (object) + を + Verb"
+      ],
+      "explanation": "を marks the direct object: the thing that the action is done to. パンを食[た]べます 'eat bread', 本[ほん]を読[よ]みます 'read a book'. It is written with the kana を but pronounced 'o'. It comes right after the object, and the verb follows later.",
+      "notes": "With verbs of movement, を can also mark the place you move through or leave: 公園[こうえん]を散歩[さんぽ]します 'take a walk in the park', 家[いえ]を出[で]ます 'leave the house'.",
+      "examples": [
+        {
+          "ja": "毎晩[まいばん]、音楽[おんがく]を聞[き]きます。",
+          "en": "I listen to music every night."
+        },
+        {
+          "ja": "水[みず]を飲[の]みました。",
+          "en": "I drank water."
+        },
+        {
+          "ja": "七時[しちじ]に家[いえ]を出[で]ます。",
+          "en": "I leave home at seven."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "私[わたし]は毎朝[まいあさ]新聞[しんぶん]＿＿読[よ]みます。",
+          "choices": [
+            "を",
+            "に",
+            "へ",
+            "が"
+          ],
+          "answer": 0,
+          "en": "I read the newspaper every morning."
+        },
+        {
+          "type": "cloze",
+          "sentence": "日曜日[にちようび]は公園[こうえん]＿＿散歩[さんぽ]します。",
+          "choices": [
+            "と",
+            "を",
+            "が",
+            "に"
+          ],
+          "answer": 1,
+          "en": "On Sundays I take a walk in the park."
+        },
+        {
+          "type": "order",
+          "prefix": "昼[ひる]ご飯[はん]に",
+          "parts": [
+            "サンドイッチ",
+            "を",
+            "たべ",
+            "ました"
+          ],
+          "suffix": "。",
+          "en": "I ate a sandwich for lunch."
+        }
+      ]
+    },
+    {
+      "id": "n5-ni-time",
+      "pattern": "〜に (time)",
+      "meaning": "at / on / in (a specific time)",
+      "formation": [
+        "Time + に + Verb"
+      ],
+      "explanation": "に after a time word marks when something happens: 七時[しちじ]に 'at seven', 日曜日[にちようび]に 'on Sunday', 三月[さんがつ]に 'in March'. Use に with clock times, days of the week, dates, months and years. Do NOT use に with time words that are relative to now, such as 今日[きょう], 明日[あした], 昨日[きのう], 毎日[まいにち], 今[いま] and 去年[きょねん].",
+      "examples": [
+        {
+          "ja": "毎朝[まいあさ]六時[ろくじ]に起[お]きます。",
+          "en": "I get up at six every morning."
+        },
+        {
+          "ja": "土曜日[どようび]に友[とも]だちに会[あ]います。",
+          "en": "I'll meet a friend on Saturday."
+        },
+        {
+          "ja": "2020年[ねん]に日本[にほん]へ来[き]ました。",
+          "en": "I came to Japan in 2020."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "授業[じゅぎょう]は九時[くじ]＿＿始[はじ]まります。",
+          "choices": [
+            "へ",
+            "を",
+            "に",
+            "で"
+          ],
+          "answer": 2,
+          "en": "Class starts at nine."
+        },
+        {
+          "type": "cloze",
+          "sentence": "＿＿に映画[えいが]を見[み]ます。",
+          "choices": [
+            "きょう",
+            "あした",
+            "まいにち",
+            "にちようび"
+          ],
+          "answer": 3,
+          "en": "I'll watch a movie on Sunday."
+        },
+        {
+          "type": "order",
+          "prefix": "会議[かいぎ]は",
+          "parts": [
+            "ごご",
+            "さんじ",
+            "に",
+            "はじまります"
+          ],
+          "suffix": "。",
+          "en": "The meeting starts at 3 p.m."
+        }
+      ]
+    },
+    {
+      "id": "n5-ni-he-destination",
+      "pattern": "〜へ / 〜に (destination)",
+      "meaning": "to (a place)",
+      "formation": [
+        "Place + へ + 行[い]く / 来[く]る / 帰[かえ]る",
+        "Place + に + 行[い]く / 来[く]る / 帰[かえ]る"
+      ],
+      "explanation": "With movement verbs such as 行[い]く 'go', 来[く]る 'come' and 帰[かえ]る 'go back home', the destination is marked with へ or に. へ is pronounced 'e' and stresses the direction; に stresses the arrival point. At N5 level they can be used in the same way here. To ask 'Where are you going?', say どこへ行[い]きますか。",
+      "examples": [
+        {
+          "ja": "来年[らいねん]、日本[にほん]へ行[い]きます。",
+          "en": "I'm going to Japan next year."
+        },
+        {
+          "ja": "六時[ろくじ]にうちに帰[かえ]りました。",
+          "en": "I went home at six."
+        },
+        {
+          "ja": "友[とも]だちが私[わたし]の家[いえ]に来[き]ました。",
+          "en": "A friend came to my house."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "夏休[なつやす]みに国[くに]＿＿帰[かえ]ります。",
+          "choices": [
+            "へ",
+            "が",
+            "で",
+            "を"
+          ],
+          "answer": 0,
+          "en": "I'll go back to my country for summer vacation."
+        },
+        {
+          "type": "cloze",
+          "sentence": "毎日[まいにち]、バスで会社[かいしゃ]＿＿行[い]きます。",
+          "choices": [
+            "を",
+            "に",
+            "が",
+            "と"
+          ],
+          "answer": 1,
+          "en": "I go to the office by bus every day."
+        },
+        {
+          "type": "order",
+          "prefix": "夏休[なつやす]みに",
+          "parts": [
+            "ははの",
+            "くに",
+            "へ",
+            "かえります"
+          ],
+          "suffix": "。",
+          "en": "I'll go back to my mother's home country for summer vacation."
+        }
+      ]
+    },
+    {
+      "id": "n5-de-place",
+      "pattern": "〜で (place of action)",
+      "meaning": "at / in (where an action happens)",
+      "formation": [
+        "Place + で + Action verb"
+      ],
+      "explanation": "で marks the place where an action happens: 図書館[としょかん]で勉強[べんきょう]します 'study at the library'. Compare に, which marks where something simply exists (with ある / いる) or where you go. Ask yourself: is something being DONE there? If yes, use で.",
+      "examples": [
+        {
+          "ja": "公園[こうえん]でサッカーをしました。",
+          "en": "I played soccer in the park."
+        },
+        {
+          "ja": "いつも駅[えき]の前[まえ]で友[とも]だちを待[ま]ちます。",
+          "en": "I always wait for my friend in front of the station."
+        },
+        {
+          "ja": "今日[きょう]は家[いえ]で晩[ばん]ご飯[はん]を食[た]べる。",
+          "en": "I'll eat dinner at home today."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "レストラン＿＿昼[ひる]ご飯[はん]を食[た]べました。",
+          "choices": [
+            "へ",
+            "を",
+            "で",
+            "に"
+          ],
+          "answer": 2,
+          "en": "I ate lunch at a restaurant."
+        },
+        {
+          "type": "cloze",
+          "sentence": "私[わたし]は毎日[まいにち]図書館[としょかん]＿＿勉強[べんきょう]します。",
+          "choices": [
+            "へ",
+            "に",
+            "が",
+            "で"
+          ],
+          "answer": 3,
+          "en": "I study at the library every day."
+        },
+        {
+          "type": "order",
+          "prefix": "わたしは",
+          "parts": [
+            "えきの",
+            "まえ",
+            "で",
+            "まちます"
+          ],
+          "suffix": "。",
+          "en": "I'll wait in front of the station."
+        }
+      ]
+    },
+    {
+      "id": "n5-de-means",
+      "pattern": "〜で (means / tool)",
+      "meaning": "by / with / in (means, tool, language)",
+      "formation": [
+        "Noun (means) + で + Verb"
+      ],
+      "explanation": "で also marks the means you use to do something: a vehicle (バスで 'by bus'), a tool (はしで 'with chopsticks'), or a language (日本語[にほんご]で 'in Japanese'). Going on foot is an exception: say 歩[ある]いて行[い]きます, not 足[あし]で.",
+      "examples": [
+        {
+          "ja": "毎朝[まいあさ]、電車[でんしゃ]で学校[がっこう]へ行[い]きます。",
+          "en": "I go to school by train every morning."
+        },
+        {
+          "ja": "日本人[にほんじん]ははしでご飯[はん]を食[た]べます。",
+          "en": "Japanese people eat rice with chopsticks."
+        },
+        {
+          "ja": "名前[なまえ]を日本語[にほんご]で書[か]いてください。",
+          "en": "Please write your name in Japanese."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "ボールペン＿＿書[か]いてください。",
+          "choices": [
+            "で",
+            "が",
+            "に",
+            "を"
+          ],
+          "answer": 0,
+          "en": "Please write with a ballpoint pen."
+        },
+        {
+          "type": "cloze",
+          "sentence": "空港[くうこう]までタクシー＿＿行[い]きました。",
+          "choices": [
+            "を",
+            "で",
+            "の",
+            "へ"
+          ],
+          "answer": 1,
+          "en": "I went to the airport by taxi."
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "この",
+            "ことばは",
+            "えいごで",
+            "なんですか"
+          ],
+          "suffix": "",
+          "en": "What is this word in English?"
+        }
+      ]
+    },
+    {
+      "id": "n5-to-with",
+      "pattern": "〜と (together with)",
+      "meaning": "with (someone)",
+      "formation": [
+        "Person + と + Verb",
+        "Person + と + いっしょに + Verb"
+      ],
+      "explanation": "と after a person means 'with': the person who does the action together with you. いっしょに 'together' is often added: 友[とも]だちといっしょに. For a tool ('write with a pen'), use で, not と.",
+      "examples": [
+        {
+          "ja": "週末[しゅうまつ]、家族[かぞく]と旅行[りょこう]しました。",
+          "en": "I traveled with my family on the weekend."
+        },
+        {
+          "ja": "友[とも]だちといっしょに昼[ひる]ご飯[はん]を食[た]べます。",
+          "en": "I eat lunch together with my friends."
+        },
+        {
+          "ja": "誰[だれ]と映画[えいが]を見[み]ましたか。",
+          "en": "Who did you see the movie with?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "昨日[きのう]、姉[あね]＿＿買[か]い物[もの]に行[い]きました。",
+          "choices": [
+            "へ",
+            "で",
+            "と",
+            "を"
+          ],
+          "answer": 2,
+          "en": "Yesterday I went shopping with my older sister."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：誰[だれ]＿＿行[い]きますか。B：一人[ひとり]で行[い]きます。",
+          "choices": [
+            "を",
+            "に",
+            "で",
+            "と"
+          ],
+          "answer": 3,
+          "en": "A: Who are you going with? B: I'm going alone."
+        },
+        {
+          "type": "order",
+          "prefix": "明日[あした]",
+          "parts": [
+            "クラスの",
+            "ともだち",
+            "と",
+            "いっしょに"
+          ],
+          "suffix": "勉強[べんきょう]します。",
+          "en": "Tomorrow I'll study together with a friend from my class."
+        }
+      ]
+    },
+    {
+      "id": "n5-to-and",
+      "pattern": "〜と〜 (and)",
+      "meaning": "A and B (a complete list of nouns)",
+      "formation": [
+        "Noun 1 + と + Noun 2 (+ と + Noun 3)"
+      ],
+      "explanation": "と joins nouns into a list, like 'and': パンと卵[たまご] 'bread and eggs'. It suggests that the list is complete: these things and nothing else. と can only join nouns; it cannot join verbs, adjectives or whole sentences.",
+      "examples": [
+        {
+          "ja": "机[つくえ]の上[うえ]に本[ほん]とノートがあります。",
+          "en": "There's a book and a notebook on the desk."
+        },
+        {
+          "ja": "朝[あさ]はパンと卵[たまご]を食[た]べました。",
+          "en": "I had bread and eggs this morning."
+        },
+        {
+          "ja": "父[ちち]と母[はは]は元気[げんき]です。",
+          "en": "My father and mother are well."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "かばんの中[なか]に財布[さいふ]＿＿かぎがあります。ほかには何[なに]もありません。",
+          "choices": [
+            "と",
+            "で",
+            "を",
+            "や"
+          ],
+          "answer": 0,
+          "en": "There's a wallet and a key in the bag. There's nothing else."
+        },
+        {
+          "type": "cloze",
+          "sentence": "私[わたし]は日本語[にほんご]＿＿英語[えいご]を話[はな]します。",
+          "choices": [
+            "に",
+            "と",
+            "を",
+            "へ"
+          ],
+          "answer": 1,
+          "en": "I speak Japanese and English."
+        },
+        {
+          "type": "order",
+          "prefix": "わたしは",
+          "parts": [
+            "コーヒー",
+            "と",
+            "ケーキを",
+            "かいました"
+          ],
+          "suffix": "。",
+          "en": "I bought coffee and cake."
+        }
+      ]
+    },
+    {
+      "id": "n5-ya",
+      "pattern": "〜や〜(など)",
+      "meaning": "A, B and so on (examples from a longer list)",
+      "formation": [
+        "Noun 1 + や + Noun 2 (+ など)"
+      ],
+      "explanation": "や also lists nouns, but it suggests the list is only some examples and there are other things too, like 'A, B and so on'. など 'etc.' is often added at the end. Compare と, which gives a complete list.",
+      "examples": [
+        {
+          "ja": "冷蔵庫[れいぞうこ]に牛乳[ぎゅうにゅう]や卵[たまご]があります。",
+          "en": "There's milk, eggs and other things in the fridge."
+        },
+        {
+          "ja": "休[やす]みの日[ひ]は本[ほん]や雑誌[ざっし]などを読[よ]みます。",
+          "en": "On my days off I read books, magazines and so on."
+        },
+        {
+          "ja": "この店[みせ]では野菜[やさい]や果物[くだもの]を売[う]っています。",
+          "en": "This shop sells things like vegetables and fruit."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "テーブルの上[うえ]にりんご＿＿みかんなどがあります。",
+          "choices": [
+            "に",
+            "を",
+            "や",
+            "で"
+          ],
+          "answer": 2,
+          "en": "There are apples, mandarins and other things on the table."
+        },
+        {
+          "type": "cloze",
+          "sentence": "かばんに本[ほん]やノート＿＿が入[はい]っています。",
+          "choices": [
+            "から",
+            "だけ",
+            "まで",
+            "など"
+          ],
+          "answer": 3,
+          "en": "My bag has books, notebooks and other things in it."
+        },
+        {
+          "type": "order",
+          "prefix": "パーティーで",
+          "parts": [
+            "すしや",
+            "てんぷら",
+            "などを",
+            "たべました"
+          ],
+          "suffix": "。",
+          "en": "At the party I ate things like sushi and tempura."
+        }
+      ]
+    },
+    {
+      "id": "n5-kara-made",
+      "pattern": "〜から〜まで",
+      "meaning": "from ~ to / until ~",
+      "formation": [
+        "Time / Place + から (from)",
+        "Time / Place + まで (to, until)"
+      ],
+      "explanation": "から marks a starting point and まで marks an end point, for both time and place: 九時[くじ]から五時[ごじ]まで 'from 9 to 5', 東京[とうきょう]から大阪[おおさか]まで 'from Tokyo to Osaka'. Each one can also be used alone.",
+      "notes": "This から ('from') comes after a noun. A different から, meaning 'because', comes after a sentence.",
+      "examples": [
+        {
+          "ja": "銀行[ぎんこう]は九時[くじ]から三時[さんじ]までです。",
+          "en": "The bank is open from 9 to 3."
+        },
+        {
+          "ja": "家[いえ]から駅[えき]まで歩[ある]いて十分[じゅっぷん]です。",
+          "en": "It's a ten-minute walk from my house to the station."
+        },
+        {
+          "ja": "昨日[きのう]は夜[よる]まで勉強[べんきょう]した。",
+          "en": "Yesterday I studied until night."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "授業[じゅぎょう]は月曜日[げつようび]から金曜日[きんようび]＿＿です。",
+          "choices": [
+            "まで",
+            "から",
+            "に",
+            "で"
+          ],
+          "answer": 0,
+          "en": "Classes are from Monday to Friday."
+        },
+        {
+          "type": "cloze",
+          "sentence": "大阪[おおさか]＿＿東京[とうきょう]まで新幹線[しんかんせん]で行[い]きました。",
+          "choices": [
+            "へ",
+            "から",
+            "を",
+            "まで"
+          ],
+          "answer": 1,
+          "en": "I went from Osaka to Tokyo by bullet train."
+        },
+        {
+          "type": "order",
+          "prefix": "ここから",
+          "parts": [
+            "えき",
+            "まで",
+            "なんぷん",
+            "ぐらい"
+          ],
+          "suffix": "ですか。",
+          "en": "About how many minutes is it from here to the station?"
+        }
+      ]
+    },
+    {
+      "id": "n5-ni-target",
+      "pattern": "〜に (person: to / from)",
+      "meaning": "to (the person an action is aimed at)",
+      "formation": [
+        "Person + に + 会[あ]う / 電話[でんわ]する / あげる / 書[か]く / 教[おし]える",
+        "Person + に + もらう / 習[なら]う (from)"
+      ],
+      "explanation": "に marks the person an action is directed at: the person you give something to, call, write to, teach or meet. 友[とも]だちに会[あ]います 'meet a friend': note that Japanese uses に here, not を. With もらう 'receive' and 習[なら]う 'learn', に marks the person you get it from.",
+      "examples": [
+        {
+          "ja": "駅[えき]で先生[せんせい]に会[あ]いました。",
+          "en": "I met my teacher at the station."
+        },
+        {
+          "ja": "毎週[まいしゅう]、母[はは]に電話[でんわ]します。",
+          "en": "I call my mother every week."
+        },
+        {
+          "ja": "妹[いもうと]に本[ほん]をあげた。",
+          "en": "I gave my younger sister a book."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "昨日[きのう]、デパートで友[とも]だち＿＿会[あ]いました。",
+          "choices": [
+            "で",
+            "へ",
+            "に",
+            "を"
+          ],
+          "answer": 2,
+          "en": "Yesterday I met a friend at the department store."
+        },
+        {
+          "type": "cloze",
+          "sentence": "誕生日[たんじょうび]に父[ちち]＿＿時計[とけい]をもらいました。",
+          "choices": [
+            "で",
+            "へ",
+            "を",
+            "に"
+          ],
+          "answer": 3,
+          "en": "I got a watch from my father for my birthday."
+        },
+        {
+          "type": "order",
+          "prefix": "わたしは",
+          "parts": [
+            "くにの",
+            "かぞく",
+            "に",
+            "でんわします"
+          ],
+          "suffix": "。",
+          "en": "I call my family back home."
+        }
+      ]
+    },
+    {
+      "id": "n5-aru-iru",
+      "pattern": "ある / いる (existence)",
+      "meaning": "there is / there are; to have",
+      "formation": [
+        "Thing (not alive) + が + あります",
+        "Person / animal + が + います"
+      ],
+      "explanation": "Japanese has two verbs for 'there is'. ある (あります) is for things that are not alive, such as books, buildings and events. いる (います) is for living things that move: people and animals. ある is also used for 'have' (お金[かね]があります 'I have money') and for events (テストがあります 'there is a test').",
+      "notes": "Plants use ある: 木[き]があります. The plain negative of ある is ない (not あらない).",
+      "examples": [
+        {
+          "ja": "公園[こうえん]に大[おお]きい木[き]があります。",
+          "en": "There is a big tree in the park."
+        },
+        {
+          "ja": "教室[きょうしつ]に学生[がくせい]が三人[さんにん]います。",
+          "en": "There are three students in the classroom."
+        },
+        {
+          "ja": "明日[あした]、テストがある。",
+          "en": "There's a test tomorrow."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "庭[にわ]に犬[いぬ]が＿＿。",
+          "choices": [
+            "います",
+            "します",
+            "です",
+            "あります"
+          ],
+          "answer": 0,
+          "en": "There is a dog in the garden."
+        },
+        {
+          "type": "cloze",
+          "sentence": "私[わたし]の部屋[へや]にテレビが＿＿。",
+          "choices": [
+            "いました",
+            "あります",
+            "いません",
+            "います"
+          ],
+          "answer": 1,
+          "en": "There's a TV in my room."
+        },
+        {
+          "type": "order",
+          "prefix": "あそこに",
+          "parts": [
+            "おとこの",
+            "ひと",
+            "が",
+            "います"
+          ],
+          "suffix": "。",
+          "en": "There is a man over there."
+        }
+      ]
+    },
+    {
+      "id": "n5-ni-location",
+      "pattern": "〜に〜があります / 〜は〜にあります",
+      "meaning": "in / at (where something exists)",
+      "formation": [
+        "Place + に + Thing + が + あります / います (There is ~ in Place)",
+        "Thing + は + Place + に + あります / います (~ is in Place)",
+        "Noun + の + 上[うえ] / 下[した] / 中[なか] / 前[まえ] / 後[うし]ろ / 隣[となり]"
+      ],
+      "explanation": "With ある and いる, the place where something exists is marked with に, not で. There are two patterns: 'Place に X が あります' introduces something new ('There is a cat on the chair'), while 'X は Place に あります' says where a thing you already mentioned is ('The cat is on the chair'). Position words follow の: 机[つくえ]の上[うえ] 'on the desk', 駅[えき]の前[まえ] 'in front of the station'.",
+      "examples": [
+        {
+          "ja": "机[つくえ]の上[うえ]に辞書[じしょ]があります。",
+          "en": "There's a dictionary on the desk."
+        },
+        {
+          "ja": "田中[たなか]さんは今[いま]、二階[にかい]にいます。",
+          "en": "Mr. Tanaka is on the second floor now."
+        },
+        {
+          "ja": "郵便局[ゆうびんきょく]は銀行[ぎんこう]の隣[となり]にあります。",
+          "en": "The post office is next to the bank."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "猫[ねこ]はいすの下[した]＿＿います。",
+          "choices": [
+            "へ",
+            "を",
+            "に",
+            "で"
+          ],
+          "answer": 2,
+          "en": "The cat is under the chair."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：トイレはどこにありますか。B：トイレは二階[にかい]＿＿。",
+          "choices": [
+            "でいます",
+            "にいます",
+            "があります",
+            "にあります"
+          ],
+          "answer": 3,
+          "en": "A: Where is the restroom? B: It's on the second floor."
+        },
+        {
+          "type": "order",
+          "prefix": "銀行[ぎんこう]は",
+          "parts": [
+            "えき",
+            "の",
+            "まえに",
+            "あります"
+          ],
+          "suffix": "。",
+          "en": "The bank is in front of the station."
+        }
+      ]
+    },
+    {
+      "id": "n5-ga-subject",
+      "pattern": "〜が (subject)",
+      "meaning": "subject marker",
+      "formation": [
+        "Noun + が + Verb / Adjective",
+        "Question word + が + ...",
+        "Noun + が + 好[す]き / わかる / ある / ほしい"
+      ],
+      "explanation": "が marks the subject: who or what does something or is something. It is used (1) after question words: 誰[だれ]が来[き]ましたか, (2) in the answer to such questions, (3) when you describe something new you just noticed: あ、バスが来[き]ました, and (4) with words like 好[す]き, わかる, ある / いる and ほしい.",
+      "examples": [
+        {
+          "ja": "誰[だれ]が窓[まど]を開[あ]けましたか。",
+          "en": "Who opened the window?"
+        },
+        {
+          "ja": "あ、バスが来[き]ましたよ。",
+          "en": "Oh, the bus is here."
+        },
+        {
+          "ja": "私[わたし]は日本語[にほんご]が少[すこ]しわかります。",
+          "en": "I understand a little Japanese."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：誰[だれ]＿＿この絵[え]をかきましたか。B：山田[やまだ]さんです。",
+          "choices": [
+            "が",
+            "は",
+            "に",
+            "を"
+          ],
+          "answer": 0,
+          "en": "A: Who drew this picture? B: Mr. Yamada did."
+        },
+        {
+          "type": "cloze",
+          "sentence": "見[み]てください。あそこに猫[ねこ]＿＿います。",
+          "choices": [
+            "へ",
+            "が",
+            "を",
+            "で"
+          ],
+          "answer": 1,
+          "en": "Look. There's a cat over there."
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "どの",
+            "ひとが",
+            "たなかさん",
+            "ですか"
+          ],
+          "suffix": "",
+          "en": "Which person is Mr. Tanaka?"
+        }
+      ]
+    },
+    {
+      "id": "n5-wa-vs-ga",
+      "pattern": "は vs. が",
+      "meaning": "topic (は) vs. subject (が)",
+      "formation": [
+        "Known topic + は + new information",
+        "New information / question word + が"
+      ],
+      "explanation": "は sets the topic, 'as for X', and the important new information comes AFTER it. が puts the focus on the word BEFORE it. So 田中[たなか]さんは先生[せんせい]です answers 'What does Tanaka do?', while 田中[たなか]さんが先生[せんせい]です answers 'Who is the teacher?'. Question words always take が, never は, and in the answer the word that replaces the question word also takes が.",
+      "notes": "は is also used to contrast two things: 肉[にく]は食[た]べますが、魚[さかな]は食[た]べません。",
+      "examples": [
+        {
+          "ja": "A：誰[だれ]が山田[やまだ]さんですか。B：私[わたし]が山田[やまだ]です。",
+          "en": "A: Who is Yamada? B: I am Yamada."
+        },
+        {
+          "ja": "私[わたし]は山田[やまだ]です。よろしくお願[ねが]いします。",
+          "en": "I'm Yamada. Nice to meet you."
+        },
+        {
+          "ja": "ビールは飲[の]みますが、ワインは飲[の]みません。",
+          "en": "I drink beer, but I don't drink wine."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：どれ＿＿あなたのかさですか。B：その青[あお]いのです。",
+          "choices": [
+            "は",
+            "に",
+            "が",
+            "を"
+          ],
+          "answer": 2,
+          "en": "A: Which one is your umbrella? B: That blue one."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：田中[たなか]さんの仕事[しごと]は何[なん]ですか。B：田中[たなか]さん＿＿医者[いしゃ]です。",
+          "choices": [
+            "が",
+            "に",
+            "を",
+            "は"
+          ],
+          "answer": 3,
+          "en": "A: What is Mr. Tanaka's job? B: Mr. Tanaka is a doctor."
+        },
+        {
+          "type": "order",
+          "prefix": "A：誰[だれ]が来[き]ましたか。B：",
+          "parts": [
+            "わたしの",
+            "あに",
+            "が",
+            "きました"
+          ],
+          "suffix": "。",
+          "en": "A: Who came? B: My older brother came."
+        }
+      ]
+    },
+    {
+      "id": "n5-i-adjective",
+      "pattern": "い-adjectives (present)",
+      "meaning": "describing words that end in い",
+      "formation": [
+        "い-adj + です (polite)",
+        "Negative: drop い + くない / くないです / くありません",
+        "いい → よくない (irregular)"
+      ],
+      "explanation": "い-adjectives end in い, for example 高[たか]い 'expensive, tall', 大[おお]きい 'big' and おいしい 'tasty'. Add です after them to be polite: 高[たか]いです. For the negative, change the final い to くない (casual) or くないです / くありません (polite). いい 'good' is irregular: its negative is よくない.",
+      "notes": "高[たか]いじゃありません is a very common mistake. The negative is always made on the adjective itself: 高[たか]くないです.",
+      "examples": [
+        {
+          "ja": "この本[ほん]はおもしろいです。",
+          "en": "This book is interesting."
+        },
+        {
+          "ja": "今日[きょう]はあまり寒[さむ]くないです。",
+          "en": "It's not very cold today."
+        },
+        {
+          "ja": "その映画[えいが]、よくないよ。",
+          "en": "That movie isn't good."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "このラーメンはあまり辛[から]＿＿。",
+          "choices": [
+            "くないです",
+            "じゃないです",
+            "いです",
+            "くです"
+          ],
+          "answer": 0,
+          "en": "This ramen isn't very spicy."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：天気[てんき]はいいですか。B：いいえ、あまり＿＿。",
+          "choices": [
+            "いくないです",
+            "よくないです",
+            "いいです",
+            "よかったです"
+          ],
+          "answer": 1,
+          "en": "A: Is the weather good? B: No, not very."
+        },
+        {
+          "type": "order",
+          "prefix": "わたしの",
+          "parts": [
+            "へやは",
+            "あまり",
+            "ひろく",
+            "ないです"
+          ],
+          "suffix": "。",
+          "en": "My room isn't very big."
+        }
+      ]
+    },
+    {
+      "id": "n5-i-adjective-past",
+      "pattern": "い-adjectives (past)",
+      "meaning": "was ~ / was not ~ (い-adjectives)",
+      "formation": [
+        "Past: drop い + かった (+ です)",
+        "Past negative: drop い + くなかった (+ です)",
+        "いい → よかった / よくなかった"
+      ],
+      "explanation": "For the past, change the final い to かった: 楽[たの]しい becomes 楽[たの]しかった 'was fun'. For the past negative, change い to くなかった. Add です to make either one polite: 楽[たの]しかったです. Never say 楽[たの]しいでした; with い-adjectives the past is shown on the adjective, not on です.",
+      "examples": [
+        {
+          "ja": "旅行[りょこう]はとても楽[たの]しかったです。",
+          "en": "The trip was a lot of fun."
+        },
+        {
+          "ja": "昨日[きのう]のテストは難[むずか]しくなかった。",
+          "en": "Yesterday's test wasn't hard."
+        },
+        {
+          "ja": "天気[てんき]がよかったですから、散歩[さんぽ]しました。",
+          "en": "The weather was good, so I went for a walk."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "昨日[きのう]は暑[あつ]＿＿。",
+          "choices": [
+            "くでした",
+            "いだった",
+            "かったです",
+            "いでした"
+          ],
+          "answer": 2,
+          "en": "It was hot yesterday."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：パーティーはどうでしたか。B：あまり＿＿。",
+          "choices": [
+            "楽しくないでした",
+            "楽しかったです",
+            "楽しいでした",
+            "楽しくなかったです"
+          ],
+          "answer": 3,
+          "en": "A: How was the party? B: It wasn't much fun."
+        },
+        {
+          "type": "order",
+          "prefix": "昨日[きのう]見[み]た",
+          "parts": [
+            "えいがは",
+            "ぜんぜん",
+            "おもしろく",
+            "なかったです"
+          ],
+          "suffix": "。",
+          "en": "The movie I saw yesterday wasn't interesting at all."
+        }
+      ]
+    },
+    {
+      "id": "n5-na-adjective",
+      "pattern": "な-adjectives (present)",
+      "meaning": "describing words used with な before nouns",
+      "formation": [
+        "な-adj + です (polite) / だ (casual)",
+        "Negative: な-adj + ではありません / じゃないです / じゃない"
+      ],
+      "explanation": "な-adjectives such as 静[しず]か 'quiet', 元気[げんき] 'healthy, lively', 好[す]き 'liked' and 有名[ゆうめい] 'famous' behave like nouns at the end of a sentence: 静[しず]かです, 静[しず]かではありません. They are called な-adjectives because they take な before a noun. Watch out: きれい 'pretty, clean' and きらい 'disliked' end in い but are な-adjectives.",
+      "notes": "静[しず]かくない is wrong. Only real い-adjectives change い to く.",
+      "examples": [
+        {
+          "ja": "この町[まち]は静[しず]かです。",
+          "en": "This town is quiet."
+        },
+        {
+          "ja": "私[わたし]は料理[りょうり]があまり上手[じょうず]じゃありません。",
+          "en": "I'm not very good at cooking."
+        },
+        {
+          "ja": "この公園[こうえん]、きれいだね。",
+          "en": "This park is pretty, isn't it?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "この部屋[へや]はあまり＿＿。",
+          "choices": [
+            "静かじゃないです",
+            "静かいです",
+            "静かくないです",
+            "静かないです"
+          ],
+          "answer": 0,
+          "en": "This room isn't very quiet."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：この歌手[かしゅ]は有名[ゆうめい]ですか。B：はい、とても＿＿。",
+          "choices": [
+            "有名なです",
+            "有名です",
+            "有名くです",
+            "有名いです"
+          ],
+          "answer": 1,
+          "en": "A: Is this singer famous? B: Yes, very famous."
+        },
+        {
+          "type": "order",
+          "prefix": "あの",
+          "parts": [
+            "としょかんは",
+            "いつも",
+            "しずか",
+            "です"
+          ],
+          "suffix": "。",
+          "en": "That library is always quiet."
+        }
+      ]
+    },
+    {
+      "id": "n5-na-adjective-past",
+      "pattern": "な-adjectives (past)",
+      "meaning": "was ~ / was not ~ (な-adjectives)",
+      "formation": [
+        "Past: な-adj + でした / だった",
+        "Past negative: な-adj + ではありませんでした / じゃなかった(です)"
+      ],
+      "explanation": "The past of a な-adjective works exactly like a noun: 元気[げんき]でした 'was healthy', 元気[げんき]じゃありませんでした 'was not healthy'. The casual forms are だった and じゃなかった. Never use かった with な-adjectives: 静[しず]かかった is wrong.",
+      "examples": [
+        {
+          "ja": "子[こ]どものとき、野菜[やさい]が嫌[きら]いでした。",
+          "en": "I disliked vegetables when I was a child."
+        },
+        {
+          "ja": "昨日[きのう]は暇[ひま]じゃありませんでした。",
+          "en": "I wasn't free yesterday."
+        },
+        {
+          "ja": "昔[むかし]、この川[かわ]はきれいだった。",
+          "en": "Long ago, this river was clean."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "昨日[きのう]の夜[よる]は、町[まち]がとても静[しず]か＿＿。",
+          "choices": [
+            "いでした",
+            "かったです",
+            "でした",
+            "なでした"
+          ],
+          "answer": 2,
+          "en": "Last night the town was very quiet."
+        },
+        {
+          "type": "cloze",
+          "sentence": "先週[せんしゅう]は忙[いそが]しかったです。ぜんぜん暇[ひま]＿＿。",
+          "choices": [
+            "でした",
+            "くなかったです",
+            "かったです",
+            "じゃありませんでした"
+          ],
+          "answer": 3,
+          "en": "Last week was busy. I wasn't free at all."
+        },
+        {
+          "type": "order",
+          "prefix": "昔[むかし]、",
+          "parts": [
+            "この",
+            "まちは",
+            "にぎやか",
+            "でした"
+          ],
+          "suffix": "。",
+          "en": "Long ago, this town was lively."
+        }
+      ]
+    },
+    {
+      "id": "n5-adjective-noun",
+      "pattern": "Adjective + Noun",
+      "meaning": "describing a noun (い-adj + Noun / な-adj + な + Noun)",
+      "formation": [
+        "い-adj + Noun (高[たか]い山[やま])",
+        "な-adj + な + Noun (静[しず]かな町[まち])"
+      ],
+      "explanation": "To describe a noun, put the adjective directly in front of it. い-adjectives join as they are: 新[あたら]しい車[くるま] 'a new car'. な-adjectives need な between them and the noun: 有名[ゆうめい]な人[ひと] 'a famous person'. This な appears only before nouns, never at the end of a sentence.",
+      "notes": "Don't put の after an い-adjective: おいしいのケーキ is wrong. 大[おお]きい / 小[ちい]さい can also be 大[おお]きな / 小[ちい]さな before a noun.",
+      "examples": [
+        {
+          "ja": "京都[きょうと]は古[ふる]い町[まち]です。",
+          "en": "Kyoto is an old city."
+        },
+        {
+          "ja": "私[わたし]は静[しず]かな部屋[へや]が好[す]きです。",
+          "en": "I like quiet rooms."
+        },
+        {
+          "ja": "昨日[きのう]、きれいな花[はな]を買[か]った。",
+          "en": "I bought some pretty flowers yesterday."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "富士山[ふじさん]は有名[ゆうめい]＿＿山[やま]です。",
+          "choices": [
+            "な",
+            "に",
+            "い",
+            "の"
+          ],
+          "answer": 0,
+          "en": "Mt. Fuji is a famous mountain."
+        },
+        {
+          "type": "cloze",
+          "sentence": "あそこに＿＿建物[たてもの]があります。",
+          "choices": [
+            "高いな",
+            "高い",
+            "高く",
+            "高いの"
+          ],
+          "answer": 1,
+          "en": "There's a tall building over there."
+        },
+        {
+          "type": "order",
+          "prefix": "わたしは",
+          "parts": [
+            "しんせつな",
+            "ひとが",
+            "すき",
+            "です"
+          ],
+          "suffix": "。",
+          "en": "I like kind people."
+        }
+      ]
+    },
+    {
+      "id": "n5-ga-suki",
+      "pattern": "〜が好[す]き / 嫌[きら]い / 上手[じょうず] / 下手[へた]",
+      "meaning": "like / dislike / be good at / be bad at",
+      "formation": [
+        "Person + は + Noun + が + 好[す]きです / 嫌[きら]いです",
+        "Person + は + Noun + が + 上手[じょうず]です / 下手[へた]です"
+      ],
+      "explanation": "With 好[す]き 'like', 嫌[きら]い 'dislike', 上手[じょうず] 'good at' and 下手[へた] 'bad at', the thing you like or the skill is marked with が, not を. The person is usually marked with は. All four are な-adjectives, so the negative is じゃない / ではありません. 大好[だいす]き means 'love, like very much'.",
+      "notes": "Saying 上手[じょうず] about yourself can sound like boasting. It is mostly used to praise other people.",
+      "examples": [
+        {
+          "ja": "私[わたし]は猫[ねこ]が大好[だいす]きです。",
+          "en": "I love cats."
+        },
+        {
+          "ja": "弟[おとうと]は野菜[やさい]が嫌[きら]いです。",
+          "en": "My little brother dislikes vegetables."
+        },
+        {
+          "ja": "マリアさんは日本語[にほんご]が上手[じょうず]ですね。",
+          "en": "Maria, your Japanese is good."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "私[わたし]はスポーツ＿＿好[す]きです。",
+          "choices": [
+            "で",
+            "に",
+            "が",
+            "を"
+          ],
+          "answer": 2,
+          "en": "I like sports."
+        },
+        {
+          "type": "cloze",
+          "sentence": "姉[あね]は料理[りょうり]が＿＿です。姉[あね]の料理[りょうり]はとてもおいしいです。",
+          "choices": [
+            "きれい",
+            "嫌い",
+            "下手",
+            "上手"
+          ],
+          "answer": 3,
+          "en": "My older sister is good at cooking. Her cooking is very tasty."
+        },
+        {
+          "type": "order",
+          "prefix": "あなたは",
+          "parts": [
+            "どんな",
+            "おんがくが",
+            "すき",
+            "ですか"
+          ],
+          "suffix": "",
+          "en": "What kind of music do you like?"
+        }
+      ]
+    },
+    {
+      "id": "n5-adjective-te",
+      "pattern": "〜くて / 〜で (joining descriptions)",
+      "meaning": "~ and ~ (joining adjectives and nouns)",
+      "formation": [
+        "い-adj: drop い + くて (安[やす]い → 安[やす]くて)",
+        "いい → よくて",
+        "な-adj / Noun + で (静[しず]か → 静[しず]かで)"
+      ],
+      "explanation": "To join two descriptions with 'and', change the first one into its て-form. い-adjectives change い to くて; な-adjectives and nouns add で. The tense of the whole sentence is decided by the last word: 安[やす]くておいしかった 'was cheap and tasty'. This form can also give a simple reason: 高[たか]くて買[か]いませんでした 'It was expensive, so I didn't buy it.'",
+      "examples": [
+        {
+          "ja": "この店[みせ]は安[やす]くておいしいです。",
+          "en": "This restaurant is cheap and tasty."
+        },
+        {
+          "ja": "私[わたし]の部屋[へや]はきれいで明[あか]るいです。",
+          "en": "My room is clean and bright."
+        },
+        {
+          "ja": "兄[あに]は二十歳[はたち]で、大学生[だいがくせい]だ。",
+          "en": "My older brother is twenty and a university student."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "このかばんは軽[かる]＿＿便利[べんり]です。",
+          "choices": [
+            "くて",
+            "くで",
+            "いくて",
+            "いで"
+          ],
+          "answer": 0,
+          "en": "This bag is light and convenient."
+        },
+        {
+          "type": "cloze",
+          "sentence": "山田[やまだ]さんはハンサム＿＿やさしいです。",
+          "choices": [
+            "な",
+            "で",
+            "に",
+            "くて"
+          ],
+          "answer": 1,
+          "en": "Mr. Yamada is handsome and kind."
+        },
+        {
+          "type": "order",
+          "prefix": "あの",
+          "parts": [
+            "ホテルの",
+            "へやは",
+            "せまくて",
+            "くらかった"
+          ],
+          "suffix": "です。",
+          "en": "The rooms in that hotel were small and dark."
+        }
+      ]
+    },
+    {
+      "id": "n5-naru",
+      "pattern": "〜くなる / 〜になる",
+      "meaning": "become ~; get ~",
+      "formation": [
+        "い-adj: drop い + くなる (寒[さむ]い → 寒[さむ]くなる)",
+        "な-adj / Noun + になる (元気[げんき] → 元気[げんき]になる)"
+      ],
+      "explanation": "なる means 'become'. With い-adjectives, change い to く: 寒[さむ]くなりました 'It has gotten cold.' With な-adjectives and nouns, use に: 元気[げんき]になりました 'got better', 医者[いしゃ]になりたい 'want to become a doctor'. It describes a change from one state to another.",
+      "examples": [
+        {
+          "ja": "十月[じゅうがつ]になって、涼[すず]しくなりました。",
+          "en": "It's October now, and it has gotten cool."
+        },
+        {
+          "ja": "日本語[にほんご]が上手[じょうず]になりましたね。",
+          "en": "Your Japanese has gotten good."
+        },
+        {
+          "ja": "弟[おとうと]は来年[らいねん]、高校生[こうこうせい]になる。",
+          "en": "My little brother will become a high school student next year."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "冬[ふゆ]になって、寒[さむ]＿＿なりました。",
+          "choices": [
+            "に",
+            "な",
+            "く",
+            "で"
+          ],
+          "answer": 2,
+          "en": "Winter has come and it has gotten cold."
+        },
+        {
+          "type": "cloze",
+          "sentence": "部屋[へや]を掃除[そうじ]して、きれい＿＿なりました。",
+          "choices": [
+            "く",
+            "な",
+            "を",
+            "に"
+          ],
+          "answer": 3,
+          "en": "I cleaned the room and it became clean."
+        },
+        {
+          "type": "order",
+          "prefix": "かぜは",
+          "parts": [
+            "もう",
+            "よく",
+            "なり",
+            "ました"
+          ],
+          "suffix": "。",
+          "en": "My cold has already gotten better."
+        }
+      ]
+    },
+    {
+      "id": "n5-amari-zenzen",
+      "pattern": "あまり〜ない / ぜんぜん〜ない",
+      "meaning": "not very / not much; not at all",
+      "formation": [
+        "あまり + negative form",
+        "ぜんぜん + negative form"
+      ],
+      "explanation": "あまり and ぜんぜん are adverbs that go with a negative verb or adjective. あまり〜ない means 'not very' or 'not often'; ぜんぜん〜ない means 'not at all' or 'never'. At N5 level, always use them with a negative: あまり好[す]きです is wrong; say あまり好[す]きじゃないです.",
+      "examples": [
+        {
+          "ja": "私[わたし]はあまりテレビを見[み]ません。",
+          "en": "I don't watch TV much."
+        },
+        {
+          "ja": "このカレーはぜんぜん辛[から]くないです。",
+          "en": "This curry is not spicy at all."
+        },
+        {
+          "ja": "昨日[きのう]はあまり寝[ね]なかった。",
+          "en": "I didn't sleep much last night."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "私[わたし]はお酒[さけ]をぜんぜん＿＿。",
+          "choices": [
+            "飲みません",
+            "飲みました",
+            "飲みます",
+            "飲みたいです"
+          ],
+          "answer": 0,
+          "en": "I don't drink alcohol at all."
+        },
+        {
+          "type": "cloze",
+          "sentence": "今日[きょう]は＿＿寒[さむ]くないです。",
+          "choices": [
+            "とても",
+            "あまり",
+            "たくさん",
+            "よく"
+          ],
+          "answer": 1,
+          "en": "It's not very cold today."
+        },
+        {
+          "type": "order",
+          "prefix": "この",
+          "parts": [
+            "ほんは",
+            "あまり",
+            "おもしろく",
+            "ありません"
+          ],
+          "suffix": "。",
+          "en": "This book isn't very interesting."
+        }
+      ]
+    },
+    {
+      "id": "n5-donna",
+      "pattern": "どんな〜",
+      "meaning": "what kind of ~",
+      "formation": [
+        "どんな + Noun"
+      ],
+      "explanation": "どんな asks 'what kind of' and is always followed by a noun: どんな人[ひと] 'what kind of person'. The answer usually uses an adjective + noun. どう asks 'how' about something already mentioned and is not followed by a noun.",
+      "examples": [
+        {
+          "ja": "A：どんな音楽[おんがく]が好[す]きですか。B：静[しず]かな音楽[おんがく]が好[す]きです。",
+          "en": "A: What kind of music do you like? B: I like quiet music."
+        },
+        {
+          "ja": "新[あたら]しい先生[せんせい]はどんな人[ひと]ですか。",
+          "en": "What kind of person is the new teacher?"
+        },
+        {
+          "ja": "いつもどんな本[ほん]を読[よ]む？",
+          "en": "What kind of books do you usually read?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：田中[たなか]さんは＿＿人[ひと]ですか。B：とても親切[しんせつ]な人[ひと]です。",
+          "choices": [
+            "なに",
+            "どう",
+            "どんな",
+            "どれ"
+          ],
+          "answer": 2,
+          "en": "A: What kind of person is Mr. Tanaka? B: A very kind person."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：あなたの町[まち]は＿＿ところですか。B：小[ちい]さくて静[しず]かなところです。",
+          "choices": [
+            "どこ",
+            "どう",
+            "どの",
+            "どんな"
+          ],
+          "answer": 3,
+          "en": "A: What kind of place is your town? B: It's a small, quiet place."
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "どんな",
+            "りょうりを",
+            "つくり",
+            "ますか"
+          ],
+          "suffix": "",
+          "en": "What kind of food do you cook?"
+        }
+      ]
+    },
+    {
+      "id": "n5-dou-ikaga",
+      "pattern": "どう / いかが",
+      "meaning": "how; how about ~",
+      "formation": [
+        "Noun + は + どうですか / いかがですか",
+        "Noun + は + どうでしたか (how was ~)"
+      ],
+      "explanation": "どう means 'how'. 〜はどうですか asks for someone's opinion ('How is ~?') or makes a suggestion ('How about ~?'). 〜はどうでしたか asks how something was. いかが is a more polite version, often used when offering something: コーヒーはいかがですか 'Would you like some coffee?'",
+      "examples": [
+        {
+          "ja": "A：日本[にほん]の生活[せいかつ]はどうですか。B：とても楽[たの]しいです。",
+          "en": "A: How is life in Japan? B: It's a lot of fun."
+        },
+        {
+          "ja": "旅行[りょこう]はどうだった？",
+          "en": "How was the trip?"
+        },
+        {
+          "ja": "お茶[ちゃ]をもう一杯[いっぱい]いかがですか。",
+          "en": "Would you like another cup of tea?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：昨日[きのう]のテストは＿＿でしたか。B：ちょっと難[むずか]しかったです。",
+          "choices": [
+            "どう",
+            "だれ",
+            "どんな",
+            "どれ"
+          ],
+          "answer": 0,
+          "en": "A: How was yesterday's test? B: It was a bit hard."
+        },
+        {
+          "type": "cloze",
+          "sentence": "（お客[きゃく]さんに）コーヒーをもう一杯[いっぱい]＿＿ですか。",
+          "choices": [
+            "どれ",
+            "いかが",
+            "だれ",
+            "どこ"
+          ],
+          "answer": 1,
+          "en": "(To a guest) Would you like another cup of coffee?"
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "にほんの",
+            "たべものは",
+            "どう",
+            "ですか"
+          ],
+          "suffix": "",
+          "en": "How do you find Japanese food?"
+        }
+      ]
+    },
+    {
+      "id": "n5-itsu",
+      "pattern": "いつ",
+      "meaning": "when",
+      "formation": [
+        "いつ + Verb",
+        "Noun + は + いつ + ですか"
+      ],
+      "explanation": "いつ means 'when'. Unlike clock times and days, it never takes に: いつ行[い]きますか, not いつに. To ask for a clock time, use 何時[なんじ]; for a day of the week, 何曜日[なんようび]; for a date, 何日[なんにち].",
+      "examples": [
+        {
+          "ja": "誕生日[たんじょうび]はいつですか。",
+          "en": "When is your birthday?"
+        },
+        {
+          "ja": "いつ日本[にほん]へ来[き]ましたか。",
+          "en": "When did you come to Japan?"
+        },
+        {
+          "ja": "夏休[なつやす]みはいつから？",
+          "en": "When does summer vacation start?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：＿＿国[くに]へ帰[かえ]りますか。B：来月[らいげつ]帰[かえ]ります。",
+          "choices": [
+            "なに",
+            "どこ",
+            "いつ",
+            "だれ"
+          ],
+          "answer": 2,
+          "en": "A: When are you going back to your country? B: Next month."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：パーティーは何曜日[なんようび]ですか。B：＿＿です。",
+          "choices": [
+            "らいねん",
+            "さんじ",
+            "ごにん",
+            "どようび"
+          ],
+          "answer": 3,
+          "en": "A: What day of the week is the party? B: Saturday."
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "なつやすみは",
+            "いつ",
+            "から",
+            "ですか"
+          ],
+          "suffix": "",
+          "en": "When does summer vacation start?"
+        }
+      ]
+    },
+    {
+      "id": "n5-doushite",
+      "pattern": "どうして / なぜ",
+      "meaning": "why",
+      "formation": [
+        "どうして / なぜ + Sentence + か",
+        "Answer: Reason + からです"
+      ],
+      "explanation": "どうして and なぜ both mean 'why'. どうして is more common in conversation; なぜ sounds a little more formal or written. The answer often ends with 〜からです, 'It's because ~'.",
+      "examples": [
+        {
+          "ja": "A：どうして昨日[きのう]休[やす]みましたか。B：熱[ねつ]がありましたから。",
+          "en": "A: Why were you absent yesterday? B: Because I had a fever."
+        },
+        {
+          "ja": "なぜ日本語[にほんご]を勉強[べんきょう]していますか。",
+          "en": "Why are you studying Japanese?"
+        },
+        {
+          "ja": "どうして食[た]べない？",
+          "en": "Why aren't you eating?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：＿＿遅[おく]れましたか。B：電車[でんしゃ]が来[き]ませんでしたから。",
+          "choices": [
+            "どうして",
+            "どこ",
+            "どう",
+            "どれ"
+          ],
+          "answer": 0,
+          "en": "A: Why were you late? B: Because the train didn't come."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：どうしてそのかばんを買[か]いましたか。B：安[やす]かった＿＿です。",
+          "choices": [
+            "まで",
+            "から",
+            "ので",
+            "ね"
+          ],
+          "answer": 1,
+          "en": "A: Why did you buy that bag? B: Because it was cheap."
+        },
+        {
+          "type": "order",
+          "prefix": "なぜ",
+          "parts": [
+            "にほんで",
+            "はたらき",
+            "たい",
+            "ですか"
+          ],
+          "suffix": "",
+          "en": "Why do you want to work in Japan?"
+        }
+      ]
+    },
+    {
+      "id": "n5-ikura-ikutsu",
+      "pattern": "いくら / いくつ",
+      "meaning": "how much (money) / how many; how old",
+      "formation": [
+        "Noun + は + いくら + ですか",
+        "Noun + が + いくつ + ありますか",
+        "おいくつですか (polite: How old are you?)"
+      ],
+      "explanation": "いくら asks about price or an amount of money: これはいくらですか 'How much is this?' いくつ asks 'how many' for things counted with 〜つ, and it also asks age: おいくつですか 'How old are you?' (polite).",
+      "examples": [
+        {
+          "ja": "このシャツはいくらですか。",
+          "en": "How much is this shirt?"
+        },
+        {
+          "ja": "りんごはいくつありますか。",
+          "en": "How many apples are there?"
+        },
+        {
+          "ja": "A：お子[こ]さんはおいくつですか。B：五歳[ごさい]です。",
+          "en": "A: How old is your child? B: Five."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "すみません、この時計[とけい]は＿＿ですか。",
+          "choices": [
+            "だれ",
+            "いつ",
+            "いくら",
+            "いくつ"
+          ],
+          "answer": 2,
+          "en": "Excuse me, how much is this watch?"
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：卵[たまご]が＿＿ありますか。B：三[みっ]つあります。",
+          "choices": [
+            "いくら",
+            "どれ",
+            "なに",
+            "いくつ"
+          ],
+          "answer": 3,
+          "en": "A: How many eggs are there? B: There are three."
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "この",
+            "くつは",
+            "いくら",
+            "ですか"
+          ],
+          "suffix": "",
+          "en": "How much are these shoes?"
+        }
+      ]
+    },
+    {
+      "id": "n5-nanika-dareka",
+      "pattern": "何[なに]か / 誰[だれ]か / どこか",
+      "meaning": "something / someone / somewhere",
+      "formation": [
+        "Question word + か (何[なに]か, 誰[だれ]か, どこか, いつか)"
+      ],
+      "explanation": "Adding か to a question word makes a word with an 'unknown' meaning: 何[なに]か 'something', 誰[だれ]か 'someone', どこか 'somewhere', いつか 'someday'. They usually replace が and を (何[なに]か食[た]べます), but other particles stay (どこかへ行[い]きます). In questions they mean 'anything / anyone / anywhere', and you answer with はい or いいえ.",
+      "examples": [
+        {
+          "ja": "何[なに]か飲[の]みませんか。",
+          "en": "Would you like something to drink?"
+        },
+        {
+          "ja": "誰[だれ]か来[き]ましたよ。",
+          "en": "Someone has come."
+        },
+        {
+          "ja": "休[やす]みにどこかへ行[い]きましたか。",
+          "en": "Did you go anywhere during the break?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：週末[しゅうまつ]、＿＿へ行[い]きましたか。B：はい、海[うみ]へ行[い]きました。",
+          "choices": [
+            "どこか",
+            "どこ",
+            "どこが",
+            "どこも"
+          ],
+          "answer": 0,
+          "en": "A: Did you go anywhere on the weekend? B: Yes, I went to the beach."
+        },
+        {
+          "type": "cloze",
+          "sentence": "おなかがすきました。＿＿食[た]べたいです。",
+          "choices": [
+            "なにが",
+            "なにか",
+            "なにも",
+            "なんで"
+          ],
+          "answer": 1,
+          "en": "I'm hungry. I want to eat something."
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "どこか",
+            "しずかな",
+            "ところへ",
+            "いきたい"
+          ],
+          "suffix": "です。",
+          "en": "I want to go somewhere quiet."
+        }
+      ]
+    },
+    {
+      "id": "n5-nanimo",
+      "pattern": "何[なに]も / 誰[だれ]も / どこへも + negative",
+      "meaning": "nothing / no one / nowhere",
+      "formation": [
+        "何[なに]も + negative",
+        "誰[だれ]も + negative",
+        "どこ(へ)も + negative"
+      ],
+      "explanation": "A question word + も with a negative verb means 'not ... any': 何[なに]も食[た]べません 'I don't eat anything', 誰[だれ]もいません 'There is nobody.' The verb must be negative. Particles like へ and に go before も: どこへも行[い]きません 'I won't go anywhere.'",
+      "examples": [
+        {
+          "ja": "今朝[けさ]は何[なに]も食[た]べませんでした。",
+          "en": "I didn't eat anything this morning."
+        },
+        {
+          "ja": "教室[きょうしつ]には誰[だれ]もいません。",
+          "en": "There's nobody in the classroom."
+        },
+        {
+          "ja": "日曜日[にちようび]はどこへも行[い]かなかった。",
+          "en": "I didn't go anywhere on Sunday."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：何[なに]か買[か]いましたか。B：いいえ、＿＿買[か]いませんでした。",
+          "choices": [
+            "なにか",
+            "なにを",
+            "なにも",
+            "なにが"
+          ],
+          "answer": 2,
+          "en": "A: Did you buy anything? B: No, I didn't buy anything."
+        },
+        {
+          "type": "cloze",
+          "sentence": "部屋[へや]には＿＿いませんでした。",
+          "choices": [
+            "だれを",
+            "だれが",
+            "だれか",
+            "だれも"
+          ],
+          "answer": 3,
+          "en": "There was nobody in the room."
+        },
+        {
+          "type": "order",
+          "prefix": "昨日[きのう]は",
+          "parts": [
+            "どこ",
+            "へも",
+            "いき",
+            "ませんでした"
+          ],
+          "suffix": "。",
+          "en": "I didn't go anywhere yesterday."
+        }
+      ]
+    },
+    {
+      "id": "n5-ka-or",
+      "pattern": "〜か〜 (or)",
+      "meaning": "A or B",
+      "formation": [
+        "Noun 1 + か + Noun 2"
+      ],
+      "explanation": "か between two nouns means 'or': 紅茶[こうちゃ]かコーヒー 'tea or coffee'. It shows a choice between the items.",
+      "examples": [
+        {
+          "ja": "毎朝[まいあさ]、パンかご飯[はん]を食[た]べます。",
+          "en": "Every morning I eat bread or rice."
+        },
+        {
+          "ja": "土曜日[どようび]か日曜日[にちようび]に会[あ]いましょう。",
+          "en": "Let's meet on Saturday or Sunday."
+        },
+        {
+          "ja": "鉛筆[えんぴつ]かボールペンで書[か]いてください。",
+          "en": "Please write in pencil or ballpoint pen."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "飲[の]み物[もの]は、お茶[ちゃ]＿＿ジュースがいいです。どちらでもいいです。",
+          "choices": [
+            "か",
+            "で",
+            "を",
+            "の"
+          ],
+          "answer": 0,
+          "en": "For a drink, tea or juice would be good. Either is fine."
+        },
+        {
+          "type": "cloze",
+          "sentence": "来週[らいしゅう]の月曜日[げつようび]＿＿火曜日[かようび]に来[き]てください。",
+          "choices": [
+            "が",
+            "か",
+            "へ",
+            "を"
+          ],
+          "answer": 1,
+          "en": "Please come next Monday or Tuesday."
+        },
+        {
+          "type": "order",
+          "prefix": "休[やす]みの日[ひ]は",
+          "parts": [
+            "テニス",
+            "か",
+            "サッカーを",
+            "します"
+          ],
+          "suffix": "。",
+          "en": "On days off I play tennis or soccer."
+        }
+      ]
+    },
+    {
+      "id": "n5-ga-but",
+      "pattern": "〜が、〜 (but)",
+      "meaning": "..., but ...",
+      "formation": [
+        "Sentence 1 + が、+ Sentence 2"
+      ],
+      "explanation": "が at the end of the first half of a sentence means 'but' and joins two contrasting ideas. It usually comes after a polite form: 高[たか]いですが、おいしいです. Don't confuse it with the subject marker が, which comes right after a noun. It is also used as a soft opener: すみませんが、… 'Excuse me, but...'",
+      "examples": [
+        {
+          "ja": "この店[みせ]は高[たか]いですが、とてもおいしいです。",
+          "en": "This restaurant is expensive, but it's very good."
+        },
+        {
+          "ja": "日本語[にほんご]は難[むずか]しいですが、おもしろいです。",
+          "en": "Japanese is difficult, but interesting."
+        },
+        {
+          "ja": "すみませんが、ちょっと待[ま]ってください。",
+          "en": "Sorry, but please wait a moment."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "肉[にく]は好[す]きです＿＿、魚[さかな]は好[す]きじゃありません。",
+          "choices": [
+            "と",
+            "から",
+            "が",
+            "や"
+          ],
+          "answer": 2,
+          "en": "I like meat, but I don't like fish."
+        },
+        {
+          "type": "cloze",
+          "sentence": "昨日[きのう]は雨[あめ]でした＿＿、散歩[さんぽ]に行[い]きました。",
+          "choices": [
+            "から",
+            "か",
+            "まで",
+            "が"
+          ],
+          "answer": 3,
+          "en": "It rained yesterday, but I went for a walk."
+        },
+        {
+          "type": "order",
+          "prefix": "すみません",
+          "parts": [
+            "が",
+            "ちょっと",
+            "まって",
+            "ください"
+          ],
+          "suffix": "。",
+          "en": "Excuse me, but please wait a moment."
+        }
+      ]
+    },
+    {
+      "id": "n5-kara-because",
+      "pattern": "〜から (because)",
+      "meaning": "because ~; so ~",
+      "formation": [
+        "Reason + から、+ Result",
+        "Result。 + Reason + からです"
+      ],
+      "explanation": "から after a sentence means 'because' or 'so'. The reason comes first and the result second: 雨[あめ]ですから、行[い]きません 'It's raining, so I won't go.' This is the opposite order from English 'because'. In casual speech, nouns and な-adjectives take だ before から: 暇[ひま]だから.",
+      "examples": [
+        {
+          "ja": "時間[じかん]がありませんから、タクシーで行[い]きます。",
+          "en": "I don't have time, so I'll go by taxi."
+        },
+        {
+          "ja": "今日[きょう]は寒[さむ]いから、コートを着[き]ます。",
+          "en": "It's cold today, so I'll wear a coat."
+        },
+        {
+          "ja": "A：どうしてパーティーに来[き]ませんでしたか。B：かぜをひいていたからです。",
+          "en": "A: Why didn't you come to the party? B: Because I had a cold."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "明日[あした]はテストがあります＿＿、今晩[こんばん]勉強[べんきょう]します。",
+          "choices": [
+            "から",
+            "が",
+            "まで",
+            "か"
+          ],
+          "answer": 0,
+          "en": "I have a test tomorrow, so I'll study tonight."
+        },
+        {
+          "type": "cloze",
+          "sentence": "あの店[みせ]は安[やす]い＿＿、いつも人[ひと]が多[おお]いです。",
+          "choices": [
+            "が",
+            "から",
+            "まで",
+            "や"
+          ],
+          "answer": 1,
+          "en": "That shop is cheap, so it's always crowded."
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "あたまが",
+            "いたい",
+            "から",
+            "かえります"
+          ],
+          "suffix": "。",
+          "en": "I have a headache, so I'm going home."
+        }
+      ]
+    },
+    {
+      "id": "n5-soshite-sorekara",
+      "pattern": "そして / それから",
+      "meaning": "and; and then",
+      "formation": [
+        "Sentence 1。そして、Sentence 2。",
+        "Sentence 1。それから、Sentence 2。"
+      ],
+      "explanation": "そして and それから start a new sentence and connect it to the one before. そして means 'and' (adding another fact or the next step). それから stresses the order in time, 'and then, after that'; it can also add one more item to a list.",
+      "examples": [
+        {
+          "ja": "朝[あさ]ご飯[はん]を食[た]べました。それから、学校[がっこう]へ行[い]きました。",
+          "en": "I ate breakfast. Then I went to school."
+        },
+        {
+          "ja": "この部屋[へや]は広[ひろ]いです。そして、明[あか]るいです。",
+          "en": "This room is spacious. And it's bright."
+        },
+        {
+          "ja": "パンと牛乳[ぎゅうにゅう]を買[か]いました。それから、卵[たまご]も買[か]いました。",
+          "en": "I bought bread and milk. I also bought eggs."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "宿題[しゅくだい]をしました。＿＿、テレビを見[み]ました。",
+          "choices": [
+            "でも",
+            "しかし",
+            "それから",
+            "どうして"
+          ],
+          "answer": 2,
+          "en": "I did my homework. Then I watched TV."
+        },
+        {
+          "type": "cloze",
+          "sentence": "田中[たなか]さんはやさしいです。＿＿、おもしろいです。",
+          "choices": [
+            "じゃ",
+            "でも",
+            "だから",
+            "そして"
+          ],
+          "answer": 3,
+          "en": "Mr. Tanaka is kind. And he's funny."
+        },
+        {
+          "type": "order",
+          "prefix": "シャワーを浴[あ]びました。",
+          "parts": [
+            "それから",
+            "ともだちに",
+            "でんわ",
+            "しました"
+          ],
+          "suffix": "。",
+          "en": "I took a shower. Then I called a friend."
+        }
+      ]
+    },
+    {
+      "id": "n5-demo-shikashi",
+      "pattern": "でも / しかし",
+      "meaning": "but; however (at the start of a sentence)",
+      "formation": [
+        "Sentence 1。でも、Sentence 2。",
+        "Sentence 1。しかし、Sentence 2。"
+      ],
+      "explanation": "でも and しかし begin a new sentence and mean 'but' or 'however', showing a contrast with the sentence before. でも is used in conversation; しかし is more formal or written. Unlike the particle が, they cannot go in the middle of a sentence.",
+      "examples": [
+        {
+          "ja": "日本語[にほんご]は難[むずか]しいです。でも、楽[たの]しいです。",
+          "en": "Japanese is hard. But it's fun."
+        },
+        {
+          "ja": "あの店[みせ]は駅[えき]から遠[とお]い。しかし、いつも人[ひと]が多[おお]い。",
+          "en": "That shop is far from the station. However, it is always crowded."
+        },
+        {
+          "ja": "A：明日[あした]、行[い]きませんか。B：行[い]きたいです。でも、時間[じかん]がありません。",
+          "en": "A: Would you like to go tomorrow? B: I'd like to. But I don't have time."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "この服[ふく]はかわいいです。＿＿、ちょっと高[たか]いです。",
+          "choices": [
+            "でも",
+            "だから",
+            "それから",
+            "そして"
+          ],
+          "answer": 0,
+          "en": "These clothes are cute. But they're a bit expensive."
+        },
+        {
+          "type": "cloze",
+          "sentence": "毎日[まいにち]勉強[べんきょう]しました。＿＿、テストはよくなかったです。",
+          "choices": [
+            "だから",
+            "しかし",
+            "それから",
+            "そして"
+          ],
+          "answer": 1,
+          "en": "I studied every day. However, the test didn't go well."
+        },
+        {
+          "type": "order",
+          "prefix": "休[やす]みの日[ひ]でした。",
+          "parts": [
+            "でも",
+            "どこへも",
+            "いき",
+            "ませんでした"
+          ],
+          "suffix": "。",
+          "en": "It was my day off. But I didn't go anywhere."
+        }
+      ]
+    },
+    {
+      "id": "n5-mashou",
+      "pattern": "〜ましょう",
+      "meaning": "let's ~",
+      "formation": [
+        "Verb ます-stem + ましょう"
+      ],
+      "explanation": "〜ましょう means 'let's ~'. Use it to suggest doing something together, or to accept an invitation: ええ、行[い]きましょう 'Yes, let's go.' It sounds confident. When you are not sure the other person wants to, 〜ませんか is softer.",
+      "examples": [
+        {
+          "ja": "もう十二時[じゅうにじ]です。昼[ひる]ご飯[はん]を食[た]べましょう。",
+          "en": "It's already twelve. Let's have lunch."
+        },
+        {
+          "ja": "A：一緒[いっしょ]に帰[かえ]りませんか。B：ええ、帰[かえ]りましょう。",
+          "en": "A: Shall we go home together? B: Yes, let's."
+        },
+        {
+          "ja": "駅[えき]の前[まえ]で会[あ]いましょう。",
+          "en": "Let's meet in front of the station."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：映画[えいが]を見[み]に行[い]きませんか。B：いいですね。行[い]き＿＿。",
+          "choices": [
+            "ませんか",
+            "ました",
+            "ましょう",
+            "ません"
+          ],
+          "answer": 2,
+          "en": "A: Would you like to go see a movie? B: Sounds good. Let's go."
+        },
+        {
+          "type": "cloze",
+          "sentence": "疲[つか]れましたね。ちょっと休[やす]＿＿。",
+          "choices": [
+            "むましょう",
+            "みません",
+            "みまして",
+            "みましょう"
+          ],
+          "answer": 3,
+          "en": "We're tired, aren't we? Let's take a short rest."
+        },
+        {
+          "type": "order",
+          "prefix": "さあ、",
+          "parts": [
+            "あたらしい",
+            "かんじを",
+            "おぼえ",
+            "ましょう"
+          ],
+          "suffix": "。",
+          "en": "Now, let's learn the new kanji."
+        }
+      ]
+    },
+    {
+      "id": "n5-masenka",
+      "pattern": "〜ませんか",
+      "meaning": "won't you ~? / would you like to ~? (invitation)",
+      "formation": [
+        "Verb ます-stem + ませんか"
+      ],
+      "explanation": "〜ませんか looks like a negative question ('won't you ~?'), but it is used as a polite invitation: 'Would you like to ~ (with me)?' It is softer than 〜ましょう because it leaves the choice to the listener. Accept with ええ、〜ましょう or いいですね; decline politely with すみません、ちょっと….",
+      "examples": [
+        {
+          "ja": "日曜日[にちようび]、一緒[いっしょ]にテニスをしませんか。",
+          "en": "Would you like to play tennis together on Sunday?"
+        },
+        {
+          "ja": "A：お茶[ちゃ]を飲[の]みませんか。B：ええ、ありがとうございます。",
+          "en": "A: Would you like some tea? B: Yes, thank you."
+        },
+        {
+          "ja": "今度[こんど]、うちへ遊[あそ]びに来[き]ませんか。",
+          "en": "Why don't you come over to my place sometime?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：今晩[こんばん]、一緒[いっしょ]に食事[しょくじ]をし＿＿。B：ええ、いいですね。",
+          "choices": [
+            "ませんか",
+            "ませんでした",
+            "ません",
+            "ましたか"
+          ],
+          "answer": 0,
+          "en": "A: Would you like to have dinner together tonight? B: Yes, sounds good."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：明日[あした]、海[うみ]へ行[い]きませんか。B：すみません、明日[あした]は＿＿。",
+          "choices": [
+            "行きましょう",
+            "ちょっと…",
+            "いいですね",
+            "ぜひ"
+          ],
+          "answer": 1,
+          "en": "A: Would you like to go to the beach tomorrow? B: Sorry, tomorrow is a bit..."
+        },
+        {
+          "type": "order",
+          "prefix": "明日[あした]、いっしょに",
+          "parts": [
+            "えいがを",
+            "み",
+            "に",
+            "いきませんか"
+          ],
+          "suffix": "。",
+          "en": "Would you like to go see a movie together tomorrow?"
+        }
+      ]
+    },
+    {
+      "id": "n5-mashouka",
+      "pattern": "〜ましょうか",
+      "meaning": "shall I ~? / shall we ~?",
+      "formation": [
+        "Verb ます-stem + ましょうか"
+      ],
+      "explanation": "〜ましょうか has two uses. (1) Offering help: 'Shall I ~?' 窓[まど]を開[あ]けましょうか 'Shall I open the window?' (2) Deciding something together: 'Shall we ~?' 何[なに]を食[た]べましょうか 'What shall we eat?' The situation tells you which one it is.",
+      "notes": "To accept an offer, say ありがとうございます、お願[ねが]いします. To decline, いいえ、大丈夫[だいじょうぶ]です.",
+      "examples": [
+        {
+          "ja": "重[おも]い荷物[にもつ]ですね。一[ひと]つ持[も]ちましょうか。",
+          "en": "That's heavy luggage. Shall I carry one?"
+        },
+        {
+          "ja": "もう遅[おそ]いですから、帰[かえ]りましょうか。",
+          "en": "It's already late, so shall we go home?"
+        },
+        {
+          "ja": "A：どこで会[あ]いましょうか。B：駅[えき]の前[まえ]はどうですか。",
+          "en": "A: Where shall we meet? B: How about in front of the station?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "暑[あつ]いですね。エアコンをつけ＿＿。",
+          "choices": [
+            "ません",
+            "ました",
+            "ましょうか",
+            "ませんでした"
+          ],
+          "answer": 2,
+          "en": "It's hot, isn't it? Shall I turn on the air conditioner?"
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：明日[あした]、何時[なんじ]に会[あ]い＿＿。B：十時[じゅうじ]はどうですか。",
+          "choices": [
+            "ました",
+            "ませんか",
+            "ましたか",
+            "ましょうか"
+          ],
+          "answer": 3,
+          "en": "A: What time shall we meet tomorrow? B: How about ten?"
+        },
+        {
+          "type": "order",
+          "prefix": "雨[あめ]ですね。",
+          "parts": [
+            "タクシーを",
+            "よび",
+            "ましょう",
+            "か"
+          ],
+          "suffix": "。",
+          "en": "It's raining. Shall I call a taxi?"
+        }
+      ]
+    },
+    {
+      "id": "n5-tai",
+      "pattern": "〜たい",
+      "meaning": "want to ~",
+      "formation": [
+        "Verb ます-stem + たい(です)",
+        "Negative: 〜たくない",
+        "Past: 〜たかった"
+      ],
+      "explanation": "〜たい says what YOU want to do: 食[た]べたい 'I want to eat'. Attach it to the ます-stem (食[た]べます → 食[た]べ). It changes like an い-adjective: たいです, たくない, たかった. The object can be marked with を or が. Use it for yourself, or to ask the listener directly; for other people Japanese uses different expressions.",
+      "notes": "Asking a superior 〜たいですか directly can sound too personal. Offers like 〜ましょうか are more polite.",
+      "examples": [
+        {
+          "ja": "私[わたし]は日本[にほん]へ行[い]きたいです。",
+          "en": "I want to go to Japan."
+        },
+        {
+          "ja": "今日[きょう]は何[なに]も食[た]べたくない。",
+          "en": "I don't want to eat anything today."
+        },
+        {
+          "ja": "子[こ]どものとき、パイロットになりたかったです。",
+          "en": "When I was a child, I wanted to become a pilot."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "のどがかわきました。冷[つめ]たい水[みず]が飲[の]み＿＿です。",
+          "choices": [
+            "たい",
+            "ない",
+            "ます",
+            "たく"
+          ],
+          "answer": 0,
+          "en": "I'm thirsty. I want to drink cold water."
+        },
+        {
+          "type": "cloze",
+          "sentence": "疲[つか]れましたから、今日[きょう]はどこへも行[い]き＿＿。",
+          "choices": [
+            "たいです",
+            "たくないです",
+            "たかったです",
+            "ましょう"
+          ],
+          "answer": 1,
+          "en": "I'm tired, so today I don't want to go anywhere."
+        },
+        {
+          "type": "order",
+          "prefix": "わたしは",
+          "parts": [
+            "あたらしい",
+            "パソコンが",
+            "かい",
+            "たいです"
+          ],
+          "suffix": "。",
+          "en": "I want to buy a new computer."
+        }
+      ]
+    },
+    {
+      "id": "n5-hoshii",
+      "pattern": "〜がほしい",
+      "meaning": "want (something)",
+      "formation": [
+        "Noun + が + ほしい(です)",
+        "Negative: ほしくない; Past: ほしかった"
+      ],
+      "explanation": "ほしい means 'want (a thing)'. The thing you want is marked with が. It is an い-adjective, so it changes to ほしくない and ほしかった. Compare 〜たい, which is for wanting to DO something. Like たい, ほしい is used for your own wishes or when asking the listener.",
+      "examples": [
+        {
+          "ja": "新[あたら]しい自転車[じてんしゃ]がほしいです。",
+          "en": "I want a new bicycle."
+        },
+        {
+          "ja": "誕生日[たんじょうび]に何[なに]がほしい？",
+          "en": "What do you want for your birthday?"
+        },
+        {
+          "ja": "子[こ]どものとき、犬[いぬ]がほしかったです。",
+          "en": "When I was a child, I wanted a dog."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "私[わたし]は大[おお]きいテレビ＿＿ほしいです。",
+          "choices": [
+            "に",
+            "へ",
+            "が",
+            "で"
+          ],
+          "answer": 2,
+          "en": "I want a big TV."
+        },
+        {
+          "type": "cloze",
+          "sentence": "車[くるま]はいりません。あまり＿＿。",
+          "choices": [
+            "ほしかったです",
+            "ほしいです",
+            "ほしいでした",
+            "ほしくないです"
+          ],
+          "answer": 3,
+          "en": "I don't need a car. I don't really want one."
+        },
+        {
+          "type": "order",
+          "prefix": "わたしは",
+          "parts": [
+            "あかい",
+            "かさが",
+            "ほしい",
+            "です"
+          ],
+          "suffix": "。",
+          "en": "I want a red umbrella."
+        }
+      ]
+    },
+    {
+      "id": "n5-ni-iku",
+      "pattern": "〜に行[い]く / 〜に来[く]る (purpose)",
+      "meaning": "go / come (in order) to do ~",
+      "formation": [
+        "Verb ます-stem + に + 行[い]く / 来[く]る / 帰[かえ]る",
+        "Activity noun + に + 行[い]く (買[か]い物[もの]に, 散歩[さんぽ]に)"
+      ],
+      "explanation": "To say you go somewhere in order to do something, put the ます-stem of the verb + に before 行[い]く, 来[く]る or 帰[かえ]る: 本[ほん]を借[か]りに行[い]きます 'I'll go to borrow a book.' With activity nouns such as 買[か]い物[もの] 'shopping' or 散歩[さんぽ] 'a walk', just add に. The place is marked with へ or に.",
+      "examples": [
+        {
+          "ja": "図書館[としょかん]へ本[ほん]を借[か]りに行[い]きます。",
+          "en": "I'm going to the library to borrow a book."
+        },
+        {
+          "ja": "友[とも]だちが日本[にほん]へ遊[あそ]びに来[き]ました。",
+          "en": "A friend came to Japan for a visit."
+        },
+        {
+          "ja": "週末[しゅうまつ]、デパートへ買[か]い物[もの]に行[い]った。",
+          "en": "On the weekend I went shopping at a department store."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "郵便局[ゆうびんきょく]へ切手[きって]を買[か]い＿＿行[い]きます。",
+          "choices": [
+            "に",
+            "を",
+            "で",
+            "へ"
+          ],
+          "answer": 0,
+          "en": "I'm going to the post office to buy stamps."
+        },
+        {
+          "type": "cloze",
+          "sentence": "昼休[ひるやす]みに、コンビニへお弁当[べんとう]を＿＿行[い]きました。",
+          "choices": [
+            "買います",
+            "買いに",
+            "買いて",
+            "買うに"
+          ],
+          "answer": 1,
+          "en": "At lunch break I went to the convenience store to buy a boxed lunch."
+        },
+        {
+          "type": "order",
+          "prefix": "明日[あした]、公園[こうえん]へ",
+          "parts": [
+            "きれいな",
+            "さくらを",
+            "み",
+            "に"
+          ],
+          "suffix": "行[い]きます。",
+          "en": "Tomorrow I'll go to the park to see the beautiful cherry blossoms."
+        }
+      ]
+    },
+    {
+      "id": "n5-dake",
+      "pattern": "〜だけ",
+      "meaning": "only; just",
+      "formation": [
+        "Noun / Number + だけ"
+      ],
+      "explanation": "だけ means 'only' or 'just'. It comes right after the word it limits: 一[ひと]つだけ 'only one', 水[みず]だけ 'only water'. It often replaces が and を, and other particles can follow it: 日曜日[にちようび]だけに. Unlike some other words for 'only', the verb after だけ can be positive.",
+      "examples": [
+        {
+          "ja": "朝[あさ]はコーヒーだけ飲[の]みます。",
+          "en": "In the morning I only drink coffee."
+        },
+        {
+          "ja": "このクラスに日本人[にほんじん]は一人[ひとり]だけいます。",
+          "en": "There is only one Japanese person in this class."
+        },
+        {
+          "ja": "ちょっとだけ待[ま]って。",
+          "en": "Wait just a little."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "財布[さいふ]に百円[ひゃくえん]＿＿あります。",
+          "choices": [
+            "まで",
+            "しか",
+            "だけ",
+            "から"
+          ],
+          "answer": 2,
+          "en": "I have only 100 yen in my wallet."
+        },
+        {
+          "type": "cloze",
+          "sentence": "テストは名前[なまえ]＿＿書[か]きました。答[こた]えはわかりませんでした。",
+          "choices": [
+            "か",
+            "も",
+            "や",
+            "だけ"
+          ],
+          "answer": 3,
+          "en": "On the test I only wrote my name. I didn't know the answers."
+        },
+        {
+          "type": "order",
+          "prefix": "今朝[けさ]は",
+          "parts": [
+            "くだもの",
+            "だけ",
+            "たべ",
+            "ました"
+          ],
+          "suffix": "。",
+          "en": "This morning I ate only fruit."
+        }
+      ]
+    },
+    {
+      "id": "n5-gurai-goro",
+      "pattern": "〜ぐらい / 〜ごろ",
+      "meaning": "about (amount) / around (point in time)",
+      "formation": [
+        "Amount / length of time + ぐらい (くらい)",
+        "Point in time + ごろ"
+      ],
+      "explanation": "ぐらい (also くらい) means 'about' for amounts, numbers and lengths of time: 一時間[いちじかん]ぐらい 'about an hour'. ごろ means 'around' for a point in time: 三時[さんじ]ごろ 'around three o'clock'. ごろ can be used with or without に after it.",
+      "examples": [
+        {
+          "ja": "駅[えき]まで十分[じゅっぷん]ぐらいかかります。",
+          "en": "It takes about ten minutes to the station."
+        },
+        {
+          "ja": "毎晩[まいばん]十一時[じゅういちじ]ごろ寝[ね]ます。",
+          "en": "I go to bed around eleven every night."
+        },
+        {
+          "ja": "その本[ほん]は千円[せんえん]くらいだった。",
+          "en": "That book was about 1,000 yen."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "昨日[きのう]は六時[ろくじ]＿＿家[いえ]に帰[かえ]りました。",
+          "choices": [
+            "ごろ",
+            "まで",
+            "など",
+            "だけ"
+          ],
+          "answer": 0,
+          "en": "Yesterday I got home around six."
+        },
+        {
+          "type": "cloze",
+          "sentence": "日本[にほん]に来[き]て、三年[さんねん]＿＿になります。",
+          "choices": [
+            "ごろ",
+            "ぐらい",
+            "など",
+            "だけ"
+          ],
+          "answer": 1,
+          "en": "It's been about three years since I came to Japan."
+        },
+        {
+          "type": "order",
+          "prefix": "パーティーには",
+          "parts": [
+            "にじゅう",
+            "にん",
+            "ぐらい",
+            "きました"
+          ],
+          "suffix": "。",
+          "en": "About twenty people came to the party."
+        }
+      ]
+    },
+    {
+      "id": "n5-counters",
+      "pattern": "Counters (〜つ, 〜人[にん], 〜枚[まい], 〜本[ほん], 〜冊[さつ] ...)",
+      "meaning": "counting things",
+      "formation": [
+        "Noun + が / を + Number + Counter + Verb",
+        "りんごを三[みっ]つ買[か]います。",
+        "何[なん] + Counter = how many (何人[なんにん], 何枚[なんまい])"
+      ],
+      "explanation": "Japanese counts things with a number plus a counter word that depends on the kind of thing: 〜つ for general things (ひとつ, ふたつ, みっつ … とお), 〜人[にん] for people (but 一人[ひとり], 二人[ふたり]), 〜枚[まい] for flat things like paper and shirts, 〜本[ほん] for long thin things like pens and bottles, 〜冊[さつ] for books, 〜台[だい] for machines and cars, 〜匹[ひき] for small animals, and 〜個[こ] for small objects. The number + counter usually goes after the particle, right before the verb, with no particle of its own.",
+      "notes": "Some numbers change sound: 一本[いっぽん], 三本[さんぼん], 六本[ろっぽん]; 一匹[いっぴき], 三匹[さんびき]; 一冊[いっさつ]. Four people is 四人[よにん].",
+      "examples": [
+        {
+          "ja": "りんごを三[みっ]つください。",
+          "en": "Three apples, please."
+        },
+        {
+          "ja": "私[わたし]の家族[かぞく]は四人[よにん]です。",
+          "en": "There are four people in my family."
+        },
+        {
+          "ja": "切手[きって]を五枚[ごまい]買[か]いました。",
+          "en": "I bought five stamps."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "机[つくえ]の上[うえ]にペンが二[に]＿＿あります。",
+          "choices": [
+            "人",
+            "台",
+            "本",
+            "枚"
+          ],
+          "answer": 2,
+          "en": "There are two pens on the desk."
+        },
+        {
+          "type": "cloze",
+          "sentence": "教室[きょうしつ]に学生[がくせい]が＿＿います。",
+          "choices": [
+            "さんまい",
+            "みっつ",
+            "さんぼん",
+            "さんにん"
+          ],
+          "answer": 3,
+          "en": "There are three students in the classroom."
+        },
+        {
+          "type": "order",
+          "prefix": "昨日[きのう]、",
+          "parts": [
+            "ほんを",
+            "さん",
+            "さつ",
+            "かいました"
+          ],
+          "suffix": "。",
+          "en": "Yesterday I bought three books."
+        }
+      ]
+    },
+    {
+      "id": "n5-mou-mada",
+      "pattern": "もう / まだ",
+      "meaning": "already; not yet; still",
+      "formation": [
+        "もう + Verb ました (already)",
+        "まだ + Verb ていません (not yet)",
+        "まだ + positive (still)"
+      ],
+      "explanation": "もう with a past verb means 'already': もう食[た]べました. まだ with a negative means 'not yet', and the usual verb form is 〜ていません: まだ食[た]べていません 'I haven't eaten yet.' A short answer is いいえ、まだです. まだ with a positive means 'still': まだ雨[あめ]です 'It's still raining.'",
+      "notes": "もう with a negative means 'not anymore': もうたばこを吸[す]いません 'I don't smoke anymore.'",
+      "examples": [
+        {
+          "ja": "A：もう昼[ひる]ご飯[はん]を食[た]べましたか。B：いいえ、まだです。",
+          "en": "A: Have you had lunch yet? B: No, not yet."
+        },
+        {
+          "ja": "宿題[しゅくだい]はまだ終[お]わっていません。",
+          "en": "My homework isn't finished yet."
+        },
+        {
+          "ja": "兄[あに]はもう寝[ね]ました。",
+          "en": "My older brother has already gone to bed."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：もう宿題[しゅくだい]をしましたか。B：いいえ、＿＿していません。",
+          "choices": [
+            "まだ",
+            "もう",
+            "すぐ",
+            "よく"
+          ],
+          "answer": 0,
+          "en": "A: Have you done your homework yet? B: No, I haven't done it yet."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：レポートは？B：＿＿出[だ]しましたよ。昨日[きのう]出[だ]しました。",
+          "choices": [
+            "あまり",
+            "もう",
+            "まだ",
+            "ぜんぜん"
+          ],
+          "answer": 1,
+          "en": "A: What about the report? B: I've already handed it in. I handed it in yesterday."
+        },
+        {
+          "type": "order",
+          "prefix": "A：もう昼[ひる]ご飯[はん]を食[た]べましたか。B：",
+          "parts": [
+            "いいえ、",
+            "まだ",
+            "たべて",
+            "いません"
+          ],
+          "suffix": "。",
+          "en": "A: Have you eaten lunch yet? B: No, I haven't eaten yet."
+        }
+      ]
+    },
+    {
+      "id": "n5-dictionary-form",
+      "pattern": "Verb groups and the dictionary form",
+      "meaning": "plain present form of verbs (casual 'do / will do')",
+      "formation": [
+        "Group 1 (う-verbs): ます-stem ends in an -i sound; change it to -u (書[か]きます → 書[か]く, 待[ま]ちます → 待[ま]つ, 買[か]います → 買[か]う)",
+        "Group 2 (る-verbs): ます-stem + る (食[た]べます → 食[た]べる, 見[み]ます → 見[み]る)",
+        "Group 3 (irregular): します → する, 来[き]ます → 来[く]る"
+      ],
+      "explanation": "The dictionary form is the plain, casual present/future form of a verb. It is used with friends and family, and many grammar patterns are built on it. Verbs fall into three groups, and you need the group to make every other form. Most verbs ending in -iru or -eru are Group 2, but some, such as 帰[かえ]る, 入[はい]る, 走[はし]る and 知[し]る, are Group 1 (帰[かえ]ります, not 帰[かえ]ます).",
+      "notes": "Casual conversation uses the dictionary form where polite speech uses 〜ます: 明日[あした]行[い]く？ = 明日[あした]行[い]きますか。",
+      "examples": [
+        {
+          "ja": "毎日[まいにち]、日本語[にほんご]を勉強[べんきょう]する。",
+          "en": "I study Japanese every day."
+        },
+        {
+          "ja": "明日[あした]、友[とも]だちが来[く]る。",
+          "en": "A friend is coming tomorrow."
+        },
+        {
+          "ja": "私[わたし]は毎朝[まいあさ]コーヒーを飲[の]む。",
+          "en": "I drink coffee every morning."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "「帰[かえ]ります」の辞書形[じしょけい]は「＿＿」です。",
+          "choices": [
+            "かえれる",
+            "かえりる",
+            "かえる",
+            "かえう"
+          ],
+          "answer": 2,
+          "en": "The dictionary form of 帰ります (go home) is かえる."
+        },
+        {
+          "type": "cloze",
+          "sentence": "（友[とも]だちに）明日[あした]、先生[せんせい]がうちに＿＿よ。",
+          "choices": [
+            "くます",
+            "こる",
+            "きる",
+            "くる"
+          ],
+          "answer": 3,
+          "en": "(To a friend) The teacher is coming to my house tomorrow."
+        },
+        {
+          "type": "order",
+          "prefix": "これから、",
+          "parts": [
+            "たんじょうびの",
+            "ケーキを",
+            "かい",
+            "に"
+          ],
+          "suffix": "行[い]く。",
+          "en": "I'm going to go buy a birthday cake now."
+        }
+      ]
+    },
+    {
+      "id": "n5-nai-form",
+      "pattern": "〜ない (plain negative)",
+      "meaning": "don't / won't (casual)",
+      "formation": [
+        "Group 1: change the final -u to -a + ない (書[か]く → 書[か]かない, 飲[の]む → 飲[の]まない)",
+        "Group 1 ending in う: う → わ + ない (買[か]う → 買[か]わない)",
+        "Group 2: drop る + ない (食[た]べる → 食[た]べない)",
+        "する → しない, 来[く]る → 来[こ]ない, ある → ない"
+      ],
+      "explanation": "The ない form is the casual negative, 'don't / won't'. Group 1 verbs change the last -u sound to -a and add ない; verbs that end in う become わない, not あない. Group 2 verbs drop る and add ない. The verb ある 'exist' simply becomes ない. The ない form changes like an い-adjective, so its past is 〜なかった 'didn't'.",
+      "examples": [
+        {
+          "ja": "今日[きょう]は学校[がっこう]へ行[い]かない。",
+          "en": "I'm not going to school today."
+        },
+        {
+          "ja": "私[わたし]は肉[にく]を食[た]べない。",
+          "en": "I don't eat meat."
+        },
+        {
+          "ja": "昨日[きのう]は誰[だれ]も来[こ]なかった。",
+          "en": "Nobody came yesterday."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "明日[あした]は雨[あめ]だから、テニスを＿＿。",
+          "choices": [
+            "しない",
+            "しなく",
+            "すない",
+            "さない"
+          ],
+          "answer": 0,
+          "en": "It's going to rain tomorrow, so I won't play tennis."
+        },
+        {
+          "type": "cloze",
+          "sentence": "（友[とも]だちに）A：コーヒー、飲[の]む？B：ううん、今[いま]は＿＿。",
+          "choices": [
+            "飲みない",
+            "飲まない",
+            "飲むない",
+            "飲まなく"
+          ],
+          "answer": 1,
+          "en": "(To a friend) A: Want some coffee? B: No, not now."
+        },
+        {
+          "type": "order",
+          "prefix": "今日[きょう]は",
+          "parts": [
+            "かいしゃ",
+            "へ",
+            "いか",
+            "ない"
+          ],
+          "suffix": "。",
+          "en": "I'm not going to the office today."
+        }
+      ]
+    },
+    {
+      "id": "n5-ta-form",
+      "pattern": "〜た (plain past)",
+      "meaning": "did (casual)",
+      "formation": [
+        "Group 2: drop る + た (食[た]べる → 食[た]べた)",
+        "Group 1: う / つ / る → った; む / ぶ / ぬ → んだ; く → いた; ぐ → いだ; す → した",
+        "行[い]く → 行[い]った (exception)",
+        "する → した, 来[く]る → 来[き]た",
+        "Past negative: 〜なかった"
+      ],
+      "explanation": "The た form is the casual past: 食[た]べた 'ate', 行[い]った 'went'. It is made exactly like the て-form, but with た / だ instead of て / で, so if you know one you know the other. The negative past is the ない form changed to なかった: 食[た]べなかった 'didn't eat'.",
+      "examples": [
+        {
+          "ja": "昨日[きのう]、友[とも]だちと映画[えいが]を見[み]た。",
+          "en": "I saw a movie with a friend yesterday."
+        },
+        {
+          "ja": "週末[しゅうまつ]は本[ほん]を読[よ]んだ。",
+          "en": "I read a book on the weekend."
+        },
+        {
+          "ja": "先週[せんしゅう]、京都[きょうと]へ行[い]った。",
+          "en": "I went to Kyoto last week."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "昨日[きのう]、図書館[としょかん]で本[ほん]を三冊[さんさつ]＿＿。",
+          "choices": [
+            "借りって",
+            "借りだ",
+            "借りた",
+            "借った"
+          ],
+          "answer": 2,
+          "en": "Yesterday I borrowed three books from the library."
+        },
+        {
+          "type": "cloze",
+          "sentence": "夏休[なつやす]みに海[うみ]で＿＿。",
+          "choices": [
+            "泳いた",
+            "泳んだ",
+            "泳った",
+            "泳いだ"
+          ],
+          "answer": 3,
+          "en": "I swam in the sea during summer vacation."
+        },
+        {
+          "type": "order",
+          "prefix": "ゆうべ、",
+          "parts": [
+            "とても",
+            "こわい",
+            "ゆめを",
+            "みた"
+          ],
+          "suffix": "。",
+          "en": "Last night I had a very scary dream."
+        }
+      ]
+    },
+    {
+      "id": "n5-te-form",
+      "pattern": "Verb て-form",
+      "meaning": "connecting form of verbs (used in many patterns)",
+      "formation": [
+        "Group 2: drop る + て (食[た]べる → 食[た]べて)",
+        "Group 1: う / つ / る → って; む / ぶ / ぬ → んで; く → いて; ぐ → いで; す → して",
+        "行[い]く → 行[い]って (exception)",
+        "する → して, 来[く]る → 来[き]て"
+      ],
+      "explanation": "The て-form is not a tense by itself. It is a connecting form used in many patterns, such as 〜てください, 〜ている and 〜てもいい. Group 2 verbs simply change る to て. Group 1 verbs change their ending depending on the last sound, as listed above. 行[い]く is the one exception: 行[い]って, not 行[い]いて.",
+      "examples": [
+        {
+          "ja": "ここに名前[なまえ]を書[か]いて。",
+          "en": "Write your name here."
+        },
+        {
+          "ja": "ちょっと待[ま]ってください。",
+          "en": "Please wait a moment."
+        },
+        {
+          "ja": "この本[ほん]を読[よ]んでください。",
+          "en": "Please read this book."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "ちょっと＿＿ください。",
+          "choices": [
+            "待って",
+            "待んで",
+            "待て",
+            "待いて"
+          ],
+          "answer": 0,
+          "en": "Please wait a moment."
+        },
+        {
+          "type": "cloze",
+          "sentence": "すみません、もう少[すこ]しゆっくり＿＿ください。",
+          "choices": [
+            "話って",
+            "話して",
+            "話いて",
+            "話んで"
+          ],
+          "answer": 1,
+          "en": "Excuse me, please speak a little more slowly."
+        },
+        {
+          "type": "order",
+          "prefix": "この",
+          "parts": [
+            "かんじの",
+            "よみかたを",
+            "おしえて",
+            "ください"
+          ],
+          "suffix": "。",
+          "en": "Please teach me how to read this kanji."
+        }
+      ]
+    },
+    {
+      "id": "n5-te-sequence",
+      "pattern": "〜て、〜 (and then)",
+      "meaning": "do A, (and then) B",
+      "formation": [
+        "Verb 1 て-form + (Verb 2 て-form +) final Verb"
+      ],
+      "explanation": "To join actions in the order they happen, put every verb except the last one into the て-form: 起[お]きて、顔[かお]を洗[あら]って、朝[あさ]ご飯[はん]を食[た]べます. The last verb decides the tense and politeness of the whole sentence. The て-form can also show how something is done: 歩[ある]いて行[い]きます 'go on foot'.",
+      "examples": [
+        {
+          "ja": "朝[あさ]起[お]きて、シャワーを浴[あ]びます。",
+          "en": "I get up in the morning and take a shower."
+        },
+        {
+          "ja": "昨日[きのう]は渋谷[しぶや]へ行[い]って、買[か]い物[もの]をしました。",
+          "en": "Yesterday I went to Shibuya and did some shopping."
+        },
+        {
+          "ja": "うちに帰[かえ]って、すぐ寝[ね]た。",
+          "en": "I went home and went straight to bed."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "デパートへ＿＿、くつを買[か]いました。",
+          "choices": [
+            "行きて",
+            "行いて",
+            "行って",
+            "行んで"
+          ],
+          "answer": 2,
+          "en": "I went to the department store and bought shoes."
+        },
+        {
+          "type": "cloze",
+          "sentence": "毎朝[まいあさ]、顔[かお]を＿＿、歯[は]をみがきます。",
+          "choices": [
+            "洗いて",
+            "洗て",
+            "洗んで",
+            "洗って"
+          ],
+          "answer": 3,
+          "en": "Every morning I wash my face and brush my teeth."
+        },
+        {
+          "type": "order",
+          "prefix": "昨日[きのう]は",
+          "parts": [
+            "としょかんへ",
+            "いって",
+            "しゅくだいを",
+            "しました"
+          ],
+          "suffix": "。",
+          "en": "Yesterday I went to the library and did my homework."
+        }
+      ]
+    },
+    {
+      "id": "n5-te-kudasai",
+      "pattern": "〜てください",
+      "meaning": "please (do) ~",
+      "formation": [
+        "Verb て-form + ください"
+      ],
+      "explanation": "〜てください is a polite request: 'please (do) ~'. Teachers, shop staff and signs use it a lot. To ask for a THING rather than an action, use Noun + をください: 水[みず]をください 'Water, please.'",
+      "notes": "Among friends and family, the て-form alone is a casual request: ちょっと待[ま]って。",
+      "examples": [
+        {
+          "ja": "ここに名前[なまえ]を書[か]いてください。",
+          "en": "Please write your name here."
+        },
+        {
+          "ja": "すみません、もう一度[いちど]言[い]ってください。",
+          "en": "Excuse me, please say it once more."
+        },
+        {
+          "ja": "窓[まど]を開[あ]けて。",
+          "en": "Open the window."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "暗[くら]いですね。電気[でんき]を＿＿ください。",
+          "choices": [
+            "つけて",
+            "つけ",
+            "つける",
+            "つけた"
+          ],
+          "answer": 0,
+          "en": "It's dark, isn't it? Please turn on the light."
+        },
+        {
+          "type": "cloze",
+          "sentence": "すみません、そのりんごを三[みっ]つ＿＿。",
+          "choices": [
+            "てください",
+            "ください",
+            "にください",
+            "でください"
+          ],
+          "answer": 1,
+          "en": "Excuse me, three of those apples, please."
+        },
+        {
+          "type": "order",
+          "prefix": "すみません、",
+          "parts": [
+            "もう",
+            "すこし",
+            "ゆっくり",
+            "はなしてください"
+          ],
+          "suffix": "。",
+          "en": "Excuse me, please speak a little more slowly."
+        }
+      ]
+    },
+    {
+      "id": "n5-te-iru",
+      "pattern": "〜ている",
+      "meaning": "is ~ing; (a continuing state)",
+      "formation": [
+        "Verb て-form + いる / います"
+      ],
+      "explanation": "〜ている has two main uses at N5. (1) An action in progress: 今[いま]、雨[あめ]が降[ふ]っています 'It's raining now.' (2) A state that continues, or a regular activity such as a job: 結婚[けっこん]しています 'is married', 東京[とうきょう]に住[す]んでいます 'lives in Tokyo', 銀行[ぎんこう]で働[はたら]いています 'works at a bank'. In casual speech the い is often dropped: 食[た]べてる.",
+      "notes": "知[し]る 'know' is used as 知[し]っています, but 'I don't know' is 知[し]りません.",
+      "examples": [
+        {
+          "ja": "母[はは]は今[いま]、料理[りょうり]をしています。",
+          "en": "My mother is cooking right now."
+        },
+        {
+          "ja": "姉[あね]は結婚[けっこん]していて、大阪[おおさか]に住[す]んでいる。",
+          "en": "My older sister is married and lives in Osaka."
+        },
+        {
+          "ja": "父[ちち]は銀行[ぎんこう]で働[はたら]いています。",
+          "en": "My father works at a bank."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：田中[たなか]さんは今[いま]、何[なに]をしていますか。B：あそこで新聞[しんぶん]を読[よ]んで＿＿。",
+          "choices": [
+            "ください",
+            "します",
+            "います",
+            "あります"
+          ],
+          "answer": 2,
+          "en": "A: What is Mr. Tanaka doing now? B: He's reading the newspaper over there."
+        },
+        {
+          "type": "cloze",
+          "sentence": "私[わたし]は東京[とうきょう]に＿＿。",
+          "choices": [
+            "住んでください",
+            "住みました",
+            "住んであります",
+            "住んでいます"
+          ],
+          "answer": 3,
+          "en": "I live in Tokyo."
+        },
+        {
+          "type": "order",
+          "prefix": "兄[あに]は",
+          "parts": [
+            "ぎんこう",
+            "で",
+            "はたらいて",
+            "います"
+          ],
+          "suffix": "。",
+          "en": "My older brother works at a bank."
+        }
+      ]
+    },
+    {
+      "id": "n5-te-mo-ii",
+      "pattern": "〜てもいい",
+      "meaning": "it's OK to ~; may I ~?",
+      "formation": [
+        "Verb て-form + もいい(です)",
+        "Question: Verb て-form + もいいですか"
+      ],
+      "explanation": "〜てもいいです means 'it's OK to ~ / you may ~'. As a question, 〜てもいいですか asks for permission: 'May I ~?' To give permission, answer はい、どうぞ or ええ、いいですよ. To refuse politely, say すみません、ちょっと….",
+      "examples": [
+        {
+          "ja": "この部屋[へや]でたばこを吸[す]ってもいいですか。",
+          "en": "May I smoke in this room?"
+        },
+        {
+          "ja": "宿題[しゅくだい]は明日[あした]出[だ]してもいいです。",
+          "en": "You may hand in the homework tomorrow."
+        },
+        {
+          "ja": "A：これ、食[た]べてもいい？B：うん、いいよ。",
+          "en": "A: Can I eat this? B: Yeah, sure."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "すみません、ちょっとトイレに行[い]って＿＿。",
+          "choices": [
+            "もいいですか",
+            "ください",
+            "いません",
+            "はいけません"
+          ],
+          "answer": 0,
+          "en": "Excuse me, may I go to the restroom?"
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：窓[まど]を開[あ]けてもいいですか。B：はい、＿＿。",
+          "choices": [
+            "いけません",
+            "どうぞ",
+            "どういたしまして",
+            "すみません"
+          ],
+          "answer": 1,
+          "en": "A: May I open the window? B: Yes, go ahead."
+        },
+        {
+          "type": "order",
+          "prefix": "この",
+          "parts": [
+            "ペンを",
+            "ちょっと",
+            "かりても",
+            "いいですか"
+          ],
+          "suffix": "",
+          "en": "May I borrow this pen for a moment?"
+        }
+      ]
+    },
+    {
+      "id": "n5-te-wa-ikenai",
+      "pattern": "〜てはいけない",
+      "meaning": "must not ~",
+      "formation": [
+        "Verb て-form + はいけない / はいけません"
+      ],
+      "explanation": "〜てはいけません means 'you must not ~' and forbids something. It is often used for rules: ここで写真[しゃしん]を撮[と]ってはいけません. Because it sounds strong, it is used by teachers, parents and signs, not toward people above you. It is the 'no' answer to 〜てもいいですか.",
+      "notes": "In casual speech it often becomes 〜ちゃだめ / 〜じゃだめ: 食[た]べちゃだめ。",
+      "examples": [
+        {
+          "ja": "ここで写真[しゃしん]を撮[と]ってはいけません。",
+          "en": "You must not take photos here."
+        },
+        {
+          "ja": "テストのとき、辞書[じしょ]を見[み]てはいけません。",
+          "en": "You must not look at a dictionary during the test."
+        },
+        {
+          "ja": "夜[よる]遅[おそ]く電話[でんわ]してはいけないよ。",
+          "en": "You shouldn't call late at night."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：ここでたばこを吸[す]ってもいいですか。B：いいえ、吸[す]って＿＿。",
+          "choices": [
+            "もいいです",
+            "います",
+            "はいけません",
+            "ください"
+          ],
+          "answer": 2,
+          "en": "A: May I smoke here? B: No, you must not."
+        },
+        {
+          "type": "cloze",
+          "sentence": "この川[かわ]は危[あぶ]ないです。泳[およ]いでは＿＿。",
+          "choices": [
+            "いいです",
+            "います",
+            "ください",
+            "いけません"
+          ],
+          "answer": 3,
+          "en": "This river is dangerous. You must not swim here."
+        },
+        {
+          "type": "order",
+          "prefix": "授業中[じゅぎょうちゅう]に",
+          "parts": [
+            "けいたいでんわを",
+            "つかって",
+            "は",
+            "いけません"
+          ],
+          "suffix": "。",
+          "en": "You must not use your cell phone during class."
+        }
+      ]
+    },
+    {
+      "id": "n5-te-kara",
+      "pattern": "〜てから",
+      "meaning": "after doing ~; (first) ~ and then",
+      "formation": [
+        "Verb 1 て-form + から + Verb 2"
+      ],
+      "explanation": "〜てから means 'after doing ~, ...' and stresses that the first action is finished before the second one starts. Plain 〜て just lists actions in order; 〜てから makes the order itself the point: 'do A first, then B'.",
+      "notes": "Don't confuse it with から 'because', which comes after the plain or polite form: 食[た]べたから 'because I ate'.",
+      "examples": [
+        {
+          "ja": "手[て]を洗[あら]ってから、ご飯[はん]を食[た]べましょう。",
+          "en": "Let's wash our hands and then eat."
+        },
+        {
+          "ja": "日本[にほん]に来[き]てから、日本語[にほんご]の勉強[べんきょう]を始[はじ]めました。",
+          "en": "I started studying Japanese after I came to Japan."
+        },
+        {
+          "ja": "宿題[しゅくだい]をしてから、テレビを見[み]る。",
+          "en": "I'll watch TV after I do my homework."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "シャワーを浴[あ]び＿＿、寝[ね]ます。",
+          "choices": [
+            "てから",
+            "まえに",
+            "ながら",
+            "たり"
+          ],
+          "answer": 0,
+          "en": "I'll take a shower and then go to bed."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：いつ国[くに]へ帰[かえ]りますか。B：大学[だいがく]を卒業[そつぎょう]して＿＿、帰[かえ]ります。",
+          "choices": [
+            "に",
+            "から",
+            "まで",
+            "で"
+          ],
+          "answer": 1,
+          "en": "A: When will you go back to your country? B: After I graduate from university."
+        },
+        {
+          "type": "order",
+          "prefix": "毎朝[まいあさ]",
+          "parts": [
+            "かおを",
+            "あらって",
+            "から",
+            "あさごはんを"
+          ],
+          "suffix": "食[た]べます。",
+          "en": "Every morning I wash my face and then eat breakfast."
+        }
+      ]
+    },
+    {
+      "id": "n5-naide-kudasai",
+      "pattern": "〜ないでください",
+      "meaning": "please don't ~",
+      "formation": [
+        "Verb ない-form + でください"
+      ],
+      "explanation": "〜ないでください is a polite request NOT to do something: 'please don't ~'. Make the ない form, then add でください: 忘[わす]れる → 忘[わす]れないでください 'Please don't forget.' It is softer than 〜てはいけません. In casual speech, just say 〜ないで.",
+      "examples": [
+        {
+          "ja": "ここに荷物[にもつ]を置[お]かないでください。",
+          "en": "Please don't put your bags here."
+        },
+        {
+          "ja": "心配[しんぱい]しないでください。",
+          "en": "Please don't worry."
+        },
+        {
+          "ja": "明日[あした]のテスト、忘[わす]れないでね。",
+          "en": "Don't forget tomorrow's test, OK?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "ここで写真[しゃしん]を＿＿ください。",
+          "choices": [
+            "撮るないで",
+            "撮らなくて",
+            "撮らないで",
+            "撮りないで"
+          ],
+          "answer": 2,
+          "en": "Please don't take photos here."
+        },
+        {
+          "type": "cloze",
+          "sentence": "大切[たいせつ]な本[ほん]ですから、なくさないで＿＿。",
+          "choices": [
+            "いけません",
+            "います",
+            "もいいです",
+            "ください"
+          ],
+          "answer": 3,
+          "en": "It's an important book, so please don't lose it."
+        },
+        {
+          "type": "order",
+          "prefix": "あぶないですから、",
+          "parts": [
+            "この",
+            "ボタンを",
+            "おさない",
+            "でください"
+          ],
+          "suffix": "。",
+          "en": "It's dangerous, so please don't press this button."
+        }
+      ]
+    },
+    {
+      "id": "n5-nakereba-naranai",
+      "pattern": "〜なければならない",
+      "meaning": "must ~; have to ~",
+      "formation": [
+        "Verb ない-form: change ない to なければ + ならない / なりません",
+        "行[い]かない → 行[い]かなければなりません",
+        "Also: 〜なければいけません (same meaning)"
+      ],
+      "explanation": "〜なければなりません means 'must ~' or 'have to ~'. Take the ない form, change the final い to ければ, and add なりません (polite) or ならない (plain). It expresses a duty that comes from rules or circumstances. 〜なければいけません means the same and is very common in speech.",
+      "notes": "In casual speech it is shortened to 〜なきゃ or 〜なくちゃ: もう帰[かえ]らなきゃ。 'I have to go home now.'",
+      "examples": [
+        {
+          "ja": "明日[あした]は朝[あさ]六時[ろくじ]に起[お]きなければなりません。",
+          "en": "Tomorrow I have to get up at six in the morning."
+        },
+        {
+          "ja": "毎日[まいにち]、この薬[くすり]を飲[の]まなければならない。",
+          "en": "I have to take this medicine every day."
+        },
+        {
+          "ja": "毎日[まいにち]、犬[いぬ]と散歩[さんぽ]しなければいけません。",
+          "en": "I have to walk the dog every day."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "明日[あした]テストがありますから、今晩[こんばん]勉強[べんきょう]し＿＿。",
+          "choices": [
+            "なければなりません",
+            "ないでください",
+            "なくてもいいです",
+            "てはいけません"
+          ],
+          "answer": 0,
+          "en": "I have a test tomorrow, so I have to study tonight."
+        },
+        {
+          "type": "cloze",
+          "sentence": "ここではパスポートを＿＿なりません。",
+          "choices": [
+            "見せても",
+            "見せなければ",
+            "見せないで",
+            "見せなくて"
+          ],
+          "answer": 1,
+          "en": "You have to show your passport here."
+        },
+        {
+          "type": "order",
+          "prefix": "明日[あした]は",
+          "parts": [
+            "はやく",
+            "おき",
+            "なければ",
+            "なりません"
+          ],
+          "suffix": "。",
+          "en": "Tomorrow I have to get up early."
+        }
+      ]
+    },
+    {
+      "id": "n5-nakute-mo-ii",
+      "pattern": "〜なくてもいい",
+      "meaning": "don't have to ~; it's OK not to ~",
+      "formation": [
+        "Verb ない-form: change ない to なくて + もいい(です)",
+        "行[い]かない → 行[い]かなくてもいいです"
+      ],
+      "explanation": "〜なくてもいいです means 'you don't have to ~' or 'it's OK not to ~'. It is the opposite of 〜なければなりません, and the natural 'no' answer to 〜なければなりませんか. Make the ない form, change い to くて, and add もいい.",
+      "examples": [
+        {
+          "ja": "明日[あした]は休[やす]みですから、早[はや]く起[お]きなくてもいいです。",
+          "en": "Tomorrow is a day off, so I don't have to get up early."
+        },
+        {
+          "ja": "A：靴[くつ]を脱[ぬ]がなければなりませんか。B：いいえ、脱[ぬ]がなくてもいいですよ。",
+          "en": "A: Do I have to take off my shoes? B: No, you don't have to."
+        },
+        {
+          "ja": "全部[ぜんぶ]食[た]べなくてもいいよ。",
+          "en": "You don't have to eat all of it."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：名前[なまえ]を書[か]かなければなりませんか。B：いいえ、書[か]か＿＿。",
+          "choices": [
+            "ていません",
+            "なくてください",
+            "なくてもいいです",
+            "なければなりません"
+          ],
+          "answer": 2,
+          "en": "A: Do I have to write my name? B: No, you don't have to."
+        },
+        {
+          "type": "cloze",
+          "sentence": "今日[きょう]は雨[あめ]が降[ふ]らないから、かさを持[も]って行[い]か＿＿。",
+          "choices": [
+            "なければならない",
+            "てもいい",
+            "なくていけない",
+            "なくてもいい"
+          ],
+          "answer": 3,
+          "en": "It won't rain today, so you don't have to take an umbrella."
+        },
+        {
+          "type": "order",
+          "prefix": "この宿題[しゅくだい]は",
+          "parts": [
+            "あした",
+            "ださ",
+            "なくても",
+            "いいです"
+          ],
+          "suffix": "。",
+          "en": "You don't have to hand in this homework tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "n5-ta-koto-ga-aru",
+      "pattern": "〜たことがある",
+      "meaning": "have (ever) done ~ (experience)",
+      "formation": [
+        "Verb た-form + ことがある / ことがあります",
+        "Negative: Verb た-form + ことがない / ことがありません"
+      ],
+      "explanation": "〜たことがあります means 'I have done ~ (at some time in my life)' and talks about experience. 〜たことがありません means 'I have never done ~'. It is used for experiences that are somewhat special, not for everyday actions you did recently.",
+      "notes": "一度[いちど]も + 〜たことがない means 'have never once ~'.",
+      "examples": [
+        {
+          "ja": "富士山[ふじさん]に登[のぼ]ったことがあります。",
+          "en": "I have climbed Mt. Fuji."
+        },
+        {
+          "ja": "私[わたし]はまだ一度[いちど]も飛行機[ひこうき]に乗[の]ったことがない。",
+          "en": "I have never been on a plane."
+        },
+        {
+          "ja": "日本[にほん]の映画[えいが]を見[み]たことがありますか。",
+          "en": "Have you ever seen a Japanese movie?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "私[わたし]はすしを食[た]べた＿＿があります。",
+          "choices": [
+            "こと",
+            "ほう",
+            "から",
+            "まえ"
+          ],
+          "answer": 0,
+          "en": "I have eaten sushi before."
+        },
+        {
+          "type": "cloze",
+          "sentence": "京都[きょうと]へは一度[いちど]＿＿ことがあります。",
+          "choices": [
+            "行き",
+            "行った",
+            "行かない",
+            "行って"
+          ],
+          "answer": 1,
+          "en": "I have been to Kyoto once."
+        },
+        {
+          "type": "order",
+          "prefix": "あなたは",
+          "parts": [
+            "にほんの",
+            "おまつりを",
+            "みた",
+            "ことがありますか"
+          ],
+          "suffix": "",
+          "en": "Have you ever seen a Japanese festival?"
+        }
+      ]
+    },
+    {
+      "id": "n5-tari-tari",
+      "pattern": "〜たり〜たりする",
+      "meaning": "do things like A and B",
+      "formation": [
+        "Verb 1 た-form + り + Verb 2 た-form + り + する"
+      ],
+      "explanation": "〜たり〜たりします gives a few example actions out of many: 'do things like A and B'. Make the た form and add り, then finish with する in the tense you need (します, しました, しています). Unlike 〜て, it does not show the order of the actions; it just gives examples.",
+      "examples": [
+        {
+          "ja": "週末[しゅうまつ]は掃除[そうじ]をしたり、洗濯[せんたく]をしたりします。",
+          "en": "On weekends I do things like cleaning and laundry."
+        },
+        {
+          "ja": "昨日[きのう]は友[とも]だちと話[はな]したり、ゲームをしたりした。",
+          "en": "Yesterday I talked and played games with friends."
+        },
+        {
+          "ja": "休[やす]みの日[ひ]は本[ほん]を読[よ]んだり、音楽[おんがく]を聞[き]いたりしています。",
+          "en": "On my days off I read books, listen to music and so on."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "日曜日[にちようび]は買[か]い物[もの]に行[い]ったり、映画[えいが]を見[み]たり＿＿。",
+          "choices": [
+            "です",
+            "あります",
+            "します",
+            "います"
+          ],
+          "answer": 2,
+          "en": "On Sundays I do things like go shopping and watch movies."
+        },
+        {
+          "type": "cloze",
+          "sentence": "夏休[なつやす]みは海[うみ]で＿＿、山[やま]に登[のぼ]ったりしました。",
+          "choices": [
+            "泳ぎたり",
+            "泳ぐたり",
+            "泳いたり",
+            "泳いだり"
+          ],
+          "answer": 3,
+          "en": "During summer vacation I swam in the sea, climbed mountains and so on."
+        },
+        {
+          "type": "order",
+          "prefix": "休[やす]みの日[ひ]は本[ほん]を",
+          "parts": [
+            "よんだり",
+            "おんがくを",
+            "きいたり",
+            "して"
+          ],
+          "suffix": "います。",
+          "en": "On days off I read books, listen to music and so on."
+        }
+      ]
+    },
+    {
+      "id": "n5-hou-ga-ii",
+      "pattern": "〜たほうがいい / 〜ないほうがいい",
+      "meaning": "you'd better ~ / you'd better not ~",
+      "formation": [
+        "Verb た-form + ほうがいい(です)",
+        "Verb ない-form + ほうがいい(です)"
+      ],
+      "explanation": "〜たほうがいいです gives advice: 'you should ~ / you'd better ~'. Note that the positive uses the PAST (た) form, even though the advice is about the future. For 'you'd better not', use the ない form: 行[い]かないほうがいいです. It is quite direct, so be careful using it with people above you.",
+      "examples": [
+        {
+          "ja": "熱[ねつ]がありますね。病院[びょういん]へ行[い]ったほうがいいですよ。",
+          "en": "You have a fever. You'd better go to the hospital."
+        },
+        {
+          "ja": "夜[よる]は一人[ひとり]で歩[ある]かないほうがいい。",
+          "en": "You'd better not walk alone at night."
+        },
+        {
+          "ja": "寝[ね]る前[まえ]に、コーヒーを飲[の]まないほうがいいですよ。",
+          "en": "You shouldn't drink coffee before going to bed."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "かぜですか。今日[きょう]は早[はや]く＿＿ほうがいいですよ。",
+          "choices": [
+            "寝た",
+            "寝ない",
+            "寝ます",
+            "寝て"
+          ],
+          "answer": 0,
+          "en": "Do you have a cold? You'd better go to bed early today."
+        },
+        {
+          "type": "cloze",
+          "sentence": "この水[みず]は飲[の]ま＿＿ほうがいいです。",
+          "choices": [
+            "なくて",
+            "ない",
+            "なかった",
+            "ず"
+          ],
+          "answer": 1,
+          "en": "You'd better not drink this water."
+        },
+        {
+          "type": "order",
+          "prefix": "あぶないですから、",
+          "parts": [
+            "あの",
+            "みちは",
+            "とおらない",
+            "ほうがいいです"
+          ],
+          "suffix": "。",
+          "en": "It's dangerous, so you'd better not take that road."
+        }
+      ]
+    },
+    {
+      "id": "n5-tsumori",
+      "pattern": "〜つもりです",
+      "meaning": "intend to ~; plan to ~",
+      "formation": [
+        "Verb dictionary form + つもりです",
+        "Verb ない-form + つもりです (intend not to)"
+      ],
+      "explanation": "〜つもりです expresses an intention or plan you have already decided on: 'I plan to / I intend to ~'. Attach it to the dictionary form. For 'I don't intend to', use the ない form + つもりです. It sounds more decided than 〜たい ('want to').",
+      "examples": [
+        {
+          "ja": "来年[らいねん]、日本[にほん]へ留学[りゅうがく]するつもりです。",
+          "en": "I plan to study abroad in Japan next year."
+        },
+        {
+          "ja": "夏休[なつやす]みは国[くに]へ帰[かえ]らないつもりだ。",
+          "en": "I don't plan to go back to my country this summer vacation."
+        },
+        {
+          "ja": "この週末[しゅうまつ]は家[いえ]でゆっくり休[やす]むつもりです。",
+          "en": "This weekend I plan to relax at home."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "来月[らいげつ]、新[あたら]しいパソコンを買[か]う＿＿です。",
+          "choices": [
+            "ほう",
+            "たい",
+            "つもり",
+            "こと"
+          ],
+          "answer": 2,
+          "en": "I plan to buy a new computer next month."
+        },
+        {
+          "type": "cloze",
+          "sentence": "もうお酒[さけ]は＿＿つもりです。",
+          "choices": [
+            "飲みます",
+            "飲む",
+            "飲んだ",
+            "飲まない"
+          ],
+          "answer": 3,
+          "en": "I don't intend to drink alcohol anymore."
+        },
+        {
+          "type": "order",
+          "prefix": "夏休[なつやす]みは",
+          "parts": [
+            "くにへ",
+            "かえらない",
+            "つもり",
+            "です"
+          ],
+          "suffix": "。",
+          "en": "I don't plan to go back to my country for summer vacation."
+        }
+      ]
+    },
+    {
+      "id": "n5-mae-ni",
+      "pattern": "〜前[まえ]に",
+      "meaning": "before ~",
+      "formation": [
+        "Verb dictionary form + 前[まえ]に",
+        "Noun + の + 前[まえ]に",
+        "Length of time + 前[まえ]に (… ago)"
+      ],
+      "explanation": "〜前[まえ]に means 'before ~'. The verb before 前[まえ]に is ALWAYS in the dictionary form, even when the sentence is about the past: 寝[ね]る前[まえ]に歯[は]をみがきました 'I brushed my teeth before going to bed.' With a noun, use の: 食事[しょくじ]の前[まえ]に. After a length of time, 前[まえ]に means 'ago': 三年前[さんねんまえ]に 'three years ago'.",
+      "examples": [
+        {
+          "ja": "寝[ね]る前[まえ]に、シャワーを浴[あ]びます。",
+          "en": "I take a shower before going to bed."
+        },
+        {
+          "ja": "食事[しょくじ]の前[まえ]に手[て]を洗[あら]ってください。",
+          "en": "Please wash your hands before the meal."
+        },
+        {
+          "ja": "五年前[ごねんまえ]に日本[にほん]へ来[き]た。",
+          "en": "I came to Japan five years ago."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "家[いえ]を＿＿前[まえ]に、窓[まど]を閉[し]めました。",
+          "choices": [
+            "出る",
+            "出た",
+            "出ます",
+            "出て"
+          ],
+          "answer": 0,
+          "en": "I closed the windows before leaving the house."
+        },
+        {
+          "type": "cloze",
+          "sentence": "授業[じゅぎょう]＿＿前[まえ]に、宿題[しゅくだい]を出[だ]してください。",
+          "choices": [
+            "な",
+            "の",
+            "を",
+            "に"
+          ],
+          "answer": 1,
+          "en": "Please hand in your homework before class."
+        },
+        {
+          "type": "order",
+          "prefix": "ご飯[はん]を",
+          "parts": [
+            "たべる",
+            "まえに",
+            "てを",
+            "あらいます"
+          ],
+          "suffix": "。",
+          "en": "I wash my hands before eating."
+        }
+      ]
+    },
+    {
+      "id": "n5-ato-de",
+      "pattern": "〜た後[あと]で",
+      "meaning": "after ~",
+      "formation": [
+        "Verb た-form + 後[あと]で",
+        "Noun + の + 後[あと]で"
+      ],
+      "explanation": "〜後[あと]で means 'after ~'. The verb before 後[あと]で is always in the た form, even for future actions: 食[た]べた後[あと]で 'after eating'. With a noun, use の: 授業[じゅぎょう]の後[あと]で 'after class'. Compare 前[まえ]に, which always takes the dictionary form.",
+      "examples": [
+        {
+          "ja": "仕事[しごと]が終[お]わった後[あと]で、飲[の]みに行[い]きませんか。",
+          "en": "Would you like to go for a drink after work?"
+        },
+        {
+          "ja": "授業[じゅぎょう]の後[あと]で、図書館[としょかん]へ行[い]きます。",
+          "en": "I'll go to the library after class."
+        },
+        {
+          "ja": "ご飯[はん]を食[た]べた後[あと]で、薬[くすり]を飲[の]んでね。",
+          "en": "Take your medicine after you eat, OK?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "映画[えいが]を＿＿後[あと]で、レストランへ行[い]きました。",
+          "choices": [
+            "見て",
+            "見ない",
+            "見た",
+            "見る"
+          ],
+          "answer": 2,
+          "en": "After watching the movie, we went to a restaurant."
+        },
+        {
+          "type": "cloze",
+          "sentence": "パーティーが終[お]わった＿＿、みんなで部屋[へや]を掃除[そうじ]しました。",
+          "choices": [
+            "前に",
+            "ながら",
+            "までに",
+            "後で"
+          ],
+          "answer": 3,
+          "en": "After the party ended, we all cleaned the room."
+        },
+        {
+          "type": "order",
+          "prefix": "仕事[しごと]が",
+          "parts": [
+            "おわった",
+            "あとで",
+            "ともだちに",
+            "あいます"
+          ],
+          "suffix": "。",
+          "en": "I'll meet a friend after work."
+        }
+      ]
+    },
+    {
+      "id": "n5-toki",
+      "pattern": "〜とき",
+      "meaning": "when ~; at the time of ~",
+      "formation": [
+        "Verb (plain) + とき",
+        "い-adj + とき",
+        "な-adj + な + とき",
+        "Noun + の + とき"
+      ],
+      "explanation": "とき means 'when' or 'at the time of ~' and joins a time or situation to the main sentence: 子[こ]どものとき 'when I was a child', 暇[ひま]なとき 'when I'm free', 寒[さむ]いとき 'when it's cold'. Remember the joining rules: nouns take の and な-adjectives take な, just as before any other noun. とき is often followed by に or は.",
+      "notes": "The tense of the verb before とき can change the meaning (行[い]くとき vs. 行[い]ったとき). This is studied in detail at N4.",
+      "examples": [
+        {
+          "ja": "子[こ]どものとき、よく川[かわ]で泳[およ]ぎました。",
+          "en": "When I was a child, I often swam in the river."
+        },
+        {
+          "ja": "暇[ひま]なとき、何[なに]をしますか。",
+          "en": "What do you do when you're free?"
+        },
+        {
+          "ja": "頭[あたま]が痛[いた]いとき、この薬[くすり]を飲[の]んでください。",
+          "en": "Please take this medicine when you have a headache."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "学生[がくせい]＿＿とき、毎日[まいにち]図書館[としょかん]で勉強[べんきょう]しました。",
+          "choices": [
+            "の",
+            "な",
+            "に",
+            "だ"
+          ],
+          "answer": 0,
+          "en": "When I was a student, I studied at the library every day."
+        },
+        {
+          "type": "cloze",
+          "sentence": "いつでも好[す]き＿＿ときに来[き]てください。",
+          "choices": [
+            "だ",
+            "な",
+            "の",
+            "に"
+          ],
+          "answer": 1,
+          "en": "Please come whenever you like."
+        },
+        {
+          "type": "order",
+          "prefix": "わからない",
+          "parts": [
+            "ことばが",
+            "ある",
+            "とき",
+            "は"
+          ],
+          "suffix": "辞書[じしょ]を見[み]ます。",
+          "en": "When there's a word I don't understand, I look in the dictionary."
+        }
+      ]
+    },
+    {
+      "id": "n5-nagara",
+      "pattern": "〜ながら",
+      "meaning": "while ~ing",
+      "formation": [
+        "Verb ます-stem + ながら + Main verb"
+      ],
+      "explanation": "〜ながら means 'while doing ~' and is used for two actions done at the same time by the same person. The main action goes at the end; the action with ながら is the background one. Use the ます-stem: 聞[き]きます → 聞[き]きながら.",
+      "notes": "Some lists put 〜ながら at N4; it is included here because it appears in many N5 study lists.",
+      "examples": [
+        {
+          "ja": "音楽[おんがく]を聞[き]きながら勉強[べんきょう]します。",
+          "en": "I study while listening to music."
+        },
+        {
+          "ja": "歩[ある]きながら電話[でんわ]しないでください。",
+          "en": "Please don't talk on the phone while walking."
+        },
+        {
+          "ja": "父[ちち]はいつも新聞[しんぶん]を読[よ]みながら朝[あさ]ご飯[はん]を食[た]べる。",
+          "en": "My father always eats breakfast while reading the newspaper."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "テレビを＿＿ながら、晩[ばん]ご飯[はん]を食[た]べます。",
+          "choices": [
+            "見た",
+            "見る",
+            "見",
+            "見て"
+          ],
+          "answer": 2,
+          "en": "I eat dinner while watching TV."
+        },
+        {
+          "type": "cloze",
+          "sentence": "歌[うた]を歌[うた]い＿＿、料理[りょうり]をしました。",
+          "choices": [
+            "たり",
+            "てから",
+            "まえに",
+            "ながら"
+          ],
+          "answer": 3,
+          "en": "I cooked while singing a song."
+        },
+        {
+          "type": "order",
+          "prefix": "コーヒーを",
+          "parts": [
+            "のみ",
+            "ながら",
+            "ともだちと",
+            "はなしました"
+          ],
+          "suffix": "。",
+          "en": "I talked with my friend while drinking coffee."
+        }
+      ]
+    },
+    {
+      "id": "n5-yori",
+      "pattern": "AはBより〜",
+      "meaning": "A is more ~ than B",
+      "formation": [
+        "A + は + B + より + Adjective"
+      ],
+      "explanation": "より means 'than'. 'A は B より 高[たか]い' means 'A is more expensive (taller) than B'. Japanese adjectives have no special '-er' form; より does that job. The thing you are comparing against is the one right before より.",
+      "examples": [
+        {
+          "ja": "東京[とうきょう]は大阪[おおさか]より大[おお]きいです。",
+          "en": "Tokyo is bigger than Osaka."
+        },
+        {
+          "ja": "今日[きょう]は昨日[きのう]より暖[あたた]かい。",
+          "en": "Today is warmer than yesterday."
+        },
+        {
+          "ja": "兄[あに]は私[わたし]より背[せ]が高[たか]いです。",
+          "en": "My older brother is taller than me."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "電車[でんしゃ]はバス＿＿速[はや]いです。",
+          "choices": [
+            "より",
+            "から",
+            "ほう",
+            "まで"
+          ],
+          "answer": 0,
+          "en": "The train is faster than the bus."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：バスとタクシーと、どちらが安[やす]いですか。B：バスのほうがタクシー＿＿安[やす]いです。",
+          "choices": [
+            "までに",
+            "より",
+            "ほうが",
+            "だけ"
+          ],
+          "answer": 1,
+          "en": "A: Which is cheaper, the bus or a taxi? B: The bus is cheaper than a taxi."
+        },
+        {
+          "type": "order",
+          "prefix": "今年[ことし]の夏[なつ]は",
+          "parts": [
+            "きょねん",
+            "の",
+            "なつ",
+            "より"
+          ],
+          "suffix": "暑[あつ]いです。",
+          "en": "This summer is hotter than last summer."
+        }
+      ]
+    },
+    {
+      "id": "n5-dochira-hou-ga",
+      "pattern": "AとBとどちらが〜 / Aのほうが〜",
+      "meaning": "which is more ~, A or B? / A is more ~",
+      "formation": [
+        "A + と + B + と、どちらが + Adjective + ですか",
+        "A + のほうが + Adjective + です",
+        "(B + より) + A + のほうが + Adjective"
+      ],
+      "explanation": "To ask which of TWO things is more ~, say 'A と B と、どちらが 〜ですか'. Answer with 'A のほうが 〜です' ('A is more ~'). どちら is for a choice between two things; どっち is the casual version. If both are the same, say どちらも 〜です.",
+      "examples": [
+        {
+          "ja": "A：肉[にく]と魚[さかな]と、どちらが好[す]きですか。B：魚[さかな]のほうが好[す]きです。",
+          "en": "A: Which do you like better, meat or fish? B: I like fish better."
+        },
+        {
+          "ja": "夏[なつ]と冬[ふゆ]と、どっちが好[す]き？",
+          "en": "Which do you like better, summer or winter?"
+        },
+        {
+          "ja": "バスより電車[でんしゃ]のほうが速[はや]いです。",
+          "en": "The train is faster than the bus."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：コーヒーと紅茶[こうちゃ]と、＿＿が好[す]きですか。B：紅茶[こうちゃ]のほうが好[す]きです。",
+          "choices": [
+            "どこ",
+            "どれ",
+            "どちら",
+            "なに"
+          ],
+          "answer": 2,
+          "en": "A: Which do you like better, coffee or tea? B: I like tea better."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：東京[とうきょう]と京都[きょうと]と、どちらが古[ふる]いですか。B：京都[きょうと]の＿＿古[ふる]いです。",
+          "choices": [
+            "だけ",
+            "ほど",
+            "より",
+            "ほうが"
+          ],
+          "answer": 3,
+          "en": "A: Which is older, Tokyo or Kyoto? B: Kyoto is older."
+        },
+        {
+          "type": "order",
+          "prefix": "A：山[やま]と海[うみ]と、どちらが好[す]きですか。B：",
+          "parts": [
+            "うみ",
+            "の",
+            "ほうが",
+            "すきです"
+          ],
+          "suffix": "。",
+          "en": "A: Which do you like better, the mountains or the sea? B: I like the sea better."
+        }
+      ]
+    },
+    {
+      "id": "n5-ichiban",
+      "pattern": "〜の中[なか]で〜がいちばん〜",
+      "meaning": "the most ~ (among ~)",
+      "formation": [
+        "Group + の中[なか]で + X + が + いちばん + Adjective",
+        "Group + の中[なか]で + 何[なに] / 誰[だれ] / どれ / どこ + が + いちばん + 〜ですか"
+      ],
+      "explanation": "いちばん (一番[いちばん]) means 'number one, the most', so it makes the 'most ~' form: いちばん高[たか]い 'the tallest / the most expensive'. The group you are comparing within is marked with 〜の中[なか]で 'among ~' or simply 〜で. In questions, use 何[なに], 誰[だれ], どれ or どこ followed by が.",
+      "examples": [
+        {
+          "ja": "果物[くだもの]の中[なか]で、何[なに]がいちばん好[す]きですか。",
+          "en": "Which fruit do you like the best?"
+        },
+        {
+          "ja": "クラスで田中[たなか]さんがいちばん背[せ]が高[たか]いです。",
+          "en": "Mr. Tanaka is the tallest in the class."
+        },
+        {
+          "ja": "日本[にほん]でいちばん高[たか]い山[やま]は富士山[ふじさん]だ。",
+          "en": "The highest mountain in Japan is Mt. Fuji."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "スポーツの中[なか]で、サッカーが＿＿好[す]きです。",
+          "choices": [
+            "いちばん",
+            "より",
+            "ほう",
+            "どちら"
+          ],
+          "answer": 0,
+          "en": "Of all sports, I like soccer the best."
+        },
+        {
+          "type": "cloze",
+          "sentence": "家族[かぞく]の中[なか]で、＿＿がいちばん早[はや]く起[お]きますか。",
+          "choices": [
+            "どちら",
+            "だれ",
+            "なん",
+            "どれ"
+          ],
+          "answer": 1,
+          "en": "Who in your family gets up the earliest?"
+        },
+        {
+          "type": "order",
+          "prefix": "",
+          "parts": [
+            "せかいで",
+            "いちばん",
+            "ながい",
+            "かわは"
+          ],
+          "suffix": "どこですか。",
+          "en": "Where is the longest river in the world?"
+        }
+      ]
+    },
+    {
+      "id": "n5-deshou",
+      "pattern": "〜でしょう / 〜だろう",
+      "meaning": "probably ~; ~, right?",
+      "formation": [
+        "Verb (plain) + でしょう",
+        "い-adj + でしょう",
+        "な-adj / Noun + でしょう (no だ)"
+      ],
+      "explanation": "〜でしょう expresses a guess: 'probably ~' or 'I think ~'. You hear it in weather forecasts: 明日[あした]は雨[あめ]でしょう. The plain version is だろう. Said with rising intonation, でしょう？ asks the listener to agree, 'right?'. Nouns and な-adjectives join directly, without だ.",
+      "notes": "たぶん 'probably' is often used together with でしょう.",
+      "examples": [
+        {
+          "ja": "明日[あした]はたぶん晴[は]れるでしょう。",
+          "en": "It will probably be sunny tomorrow."
+        },
+        {
+          "ja": "この問題[もんだい]は子[こ]どもには難[むずか]しいでしょう。",
+          "en": "This problem is probably difficult for children."
+        },
+        {
+          "ja": "あの人[ひと]はたぶん学生[がくせい]だろう。",
+          "en": "That person is probably a student."
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "明日[あした]は雨[あめ]が降[ふ]る＿＿。",
+          "choices": [
+            "ください",
+            "ましょう",
+            "でしょう",
+            "ません"
+          ],
+          "answer": 2,
+          "en": "It will probably rain tomorrow."
+        },
+        {
+          "type": "cloze",
+          "sentence": "山田[やまだ]さんはたぶん元気[げんき]＿＿。",
+          "choices": [
+            "だでしょう",
+            "いでしょう",
+            "なでしょう",
+            "でしょう"
+          ],
+          "answer": 3,
+          "en": "Mr. Yamada is probably doing well."
+        },
+        {
+          "type": "order",
+          "prefix": "明日[あした]のテストは",
+          "parts": [
+            "たぶん",
+            "むずかしく",
+            "ない",
+            "でしょう"
+          ],
+          "suffix": "。",
+          "en": "Tomorrow's test probably won't be difficult."
+        }
+      ]
+    },
+    {
+      "id": "n5-n-desu",
+      "pattern": "〜んです / 〜のです",
+      "meaning": "(explaining or asking for an explanation)",
+      "formation": [
+        "Verb / い-adj (plain) + んです",
+        "な-adj / Noun + な + んです"
+      ],
+      "explanation": "〜んです (written 〜のです) adds an explaining tone: it gives a reason or background, or asks for one. どうしたんですか 'What happened?' asks for an explanation; 頭[あたま]が痛[いた]いんです 'I have a headache (that's why)' gives one. Nouns and な-adjectives take な before んです. It is also used to start a request: 駅[えき]へ行[い]きたいんですが… 'I'd like to go to the station, but (could you help me)?'",
+      "notes": "Using it too often can sound pushy; use it when there is really something to explain.",
+      "examples": [
+        {
+          "ja": "A：どうしたんですか。B：かぎがないんです。",
+          "en": "A: What's wrong? B: I can't find my key."
+        },
+        {
+          "ja": "すみません、明日[あした]は休[やす]みなんです。",
+          "en": "Sorry, tomorrow is my day off (so I can't)."
+        },
+        {
+          "ja": "どうして昨日[きのう]来[こ]なかったんですか。",
+          "en": "Why didn't you come yesterday?"
+        }
+      ],
+      "quiz": [
+        {
+          "type": "cloze",
+          "sentence": "A：元気[げんき]がありませんね。B：ええ、ちょっとかぜをひいた＿＿。",
+          "choices": [
+            "んです",
+            "でした",
+            "ですか",
+            "ましょう"
+          ],
+          "answer": 0,
+          "en": "A: You don't look well. B: Yes, I've caught a bit of a cold."
+        },
+        {
+          "type": "cloze",
+          "sentence": "A：どうして食[た]べないんですか。B：肉[にく]が嫌[きら]い＿＿んです。",
+          "choices": [
+            "に",
+            "な",
+            "の",
+            "だ"
+          ],
+          "answer": 1,
+          "en": "A: Why aren't you eating? B: It's that I don't like meat."
+        },
+        {
+          "type": "order",
+          "prefix": "すみません、",
+          "parts": [
+            "えきへ",
+            "いきたい",
+            "ん",
+            "ですが"
+          ],
+          "suffix": "…",
+          "en": "Excuse me, I'd like to get to the station..."
+        }
+      ]
+    }
+  ]
+}

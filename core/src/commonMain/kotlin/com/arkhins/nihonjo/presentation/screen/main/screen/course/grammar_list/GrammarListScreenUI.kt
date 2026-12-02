@@ -1,0 +1,79 @@
+package com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_list
+
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.arkhins.nihonjo.core.course.JlptLevel
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CoursePage
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseRow
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_list.GrammarListScreenContract.GrammarListItem
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_list.GrammarListScreenContract.ScreenState
+
+@Composable
+fun GrammarListScreenUI(
+    level: JlptLevel,
+    state: State<ScreenState>,
+    navigateBack: () -> Unit,
+    onPointClick: (GrammarListItem) -> Unit
+) {
+    val loaded = state.value as? ScreenState.Loaded
+
+    CoursePage(
+        title = "${level.label} grammar",
+        subtitle = loaded?.let { "${it.startedCount} of ${it.items.size} started" },
+        glyph = "文",
+        onBack = navigateBack
+    ) {
+        when {
+            loaded == null -> item { CourseLoading(Modifier.padding(top = 48.dp)) }
+
+            loaded.items.isEmpty() -> item {
+                Text(
+                    text = "No grammar for ${level.label} in this version yet.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 32.dp, vertical = 16.dp)
+                )
+            }
+
+            else -> {
+                item {
+                    Text(
+                        text = "The course brings new points in this order. Open one to read ahead.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 32.dp, end = 32.dp, bottom = 8.dp)
+                    )
+                }
+                items(loaded.items, key = { it.id }) { point ->
+                    CourseRow(
+                        title = point.pattern,
+                        description = point.meaning,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        onClick = { onPointClick(point) },
+                        trailing = {
+                            Icon(
+                                imageVector = if (point.started) Icons.Rounded.Check else Icons.Rounded.ChevronRight,
+                                contentDescription = if (point.started) "Started" else null,
+                                modifier = Modifier.size(24.dp),
+                                tint = if (point.started) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.outline
+                            )
+                        }
+                    )
+                }
+            }
+        }
+    }
+}

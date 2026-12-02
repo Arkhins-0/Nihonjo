@@ -1,0 +1,12 @@
+// Copy to Config.xcconfig (git-ignored) and fill in your own values.
+// project.pbxproj reads these for every build configuration.
+
+BUNDLE_ID = com.arkhins.nihonjo
+APP_NAME = Nihonjo
+
+// Apple Developer team ID (Membership details on developer.apple.com)
+TEAM_ID =
+
+// Only needed for signed device/release builds
+CODE_SIGN_IDENTITY = Apple Distribution
+PROV_PROFILE =

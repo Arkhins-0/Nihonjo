@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 日, the first kanji of the app's mark, as a one-colour silhouette for the status bar. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M7,2.5h10a1.5,1.5 0,0 1,1.5 1.5v16a1.5,1.5 0,0 1,-1.5 1.5H7a1.5,1.5 0,0 1,-1.5 -1.5V4A1.5,1.5 0,0 1,7 2.5z M8.4,5.2v5.3h7.2V5.2z M8.4,13.1v5.7h7.2v-5.7z" />
+</vector>

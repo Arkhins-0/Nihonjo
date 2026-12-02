@@ -1,0 +1,76 @@
+name: Build iOS (unsigned check)
+
+# Compiles the iOS app for the simulator on a Mac runner, with code signing off.
+# It needs no Apple developer account; it only proves the Kotlin and Swift code builds.
+# A real device or App Store build still needs an account, a team ID and signing.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - "core/**"
+      - "iosApp/**"
+      - "gradle/**"
+      - "buildSrc/**"
+      - ".github/workflows/build-ios.yml"
+
+jobs:
+  build-ios-simulator:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build dictionary database
+        run: python dictionary/dictionary.py build --ci
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Prepare git-ignored iOS files
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: |
+          cp iosApp/Configuration/Config.xcconfig.template iosApp/Configuration/Config.xcconfig
+          # The real Firebase file if the secret is set (raw or base64); otherwise a stand-in,
+          # which is enough to compile but not to run sign-in.
+          if [ -z "$GOOGLE_SERVICE_INFO_PLIST" ]; then
+            echo "::warning::GOOGLE_SERVICE_INFO_PLIST secret not set, using a placeholder plist"
+            cat > iosApp/NihonjoApp/GoogleService-Info.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>GOOGLE_APP_ID</key><string>1:000000000000:ios:0000000000000000</string>
+            <key>GCM_SENDER_ID</key><string>000000000000</string>
+            <key>API_KEY</key><string>placeholder</string>
+            <key>PROJECT_ID</key><string>placeholder</string>
+            <key>BUNDLE_ID</key><string>com.arkhins.nihonjo</string>
+          </dict></plist>
+          PLIST
+          elif printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" | grep -q '<?xml'; then
+            printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" > iosApp/NihonjoApp/GoogleService-Info.plist
+          else
+            printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" | base64 --decode > iosApp/NihonjoApp/GoogleService-Info.plist
+          fi
+
+      - name: Build for the iOS simulator
+        run: |
+          chmod +x gradlew
+          xcodebuild build \
+            -project iosApp/NihonjoApp.xcodeproj \
+            -scheme NihonjoApp \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO
