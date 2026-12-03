@@ -7,6 +7,7 @@ import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalTime
 import com.arkhins.nihonjo.core.course.CourseProgress
 import com.arkhins.nihonjo.core.course.CourseSettings
+import com.arkhins.nihonjo.core.listening.ListeningSeen
 import com.arkhins.nihonjo.core.listening.ListeningSetup
 import com.arkhins.nihonjo.core.speech.SpeechRate
 import com.arkhins.nihonjo.core.suspended_property.BooleanSuspendedPropertyType
@@ -292,6 +293,13 @@ class AppPreferences(
         key = "listening_setup",
         affectSync = false,
         initialValue = { ListeningSetup() }
+    )
+
+    override val listeningSeen: SuspendedProperty<ListeningSeen> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "listening_seen",
+        affectSync = false,
+        initialValue = { ListeningSeen() }
     )
 
 }

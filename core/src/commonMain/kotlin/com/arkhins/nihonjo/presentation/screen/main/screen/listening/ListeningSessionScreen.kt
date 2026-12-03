@@ -51,12 +51,15 @@ import com.arkhins.nihonjo.core.exam.ExamQuestion
 import com.arkhins.nihonjo.core.exam.QuestionKind
 import com.arkhins.nihonjo.core.listening.ListeningConfig
 import com.arkhins.nihonjo.core.listening.ListeningResponse
+import com.arkhins.nihonjo.core.listening.ListeningSkill
 import com.arkhins.nihonjo.core.listening.toSpeakText
 import com.arkhins.nihonjo.presentation.common.InvertedButton
 import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
 import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.PullUpAlert
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialProgressBar
@@ -75,6 +78,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseM
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.FuriganaToggle
 import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningSessionScreenContract.MistakesState
 import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningSessionScreenContract.ScreenState
+import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningSessionScreenContract.WorkedExample
 
 /** A listening drill: one question at a time, heard first and read only after answering. */
 @Composable
@@ -100,11 +104,16 @@ fun ListeningSessionScreen(
             onAction = back
         )
 
-        is ScreenState.Asking -> AskingUI(current, viewModel, onLeave = back)
+        is ScreenState.Asking -> {
+            val example = current.example
+            if (example != null) ExampleUI(example, viewModel) else AskingUI(current, viewModel, onLeave = back)
+        }
+
         is ScreenState.Finished -> ResultsUI(
             state = current,
             onSendMistakes = viewModel::sendMistakes,
             onAgain = viewModel::again,
+            onTrain = viewModel::train,
             onDone = back
         )
     }
@@ -153,13 +162,14 @@ private fun AskingUI(
         ) {
             IconButton(onClick = leave) { Icon(Icons.Rounded.Close, "Leave the drill") }
             Spacer(Modifier.weight(1f))
+            if (state.hasExample) TextButton(onClick = viewModel::showExample) { Text("Example", fontWeight = FontWeight.Bold) }
             FuriganaToggle(showFurigana) { showFurigana = !showFurigana }
         }
 
         Column(Modifier.padding(horizontal = EditorialMargin, vertical = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = "聴解  ${state.config.drill.title.uppercase()}",
+                    text = "聴解  ${state.config.name.uppercase()}",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -237,6 +247,100 @@ private fun AskingUI(
 }
 
 private const val NoChoice = -1
+
+/**
+ * A question type worked through before its first question, as each part of the real paper
+ * starts: how it goes, a recording to hear, its answer and the reason for every choice.
+ */
+@Composable
+private fun ExampleUI(example: WorkedExample, viewModel: ListeningSessionScreenContract.ViewModel) {
+    val speaking by viewModel.speaking.collectAsState()
+    val isPlaying = example.questions.first().audio?.toSpeakText().let { it != null && it == speaking }
+    var showFurigana by remember { mutableStateOf(true) }
+    MultiplatformBackHandler { viewModel.closeExample() }
+
+    Column(
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
+            .statusBarsPadding().navigationBarsPadding()
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            IconButton(onClick = viewModel::closeExample) { Icon(Icons.Rounded.Close, "Close the example") }
+            Spacer(Modifier.weight(1f))
+            FuriganaToggle(showFurigana) { showFurigana = !showFurigana }
+        }
+
+        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            Column(
+                modifier = Modifier.widthIn(max = CourseContentMaxWidth).fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = EditorialMargin, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        text = "例  EXAMPLE",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(example.type.title, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                }
+
+                CourseCard {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(
+                            text = "HOW IT GOES IN THE TEST",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        example.type.steps.forEachIndexed { index, step ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text("${index + 1}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.ExtraBold)
+                                Text(step, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                            }
+                        }
+                        Text(
+                            text = example.type.tip,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
+                Player(
+                    isPlaying = isPlaying,
+                    answered = true,
+                    onPlay = { if (isPlaying) viewModel.stopPlaying() else viewModel.playExample() },
+                    onPlaySlowly = { viewModel.playExample(slow = true) }
+                )
+
+                example.questions.forEachIndexed { index, question ->
+                    val answered = ListeningResponse(choice = question.answer, correct = true)
+                    if (question.prompt.isNotBlank()) {
+                        CourseJapaneseText(
+                            markup = question.prompt,
+                            showFurigana = showFurigana,
+                            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal)
+                        )
+                    }
+                    Choices(question, answered, showFurigana, onPick = {})
+                    // Two questions on one recording: what is said is written out once.
+                    Feedback(question, answered, showFurigana, heading = "The answer, and why", script = index == 0)
+                }
+            }
+        }
+
+        InvertedButton(
+            onClick = viewModel::closeExample,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 12.dp)
+        ) { Text(if (example.first) "Start the questions" else "Back to the question") }
+    }
+}
 
 /** The play button, and a slower replay. The text of what is said stays hidden until the answer. */
 @Composable
@@ -338,17 +442,28 @@ private fun Choices(
 
 /** What was said, as written and in English, with why. Shown only after the answer. */
 @Composable
-private fun Feedback(question: ExamQuestion, response: ListeningResponse, showFurigana: Boolean) {
-    val accent = if (response.correct) MaterialTheme.extraColorScheme.success else MaterialTheme.colorScheme.error
+private fun Feedback(
+    question: ExamQuestion,
+    response: ListeningResponse,
+    showFurigana: Boolean,
+    /** Said in place of the verdict, for a worked example. */
+    heading: String? = null,
+    script: Boolean = true
+) {
+    val accent = when {
+        heading != null -> MaterialTheme.colorScheme.primary
+        response.correct -> MaterialTheme.extraColorScheme.success
+        else -> MaterialTheme.colorScheme.error
+    }
     val audio = question.audio
     CourseCard {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = if (response.correct) "Right" else "Not quite",
+                text = heading ?: if (response.correct) "Right" else "Not quite",
                 style = MaterialTheme.typography.titleMedium,
                 color = accent
             )
-            if (audio != null) {
+            if (audio != null && script) {
                 val japanese = audio.script.split("\n").filter { it.isNotBlank() }
                 val english = audio.translation.orEmpty().split("\n").filter { it.isNotBlank() }
                 if (japanese.size > 1 && english.size == japanese.size) {
@@ -559,6 +674,7 @@ private fun ResultsUI(
     state: ScreenState.Finished,
     onSendMistakes: () -> Unit,
     onAgain: () -> Unit,
+    onTrain: (ListeningSkill) -> Unit,
     onDone: () -> Unit
 ) {
     val wrong = state.total - state.correct
@@ -601,6 +717,22 @@ private fun ResultsUI(
             }
         } else if (wrong == 0) {
             EditorialNote("No mistakes. Well done.")
+        }
+
+        // What each question turned on, the weakest first. Not shown for a session on one skill.
+        val bySkill = remember(state.questions, state.responses) { state.bySkill }
+        if (bySkill.size > 1) {
+            EditorialSection("By skill", "技能")
+            EditorialNote("What each question turned on, weakest first. Tap one to practise only that.")
+            bySkill.forEach { score ->
+                EditorialRow(
+                    glyph = score.skill.glyph,
+                    title = score.skill.title,
+                    detail = score.skill.detail,
+                    onClick = { onTrain(score.skill) },
+                    trailing = { EditorialChip("${score.correct}/${score.total}", emphasis = score.correct * 3 < score.total * 2) }
+                )
+            }
         }
 
         EditorialSection("What you heard", "答え")

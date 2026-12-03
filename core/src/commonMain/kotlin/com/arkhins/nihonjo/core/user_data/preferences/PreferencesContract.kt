@@ -67,6 +67,7 @@ interface PreferencesContract {
         val speechRate: SuspendedProperty<com.arkhins.nihonjo.core.speech.SpeechRate>
         val speechAutoPlay: SuspendedProperty<Boolean>
         val listeningSetup: SuspendedProperty<com.arkhins.nihonjo.core.listening.ListeningSetup>
+        val listeningSeen: SuspendedProperty<com.arkhins.nihonjo.core.listening.ListeningSeen>
     }
 
     interface PracticePreferences {

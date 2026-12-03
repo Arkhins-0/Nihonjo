@@ -2,7 +2,12 @@ import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.listening.ListeningAsk
 import com.arkhins.nihonjo.core.listening.ListeningItem
 import com.arkhins.nihonjo.core.listening.ListeningLine
+import com.arkhins.nihonjo.core.listening.ListeningSkill
+import com.arkhins.nihonjo.core.listening.ListeningType
 import com.arkhins.nihonjo.core.listening.ListeningWhy
+import com.arkhins.nihonjo.core.listening.askable
+import com.arkhins.nihonjo.core.listening.examples
+import com.arkhins.nihonjo.core.listening.skillCounts
 import com.arkhins.nihonjo.core.listening.toQuestions
 import com.arkhins.nihonjo.core.listening.toSpeakText
 import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
@@ -12,6 +17,25 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class ListeningItemsTest {
+
+    @Test
+    fun theFirstItemOfATypeIsItsExampleAndIsNotAsked() {
+        fun item(id: String, type: String, skill: String) = ListeningItem(
+            id = id, type = type, skill = skill,
+            lines = listOf(ListeningLine(speaker = "F", text = "ただいま。", en = "I'm home.")),
+            asks = listOf(ListeningAsk(choices = listOf("おかえり。", "いってらっしゃい。", "どうぞ。"), answer = 0))
+        )
+        val items = listOf(
+            item("r1", "reply", "set-reply"), item("r2", "reply", "set-reply"), item("r3", "reply", "keigo"),
+            item("p1", "point", "later-wins"), item("p2", "point", "numbers")
+        )
+        assertEquals(listOf("r2", "r3", "p2"), items.askable().map { it.id })
+        assertEquals(setOf(ListeningType.Reply, ListeningType.Point), items.examples().keys)
+        assertEquals(
+            listOf(ListeningSkill.Keigo to 1, ListeningSkill.SetReply to 1, ListeningSkill.Numbers to 1),
+            items.skillCounts()
+        )
+    }
 
     private val point = ListeningItem(
         id = "l5-point-001", type = "point", skill = "later-wins",

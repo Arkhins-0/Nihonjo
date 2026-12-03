@@ -23,7 +23,8 @@ val listeningModule = module {
             viewModelScope = it.component1(),
             builder = get(),
             speech = get(),
-            mistakes = get()
+            mistakes = get(),
+            appPreferences = get()
         )
     }
 

@@ -64,16 +64,70 @@ enum class ListeningType(
     val key: String,
     val kind: QuestionKind,
     /** Whether the choices are heard and not printed, as in the real test. */
-    val choicesHeard: Boolean
+    val choicesHeard: Boolean,
+    /** The type's name, in English and as the paper prints it. */
+    val title: String,
+    /** How one question of this type goes in the test, step by step. */
+    val steps: List<String>,
+    /** What to do while listening. */
+    val tip: String
 ) {
-    Task("task", QuestionKind.ListenTask, choicesHeard = false),
-    Point("point", QuestionKind.ListenPoint, choicesHeard = false),
-    Gist("gist", QuestionKind.ListenGist, choicesHeard = true),
-    Reply("reply", QuestionKind.ListenReply, choicesHeard = true),
-    Integrated("integrated", QuestionKind.ListenIntegrated, choicesHeard = true);
+    Task(
+        "task", QuestionKind.ListenTask, choicesHeard = false,
+        title = "Task  課題理解",
+        steps = listOf(
+            "You hear the situation and the question.",
+            "The choices are printed: read them before the talk starts.",
+            "The conversation plays once.",
+            "The question is said again. Pick what the person does."
+        ),
+        tip = "Every choice is mentioned in the talk. Cross off what is turned down, already done or left for later."
+    ),
+    Point(
+        "point", QuestionKind.ListenPoint, choicesHeard = false,
+        title = "Key point  ポイント理解",
+        steps = listOf(
+            "You hear the situation and the question.",
+            "You get a moment to read the printed choices.",
+            "The conversation plays once.",
+            "The question is said again. Pick the one detail it asks for."
+        ),
+        tip = "Hold on to the question word: why, when, what. The talk mentions the other choices too."
+    ),
+    Gist(
+        "gist", QuestionKind.ListenGist, choicesHeard = true,
+        title = "Gist  概要理解",
+        steps = listOf(
+            "You hear only the scene. There is no question yet, and nothing is printed.",
+            "The talk plays once.",
+            "Then you hear the question and four choices, once each."
+        ),
+        tip = "Listen for the whole point, not for details. でも, 実は and つまり mark where the speaker's own view comes."
+    ),
+    Reply(
+        "reply", QuestionKind.ListenReply, choicesHeard = true,
+        title = "Quick reply  即時応答",
+        steps = listOf(
+            "You hear one short line.",
+            "You hear three replies, once each. Nothing is printed.",
+            "Pick the reply that fits, and move on."
+        ),
+        tip = "Judge each reply as you hear it: yes, no or maybe. There is no time to go back."
+    ),
+    Integrated(
+        "integrated", QuestionKind.ListenIntegrated, choicesHeard = true,
+        title = "Integrated  統合理解",
+        steps = listOf(
+            "You hear a long talk: three people deciding something, or a talk and then two people discussing it.",
+            "For the first kind nothing is printed. For the second, the choices are.",
+            "Then you hear the question, or two questions."
+        ),
+        tip = "Note each option and what each person says about it. Taking notes is allowed in the real test."
+    );
 
     companion object {
         fun of(key: String): ListeningType? = entries.find { it.key == key }
+        fun of(kind: QuestionKind): ListeningType? = entries.find { it.kind == kind }
 
         /**
          * How many of each type a mock exam asks, by level: the real paper's proportions at about
@@ -86,6 +140,55 @@ enum class ListeningType(
         }
     }
 }
+
+/** What an item trains: the one thing its answer turns on. */
+enum class ListeningSkill(val key: String, val glyph: String, val title: String, val detail: String) {
+    FirstAction("first-action", "先", "What comes first", "Several things get done. Pick the one that is done first."),
+    Conditions("conditions", "条", "It depends", "The person's conditions decide: the day, the price, who is coming."),
+    ListenToEnd("listen-to-end", "後", "Listen to the end", "The plan changes in the last lines. Don't answer early."),
+    LaterWins("later-wins", "変", "The later one wins", "A first idea is turned down or changed. What is said last counts."),
+    Paraphrase("paraphrase", "換", "Said in other words", "The right choice uses different words from the ones you hear."),
+    OneOfMany("one-of-many", "選", "One of many", "Several reasons or things are mentioned. Only one answers the question."),
+    PositiveNegative("positive-negative", "良", "Good or bad?", "Good and bad points are mixed. Pick the one the question asks about."),
+    Topic("topic", "題", "What it is about", "Name the subject of the whole talk, not one detail of it."),
+    Intent("intent", "意", "What the speaker wants to say", "The one message the speaker most wants to get across."),
+    Structure("structure", "構", "How the talk turns", "A common view, then ところが or でも: the speaker's own view comes after the turn."),
+    WhoActs("who-acts", "誰", "Who does it", "あげる, くれる, もらう and 〜てもらう: who does it, and for whom."),
+    HappenedOrNot("happened-or-not", "済", "Did it happen?", "〜ところだった, 〜ばよかった, 〜はずだった: it did not happen."),
+    Keigo("keigo", "敬", "Polite speech", "Respectful and humble forms: who is spoken about, and how to answer."),
+    SetReply("set-reply", "決", "Set replies", "Lines with a fixed answer: お先に失礼します, お疲れ様でした."),
+    Indirect("indirect", "遠", "Indirect answers", "A reply that never says yes or no, but means it."),
+    Intonation("intonation", "調", "Tone of voice", "The same words as a question, a doubt or praise: the voice decides."),
+    TwoSpeakers("two-speakers", "論", "Several opinions", "Three people weigh the choices. Keep track of who wants what."),
+    TwoTalks("two-talks", "二", "A talk, then a conversation", "Note the options in the talk, then hear which one each person picks."),
+    Numbers("numbers", "数", "Numbers and times", "Prices, times and dates, sometimes to be worked out."),
+    CasualSpeech("casual-speech", "略", "Casual speech", "Shortened spoken forms: 〜ちゃう, 〜とく, 〜なきゃ."),
+    LongShort("long-short", "長", "Long and short sounds", "A long vowel, a small っ or an ん changes the word.");
+
+    companion object {
+        fun of(key: String?): ListeningSkill? = entries.find { it.key == key }
+    }
+}
+
+/** The items that are asked: the first written for each type is kept back as that type's worked example. */
+fun List<ListeningItem>.askable(): List<ListeningItem> {
+    val examples = distinctBy { it.type }.map { it.id }.toSet()
+    return filterNot { it.id in examples }
+}
+
+/** One worked example for each question type the level has: the first item written for it. */
+fun List<ListeningItem>.examples(): Map<ListeningType, List<ExamQuestion>> =
+    distinctBy { it.type }.mapNotNull { item ->
+        val type = ListeningType.of(item.type) ?: return@mapNotNull null
+        val questions = item.toQuestions().mapIndexed { index, question -> question.copy(id = "example$index") }
+        if (questions.isEmpty()) null else type to questions
+    }.toMap()
+
+/** The skills the askable items train and how many items each has, in the order of [ListeningSkill]. */
+fun List<ListeningItem>.skillCounts(): List<Pair<ListeningSkill, Int>> =
+    askable().groupingBy { it.skill }.eachCount()
+        .mapNotNull { (key, count) -> ListeningSkill.of(key)?.let { it to count } }
+        .sortedBy { it.first.ordinal }
 
 private const val Narrator = "N"
 private val ChoiceNumbers = listOf("いち", "に", "さん", "よん")

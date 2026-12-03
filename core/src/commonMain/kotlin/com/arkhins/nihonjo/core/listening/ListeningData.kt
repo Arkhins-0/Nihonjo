@@ -67,11 +67,20 @@ data class ListeningConfig(
     val drill: ListeningDrill,
     val levelNumber: Int,
     val questionCount: Int,
-    val pool: ExamPool
+    val pool: ExamPool,
+    /** A [ListeningSkill] key: the session asks only JLPT-style items that train it. */
+    val skill: String? = null
 ) {
     val level: JlptLevel get() = JlptLevel.of(levelNumber)
-    val title: String get() = "${level.label} · ${drill.title}"
+
+    /** The drill's name, or the skill's when the session trains one. */
+    val name: String get() = ListeningSkill.of(skill)?.title ?: drill.title
+    val title: String get() = "${level.label} · $name"
 }
+
+/** The 聴解 question types whose worked example has been shown, by [ListeningType.key]. */
+@Serializable
+data class ListeningSeen(val types: Set<String> = emptySet())
 
 /** What the Listening page was last set to, so it opens the same way next time. */
 @Serializable

@@ -13,6 +13,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -26,6 +29,8 @@ import com.arkhins.nihonjo.core.exam.ExamPool
 import com.arkhins.nihonjo.core.listening.ListeningConfig
 import com.arkhins.nihonjo.core.listening.ListeningDrill
 import com.arkhins.nihonjo.core.listening.ListeningSetup
+import com.arkhins.nihonjo.core.listening.ListeningSkill
+import com.arkhins.nihonjo.core.listening.skillCounts
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
@@ -53,6 +58,9 @@ interface ListeningHomeScreenContract {
         /** The 聴解 question types the level picked has items for; empty when it has none. */
         val jlptTypes: StateFlow<Set<String>>
 
+        /** The skills the level's items train, with how many items each has. */
+        val skills: StateFlow<List<Pair<ListeningSkill, Int>>>
+
         fun load()
         fun change(setup: ListeningSetup)
         fun installVoice()
@@ -74,6 +82,9 @@ class ListeningHomeViewModel(
     private val _jlptTypes = MutableStateFlow<Set<String>>(emptySet())
     override val jlptTypes: StateFlow<Set<String>> = _jlptTypes
 
+    private val _skills = MutableStateFlow<List<Pair<ListeningSkill, Int>>>(emptyList())
+    override val skills: StateFlow<List<Pair<ListeningSkill, Int>>> = _skills
+
     override fun load() {
         // Coming back from the system's voice settings may have changed what the device can say.
         speech.refresh()
@@ -94,7 +105,9 @@ class ListeningHomeViewModel(
     }
 
     private suspend fun loadTypes(levelNumber: Int) {
-        _jlptTypes.value = content.listeningItems(JlptLevel.of(levelNumber)).map { it.type }.toSet()
+        val items = content.listeningItems(JlptLevel.of(levelNumber))
+        _jlptTypes.value = items.map { it.type }.toSet()
+        _skills.value = items.skillCounts()
     }
 
     override fun installVoice() = speech.installVoice()
@@ -114,6 +127,8 @@ fun ListeningHomeScreen(
     val setup by viewModel.setup.collectAsState()
     val availability by viewModel.availability.collectAsState()
     val jlptTypes by viewModel.jlptTypes.collectAsState()
+    val skills by viewModel.skills.collectAsState()
+    var showSkills by rememberSaveable { mutableStateOf(false) }
 
     val current = setup
     if (current == null) {
@@ -199,18 +214,20 @@ fun ListeningHomeScreen(
             )
         }
 
-        val open: (ListeningDrill) -> Unit = { drill ->
+        val start: (ListeningDrill, ListeningSkill?) -> Unit = { drill, skill ->
             mainNavigationState.navigate(
                 MainDestination.ListeningSession(
                     ListeningConfig(
                         drill = drill,
                         levelNumber = current.levelNumber,
                         questionCount = current.questionCount,
-                        pool = current.pool
+                        pool = current.pool,
+                        skill = skill?.key
                     )
                 )
             )
         }
+        val open: (ListeningDrill) -> Unit = { drill -> start(drill, null) }
 
         if (jlptTypes.isNotEmpty()) {
             EditorialSection("JLPT questions", "聴解")
@@ -222,6 +239,28 @@ fun ListeningHomeScreen(
                 // A type the level's paper has, but with nothing written for it yet, is left out.
                 val written = drill.type == null || drill.type.key in jlptTypes
                 if (written || !drill.opensAt(level)) DrillRow(drill, level, ready, onOpen = { open(drill) })
+            }
+            if (skills.isNotEmpty()) {
+                EditorialRow(
+                    glyph = "技",
+                    title = "Train a skill",
+                    detail = "One thing the paper tests at a time: ${skills.size} skills at ${level.label}",
+                    state = if (ready) TileState.Open else TileState.Locked,
+                    onClick = if (ready) {
+                        { showSkills = !showSkills }
+                    } else null,
+                    trailing = { EditorialChip(if (showSkills) "Hide" else "Show") }
+                )
+                if (showSkills && ready) skills.forEach { (skill, count) ->
+                    EditorialRow(
+                        glyph = skill.glyph,
+                        title = skill.title,
+                        detail = skill.detail,
+                        onClick = { start(ListeningDrill.JlptMix, skill) },
+                        tileSize = 44,
+                        trailing = { EditorialChip("$count") }
+                    )
+                }
             }
         }
 

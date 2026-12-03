@@ -49,9 +49,13 @@ class ListeningBuilder(
             ListeningDrill.Numbers -> List(count) { number(level, NumberKind.entries[it % NumberKind.entries.size]) }.shuffled(random)
             ListeningDrill.LongShort -> longShort(content.listeningSounds().pairs, level, count)
             ListeningDrill.CasualSpeech -> casual(content.listeningSounds().casual, level, count)
-            ListeningDrill.JlptMix -> mix(content.listeningItems(level), level, count)
+            ListeningDrill.JlptMix -> content.listeningItems(level).askable().let { items ->
+                if (config.skill == null) mix(items, level, count)
+                else items.filter { it.skill == config.skill }.shuffled(random).take(count).flatMap { it.toQuestions() }
+            }
+
             ListeningDrill.Task, ListeningDrill.Point, ListeningDrill.Gist, ListeningDrill.Reply,
-            ListeningDrill.Integrated -> content.listeningItems(level)
+            ListeningDrill.Integrated -> content.listeningItems(level).askable()
                 .filter { it.type == config.drill.type?.key }
                 .shuffled(random).take(count)
                 .flatMap { it.toQuestions() }
@@ -61,6 +65,11 @@ class ListeningBuilder(
 
     private suspend fun pool(config: ListeningConfig): StudyPool =
         pools.load(config.level, config.pool, withKanji = false)
+
+    /** One worked example for each 聴解 question type the level has items for. */
+    suspend fun examples(level: JlptLevel): Map<ListeningType, List<ExamQuestion>> = withContext(Dispatchers.IO) {
+        content.listeningItems(level).examples()
+    }
 
     /**
      * The Exam's Listening part. Where the level has JLPT-style items it is made of them, in the
@@ -75,7 +84,7 @@ class ListeningBuilder(
         mock: Boolean,
         read: Set<String> = emptySet()
     ): List<ExamQuestion> {
-        val items = content.listeningItems(level)
+        val items = content.listeningItems(level).askable()
         if (items.isEmpty()) return coursePart(pool, count, mock, read)
         if (!mock) return mix(items, level, count).take(count)
         val standIns = when (level) {
