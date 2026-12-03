@@ -35,15 +35,35 @@ fun FuriganaText(
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurface,
     textStyle: TextStyle = LocalTextStyle.current.copyCentered(),
-    annotationTextStyle: TextStyle = MaterialTheme.typography.bodySmall.copyCentered()
+    annotationTextStyle: TextStyle = MaterialTheme.typography.bodySmall.copyCentered(),
+    /** The furigana's own colour. Fading it leaves the text exactly where it is. */
+    annotationColor: Color = color,
+    /**
+     * Parts (indices into the string's compounds) whose furigana always shows in [color],
+     * whatever [annotationColor] is: the readings of kanji the learner hasn't met yet.
+     */
+    alwaysShownParts: Set<Int> = emptySet()
 ) {
 
     val coloredTextStyle = textStyle.copy(color)
-    val coloredAnnotationStyle = annotationTextStyle.copy(color)
+    val coloredAnnotationStyle = annotationTextStyle.copy(annotationColor)
+    val shownAnnotationStyle = annotationTextStyle.copy(color)
 
     BasicText(
         text = getFuriganaAnnotatedString(furiganaString),
-        inlineContent = getInlineContent(furiganaString, coloredTextStyle, coloredAnnotationStyle),
+        inlineContent = getInlineContent(
+            furiganaString = furiganaString,
+            contentTextStyle = coloredTextStyle,
+            annotationTextStyle = coloredAnnotationStyle,
+            inlineContent = { index, text, annotation ->
+                DefaultInlineFurigana(
+                    text = text,
+                    annotation = annotation,
+                    contentTextStyle = coloredTextStyle,
+                    annotationTextStyle = if (index in alwaysShownParts) shownAnnotationStyle else coloredAnnotationStyle
+                )
+            }
+        ),
         style = coloredTextStyle,
         modifier = modifier
     )
@@ -69,7 +89,7 @@ fun ClickableFuriganaText(
             furiganaString = furiganaString,
             contentTextStyle = coloredTextStyle,
             annotationTextStyle = coloredAnnotationStyle,
-            inlineContent = { text, annotation ->
+            inlineContent = { _, text, annotation ->
                 ClickableInlineFurigana(
                     text = text,
                     annotation = annotation,
@@ -109,7 +129,7 @@ private fun getInlineContent(
     furiganaString: FuriganaString,
     contentTextStyle: TextStyle,
     annotationTextStyle: TextStyle,
-    inlineContent: @Composable (text: String, annotation: String) -> Unit = { text, annotation ->
+    inlineContent: @Composable (index: Int, text: String, annotation: String) -> Unit = { _, text, annotation ->
         DefaultInlineFurigana(
             text = text,
             annotation = annotation,
@@ -146,7 +166,7 @@ private fun getInlineContent(
                     placeholderVerticalAlign = PlaceholderVerticalAlign.TextBottom
                 ),
                 children = {
-                    inlineContent(furiganaAnnotatedCharacter.text, annotation)
+                    inlineContent(index, furiganaAnnotatedCharacter.text, annotation)
                 }
             )
         }

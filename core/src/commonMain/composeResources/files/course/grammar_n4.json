@@ -3,16 +3,16 @@
   "points": [
     {
       "id": "n4-potential",
-      "pattern": "可能形 (〜える / 〜られる)",
+      "pattern": "可能[かのう]形[けい] (〜える / 〜られる)",
       "meaning": "can ~; be able to ~",
       "formation": [
-        "Group 1 (う-verb): change the final -u to -e + る (書く→書ける, 話す→話せる)",
-        "Group 2 (る-verb): drop る + られる (食べる→食べられる, 見る→見られる)",
-        "する → できる; 来る → 来(こ)られる",
-        "The object is usually marked with が: 漢字が読める"
+        "Group 1 (う-verb): change the final -u to -e + る (書[か]く→書[か]ける, 話[はな]す→話[はな]せる)",
+        "Group 2 (る-verb): drop る + られる (食[た]べる→食[た]べられる, 見[み]る→見[み]られる)",
+        "する → できる; 来[く]る → 来[こ](こ)られる",
+        "The object is usually marked with が: 漢字[かんじ]が読[よ]める"
       ],
-      "explanation": "The potential form says that someone is able to do something, either because of their skill or because the situation allows it. The new verb conjugates like a group 2 verb (書ける→書けない→書けた). The object is usually marked with が instead of を, although を is also heard. In casual speech the ら of group 2 verbs is often dropped (見れる, 来れる); this is common in conversation but avoided in tests and formal writing.",
-      "notes": "Don't stack potential forms: 書けられる and 読めることができる are wrong.",
+      "explanation": "The potential form says that someone is able to do something, either because of their skill or because the situation allows it. The new verb conjugates like a group 2 verb (書[か]ける→書[か]けない→書[か]けた). The object is usually marked with が instead of を, although を is also heard. In casual speech the ら of group 2 verbs is often dropped (見[み]れる, 来[こ]れる); this is common in conversation but avoided in tests and formal writing.",
+      "notes": "Don't stack potential forms: 書[か]けられる and 読[よ]めることができる are wrong.",
       "examples": [
         {
           "ja": "私[わたし]は日本語[にほんご]の新聞[しんぶん]が少[すこ]し読[よ]めます。",
@@ -32,10 +32,10 @@
           "type": "cloze",
           "sentence": "私[わたし]は泳[およ]ぐのが苦手[にがて]で、五十[ごじゅう]メートルしか＿＿。",
           "choices": [
-            "泳がれません",
-            "泳げません",
-            "泳げられません",
-            "泳がせません"
+            "泳[およ]がれません",
+            "泳[およ]げません",
+            "泳[およ]げられません",
+            "泳[およ]がせません"
           ],
           "answer": 1,
           "en": "I'm bad at swimming and can only swim 50 meters."
@@ -44,10 +44,10 @@
           "type": "cloze",
           "sentence": "弟[おとうと]はまだ五歳[ごさい]ですが、もう自転車[じてんしゃ]に＿＿。",
           "choices": [
-            "乗れます",
-            "乗られます",
-            "乗らせます",
-            "乗れられます"
+            "乗[の]れます",
+            "乗[の]られます",
+            "乗[の]らせます",
+            "乗[の]れられます"
           ],
           "answer": 0,
           "en": "My little brother is only five, but he can already ride a bicycle."
@@ -57,10 +57,10 @@
           "prefix": "この",
           "suffix": "。",
           "parts": [
-            "川の",
-            "水は",
+            "川[かわ]の",
+            "水[みず]は",
             "きれいだから",
-            "飲めます"
+            "飲[の]めます"
           ],
           "en": "The water in this river is clean, so you can drink it."
         }
@@ -75,7 +75,7 @@
         "Noun + ができる"
       ],
       "explanation": "Adding ことができる to a dictionary-form verb expresses ability or possibility, just like the potential form, but it sounds a little more formal. It is common in writing, rules and announcements. Past and negative are made on できる: ことができた, ことができない.",
-      "notes": "Don't combine it with the potential form: 読めることができる is wrong.",
+      "notes": "Don't combine it with the potential form: 読[よ]めることができる is wrong.",
       "examples": [
         {
           "ja": "この図書館[としょかん]では、一度[いちど]に五冊[ごさつ]まで本[ほん]を借[か]りることができます。",
@@ -131,14 +131,14 @@
     },
     {
       "id": "n4-volitional",
-      "pattern": "意向形 (〜よう / 〜おう)",
+      "pattern": "意向[いこう]形[けい] (〜よう / 〜おう)",
       "meaning": "let's ~ (casual); I'll ~",
       "formation": [
-        "Group 1: change the final -u to -o + う (行く→行こう, 待つ→待とう)",
-        "Group 2: drop る + よう (食べる→食べよう)",
-        "する → しよう; 来る → 来(こ)よう"
+        "Group 1: change the final -u to -o + う (行[い]く→行[い]こう, 待[ま]つ→待[ま]とう)",
+        "Group 2: drop る + よう (食[た]べる→食[た]べよう)",
+        "する → しよう; 来[く]る → 来[こ](こ)よう"
       ],
-      "explanation": "The volitional form is the plain, casual equivalent of 〜ましょう. Said to a friend it means \"let's ~\"; said to yourself it means \"I'll ~\". Adding か (持とうか) turns it into a soft offer or suggestion: \"shall I / shall we ~?\". In polite speech use 〜ましょう instead.",
+      "explanation": "The volitional form is the plain, casual equivalent of 〜ましょう. Said to a friend it means \"let's ~\"; said to yourself it means \"I'll ~\". Adding か (持[も]とうか) turns it into a soft offer or suggestion: \"shall I / shall we ~?\". In polite speech use 〜ましょう instead.",
       "examples": [
         {
           "ja": "疲[つか]れたね。ちょっと休[やす]もう。",
@@ -158,10 +158,10 @@
           "type": "cloze",
           "sentence": "映画[えいが]が始[はじ]まるよ。早[はや]く＿＿。",
           "choices": [
-            "行きよう",
-            "行こう",
-            "行くよう",
-            "行かおう"
+            "行[い]きよう",
+            "行[い]こう",
+            "行[い]くよう",
+            "行[い]かおう"
           ],
           "answer": 1,
           "en": "The movie's starting. Let's go quickly."
@@ -170,10 +170,10 @@
           "type": "cloze",
           "sentence": "今日[きょう]は暑[あつ]いから、プールで＿＿よ。",
           "choices": [
-            "泳ごう",
-            "泳げよう",
-            "泳ぎよう",
-            "泳いよう"
+            "泳[およ]ごう",
+            "泳[およ]げよう",
+            "泳[およ]ぎよう",
+            "泳[およ]いよう"
           ],
           "answer": 0,
           "en": "It's hot today, so let's swim in the pool."
@@ -183,10 +183,10 @@
           "prefix": "天気[てんき]がいいから、",
           "suffix": "。",
           "parts": [
-            "山に",
-            "登って",
-            "写真を",
-            "撮ろう"
+            "山[やま]に",
+            "登[のぼ]って",
+            "写真[しゃしん]を",
+            "撮[と]ろう"
           ],
           "en": "The weather's nice, so let's climb the mountain and take photos."
         }
@@ -194,12 +194,12 @@
     },
     {
       "id": "n4-you-to-omou",
-      "pattern": "〜(よ)うと思う",
+      "pattern": "〜(よ)うと思[おも]う",
       "meaning": "I'm thinking of ~ing; I intend to ~",
       "formation": [
-        "Verb (volitional form) + と思う / と思っている"
+        "Verb (volitional form) + と思[おも]う / と思[おも]っている"
       ],
-      "explanation": "Volitional form + と思う expresses the speaker's intention or plan. と思います often states a decision made around now, while と思っています suggests an intention you have held for a while. When describing someone else's intention, use と思っている (彼は〜ようと思っている).",
+      "explanation": "Volitional form + と思[おも]う expresses the speaker's intention or plan. と思[おも]います often states a decision made around now, while と思[おも]っています suggests an intention you have held for a while. When describing someone else's intention, use と思[おも]っている (彼[かれ]は〜ようと思[おも]っている).",
       "examples": [
         {
           "ja": "夏休[なつやす]みに北海道[ほっかいどう]へ行[い]こうと思[おも]っています。",
@@ -244,10 +244,10 @@
           "prefix": "週末[しゅうまつ]は",
           "suffix": "。",
           "parts": [
-            "部屋を",
-            "掃除しよう",
+            "部屋[へや]を",
+            "掃除[そうじ]しよう",
             "と",
-            "思っています"
+            "思[おも]っています"
           ],
           "en": "I'm planning to clean my room this weekend."
         }
@@ -262,8 +262,8 @@
         "Verb (ない-form) + つもりだ",
         "Verb (dictionary form) + つもりはない (have no intention of ~)"
       ],
-      "explanation": "つもり expresses an intention or plan that the speaker has already settled on. It sounds firmer than 〜ようと思う. ないつもりだ means \"I intend not to ~\", while つもりはない strongly denies having any intention at all.",
-      "notes": "Asking a superior 〜つもりですか can sound rude; ask about their 予定 or use keigo instead.",
+      "explanation": "つもり expresses an intention or plan that the speaker has already settled on. It sounds firmer than 〜ようと思[おも]う. ないつもりだ means \"I intend not to ~\", while つもりはない strongly denies having any intention at all.",
+      "notes": "Asking a superior 〜つもりですか can sound rude; ask about their 予定[よてい] or use keigo instead.",
       "examples": [
         {
           "ja": "来年[らいねん]、日本語能力試験[にほんごのうりょくしけん]のN3を受[う]けるつもりです。",
@@ -283,10 +283,10 @@
           "type": "cloze",
           "sentence": "夏休[なつやす]みは国[くに]へ＿＿つもりです。",
           "choices": [
-            "帰ろう",
-            "帰る",
-            "帰って",
-            "帰れ"
+            "帰[かえ]ろう",
+            "帰[かえ]る",
+            "帰[かえ]って",
+            "帰[かえ]れ"
           ],
           "answer": 1,
           "en": "I plan to go back to my country during summer vacation."
@@ -308,9 +308,9 @@
           "prefix": "兄[あに]は",
           "suffix": "。",
           "parts": [
-            "会社を",
+            "会社[かいしゃ]を",
             "やめて",
-            "留学する",
+            "留学[りゅうがく]する",
             "つもりです"
           ],
           "en": "My older brother plans to quit his company and study abroad."
@@ -319,13 +319,13 @@
     },
     {
       "id": "n4-yotei",
-      "pattern": "〜予定だ",
+      "pattern": "〜予定[よてい]だ",
       "meaning": "be scheduled to ~; plan to ~",
       "formation": [
-        "Verb (dictionary form) + 予定だ",
-        "Noun + の + 予定だ"
+        "Verb (dictionary form) + 予定[よてい]だ",
+        "Noun + の + 予定[よてい]だ"
       ],
-      "explanation": "予定 means \"schedule\" or \"plan\". Compared with つもり (a personal intention), 予定 sounds more objective: it describes something that has been arranged or is on the calendar, often involving other people. It is natural in business and in announcements.",
+      "explanation": "予定[よてい] means \"schedule\" or \"plan\". Compared with つもり (a personal intention), 予定[よてい] sounds more objective: it describes something that has been arranged or is on the calendar, often involving other people. It is natural in business and in announcements.",
       "examples": [
         {
           "ja": "会議[かいぎ]は三時[さんじ]に終[お]わる予定[よてい]です。",
@@ -348,7 +348,7 @@
             "ように",
             "ばかり",
             "まま",
-            "予定"
+            "予定[よてい]"
           ],
           "answer": 3,
           "en": "The plane is scheduled to arrive at the airport at ten."
@@ -370,10 +370,10 @@
           "prefix": "工事[こうじ]は",
           "suffix": "。",
           "parts": [
-            "来月の",
-            "十日に",
-            "終わる",
-            "予定です"
+            "来月[らいげつ]の",
+            "十日[とおか]に",
+            "終[お]わる",
+            "予定[よてい]です"
           ],
           "en": "The construction is scheduled to end on the 10th of next month."
         }
@@ -431,9 +431,9 @@
           "prefix": "旅行[りょこう]は",
           "suffix": "。",
           "parts": [
-            "寒い",
+            "寒[さむ]い",
             "ところより",
-            "暖かいところに",
+            "暖[あたた]かいところに",
             "します"
           ],
           "en": "For the trip, I'll pick somewhere warm rather than somewhere cold."
@@ -494,8 +494,8 @@
           "prefix": "体[からだ]に悪[わる]いので、",
           "suffix": "。",
           "parts": [
-            "お酒を",
-            "飲まない",
+            "お酒[さけ]を",
+            "飲[の]まない",
             "ことに",
             "しました"
           ],
@@ -532,10 +532,10 @@
           "type": "cloze",
           "sentence": "会社[かいしゃ]の命令[めいれい]で、来月[らいげつ]から海外[かいがい]に＿＿。",
           "choices": [
-            "行くことにしました",
-            "行くことになりました",
-            "行くようにしました",
-            "行くところでした"
+            "行[い]くことにしました",
+            "行[い]くことになりました",
+            "行[い]くようにしました",
+            "行[い]くところでした"
           ],
           "answer": 1,
           "en": "On the company's orders, it's been decided that I'll go overseas from next month."
@@ -558,7 +558,7 @@
           "suffix": "。",
           "parts": [
             "アメリカに",
-            "引っ越す",
+            "引[ひ]っ越[こ]す",
             "ことに",
             "なった"
           ],
@@ -574,7 +574,7 @@
         "Verb (て-form) + しまう",
         "Casual: 〜ちゃう (from 〜てしまう) / 〜じゃう (from 〜でしまう)"
       ],
-      "explanation": "てしまう has two main uses. It can stress that an action is completely finished (宿題を全部やってしまった). More often it shows regret, or that something happened by accident (財布をなくしてしまった). In casual speech it contracts to ちゃう / じゃう (食べちゃった, 飲んじゃった).",
+      "explanation": "てしまう has two main uses. It can stress that an action is completely finished (宿題[しゅくだい]を全部[ぜんぶ]やってしまった). More often it shows regret, or that something happened by accident (財布[さいふ]をなくしてしまった). In casual speech it contracts to ちゃう / じゃう (食[た]べちゃった, 飲[の]んじゃった).",
       "examples": [
         {
           "ja": "電車[でんしゃ]の中[なか]に傘[かさ]を忘[わす]れてしまいました。",
@@ -594,10 +594,10 @@
           "type": "cloze",
           "sentence": "急[いそ]いでいたので、駅[えき]の階段[かいだん]で＿＿。",
           "choices": [
-            "転んであった",
-            "転んでおいた",
-            "転んでみた",
-            "転んでしまった"
+            "転[ころ]んであった",
+            "転[ころ]んでおいた",
+            "転[ころ]んでみた",
+            "転[ころ]んでしまった"
           ],
           "answer": 3,
           "en": "I was in a hurry, so I fell on the station stairs."
@@ -620,8 +620,8 @@
           "suffix": "。",
           "parts": [
             "カップを",
-            "落として",
-            "割って",
+            "落[お]として",
+            "割[わ]って",
             "しまった"
           ],
           "en": "I dropped and broke my precious cup."
@@ -636,7 +636,7 @@
         "Verb (て-form) + おく",
         "Casual: 〜とく (from 〜ておく) / 〜どく (from 〜でおく)"
       ],
-      "explanation": "ておく means doing something in preparation for a later need (旅行の前にホテルを予約しておく). It can also mean deliberately leaving something in its current state (窓を開けておく). In casual speech it shortens to とく / どく (買っとく, 読んどく).",
+      "explanation": "ておく means doing something in preparation for a later need (旅行[りょこう]の前[まえ]にホテルを予約[よやく]しておく). It can also mean deliberately leaving something in its current state (窓[まど]を開[あ]けておく). In casual speech it shortens to とく / どく (買[か]っとく, 読[よ]んどく).",
       "examples": [
         {
           "ja": "友達[ともだち]が来[く]るので、飲[の]み物[もの]を買[か]っておきます。",
@@ -682,7 +682,7 @@
           "suffix": "。",
           "parts": [
             "ホテルを",
-            "予約して",
+            "予約[よやく]して",
             "おいた",
             "ほうがいい"
           ],
@@ -697,7 +697,7 @@
       "formation": [
         "Verb (て-form) + みる"
       ],
-      "explanation": "てみる means doing something to see what happens or what it is like: \"try it and see\". 〜てみたい (\"I'd like to try ~\") and 〜てみてください (\"please try ~\") are very common. It is written in hiragana, not with the kanji 見る.",
+      "explanation": "てみる means doing something to see what happens or what it is like: \"try it and see\". 〜てみたい (\"I'd like to try ~\") and 〜てみてください (\"please try ~\") are very common. It is written in hiragana, not with the kanji 見[み]る.",
       "examples": [
         {
           "ja": "この服[ふく]、着[き]てみてもいいですか。",
@@ -742,7 +742,7 @@
           "prefix": "この",
           "suffix": "。",
           "parts": [
-            "靴を",
+            "靴[くつ]を",
             "はいて",
             "みても",
             "いいですか"
@@ -757,9 +757,9 @@
       "meaning": "has been ~ed (and stays that way, on purpose)",
       "formation": [
         "Transitive verb (て-form) + ある",
-        "The object is usually marked with が: 窓が開けてある"
+        "The object is usually marked with が: 窓[まど]が開[あ]けてある"
       ],
-      "explanation": "てある describes a state that exists because someone did something on purpose, usually as preparation. It is used with transitive verbs (開ける, 書く, 置く) and focuses on the result rather than on who did it. Compare intransitive verb + ている (窓が開いている), which simply describes the state with no sense of someone's intention.",
+      "explanation": "てある describes a state that exists because someone did something on purpose, usually as preparation. It is used with transitive verbs (開[あ]ける, 書[か]く, 置[お]く) and focuses on the result rather than on who did it. Compare intransitive verb + ている (窓[まど]が開[あ]いている), which simply describes the state with no sense of someone's intention.",
       "examples": [
         {
           "ja": "冷蔵庫[れいぞうこ]にジュースが冷[ひ]やしてあるから、飲[の]んでね。",
@@ -804,9 +804,9 @@
           "prefix": "パーティーの",
           "suffix": "。",
           "parts": [
-            "料理は",
+            "料理[りょうり]は",
             "もう",
-            "作って",
+            "作[つく]って",
             "あります"
           ],
           "en": "The food for the party has already been made."
@@ -821,7 +821,7 @@
         "Verb (て-form) + いく",
         "Casual: 〜てく"
       ],
-      "explanation": "ていく has two main uses. Physically, it means doing something and then going, or moving away from the speaker (傘を持っていく = take an umbrella along). In time, it describes a change or action that continues from now into the future (これから寒くなっていく). It is usually written in hiragana.",
+      "explanation": "ていく has two main uses. Physically, it means doing something and then going, or moving away from the speaker (傘[かさ]を持[も]っていく = take an umbrella along). In time, it describes a change or action that continues from now into the future (これから寒[さむ]くなっていく). It is usually written in hiragana.",
       "examples": [
         {
           "ja": "雨[あめ]が降[ふ]るかもしれないから、傘[かさ]を持[も]っていきなさい。",
@@ -866,9 +866,9 @@
           "prefix": "お土産[みやげ]に",
           "suffix": "。",
           "parts": [
-            "日本の",
-            "お菓子を",
-            "買って",
+            "日本[にほん]の",
+            "お菓子[かし]を",
+            "買[か]って",
             "いきます"
           ],
           "en": "I'll buy some Japanese sweets to take as a souvenir."
@@ -883,7 +883,7 @@
         "Verb (て-form) + くる",
         "Casual past: 〜てきた"
       ],
-      "explanation": "てくる is the mirror image of ていく. Physically, it means going somewhere to do something and coming back (ちょっと買ってくる), or something moving toward the speaker. In time, it shows a change that has developed up to now or has just started to appear (日本語が分かってきた, 雨が降ってきた).",
+      "explanation": "てくる is the mirror image of ていく. Physically, it means going somewhere to do something and coming back (ちょっと買[か]ってくる), or something moving toward the speaker. In time, it shows a change that has developed up to now or has just started to appear (日本[にほん]語[ご]が分[わ]かってきた, 雨[あめ]が降[ふ]ってきた).",
       "examples": [
         {
           "ja": "ちょっとコンビニで飲[の]み物[もの]を買[か]ってくるね。",
@@ -928,9 +928,9 @@
           "prefix": "向[む]こうから",
           "suffix": "。",
           "parts": [
-            "大きな",
-            "犬が",
-            "走って",
+            "大[おお]きな",
+            "犬[いぬ]が",
+            "走[はし]って",
             "きました"
           ],
           "en": "A big dog came running toward us from over there."
@@ -948,7 +948,7 @@
         "な-adj + な + まま",
         "Noun + の + まま"
       ],
-      "explanation": "まま means that a state stays unchanged while something else happens, often when you would normally expect it to change. 電気をつけたまま寝た means you slept with the light still on. It often suggests the situation is unusual or not ideal.",
+      "explanation": "まま means that a state stays unchanged while something else happens, often when you would normally expect it to change. 電気[でんき]をつけたまま寝[ね]た means you slept with the light still on. It often suggests the situation is unusual or not ideal.",
       "examples": [
         {
           "ja": "昨日[きのう]は疲[つか]れて、服[ふく]を着[き]たまま寝[ね]てしまった。",
@@ -993,10 +993,10 @@
           "prefix": "彼[かれ]は",
           "suffix": "。",
           "parts": [
-            "お金を",
-            "借りた",
+            "お金[かね]を",
+            "借[か]りた",
             "まま",
-            "返さない"
+            "返[かえ]さない"
           ],
           "en": "He borrowed money and still hasn't returned it."
         }
@@ -1004,14 +1004,14 @@
     },
     {
       "id": "n4-hajimeru-owaru-tsuzukeru",
-      "pattern": "〜始める / 〜終わる / 〜続ける",
+      "pattern": "〜始[はじ]める / 〜終[お]わる / 〜続[つづ]ける",
       "meaning": "start ~ing / finish ~ing / keep ~ing",
       "formation": [
-        "Verb (ます-stem) + 始める",
-        "Verb (ます-stem) + 終わる",
-        "Verb (ます-stem) + 続ける"
+        "Verb (ます-stem) + 始[はじ]める",
+        "Verb (ます-stem) + 終[お]わる",
+        "Verb (ます-stem) + 続[つづ]ける"
       ],
-      "explanation": "These compound verbs attach to the ます-stem to mark the start, the end, or the continuation of an action. 〜終わる is used with actions that have a clear end point (読み終わる, 食べ終わる). 〜続ける stresses that the action goes on without stopping.",
+      "explanation": "These compound verbs attach to the ます-stem to mark the start, the end, or the continuation of an action. 〜終[お]わる is used with actions that have a clear end point (読[よ]み終[お]わる, 食[た]べ終[お]わる). 〜続[つづ]ける stresses that the action goes on without stopping.",
       "examples": [
         {
           "ja": "三歳[さんさい]のときにピアノを習[なら]い始[はじ]めました。",
@@ -1031,10 +1031,10 @@
           "type": "cloze",
           "sentence": "みんなが食[た]べ＿＿から、お皿[さら]を片付[かたづ]けましょう。",
           "choices": [
-            "始めた",
-            "終わった",
-            "続けた",
-            "出した"
+            "始[はじ]めた",
+            "終[お]わった",
+            "続[つづ]けた",
+            "出[だ]した"
           ],
           "answer": 1,
           "en": "Everyone has finished eating, so let's clear the plates."
@@ -1043,10 +1043,10 @@
           "type": "cloze",
           "sentence": "祖父[そふ]は八十歳[はちじゅっさい]になった今[いま]も、毎日[まいにち]畑[はたけ]で働[はたら]き＿＿います。",
           "choices": [
-            "続けて",
-            "出して",
+            "続[つづ]けて",
+            "出[だ]して",
             "すぎて",
-            "終わって"
+            "終[お]わって"
           ],
           "answer": 0,
           "en": "Even now at eighty, my grandfather keeps working in the fields every day."
@@ -1056,10 +1056,10 @@
           "prefix": "去年[きょねん]から",
           "suffix": "。",
           "parts": [
-            "英語の",
-            "日記を",
-            "書き",
-            "始めました"
+            "英語[えいご]の",
+            "日記[にっき]を",
+            "書[か]き",
+            "始[はじ]めました"
           ],
           "en": "I started writing a diary in English last year."
         }
@@ -1067,12 +1067,12 @@
     },
     {
       "id": "n4-dasu",
-      "pattern": "〜出す",
+      "pattern": "〜出[だ]す",
       "meaning": "suddenly start ~ing; burst into ~",
       "formation": [
-        "Verb (ます-stem) + 出す"
+        "Verb (ます-stem) + 出[だ]す"
       ],
-      "explanation": "〜出す means an action starts suddenly or unexpectedly, often something outside the speaker's control (泣き出す, 降り出す, 笑い出す). Unlike 〜始める, it is not used for planned actions, so it doesn't go with invitations or requests: 明日から使い出しましょう is unnatural.",
+      "explanation": "〜出[だ]す means an action starts suddenly or unexpectedly, often something outside the speaker's control (泣[な]き出[だ]す, 降[お]り出[だ]す, 笑[わら]い出[だ]す). Unlike 〜始[はじ]める, it is not used for planned actions, so it doesn't go with invitations or requests: 明日[あした]から使[つか]い出[だ]しましょう is unnatural.",
       "examples": [
         {
           "ja": "赤[あか]ちゃんが急[きゅう]に泣[な]き出[だ]した。",
@@ -1093,9 +1093,9 @@
           "sentence": "話[はな]している途中[とちゅう]で、彼女[かのじょ]は急[きゅう]に怒[おこ]り＿＿。",
           "choices": [
             "すぎた",
-            "終わった",
-            "続けた",
-            "出した"
+            "終[お]わった",
+            "続[つづ]けた",
+            "出[だ]した"
           ],
           "answer": 3,
           "en": "In the middle of our conversation, she suddenly got angry."
@@ -1104,10 +1104,10 @@
           "type": "cloze",
           "sentence": "明日[あした]から新[あたら]しい教科書[きょうかしょ]を使[つか]い＿＿ましょう。",
           "choices": [
-            "出し",
-            "出せ",
-            "始め",
-            "終わり"
+            "出[だ]し",
+            "出[だ]せ",
+            "始[はじ]め",
+            "終[お]わり"
           ],
           "answer": 2,
           "en": "Let's start using the new textbook from tomorrow."
@@ -1118,9 +1118,9 @@
           "suffix": "。",
           "parts": [
             "ドアの",
-            "音を",
-            "聞いて",
-            "ほえ出した"
+            "音[おと]を",
+            "聞[き]いて",
+            "ほえ出[だ]した"
           ],
           "en": "The dog heard the sound of the door and started barking."
         }
@@ -1133,8 +1133,8 @@
       "formation": [
         "Verb (ます-stem) + ながら"
       ],
-      "explanation": "ながら links two actions done at the same time by the same person. The main action comes at the end of the sentence, and the ながら action is the secondary one. 音楽を聞きながら勉強する means \"study while listening to music\": studying is the main activity.",
-      "notes": "Both actions must have the same subject. For two different people, use 〜間 or 〜ている時.",
+      "explanation": "ながら links two actions done at the same time by the same person. The main action comes at the end of the sentence, and the ながら action is the secondary one. 音楽[おんがく]を聞[き]きながら勉強[べんきょう]する means \"study while listening to music\": studying is the main activity.",
+      "notes": "Both actions must have the same subject. For two different people, use 〜間[ま] or 〜ている時[とき].",
       "examples": [
         {
           "ja": "私[わたし]はいつも音楽[おんがく]を聞[き]きながら勉強[べんきょう]します。",
@@ -1154,10 +1154,10 @@
           "type": "cloze",
           "sentence": "テレビを＿＿ご飯[はん]を食[た]べてはいけません。",
           "choices": [
-            "見るながら",
-            "見ながら",
-            "見てながら",
-            "見たながら"
+            "見[み]るながら",
+            "見[み]ながら",
+            "見[み]てながら",
+            "見[み]たながら"
           ],
           "answer": 1,
           "en": "You mustn't eat while watching TV."
@@ -1180,9 +1180,9 @@
           "suffix": "。",
           "parts": [
             "コーヒーを",
-            "飲みながら",
-            "新聞を",
-            "読んでいる"
+            "飲[の]みながら",
+            "新聞[しんぶん]を",
+            "読[よ]んでいる"
           ],
           "en": "My father is reading the newspaper while drinking coffee."
         }
@@ -1197,7 +1197,7 @@
         "な-adj / Noun + だ + し",
         "Polite forms + し are also possible"
       ],
-      "explanation": "し lists several reasons or points, often hinting \"and there are other reasons too\". It is very common in conversation when explaining why. The conclusion often follows the last し, or is left unsaid. も often appears in the listed items (値段も安いし…).",
+      "explanation": "し lists several reasons or points, often hinting \"and there are other reasons too\". It is very common in conversation when explaining why. The conclusion often follows the last し, or is left unsaid. も often appears in the listed items (値段[ねだん]も安[やす]いし…).",
       "examples": [
         {
           "ja": "この部屋[へや]は駅[えき]に近[ちか]いし、家賃[やちん]も安[やす]いし、とてもいいです。",
@@ -1242,10 +1242,10 @@
           "prefix": "",
           "suffix": "から、今年[ことし]の旅行[りょこう]は無理[むり]です。",
           "parts": [
-            "お金も",
+            "お金[かね]も",
             "ない",
             "し",
-            "時間もない"
+            "時間[じかん]もない"
           ],
           "en": "I have no money and no time, so a trip this year is impossible."
         }
@@ -1305,10 +1305,10 @@
           "prefix": "すみません、",
           "suffix": "。",
           "parts": [
-            "用事が",
+            "用事[ようじ]が",
             "ある",
             "ので",
-            "先に失礼します"
+            "先[さき]に失礼[しつれい]します"
           ],
           "en": "Excuse me, I have something to do, so I'll leave before you."
         }
@@ -1323,7 +1323,7 @@
         "な-adj + な + のに",
         "Noun + な + のに"
       ],
-      "explanation": "のに joins two facts where the result is the opposite of what you'd expect, and it usually carries the speaker's surprise, disappointment, or complaint. It is stronger than けど or が. The second clause cannot be a request, command, or your own intention (〜のに、手伝ってください is wrong). Ending a sentence with のに expresses regret: 来ればよかったのに (you should have come).",
+      "explanation": "のに joins two facts where the result is the opposite of what you'd expect, and it usually carries the speaker's surprise, disappointment, or complaint. It is stronger than けど or が. The second clause cannot be a request, command, or your own intention (〜のに、手伝[てつだ]ってください is wrong). Ending a sentence with のに expresses regret: 来[く]ればよかったのに (you should have come).",
       "examples": [
         {
           "ja": "一生懸命[いっしょうけんめい]勉強[べんきょう]したのに、試験[しけん]に落[お]ちてしまった。",
@@ -1368,10 +1368,10 @@
           "prefix": "母[はは]が",
           "suffix": "。",
           "parts": [
-            "料理を",
-            "作ってくれた",
+            "料理[りょうり]を",
+            "作[つく]ってくれた",
             "のに",
-            "弟は食べなかった"
+            "弟[おとうと]は食[た]べなかった"
           ],
           "en": "Even though Mom made dinner for us, my little brother didn't eat it."
         }
@@ -1385,9 +1385,9 @@
         "Verb (て-form) + も",
         "い-adj (〜くて) + も",
         "な-adj / Noun + でも",
-        "Question word (いくら, 何度, どんなに…) + 〜ても: no matter ~"
+        "Question word (いくら, 何度[なんど], どんなに…) + 〜ても: no matter ~"
       ],
-      "explanation": "ても says the result doesn't change even if the condition is true: \"even if ~\". It can be hypothetical (雨が降っても行く) or about a real fact. With question words it means \"no matter ~\": 何度聞いても分からない = no matter how many times I ask, I don't understand.",
+      "explanation": "ても says the result doesn't change even if the condition is true: \"even if ~\". It can be hypothetical (雨[あめ]が降[ふ]っても行[い]く) or about a real fact. With question words it means \"no matter ~\": 何度[なんど]聞[き]いても分[わ]からない = no matter how many times I ask, I don't understand.",
       "examples": [
         {
           "ja": "雨[あめ]が降[ふ]っても、試合[しあい]は行[おこな]われます。",
@@ -1432,9 +1432,9 @@
           "prefix": "どんなに",
           "suffix": "。",
           "parts": [
-            "忙しくても",
-            "朝ご飯は",
-            "食べる",
+            "忙[いそが]しくても",
+            "朝[あさ]ご飯[はん]は",
+            "食[た]べる",
             "ようにしている"
           ],
           "en": "No matter how busy I am, I make sure to eat breakfast."
@@ -1448,7 +1448,7 @@
       "formation": [
         "Verb (ない-form) + で"
       ],
-      "explanation": "ないで links a negative action to the next one: \"do B without doing A\" or \"do B instead of A\". 朝ご飯を食べないで出かけた = went out without eating breakfast. Don't confuse it with 〜なくて, which gives a reason or cause (宿題をしなくて叱られた = I got scolded because I didn't do my homework).",
+      "explanation": "ないで links a negative action to the next one: \"do B without doing A\" or \"do B instead of A\". 朝[あさ]ご飯[はん]を食[た]べないで出[で]かけた = went out without eating breakfast. Don't confuse it with 〜なくて, which gives a reason or cause (宿題[しゅくだい]をしなくて叱[しか]られた = I got scolded because I didn't do my homework).",
       "examples": [
         {
           "ja": "今朝[けさ]は朝[あさ]ご飯[はん]を食[た]べないで家[いえ]を出[で]た。",
@@ -1493,9 +1493,9 @@
           "prefix": "弟[おとうと]は",
           "suffix": "。",
           "parts": [
-            "歯を",
+            "歯[は]を",
             "みがかないで",
-            "寝て",
+            "寝[ね]て",
             "しまった"
           ],
           "en": "My little brother went to sleep without brushing his teeth."
@@ -1507,9 +1507,9 @@
       "pattern": "〜ずに",
       "meaning": "without ~ing (more formal than 〜ないで)",
       "formation": [
-        "Verb (ない-form without ない) + ずに: 食べる→食べずに, 言う→言わずに",
+        "Verb (ない-form without ない) + ずに: 食[た]べる→食[た]べずに, 言[い]う→言[い]わずに",
         "する → せずに",
-        "来る → 来(こ)ずに"
+        "来[く]る → 来[こ](こ)ずに"
       ],
       "explanation": "ずに means the same as ないで (\"without ~ing\"), but it sounds a little more formal or written. The one irregular form to remember is する → せずに (not しずに). It cannot replace 〜ないでください.",
       "examples": [
@@ -1556,9 +1556,9 @@
           "prefix": "弟[おとうと]は",
           "suffix": "。",
           "parts": [
-            "傘を",
-            "持たずに",
-            "出かけて",
+            "傘[かさ]を",
+            "持[も]たずに",
+            "出[で]かけて",
             "しまった"
           ],
           "en": "My little brother went out without taking an umbrella."
@@ -1574,7 +1574,7 @@
         "Noun + の + ために (for the sake of / because of)",
         "Verb / adjective (plain, often past) + ために (cause)"
       ],
-      "explanation": "ために has two uses. For purpose, \"in order to ~\", it follows a dictionary-form verb that the subject can control (留学するために貯金する); with a noun it means \"for ~\" (家族のために). For cause, it means \"because of ~\" and sounds a little formal (事故のために電車が遅れた). With potential verbs or changes you can't control, use 〜ように instead.",
+      "explanation": "ために has two uses. For purpose, \"in order to ~\", it follows a dictionary-form verb that the subject can control (留学[りゅうがく]するために貯金[ちょきん]する); with a noun it means \"for ~\" (家族[かぞく]のために). For cause, it means \"because of ~\" and sounds a little formal (事故[じこ]のために電車[でんしゃ]が遅[おく]れた). With potential verbs or changes you can't control, use 〜ように instead.",
       "examples": [
         {
           "ja": "留学[りゅうがく]するために、毎月[まいつき]お金[かね]をためています。",
@@ -1594,10 +1594,10 @@
           "type": "cloze",
           "sentence": "新[あたら]しいパソコンを＿＿ために、アルバイトをしている。",
           "choices": [
-            "買える",
-            "買って",
-            "買った",
-            "買う"
+            "買[か]える",
+            "買[か]って",
+            "買[か]った",
+            "買[か]う"
           ],
           "answer": 3,
           "en": "I'm working a part-time job in order to buy a new computer."
@@ -1619,10 +1619,10 @@
           "prefix": "日本[にほん]の会社[かいしゃ]で",
           "suffix": "。",
           "parts": [
-            "働く",
+            "働[はたら]く",
             "ために",
-            "日本語を",
-            "勉強しています"
+            "日本[にほん]語[ご]を",
+            "勉強[べんきょう]しています"
           ],
           "en": "I'm studying Japanese in order to work at a Japanese company."
         }
@@ -1636,7 +1636,7 @@
         "Verb (dictionary form, often potential) + ように",
         "Verb (ない-form) + ように"
       ],
-      "explanation": "ように expresses a goal, but unlike ために it is used when the goal is a state or something you can't directly control: potential verbs (見えるように), natural changes (治るように), or negatives (忘れないように). The two clauses may have different subjects. ために is used with a deliberate action by the same subject.",
+      "explanation": "ように expresses a goal, but unlike ために it is used when the goal is a state or something you can't directly control: potential verbs (見[み]えるように), natural changes (治[なお]るように), or negatives (忘[わす]れないように). The two clauses may have different subjects. ために is used with a deliberate action by the same subject.",
       "examples": [
         {
           "ja": "後[うし]ろの人[ひと]にも聞[き]こえるように、大[おお]きな声[こえ]で話[はな]してください。",
@@ -1681,10 +1681,10 @@
           "prefix": "道[みち]が",
           "suffix": "。",
           "parts": [
-            "分かる",
+            "分[わ]かる",
             "ように",
-            "地図を",
-            "書いてあげた"
+            "地図[ちず]を",
+            "書[か]いてあげた"
           ],
           "en": "I drew a map for them so they would know the way."
         }
@@ -1695,10 +1695,10 @@
       "pattern": "〜のに (purpose)",
       "meaning": "for ~ing; in order to ~ (with 使う, 必要だ, かかる, etc.)",
       "formation": [
-        "Verb (dictionary form) + のに + 使う / 必要だ / 便利だ / いい / 役に立つ",
+        "Verb (dictionary form) + のに + 使[つか]う / 必要[ひつよう]だ / 便利[べんり]だ / いい / 役[やく]に立[た]つ",
         "Verb (dictionary form) + のに + (time / money) + かかる"
       ],
-      "explanation": "This のに means \"for (doing) ~\" and is followed by a limited set of words: 使う, 必要だ, 便利だ, いい, 役に立つ, and expressions of time or money with かかる. It is a different のに from the \"even though\" のに; the words that follow tell you which one it is.",
+      "explanation": "This のに means \"for (doing) ~\" and is followed by a limited set of words: 使[つか]う, 必要[ひつよう]だ, 便利[べんり]だ, いい, 役[やく]に立[た]つ, and expressions of time or money with かかる. It is a different のに from the \"even though\" のに; the words that follow tell you which one it is.",
       "examples": [
         {
           "ja": "このはさみは紙[かみ]を切[き]るのに使[つか]います。",
@@ -1744,9 +1744,9 @@
           "suffix": "。",
           "parts": [
             "ナイフは",
-            "肉を",
-            "切るのに",
-            "使います"
+            "肉[にく]を",
+            "切[き]るのに",
+            "使[つか]います"
           ],
           "en": "This knife is used for cutting meat."
         }
@@ -1806,8 +1806,8 @@
           "prefix": "日本[にほん]では、家[いえ]に入[はい]る前[まえ]に",
           "suffix": "。",
           "parts": [
-            "靴を",
-            "脱が",
+            "靴[くつ]を",
+            "脱[ぬ]が",
             "なければ",
             "なりません"
           ],
@@ -1867,8 +1867,8 @@
           "prefix": "その宿題[しゅくだい]は",
           "suffix": "。",
           "parts": [
-            "今日",
-            "出さ",
+            "今日[きょう]",
+            "出[だ]さ",
             "なくても",
             "いいです"
           ],
@@ -1886,7 +1886,7 @@
         "な-adj + すぎる",
         "Special: いい → よすぎる; ない → なさすぎる"
       ],
-      "explanation": "すぎる means something goes beyond the appropriate level: \"too ~\" or \"do ~ too much\". It conjugates like a group 2 verb (すぎた, すぎて) and usually has a negative feeling. Remember the special forms いい → よすぎる and ない → なさすぎる (時間がなさすぎる).",
+      "explanation": "すぎる means something goes beyond the appropriate level: \"too ~\" or \"do ~ too much\". It conjugates like a group 2 verb (すぎた, すぎて) and usually has a negative feeling. Remember the special forms いい → よすぎる and ない → なさすぎる (時間[じかん]がなさすぎる).",
       "examples": [
         {
           "ja": "昨日[きのう]は飲[の]みすぎて、今朝[けさ]は頭[あたま]が痛[いた]い。",
@@ -1932,9 +1932,9 @@
           "suffix": "。",
           "parts": [
             "ケーキを",
-            "食べ",
+            "食[た]べ",
             "すぎて",
-            "おなかが痛くなった"
+            "おなかが痛[いた]くなった"
           ],
           "en": "Yesterday I ate too much cake and got a stomachache."
         }
@@ -1947,7 +1947,7 @@
       "formation": [
         "Verb (ます-stem) + やすい"
       ],
-      "explanation": "やすい added to a ます-stem makes an い-adjective meaning \"easy to ~\" (読みやすい, 使いやすい). It can also mean that something tends to happen easily, \"prone to ~\" (壊れやすい, 風邪をひきやすい). It conjugates like any い-adjective.",
+      "explanation": "やすい added to a ます-stem makes an い-adjective meaning \"easy to ~\" (読[よ]みやすい, 使[つか]いやすい). It can also mean that something tends to happen easily, \"prone to ~\" (壊[こわ]れやすい, 風邪[かぜ]をひきやすい). It conjugates like any い-adjective.",
       "examples": [
         {
           "ja": "この辞書[じしょ]は字[じ]が大[おお]きくて見[み]やすいです。",
@@ -1967,10 +1967,10 @@
           "type": "cloze",
           "sentence": "この靴[くつ]は軽[かる]くて柔[やわ]らかいので、とても＿＿です。",
           "choices": [
-            "歩くやすい",
-            "歩きにくい",
-            "歩いやすい",
-            "歩きやすい"
+            "歩[ある]くやすい",
+            "歩[ある]きにくい",
+            "歩[ある]いやすい",
+            "歩[ある]きやすい"
           ],
           "answer": 3,
           "en": "These shoes are light and soft, so they're very easy to walk in."
@@ -1993,8 +1993,8 @@
           "suffix": "。",
           "parts": [
             "ペンは",
-            "軽くて",
-            "書き",
+            "軽[かる]くて",
+            "書[か]き",
             "やすい"
           ],
           "en": "This pen is light and easy to write with."
@@ -2008,7 +2008,7 @@
       "formation": [
         "Verb (ます-stem) + にくい"
       ],
-      "explanation": "にくい is the opposite of やすい: \"difficult to ~\" (読みにくい, 使いにくい) or \"not prone to ~\" (壊れにくい). It describes difficulty caused by the object or the situation. It conjugates like an い-adjective.",
+      "explanation": "にくい is the opposite of やすい: \"difficult to ~\" (読[よ]みにくい, 使[つか]いにくい) or \"not prone to ~\" (壊[こわ]れにくい). It describes difficulty caused by the object or the situation. It conjugates like an い-adjective.",
       "examples": [
         {
           "ja": "この薬[くすり]は苦[にが]くて飲[の]みにくい。",
@@ -2028,10 +2028,10 @@
           "type": "cloze",
           "sentence": "あの駅[えき]は名前[なまえ]が長[なが]くて、＿＿です。",
           "choices": [
-            "覚えやすい",
-            "覚えにくい",
-            "覚えるにくい",
-            "覚えすぎ"
+            "覚[おぼ]えやすい",
+            "覚[おぼ]えにくい",
+            "覚[おぼ]えるにくい",
+            "覚[おぼ]えすぎ"
           ],
           "answer": 1,
           "en": "That station has a long name, so it's hard to remember."
@@ -2053,9 +2053,9 @@
           "prefix": "彼[かれ]の",
           "suffix": "。",
           "parts": [
-            "話は",
-            "早口で",
-            "聞き",
+            "話[はなし]は",
+            "早口[はやくち]で",
+            "聞[き]き",
             "にくい"
           ],
           "en": "He talks fast, so what he says is hard to catch."
@@ -2064,14 +2064,14 @@
     },
     {
       "id": "n4-kata",
-      "pattern": "〜方",
+      "pattern": "〜方[かた]",
       "meaning": "how to ~; the way of ~ing",
       "formation": [
-        "Verb (ます-stem) + 方 (かた): 読み方, 使い方",
-        "The object takes の: 漢字の読み方",
-        "する verbs: Noun + の + 仕方 (しかた): 勉強の仕方"
+        "Verb (ます-stem) + 方[かた] (かた): 読[よ]み方[かた], 使[つか]い方[かた]",
+        "The object takes の: 漢字[かんじ]の読[よ]み方[かた]",
+        "する verbs: Noun + の + 仕方[しかた] (しかた): 勉強[べんきょう]の仕方[しかた]"
       ],
-      "explanation": "〜方 attached to a ます-stem makes a noun meaning \"the way of doing ~\". Because the result is a noun, the object is marked with の, not を: 箸の使い方 (how to use chopsticks). For する verbs, use 仕方: 料理の仕方.",
+      "explanation": "〜方[かた] attached to a ます-stem makes a noun meaning \"the way of doing ~\". Because the result is a noun, the object is marked with の, not を: 箸[はし]の使[つか]い方[かた] (how to use chopsticks). For する verbs, use 仕方[しかた]: 料理[りょうり]の仕方[しかた].",
       "examples": [
         {
           "ja": "この漢字[かんじ]の読[よ]み方[かた]を教[おし]えてください。",
@@ -2091,10 +2091,10 @@
           "type": "cloze",
           "sentence": "このカメラの＿＿が分[わ]かりません。",
           "choices": [
-            "使う方",
-            "使った方",
-            "使って方",
-            "使い方"
+            "使[つか]う方[かた]",
+            "使[つか]った方[かた]",
+            "使[つか]って方[かた]",
+            "使[つか]い方[かた]"
           ],
           "answer": 3,
           "en": "I don't know how to use this camera."
@@ -2117,8 +2117,8 @@
           "suffix": "。",
           "parts": [
             "ゆかたの",
-            "着方を",
-            "教えて",
+            "着[き]方[かた]を",
+            "教[おし]えて",
             "もらった"
           ],
           "en": "My Japanese friend taught me how to put on a yukata."
@@ -2130,11 +2130,11 @@
       "pattern": "〜さ",
       "meaning": "-ness; degree of ~ (adjective → noun)",
       "formation": [
-        "い-adj (drop い) + さ: 高い→高さ, 重い→重さ",
-        "な-adj + さ: 便利→便利さ, 大切→大切さ",
+        "い-adj (drop い) + さ: 高[たか]い→高[たか]さ, 重[おも]い→重[おも]さ",
+        "な-adj + さ: 便利[べんり]→便利[べんり]さ, 大切[たいせつ]→大切[たいせつ]さ",
         "いい → よさ"
       ],
-      "explanation": "さ turns an adjective into a noun expressing its degree or quality: 高さ (height), 重さ (weight), 寒さ (the cold), 大切さ (importance). It is often used for measurements (この山の高さは…). いい becomes よさ.",
+      "explanation": "さ turns an adjective into a noun expressing its degree or quality: 高[たか]さ (height), 重[おも]さ (weight), 寒[さむ]さ (the cold), 大切[たいせつ]さ (importance). It is often used for measurements (この山[やま]の高[たか]さは…). いい becomes よさ.",
       "examples": [
         {
           "ja": "この荷物[にもつ]の重[おも]さはどのくらいですか。",
@@ -2154,10 +2154,10 @@
           "type": "cloze",
           "sentence": "北海道[ほっかいどう]の冬[ふゆ]の＿＿にはびっくりしました。",
           "choices": [
-            "寒い",
-            "寒さ",
-            "寒く",
-            "寒いさ"
+            "寒[さむ]い",
+            "寒[さむ]さ",
+            "寒[さむ]く",
+            "寒[さむ]いさ"
           ],
           "answer": 1,
           "en": "I was surprised by how cold the winter in Hokkaido was."
@@ -2180,9 +2180,9 @@
           "suffix": "。",
           "parts": [
             "この",
-            "箱の",
-            "大きさを",
-            "測ってください"
+            "箱[はこ]の",
+            "大[おお]きさを",
+            "測[はか]ってください"
           ],
           "en": "Excuse me, please measure the size of this box."
         }
@@ -2194,7 +2194,7 @@
       "meaning": "not as ~ as ~",
       "formation": [
         "Noun + ほど + (negative adjective / verb)",
-        "Verb (plain) + ほど + 〜ない: 思ったほど〜ない"
+        "Verb (plain) + ほど + 〜ない: 思[おも]ったほど〜ない"
       ],
       "explanation": "A は B ほど〜ない means \"A is not as ~ as B\". The predicate must be negative. It is a common way to make a soft comparison. Compare A は B より〜 (A is more ~ than B).",
       "examples": [
@@ -2228,10 +2228,10 @@
           "type": "cloze",
           "sentence": "今日[きょう]のテストは、昨日[きのう]のテストほど＿＿。",
           "choices": [
-            "難しかった",
-            "難しい",
-            "難しくなかった",
-            "難しいです"
+            "難[むずか]しかった",
+            "難[むずか]しい",
+            "難[むずか]しくなかった",
+            "難[むずか]しいです"
           ],
           "answer": 2,
           "en": "Today's test wasn't as difficult as yesterday's."
@@ -2241,10 +2241,10 @@
           "prefix": "私[わたし]の",
           "suffix": "。",
           "parts": [
-            "国の",
-            "物価は",
-            "日本ほど",
-            "高くない"
+            "国[くに]の",
+            "物価[ぶっか]は",
+            "日本[にほん]ほど",
+            "高[たか]くない"
           ],
           "en": "Prices in my country aren't as high as in Japan."
         }
@@ -2258,7 +2258,7 @@
         "Noun (+ particle) + しか + negative",
         "Verb (dictionary form) + しかない: have no choice but to ~"
       ],
-      "explanation": "しか is always followed by a negative, but the meaning is \"only\". Compared with だけ, しか〜ない stresses that the amount is smaller than expected or wanted. しか replaces が and を, but comes after other particles (東京にしか, 山田さんとしか). Verb + しかない means \"there is no choice but to ~\".",
+      "explanation": "しか is always followed by a negative, but the meaning is \"only\". Compared with だけ, しか〜ない stresses that the amount is smaller than expected or wanted. しか replaces が and を, but comes after other particles (東京[とうきょう]にしか, 山田[やまだ]さんとしか). Verb + しかない means \"there is no choice but to ~\".",
       "examples": [
         {
           "ja": "財布[さいふ]に五百円[ごひゃくえん]しかありません。",
@@ -2290,10 +2290,10 @@
           "type": "cloze",
           "sentence": "雨[あめ]だったので、パーティーには五人[ごにん]しか＿＿。",
           "choices": [
-            "来なかった",
-            "来た",
-            "来ている",
-            "来ます"
+            "来[こ]なかった",
+            "来[き]た",
+            "来[き]ている",
+            "来[き]ます"
           ],
           "answer": 0,
           "en": "Because it rained, only five people came to the party."
@@ -2303,9 +2303,9 @@
           "prefix": "この店[みせ]は",
           "suffix": "。",
           "parts": [
-            "週末に",
+            "週末[しゅうまつ]に",
             "しか",
-            "開いて",
+            "開[ひら]いて",
             "いない"
           ],
           "en": "This shop is only open on weekends."
@@ -2318,9 +2318,9 @@
       "meaning": "as many / as much as ~; (with a negative) not even ~",
       "formation": [
         "Number + counter + も (affirmative): as many as ~",
-        "一 + counter + も + negative: not even one ~"
+        "一[いち] + counter + も + negative: not even one ~"
       ],
-      "explanation": "も after an amount stresses that it is large, more than expected: 三時間も待った (I waited a whole three hours). With 一 + counter and a negative verb, it means \"not even one\": 一回も行ったことがない. Compare しか〜ない, which stresses that an amount is small.",
+      "explanation": "も after an amount stresses that it is large, more than expected: 三時間[さんじかん]も待[ま]った (I waited a whole three hours). With 一[いち] + counter and a negative verb, it means \"not even one\": 一回[いっかい]も行[おこな]ったことがない. Compare しか〜ない, which stresses that an amount is small.",
       "examples": [
         {
           "ja": "駅[えき]で一時間[いちじかん]も友達[ともだち]を待[ま]った。",
@@ -2365,10 +2365,10 @@
           "prefix": "昨日[きのう]はコーヒーを",
           "suffix": "。",
           "parts": [
-            "五杯も",
-            "飲んだ",
+            "五杯[ごはい]も",
+            "飲[の]んだ",
             "ので",
-            "眠れなかった"
+            "眠[ねむ]れなかった"
           ],
           "en": "Yesterday I drank five cups of coffee, so I couldn't sleep."
         }
@@ -2384,7 +2384,7 @@
         "な-adj / Noun + だったら",
         "Negative: 〜なかったら"
       ],
-      "explanation": "たら is the most flexible conditional. It can mean \"if ~\" for a hypothetical condition (雨が降ったら) or \"when / after ~\" for something sure to happen (駅に着いたら電話して). The second clause can be anything, including requests, invitations and intentions. With a past-tense second clause, it can describe an unexpected discovery: 窓を開けたら、雪が降っていた.",
+      "explanation": "たら is the most flexible conditional. It can mean \"if ~\" for a hypothetical condition (雨[あめ]が降[ふ]ったら) or \"when / after ~\" for something sure to happen (駅[えき]に着[つ]いたら電話[でんわ]して). The second clause can be anything, including requests, invitations and intentions. With a past-tense second clause, it can describe an unexpected discovery: 窓[まど]を開[あ]けたら、雪[ゆき]が降[ふ]っていた.",
       "examples": [
         {
           "ja": "雨[あめ]が降[ふ]ったら、試合[しあい]は中止[ちゅうし]です。",
@@ -2404,10 +2404,10 @@
           "type": "cloze",
           "sentence": "仕事[しごと]が＿＿、一緒[いっしょ]に飲[の]みに行[い]きませんか。",
           "choices": [
-            "終わると",
-            "終わったら",
-            "終わっても",
-            "終わりながら"
+            "終[お]わると",
+            "終[お]わったら",
+            "終[お]わっても",
+            "終[お]わりながら"
           ],
           "answer": 1,
           "en": "When work is over, would you like to go for a drink together?"
@@ -2429,10 +2429,10 @@
           "prefix": "",
           "suffix": "。",
           "parts": [
-            "日本に",
-            "来たら",
-            "私の家に",
-            "遊びに来てください"
+            "日本[にほん]に",
+            "来[き]たら",
+            "私[わたし]の家[いえ]に",
+            "遊[あそ]びに来[き]てください"
           ],
           "en": "When you come to Japan, please come and visit my house."
         }
@@ -2443,10 +2443,10 @@
       "pattern": "〜ば",
       "meaning": "if ~ (conditional)",
       "formation": [
-        "Group 1: change -u to -e + ば (行く→行けば, 読む→読めば)",
-        "Group 2: drop る + れば (食べる→食べれば)",
-        "する → すれば; 来る → 来(く)れば",
-        "い-adj: drop い + ければ (安い→安ければ, いい→よければ)",
+        "Group 1: change -u to -e + ば (行[い]く→行[い]けば, 読[よ]む→読[よ]めば)",
+        "Group 2: drop る + れば (食[た]べる→食[た]べれば)",
+        "する → すれば; 来[く]る → 来[く](く)れば",
+        "い-adj: drop い + ければ (安[やす]い→安[やす]ければ, いい→よければ)",
         "な-adj / Noun + なら(ば)",
         "Negative: 〜なければ"
       ],
@@ -2470,10 +2470,10 @@
           "type": "cloze",
           "sentence": "この薬[くすり]を＿＿、すぐよくなりますよ。",
           "choices": [
-            "飲むば",
-            "飲みば",
-            "飲まば",
-            "飲めば"
+            "飲[の]むば",
+            "飲[の]みば",
+            "飲[の]まば",
+            "飲[の]めば"
           ],
           "answer": 3,
           "en": "If you take this medicine, you'll get better soon."
@@ -2495,10 +2495,10 @@
           "prefix": "分[わ]からない言葉[ことば]は、",
           "suffix": "。",
           "parts": [
-            "辞書を",
-            "引けば",
-            "意味が",
-            "分かります"
+            "辞書[じしょ]を",
+            "引[ひ]けば",
+            "意味[いみ]が",
+            "分[わ]かります"
           ],
           "en": "If you look up words you don't know in a dictionary, you'll understand their meaning."
         }
@@ -2514,7 +2514,7 @@
         "い-adj + と",
         "な-adj / Noun + だ + と"
       ],
-      "explanation": "と expresses a natural, automatic or habitual result: whenever A happens, B follows. It is used for laws of nature, how machines work, directions, and habits (このボタンを押すと水が出る; まっすぐ行くと駅があります). The second clause cannot express the speaker's will, requests, invitations or commands. With a past second clause, it can describe a discovery (外に出ると、雨が降っていた).",
+      "explanation": "と expresses a natural, automatic or habitual result: whenever A happens, B follows. It is used for laws of nature, how machines work, directions, and habits (このボタンを押[お]すと水[みず]が出[で]る; まっすぐ行[い]くと駅[えき]があります). The second clause cannot express the speaker's will, requests, invitations or commands. With a past second clause, it can describe a discovery (外[そと]に出[で]ると、雨[あめ]が降[ふ]っていた).",
       "examples": [
         {
           "ja": "このボタンを押[お]すと、お湯[ゆ]が出[で]ます。",
@@ -2559,9 +2559,9 @@
           "prefix": "この角[かど]を",
           "suffix": "。",
           "parts": [
-            "左に",
-            "曲がると",
-            "郵便局が",
+            "左[ひだり]に",
+            "曲[ま]がると",
+            "郵便[ゆうびん]局[きょく]が",
             "あります"
           ],
           "en": "If you turn left at this corner, there's a post office."
@@ -2576,7 +2576,7 @@
         "Verb / い-adj (plain) + なら",
         "な-adj / Noun + なら"
       ],
-      "explanation": "なら takes up a topic or situation, often something the other person just mentioned, and gives advice or an opinion about it: \"if it's ~ (that you mean / want)\". Unlike たら, the condition doesn't have to happen first: 京都に行くなら、新幹線が便利だ (the advice applies before you go). With nouns it is often used to recommend: 日本料理ならこの店がいい.",
+      "explanation": "なら takes up a topic or situation, often something the other person just mentioned, and gives advice or an opinion about it: \"if it's ~ (that you mean / want)\". Unlike たら, the condition doesn't have to happen first: 京都[きょうと]に行[い]くなら、新[しん]幹線[かんせん]が便利[べんり]だ (the advice applies before you go). With nouns it is often used to recommend: 日本[にほん]料理[りょうり]ならこの店[みせ]がいい.",
       "examples": [
         {
           "ja": "「カメラを買[か]いたいんです。」「カメラなら、駅前[えきまえ]の店[みせ]が安[やす]いですよ。」",
@@ -2608,10 +2608,10 @@
           "type": "cloze",
           "sentence": "海外[かいがい]旅行[りょこう]に＿＿、パスポートを確認[かくにん]しておいたほうがいい。",
           "choices": [
-            "行ったら",
-            "行くと",
-            "行くなら",
-            "行っても"
+            "行[い]ったら",
+            "行[い]くと",
+            "行[い]くなら",
+            "行[い]っても"
           ],
           "answer": 2,
           "en": "If you're going on a trip abroad, you should check your passport beforehand."
@@ -2621,9 +2621,9 @@
           "prefix": "日本料理[にほんりょうり]を",
           "suffix": "。",
           "parts": [
-            "食べる",
+            "食[た]べる",
             "なら",
-            "この店が",
+            "この店[みせ]が",
             "いちばんです"
           ],
           "en": "If you want to eat Japanese food, this restaurant is the best."
@@ -2639,7 +2639,7 @@
         "い-adj (〜ければ) + same い-adj + ほど",
         "な-adj + なら + same な-adj + な + ほど"
       ],
-      "explanation": "This pattern repeats the same word, first in the ば-form and then in plain form before ほど. It means that as one thing increases, something else changes along with it: 練習すればするほど上手になる (the more you practice, the better you get).",
+      "explanation": "This pattern repeats the same word, first in the ば-form and then in plain form before ほど. It means that as one thing increases, something else changes along with it: 練習[れんしゅう]すればするほど上手[じょうず]になる (the more you practice, the better you get).",
       "examples": [
         {
           "ja": "日本語[にほんご]は勉強[べんきょう]すればするほど面白[おもしろ]くなる。",
@@ -2659,10 +2659,10 @@
           "type": "cloze",
           "sentence": "この本[ほん]は読[よ]めば＿＿ほど、面白[おもしろ]くなる。",
           "choices": [
-            "読んだ",
-            "読む",
-            "読め",
-            "読もう"
+            "読[よ]んだ",
+            "読[よ]む",
+            "読[よ]め",
+            "読[よ]もう"
           ],
           "answer": 1,
           "en": "The more you read this book, the more interesting it becomes."
@@ -2671,10 +2671,10 @@
           "type": "cloze",
           "sentence": "旅行[りょこう]の料金[りょうきん]は、安[やす]ければ＿＿ほどいい。",
           "choices": [
-            "安い",
-            "安く",
-            "安さ",
-            "安かった"
+            "安[やす]い",
+            "安[やす]く",
+            "安[やす]さ",
+            "安[やす]かった"
           ],
           "answer": 0,
           "en": "The cheaper the cost of the trip, the better."
@@ -2684,10 +2684,10 @@
           "prefix": "山[やま]は",
           "suffix": "。",
           "parts": [
-            "高く",
+            "高[たか]く",
             "なれば",
             "なるほど",
-            "寒くなる"
+            "寒[さむ]くなる"
           ],
           "en": "The higher you go up a mountain, the colder it gets."
         }
@@ -2695,15 +2695,15 @@
     },
     {
       "id": "n4-baai-wa",
-      "pattern": "〜場合は",
+      "pattern": "〜場合[ばあい]は",
       "meaning": "in the case of ~; if ~ happens",
       "formation": [
-        "Verb (dictionary / た / ない-form) + 場合は",
-        "い-adj + 場合は",
-        "な-adj + な + 場合は",
-        "Noun + の + 場合は"
+        "Verb (dictionary / た / ない-form) + 場合[ばあい]は",
+        "い-adj + 場合[ばあい]は",
+        "な-adj + な + 場合[ばあい]は",
+        "Noun + の + 場合[ばあい]は"
       ],
-      "explanation": "場合は means \"in the event that ~\" and is used for situations that might occur, especially in instructions, rules and announcements. It sounds more formal than たら. It is not used for something that has definitely already happened.",
+      "explanation": "場合[ばあい]は means \"in the event that ~\" and is used for situations that might occur, especially in instructions, rules and announcements. It sounds more formal than たら. It is not used for something that has definitely already happened.",
       "examples": [
         {
           "ja": "火事[かじ]の場合[ばあい]は、エレベーターを使[つか]わないでください。",
@@ -2726,7 +2726,7 @@
             "ところは",
             "ために",
             "ばかり",
-            "場合は"
+            "場合[ばあい]は"
           ],
           "answer": 3,
           "en": "If there is a problem with your documents, we will call you."
@@ -2748,10 +2748,10 @@
           "prefix": "パスワードを",
           "suffix": "。",
           "parts": [
-            "忘れた",
-            "場合は",
-            "係の人に",
-            "聞いてください"
+            "忘[わす]れた",
+            "場合[ばあい]は",
+            "係[かかり]の人[ひと]に",
+            "聞[き]いてください"
           ],
           "en": "If you forget your password, please ask the person in charge."
         }
@@ -2785,10 +2785,10 @@
           "type": "cloze",
           "sentence": "熱[ねつ]があるなら、病院[びょういん]へ＿＿どうですか。",
           "choices": [
-            "行くと",
-            "行ったら",
-            "行くなら",
-            "行っても"
+            "行[い]くと",
+            "行[い]ったら",
+            "行[い]くなら",
+            "行[い]っても"
           ],
           "answer": 1,
           "en": "If you have a fever, why don't you go to the hospital?"
@@ -2810,8 +2810,8 @@
           "prefix": "そんなに心配[しんぱい]なら、",
           "suffix": "。",
           "parts": [
-            "お医者さんに",
-            "相談",
+            "お医者[いしゃ]さんに",
+            "相談[そうだん]",
             "したら",
             "どうですか"
           ],
@@ -2874,7 +2874,7 @@
           "suffix": "。",
           "parts": [
             "もっと",
-            "勉強",
+            "勉強[べんきょう]",
             "すれば",
             "よかった"
           ],
@@ -2910,10 +2910,10 @@
           "type": "cloze",
           "sentence": "父[ちち]はときどき、日曜日[にちようび]も会社[かいしゃ]に＿＿ことがある。",
           "choices": [
-            "行って",
-            "行く",
-            "行こう",
-            "行け"
+            "行[い]って",
+            "行[い]く",
+            "行[い]こう",
+            "行[い]け"
           ],
           "answer": 1,
           "en": "My father sometimes goes to the office even on Sundays."
@@ -2935,8 +2935,8 @@
           "prefix": "この川[かわ]は",
           "suffix": "。",
           "parts": [
-            "雨が",
-            "たくさん降ると",
+            "雨[あめ]が",
+            "たくさん降[ふ]ると",
             "あふれる",
             "ことがある"
           ],
@@ -2950,10 +2950,10 @@
       "meaning": "(the act of) ~ing; that ~",
       "formation": [
         "Verb (plain) + の / こと + は / が / を",
-        "の: before 見る, 見える, 聞こえる, 待つ, 手伝う, etc.",
+        "の: before 見[み]る, 見[み]える, 聞[き]こえる, 待[ま]つ, 手伝[てつだ]う, etc.",
         "こと: before だ / です, and in fixed patterns (〜ことができる, 〜ことにする)"
       ],
-      "explanation": "の and こと turn a verb phrase into a noun, so it can be the subject or object of a sentence (泳ぐのが好き). They are often interchangeable, but の is required with verbs of perception and direct action (見る, 聞こえる, 手伝う, 待つ), and こと is required before だ / です (趣味は本を読むことです) and in fixed patterns.",
+      "explanation": "の and こと turn a verb phrase into a noun, so it can be the subject or object of a sentence (泳[およ]ぐのが好[す]き). They are often interchangeable, but の is required with verbs of perception and direct action (見[み]る, 聞[き]こえる, 手伝[てつだ]う, 待[ま]つ), and こと is required before だ / です (趣味[しゅみ]は本[ほん]を読[よ]むことです) and in fixed patterns.",
       "examples": [
         {
           "ja": "私[わたし]は料理[りょうり]を作[つく]るのが好[す]きです。",
@@ -2998,9 +2998,9 @@
           "prefix": "母[はは]が",
           "suffix": "。",
           "parts": [
-            "夕飯を",
-            "作るのを",
-            "手伝って",
+            "夕飯[ゆうはん]を",
+            "作[つく]るのを",
+            "手伝[てつだ]って",
             "いる"
           ],
           "en": "I'm helping my mother make dinner."
@@ -3061,10 +3061,10 @@
           "prefix": "昨日[きのう]、",
           "suffix": "。",
           "parts": [
-            "友達に",
+            "友達[ともだち]に",
             "あげる",
             "プレゼントを",
-            "買いに行った"
+            "買[か]いに行[い]った"
           ],
           "en": "Yesterday I went to buy a present to give to my friend."
         }
@@ -3078,7 +3078,7 @@
         "Giver は/が (me / my group) に Thing を くれる",
         "When the giver is a superior: くださる (くださいます)"
       ],
-      "explanation": "くれる is used when someone gives something to the speaker or to someone in the speaker's group (family, close friends). 私に is often left out. くださる is the honorific version used when the giver is a superior. The key difference from あげる is direction: くれる always points toward \"me\".",
+      "explanation": "くれる is used when someone gives something to the speaker or to someone in the speaker's group (family, close friends). 私[わたし]に is often left out. くださる is the honorific version used when the giver is a superior. The key difference from あげる is direction: くれる always points toward \"me\".",
       "examples": [
         {
           "ja": "姉[あね]が私[わたし]に新[あたら]しいセーターをくれた。",
@@ -3126,7 +3126,7 @@
             "くれた",
             "りんごは",
             "とても",
-            "甘かった"
+            "甘[あま]かった"
           ],
           "en": "The apple my neighbor gave me was very sweet."
         }
@@ -3141,7 +3141,7 @@
         "From a superior: いただく (humble)"
       ],
       "explanation": "もらう describes giving from the receiver's side: \"A gets B from C\". The giver is marked with に or から. The receiver is usually the speaker or their group, but it can also be another person. いただく is the humble form used when receiving from a superior.",
-      "notes": "When the speaker is the giver, use あげる, not もらう: ×彼は私にプレゼントをもらった → ○私が彼にプレゼントをあげた.",
+      "notes": "When the speaker is the giver, use あげる, not もらう: ×彼[かれ]は私[わたし]にプレゼントをもらった → ○私[わたし]が彼[かれ]にプレゼントをあげた.",
       "examples": [
         {
           "ja": "私[わたし]は友達[ともだち]に手紙[てがみ]をもらいました。",
@@ -3186,9 +3186,9 @@
           "prefix": "",
           "suffix": "。",
           "parts": [
-            "山田さんから",
+            "山田[やまだ]さんから",
             "もらった",
-            "お菓子は",
+            "お菓子[かし]は",
             "おいしかった"
           ],
           "en": "The sweets I got from Yamada were delicious."
@@ -3203,7 +3203,7 @@
         "Verb (て-form) + あげる",
         "To animals, plants, younger family (casual): Verb (て-form) + やる"
       ],
-      "explanation": "てあげる means doing a favor for someone other than the speaker. The person who benefits is marked by the verb's normal particle: 友達に教えてあげる, 弟を手伝ってあげる, 母の荷物を持ってあげる. Saying 〜てあげます directly to a superior can sound condescending; use a humble form such as お持ちします instead.",
+      "explanation": "てあげる means doing a favor for someone other than the speaker. The person who benefits is marked by the verb's normal particle: 友達[ともだち]に教[おし]えてあげる, 弟[おとうと]を手伝[てつだ]ってあげる, 母[はは]の荷物[にもつ]を持[も]ってあげる. Saying 〜てあげます directly to a superior can sound condescending; use a humble form such as お持[も]ちします instead.",
       "examples": [
         {
           "ja": "妹[いもうと]に数学[すうがく]を教[おし]えてあげました。",
@@ -3248,9 +3248,9 @@
           "prefix": "私[わたし]は",
           "suffix": "。",
           "parts": [
-            "弟の",
-            "服を",
-            "洗って",
+            "弟[おとうと]の",
+            "服[ふく]を",
+            "洗[あら]って",
             "あげた"
           ],
           "en": "I washed my little brother's clothes for him."
@@ -3310,10 +3310,10 @@
           "prefix": "母[はは]が",
           "suffix": "。",
           "parts": [
-            "私の",
-            "好きな",
-            "料理を",
-            "作ってくれた"
+            "私[わたし]の",
+            "好[す]きな",
+            "料理[りょうり]を",
+            "作[つく]ってくれた"
           ],
           "en": "My mother made my favorite dish for me."
         }
@@ -3327,7 +3327,7 @@
         "Receiver は Doer に Verb (て-form) + もらう",
         "When the doer is a superior: Verb (て-form) + いただく"
       ],
-      "explanation": "てもらう describes a favor from the receiver's point of view: \"I had A do ~ (for me)\". The person who does the action is marked with に, and it often implies that you asked for the favor. 友達が教えてくれた and 友達に教えてもらった describe the same event; the first focuses on the friend's kindness, the second on you receiving it. ていただく is the humble version.",
+      "explanation": "てもらう describes a favor from the receiver's point of view: \"I had A do ~ (for me)\". The person who does the action is marked with に, and it often implies that you asked for the favor. 友達[ともだち]が教[おし]えてくれた and 友達[ともだち]に教[おし]えてもらった describe the same event; the first focuses on the friend's kindness, the second on you receiving it. ていただく is the humble version.",
       "examples": [
         {
           "ja": "日本人[にほんじん]の友達[ともだち]に作文[さくぶん]を見[み]てもらった。",
@@ -3372,10 +3372,10 @@
           "prefix": "部屋[へや]に",
           "suffix": "。",
           "parts": [
-            "姉に",
-            "撮って",
+            "姉[あね]に",
+            "撮[と]って",
             "もらった",
-            "写真を飾った"
+            "写真[しゃしん]を飾[かざ]った"
           ],
           "en": "I hung up the photo my sister took for me in my room."
         }
@@ -3435,9 +3435,9 @@
           "prefix": "すみません、",
           "suffix": "。",
           "parts": [
-            "駅までの",
-            "道を",
-            "教えて",
+            "駅[えき]までの",
+            "道[みち]を",
+            "教[おし]えて",
             "もらえませんか"
           ],
           "en": "Excuse me, could you tell me the way to the station?"
@@ -3498,9 +3498,9 @@
           "suffix": "。",
           "parts": [
             "これは",
-            "友達に",
-            "見てほしい",
-            "写真です"
+            "友達[ともだち]に",
+            "見[み]てほしい",
+            "写真[しゃしん]です"
           ],
           "en": "This is a photo I want my friends to see."
         }
@@ -3559,9 +3559,9 @@
           "prefix": "明日[あした]の",
           "suffix": "。",
           "parts": [
-            "試合は",
-            "雨で",
-            "中止に",
+            "試合[しあい]は",
+            "雨[あめ]で",
+            "中止[ちゅうし]に",
             "なるだろう"
           ],
           "en": "Tomorrow's match will probably be canceled because of rain."
@@ -3609,10 +3609,10 @@
           "type": "cloze",
           "sentence": "電気[でんき]が消[き]えているから、あの店[みせ]は今日[きょう]＿＿かもしれない。",
           "choices": [
-            "休みな",
-            "休みだ",
-            "休み",
-            "休みの"
+            "休[やす]みな",
+            "休[やす]みだ",
+            "休[やす]み",
+            "休[やす]みの"
           ],
           "answer": 2,
           "en": "The lights are off, so that shop might be closed today."
@@ -3622,9 +3622,9 @@
           "prefix": "道[みち]が込[こ]んでいるので、",
           "suffix": "。",
           "parts": [
-            "約束の",
-            "時間に",
-            "間に合わない",
+            "約束[やくそく]の",
+            "時間[じかん]に",
+            "間[ま]に合[あ]わない",
             "かもしれない"
           ],
           "en": "The roads are crowded, so I might not make it by the time we agreed."
@@ -3640,7 +3640,7 @@
         "な-adj + な + はずだ",
         "Noun + の + はずだ"
       ],
-      "explanation": "はずだ expresses a confident expectation based on some reason or knowledge: \"it should be the case that ~\". 彼は今日来るはずだ means you have grounds for expecting it (for example, he said so). It is not used for the speaker's own intentions (use つもり). はずだった means something was supposed to happen but didn't.",
+      "explanation": "はずだ expresses a confident expectation based on some reason or knowledge: \"it should be the case that ~\". 彼[かれ]は今日[きょう]来[く]るはずだ means you have grounds for expecting it (for example, he said so). It is not used for the speaker's own intentions (use つもり). はずだった means something was supposed to happen but didn't.",
       "examples": [
         {
           "ja": "荷物[にもつ]は昨日[きのう]送[おく]ったから、明日[あした]には着[つ]くはずです。",
@@ -3663,7 +3663,7 @@
             "ため",
             "はず",
             "こと",
-            "予定"
+            "予定[よてい]"
           ],
           "answer": 1,
           "en": "I should have put the key in my bag, but I can't find it."
@@ -3685,10 +3685,10 @@
           "prefix": "",
           "suffix": "。",
           "parts": [
-            "父の",
-            "乗った",
-            "電車は",
-            "もう着いているはずだ"
+            "父[ちち]の",
+            "乗[の]った",
+            "電車[でんしゃ]は",
+            "もう着[つ]いているはずだ"
           ],
           "en": "The train my father took should have arrived already."
         }
@@ -3748,9 +3748,9 @@
           "prefix": "あの静[しず]かな",
           "suffix": "。",
           "parts": [
-            "田中さんが",
-            "大きな声で",
-            "怒る",
+            "田中[たなか]さんが",
+            "大[おお]きな声[こえ]で",
+            "怒[おこ]る",
             "はずがない"
           ],
           "en": "There's no way quiet Tanaka would get angry in a loud voice."
@@ -3762,13 +3762,13 @@
       "pattern": "〜そうだ (appearance)",
       "meaning": "looks ~; seems ~; looks like it's about to ~",
       "formation": [
-        "Verb (ます-stem) + そうだ: 降りそうだ",
+        "Verb (ます-stem) + そうだ: 降[ふ]りそうだ",
         "い-adj (drop い) + そうだ: おいしそうだ",
-        "な-adj + そうだ: 元気そうだ",
+        "な-adj + そうだ: 元気[げんき]そうだ",
         "Special: いい → よさそう; ない → なさそう",
         "Before nouns: 〜そうな + Noun; before verbs: 〜そうに"
       ],
-      "explanation": "This そうだ describes the speaker's impression from what they see: \"looks ~\". With verbs it means something seems about to happen (雨が降りそうだ). It isn't used for qualities that are obvious at a glance, such as color or looks (×きれいそう of something you can clearly see is beautiful). It behaves like a な-adjective: おいしそうなケーキ, 楽しそうに話す.",
+      "explanation": "This そうだ describes the speaker's impression from what they see: \"looks ~\". With verbs it means something seems about to happen (雨[あめ]が降[ふ]りそうだ). It isn't used for qualities that are obvious at a glance, such as color or looks (×きれいそう of something you can clearly see is beautiful). It behaves like a な-adjective: おいしそうなケーキ, 楽[たの]しそうに話[はな]す.",
       "examples": [
         {
           "ja": "このケーキ、とてもおいしそうですね。",
@@ -3813,10 +3813,10 @@
           "prefix": "あの",
           "suffix": "。",
           "parts": [
-            "子は",
-            "今にも",
-            "泣き",
-            "そうな顔をしている"
+            "子[こ]は",
+            "今[いま]にも",
+            "泣[な]き",
+            "そうな顔[かお]をしている"
           ],
           "en": "That child looks like he's about to cry at any moment."
         }
@@ -3830,7 +3830,7 @@
         "Verb / い-adj (plain) + そうだ",
         "な-adj / Noun + だ + そうだ"
       ],
-      "explanation": "This そうだ reports information that the speaker heard or read: \"I hear that ~\". It attaches to a complete plain form (降るそうだ, 寒いそうだ, 学生だそうだ), unlike the appearance そうだ, which attaches to stems. The source is often given with 〜によると or 〜の話では. In this meaning it is not used in the past or negative (×そうだった), and it does not come before nouns.",
+      "explanation": "This そうだ reports information that the speaker heard or read: \"I hear that ~\". It attaches to a complete plain form (降[ふ]るそうだ, 寒[さむ]いそうだ, 学生[がくせい]だそうだ), unlike the appearance そうだ, which attaches to stems. The source is often given with 〜によると or 〜の話[はなし]では. In this meaning it is not used in the past or negative (×そうだった), and it does not come before nouns.",
       "examples": [
         {
           "ja": "天気予報[てんきよほう]によると、明日[あした]は雪[ゆき]が降[ふ]るそうです。",
@@ -3876,9 +3876,9 @@
           "suffix": "。",
           "parts": [
             "あの",
-            "映画は",
+            "映画[えいが]は",
             "とても",
-            "面白いそうだ"
+            "面白[おもしろ]いそうだ"
           ],
           "en": "According to my friend, that movie is really interesting."
         }
@@ -3893,7 +3893,7 @@
         "な-adj + な + ようだ",
         "Noun + の + ようだ"
       ],
-      "explanation": "ようだ expresses the speaker's judgment based on what they observe or sense: \"it seems that ~\". It is more formal than みたいだ, which means the same thing. ようだ is also used for resemblance: まるで夢のようだ (it's just like a dream). Compare: そうだ (appearance) is an impression from how something looks, while ようだ is a conclusion drawn from evidence.",
+      "explanation": "ようだ expresses the speaker's judgment based on what they observe or sense: \"it seems that ~\". It is more formal than みたいだ, which means the same thing. ようだ is also used for resemblance: まるで夢[ゆめ]のようだ (it's just like a dream). Compare: そうだ (appearance) is an impression from how something looks, while ようだ is a conclusion drawn from evidence.",
       "examples": [
         {
           "ja": "部屋[へや]の電気[でんき]が消[き]えている。誰[だれ]もいないようだ。",
@@ -3940,7 +3940,7 @@
           "parts": [
             "その",
             "ニュースを",
-            "まだ知らない",
+            "まだ知[し]らない",
             "ようだ"
           ],
           "en": "It seems he doesn't know that news yet."
@@ -3956,7 +3956,7 @@
         "な-adj / Noun + みたいだ (no な / の)",
         "Before nouns: 〜みたいな + Noun; before verbs and adjectives: 〜みたいに"
       ],
-      "explanation": "みたいだ is the casual, spoken equivalent of ようだ. It expresses a guess based on what you see or hear (\"it seems ~\"), resemblance (\"like ~\"), or an example (\"something like ~\"). Unlike ようだ, it attaches directly to nouns and な-adjective stems: 子どもみたい, 暇みたい.",
+      "explanation": "みたいだ is the casual, spoken equivalent of ようだ. It expresses a guess based on what you see or hear (\"it seems ~\"), resemblance (\"like ~\"), or an example (\"something like ~\"). Unlike ようだ, it attaches directly to nouns and な-adjective stems: 子[こ]どもみたい, 暇[ひま]みたい.",
       "examples": [
         {
           "ja": "田中[たなか]さん、今日[きょう]は忙[いそが]しいみたいだね。",
@@ -4001,10 +4001,10 @@
           "prefix": "外[そと]は",
           "suffix": "。",
           "parts": [
-            "雪が",
-            "降っている",
+            "雪[ゆき]が",
+            "降[ふ]っている",
             "みたいで",
-            "とても寒い"
+            "とても寒[さむ]い"
           ],
           "en": "It seems to be snowing outside, and it's very cold."
         }
@@ -4017,9 +4017,9 @@
       "formation": [
         "Verb / い-adj (plain) + らしい",
         "な-adj / Noun + らしい (no だ)",
-        "Noun + らしい (+ Noun): typical of ~ (春らしい, 学生らしい)"
+        "Noun + らしい (+ Noun): typical of ~ (春[はる]らしい, 学生[がくせい]らしい)"
       ],
-      "explanation": "らしい has two uses. First, it passes on something the speaker heard or inferred from indirect information: \"apparently ~\". It sounds less direct than ようだ and is close to hearsay そうだ. Second, Noun + らしい means \"typical of / just as a ~ should be\": 春らしい天気 (real spring weather). In both uses it conjugates like an い-adjective.",
+      "explanation": "らしい has two uses. First, it passes on something the speaker heard or inferred from indirect information: \"apparently ~\". It sounds less direct than ようだ and is close to hearsay そうだ. Second, Noun + らしい means \"typical of / just as a ~ should be\": 春[はる]らしい天気[てんき] (real spring weather). In both uses it conjugates like an い-adjective.",
       "examples": [
         {
           "ja": "山田[やまだ]さんは来月[らいげつ]結婚[けっこん]するらしいよ。",
@@ -4064,10 +4064,10 @@
           "prefix": "うわさによると、田中[たなか]さんは",
           "suffix": "。",
           "parts": [
-            "会社を",
+            "会社[かいしゃ]を",
             "やめて",
-            "国へ",
-            "帰るらしい"
+            "国[くに]へ",
+            "帰[かえ]るらしい"
           ],
           "en": "Rumor has it that Tanaka is quitting the company and going back to his country."
         }
@@ -4082,7 +4082,7 @@
         "Noun + のように + verb / adjective",
         "Casual: Noun + みたいな / みたいに"
       ],
-      "explanation": "のような / のように express resemblance (\"like ~\") or give an example (\"such as ~\"). ような comes before a noun, and ように before a verb or adjective. まるで is often added to stress the comparison: まるで夢のように.",
+      "explanation": "のような / のように express resemblance (\"like ~\") or give an example (\"such as ~\"). ような comes before a noun, and ように before a verb or adjective. まるで is often added to stress the comparison: まるで夢[ゆめ]のように.",
       "examples": [
         {
           "ja": "東京[とうきょう]のような大[おお]きい町[まち]に住[す]んでみたい。",
@@ -4127,9 +4127,9 @@
           "prefix": "雪[ゆき]が降[ふ]って、",
           "suffix": "。",
           "parts": [
-            "町が",
+            "町[まち]が",
             "まるで",
-            "絵のように",
+            "絵[え]のように",
             "きれいだ"
           ],
           "en": "It snowed, and the town is as beautiful as a picture."
@@ -4145,7 +4145,7 @@
         "な-adj / Noun + かな",
         "Verb (ない-form) + かな: I wish ~ / I hope ~"
       ],
-      "explanation": "かな is a casual sentence ending used when you wonder about something, often while talking to yourself. It is softer than a direct question. 〜ないかな expresses a hope: 早く夏休みにならないかな (I wish summer vacation would hurry up and come). In polite speech, use 〜でしょうか instead.",
+      "explanation": "かな is a casual sentence ending used when you wonder about something, often while talking to yourself. It is softer than a direct question. 〜ないかな expresses a hope: 早[はや]く夏休[なつやす]みにならないかな (I wish summer vacation would hurry up and come). In polite speech, use 〜でしょうか instead.",
       "examples": [
         {
           "ja": "明日[あした]は晴[は]れるかな。",
@@ -4165,10 +4165,10 @@
           "type": "cloze",
           "sentence": "田中[たなか]さん、遅[おそ]いね。道[みち]に＿＿かな。",
           "choices": [
-            "迷っただ",
-            "迷った",
-            "迷いた",
-            "迷うだ"
+            "迷[まよ]っただ",
+            "迷[まよ]った",
+            "迷[まよ]いた",
+            "迷[まよ]うだ"
           ],
           "answer": 1,
           "en": "Tanaka is late, isn't he? I wonder if he got lost."
@@ -4191,9 +4191,9 @@
           "suffix": "。",
           "parts": [
             "この",
-            "問題の",
-            "答えは",
-            "何かな"
+            "問題[もんだい]の",
+            "答[こた]えは",
+            "何[なに]かな"
           ],
           "en": "I wonder what the answer to this problem is."
         }
@@ -4204,11 +4204,11 @@
       "pattern": "〜がる",
       "meaning": "(someone else) shows signs of feeling ~",
       "formation": [
-        "い-adj (drop い) + がる: 寒がる, 痛がる, 怖がる",
-        "な-adj + がる: 嫌がる, 残念がる",
+        "い-adj (drop い) + がる: 寒[さむ]がる, 痛[いた]がる, 怖[こわ]がる",
+        "な-adj + がる: 嫌[いや]がる, 残念[ざんねん]がる",
         "Usually 〜がっている for a current state"
       ],
-      "explanation": "Adjectives of feeling and sensation (寒い, 痛い, うれしい, 嫌だ) normally describe only the speaker's own feelings. To describe someone else's feelings as shown by their behavior, add がる: 弟は注射を怖がっている. The result is a group 1 verb (がって, がった) and its object takes を. It can sound too direct when used about superiors.",
+      "explanation": "Adjectives of feeling and sensation (寒[さむ]い, 痛[いた]い, うれしい, 嫌[いや]だ) normally describe only the speaker's own feelings. To describe someone else's feelings as shown by their behavior, add がる: 弟[おとうと]は注射[ちゅうしゃ]を怖[こわ]がっている. The result is a group 1 verb (がって, がった) and its object takes を. It can sound too direct when used about superiors.",
       "examples": [
         {
           "ja": "妹[いもうと]は暗[くら]い所[ところ]を怖[こわ]がる。",
@@ -4228,10 +4228,10 @@
           "type": "cloze",
           "sentence": "弟[おとうと]は歯医者[はいしゃ]に行[い]くのを＿＿います。",
           "choices": [
-            "嫌で",
-            "嫌だって",
-            "嫌がて",
-            "嫌がって"
+            "嫌[いや]で",
+            "嫌[いや]だって",
+            "嫌[いや]がて",
+            "嫌[いや]がって"
           ],
           "answer": 3,
           "en": "My little brother hates going to the dentist."
@@ -4253,7 +4253,7 @@
           "prefix": "息子[むすこ]は",
           "suffix": "。",
           "parts": [
-            "新しい",
+            "新[あたら]しい",
             "ゲームを",
             "ほし",
             "がっている"
@@ -4270,7 +4270,7 @@
         "Verb (ます-stem) + たがる",
         "Usually 〜たがっている for a current desire"
       ],
-      "explanation": "〜たい expresses the speaker's own desire. For another person's desire, Japanese uses たがる (\"shows signs of wanting to ~\"): 弟は外で遊びたがっている. The object is marked with を. Like がる, it is based on observing the person's behavior. Other options for third persons are 〜たいそうだ and 〜たいと言っている.",
+      "explanation": "〜たい expresses the speaker's own desire. For another person's desire, Japanese uses たがる (\"shows signs of wanting to ~\"): 弟[おとうと]は外[そと]で遊[あそ]びたがっている. The object is marked with を. Like がる, it is based on observing the person's behavior. Other options for third persons are 〜たいそうだ and 〜たいと言[い]っている.",
       "examples": [
         {
           "ja": "子[こ]どもたちは早[はや]く海[うみ]で泳[およ]ぎたがっている。",
@@ -4315,9 +4315,9 @@
           "prefix": "息子[むすこ]は",
           "suffix": "。",
           "parts": [
-            "新しい",
-            "自転車を",
-            "買い",
+            "新[あたら]しい",
+            "自転[じてん]車[しゃ]を",
+            "買[か]い",
             "たがっている"
           ],
           "en": "My son wants to buy a new bicycle."
@@ -4330,9 +4330,9 @@
       "meaning": "come to ~; become able to ~; start ~ing (as a habit)",
       "formation": [
         "Verb (dictionary form or potential form) + ようになる",
-        "Negative change: Verb (ない-form without い) + くなる (食べなくなる)"
+        "Negative change: Verb (ない-form without い) + くなる (食[た]べなくなる)"
       ],
-      "explanation": "ようになる describes a change in ability, habit, or situation that has happened over time. With potential verbs it means \"have become able to ~\" (泳げるようになった). With ordinary verbs it means you have started doing something you didn't do before (毎朝走るようになった). The negative change is usually expressed with 〜なくなる (食べなくなった).",
+      "explanation": "ようになる describes a change in ability, habit, or situation that has happened over time. With potential verbs it means \"have become able to ~\" (泳[およ]げるようになった). With ordinary verbs it means you have started doing something you didn't do before (毎朝[まいあさ]走[はし]るようになった). The negative change is usually expressed with 〜なくなる (食[た]べなくなった).",
       "examples": [
         {
           "ja": "毎日[まいにち]練習[れんしゅう]して、漢字[かんじ]が書[か]けるようになりました。",
@@ -4377,9 +4377,9 @@
           "prefix": "日本語[にほんご]を勉強[べんきょう]して、",
           "suffix": "。",
           "parts": [
-            "日本の",
+            "日本[にほん]の",
             "ドラマが",
-            "分かる",
+            "分[わ]かる",
             "ようになった"
           ],
           "en": "Since studying Japanese, I've become able to understand Japanese dramas."
@@ -4395,7 +4395,7 @@
         "Verb (ない-form) + ようにする",
         "〜ようにしている: try to ~ as a habit"
       ],
-      "explanation": "ようにする means making a conscious effort so that something happens or becomes a habit: 毎日野菜を食べるようにしている (I make a point of eating vegetables every day). It is softer than ことにする, which is a firm decision. 〜ようにしてください is a polite way to ask someone to make an effort.",
+      "explanation": "ようにする means making a conscious effort so that something happens or becomes a habit: 毎日[まいにち]野菜[やさい]を食[た]べるようにしている (I make a point of eating vegetables every day). It is softer than ことにする, which is a firm decision. 〜ようにしてください is a polite way to ask someone to make an effort.",
       "examples": [
         {
           "ja": "健康[けんこう]のために、エレベーターを使[つか]わないで階段[かいだん]を使[つか]うようにしています。",
@@ -4440,8 +4440,8 @@
           "prefix": "これからは",
           "suffix": "。",
           "parts": [
-            "授業に",
-            "遅れない",
+            "授業[じゅぎょう]に",
+            "遅[おく]れない",
             "ように",
             "します"
           ],
@@ -4451,12 +4451,12 @@
     },
     {
       "id": "n4-you-ni-iu",
-      "pattern": "〜ように言う / 頼む",
+      "pattern": "〜ように言[い]う / 頼[たの]む",
       "meaning": "tell (someone) to ~; ask (someone) to ~",
       "formation": [
-        "Person + に + Verb (dictionary / ない-form) + ように + 言う / 頼む / 伝える / 注意する"
+        "Person + に + Verb (dictionary / ない-form) + ように + 言[い]う / 頼[たの]む / 伝[つた]える / 注意[ちゅうい]する"
       ],
-      "explanation": "This pattern reports a request or instruction indirectly: 母に早く帰るように言われた (my mother told me to come home early). The person told is marked with に. The direct-quote version would be 「早く帰ってね」と言われた. It is often used in the passive (言われた, 頼まれた) when the speaker is the one being told.",
+      "explanation": "This pattern reports a request or instruction indirectly: 母[はは]に早[はや]く帰[かえ]るように言[い]われた (my mother told me to come home early). The person told is marked with に. The direct-quote version would be 「早[はや]く帰[かえ]ってね」と言[い]われた. It is often used in the passive (言[い]われた, 頼[たの]まれた) when the speaker is the one being told.",
       "examples": [
         {
           "ja": "先生[せんせい]は学生[がくせい]に、毎日[まいにち]復習[ふくしゅう]するように言[い]いました。",
@@ -4501,10 +4501,10 @@
           "prefix": "図書館[としょかん]の人[ひと]に、",
           "suffix": "。",
           "parts": [
-            "借りた",
-            "本を",
-            "返す",
-            "ように言われた"
+            "借[か]りた",
+            "本[ほん]を",
+            "返[かえ]す",
+            "ように言[い]われた"
           ],
           "en": "The library staff told me to return the books I borrowed."
         }
@@ -4515,10 +4515,10 @@
       "pattern": "Question word + 〜か",
       "meaning": "(know / don't know / ask) what, where, when ~ (embedded question)",
       "formation": [
-        "Question word + Verb / い-adj (plain) + か + 分かる / 知る / 聞く / 教える",
+        "Question word + Verb / い-adj (plain) + か + 分[わ]かる / 知[し]る / 聞[き]く / 教[おし]える",
         "Question word + Noun / な-adj + か (no だ)"
       ],
-      "explanation": "To put a question inside a larger sentence, use the plain form + か: 駅がどこか分かりません (I don't know where the station is). だ is dropped after nouns and な-adjectives. The particle after か (が or を) is often left out. For yes/no questions, use 〜かどうか instead.",
+      "explanation": "To put a question inside a larger sentence, use the plain form + か: 駅[えき]がどこか分[わ]かりません (I don't know where the station is). だ is dropped after nouns and な-adjectives. The particle after か (が or を) is often left out. For yes/no questions, use 〜かどうか instead.",
       "examples": [
         {
           "ja": "会議[かいぎ]が何時[なんじ]に始[はじ]まるか知[し]っていますか。",
@@ -4550,10 +4550,10 @@
           "type": "cloze",
           "sentence": "彼[かれ]が今[いま]どこに＿＿か、誰[だれ]も知[し]らない。",
           "choices": [
-            "住んでいる",
-            "住んでいます",
-            "住んでいるだ",
-            "住んで"
+            "住[す]んでいる",
+            "住[す]んでいます",
+            "住[す]んでいるだ",
+            "住[す]んで"
           ],
           "answer": 0,
           "en": "Nobody knows where he lives now."
@@ -4564,9 +4564,9 @@
           "suffix": "。",
           "parts": [
             "どの",
-            "電車に",
-            "乗ればいいか",
-            "分かりません"
+            "電車[でんしゃ]に",
+            "乗[の]ればいいか",
+            "分[わ]かりません"
           ],
           "en": "I don't know which train I should take."
         }
@@ -4580,7 +4580,7 @@
         "Verb / い-adj (plain) + かどうか",
         "Noun / な-adj + かどうか (no だ)"
       ],
-      "explanation": "かどうか embeds a yes/no question in a sentence: 明日晴れるかどうか分からない (I don't know whether it'll be sunny tomorrow). It is usually followed by verbs such as 分かる, 知る, 聞く, 調べる, 決める, or 心配だ. With question words (いつ, どこ, 何), use 〜か instead.",
+      "explanation": "かどうか embeds a yes/no question in a sentence: 明日[あした]晴[は]れるかどうか分[わ]からない (I don't know whether it'll be sunny tomorrow). It is usually followed by verbs such as 分[わ]かる, 知[し]る, 聞[き]く, 調[しら]べる, 決[き]める, or 心配[しんぱい]だ. With question words (いつ, どこ, 何[なに]), use 〜か instead.",
       "examples": [
         {
           "ja": "明日[あした]のパーティーに行[い]けるかどうか、まだ分[わ]かりません。",
@@ -4625,10 +4625,10 @@
           "prefix": "その店[みせ]が",
           "suffix": "。",
           "parts": [
-            "開いている",
+            "開[あ]いている",
             "か",
             "どうか",
-            "調べてみよう"
+            "調[しら]べてみよう"
           ],
           "en": "Let's check whether that shop is open."
         }
@@ -4640,9 +4640,9 @@
       "meaning": "called ~; named ~; (the news / story) that ~",
       "formation": [
         "Name + という + Noun",
-        "Sentence (plain) + という + Noun (話, ニュース, 意見, 手紙…)"
+        "Sentence (plain) + という + Noun (話[はなし], ニュース, 意見[いけん], 手紙[てがみ]…)"
       ],
-      "explanation": "という links a name or a content to a noun. 「さくら」という店 means \"a shop called Sakura\", used when the listener may not know it. After a sentence, it gives the content of nouns like 話 (story), ニュース, 意見, or 手紙: 山田さんが結婚するという話. In casual speech it is often shortened to って.",
+      "explanation": "という links a name or a content to a noun. 「さくら」という店[みせ] means \"a shop called Sakura\", used when the listener may not know it. After a sentence, it gives the content of nouns like 話[はなし] (story), ニュース, 意見[いけん], or 手紙[てがみ]: 山田[やまだ]さんが結婚[けっこん]するという話[はなし]. In casual speech it is often shortened to って.",
       "examples": [
         {
           "ja": "「ひまわり」という喫茶店[きっさてん]を知[し]っていますか。",
@@ -4689,8 +4689,8 @@
           "parts": [
             "「みどり」",
             "という",
-            "名前の",
-            "犬を飼っています"
+            "名前[なまえ]の",
+            "犬[いぬ]を飼[か]っています"
           ],
           "en": "I have a dog named Midori."
         }
@@ -4704,7 +4704,7 @@
         "Verb (dictionary form) + ところだ: just about to ~",
         "Verb (ている-form) + ところだ: in the middle of ~ing"
       ],
-      "explanation": "ところ here means \"point (in time)\". With the dictionary form, it shows an action is just about to begin (今出かけるところです). With ている, it shows the action is in progress right now (今ご飯を作っているところです). It focuses on exactly which stage an action is at when you speak. For \"have just done\", see 〜たところ.",
+      "explanation": "ところ here means \"point (in time)\". With the dictionary form, it shows an action is just about to begin (今[いま]出[で]かけるところです). With ている, it shows the action is in progress right now (今[いま]ご飯[はん]を作[つく]っているところです). It focuses on exactly which stage an action is at when you speak. For \"have just done\", see 〜たところ.",
       "examples": [
         {
           "ja": "「もしもし、今[いま]どこ？」「今[いま]、家[いえ]を出[で]るところ。」",
@@ -4736,10 +4736,10 @@
           "type": "cloze",
           "sentence": "「いっしょに昼[ひる]ご飯[はん]を食[た]べない？」「ちょうど今[いま]、食[た]べに＿＿ところだったんだ。」",
           "choices": [
-            "行って",
-            "行った",
-            "行く",
-            "行こう"
+            "行[い]って",
+            "行[い]った",
+            "行[い]く",
+            "行[い]こう"
           ],
           "answer": 2,
           "en": "\"Want to have lunch together?\" \"I was just about to go eat.\""
@@ -4749,9 +4749,9 @@
           "prefix": "すみません、",
           "suffix": "。",
           "parts": [
-            "今",
-            "会議の",
-            "準備をしている",
+            "今[こん]",
+            "会議[かいぎ]の",
+            "準備[じゅんび]をしている",
             "ところです"
           ],
           "en": "Sorry, I'm in the middle of preparing for a meeting right now."
@@ -4765,7 +4765,7 @@
       "formation": [
         "Verb (た-form) + ところだ"
       ],
-      "explanation": "たところ means an action has only just been completed, moments ago: 今帰ってきたところだ (I've just got home). It focuses on the stage right after the action ends. Compare 〜たばかり, which is more subjective and can be used even when more time has passed (先月来たばかり).",
+      "explanation": "たところ means an action has only just been completed, moments ago: 今[いま]帰[かえ]ってきたところだ (I've just got home). It focuses on the stage right after the action ends. Compare 〜たばかり, which is more subjective and can be used even when more time has passed (先月[せんげつ]来[き]たばかり).",
       "examples": [
         {
           "ja": "「もしもし、今[いま]大丈夫[だいじょうぶ]？」「うん、ちょうど家[いえ]に着[つ]いたところ。」",
@@ -4785,10 +4785,10 @@
           "type": "cloze",
           "sentence": "「お昼[ひる]、もう食[た]べた？」「うん、今[いま]＿＿ところ。」",
           "choices": [
-            "食べる",
-            "食べた",
-            "食べている",
-            "食べよう"
+            "食[た]べる",
+            "食[た]べた",
+            "食[た]べている",
+            "食[た]べよう"
           ],
           "answer": 1,
           "en": "\"Have you had lunch yet?\" \"Yeah, I've just eaten.\""
@@ -4811,8 +4811,8 @@
           "suffix": "。",
           "parts": [
             "レポートを",
-            "書き",
-            "終わった",
+            "書[か]き",
+            "終[お]わった",
             "ところです"
           ],
           "en": "I've just this moment finished writing my report."
@@ -4827,7 +4827,7 @@
         "Verb (た-form) + ばかりだ",
         "Verb (た-form) + ばかりの + Noun"
       ],
-      "explanation": "たばかり says that, in the speaker's feeling, only a short time has passed since an action. The actual time can be fairly long (日本に来たばかり could mean a few weeks or months). It often explains a situation: 買ったばかりなのに壊れた. Compare たところ, which is about the moment right after an action.",
+      "explanation": "たばかり says that, in the speaker's feeling, only a short time has passed since an action. The actual time can be fairly long (日本[にほん]に来[き]たばかり could mean a few weeks or months). It often explains a situation: 買[か]ったばかりなのに壊[こわ]れた. Compare たところ, which is about the moment right after an action.",
       "examples": [
         {
           "ja": "日本[にほん]に来[き]たばかりなので、まだ日本語[にほんご]がよく分[わ]かりません。",
@@ -4873,8 +4873,8 @@
           "suffix": "。",
           "parts": [
             "パソコンは",
-            "先週",
-            "買った",
+            "先週[せんしゅう]",
+            "買[か]った",
             "ばかりです"
           ],
           "en": "I bought this computer just last week."
@@ -4889,7 +4889,7 @@
         "Noun + ばかり",
         "Verb (て-form) + ばかりいる"
       ],
-      "explanation": "ばかり stresses that someone does or has only one thing, usually with a critical or complaining tone: 肉ばかり食べる (eats nothing but meat). With verbs, 〜てばかりいる means someone keeps doing the same thing all the time: 弟は遊んでばかりいる. It is stronger than the neutral だけ.",
+      "explanation": "ばかり stresses that someone does or has only one thing, usually with a critical or complaining tone: 肉[にく]ばかり食[た]べる (eats nothing but meat). With verbs, 〜てばかりいる means someone keeps doing the same thing all the time: 弟[おとうと]は遊[あそ]んでばかりいる. It is stronger than the neutral だけ.",
       "examples": [
         {
           "ja": "弟[おとうと]は毎日[まいにち]ゲームばかりしている。",
@@ -4934,8 +4934,8 @@
           "prefix": "うちの犬[いぬ]は",
           "suffix": "。",
           "parts": [
-            "一日中",
-            "寝て",
+            "一日[いちにち]中[じゅう]",
+            "寝[ね]て",
             "ばかり",
             "いる"
           ],
@@ -4951,7 +4951,7 @@
         "Noun (time) + までに",
         "Verb (dictionary form) + までに"
       ],
-      "explanation": "までに marks a deadline: the action must be done at some point before that time. まで without に marks an action that continues up to that point: 五時まで働く (work until five) vs. 五時までに帰る (be home by five). Use までに with one-time actions and まで with continuing actions.",
+      "explanation": "までに marks a deadline: the action must be done at some point before that time. まで without に marks an action that continues up to that point: 五時[ごじ]まで働[はたら]く (work until five) vs. 五時[ごじ]までに帰[かえ]る (be home by five). Use までに with one-time actions and まで with continuing actions.",
       "examples": [
         {
           "ja": "レポートは金曜日[きんようび]までに出[だ]してください。",
@@ -4997,7 +4997,7 @@
           "suffix": "。",
           "parts": [
             "までに",
-            "五キロ",
+            "五[ご]キロ",
             "やせ",
             "たい"
           ],
@@ -5007,14 +5007,14 @@
     },
     {
       "id": "n4-aida",
-      "pattern": "〜間",
+      "pattern": "〜間[ま]",
       "meaning": "while ~; during ~ (the whole time)",
       "formation": [
-        "Verb (ている-form) + 間",
-        "Noun + の + 間",
-        "い-adj / な-adj + な + 間"
+        "Verb (ている-form) + 間[ま]",
+        "Noun + の + 間[ま]",
+        "い-adj / な-adj + な + 間[ま]"
       ],
-      "explanation": "間 (あいだ) means the main action continues throughout the whole period: 夏休みの間、ずっと国にいた (I was in my country the entire summer vacation). The main clause usually has a continuing action (〜ていた) or a state. Compare 間に, which marks a single action that happens at some point within the period.",
+      "explanation": "間[あいだ] (あいだ) means the main action continues throughout the whole period: 夏休[なつやす]みの間[あいだ]、ずっと国[くに]にいた (I was in my country the entire summer vacation). The main clause usually has a continuing action (〜ていた) or a state. Compare 間[あいだ]に, which marks a single action that happens at some point within the period.",
       "examples": [
         {
           "ja": "子[こ]どもが寝[ね]ている間[あいだ]、本[ほん]を読[よ]んでいました。",
@@ -5034,8 +5034,8 @@
           "type": "cloze",
           "sentence": "母[はは]が買[か]い物[もの]をしている＿＿、私[わたし]はずっと車[くるま]の中[なか]で待[ま]っていた。",
           "choices": [
-            "間に",
-            "間",
+            "間[あいだ]に",
+            "間[あいだ]",
             "までに",
             "ばかり"
           ],
@@ -5046,8 +5046,8 @@
           "type": "cloze",
           "sentence": "授業[じゅぎょう]の＿＿、ずっと眠[ねむ]かった。",
           "choices": [
-            "間",
-            "間に",
+            "間[あいだ]",
+            "間[あいだ]に",
             "までに",
             "ために"
           ],
@@ -5059,10 +5059,10 @@
           "prefix": "日本[にほん]にいる",
           "suffix": "。",
           "parts": [
-            "間",
+            "間[あいだ]",
             "ずっと",
             "この",
-            "寮に住んでいた"
+            "寮[りょう]に住[す]んでいた"
           ],
           "en": "I lived in this dorm the whole time I was in Japan."
         }
@@ -5070,14 +5070,14 @@
     },
     {
       "id": "n4-aida-ni",
-      "pattern": "〜間に",
+      "pattern": "〜間[ま]に",
       "meaning": "while ~; during ~ (something happens at some point)",
       "formation": [
-        "Verb (ている-form / dictionary form) + 間に",
-        "Noun + の + 間に",
-        "Adjective + 間に"
+        "Verb (ている-form / dictionary form) + 間[ま]に",
+        "Noun + の + 間[ま]に",
+        "Adjective + 間[ま]に"
       ],
-      "explanation": "間に marks a period within which a single action or event happens: 留守の間に泥棒が入った (a burglar broke in while we were away). The main clause describes one completed action. Compare 間, where the main action lasts for the entire period.",
+      "explanation": "間[ま]に marks a period within which a single action or event happens: 留守[るす]の間[あいだ]に泥棒[どろぼう]が入[はい]った (a burglar broke in while we were away). The main clause describes one completed action. Compare 間[あいだ], where the main action lasts for the entire period.",
       "examples": [
         {
           "ja": "赤[あか]ちゃんが寝[ね]ている間[あいだ]に、掃除[そうじ]をしてしまおう。",
@@ -5097,10 +5097,10 @@
           "type": "cloze",
           "sentence": "私[わたし]が出[で]かけている＿＿、荷物[にもつ]が届[とど]いた。",
           "choices": [
-            "間",
+            "間[あいだ]",
             "ながら",
             "まで",
-            "間に"
+            "間[あいだ]に"
           ],
           "answer": 3,
           "en": "A package arrived while I was out."
@@ -5111,7 +5111,7 @@
           "choices": [
             "まで",
             "ため",
-            "間",
+            "間[あいだ]",
             "ほど"
           ],
           "answer": 2,
@@ -5123,9 +5123,9 @@
           "suffix": "。",
           "parts": [
             "わく",
-            "間に",
-            "野菜を",
-            "切っておこう"
+            "間[あいだ]に",
+            "野菜[やさい]を",
+            "切[き]っておこう"
           ],
           "en": "I'll cut the vegetables while the water is coming to a boil."
         }
@@ -5133,14 +5133,14 @@
     },
     {
       "id": "n4-meireikei",
-      "pattern": "命令形 (imperative)",
+      "pattern": "命令[めいれい]形[けい] (imperative)",
       "meaning": "do ~! (blunt command)",
       "formation": [
-        "Group 1: change -u to -e (行く→行け, 待つ→待て, 止まる→止まれ)",
-        "Group 2: drop る + ろ (食べる→食べろ, 見る→見ろ)",
-        "する → しろ; 来る → 来い (こい)"
+        "Group 1: change -u to -e (行[い]く→行[い]け, 待[ま]つ→待[ま]て, 止[と]まる→止[と]まれ)",
+        "Group 2: drop る + ろ (食[た]べる→食[た]べろ, 見[み]る→見[み]ろ)",
+        "する → しろ; 来[く]る → 来[こ]い (こい)"
       ],
-      "explanation": "The imperative form is a very direct command. In daily life it is mainly heard from men among close friends, from people in authority in emergencies, in sports cheering (がんばれ！), on road signs, and in reported speech (〜と言われた). In normal conversation it sounds rough, so use 〜てください or 〜なさい instead.",
+      "explanation": "The imperative form is a very direct command. In daily life it is mainly heard from men among close friends, from people in authority in emergencies, in sports cheering (がんばれ！), on road signs, and in reported speech (〜と言[い]われた). In normal conversation it sounds rough, so use 〜てください or 〜なさい instead.",
       "examples": [
         {
           "ja": "危[あぶ]ない！止[と]まれ！",
@@ -5172,10 +5172,10 @@
           "type": "cloze",
           "sentence": "夜中[よなか]までゲームをしていたら、父[ちち]に「早[はや]く＿＿」と怒[おこ]られた。",
           "choices": [
-            "寝ろ",
-            "寝れ",
-            "寝ろう",
-            "寝え"
+            "寝[ね]ろ",
+            "寝[ね]れ",
+            "寝[ね]ろう",
+            "寝[ね]え"
           ],
           "answer": 0,
           "en": "I was playing games until late at night, and my father angrily told me, \"Go to bed now!\""
@@ -5185,10 +5185,10 @@
           "prefix": "部屋[へや]が暑[あつ]いから、",
           "suffix": "。",
           "parts": [
-            "窓を",
-            "開けて",
-            "空気を",
-            "入れろ"
+            "窓[まど]を",
+            "開[あ]けて",
+            "空気[くうき]を",
+            "入[い]れろ"
           ],
           "en": "The room is hot, so open the window and let some air in."
         }
@@ -5201,7 +5201,7 @@
       "formation": [
         "Verb (dictionary form) + な"
       ],
-      "explanation": "Dictionary form + な is a strong, blunt prohibition: 触るな (don't touch!). Like the imperative, it is used in emergencies, on signs, in sports, among close male friends, and in reported speech. In ordinary polite speech, use 〜ないでください. Don't confuse it with the sentence-ending な that expresses feeling (いいな = how nice), which can follow other forms.",
+      "explanation": "Dictionary form + な is a strong, blunt prohibition: 触[さわ]るな (don't touch!). Like the imperative, it is used in emergencies, on signs, in sports, among close male friends, and in reported speech. In ordinary polite speech, use 〜ないでください. Don't confuse it with the sentence-ending な that expresses feeling (いいな = how nice), which can follow other forms.",
       "examples": [
         {
           "ja": "危[あぶ]ないから、この線[せん]から中[なか]に入[はい]るな。",
@@ -5221,10 +5221,10 @@
           "type": "cloze",
           "sentence": "入[い]り口[ぐち]に「ここで写真[しゃしん]を＿＿な」と書[か]いてある。",
           "choices": [
-            "撮り",
-            "撮ら",
-            "撮れ",
-            "撮る"
+            "撮[と]り",
+            "撮[と]ら",
+            "撮[と]れ",
+            "撮[と]る"
           ],
           "answer": 3,
           "en": "At the entrance it says \"No photography here.\""
@@ -5246,9 +5246,9 @@
           "prefix": "お酒[さけ]を",
           "suffix": "。",
           "parts": [
-            "飲んだら",
-            "車を",
-            "運転",
+            "飲[の]んだら",
+            "車[くるま]を",
+            "運転[うんてん]",
             "するな"
           ],
           "en": "If you've been drinking, don't drive."
@@ -5262,7 +5262,7 @@
       "formation": [
         "Verb (ます-stem) + なさい"
       ],
-      "explanation": "なさい is a command used by someone in a position of authority toward people below them, typically parents to children or teachers to students: 早く寝なさい. It is softer than the imperative form but still not used toward equals or superiors. It is also standard in written test instructions: 正しいものを選びなさい.",
+      "explanation": "なさい is a command used by someone in a position of authority toward people below them, typically parents to children or teachers to students: 早[はや]く寝[ね]なさい. It is softer than the imperative form but still not used toward equals or superiors. It is also standard in written test instructions: 正[ただ]しいものを選[えら]びなさい.",
       "examples": [
         {
           "ja": "もう九時[くじ]だよ。早[はや]く寝[ね]なさい。",
@@ -5282,10 +5282,10 @@
           "type": "cloze",
           "sentence": "母[はは]は子[こ]どもに「野菜[やさい]もちゃんと＿＿なさい」と言[い]った。",
           "choices": [
-            "食べる",
-            "食べ",
-            "食べろ",
-            "食べて"
+            "食[た]べる",
+            "食[た]べ",
+            "食[た]べろ",
+            "食[た]べて"
           ],
           "answer": 1,
           "en": "The mother told her child, \"Eat your vegetables properly too.\""
@@ -5307,9 +5307,9 @@
           "prefix": "先生[せんせい]は",
           "suffix": "と言[い]った。",
           "parts": [
-            "「答えを",
+            "「答[こた]えを",
             "ノートに",
-            "書き",
+            "書[か]き",
             "なさい」"
           ],
           "en": "The teacher said, \"Write the answers in your notebook.\""
@@ -5318,15 +5318,15 @@
     },
     {
       "id": "n4-passive",
-      "pattern": "受身形 (〜れる / 〜られる)",
+      "pattern": "受身[うけみ]形[けい] (〜れる / 〜られる)",
       "meaning": "be ~ed (by someone)",
       "formation": [
-        "Group 1: change -u to -a + れる (書く→書かれる, 言う→言われる)",
-        "Group 2: drop る + られる (見る→見られる, ほめる→ほめられる)",
-        "する → される; 来る → 来(こ)られる",
+        "Group 1: change -u to -a + れる (書[か]く→書[か]かれる, 言[い]う→言[い]われる)",
+        "Group 2: drop る + られる (見[み]る→見[み]られる, ほめる→ほめられる)",
+        "する → される; 来[く]る → 来[こ](こ)られる",
         "The doer is marked with に (によって for creators, in formal writing)"
       ],
-      "explanation": "The passive makes the person or thing affected by an action the subject: 私は先生にほめられた (I was praised by the teacher). The doer is marked with に. Japanese uses the passive especially when the speaker is the one affected. For works, inventions and buildings, the creator is marked with によって. Group 2 passives look the same as their potential forms; the context tells you which is meant.",
+      "explanation": "The passive makes the person or thing affected by an action the subject: 私[わたし]は先生[せんせい]にほめられた (I was praised by the teacher). The doer is marked with に. Japanese uses the passive especially when the speaker is the one affected. For works, inventions and buildings, the creator is marked with によって. Group 2 passives look the same as their potential forms; the context tells you which is meant.",
       "examples": [
         {
           "ja": "私[わたし]は先生[せんせい]にほめられました。",
@@ -5371,9 +5371,9 @@
           "prefix": "この本[ほん]は",
           "suffix": "。",
           "parts": [
-            "世界中の",
-            "人に",
-            "読まれて",
+            "世界[せかい]中[じゅう]の",
+            "人[ひと]に",
+            "読[よ]まれて",
             "いる"
           ],
           "en": "This book is read by people all over the world."
@@ -5382,14 +5382,14 @@
     },
     {
       "id": "n4-passive-suffering",
-      "pattern": "迷惑の受身 (suffering passive)",
+      "pattern": "迷惑[めいわく]の受身[うけみ] (suffering passive)",
       "meaning": "be (negatively) affected by someone's ~ing",
       "formation": [
         "Affected person は + Doer に + Verb (passive)",
-        "Also with intransitive verbs: 雨に降られる, 赤ちゃんに泣かれる",
+        "Also with intransitive verbs: 雨[あめ]に降[ふ]られる, 赤[あか]ちゃんに泣[な]かれる",
         "With belongings: Person は + Doer に + Thing を + Verb (passive)"
       ],
-      "explanation": "Japanese has an \"adversative\" passive showing that the subject was troubled by something that happened or that someone else did. It even works with intransitive verbs: 雨に降られた (I got rained on), 子どもに泣かれた. When something is done to your belongings, the thing stays as the object with を: 私は弟にケーキを食べられた (my brother ate my cake, to my annoyance).",
+      "explanation": "Japanese has an \"adversative\" passive showing that the subject was troubled by something that happened or that someone else did. It even works with intransitive verbs: 雨[あめ]に降[ふ]られた (I got rained on), 子[こ]どもに泣[な]かれた. When something is done to your belongings, the thing stays as the object with を: 私[わたし]は弟[おとうと]にケーキを食[た]べられた (my brother ate my cake, to my annoyance).",
       "examples": [
         {
           "ja": "帰[かえ]りに雨[あめ]に降[ふ]られて、服[ふく]がぬれてしまった。",
@@ -5409,10 +5409,10 @@
           "type": "cloze",
           "sentence": "楽[たの]しみにしていたケーキを、弟[おとうと]に＿＿。",
           "choices": [
-            "食べた",
-            "食べられた",
-            "食べてくれた",
-            "食べてあげた"
+            "食[た]べた",
+            "食[た]べられた",
+            "食[た]べてくれた",
+            "食[た]べてあげた"
           ],
           "answer": 1,
           "en": "My little brother ate the cake I'd been looking forward to."
@@ -5421,10 +5421,10 @@
           "type": "cloze",
           "sentence": "試験[しけん]の前[まえ]の日[ひ]に、友達[ともだち]に遊[あそ]びに＿＿、勉強[べんきょう]できなかった。",
           "choices": [
-            "来られて",
-            "来させて",
-            "来て",
-            "来なくて"
+            "来[こ]られて",
+            "来[こ]させて",
+            "来[き]て",
+            "来[こ]なくて"
           ],
           "answer": 0,
           "en": "The day before the exam, a friend came over to hang out, so I couldn't study."
@@ -5434,10 +5434,10 @@
           "prefix": "",
           "suffix": "。",
           "parts": [
-            "弟に",
-            "壊された",
-            "時計は",
-            "父からもらったものだ"
+            "弟[おとうと]に",
+            "壊[こわ]された",
+            "時計[とけい]は",
+            "父[ちち]からもらったものだ"
           ],
           "en": "The watch my little brother broke was one I'd gotten from my father."
         }
@@ -5445,15 +5445,15 @@
     },
     {
       "id": "n4-causative",
-      "pattern": "使役形 (〜せる / 〜させる)",
+      "pattern": "使役[しえき]形[けい] (〜せる / 〜させる)",
       "meaning": "make / let (someone) do ~",
       "formation": [
-        "Group 1: change -u to -a + せる (書く→書かせる, 行く→行かせる)",
-        "Group 2: drop る + させる (食べる→食べさせる)",
-        "する → させる; 来る → 来(こ)させる",
+        "Group 1: change -u to -a + せる (書[か]く→書[か]かせる, 行[い]く→行[い]かせる)",
+        "Group 2: drop る + させる (食[た]べる→食[た]べさせる)",
+        "する → させる; 来[く]る → 来[こ](こ)させる",
         "Person made / allowed to act: を (intransitive verbs) or に (when the verb already has a を object)"
       ],
-      "explanation": "The causative means someone makes or lets another person do something; context decides between \"make\" and \"let\": 母は子どもに野菜を食べさせた (made the child eat vegetables) vs. 子どもたちを自由に遊ばせた (let the children play freely). The causer is normally above the other person (parents, teachers, bosses), so it isn't used for making superiors do things. It can also mean causing an emotion: 友達を怒らせた (I made my friend angry).",
+      "explanation": "The causative means someone makes or lets another person do something; context decides between \"make\" and \"let\": 母[はは]は子[こ]どもに野菜[やさい]を食[た]べさせた (made the child eat vegetables) vs. 子[こ]どもたちを自由[じゆう]に遊[あそ]ばせた (let the children play freely). The causer is normally above the other person (parents, teachers, bosses), so it isn't used for making superiors do things. It can also mean causing an emotion: 友達[ともだち]を怒[おこ]らせた (I made my friend angry).",
       "examples": [
         {
           "ja": "母[はは]は弟[おとうと]に部屋[へや]を掃除[そうじ]させた。",
@@ -5485,10 +5485,10 @@
           "type": "cloze",
           "sentence": "子[こ]どもが公園[こうえん]で遊[あそ]びたがっていたので、一時間[いちじかん]＿＿。",
           "choices": [
-            "遊ばさせた",
-            "遊ばれた",
-            "遊ばせた",
-            "遊びさせた"
+            "遊[あそ]ばさせた",
+            "遊[あそ]ばれた",
+            "遊[あそ]ばせた",
+            "遊[あそ]びさせた"
           ],
           "answer": 2,
           "en": "The child wanted to play in the park, so I let them play for an hour."
@@ -5499,9 +5499,9 @@
           "suffix": "。",
           "parts": [
             "みんなを",
-            "笑わせる",
+            "笑[わら]わせる",
             "のが",
-            "得意だ"
+            "得意[とくい]だ"
           ],
           "en": "He's good at making everyone laugh with his jokes."
         }
@@ -5515,7 +5515,7 @@
         "Verb (causative て-form) + ください",
         "More polite: 〜させてもらえませんか / 〜させていただけませんか"
       ],
-      "explanation": "Causative て-form + ください asks for permission to do something yourself: \"please let me ~\". It is humble and polite, and is often used to volunteer (私にやらせてください) or to ask a superior for permission (今日は早く帰らせてください). 〜させていただけませんか is even more polite.",
+      "explanation": "Causative て-form + ください asks for permission to do something yourself: \"please let me ~\". It is humble and polite, and is often used to volunteer (私[わたし]にやらせてください) or to ask a superior for permission (今日[きょう]は早[はや]く帰[かえ]らせてください). 〜させていただけませんか is even more polite.",
       "examples": [
         {
           "ja": "その仕事[しごと]、ぜひ私[わたし]にやらせてください。",
@@ -5535,10 +5535,10 @@
           "type": "cloze",
           "sentence": "「この荷物[にもつ]、重[おも]いですね。」「私[わたし]に＿＿ください。」",
           "choices": [
-            "持たれて",
-            "持たせて",
-            "持って",
-            "持ちて"
+            "持[も]たれて",
+            "持[も]たせて",
+            "持[も]って",
+            "持[も]ちて"
           ],
           "answer": 1,
           "en": "\"This luggage is heavy, isn't it?\" \"Please let me carry it.\""
@@ -5561,8 +5561,8 @@
           "suffix": "。",
           "parts": [
             "その",
-            "写真を",
-            "撮らせて",
+            "写真[しゃしん]を",
+            "撮[と]らせて",
             "いただけませんか"
           ],
           "en": "Excuse me, would you mind letting me take a photo of that?"
@@ -5571,15 +5571,15 @@
     },
     {
       "id": "n4-causative-passive",
-      "pattern": "使役受身形 (〜させられる / 〜される)",
+      "pattern": "使役[しえき]受身[うけみ]形[けい] (〜させられる / 〜される)",
       "meaning": "be made to ~ (against one's will)",
       "formation": [
-        "Group 1: change -u to -a + される (short form, common) or + せられる: 待つ→待たされる / 待たせられる",
-        "Group 1 verbs ending in す: only 〜させられる (話す→話させられる)",
-        "Group 2: drop る + させられる (食べる→食べさせられる)",
-        "する → させられる; 来る → 来(こ)させられる"
+        "Group 1: change -u to -a + される (short form, common) or + せられる: 待[ま]つ→待[ま]たされる / 待[ま]たせられる",
+        "Group 1 verbs ending in す: only 〜させられる (話[はな]す→話[はな]させられる)",
+        "Group 2: drop る + させられる (食[た]べる→食[た]べさせられる)",
+        "する → させられる; 来[く]る → 来[こ](こ)させられる"
       ],
-      "explanation": "The causative-passive combines \"make someone do\" with the passive: the subject was made to do something, usually unwillingly. 子どものころ、毎日ピアノを練習させられた (as a child I was made to practice piano every day). The person who forced the action is marked with に. For most group 1 verbs, the short form 〜される is the usual one in speech (飲まされる, 待たされる).",
+      "explanation": "The causative-passive combines \"make someone do\" with the passive: the subject was made to do something, usually unwillingly. 子[こ]どものころ、毎日[まいにち]ピアノを練習[れんしゅう]させられた (as a child I was made to practice piano every day). The person who forced the action is marked with に. For most group 1 verbs, the short form 〜される is the usual one in speech (飲[の]まされる, 待[ま]たされる).",
       "examples": [
         {
           "ja": "子[こ]どものころ、母[はは]に嫌[きら]いな野菜[やさい]を食[た]べさせられた。",
@@ -5599,10 +5599,10 @@
           "type": "cloze",
           "sentence": "子[こ]どものころ、毎朝[まいあさ]牛乳[ぎゅうにゅう]を＿＿。",
           "choices": [
-            "飲まさせられた",
-            "飲まられた",
-            "飲ませされた",
-            "飲まされた"
+            "飲[の]まさせられた",
+            "飲[の]まられた",
+            "飲[の]ませされた",
+            "飲[の]まされた"
           ],
           "answer": 3,
           "en": "When I was a child, I was made to drink milk every morning."
@@ -5624,9 +5624,9 @@
           "prefix": "子[こ]どものころ",
           "suffix": "。",
           "parts": [
-            "母に",
+            "母[はは]に",
             "させられた",
-            "ピアノの練習は",
+            "ピアノの練習[れんしゅう]は",
             "つらかった"
           ],
           "en": "The piano practice my mother made me do as a child was hard."
@@ -5638,11 +5638,11 @@
       "pattern": "お〜になる (honorific)",
       "meaning": "(respectful) a superior does ~",
       "formation": [
-        "お + Verb (ます-stem) + になる: お待ちになる, お書きになる",
-        "ご + する-noun + になる: ご利用になる",
-        "Not used with one-syllable stems (見る, 寝る) or verbs that have special honorific forms"
+        "お + Verb (ます-stem) + になる: お待[ま]ちになる, お書[か]きになる",
+        "ご + する-noun + になる: ご利用[りよう]になる",
+        "Not used with one-syllable stems (見[み]る, 寝[ね]る) or verbs that have special honorific forms"
       ],
-      "explanation": "尊敬語 (honorific language) raises the status of the person doing the action. お + ます-stem + になる is the general pattern: 先生はもうお帰りになりました. Verbs with special honorific forms (いらっしゃる, 召し上がる, おっしゃる) use those instead. Never use honorific forms for your own actions.",
+      "explanation": "尊敬[そんけい]語[ご] (honorific language) raises the status of the person doing the action. お + ます-stem + になる is the general pattern: 先生[せんせい]はもうお帰[かえ]りになりました. Verbs with special honorific forms (いらっしゃる, 召[め]し上[あ]がる, おっしゃる) use those instead. Never use honorific forms for your own actions.",
       "examples": [
         {
           "ja": "社長[しゃちょう]はもうお帰[かえ]りになりました。",
@@ -5674,10 +5674,10 @@
           "type": "cloze",
           "sentence": "先生[せんせい]は何時[なんじ]ごろ＿＿になりますか。",
           "choices": [
-            "お帰り",
-            "お帰る",
-            "帰り",
-            "ご帰り"
+            "お帰[かえ]り",
+            "お帰[かえ]る",
+            "帰[かえ]り",
+            "ご帰[かえ]り"
           ],
           "answer": 0,
           "en": "Around what time will the teacher be going home?"
@@ -5688,7 +5688,7 @@
           "suffix": "。",
           "parts": [
             "お",
-            "待ちに",
+            "待[ま]ちに",
             "なって",
             "います"
           ],
@@ -5698,15 +5698,15 @@
     },
     {
       "id": "n4-sonkeigo-special",
-      "pattern": "特別な尊敬語 (いらっしゃる・召し上がる・おっしゃる…)",
+      "pattern": "特別[とくべつ]な尊敬[そんけい]語[ご] (いらっしゃる・召[め]し上[あ]がる・おっしゃる…)",
       "meaning": "special honorific verbs",
       "formation": [
-        "いる / 行く / 来る → いらっしゃる (ます-form: いらっしゃいます)",
-        "食べる / 飲む → 召し上がる",
-        "言う → おっしゃる",
-        "見る → ご覧になる",
+        "いる / 行[い]く / 来[く]る → いらっしゃる (ます-form: いらっしゃいます)",
+        "食[た]べる / 飲[の]む → 召[め]し上[あ]がる",
+        "言[い]う → おっしゃる",
+        "見[み]る → ご覧[らん]になる",
         "する → なさる",
-        "知っている → ご存じだ",
+        "知[し]っている → ご存[ぞん]じだ",
         "くれる → くださる"
       ],
       "explanation": "Several common verbs have special honorific forms that are used instead of お〜になる. Note the irregular ます-forms: いらっしゃる → いらっしゃいます, おっしゃる → おっしゃいます, なさる → なさいます, くださる → くださいます (not 〜ります). They are used only for the actions of superiors, customers, and others you show respect to.",
@@ -5741,10 +5741,10 @@
           "type": "cloze",
           "sentence": "部長[ぶちょう]はこのニュースをもう＿＿か。",
           "choices": [
-            "お見になりました",
-            "拝見しました",
-            "ご覧になりました",
-            "見られさせました"
+            "お見[み]になりました",
+            "拝見[はいけん]しました",
+            "ご覧[らん]になりました",
+            "見[み]られさせました"
           ],
           "answer": 2,
           "en": "Have you already seen this news, sir?"
@@ -5754,7 +5754,7 @@
           "prefix": "",
           "suffix": "。",
           "parts": [
-            "先生が",
+            "先生[せんせい]が",
             "おっしゃった",
             "ことを",
             "メモした"
@@ -5768,10 +5768,10 @@
       "pattern": "お〜する (humble)",
       "meaning": "(humbly) I do ~ (for you)",
       "formation": [
-        "お + Verb (ます-stem) + する / いたす: お持ちします, お送りします",
-        "ご + する-noun + する / いたす: ご案内します, ご連絡します"
+        "お + Verb (ます-stem) + する / いたす: お持[も]ちします, お送[おく]りします",
+        "ご + する-noun + する / いたす: ご案内[あんない]します, ご連絡[れんらく]します"
       ],
-      "explanation": "謙譲語 (humble language) lowers the speaker's own action, usually one done for or toward a superior or customer. お + ます-stem + する is the general pattern: 荷物をお持ちします (I'll carry your bags). Using いたす instead of する is even more humble. It is not used for actions that don't involve the other person (×お食べします).",
+      "explanation": "謙譲[けんじょう]語[ご] (humble language) lowers the speaker's own action, usually one done for or toward a superior or customer. お + ます-stem + する is the general pattern: 荷物[にもつ]をお持[も]ちします (I'll carry your bags). Using いたす instead of する is even more humble. It is not used for actions that don't involve the other person (×お食[た]べします).",
       "examples": [
         {
           "ja": "重[おも]そうですね。お持[も]ちしましょうか。",
@@ -5803,10 +5803,10 @@
           "type": "cloze",
           "sentence": "詳[くわ]しいことは、後[あと]で私[わたし]から＿＿します。",
           "choices": [
-            "ご連絡",
-            "お連絡",
-            "連絡に",
-            "ご連絡に"
+            "ご連絡[れんらく]",
+            "お連絡[れんらく]",
+            "連絡[れんらく]に",
+            "ご連絡[れんらく]に"
           ],
           "answer": 0,
           "en": "I'll contact you later with the details."
@@ -5817,8 +5817,8 @@
           "suffix": "。",
           "parts": [
             "その",
-            "荷物を",
-            "お持ち",
+            "荷物[にもつ]を",
+            "お持[も]ち",
             "しましょうか"
           ],
           "en": "Sensei, shall I carry that bag for you?"
@@ -5827,19 +5827,19 @@
     },
     {
       "id": "n4-kenjougo-special",
-      "pattern": "特別な謙譲語 (まいる・いたす・申す…)",
+      "pattern": "特別[とくべつ]な謙譲[けんじょう]語[ご] (まいる・いたす・申[もう]す…)",
       "meaning": "special humble verbs",
       "formation": [
-        "行く / 来る → まいる; visit → うかがう",
+        "行[い]く / 来[く]る → まいる; visit → うかがう",
         "いる → おる",
         "する → いたす",
-        "言う → 申す / 申し上げる",
-        "食べる / 飲む / もらう → いただく",
-        "見る → 拝見する",
-        "知っている → 存じている",
-        "会う → お目にかかる"
+        "言[い]う → 申[もう]す / 申[もう]し上[あ]げる",
+        "食[た]べる / 飲[の]む / もらう → いただく",
+        "見[み]る → 拝見[はいけん]する",
+        "知[し]っている → 存[ぞん]じている",
+        "会[あ]う → お目[め]にかかる"
       ],
-      "explanation": "Many common verbs have special humble forms used for the speaker's own actions (or those of the speaker's group) in polite situations, such as business, job interviews, and dealing with customers. Typical uses are self-introductions (リンと申します) and phone calls about colleagues or family (父は今出かけております).",
+      "explanation": "Many common verbs have special humble forms used for the speaker's own actions (or those of the speaker's group) in polite situations, such as business, job interviews, and dealing with customers. Typical uses are self-introductions (リンと申[もう]します) and phone calls about colleagues or family (父[ちち]は今[いま]出[で]かけております).",
       "examples": [
         {
           "ja": "はじめまして。リンと申[もう]します。",
@@ -5861,8 +5861,8 @@
           "choices": [
             "おっしゃいます",
             "いらっしゃいます",
-            "言われます",
-            "申します"
+            "言[い]われます",
+            "申[もう]します"
           ],
           "answer": 3,
           "en": "\"Your name?\" \"My name is Yamada.\""
@@ -5884,8 +5884,8 @@
           "prefix": "私[わたし]は一度[いちど]",
           "suffix": "。",
           "parts": [
-            "社長の",
-            "お宅に",
+            "社長[しゃちょう]の",
+            "お宅[たく]に",
             "うかがった",
             "ことがあります"
           ],
@@ -5898,10 +5898,10 @@
       "pattern": "お〜ください",
       "meaning": "please ~ (polite request)",
       "formation": [
-        "お + Verb (ます-stem) + ください: お待ちください, お入りください",
-        "ご + する-noun + ください: ご注意ください, ご利用ください"
+        "お + Verb (ます-stem) + ください: お待[ま]ちください, お入[はい]りください",
+        "ご + する-noun + ください: ご注意[ちゅうい]ください, ご利用[りよう]ください"
       ],
-      "explanation": "お〜ください is the honorific version of 〜てください, used toward customers and superiors and in announcements and signs: 少々お待ちください (please wait a moment). It is more polite than 〜てください. Verbs with special honorific forms use those instead: 召し上がってください, ご覧ください.",
+      "explanation": "お〜ください is the honorific version of 〜てください, used toward customers and superiors and in announcements and signs: 少々[しょうしょう]お待[ま]ちください (please wait a moment). It is more polite than 〜てください. Verbs with special honorific forms use those instead: 召[め]し上[あ]がってください, ご覧[らん]ください.",
       "examples": [
         {
           "ja": "少々[しょうしょう]お待[ま]ちください。",
@@ -5933,10 +5933,10 @@
           "type": "cloze",
           "sentence": "使[つか]い方[かた]が分[わ]からない場合[ばあい]は、係[かかり]の者[もの]に＿＿ください。",
           "choices": [
-            "お聞き",
-            "お聞く",
-            "お聞きに",
-            "ご聞き"
+            "お聞[き]き",
+            "お聞[き]く",
+            "お聞[き]きに",
+            "ご聞[き]き"
           ],
           "answer": 0,
           "en": "If you don't know how to use it, please ask a staff member."
@@ -5946,9 +5946,9 @@
           "prefix": "こちらの",
           "suffix": "。",
           "parts": [
-            "用紙に",
-            "お名前を",
-            "お書き",
+            "用紙[ようし]に",
+            "お名前[なまえ]を",
+            "お書[か]き",
             "ください"
           ],
           "en": "Please write your name on this form."

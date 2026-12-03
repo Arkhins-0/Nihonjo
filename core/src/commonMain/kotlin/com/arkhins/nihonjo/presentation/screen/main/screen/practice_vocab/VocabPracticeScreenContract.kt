@@ -20,6 +20,8 @@ interface VocabPracticeScreenContract {
         fun configure()
 
         fun revealFlashcard()
+        fun hideFlashcard()
+        fun completeLesson()
         fun submitReadingPickerAnswer(answer: String)
         fun next(answer: PracticeAnswer)
         fun finishPractice()

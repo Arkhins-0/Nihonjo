@@ -520,6 +520,7 @@ interface CommonPracticeStrings {
 
     val formattedSrsInterval: (Duration) -> String
     val flashcardRevealButton: String
+    val flashcardHideButton: String
     val againButton: String
     val hardButton: String
     val goodButton: String

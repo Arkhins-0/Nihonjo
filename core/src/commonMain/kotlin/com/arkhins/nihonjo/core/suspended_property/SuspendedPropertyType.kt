@@ -103,8 +103,19 @@ object InstantSuspendedPropertyType : SuspendedPropertyType.Wrapper<Instant, Lon
 }
 
 
+/**
+ * How settings stored as JSON are read. Tolerant on purpose: settings travel between devices
+ * through sync and backups, so an older app must be able to read what a newer one wrote.
+ * Unknown fields are skipped, and an unknown value of a field that has a default (a new enum
+ * entry, say) becomes that default, instead of the whole setting failing to load.
+ */
+val SettingsJson = Json {
+    ignoreUnknownKeys = true
+    coerceInputValues = true
+}
+
 inline fun <reified T> jsonPojoSuspendedPropertyType(): JsonPojoSuspendedPropertyType<T> {
-    val json = Json.Default
+    val json = SettingsJson
     return JsonPojoSuspendedPropertyType(
         serializer = json.serializersModule.serializer<T>(),
         json = json

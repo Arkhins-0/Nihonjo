@@ -91,7 +91,9 @@ fun PracticeAnswerButtonsRow(
     answers: PracticeAnswers,
     enableKeyboardControls: Boolean = true,
     onClick: (PracticeAnswer) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Space, when the row has the keyboard: flashcards hide the answer again with it. */
+    onSpacebar: (() -> Unit)? = null
 ) {
 
     val keyboardControlsModifier = if (enableKeyboardControls) {
@@ -102,6 +104,10 @@ fun PracticeAnswerButtonsRow(
             .focusRequester(focusRequester)
             .onKeyEvent { event ->
                 if (event.type != KeyEventType.KeyUp) return@onKeyEvent false
+                if (event.key == Key.Spacebar && onSpacebar != null) {
+                    onSpacebar()
+                    return@onKeyEvent true
+                }
 
                 val srsCard = when (event.key) {
                     Key.One -> answers.again
@@ -189,13 +195,42 @@ fun ExpandablePracticeAnswerButtonsRow(
 
 }
 
+/**
+ * The bottom of a flashcard. Question: one "Show answer" button. Answer: the four grades
+ * and a small "Hide answer" above them, which puts the card back as it started; only the
+ * grade that is finally picked counts. Space does what the visible button does.
+ */
 @Composable
 fun FlashcardPracticeAnswerButtonsRow(
     answers: PracticeAnswers,
     showAnswer: State<Boolean>,
     onRevealAnswerClick: () -> Unit,
-    onAnswerClick: (PracticeAnswer) -> Unit
+    onAnswerClick: (PracticeAnswer) -> Unit,
+    onHideAnswerClick: (() -> Unit)? = null
 ) {
+
+  Column(
+      modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background),
+      horizontalAlignment = Alignment.CenterHorizontally
+  ) {
+
+    if (onHideAnswerClick != null) {
+        // Always takes its room, so nothing jumps when it appears.
+        val shown = showAnswer.value
+        Text(
+            text = resolveString { commonPractice.flashcardHideButton },
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier
+                .padding(top = 6.dp)
+                .graphicsLayer { alpha = if (shown) 1f else 0f }
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .then(if (shown) Modifier.clickable(onClick = onHideAnswerClick) else Modifier)
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+        )
+    }
 
     Box(
         modifier = Modifier.height(IntrinsicSize.Max)
@@ -227,7 +262,8 @@ fun FlashcardPracticeAnswerButtonsRow(
                 answers = answers,
                 enableKeyboardControls = isVisible,
                 onClick = { if (isVisible) onAnswerClick(it) },
-                modifier = Modifier.graphicsLayer { if (!isVisible) alpha = 0f }
+                modifier = Modifier.graphicsLayer { if (!isVisible) alpha = 0f },
+                onSpacebar = onHideAnswerClick
             )
         }
 
@@ -244,6 +280,61 @@ fun FlashcardPracticeAnswerButtonsRow(
             }
         }
 
+    }
+
+  }
+}
+
+/**
+ * The bottom of a lesson card (a new kanji or word shown with everything visible): one
+ * button, because there is nothing to grade yet. The card returns as a question soon after.
+ */
+@Composable
+fun FlashcardLessonButtonRow(onGotItClick: () -> Unit) {
+    val focusRequester = remember { FocusRequester() }
+    LaunchedEffect(Unit) { focusRequester.requestFocus() }
+    // The button fills the height it is given, so it gets exactly its own: without this
+    // it grew over the whole card.
+    Box(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+        SrsWholeRowButton(
+            text = "Got it",
+            onClick = onGotItClick,
+            modifier = Modifier
+                .focusable()
+                .focusRequester(focusRequester)
+                .onKeyEvent {
+                    if (it.type == KeyEventType.KeyUp && (it.key == Key.Spacebar || it.key == Key.Enter)) {
+                        onGotItClick()
+                        true
+                    } else false
+                }
+        )
+    }
+}
+
+/** The line over a lesson card that says this one is being taught, not asked. */
+@Composable
+fun LessonPrompt(what: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        Text(
+            text = "New $what",
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onPrimary,
+            modifier = Modifier.clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primary)
+                .padding(horizontal = 12.dp, vertical = 4.dp)
+        )
+        Text(
+            text = "Take it in. You'll be asked about it in a moment.",
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 

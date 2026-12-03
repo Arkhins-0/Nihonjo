@@ -29,6 +29,40 @@ class ExamHistoryManager(
         changes.value++
     }
 
+    /** The unfinished test, if one was left open: its questions and, when they belong to it, its answers. */
+    suspend fun inProgress(): InProgressExam? {
+        val saved = runCatching { appPreferences.examInProgress.get() }.getOrNull() ?: return null
+        if (saved.exam.questions.isEmpty()) return null
+        val answers = runCatching { appPreferences.examInProgressAnswers.get() }.getOrNull()
+            ?.takeIf { it.startedAt == saved.startedAt }
+        return InProgressExam(
+            exam = saved.exam,
+            answers = answers?.answers.orEmpty(),
+            flagged = answers?.flagged.orEmpty(),
+            current = answers?.current ?: 0,
+            startedAt = saved.startedAt
+        )
+    }
+
+    /** A new test: its questions are written once here. */
+    suspend fun startInProgress(exam: Exam, startedAt: Long) {
+        appPreferences.examInProgressAnswers.set(null)
+        appPreferences.examInProgress.set(SavedExam(exam, startedAt))
+        changes.value++
+    }
+
+    /** What each tap writes: only the answers, flags and position. */
+    suspend fun saveAnswers(answers: SavedAnswers) {
+        appPreferences.examInProgressAnswers.set(answers)
+    }
+
+    suspend fun clearInProgress() {
+        if (appPreferences.examInProgress.get() == null && appPreferences.examInProgressAnswers.get() == null) return
+        appPreferences.examInProgress.set(null)
+        appPreferences.examInProgressAnswers.set(null)
+        changes.value++
+    }
+
 }
 
 /** How many mistakes went back to review, and how many weren't studied yet so stayed out. */

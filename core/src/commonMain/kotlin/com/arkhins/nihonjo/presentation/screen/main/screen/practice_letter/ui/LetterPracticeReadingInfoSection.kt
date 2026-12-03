@@ -4,13 +4,24 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.Pract
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import com.arkhins.nihonjo.presentation.common.ui.kanji.AnimatedKanji
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.LessonPrompt
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -34,16 +45,23 @@ fun LetterPracticeReadingInfoSection(
     modifier: Modifier
 ) {
 
-    val revealed = rememberUpdatedState(state.revealed.value)
-    val alpha = remember { derivedStateOf { if (revealed.value) 1f else 0f } }
-    val clickable by remember { derivedStateOf { alpha.value == 1f } }
+    // The kanji stays where it is; its meaning and readings fade in under it and out again
+    // on "Hide answer". Keyed by card, so a new card starts covered at once.
+    key(state) {
+    val alpha = animateFloatAsState(if (state.revealed.value) 1f else 0f, tween(220))
+    val clickable = state.revealed.value
 
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
 
-        PracticePrompt(
+        if (state.isLesson) {
+            LessonPrompt(
+                what = if (state.itemData is LetterPracticeItemData.KanaReadingData) "kana" else "kanji",
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
+        } else PracticePrompt(
             text = if (state.revealed.value) "Did you know it?" else "What does it mean, and how is it read?",
             modifier = Modifier.align(Alignment.CenterHorizontally)
         )
@@ -56,6 +74,32 @@ fun LetterPracticeReadingInfoSection(
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.align(Alignment.CenterHorizontally)
         )
+
+        // How it is written, when it is being taught: plays once, and again on a tap.
+        if (state.isLesson && state.itemData.strokes.isNotEmpty()) {
+            Column(
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Box(
+                    modifier = Modifier.size(112.dp)
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                ) {
+                    AnimatedKanji(
+                        strokes = state.itemData.strokes,
+                        modifier = Modifier.fillMaxSize(),
+                        autoPlay = true
+                    )
+                }
+                Text(
+                    text = "Stroke order · tap to replay",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
 
         when (state.itemData) {
 
@@ -81,6 +125,7 @@ fun LetterPracticeReadingInfoSection(
 
         }
 
+    }
     }
 
 }

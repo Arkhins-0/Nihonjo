@@ -20,13 +20,17 @@ import com.arkhins.nihonjo.core.RefreshableData
 import com.arkhins.nihonjo.core.logger.Logger
 import com.arkhins.nihonjo.core.refreshableDataFlow
 import com.arkhins.nihonjo.core.srs.LetterPracticeType
+import com.arkhins.nihonjo.core.course.studyDate
 import com.arkhins.nihonjo.core.srs.LetterSrsManager
+import com.arkhins.nihonjo.core.srs.SrsCardRepository
 import com.arkhins.nihonjo.core.srs.VocabPracticeType
 import com.arkhins.nihonjo.core.time.TimeUtils
 import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryRepository
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
 import com.arkhins.nihonjo.presentation.LifecycleState
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.DayStats
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ForecastDay
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.StreakStats
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.RefreshableStats
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.StatsData
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.TimePeriodStats
@@ -44,7 +48,8 @@ class DefaultSubscribeOnStatsDataUseCase(
     private val letterSrsManager: LetterSrsManager,
     private val reviewHistoryRepository: ReviewHistoryRepository,
     private val timeUtils: TimeUtils,
-    private val appPreferences: PreferencesContract.AppPreferences
+    private val appPreferences: PreferencesContract.AppPreferences,
+    private val srsCardRepository: SrsCardRepository
 ) : SubscribeOnStatsDataUseCase {
 
     override fun invoke(
@@ -80,8 +85,31 @@ class DefaultSubscribeOnStatsDataUseCase(
                 initialTimePeriod = today.year,
                 statsProvider = { getYearStats(it, resetTime) }
             ),
-            totalStats = getTotalStats()
+            totalStats = getTotalStats(),
+            streak = getStreak(today, resetTime),
+            forecast = getForecast(today, resetTime)
         )
+    }
+
+    private suspend fun getStreak(today: LocalDate, resetTime: LocalTime): StreakStats {
+        val streaks = reviewHistoryRepository.getStreaks(resetTime)
+        val yesterday = today.minus(1, DateTimeUnit.DAY)
+        return StreakStats(
+            // Still alive if the last study day was today or yesterday.
+            current = streaks.filter { it.end == today || it.end == yesterday }.maxOfOrNull { it.length } ?: 0,
+            longest = streaks.maxOfOrNull { it.length } ?: 0
+        )
+    }
+
+    /** Every card's next review, by study day; anything already overdue is due today. */
+    private suspend fun getForecast(today: LocalDate, resetTime: LocalTime): List<ForecastDay> {
+        val days = (0 until ForecastDays).map { today.plus(it, DateTimeUnit.DAY) }
+        val counts = srsCardRepository.getAll().values
+            .mapNotNull { it.expectedReview }
+            .map { it.studyDate(resetTime).coerceAtLeast(today) }
+            .groupingBy { it }
+            .eachCount()
+        return days.map { ForecastDay(date = it, due = counts[it] ?: 0) }
     }
 
     private suspend fun getDayStats(
@@ -206,6 +234,7 @@ class DefaultSubscribeOnStatsDataUseCase(
 
     companion object {
         private val SingleReviewDurationLimit = 1.minutes
+        private const val ForecastDays = 7
     }
 
 }

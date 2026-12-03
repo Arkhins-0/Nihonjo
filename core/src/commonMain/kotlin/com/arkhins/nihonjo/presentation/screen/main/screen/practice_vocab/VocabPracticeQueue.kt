@@ -14,6 +14,7 @@ import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryRepository
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.BasePracticeQueue
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeAnswers
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeQueue
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.MutableVocabReviewState
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabPracticeQueueItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabPracticeQueueItemDescriptor
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabPracticeQueueState
@@ -81,13 +82,24 @@ class DefaultVocabPracticeQueue(
 
     override fun getLoadingState(): VocabPracticeQueueState = VocabPracticeQueueState.Loading
 
+    /** New words on flashcards are taught first. The other word practices have no lesson card yet. */
+    override suspend fun teachesFirst(item: VocabPracticeQueueItem): Boolean =
+        item.descriptor is VocabPracticeQueueItemDescriptor.Flashcard
+
     override suspend fun getReviewState(
         item: VocabPracticeQueueItem,
-        answers: PracticeAnswers
+        answers: PracticeAnswers,
+        isLesson: Boolean
     ): VocabPracticeQueueState {
+        val state = item.data.await().toReviewState(coroutineScope)
+        if (isLesson && state is MutableVocabReviewState.Flashcard) {
+            // A lesson is the card with its answer already in view.
+            state.isLesson = true
+            state.showAnswer.value = true
+        }
         return VocabPracticeQueueState.Review(
             progress = getProgress(),
-            state = item.data.await().toReviewState(coroutineScope),
+            state = state,
             answers = answers
         )
     }

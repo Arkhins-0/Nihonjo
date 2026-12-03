@@ -1,61 +1,57 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.ui
 
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.ProvideTextStyle
-import androidx.compose.material3.rememberModalBottomSheetState
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.BottomSheetDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
+import com.arkhins.nihonjo.presentation.common.editorial.LevelNode
+import com.arkhins.nihonjo.presentation.common.editorial.LevelNodeState
+import com.arkhins.nihonjo.presentation.common.editorial.LevelPath
+import com.arkhins.nihonjo.presentation.common.editorial.TileState
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.StudyTarget
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.StudyTargetItem
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.StudyTargetPracticeOptions
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.StudyTargetProgress
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.StudyTargetState
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.SrsAnswerButton
-import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeScreenConfiguration
-import kotlin.math.max
-import kotlin.math.min
 import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.minutes
 
-
+/**
+ * How Nihonjo's course works, in one pull-up sheet to scroll through. Shown once on first
+ * launch, and any time from the You tab. The text lives in TutorialDialogStrings:
+ * page1 the course, page2Top new cards, page2Bottom the answer buttons, page3Top a study
+ * day, page3Bottom more or less, page4Top grammar and reading, page4Bottom the Exam,
+ * page5 keeping going.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TutorialDialog(
@@ -64,7 +60,6 @@ fun TutorialDialog(
 
     val strings = resolveString { tutorialDialog }
 
-    // A pull-up sheet, like Arkhime's: one list to scroll through, drag down or tap outside to close.
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val coroutineScope = rememberCoroutineScope()
     val close: () -> Unit = {
@@ -75,7 +70,9 @@ fun TutorialDialog(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.background,
-        dragHandle = { BottomSheetDefaults.DragHandle() }
+        dragHandle = {
+            BottomSheetDefaults.DragHandle(color = MaterialTheme.colorScheme.primary, width = 32.dp, height = 4.dp)
+        }
     ) {
         Column(
             modifier = Modifier
@@ -86,22 +83,28 @@ fun TutorialDialog(
         ) {
 
             EditorialHeader(
-                title = "How studying works",
+                title = "How Nihonjo works",
                 glyph = "教",
                 eyebrow = strings.title,
                 topPadding = 0.dp
             )
 
-            TutorialSection("How reviews are timed", "間") {
+            TutorialSection("The course", "道") {
                 TutorialPoints(strings.page1)
             }
 
-            TutorialSection("Rate how well you remembered", "評") {
+            TutorialSection("Learning something new", "新") {
                 TutorialPoints(strings.page2Top)
-                Row(
-                    modifier = Modifier.fillMaxWidth().wrapContentWidth()
-                        .clip(RoundedCornerShape(18.dp))
-                ) {
+            }
+
+            TutorialSection("Say how well you remembered", "評") {
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))) {
+                    SrsAnswerButton(
+                        label = resolveString { commonPractice.againButton },
+                        interval = 10.minutes,
+                        onClick = { },
+                        color = MaterialTheme.colorScheme.error
+                    )
                     SrsAnswerButton(
                         label = resolveString { commonPractice.hardButton },
                         interval = 1.days,
@@ -124,35 +127,20 @@ fun TutorialDialog(
                 TutorialPoints(strings.page2Bottom)
             }
 
-            TutorialSection("Every day", "日") {
+            TutorialSection("A study day", "日") {
                 TutorialPoints(strings.page3Top)
-                StudyTargetItem(
-                    studyTargetState = StudyTargetState(
-                        studyTarget = StudyTarget.LetterWriting,
-                        enabled = true,
-                        progress = StudyTargetProgress.WithDecks(
-                            options = StudyTargetPracticeOptions(
-                                newCards = (0L..2L).map {
-                                    LetterPracticeScreenConfiguration.Card(it.toString(), it)
-                                },
-                                dueCards = (0L..18L).map {
-                                    LetterPracticeScreenConfiguration.Card(it.toString(), it)
-                                },
-                                combinedCards = (0L..20L).map {
-                                    LetterPracticeScreenConfiguration.Card(it.toString(), it)
-                                }
-                            ),
-                            totalProgress = 0.8f
-                        )
-                    ),
-                    createDeck = {},
-                    startPractice = {}
-                )
+            }
+            StudyTabSample()
+
+            TutorialSection("More or less", "量") {
                 TutorialPoints(strings.page3Bottom)
             }
 
-            TutorialSection("Decks", "札") {
+            TutorialSection("Grammar and reading", "文") {
                 TutorialPoints(strings.page4Top)
+            }
+
+            TutorialSection("Test yourself", "試") {
                 TutorialPoints(strings.page4Bottom)
             }
 
@@ -186,6 +174,49 @@ private fun TutorialSection(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         content = content
     )
+}
+
+/**
+ * What the Study tab looks like, built from its own parts: the level path with the current
+ * level's progress, the Start button, and today's parts with their new cards and reviews.
+ */
+@Composable
+private fun StudyTabSample() {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin),
+            verticalAlignment = Alignment.Bottom
+        ) {
+            Text(
+                "JLPT N4",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                "120 days to the exam",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        LevelPath(
+            listOf(
+                LevelNode("N5", LevelNodeState.Done, 1f),
+                LevelNode("N4", LevelNodeState.Current, 0.4f),
+                LevelNode("N3", LevelNodeState.Locked, 0f),
+                LevelNode("N2", LevelNodeState.Locked, 0f),
+                LevelNode("N1", LevelNodeState.Locked, 0f)
+            )
+        )
+        EditorialStartButton(title = "Start", detail = "Kanji next · 4 parts left", onClick = { })
+        EditorialRow(glyph = "書", title = "Kanji", detail = "3 new")
+        EditorialRow(glyph = "字", title = "Kanji review", detail = "19 to review")
+        EditorialRow(glyph = "語", title = "Words", detail = "8 new · 25 to review")
+        EditorialRow(glyph = "文", title = "Grammar", detail = "Done for today", state = TileState.Done)
+    }
 }
 
 /** The tutorial text is written as "• " lines; show each as its own point with a rose dot. */

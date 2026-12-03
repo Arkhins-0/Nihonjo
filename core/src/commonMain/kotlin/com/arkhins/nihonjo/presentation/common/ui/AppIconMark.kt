@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 
 // The Nihonjo app icon (site/assets/img/icon.svg, from preview_assets/make_app_icon.py),
-// in its own 1024-unit space: a rose gradient square, three brush strokes and a sparkle.
+// in its own 1024-unit space: a gradient square (rose, or the beta / alpha colour), three brush strokes and a sparkle.
 private val IconStrokes = listOf(
     "M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,20-2.12,29.5-4.25c1.51-0.34,4.62-0.88,6.62-0.5",
     "M49.76,17.62c0.88,1,1.82,3.26,1.38,5.25c-3.75,16.75-6.25,38.13-5.13,53.63c0.41,5.7,1.88,10.88,3.38,13.62",
@@ -45,8 +45,17 @@ private val IconStrokes = listOf(
 )
 private const val SparklePath =
     "M786.00,170.00 Q796.56,225.44 852.00,236.00 Q796.56,246.56 786.00,302.00 Q775.44,246.56 720.00,236.00 Q775.44,225.44 786.00,170.00 Z"
-private val IconGradientStart = Color(0xFFD7263D)
-private val IconGradientEnd = Color(0xFFFF6B5B)
+/** The icon's gradient for each channel, the same as the launcher icons in app/src/main/res/drawable. */
+enum class AppIconChannel(val gradientStart: Color, val gradientEnd: Color) {
+    Stable(Color(0xFFD7263D), Color(0xFFFF6B5B)),
+    Beta(Color(0xFFF25C05), Color(0xFFFFC23D)),
+    Alpha(Color(0xFF2563FF), Color(0xFF3CC8FF))
+}
+
+/** Which build this is (stable, beta or alpha), so the drawn icon matches the launcher icon. */
+@Composable
+expect fun currentAppIconChannel(): AppIconChannel
+
 private val IconInk = Color(0xFFFFF2EF)
 
 // The website's timing: each stroke draws in 0.42 s, one every 0.3 s, then the sparkle.
@@ -74,6 +83,7 @@ fun AppIconMark(
     val time = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
+    val channel = currentAppIconChannel()
 
     fun play() = scope.launch {
         time.snapTo(0f)
@@ -97,7 +107,7 @@ fun AppIconMark(
         scale(unit, unit, pivot = Offset.Zero) {
             drawRoundRect(
                 brush = Brush.linearGradient(
-                    colors = listOf(IconGradientStart, IconGradientEnd),
+                    colors = listOf(channel.gradientStart, channel.gradientEnd),
                     start = Offset(150f, 150f),
                     end = Offset(874f, 874f)
                 ),

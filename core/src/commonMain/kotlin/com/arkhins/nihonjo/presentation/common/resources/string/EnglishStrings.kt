@@ -158,43 +158,51 @@ object EnglishTutorialDialogStrings : TutorialDialogStrings {
     override val title: String = "Tutorial"
 
     override val page1: String = """
-        • The app uses the Spaced Repetition System (SRS) - a highly effective learning method that optimizes the timing of reviews based on how well you remember information
-        • When you do a review the SRS schedules a follow-up review according to your recall ability
-        • If you recall an item easily, the interval between reviews increases. If you struggle, the interval is shortened
+        • Choose the JLPT level you're aiming for and your exam date. Nihonjo plans every day from that: a few new kanji, words and grammar points, and the reviews that are due.
+        • Levels open one at a time, from N5 up. New cards only come from the level you're on.
+        • The Study tab shows today's plan. Tap Start and it takes you through each part in turn.
     """.trimIndent()
 
     override val page2Top: String = """
-        • To estimate your recall ability the app will offer you various rating options after review
+        • New kanji and kana are learned by writing: Learn this kanji shows the strokes, then you write it yourself.
+        • Kanji review and Kana review are flashcards for the ones you've already written, so there's no lesson first.
+        • A new word starts with a lesson card: its reading, meaning and examples. Tap Got it and it's asked from then on.
+        • Each card comes back as a review, spaced further apart each time you remember it.
+        • Prefer flashcards only? Turn off Learn kanji by writing when you set up the course.
     """.trimIndent()
 
     override val page2Bottom: String = """
-        • Choose the option that best matches your ability to recall the item you're reviewing
-        • Grading your own answers allows the app to adjust the learning pace according to individual memory capabilities
+        • Again: you didn't remember. It comes back in a few minutes, the same day.
+        • Hard: you remembered, but it took effort. It comes back a little sooner than usual.
+        • Good: you remembered. The usual gap.
+        • Easy: you knew it at once. A longer gap.
+        • Answer honestly: the schedule only works when the button matches what really happened.
     """.trimIndent()
 
     override val page3Top: String = """
-        • Every day, the status of each reviewed item is updated
-        • The app will let you review several new items and due items that are past their scheduled review time
+        • Each day has new cards and reviews. Reviews keep what you've learned in memory, so do them first when time is short.
+        • A new day starts at 4 AM, so late-night study still counts for that day. You can change the daily reset time on the You tab.
     """.trimIndent()
 
     override val page3Bottom: String = """
-        • You can set a daily limit to control your workload at a comfortable level
+        • Finished early? Study more adds another day's worth and tells you how many extra reviews it brings.
+        • Too much? Choose a later exam date or a lower level on the Study tab to make the pace lighter.
     """.trimIndent()
 
     override val page4Top: String = """
-        • To start using the app create a deck
-        • Decks are used to organize the items you want to master. There are letter and vocab decks in the app
+        • A new grammar point starts with a short lesson, then a few questions: fill in the blank, and put the parts in order.
+        • Reading passages come with questions. Tap Furigana to show readings above the kanji.
     """.trimIndent()
 
     override val page4Bottom: String = """
-        • You can create your own decks from scratch or select from several pre-made ones
+        • The Exam page has a mock exam for each JLPT level: vocabulary, grammar and reading, timed, with a score, a percentage and an estimated pass or fail.
+        • You can also build your own test from what you've studied, and send your mistakes back to your reviews.
     """.trimIndent()
 
     override val page5: String = """
-        • Once any deck is created you can start doing reviews
-        • There are several practice modes available, check them all
-        • Stay consistent - regular practice is key to making steady progress. Don't hesitate to lower your daily limit to avoid burnout
-        • Good luck on your way to mastering Japanese! \(^_^)/
+        • A little every day beats a lot once a week. Even ten minutes keeps reviews from piling up.
+        • A daily reminder can be turned on from the You tab.
+        • Good luck. 頑張って！
     """.trimIndent()
 }
 
@@ -547,6 +555,7 @@ object EnglishCommonPracticeStrings : CommonPracticeStrings {
 
     override val formattedSrsInterval: (Duration) -> String = { formattedSrsDuration(it) }
     override val flashcardRevealButton: String = "Show Answer"
+    override val flashcardHideButton: String = "Hide answer"
     override val againButton: String = "Again"
     override val hardButton: String = "Hard"
     override val goodButton: String = "Good"

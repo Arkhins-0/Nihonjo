@@ -82,13 +82,7 @@ fun ProgressScreen() {
                         }
                     }
                     Box(Modifier.width(HistoryPaneWidth).fillMaxHeight()) {
-                        StatsScreen(
-                            header = {
-                                item(span = StaggeredGridItemSpan.FullLine) {
-                                    EditorialSection("History", "記録", margin = 4.dp)
-                                }
-                            }
-                        )
+                        StatsScreen()
                     }
                 }
             }
@@ -107,9 +101,6 @@ fun ProgressScreen() {
                             item(span = StaggeredGridItemSpan.FullLine) {
                                 LevelBlock(level, isCurrent = level.level == course.currentLevel)
                             }
-                        }
-                        item(span = StaggeredGridItemSpan.FullLine) {
-                            EditorialSection("History", "記録", margin = 4.dp)
                         }
                     }
                 }

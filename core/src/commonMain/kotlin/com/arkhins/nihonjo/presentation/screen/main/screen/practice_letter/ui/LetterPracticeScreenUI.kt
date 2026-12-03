@@ -95,6 +95,7 @@ fun LetterPracticeScreenUI(
     onConfigured: () -> Unit,
     speakKana: (KanaReading) -> Unit,
     onNextClick: (PracticeAnswer) -> Unit,
+    onLessonDoneClick: () -> Unit,
     onWordClick: (JapaneseWord) -> Unit,
     onSummaryItemCLick: (LetterPracticeSummaryItem) -> Unit,
     finishPractice: () -> Unit,
@@ -146,6 +147,7 @@ fun LetterPracticeScreenUI(
             ReviewState(
                 reviewState = it.reviewState,
                 onNextClick = onNextClick,
+                onLessonDoneClick = onLessonDoneClick,
                 speakKana = speakKana,
                 onWordClick = onWordClick
             )
@@ -326,6 +328,7 @@ private fun ConfiguringState(
 private fun ReviewState(
     reviewState: LetterPracticeReviewState,
     onNextClick: (PracticeAnswer) -> Unit,
+    onLessonDoneClick: () -> Unit,
     speakKana: (KanaReading) -> Unit,
     onWordClick: (JapaneseWord) -> Unit
 ) {
@@ -342,6 +345,7 @@ private fun ReviewState(
         is LetterPracticeReviewState.Reading -> LetterPracticeReadingUI(
             reviewState = reviewState,
             onNextClick = onNextClick,
+            onLessonDoneClick = onLessonDoneClick,
             speakKana = speakKana,
             onWordClick = onWordClick
         )

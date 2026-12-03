@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.core.exam
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.ReadingPassage
@@ -16,7 +17,7 @@ enum class ExamSection(val label: String, val japanese: String) {
 @Serializable
 enum class ExamPool(val label: String, val detail: String) {
     Syllabus("JLPT syllabus", "Everything in the level, studied or not"),
-    Studied("What I've studied", "Only kanji, words and grammar you've already started")
+    Studied("What I've studied", "Only kanji, words and grammar you've started, and passages you've read")
 }
 
 /** What to build a test from. A mock exam is a fixed [ExamConfig.mock]; a custom test sets everything. */
@@ -63,6 +64,7 @@ object MockShape {
 }
 
 /** What a question tests, for its instruction line and the review. */
+@Serializable
 enum class QuestionKind(val instruction: String) {
     WordReading("How is the word read?"),
     WordWriting("Which kanji is used for this word?"),
@@ -76,10 +78,18 @@ enum class QuestionKind(val instruction: String) {
 }
 
 /** The item a question is about, so a wrong answer can be sent back to review. */
+@Serializable
 sealed interface ExamSource {
+    @Serializable
     data class Kanji(val character: String) : ExamSource
+
+    @Serializable
     data class Word(val id: Long) : ExamSource
+
+    @Serializable
     data class Grammar(val pointId: String) : ExamSource
+
+    @Serializable
     data object None : ExamSource
 }
 
@@ -88,6 +98,7 @@ sealed interface ExamSource {
  * [parts] (in the right order) with an optional [prefix] and [suffix] around them.
  * Japanese text may hold furigana markup.
  */
+@Serializable
 data class ExamQuestion(
     val id: String,
     val section: ExamSection,
@@ -115,19 +126,62 @@ data class ExamQuestion(
 }
 
 /** A built test, ready to take. */
+@Serializable
 data class Exam(
     val config: ExamConfig,
     val questions: List<ExamQuestion>
 )
 
+/**
+ * A test being taken, saved after every answer so it survives Android closing the app.
+ * [startedAt] is wall-clock time, so a timed test keeps counting while the app is away,
+ * as a real exam would.
+ */
+/** The questions of a test in progress, written once when it starts. Device-only. */
+@Serializable
+data class SavedExam(
+    val exam: Exam,
+    val startedAt: Long
+)
+
+/** The answers, flags and position of a test in progress; [startedAt] ties them to their [SavedExam]. */
+@Serializable
+data class SavedAnswers(
+    val startedAt: Long,
+    val answers: Map<String, List<Int>>,
+    val flagged: Set<String>,
+    val current: Int
+)
+
+data class InProgressExam(
+    val exam: Exam,
+    val answers: Map<String, List<Int>>,
+    val flagged: Set<String>,
+    val current: Int,
+    val startedAt: Long
+) {
+    val answeredCount: Int get() = exam.questions.count { answers[it.id]?.isNotEmpty() == true }
+}
+
 // region Results and history
 
+/**
+ * One part's score. The part is stored by name, not as the enum, so history written by a newer
+ * version with a part this version doesn't know (say Listening) still loads: the unknown part keeps
+ * its name and simply isn't one of [ExamSection]. The JSON key stays "section", so older history
+ * reads unchanged.
+ */
 @Serializable
 data class SectionScore(
-    val section: ExamSection,
+    @SerialName("section") val sectionName: String,
     val correct: Int,
     val total: Int
 ) {
+    constructor(section: ExamSection, correct: Int, total: Int) : this(section.name, correct, total)
+
+    val section: ExamSection? get() = ExamSection.entries.firstOrNull { it.name == sectionName }
+    val label: String get() = section?.label ?: sectionName
+    val japanese: String get() = section?.japanese.orEmpty()
     val percent: Int get() = if (total == 0) 0 else correct * 100 / total
 }
 

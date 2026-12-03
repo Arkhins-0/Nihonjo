@@ -3,9 +3,9 @@
   "passages": [
     {
       "id": "n2-r01",
-      "title": "廊下[ろうか]での雑談",
+      "title": "廊下[ろうか]での雑談[ざつだん]",
       "kind": "short",
-      "text": "在宅勤務が広がって、会議の効率は確かに上がった。議題が決まっていて、終わればすぐに画面を閉じられる。しかし、その一方で失われたものもある。それは廊下[ろうか]や休憩室での何気ない雑談である。一見むだに見えるこうした会話の中で、私たちは同僚の得意分野を知り、困ったときに誰に相談すればよいかを学んできた。効率だけを基準に働き方を考えると、組織を支えている見えにくい部分を見落としてしまうのではないだろうか。",
+      "text": "在宅[ざいたく]勤務[きんむ]が広[ひろ]がって、会議[かいぎ]の効率[こうりつ]は確[たし]かに上[あ]がった。議題[ぎだい]が決[き]まっていて、終[お]わればすぐに画面[がめん]を閉[と]じられる。しかし、その一方[いっぽう]で失[うしな]われたものもある。それは廊下[ろうか]や休憩[きゅうけい]室[しつ]での何[なに]気[げ]ない雑談[ざつだん]である。一見[いっけん]むだに見[み]えるこうした会話[かいわ]の中[なか]で、私[わたし]たちは同僚[どうりょう]の得意[とくい]分野[ぶんや]を知[し]り、困[こま]ったときに誰[だれ]に相談[そうだん]すればよいかを学[まな]んできた。効率[こうりつ]だけを基準[きじゅん]に働[はたら]き方[かた]を考[かんが]えると、組織[そしき]を支[ささ]えている見[み]えにくい部分[ぶぶん]を見落[みお]としてしまうのではないだろうか。",
       "translation": "Since working from home became widespread, meetings have certainly become more efficient. The agenda is fixed, and when the meeting ends you can close the screen right away. On the other hand, something has also been lost: the casual chatting in corridors and break rooms. Through these conversations, which look like a waste of time at first glance, we have learned what our colleagues are good at and whom to consult when we are in trouble. If we think about ways of working using efficiency as the only standard, might we not overlook the hard-to-see parts that actually support an organization?",
       "vocab": [
         {
@@ -48,10 +48,10 @@
         {
           "question": "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
           "choices": [
-            "在宅勤務は会議の効率を下げるので、やめるべきだ。",
-            "雑談には、組織にとって役に立つ面がある。",
-            "雑談の時間を増やせば、会議の効率も上がる。",
-            "同僚の得意分野は、会議の中で知るべきだ。"
+            "在宅[ざいたく]勤務[きんむ]は会議[かいぎ]の効率[こうりつ]を下[さ]げるので、やめるべきだ。",
+            "雑談[ざつだん]には、組織[そしき]にとって役[やく]に立[た]つ面[めん]がある。",
+            "雑談[ざつだん]の時間[じかん]を増[ふ]やせば、会議[かいぎ]の効率[こうりつ]も上[あ]がる。",
+            "同僚[どうりょう]の得意[とくい]分野[ぶんや]は、会議[かいぎ]の中[なか]で知[し]るべきだ。"
           ],
           "answer": 1,
           "explanation": "The author says casual chats, which 'look like a waste at first glance', taught us colleagues' strengths and whom to ask for help, i.e. they support the organization in hard-to-see ways. Choice 1 reverses the text (meetings became MORE efficient). Choice 3 invents a cause-and-effect link. Choice 4 is not stated."
@@ -62,7 +62,7 @@
       "id": "n2-r02",
       "title": "見積書[みつもりしょ]についてのメール",
       "kind": "short",
-      "text": "株式会社みどり商事\n営業部　山本様\n\nいつもお世話になっております。北山工業の田中です。\n\n先日お送りいただいた見積書について、一点確認させてください。数量が「500個」となっておりますが、弊社からお願いしたのは「5,000個」でございます。お手数ですが、数量を訂正のうえ、改めてお送りいただけますでしょうか。なお、納期につきましては、前回ご提示いただいた日程で問題ございません。\n\n来週の社内会議で検討したいと考えておりますので、今週金曜日までにいただけますと幸いです。\nよろしくお願いいたします。",
+      "text": "株式[かぶしき]会社[がいしゃ]みどり商事[しょうじ]\n営業[えいぎょう]部[ぶ]　山本[やまもと]様[さま]\n\nいつもお世話[せわ]になっております。北山[きたやま]工業[こうぎょう]の田中[たなか]です。\n\n先日[せんじつ]お送[おく]りいただいた見積[みつもり]書[しょ]について、一点[いってん]確認[かくにん]させてください。数量[すうりょう]が「500個[ごひゃっこ]」となっておりますが、弊社[へいしゃ]からお願[ねが]いしたのは「5,000個[ごせんこ]」でございます。お手数[てすう]ですが、数量[すうりょう]を訂正[ていせい]のうえ、改[あらた]めてお送[おく]りいただけますでしょうか。なお、納期[のうき]につきましては、前回[ぜんかい]ご提示[ていじ]いただいた日程[にってい]で問題[もんだい]ございません。\n\n来週[らいしゅう]の社内[しゃない]会議[かいぎ]で検討[けんとう]したいと考[かんが]えておりますので、今週[こんしゅう]金曜[きんよう]日[び]までにいただけますと幸[さいわ]いです。\nよろしくお願[ねが]いいたします。",
       "translation": "To: Mr./Ms. Yamamoto, Sales Department, Midori Shoji Co., Ltd.\n\nThank you as always for your support. This is Tanaka from Kitayama Industries.\n\nI would like to check one point in the quotation you sent us the other day. The quantity is listed as '500 units', but what our company requested was '5,000 units'. We are sorry for the trouble, but could you correct the quantity and send the quotation to us again? As for the delivery date, the schedule you proposed last time is fine.\n\nWe would like to discuss it at an internal meeting next week, so we would be grateful if we could receive it by this Friday.\nThank you very much.",
       "vocab": [
         {
@@ -105,10 +105,10 @@
         {
           "question": "このメールで田中[たなか]さんが最[もっと]も伝[つた]えたいことは何[なに]か。",
           "choices": [
-            "納期を前回の日程より早めてほしい。",
-            "来週の社内会議に参加してほしい。",
-            "注文する数量を500個に変更したい。",
-            "数量を直した見積書を金曜日までに送ってほしい。"
+            "納期[のうき]を前回[ぜんかい]の日程[にってい]より早[はや]めてほしい。",
+            "来週[らいしゅう]の社内[しゃない]会議[かいぎ]に参加[さんか]してほしい。",
+            "注文[ちゅうもん]する数量[すうりょう]を500個[ごひゃっこ]に変更[へんこう]したい。",
+            "数量[すうりょう]を直[なお]した見積[みつもり]書[しょ]を金曜[きんよう]日[び]までに送[おく]ってほしい。"
           ],
           "answer": 3,
           "explanation": "Tanaka asks Yamamoto to correct the quantity (500 → 5,000) and resend the quotation, ideally by this Friday. The delivery date is explicitly fine as it is (choice 1 is wrong), the meeting is internal to Tanaka's company (choice 2), and 500 is the mistake, not the request (choice 3)."
@@ -119,7 +119,7 @@
       "id": "n2-r03",
       "title": "地図[ちず]アプリと方向[ほうこう]感覚[かんかく]",
       "kind": "short",
-      "text": "スマートフォンの地図アプリを使うようになってから、道に迷うことはほとんどなくなった。ところが先日、電池が切れた状態で知らない町を歩くことになり、自分が今どちらを向いているのかさえわからないことに気づいた。便利な道具は、私たちが本来持っていた力の代わりを果たしてくれる。それ自体は悪いことではない。ただ、道具に任せていることを自覚していないと、道具がなくなったときに何もできなくなる。大切なのは、使うか使わないかではなく、何を任せているのかを知っておくことだろう。",
+      "text": "スマートフォンの地図[ちず]アプリを使[つか]うようになってから、道[みち]に迷[まよ]うことはほとんどなくなった。ところが先日[せんじつ]、電池[でんち]が切[き]れた状態[じょうたい]で知[し]らない町[まち]を歩[ある]くことになり、自分[じぶん]が今[いま]どちらを向[む]いているのかさえわからないことに気[き]づいた。便利[べんり]な道具[どうぐ]は、私[わたし]たちが本来[ほんらい]持[も]っていた力[ちから]の代[か]わりを果[は]たしてくれる。それ自体[じたい]は悪[わる]いことではない。ただ、道具[どうぐ]に任[まか]せていることを自覚[じかく]していないと、道具[どうぐ]がなくなったときに何[なに]もできなくなる。大切[たいせつ]なのは、使[つか]うか使[つか]わないかではなく、何[なに]を任[まか]せているのかを知[し]っておくことだろう。",
       "translation": "Since I started using a map app on my smartphone, I have almost never gotten lost. The other day, however, I had to walk around an unfamiliar town with a dead battery, and I realized I could not even tell which direction I was facing. Convenient tools take the place of abilities we originally had. That in itself is not a bad thing. But if we are not aware of what we are leaving to our tools, we become helpless when the tools are gone. What matters is probably not whether we use them or not, but knowing what we are entrusting to them.",
       "vocab": [
         {
@@ -157,10 +157,10 @@
         {
           "question": "筆者[ひっしゃ]の考[かんが]えとして最[もっと]も適当[てきとう]なものはどれか。",
           "choices": [
-            "地図アプリは方向感覚を悪くするので、使わないほうがいい。",
-            "電池が切れたときのために、紙の地図を持ち歩くべきだ。",
-            "道具に何を任せているのかを意識して使うことが大切だ。",
-            "便利な道具は人間の力の代わりをするので、悪いものだ。"
+            "地図[ちず]アプリは方向[ほうこう]感覚[かんかく]を悪[わる]くするので、使[つか]わないほうがいい。",
+            "電池[でんち]が切[き]れたときのために、紙[かみ]の地図[ちず]を持[も]ち歩[ある]くべきだ。",
+            "道具[どうぐ]に何[なに]を任[まか]せているのかを意識[いしき]して使[つか]うことが大切[たいせつ]だ。",
+            "便利[べんり]な道具[どうぐ]は人間[にんげん]の力[ちから]の代[か]わりをするので、悪[わる]いものだ。"
           ],
           "answer": 2,
           "explanation": "The last sentence gives the point: what matters is 'not whether we use them or not, but knowing what we are entrusting to them'. Choice 1 contradicts 'not whether we use them'. Choice 2 (paper maps) is never mentioned. Choice 4 contradicts 'that in itself is not a bad thing'."
@@ -171,7 +171,7 @@
       "id": "n2-r04",
       "title": "ほめ言葉[ことば]",
       "kind": "short",
-      "text": "子どもをほめるとき、「頭がいいね」と言うより「よく頑張ったね」と言うほうがよいと言われる。能力をほめられた子どもは、その評価を失うことを恐れて、難しい課題を避けるようになることがあるからだ。一方、努力をほめられた子どもは、失敗しても次の工夫につなげやすい。ただし、結果が出ていないのに何でも「頑張ったね」と言えばよいわけではない。どこをどう工夫したのかを具体的に認めてこそ、ほめ言葉は子どもの次の挑戦を支える力になる。",
+      "text": "子[こ]どもをほめるとき、「頭[あたま]がいいね」と言[い]うより「よく頑張[がんば]ったね」と言[い]うほうがよいと言[い]われる。能力[のうりょく]をほめられた子[こ]どもは、その評価[ひょうか]を失[うしな]うことを恐[おそ]れて、難[むずか]しい課題[かだい]を避[さ]けるようになることがあるからだ。一方[いっぽう]、努力[どりょく]をほめられた子[こ]どもは、失敗[しっぱい]しても次[つぎ]の工夫[くふう]につなげやすい。ただし、結果[けっか]が出[で]ていないのに何[なん]でも「頑張[がんば]ったね」と言[い]えばよいわけではない。どこをどう工夫[くふう]したのかを具体[ぐたい]的[てき]に認[みと]めてこそ、ほめ言葉[ことば]は子[こ]どもの次[つぎ]の挑戦[ちょうせん]を支[ささ]える力[ちから]になる。",
       "translation": "It is said that when you praise a child, it is better to say 'You worked really hard' than 'You're so smart'. This is because children who are praised for their ability sometimes start avoiding difficult tasks, afraid of losing that evaluation. Children praised for their effort, on the other hand, find it easier to turn a failure into new ideas for next time. However, that does not mean you should say 'You worked hard' about everything even when there are no results. Only when you specifically acknowledge where and how the child tried something new does praise become a force that supports the child's next challenge.",
       "vocab": [
         {
@@ -214,10 +214,10 @@
         {
           "question": "筆者[ひっしゃ]によると、ほめ言葉[ことば]が子[こ]どもの次[つぎ]の挑戦[ちょうせん]を支[ささ]えるためには、どうすることが必要[ひつよう]か。",
           "choices": [
-            "能力の高さをはっきり認めること",
-            "結果が出たときだけほめること",
-            "子どもが工夫した点を具体的に認めること",
-            "失敗したときにも「頑張ったね」と言うこと"
+            "能力[のうりょく]の高[たか]さをはっきり認[みと]めること",
+            "結果[けっか]が出[で]たときだけほめること",
+            "子[こ]どもが工夫[くふう]した点[てん]を具体[ぐたい]的[てき]に認[みと]めること",
+            "失敗[しっぱい]したときにも「頑張[がんば]ったね」と言[い]うこと"
           ],
           "answer": 2,
           "explanation": "The final sentence uses 〜てこそ: only by 'specifically acknowledging where and how the child tried' does praise support the next challenge. Choice 4 is the trap: the author warns that simply saying 'You worked hard' about everything is not enough. Choice 1 is what the text says to avoid; choice 2 is not stated."
@@ -228,7 +228,7 @@
       "id": "n2-r05",
       "title": "言葉[ことば]の意味[いみ]の変化[へんか]",
       "kind": "medium",
-      "text": "「やばい」という言葉は、もともと危険や不都合な状況を表すものだった。それが今では、若い世代を中心に「とてもおいしい」「すばらしい」といった、よい意味でも使われている。こうした変化を「言葉の乱れ」として嘆[なげ]く人は少なくない。\n\nしかし、言葉の意味が変わるのは、決して珍しいことではない。ある時代に「誤用」とされた使い方が、やがて辞書に載り、標準的な意味として定着した例はいくらでもある。言葉は、使う人々の必要に応じて形を変えていくものなのである。\n\nとはいえ、何でも受け入れればよいというわけではない。同じ言葉が正反対の意味で使われるようになると、聞き手によって受け取り方が大きく異なる場合がある。若者どうしでは問題なく通じる「やばい」も、年配の取引先に向かって使えば、相手を戸惑わせるかもしれない。\n\n結局のところ、問われているのは言葉そのものの正しさではなく、相手と場面に合った言葉を選べるかどうかである。新しい使い方を否定する必要はないが、それがどこまで通じるのかを考える感覚は、どの世代にとっても欠かせないだろう。",
+      "text": "「やばい」という言葉[ことば]は、もともと危険[きけん]や不[ふ]都合[つごう]な状況[じょうきょう]を表[あらわ]すものだった。それが今[いま]では、若[わか]い世代[せだい]を中心[ちゅうしん]に「とてもおいしい」「すばらしい」といった、よい意味[いみ]でも使[つか]われている。こうした変化[へんか]を「言葉[ことば]の乱[みだ]れ」として嘆[なげ]く人[ひと]は少[すく]なくない。\n\nしかし、言葉[ことば]の意味[いみ]が変[か]わるのは、決[けっ]して珍[めずら]しいことではない。ある時代[じだい]に「誤用[ごよう]」とされた使[つか]い方[かた]が、やがて辞書[じしょ]に載[の]り、標準[ひょうじゅん]的[てき]な意味[いみ]として定着[ていちゃく]した例[れい]はいくらでもある。言葉[ことば]は、使[つか]う人々[ひとびと]の必要[ひつよう]に応[おう]じて形[かたち]を変[か]えていくものなのである。\n\nとはいえ、何[なん]でも受[う]け入[い]れればよいというわけではない。同[おな]じ言葉[ことば]が正[せい]反対[はんたい]の意味[いみ]で使[つか]われるようになると、聞[き]き手[て]によって受[う]け取[と]り方[かた]が大[おお]きく異[こと]なる場合[ばあい]がある。若者[わかもの]どうしでは問題[もんだい]なく通[つう]じる「やばい」も、年配[ねんぱい]の取引[とりひき]先[さき]に向[む]かって使[つか]えば、相手[あいて]を戸惑[とまど]わせるかもしれない。\n\n結局[けっきょく]のところ、問[と]われているのは言葉[ことば]そのものの正[ただ]しさではなく、相手[あいて]と場面[ばめん]に合[あ]った言葉[ことば]を選[えら]べるかどうかである。新[あたら]しい使[つか]い方[かた]を否定[ひてい]する必要[ひつよう]はないが、それがどこまで通[つう]じるのかを考[かんが]える感覚[かんかく]は、どの世代[せだい]にとっても欠[か]かせないだろう。",
       "translation": "The word 'yabai' originally described danger or an awkward situation. Today, however, mainly among younger people, it is also used with a positive meaning, such as 'really delicious' or 'amazing'. Quite a few people lament this kind of change as 'the corruption of the language'.\n\nBut it is by no means unusual for the meaning of a word to change. There are countless examples of usages that were considered 'mistakes' in one era but eventually made it into dictionaries and became established as standard meanings. Language is something that changes its form according to the needs of the people who use it.\n\nThat said, this does not mean we should accept everything. When the same word comes to be used with exactly opposite meanings, how it is understood can differ greatly depending on the listener. A 'yabai' that young people understand among themselves without any problem might confuse an older business client if used with them.\n\nIn the end, what is being questioned is not the correctness of the word itself, but whether we can choose words that suit the listener and the situation. There is no need to reject new usages, but a sense of how far they will be understood is probably essential for every generation.",
       "vocab": [
         {
@@ -276,10 +276,10 @@
         {
           "question": "筆者[ひっしゃ]は、言葉[ことば]の意味[いみ]が変[か]わることについて、どう考[かんが]えているか。",
           "choices": [
-            "言葉の乱れであり、できるだけ防ぐべきだ。",
-            "昔からよくあることで、特別なことではない。",
-            "辞書に載るまでは、新しい意味で使うべきではない。",
-            "若い世代だけに見られる新しい現象だ。"
+            "言葉[ことば]の乱[みだ]れであり、できるだけ防[ふせ]ぐべきだ。",
+            "昔[むかし]からよくあることで、特別[とくべつ]なことではない。",
+            "辞書[じしょ]に載[の]るまでは、新[あたら]しい意味[いみ]で使[つか]うべきではない。",
+            "若[わか]い世代[せだい]だけに見[み]られる新[あたら]しい現象[げんしょう]だ。"
           ],
           "answer": 1,
           "explanation": "Paragraph 2: 'it is by no means unusual for the meaning of a word to change' and there are countless past examples. Choice 1 is the view of the people the author is arguing against. Choices 3 and 4 are not the author's view."
@@ -287,10 +287,10 @@
         {
           "question": "筆者[ひっしゃ]が最[もっと]も言[い]いたいことは何[なに]か。",
           "choices": [
-            "「やばい」をよい意味で使うのはやめるべきだ。",
-            "年配の人も新しい言葉の使い方を学ぶべきだ。",
-            "言葉の正しさは辞書によって決まる。",
-            "相手や場面に合わせて言葉を選ぶことが大切だ。"
+            "「やばい」をよい意味[いみ]で使[つか]うのはやめるべきだ。",
+            "年配[ねんぱい]の人[ひと]も新[あたら]しい言葉[ことば]の使[つか]い方[かた]を学[まな]ぶべきだ。",
+            "言葉[ことば]の正[ただ]しさは辞書[じしょ]によって決[き]まる。",
+            "相手[あいて]や場面[ばめん]に合[あ]わせて言葉[ことば]を選[えら]ぶことが大切[たいせつ]だ。"
           ],
           "answer": 3,
           "explanation": "The conclusion (last paragraph): what matters is 'whether we can choose words that suit the listener and the situation'. The author says there is no need to reject new usages (so not choice 1), and never claims older people must learn them (choice 2) or that dictionaries decide correctness (choice 3)."
@@ -301,7 +301,7 @@
       "id": "n2-r06",
       "title": "働[はたら]いた時間[じかん]と評価[ひょうか]",
       "kind": "medium",
-      "text": "ある会社員から、こんな話を聞いた。彼は仕事を手早く片付けて毎日定時に帰っていたが、上司からは「やる気が見えない」と言われたという。一方、同じ量の仕事に夜遅くまでかかる同僚は「頑張っている」と評価されていた。\n\n長く働くことを熱心さの証拠とみなす考え方は、今も根強く残っている。しかし、本来評価されるべきなのは、どれだけの時間を使ったかではなく、何を成[な]し遂[と]げたかであるはずだ。同じ成果を短い時間で出せる人は、むしろ能力が高いと考えるべきだろう。\n\nもっとも、成果だけで人を評価するのも簡単ではない。仕事の中には、数字に表れにくいものも多いからだ。後輩の相談に乗る、トラブルを未然に防ぐといった働きは、成果として目に見えにくい。そのため、評価する側はつい、目に見えやすい「働いている時間」に頼ってしまうのである。\n\nつまり、長時間労働が評価される背景には、働く人の意識だけでなく、評価する側が仕事の中身を十分に見ていないという問題があるのだ。働き方を変えるには、まず評価する側が、部下一人一人の仕事を具体的に知る努力をする必要がある。",
+      "text": "ある会社[かいしゃ]員[いん]から、こんな話[はなし]を聞[き]いた。彼[かれ]は仕事[しごと]を手早[てばや]く片付[かたづ]けて毎日[まいにち]定時[ていじ]に帰[かえ]っていたが、上司[じょうし]からは「やる気[き]が見[み]えない」と言[い]われたという。一方[いっぽう]、同[おな]じ量[りょう]の仕事[しごと]に夜[よる]遅[おそ]くまでかかる同僚[どうりょう]は「頑張[がんば]っている」と評価[ひょうか]されていた。\n\n長[なが]く働[はたら]くことを熱心[ねっしん]さの証拠[しょうこ]とみなす考[かんが]え方[かた]は、今[いま]も根強[ねづよ]く残[のこ]っている。しかし、本来[ほんらい]評価[ひょうか]されるべきなのは、どれだけの時間[じかん]を使[つか]ったかではなく、何[なに]を成[な]し遂[と]げたかであるはずだ。同[おな]じ成果[せいか]を短[みじか]い時間[じかん]で出[だ]せる人[ひと]は、むしろ能力[のうりょく]が高[たか]いと考[かんが]えるべきだろう。\n\nもっとも、成果[せいか]だけで人[ひと]を評価[ひょうか]するのも簡単[かんたん]ではない。仕事[しごと]の中[なか]には、数字[すうじ]に表[あらわ]れにくいものも多[おお]いからだ。後輩[こうはい]の相談[そうだん]に乗[の]る、トラブルを未然[みぜん]に防[ふせ]ぐといった働[はたら]きは、成果[せいか]として目[め]に見[み]えにくい。そのため、評価[ひょうか]する側[がわ]はつい、目[め]に見[み]えやすい「働[はたら]いている時間[じかん]」に頼[たよ]ってしまうのである。\n\nつまり、長[ちょう]時間[じかん]労働[ろうどう]が評価[ひょうか]される背景[はいけい]には、働[はたら]く人[ひと]の意識[いしき]だけでなく、評価[ひょうか]する側[がわ]が仕事[しごと]の中身[なかみ]を十分[じゅうぶん]に見[み]ていないという問題[もんだい]があるのだ。働[はたら]き方[かた]を変[か]えるには、まず評価[ひょうか]する側[がわ]が、部下[ぶか]一人一人[ひとりひとり]の仕事[しごと]を具体[ぐたい]的[てき]に知[し]る努力[どりょく]をする必要[ひつよう]がある。",
       "translation": "I heard this story from an office worker. He finished his work quickly and went home at the regular time every day, but his boss told him, 'I can't see any motivation in you.' Meanwhile, a colleague who took until late at night to do the same amount of work was praised for 'working hard'.\n\nThe idea that working long hours is proof of dedication is still deeply rooted. But what should really be evaluated is surely not how much time someone spent, but what they accomplished. Someone who can produce the same results in less time should, if anything, be considered more capable.\n\nAdmittedly, evaluating people only by results is not easy either, because much work does not show up easily in numbers. Contributions such as giving advice to junior colleagues or preventing trouble before it happens are hard to see as results. For that reason, evaluators end up relying on 'time spent working', which is easy to see.\n\nIn other words, behind the fact that long working hours are rewarded lies not only the mindset of workers, but also the problem that evaluators are not looking closely enough at the content of the work. To change how people work, evaluators must first make an effort to know concretely what each of their subordinates does.",
       "vocab": [
         {
@@ -349,10 +349,10 @@
         {
           "question": "評価[ひょうか]する側[がわ]が「働[はたら]いている時間[じかん]」に頼[たよ]ってしまうのはなぜか。",
           "choices": [
-            "長く働く人のほうが、多くの成果を出すから",
-            "数字に表れにくい仕事が多く、成果が見えにくいから",
-            "定時に帰る人は、やる気がないことが多いから",
-            "部下が自分の働いた時間を毎日報告するから"
+            "長[なが]く働[はたら]く人[ひと]のほうが、多[おお]くの成果[せいか]を出[だ]すから",
+            "数字[すうじ]に表[あらわ]れにくい仕事[しごと]が多[おお]く、成果[せいか]が見[み]えにくいから",
+            "定時[ていじ]に帰[かえ]る人[ひと]は、やる気[き]がないことが多[おお]いから",
+            "部下[ぶか]が自分[じぶん]の働[はたら]いた時間[じかん]を毎日[まいにち]報告[ほうこく]するから"
           ],
           "answer": 1,
           "explanation": "Paragraph 3: much work 'does not show up easily in numbers', so evaluators rely on time worked, which is easy to see (そのため links the two). Choices 1 and 3 express the attitude the author criticizes; choice 4 is not mentioned."
@@ -360,10 +360,10 @@
         {
           "question": "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
           "choices": [
-            "長時間労働をなくすには、働く人の意識を変えることが最も重要だ。",
-            "成果だけで人を評価するのが最も公平な方法だ。",
-            "評価する側が、部下の仕事の中身を知る努力をするべきだ。",
-            "定時に帰る人は、後輩の相談にもっと乗るべきだ。"
+            "長[ちょう]時間[じかん]労働[ろうどう]をなくすには、働[はたら]く人[ひと]の意識[いしき]を変[か]えることが最[もっと]も重要[じゅうよう]だ。",
+            "成果[せいか]だけで人[ひと]を評価[ひょうか]するのが最[もっと]も公平[こうへい]な方法[ほうほう]だ。",
+            "評価[ひょうか]する側[がわ]が、部下[ぶか]の仕事[しごと]の中身[なかみ]を知[し]る努力[どりょく]をするべきだ。",
+            "定時[ていじ]に帰[かえ]る人[ひと]は、後輩[こうはい]の相談[そうだん]にもっと乗[の]るべきだ。"
           ],
           "answer": 2,
           "explanation": "The last paragraph says the problem lies 'not only in workers' mindset' but in evaluators not seeing the work, and that evaluators must first learn concretely what each subordinate does. Choice 1 is the partial trap (the author says 'not only' the workers' mindset). Choice 2 contradicts paragraph 3 ('not easy either')."
@@ -374,7 +374,7 @@
       "id": "n2-r07",
       "title": "お土産[みやげ]の役割[やくわり]",
       "kind": "medium",
-      "text": "旅行に行くと、職場や近所の人にお土産を買って帰る。日本ではごく当たり前の習慣だが、外国人の友人に話すと驚かれることが多い。旅先で、自分のためではなく他人に配る品物を選ぶのに長い時間を使うのが不思議だというのである。\n\n確かに、お土産選びは楽しいことばかりではない。何人分必要か、個別に包装されているか、日持ちするかなど、考えることが多く、負担に感じる人もいるだろう。それでも、この習慣がなかなかなくならないのはなぜだろうか。\n\n一つには、お土産が「留守の間お世話になりました」という気持ちを伝える役割を果たしているからだと考えられる。休暇を取れば、その間の仕事を誰かが引き受けてくれている。お土産は、そのことへの感謝を、わざわざ言葉にしなくても伝えられる便利な手段なのだ。\n\nまた、お土産は会話のきっかけにもなる。「どこに行ってきたの」「これ、おいしいね」というやりとりから、普段あまり話さない人とも自然に言葉を交わすことができる。小さなお菓子一つが、人と人との関係を少しなめらかにしているのである。",
+      "text": "旅行[りょこう]に行[い]くと、職場[しょくば]や近所[きんじょ]の人[ひと]にお土産[みやげ]を買[か]って帰[かえ]る。日本[にほん]ではごく当[あ]たり前[まえ]の習慣[しゅうかん]だが、外国[がいこく]人[じん]の友人[ゆうじん]に話[はな]すと驚[おどろ]かれることが多[おお]い。旅先[たびさき]で、自分[じぶん]のためではなく他人[たにん]に配[くば]る品物[しなもの]を選[えら]ぶのに長[なが]い時間[じかん]を使[つか]うのが不思議[ふしぎ]だというのである。\n\n確[たし]かに、お土産選[みやげえら]びは楽[たの]しいことばかりではない。何人分[なんにんぶん]必要[ひつよう]か、個別[こべつ]に包装[ほうそう]されているか、日持[ひも]ちするかなど、考[かんが]えることが多[おお]く、負担[ふたん]に感[かん]じる人[ひと]もいるだろう。それでも、この習慣[しゅうかん]がなかなかなくならないのはなぜだろうか。\n\n一[ひと]つには、お土産[みやげ]が「留守[るす]の間[あいだ]お世話[せわ]になりました」という気持[きも]ちを伝[つた]える役割[やくわり]を果[は]たしているからだと考[かんが]えられる。休暇[きゅうか]を取[と]れば、その間[あいだ]の仕事[しごと]を誰[だれ]かが引[ひ]き受[う]けてくれている。お土産[みやげ]は、そのことへの感謝[かんしゃ]を、わざわざ言葉[ことば]にしなくても伝[つた]えられる便利[べんり]な手段[しゅだん]なのだ。\n\nまた、お土産[みやげ]は会話[かいわ]のきっかけにもなる。「どこに行[い]ってきたの」「これ、おいしいね」というやりとりから、普段[ふだん]あまり話[はな]さない人[ひと]とも自然[しぜん]に言葉[ことば]を交[か]わすことができる。小[ちい]さなお菓子[かし]一[ひと]つが、人[ひと]と人[ひと]との関係[かんけい]を少[すこ]しなめらかにしているのである。",
       "translation": "When people go on a trip, they buy souvenirs to bring back for people at work and in the neighbourhood. In Japan this is a completely ordinary custom, but foreign friends are often surprised when I tell them about it. They find it strange that, while travelling, people spend a long time choosing items to hand out to others rather than for themselves.\n\nCertainly, choosing souvenirs is not all fun. You have to think about many things, such as how many people you need them for, whether they are individually wrapped and whether they will keep, so some people probably find it a burden. Even so, why does this custom not disappear?\n\nOne reason may be that souvenirs serve to convey the feeling of 'thank you for looking after things while I was away'. When you take a holiday, someone takes over your work during that time. Souvenirs are a convenient way to express gratitude for that without having to put it into words.\n\nSouvenirs also become a trigger for conversation. Exchanges like 'Where did you go?' and 'This is delicious' let you talk naturally even with people you don't usually speak to much. A single small sweet makes relationships between people a little smoother.",
       "vocab": [
         {
@@ -422,10 +422,10 @@
         {
           "question": "外国人[がいこくじん]の友人[ゆうじん]が不思議[ふしぎ]に思[おも]うのは、どんなことか。",
           "choices": [
-            "旅行先で、他人に配る品物を選ぶのに長い時間を使うこと",
-            "旅行から帰ると、職場の人に旅行の話をすること",
-            "日本のお土産が、一つずつ包装されていること",
-            "旅行中に、自分のための買い物をまったくしないこと"
+            "旅行[りょこう]先[さき]で、他人[たにん]に配[くば]る品物[しなもの]を選[えら]ぶのに長[なが]い時間[じかん]を使[つか]うこと",
+            "旅行[りょこう]から帰[かえ]ると、職場[しょくば]の人[ひと]に旅行[りょこう]の話[はなし]をすること",
+            "日本[にほん]のお土産[みやげ]が、一[ひと]つずつ包装[ほうそう]されていること",
+            "旅行[りょこう]中[ちゅう]に、自分[じぶん]のための買[か]い物[もの]をまったくしないこと"
           ],
           "answer": 0,
           "explanation": "Paragraph 1 ends: they find it strange to spend a long time while travelling choosing items to give to others rather than for oneself. Individual wrapping (choice 3) is one of the things the traveller worries about, not what friends find strange. Choice 4 overstates the text."
@@ -433,10 +433,10 @@
         {
           "question": "筆者[ひっしゃ]によると、お土産[みやげ]にはどんな役割[やくわり]があるか。",
           "choices": [
-            "旅行先の地域の経済を支える役割",
-            "休暇を取りやすい雰囲気を職場に作る役割",
-            "感謝の気持ちを伝えたり、会話のきっかけを作ったりする役割",
-            "自分が旅行したことを周りの人に知らせる役割"
+            "旅行[りょこう]先[さき]の地域[ちいき]の経済[けいざい]を支[ささ]える役割[やくわり]",
+            "休暇[きゅうか]を取[と]りやすい雰囲気[ふんいき]を職場[しょくば]に作[つく]る役割[やくわり]",
+            "感謝[かんしゃ]の気持[きも]ちを伝[つた]えたり、会話[かいわ]のきっかけを作[つく]ったりする役割[やくわり]",
+            "自分[じぶん]が旅行[りょこう]したことを周[まわ]りの人[ひと]に知[し]らせる役割[やくわり]"
           ],
           "answer": 2,
           "explanation": "Paragraphs 3 and 4 give two roles: conveying thanks to those who covered for you, and starting conversations. Choices 1, 2 and 4 are not mentioned (choice 2 reverses the order: colleagues covering work is the reason for thanks, not a result of the gift)."
@@ -447,7 +447,7 @@
       "id": "n2-r08",
       "title": "「〜する人[ひと]は〜である」",
       "kind": "medium",
-      "text": "「朝食を食べる子どもは成績がよい」という調査結果を目にすることがある。これを見て、「朝食を食べさせれば成績が上がる」と考える人は多いだろう。しかし、この結論には注意が必要だ。\n\n二つの事柄が同時に見られるからといって、一方がもう一方の原因であるとは限らない。毎朝きちんと朝食をとる家庭は、生活のリズムが規則正しく、子どもの勉強にも目が行き届いている可能性がある。そうだとすれば、成績に影響しているのは朝食そのものではなく、家庭の生活習慣全体だということになる。\n\nもちろん、朝食に意味がないと言いたいわけではない。問題は、調査の結果をそのまま原因と結果の関係として受け取ってしまうことにある。ニュースや広告では「〜する人は〜である」という表現がよく使われるが、その多くは、二つの事柄が一緒に見られたという事実を示しているにすぎない。\n\n情報があふれる時代だからこそ、数字や調査結果を見たときには、「本当にそれが原因なのか」「ほかに理由は考えられないか」と一度立ち止まって考える習慣を持ちたいものである。",
+      "text": "「朝食[ちょうしょく]を食[た]べる子[こ]どもは成績[せいせき]がよい」という調査[ちょうさ]結果[けっか]を目[め]にすることがある。これを見[み]て、「朝食[ちょうしょく]を食[た]べさせれば成績[せいせき]が上[あ]がる」と考[かんが]える人[ひと]は多[おお]いだろう。しかし、この結論[けつろん]には注意[ちゅうい]が必要[ひつよう]だ。\n\n二[ふた]つの事柄[ことがら]が同時[どうじ]に見[み]られるからといって、一方[いっぽう]がもう一方[いっぽう]の原因[げんいん]であるとは限[かぎ]らない。毎朝[まいあさ]きちんと朝食[ちょうしょく]をとる家庭[かてい]は、生活[せいかつ]のリズムが規則[きそく]正[ただ]しく、子[こ]どもの勉強[べんきょう]にも目[め]が行[い]き届[とど]いている可能[かのう]性[せい]がある。そうだとすれば、成績[せいせき]に影響[えいきょう]しているのは朝食[ちょうしょく]そのものではなく、家庭[かてい]の生活[せいかつ]習慣[しゅうかん]全体[ぜんたい]だということになる。\n\nもちろん、朝食[ちょうしょく]に意味[いみ]がないと言[い]いたいわけではない。問題[もんだい]は、調査[ちょうさ]の結果[けっか]をそのまま原因[げんいん]と結果[けっか]の関係[かんけい]として受[う]け取[と]ってしまうことにある。ニュースや広告[こうこく]では「〜する人[ひと]は〜である」という表現[ひょうげん]がよく使[つか]われるが、その多[おお]くは、二[ふた]つの事柄[ことがら]が一緒[いっしょ]に見[み]られたという事実[じじつ]を示[しめ]しているにすぎない。\n\n情報[じょうほう]があふれる時代[じだい]だからこそ、数字[すうじ]や調査[ちょうさ]結果[けっか]を見[み]たときには、「本当[ほんとう]にそれが原因[げんいん]なのか」「ほかに理由[りゆう]は考[かんが]えられないか」と一度[いちど]立[た]ち止[ど]まって考[かんが]える習慣[しゅうかん]を持[も]ちたいものである。",
       "translation": "We sometimes see survey results saying that 'children who eat breakfast get good grades'. Many people who see this probably think, 'If I make my child eat breakfast, their grades will go up.' But we need to be careful with this conclusion.\n\nJust because two things are seen together does not necessarily mean that one causes the other. Families whose children eat breakfast properly every morning may have regular daily routines and may pay close attention to their children's studies as well. If so, what affects grades is not breakfast itself but the family's lifestyle habits as a whole.\n\nOf course, I am not saying breakfast is meaningless. The problem is taking survey results directly as a relationship of cause and effect. News and advertisements often use the expression 'people who do X are Y', but most of these merely show the fact that two things were observed together.\n\nPrecisely because we live in an age overflowing with information, when we see numbers or survey results, we should make a habit of stopping once to think: 'Is that really the cause?' 'Couldn't there be another reason?'",
       "vocab": [
         {
@@ -495,10 +495,10 @@
         {
           "question": "筆者[ひっしゃ]は「朝食[ちょうしょく]を食[た]べる子[こ]どもは成績[せいせき]がよい」という調査[ちょうさ]結果[けっか]について、どう述[の]べているか。",
           "choices": [
-            "朝食が成績を上げる原因であることを示している。",
-            "家庭の生活習慣全体が成績に影響している可能性もある。",
-            "調査の方法が間違っているので、信用できない。",
-            "朝食は成績とはまったく関係がない。"
+            "朝食[ちょうしょく]が成績[せいせき]を上[あ]げる原因[げんいん]であることを示[しめ]している。",
+            "家庭[かてい]の生活[せいかつ]習慣[しゅうかん]全体[ぜんたい]が成績[せいせき]に影響[えいきょう]している可能[かのう]性[せい]もある。",
+            "調査[ちょうさ]の方法[ほうほう]が間違[まちが]っているので、信用[しんよう]できない。",
+            "朝食[ちょうしょく]は成績[せいせき]とはまったく関係[かんけい]がない。"
           ],
           "answer": 1,
           "explanation": "Paragraph 2 suggests what affects grades may be 'the family's lifestyle habits as a whole' rather than breakfast. Choice 1 is exactly the hasty conclusion the author warns against. The author never says the survey method is wrong (3), and explicitly says 'I'm not saying breakfast is meaningless' (4)."
@@ -506,10 +506,10 @@
         {
           "question": "筆者[ひっしゃ]が最[もっと]も言[い]いたいことは何[なに]か。",
           "choices": [
-            "子どもには毎朝必ず朝食を食べさせるべきだ。",
-            "ニュースや広告の調査結果は信じないほうがいい。",
-            "家庭の生活習慣を整えれば、成績は必ず上がる。",
-            "調査結果を見たら、すぐに原因と結果だと決めつけずに考えるべきだ。"
+            "子[こ]どもには毎朝[まいあさ]必[かなら]ず朝食[ちょうしょく]を食[た]べさせるべきだ。",
+            "ニュースや広告[こうこく]の調査[ちょうさ]結果[けっか]は信[しん]じないほうがいい。",
+            "家庭[かてい]の生活[せいかつ]習慣[しゅうかん]を整[ととの]えれば、成績[せいせき]は必[かなら]ず上[あ]がる。",
+            "調査[ちょうさ]結果[けっか]を見[み]たら、すぐに原因[げんいん]と結果[けっか]だと決[き]めつけずに考[かんが]えるべきだ。"
           ],
           "answer": 3,
           "explanation": "The final paragraph is the conclusion: stop and ask whether something is really the cause. Choice 2 goes too far; the author does not say to distrust results, only not to read them as cause and effect. Choice 3 makes the same causal leap the author criticizes."
@@ -520,7 +520,7 @@
       "id": "n2-r09",
       "title": "機械[きかい]翻訳[ほんやく]の時代[じだい]に外国語[がいこくご]を学[まな]ぶ意味[いみ]",
       "kind": "long",
-      "text": "機械翻訳の精度が上がり、外国語で書かれたウェブサイトも、ボタン一つでほぼ不自由なく読めるようになった。旅行先で看板を撮影すれば、その場で日本語に変換してくれるアプリもある。こうした状況の中で、「これからの時代、苦労して外国語を学ぶ必要はあるのか」という疑問を耳にすることが増えた。\n\n確かに、情報を得るという目的だけを考えれば、外国語学習の必要性は以前より小さくなったと言えるかもしれない。必要な情報が何語で書かれていても、ある程度の内容は機械が教えてくれる。仕事で使う簡単なメールなら、翻訳ソフトの助けを借りて書くことも十分に可能だ。\n\nしかし、私は外国語を学ぶ意味がなくなったとは思わない。言葉を学ぶことは、単にある言語を別の言語に置き換える技術を身につけることではないからだ。\n\n例えば、日本語の「よろしくお願いします」にぴったり当たる表現は、多くの言語には存在しない。翻訳ソフトは、場面に応じてそれらしい訳を出してはくれるだろう。しかし、なぜその表現に当てはまる言葉がないのか、その言語を話す人々は同じ場面でどんな言葉を使い、どんな気持ちを込めるのか。そうしたことに気づけるのは、自分でその言語と格闘[かくとう]した人だけである。外国語を学ぶ過程で、私たちは、自分が当たり前だと思っていた考え方が、実は一つの見方にすぎないことを知るのだ。\n\nまた、機械を通した会話には、どうしても限界がある。翻訳された言葉は、意味としては正しくても、話し手の声の調子や冗談の面白さまでは伝えきれない。相手の言葉を直接理解し、たどたどしくても自分の言葉で返そうとする姿勢は、それ自体が相手への敬意として受け取られる。人と人との信頼関係は、正確な情報のやりとりだけで生まれるものではないのである。\n\nもちろん、機械翻訳を使うことを否定するつもりはない。限られた時間の中で多くの情報を処理するには、便利な道具を積極的に使えばよい。大切なのは、翻訳を道具として使いこなしながらも、外国語を学ぶことでしか得られないものがあると忘れないことだろう。外国語学習の目的は、「情報を得るため」から「他者と自分を知るため」へと、その重心を移しつつあるのかもしれない。",
+      "text": "機械[きかい]翻訳[ほんやく]の精度[せいど]が上[あ]がり、外国[がいこく]語[ご]で書[か]かれたウェブサイトも、ボタン一[ひと]つでほぼ不[ふ]自由[じゆう]なく読[よ]めるようになった。旅行[りょこう]先[さき]で看板[かんばん]を撮影[さつえい]すれば、その場[ば]で日本[にほん]語[ご]に変換[へんかん]してくれるアプリもある。こうした状況[じょうきょう]の中[なか]で、「これからの時代[じだい]、苦労[くろう]して外国[がいこく]語[ご]を学[まな]ぶ必要[ひつよう]はあるのか」という疑問[ぎもん]を耳[みみ]にすることが増[ふ]えた。\n\n確[たし]かに、情報[じょうほう]を得[え]るという目的[もくてき]だけを考[かんが]えれば、外国[がいこく]語[ご]学習[がくしゅう]の必要[ひつよう]性[せい]は以前[いぜん]より小[ちい]さくなったと言[い]えるかもしれない。必要[ひつよう]な情報[じょうほう]が何語[なにご]で書[か]かれていても、ある程度[ていど]の内容[ないよう]は機械[きかい]が教[おし]えてくれる。仕事[しごと]で使[つか]う簡単[かんたん]なメールなら、翻訳[ほんやく]ソフトの助[たす]けを借[か]りて書[か]くことも十分[じゅうぶん]に可能[かのう]だ。\n\nしかし、私[わたし]は外国[がいこく]語[ご]を学[まな]ぶ意味[いみ]がなくなったとは思[おも]わない。言葉[ことば]を学[まな]ぶことは、単[たん]にある言語[げんご]を別[べつ]の言語[げんご]に置[お]き換[か]える技術[ぎじゅつ]を身[み]につけることではないからだ。\n\n例[たと]えば、日本[にほん]語[ご]の「よろしくお願[ねが]いします」にぴったり当[あ]たる表現[ひょうげん]は、多[おお]くの言語[げんご]には存在[そんざい]しない。翻訳[ほんやく]ソフトは、場面[ばめん]に応[おう]じてそれらしい訳[わけ]を出[だ]してはくれるだろう。しかし、なぜその表現[ひょうげん]に当[あ]てはまる言葉[ことば]がないのか、その言語[げんご]を話[はな]す人々[ひとびと]は同[おな]じ場面[ばめん]でどんな言葉[ことば]を使[つか]い、どんな気持[きも]ちを込[こ]めるのか。そうしたことに気[き]づけるのは、自分[じぶん]でその言語[げんご]と格闘[かくとう]した人[ひと]だけである。外国[がいこく]語[ご]を学[まな]ぶ過程[かてい]で、私[わたし]たちは、自分[じぶん]が当[あ]たり前[まえ]だと思[おも]っていた考[かんが]え方[かた]が、実[じつ]は一[ひと]つの見[み]方[かた]にすぎないことを知[し]るのだ。\n\nまた、機械[きかい]を通[とお]した会話[かいわ]には、どうしても限界[げんかい]がある。翻訳[ほんやく]された言葉[ことば]は、意味[いみ]としては正[ただ]しくても、話[はな]し手[て]の声[こえ]の調子[ちょうし]や冗談[じょうだん]の面白[おもしろ]さまでは伝[つた]えきれない。相手[あいて]の言葉[ことば]を直接[ちょくせつ]理解[りかい]し、たどたどしくても自分[じぶん]の言葉[ことば]で返[かえ]そうとする姿勢[しせい]は、それ自体[じたい]が相手[あいて]への敬意[けいい]として受[う]け取[と]られる。人[ひと]と人[ひと]との信頼[しんらい]関係[かんけい]は、正確[せいかく]な情報[じょうほう]のやりとりだけで生[う]まれるものではないのである。\n\nもちろん、機械[きかい]翻訳[ほんやく]を使[つか]うことを否定[ひてい]するつもりはない。限[かぎ]られた時間[じかん]の中[なか]で多[おお]くの情報[じょうほう]を処理[しょり]するには、便利[べんり]な道具[どうぐ]を積極[せっきょく]的[てき]に使[つか]えばよい。大切[たいせつ]なのは、翻訳[ほんやく]を道具[どうぐ]として使[つか]いこなしながらも、外国[がいこく]語[ご]を学[まな]ぶことでしか得[え]られないものがあると忘[わす]れないことだろう。外国[がいこく]語[ご]学習[がくしゅう]の目的[もくてき]は、「情報[じょうほう]を得[え]るため」から「他者[たしゃ]と自分[じぶん]を知[し]るため」へと、その重心[じゅうしん]を移[うつ]しつつあるのかもしれない。",
       "translation": "Machine translation has become more accurate, and websites written in foreign languages can now be read almost without difficulty at the press of a button. There are even apps that convert a sign into Japanese on the spot when you photograph it while travelling. In this situation, I hear more and more people asking, 'In the coming era, is there any need to struggle to learn a foreign language?'\n\nCertainly, if we consider only the purpose of obtaining information, it may be fair to say that the need to study foreign languages has become smaller than before. Whatever language the information we need is written in, a machine will tell us its content to a certain degree. Simple emails for work can also quite easily be written with the help of translation software.\n\nHowever, I do not think learning a foreign language has lost its meaning. This is because learning a language is not simply acquiring the skill of replacing one language with another.\n\nFor example, many languages have no expression that corresponds exactly to the Japanese 'yoroshiku onegai shimasu'. Translation software will probably give a plausible translation suited to the situation. But why is there no word that fits that expression? What words do speakers of that language use in the same situation, and what feelings do they put into them? Only people who have wrestled with that language themselves can notice such things. In the process of learning a foreign language, we discover that the way of thinking we took for granted is in fact just one point of view.\n\nMoreover, conversation through a machine inevitably has its limits. Even if translated words are correct in meaning, they cannot fully convey the speaker's tone of voice or how funny a joke is. The attitude of understanding the other person's words directly and trying to reply in your own words, however haltingly, is itself received as a sign of respect. Trust between people is not created only by exchanging accurate information.\n\nOf course, I have no intention of rejecting machine translation. To process a lot of information in limited time, we should actively use convenient tools. What matters is probably to make full use of translation as a tool while not forgetting that there are things that can be gained only by learning a foreign language. The purpose of foreign language study may be shifting its centre of gravity from 'obtaining information' to 'knowing others and ourselves'.",
       "vocab": [
         {
@@ -568,10 +568,10 @@
         {
           "question": "「外国語[がいこくご]学習[がくしゅう]の必要性[ひつようせい]は以前[いぜん]より小[ちい]さくなったと言[い]えるかもしれない」とあるが、なぜか。",
           "choices": [
-            "外国語を話す人と直接会う機会が減ったから",
-            "機械翻訳によって、何語で書かれた情報でもある程度わかるようになったから",
-            "仕事で外国語のメールを書く必要がなくなったから",
-            "外国語を学ぶのに、以前より時間がかかるようになったから"
+            "外国[がいこく]語[ご]を話[はな]す人[ひと]と直接[ちょくせつ]会[あ]う機会[きかい]が減[へ]ったから",
+            "機械[きかい]翻訳[ほんやく]によって、何語[なにご]で書[か]かれた情報[じょうほう]でもある程度[ていど]わかるようになったから",
+            "仕事[しごと]で外国[がいこく]語[ご]のメールを書[か]く必要[ひつよう]がなくなったから",
+            "外国[がいこく]語[ご]を学[まな]ぶのに、以前[いぜん]より時間[じかん]がかかるようになったから"
           ],
           "answer": 1,
           "explanation": "The same paragraph explains: whatever language information is written in, machines tell us its content to a certain degree. Choice 3 distorts the text: emails can be written WITH the help of software, not that they are no longer needed."
@@ -579,10 +579,10 @@
         {
           "question": "筆者[ひっしゃ]によると、自分[じぶん]でその言語[げんご]と格闘[かくとう]した人[ひと]だけが気[き]づけることは何[なに]か。",
           "choices": [
-            "翻訳ソフトの訳がいつも間違っていること",
-            "自分が当たり前だと思っていた考え方が、一つの見方にすぎないこと",
-            "「よろしくお願いします」は外国語に訳さないほうがいいこと",
-            "外国語では、日本語より気持ちを込めにくいこと"
+            "翻訳[ほんやく]ソフトの訳[わけ]がいつも間違[まちが]っていること",
+            "自分[じぶん]が当[あ]たり前[まえ]だと思[おも]っていた考[かんが]え方[かた]が、一[ひと]つの見[み]方[かた]にすぎないこと",
+            "「よろしくお願[ねが]いします」は外国[がいこく]語[ご]に訳[やく]さないほうがいいこと",
+            "外国[がいこく]語[ご]では、日本[にほん]語[ご]より気持[きも]ちを込[こ]めにくいこと"
           ],
           "answer": 1,
           "explanation": "Paragraph 4 ends: through learning a language 'we discover that the way of thinking we took for granted is just one point of view'. The text says software gives 'plausible' translations, so choice 1 is wrong; choices 3 and 4 are not stated."
@@ -590,10 +590,10 @@
         {
           "question": "機械[きかい]を通[とお]した会話[かいわ]について、筆者[ひっしゃ]はどう述[の]べているか。",
           "choices": [
-            "意味が正しく伝わらないので、使うべきではない。",
-            "正確な情報をやりとりできるので、信頼関係が生まれやすい。",
-            "相手への敬意を示すために、必ず使ったほうがいい。",
-            "声の調子や冗談の面白さなど、伝えきれないものがある。"
+            "意味[いみ]が正[ただ]しく伝[つた]わらないので、使[つか]うべきではない。",
+            "正確[せいかく]な情報[じょうほう]をやりとりできるので、信頼[しんらい]関係[かんけい]が生[う]まれやすい。",
+            "相手[あいて]への敬意[けいい]を示[しめ]すために、必[かなら]ず使[つか]ったほうがいい。",
+            "声[こえ]の調子[ちょうし]や冗談[じょうだん]の面白[おもしろ]さなど、伝[つた]えきれないものがある。"
           ],
           "answer": 3,
           "explanation": "Paragraph 5: even if the meaning is correct, it 'cannot fully convey the speaker's tone of voice or how funny a joke is'. Choice 1 reverses 'correct in meaning'; choice 2 contradicts 'trust is not created only by exchanging accurate information'."
@@ -601,10 +601,10 @@
         {
           "question": "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
           "choices": [
-            "機械翻訳が発達したので、外国語学習はもう必要ない。",
-            "機械翻訳は不正確なので、できるだけ使わないほうがいい。",
-            "機械翻訳を使いながらも、外国語を学ぶ意味を忘れるべきではない。",
-            "外国語学習の一番の目的は、正確な情報を得ることだ。"
+            "機械[きかい]翻訳[ほんやく]が発達[はったつ]したので、外国[がいこく]語[ご]学習[がくしゅう]はもう必要[ひつよう]ない。",
+            "機械[きかい]翻訳[ほんやく]は不[ふ]正確[せいかく]なので、できるだけ使[つか]わないほうがいい。",
+            "機械[きかい]翻訳[ほんやく]を使[つか]いながらも、外国[がいこく]語[ご]を学[まな]ぶ意味[いみ]を忘[わす]れるべきではない。",
+            "外国[がいこく]語[ご]学習[がくしゅう]の一番[いちばん]の目的[もくてき]は、正確[せいかく]な情報[じょうほう]を得[え]ることだ。"
           ],
           "answer": 2,
           "explanation": "The final paragraph: use translation actively as a tool, 'while not forgetting that there are things gained only by learning a foreign language'. Choice 1 is the view the author argues against; choice 2 contradicts 'I have no intention of rejecting machine translation'; choice 4 is the old purpose the author says is shifting."
@@ -615,7 +615,7 @@
       "id": "n2-r10",
       "title": "駅前[えきまえ]の書店[しょてん]",
       "kind": "long",
-      "text": "駅前にあった小さな書店が、先月閉店した。子どものころから通っていた店だったので、シャッターに貼られた閉店のお知らせを見たときは、思っていた以上に寂しかった。いつもレジに座っていた店主の顔は、今でもはっきりと思い出せる。\n\n書店の数は、全国的に減り続けているという。理由はいくつも挙げられる。インターネットで本を注文すれば翌日には届くし、電子書籍なら店に行く必要さえない。人口が減っている地域では、そもそも店を続けるだけの客が集まらない。正直に言えば、私自身も最近はほとんどの本をネットで買っていた。閉店を寂しく思う資格が自分にあるのかと考えると、少し後ろめたい気持ちになる。\n\nそれでも、町から書店がなくなることには、単に本を買う場所が一つ減る以上の意味があるように思う。\n\nネットで本を買うとき、私たちはたいてい、読みたい本の名前や分野を入力して検索する。おすすめの本も表示されるが、それは過去に買った本をもとに選ばれたものだ。つまり、ネットの書店は、私たちがすでに関心を持っているものを、より効率よく届けてくれる仕組みなのである。\n\n一方、町の書店では、目的の本を探しているうちに、まったく関心のなかった分野の棚の前で足を止めることがある。表紙に引かれて手に取った本が、その後の考え方を大きく変えることもある。私が今の仕事に就いたのも、高校生のときにあの駅前の書店で何気なく開いた一冊がきっかけだった。こうした偶然の出会いは、検索からはなかなか生まれない。検索するためには、まず自分が何を探しているのかを知っていなければならないからだ。\n\nもちろん、書店を守るためにネットで本を買うのをやめよう、と言いたいのではない。便利な仕組みを使うのは当然のことだ。ただ、必要なものだけを効率よく手に入れる生活は、裏を返せば、自分の関心の外にあるものに出会う機会を少しずつ失っていく生活でもある。そのことに自覚的であるかどうかで、私たちの世界の広がり方は変わってくるのではないだろうか。\n\n書店に限らず、図書館や美術館、あるいは知らない町の散歩でもよい。目的を持たずに歩き回れる場所を、自分の生活の中に意識して残しておくこと。それが、検索の時代に私たちが心がけるべきことなのかもしれない。",
+      "text": "駅前[えきまえ]にあった小[ちい]さな書店[しょてん]が、先月[せんげつ]閉店[へいてん]した。子[こ]どものころから通[かよ]っていた店[みせ]だったので、シャッターに貼[は]られた閉店[へいてん]のお知[し]らせを見[み]たときは、思[おも]っていた以上[いじょう]に寂[さび]しかった。いつもレジに座[すわ]っていた店主[てんしゅ]の顔[かお]は、今[いま]でもはっきりと思[おも]い出[だ]せる。\n\n書店[しょてん]の数[かず]は、全国[ぜんこく]的[てき]に減[へ]り続[つづ]けているという。理由[りゆう]はいくつも挙[あ]げられる。インターネットで本[ほん]を注文[ちゅうもん]すれば翌日[よくじつ]には届[とど]くし、電子[でんし]書籍[しょせき]なら店[みせ]に行[い]く必要[ひつよう]さえない。人口[じんこう]が減[へ]っている地域[ちいき]では、そもそも店[みせ]を続[つづ]けるだけの客[きゃく]が集[あつ]まらない。正直[しょうじき]に言[い]えば、私[わたし]自身[じしん]も最近[さいきん]はほとんどの本[ほん]をネットで買[か]っていた。閉店[へいてん]を寂[さび]しく思[おも]う資格[しかく]が自分[じぶん]にあるのかと考[かんが]えると、少[すこ]し後[うし]ろめたい気持[きも]ちになる。\n\nそれでも、町[まち]から書店[しょてん]がなくなることには、単[たん]に本[ほん]を買[か]う場所[ばしょ]が一[ひと]つ減[へ]る以上[いじょう]の意味[いみ]があるように思[おも]う。\n\nネットで本[ほん]を買[か]うとき、私[わたし]たちはたいてい、読[よ]みたい本[ほん]の名前[なまえ]や分野[ぶんや]を入力[にゅうりょく]して検索[けんさく]する。おすすめの本[ほん]も表示[ひょうじ]されるが、それは過去[かこ]に買[か]った本[ほん]をもとに選[えら]ばれたものだ。つまり、ネットの書店[しょてん]は、私[わたし]たちがすでに関心[かんしん]を持[も]っているものを、より効率[こうりつ]よく届[とど]けてくれる仕組[しく]みなのである。\n\n一方[いっぽう]、町[まち]の書店[しょてん]では、目的[もくてき]の本[ほん]を探[さが]しているうちに、まったく関心[かんしん]のなかった分野[ぶんや]の棚[たな]の前[まえ]で足[あし]を止[と]めることがある。表紙[ひょうし]に引[ひ]かれて手[て]に取[と]った本[ほん]が、その後[あと]の考[かんが]え方[かた]を大[おお]きく変[か]えることもある。私[わたし]が今[いま]の仕事[しごと]に就[つ]いたのも、高校[こうこう]生[せい]のときにあの駅前[えきまえ]の書店[しょてん]で何[なに]気[げ]なく開[ひら]いた一冊[いっさつ]がきっかけだった。こうした偶然[ぐうぜん]の出会[であ]いは、検索[けんさく]からはなかなか生[う]まれない。検索[けんさく]するためには、まず自分[じぶん]が何[なに]を探[さが]しているのかを知[し]っていなければならないからだ。\n\nもちろん、書店[しょてん]を守[まも]るためにネットで本[ほん]を買[か]うのをやめよう、と言[い]いたいのではない。便利[べんり]な仕組[しく]みを使[つか]うのは当然[とうぜん]のことだ。ただ、必要[ひつよう]なものだけを効率[こうりつ]よく手[て]に入[い]れる生活[せいかつ]は、裏[うら]を返[かえ]せば、自分[じぶん]の関心[かんしん]の外[そと]にあるものに出会[であ]う機会[きかい]を少[すこ]しずつ失[うしな]っていく生活[せいかつ]でもある。そのことに自覚[じかく]的[てき]であるかどうかで、私[わたし]たちの世界[せかい]の広[ひろ]がり方[かた]は変[か]わってくるのではないだろうか。\n\n書店[しょてん]に限[かぎ]らず、図書[としょ]館[かん]や美術[びじゅつ]館[かん]、あるいは知[し]らない町[まち]の散歩[さんぽ]でもよい。目的[もくてき]を持[も]たずに歩[ある]き回[まわ]れる場所[ばしょ]を、自分[じぶん]の生活[せいかつ]の中[なか]に意識[いしき]して残[のこ]しておくこと。それが、検索[けんさく]の時代[じだい]に私[わたし]たちが心[こころ]がけるべきことなのかもしれない。",
       "translation": "The small bookshop in front of the station closed last month. I had been going there since I was a child, so when I saw the closing notice stuck on the shutter, I felt lonelier than I had expected. I can still clearly picture the face of the owner who always sat at the register.\n\nThe number of bookshops is said to be falling across the country. Many reasons can be given. If you order a book online it arrives the next day, and with e-books you do not even need to go to a shop. In areas where the population is shrinking, there simply are not enough customers to keep a shop going. To be honest, I myself had recently been buying most of my books online. When I wonder whether I even have the right to feel sad about the closure, I feel a little guilty.\n\nEven so, I feel that bookshops disappearing from a town means more than simply one less place to buy books.\n\nWhen we buy books online, we usually search by typing in the title or subject of a book we want to read. Recommended books are also displayed, but they are chosen based on books we have bought in the past. In other words, online bookshops are a mechanism for delivering, more efficiently, things we are already interested in.\n\nIn a town bookshop, on the other hand, while looking for the book we came for, we sometimes stop in front of shelves in a field we had no interest in at all. A book we pick up because its cover caught our eye can greatly change the way we think afterwards. The reason I have my current job, too, was a book I casually opened in that bookshop by the station when I was in high school. Chance encounters like this rarely arise from a search, because to search, you must first know what you are looking for.\n\nOf course, I am not saying we should stop buying books online to protect bookshops. It is natural to use convenient systems. However, a life in which we efficiently obtain only what we need is, looked at from the other side, also a life in which we gradually lose opportunities to encounter things outside our interests. Whether or not we are aware of this may change how far our world expands.\n\nNot only bookshops: libraries, art museums, or even walks through unfamiliar towns will do. Consciously keeping places in our lives where we can wander without a purpose — that may be what we should keep in mind in the age of search.",
       "vocab": [
         {
@@ -663,10 +663,10 @@
         {
           "question": "筆者[ひっしゃ]が「少[すこ]し後[うし]ろめたい気持[きも]ちになる」のはなぜか。",
           "choices": [
-            "自分も最近は、書店ではなくネットで本を買っていたから",
-            "閉店のお知らせを見るまで、その書店のことを忘れていたから",
-            "子どものころ、書店で本を買わずに読んでいたから",
-            "書店が減っている理由を、自分ではよく知らなかったから"
+            "自分[じぶん]も最近[さいきん]は、書店[しょてん]ではなくネットで本[ほん]を買[か]っていたから",
+            "閉店[へいてん]のお知[し]らせを見[み]るまで、その書店[しょてん]のことを忘[わす]れていたから",
+            "子[こ]どものころ、書店[しょてん]で本[ほん]を買[か]わずに読[よ]んでいたから",
+            "書店[しょてん]が減[へ]っている理由[りゆう]を、自分[じぶん]ではよく知[し]らなかったから"
           ],
           "answer": 0,
           "explanation": "Right before this line the author admits 'I myself had recently been buying most of my books online', and so wonders whether they have the right to feel sad. The other choices are not in the text."
@@ -674,10 +674,10 @@
         {
           "question": "筆者[ひっしゃ]によると、ネットの書店[しょてん]はどのような仕組[しく]みか。",
           "choices": [
-            "利用者が関心を持っていない分野の本を紹介する仕組み",
-            "町の書店と同じように、偶然の出会いを生む仕組み",
-            "利用者がすでに関心を持っているものを効率よく届ける仕組み",
-            "過去に買った本を安く売り直す仕組み"
+            "利用[りよう]者[しゃ]が関心[かんしん]を持[も]っていない分野[ぶんや]の本[ほん]を紹介[しょうかい]する仕組[しく]み",
+            "町[まち]の書店[しょてん]と同[おな]じように、偶然[ぐうぜん]の出会[であ]いを生[う]む仕組[しく]み",
+            "利用[りよう]者[しゃ]がすでに関心[かんしん]を持[も]っているものを効率[こうりつ]よく届[とど]ける仕組[しく]み",
+            "過去[かこ]に買[か]った本[ほん]を安[やす]く売[う]り直[なお]す仕組[しく]み"
           ],
           "answer": 2,
           "explanation": "Paragraph 4: recommendations are based on past purchases, so online shops 'deliver more efficiently things we are already interested in'. Choices 1 and 2 describe the town bookshop, which the author contrasts with online shops."
@@ -685,10 +685,10 @@
         {
           "question": "この文章[ぶんしょう]で筆者[ひっしゃ]が最[もっと]も言[い]いたいことは何[なに]か。",
           "choices": [
-            "町の書店を守るため、本はできるだけ書店で買うべきだ。",
-            "関心の外にあるものに出会える場所を、意識して生活に残すべきだ。",
-            "ネットで本を買うと、読む本の量が減ってしまう。",
-            "ネットの書店は、おすすめの本の選び方を変えるべきだ。"
+            "町[まち]の書店[しょてん]を守[まも]るため、本[ほん]はできるだけ書店[しょてん]で買[か]うべきだ。",
+            "関心[かんしん]の外[そと]にあるものに出会[であ]える場所[ばしょ]を、意識[いしき]して生活[せいかつ]に残[のこ]すべきだ。",
+            "ネットで本[ほん]を買[か]うと、読[よ]む本[ほん]の量[りょう]が減[へ]ってしまう。",
+            "ネットの書店[しょてん]は、おすすめの本[ほん]の選[えら]び方[かた]を変[か]えるべきだ。"
           ],
           "answer": 1,
           "explanation": "The last paragraph states the conclusion: consciously keep places in your life where you can wander without a purpose. Choice 1 is explicitly denied ('I am not saying we should stop buying books online'). Choices 3 and 4 are not argued."
@@ -699,7 +699,7 @@
       "id": "n2-r11",
       "title": "小学生[しょうがくせい]とスマートフォン",
       "kind": "compare",
-      "text": "A\n\n小学生にスマートフォンを持たせることには、反対する声も多い。しかし、共働きの家庭が増えた今、子どもといつでも連絡が取れることの安心感は大きい。塾の帰りが遅くなったときや災害が起きたときにも、居場所を確認できるのは心強い。\nまた、これからの社会では、インターネットと無関係に生きることはできない。いずれ使うことになるのであれば、親の目が届く小学生のうちから、使い方を少しずつ学ばせたほうがよいのではないか。大切なのは、持たせるかどうかではなく、使う時間や場所について家庭でルールを決め、親子で話し合いながら守っていくことである。\n\nB\n\n子どもにスマートフォンを与える年齢は、年々下がっている。連絡手段としての便利さはわかるが、私は小学生に持たせることには慎重であるべきだと考える。\n夜遅くまで動画を見たりゲームをしたりして、睡眠時間が短くなっている子どもは少なくない。友達と外で遊んだり、直接顔を合わせて話したりする時間が減ることも心配だ。子ども同士のメッセージのやりとりから、いじめなどのトラブルが生まれる例もある。家庭でルールを決めればよいという意見もあるが、子どもがそれを守り続けるのは簡単ではない。連絡が目的なら、通話など機能を限った携帯電話で十分だろう。",
+      "text": "A\n\n小学[しょうがく]生[せい]にスマートフォンを持[も]たせることには、反対[はんたい]する声[こえ]も多[おお]い。しかし、共働[ともばたら]きの家庭[かてい]が増[ふ]えた今[いま]、子[こ]どもといつでも連絡[れんらく]が取[と]れることの安心[あんしん]感[かん]は大[おお]きい。塾[じゅく]の帰[かえ]りが遅[おそ]くなったときや災害[さいがい]が起[お]きたときにも、居[い]場所[ばしょ]を確認[かくにん]できるのは心強[こころづよ]い。\nまた、これからの社会[しゃかい]では、インターネットと無[む]関係[かんけい]に生[い]きることはできない。いずれ使[つか]うことになるのであれば、親[おや]の目[め]が届[とど]く小学[しょうがく]生[せい]のうちから、使[つか]い方[かた]を少[すこ]しずつ学[まな]ばせたほうがよいのではないか。大切[たいせつ]なのは、持[も]たせるかどうかではなく、使[つか]う時間[じかん]や場所[ばしょ]について家庭[かてい]でルールを決[き]め、親子[おやこ]で話[はな]し合[あ]いながら守[まも]っていくことである。\n\nB\n\n子[こ]どもにスマートフォンを与[あた]える年齢[ねんれい]は、年々[ねんねん]下[さ]がっている。連絡[れんらく]手段[しゅだん]としての便利[べんり]さはわかるが、私[わたし]は小学[しょうがく]生[せい]に持[も]たせることには慎重[しんちょう]であるべきだと考[かんが]える。\n夜[よる]遅[おそ]くまで動画[どうが]を見[み]たりゲームをしたりして、睡眠[すいみん]時間[じかん]が短[みじか]くなっている子[こ]どもは少[すく]なくない。友達[ともだち]と外[そと]で遊[あそ]んだり、直接[ちょくせつ]顔[かお]を合[あ]わせて話[はな]したりする時間[じかん]が減[へ]ることも心配[しんぱい]だ。子[こ]ども同士[どうし]のメッセージのやりとりから、いじめなどのトラブルが生[う]まれる例[れい]もある。家庭[かてい]でルールを決[き]めればよいという意見[いけん]もあるが、子[こ]どもがそれを守[まも]り続[つづ]けるのは簡単[かんたん]ではない。連絡[れんらく]が目的[もくてき]なら、通話[つうわ]など機能[きのう]を限[かぎ]った携帯[けいたい]電話[でんわ]で十分[じゅうぶん]だろう。",
       "translation": "A\n\nThere are many voices opposed to letting elementary school children have smartphones. But now that more households have two working parents, the peace of mind of being able to contact your child at any time is great. It is also reassuring to be able to check where they are when they come home late from cram school or when a disaster occurs.\nAlso, in the society of the future, it will be impossible to live without the internet. If they are going to use it eventually anyway, wouldn't it be better to have them learn how to use it little by little while they are in elementary school, when parents can still keep an eye on them? What matters is not whether to give them one, but deciding household rules about when and where it is used, and keeping to them while parents and children talk things over.\n\nB\n\nThe age at which children are given smartphones is falling year by year. I understand the convenience as a means of contact, but I believe we should be cautious about giving them to elementary school children.\nQuite a few children are getting less sleep because they watch videos or play games until late at night. I am also worried that time spent playing outside with friends or talking face to face will decrease. There are also cases where messages between children lead to trouble such as bullying. Some say it is enough to set household rules, but it is not easy for children to keep following them. If the purpose is contact, a mobile phone with limited functions, such as calling, should be enough.",
       "vocab": [
         {
@@ -747,10 +747,10 @@
         {
           "question": "AとBのどちらの文章[ぶんしょう]でも触[ふ]れられている点[てん]は何[なに]か。",
           "choices": [
-            "スマートフォンが子どもの睡眠に与える影響",
-            "子どもと連絡が取れることの便利さ",
-            "災害が起きたときに居場所を確認できること",
-            "子ども同士のメッセージから起きるトラブル"
+            "スマートフォンが子[こ]どもの睡眠[すいみん]に与[あた]える影響[えいきょう]",
+            "子[こ]どもと連絡[れんらく]が取[と]れることの便利[べんり]さ",
+            "災害[さいがい]が起[お]きたときに居[い]場所[ばしょ]を確認[かくにん]できること",
+            "子[こ]ども同士[どうし]のメッセージから起[お]きるトラブル"
           ],
           "answer": 1,
           "explanation": "A stresses the peace of mind of being able to contact children; B also says 'I understand the convenience as a means of contact'. Sleep (1) and trouble between children (4) appear only in B; disasters (3) only in A."
@@ -758,10 +758,10 @@
         {
           "question": "家庭[かてい]でルールを決[き]めることについて、AとBはどのように述[の]べているか。",
           "choices": [
-            "AもBも、ルールを決めれば問題はないと述べている。",
-            "Aはルールは必要ないと述べ、Bはルールを厳しくするべきだと述べている。",
-            "Aはルールを決めて守ることが大切だと述べ、Bは子どもがルールを守り続けるのは難しいと述べている。",
-            "AもBも、ルールは子どもが自分で決めるべきだと述べている。"
+            "AもBも、ルールを決[き]めれば問題[もんだい]はないと述[の]べている。",
+            "Aはルールは必要[ひつよう]ないと述[の]べ、Bはルールを厳[きび]しくするべきだと述[の]べている。",
+            "Aはルールを決[き]めて守[まも]ることが大切[たいせつ]だと述[の]べ、Bは子[こ]どもがルールを守[まも]り続[つづ]けるのは難[むずか]しいと述[の]べている。",
+            "AもBも、ルールは子[こ]どもが自分[じぶん]で決[き]めるべきだと述[の]べている。"
           ],
           "answer": 2,
           "explanation": "A ends: what matters is deciding household rules and keeping them. B responds to that idea: 'it is not easy for children to keep following them'. Choice 1 is true only for A."
@@ -770,9 +770,9 @@
     },
     {
       "id": "n2-r12",
-      "title": "週休[しゅうきゅう]3日制[せい]",
+      "title": "週休[しゅうきゅう]3日[みっか]制[せい]",
       "kind": "compare",
-      "text": "A\n\n週に三日休める「週休3日制」を取り入れる企業が、少しずつ増えている。休みが一日増えれば、家族と過ごしたり、資格の勉強をしたりする時間が生まれる。十分に休んだ社員は、仕事にも意欲的に取り組めるだろう。限られた日数で仕事を終えなければならないとなれば、むだな会議や作業を見直すきっかけにもなる。制度によっては一日の労働時間が少し長くなる場合もあるが、まとまった休みが得られることの価値はそれ以上に大きい。働きやすい会社だという評判が広がれば、優秀な人材も集まりやすくなるはずだ。企業はこの制度を積極的に取り入れていくべきである。\n\nB\n\n週休3日制には魅力があるが、どの職場にも合うとは限らない。休みを増やしても給料を変えない場合、その分一日の労働時間を長くして調整する方法がとられることがある。一日十時間働く日が続けば、疲れがたまり、かえって集中力が落ちることも考えられる。また、客の対応や機械の管理など、毎日誰かがいなければならない仕事もある。こうした職場で一斉に休みを増やすのは現実的ではない。週休3日制は、会社が全員に一律に当てはめるのではなく、働く人が自分の事情に合わせて選べる制度として取り入れるのが望ましいのではないか。",
+      "text": "A\n\n週[しゅう]に三日[みっか]休[やす]める「週休[しゅうきゅう]3日[みっか]制[せい]」を取[と]り入[い]れる企業[きぎょう]が、少[すこ]しずつ増[ふ]えている。休[やす]みが一日[いちにち]増[ふ]えれば、家族[かぞく]と過[す]ごしたり、資格[しかく]の勉強[べんきょう]をしたりする時間[じかん]が生[う]まれる。十分[じゅうぶん]に休[やす]んだ社員[しゃいん]は、仕事[しごと]にも意欲[いよく]的[てき]に取[と]り組[く]めるだろう。限[かぎ]られた日数[にっすう]で仕事[しごと]を終[お]えなければならないとなれば、むだな会議[かいぎ]や作業[さぎょう]を見直[みなお]すきっかけにもなる。制度[せいど]によっては一日[いちにち]の労働[ろうどう]時間[じかん]が少[すこ]し長[なが]くなる場合[ばあい]もあるが、まとまった休[やす]みが得[え]られることの価値[かち]はそれ以上[いじょう]に大[おお]きい。働[はたら]きやすい会社[かいしゃ]だという評判[ひょうばん]が広[ひろ]がれば、優秀[ゆうしゅう]な人材[じんざい]も集[あつ]まりやすくなるはずだ。企業[きぎょう]はこの制度[せいど]を積極[せっきょく]的[てき]に取[と]り入[い]れていくべきである。\n\nB\n\n週休[しゅうきゅう]3日[みっか]制[せい]には魅力[みりょく]があるが、どの職場[しょくば]にも合[あ]うとは限[かぎ]らない。休[やす]みを増[ふ]やしても給料[きゅうりょう]を変[か]えない場合[ばあい]、その分[ぶん]一日[いちにち]の労働[ろうどう]時間[じかん]を長[なが]くして調整[ちょうせい]する方法[ほうほう]がとられることがある。一日[いちにち]十時間[じゅうじかん]働[はたら]く日[ひ]が続[つづ]けば、疲[つか]れがたまり、かえって集中[しゅうちゅう]力[りょく]が落[お]ちることも考[かんが]えられる。また、客[きゃく]の対応[たいおう]や機械[きかい]の管理[かんり]など、毎日[まいにち]誰[だれ]かがいなければならない仕事[しごと]もある。こうした職場[しょくば]で一斉[いっせい]に休[やす]みを増[ふ]やすのは現実[げんじつ]的[てき]ではない。週休[しゅうきゅう]3日[みっか]制[せい]は、会社[かいしゃ]が全員[ぜんいん]に一律[いちりつ]に当[あ]てはめるのではなく、働[はたら]く人[ひと]が自分[じぶん]の事情[じじょう]に合[あ]わせて選[えら]べる制度[せいど]として取[と]り入[い]れるのが望[のぞ]ましいのではないか。",
       "translation": "A\n\nCompanies adopting a 'three-day weekend' system, in which employees get three days off a week, are gradually increasing. With one more day off, people gain time to spend with their families or study for qualifications. Employees who are well rested should be able to approach their work with enthusiasm too. Having to finish work in a limited number of days also becomes an opportunity to review pointless meetings and tasks. Depending on the system, daily working hours may become slightly longer, but the value of getting a solid block of time off is greater than that. If a company gains a reputation as a good place to work, talented people should be easier to attract. Companies should actively adopt this system.\n\nB\n\nThe three-day weekend is attractive, but it does not necessarily suit every workplace. When days off are increased without changing pay, this is sometimes adjusted for by making each working day longer. If days of ten hours' work continue, fatigue builds up, and concentration may actually drop. There are also jobs, such as serving customers or managing machinery, where someone has to be there every day. Increasing days off all at once in such workplaces is not realistic. Rather than the company applying the three-day weekend uniformly to everyone, wouldn't it be better to introduce it as a system that workers can choose according to their own circumstances?",
       "vocab": [
         {
@@ -820,21 +820,21 @@
         {
           "question": "AとBのどちらにも書[か]かれていることは何[なに]か。",
           "choices": [
-            "週休3日制にすると、一日の労働時間が長くなる場合があること",
-            "週休3日制にすると、むだな会議が減ること",
-            "週休3日制は、毎日人が必要な職場には合わないこと",
-            "週休3日制にすると、優秀な人材が集まりやすくなること"
+            "週休[しゅうきゅう]3日[みっか]制[せい]にすると、一日[いちにち]の労働[ろうどう]時間[じかん]が長[なが]くなる場合[ばあい]があること",
+            "週休[しゅうきゅう]3日[みっか]制[せい]にすると、むだな会議[かいぎ]が減[へ]ること",
+            "週休[しゅうきゅう]3日[みっか]制[せい]は、毎日[まいにち]人[ひと]が必要[ひつよう]な職場[しょくば]には合[あ]わないこと",
+            "週休[しゅうきゅう]3日[みっか]制[せい]にすると、優秀[ゆうしゅう]な人材[じんざい]が集[あつ]まりやすくなること"
           ],
           "answer": 0,
           "explanation": "A: 'depending on the system, daily working hours may become slightly longer'; B: pay is sometimes kept the same by making each day longer. Choices 2 and 4 appear only in A; choice 3 only in B."
         },
         {
-          "question": "週休[しゅうきゅう]3日制[せい]について、AとBはどのように述[の]べているか。",
+          "question": "週休[しゅうきゅう]3日[みっか]制[せい]について、AとBはどのように述[の]べているか。",
           "choices": [
-            "AもBも、すべての企業がすぐに取り入れるべきだと述べている。",
-            "Aは休みが増えると意欲が下がると述べ、Bは集中力が上がると述べている。",
-            "Aは給料を下げるべきだと述べ、Bは給料を変えるべきではないと述べている。",
-            "Aは企業が積極的に取り入れるべきだと述べ、Bは働く人が選べる形で取り入れるのが望ましいと述べている。"
+            "AもBも、すべての企業[きぎょう]がすぐに取[と]り入[い]れるべきだと述[の]べている。",
+            "Aは休[やす]みが増[ふ]えると意欲[いよく]が下[さ]がると述[の]べ、Bは集中[しゅうちゅう]力[りょく]が上[あ]がると述[の]べている。",
+            "Aは給料[きゅうりょう]を下[さ]げるべきだと述[の]べ、Bは給料[きゅうりょう]を変[か]えるべきではないと述[の]べている。",
+            "Aは企業[きぎょう]が積極[せっきょく]的[てき]に取[と]り入[い]れるべきだと述[の]べ、Bは働[はたら]く人[ひと]が選[えら]べる形[かたち]で取[と]り入[い]れるのが望[のぞ]ましいと述[の]べている。"
           ],
           "answer": 3,
           "explanation": "A's last sentence: companies should actively adopt it. B's last sentence: it should be a system workers can choose rather than one applied uniformly. Choice 2 reverses both texts."
@@ -845,7 +845,7 @@
       "id": "n2-r13",
       "title": "「わかりやすさ」の危[あや]うさ",
       "kind": "opinion",
-      "text": "最近、「わかりやすい説明」が何よりも求められているように感じる。テレビのニュースでは、複雑な問題が図や短い言葉でまとめられ、ビジネス書の多くは「一言で言えば」「三つのポイント」といった見出しで内容を整理している。忙しい人々にとって、短い時間で要点がつかめるのはありがたいことだろう。\n\nしかし、わかりやすさばかりを求めることには、危うさもあると私は考えている。\n\n物事の中には、そもそも簡単には説明できないものがある。例えば、ある政策の良し悪しは、誰の立場から見るかによって評価が変わる。ある人にとっての利益は、別の人にとっての損失かもしれない。こうした問題を「一言で」まとめようとすれば、どこかで必ず、こぼれ落ちるものが出てくる。わかりやすい説明とは、多くの場合、何かを切り捨てた説明なのである。\n\n問題なのは、切り捨てられた部分の存在に、受け手が気づきにくいことだ。わかりやすい説明を聞くと、私たちはそれで全体を理解したような気持ちになる。そして、自分が理解したと思った内容と違う意見に出会うと、相手のほうが間違っていると感じてしまう。わかりやすさは、ときに私たちから「もしかしたら自分は一部しか見ていないのかもしれない」と疑う機会を奪うのである。\n\nさらに言えば、すぐにはわからないという経験そのものにも価値がある。難しい文章を何度も読み返したり、答えの出ない問題についてあれこれ考えたりする時間は、効率という点から見ればむだに思えるかもしれない。しかし、そうした時間を通して、私たちは物事を多面的にとらえる力を身につけていくのではないか。\n\nもちろん、説明する側がわかりやすさを心がけることは大切だ。専門用語を並べただけの不親切な説明がよいと言うつもりはない。私が言いたいのは、受け手の側が「わかりやすい説明は全体の一部にすぎない」ということを意識しておく必要がある、ということだ。わかりやすい説明を入り口として、その奥にある複雑さに目を向けようとする姿勢こそが、今の時代に求められているのだと思う。",
+      "text": "最近[さいきん]、「わかりやすい説明[せつめい]」が何[なに]よりも求[もと]められているように感[かん]じる。テレビのニュースでは、複雑[ふくざつ]な問題[もんだい]が図[ず]や短[みじか]い言葉[ことば]でまとめられ、ビジネス書[しょ]の多[おお]くは「一言[ひとこと]で言[い]えば」「三[みっ]つのポイント」といった見出[みだ]しで内容[ないよう]を整理[せいり]している。忙[いそが]しい人々[ひとびと]にとって、短[みじか]い時間[じかん]で要点[ようてん]がつかめるのはありがたいことだろう。\n\nしかし、わかりやすさばかりを求[もと]めることには、危[あや]うさもあると私[わたし]は考[かんが]えている。\n\n物事[ものごと]の中[なか]には、そもそも簡単[かんたん]には説明[せつめい]できないものがある。例[たと]えば、ある政策[せいさく]の良[よ]し悪[あ]しは、誰[だれ]の立場[たちば]から見[み]るかによって評価[ひょうか]が変[か]わる。ある人[ひと]にとっての利益[りえき]は、別[べつ]の人[ひと]にとっての損失[そんしつ]かもしれない。こうした問題[もんだい]を「一言[ひとこと]で」まとめようとすれば、どこかで必[かなら]ず、こぼれ落[お]ちるものが出[で]てくる。わかりやすい説明[せつめい]とは、多[おお]くの場合[ばあい]、何[なに]かを切[き]り捨[す]てた説明[せつめい]なのである。\n\n問題[もんだい]なのは、切[き]り捨[す]てられた部分[ぶぶん]の存在[そんざい]に、受[う]け手[て]が気[き]づきにくいことだ。わかりやすい説明[せつめい]を聞[き]くと、私[わたし]たちはそれで全体[ぜんたい]を理解[りかい]したような気持[きも]ちになる。そして、自分[じぶん]が理解[りかい]したと思[おも]った内容[ないよう]と違[ちが]う意見[いけん]に出会[であ]うと、相手[あいて]のほうが間違[まちが]っていると感[かん]じてしまう。わかりやすさは、ときに私[わたし]たちから「もしかしたら自分[じぶん]は一部[いちぶ]しか見[み]ていないのかもしれない」と疑[うたが]う機会[きかい]を奪[うば]うのである。\n\nさらに言[い]えば、すぐにはわからないという経験[けいけん]そのものにも価値[かち]がある。難[むずか]しい文章[ぶんしょう]を何度[なんど]も読[よ]み返[かえ]したり、答[こた]えの出[で]ない問題[もんだい]についてあれこれ考[かんが]えたりする時間[じかん]は、効率[こうりつ]という点[てん]から見[み]ればむだに思[おも]えるかもしれない。しかし、そうした時間[じかん]を通[とお]して、私[わたし]たちは物事[ものごと]を多面[ためん]的[てき]にとらえる力[ちから]を身[み]につけていくのではないか。\n\nもちろん、説明[せつめい]する側[がわ]がわかりやすさを心[こころ]がけることは大切[たいせつ]だ。専門[せんもん]用語[ようご]を並[なら]べただけの不[ふ]親切[しんせつ]な説明[せつめい]がよいと言[い]うつもりはない。私[わたし]が言[い]いたいのは、受[う]け手[て]の側[がわ]が「わかりやすい説明[せつめい]は全体[ぜんたい]の一部[いちぶ]にすぎない」ということを意識[いしき]しておく必要[ひつよう]がある、ということだ。わかりやすい説明[せつめい]を入[い]り口[ぐち]として、その奥[おく]にある複雑[ふくざつ]さに目[め]を向[む]けようとする姿勢[しせい]こそが、今[いま]の時代[じだい]に求[もと]められているのだと思[おも]う。",
       "translation": "Lately I feel that 'easy-to-understand explanations' are demanded above all else. On TV news, complex problems are summed up with diagrams and short phrases, and many business books organize their content under headings like 'In a word' or 'Three key points'. For busy people, being able to grasp the main points in a short time is probably welcome.\n\nHowever, I believe there is also a danger in seeking only ease of understanding.\n\nSome things simply cannot be explained easily in the first place. For example, whether a certain policy is good or bad depends on whose standpoint you look at it from. What is a benefit for one person may be a loss for another. If you try to sum up such problems 'in a word', something will inevitably fall through the cracks somewhere. An easy-to-understand explanation is, in many cases, an explanation from which something has been cut away.\n\nThe problem is that the receiver finds it hard to notice that parts have been cut away. When we hear an easy explanation, we feel as though we have understood the whole thing. And when we encounter an opinion different from what we think we have understood, we feel that the other person is the one who is wrong. Ease of understanding sometimes robs us of the chance to doubt ourselves and think, 'Maybe I am seeing only part of it.'\n\nFurthermore, the experience of not understanding right away has value in itself. Time spent rereading a difficult text many times, or thinking this way and that about a problem with no answer, may seem wasteful in terms of efficiency. But isn't it through such time that we acquire the ability to see things from many sides?\n\nOf course, it is important for those who explain to try to be easy to understand. I do not mean that unhelpful explanations that just line up technical terms are good. What I want to say is that receivers need to be aware that 'an easy explanation is only part of the whole'. I think what our times demand is precisely the attitude of using an easy explanation as an entrance and trying to look at the complexity lying beyond it.",
       "vocab": [
         {
@@ -898,10 +898,10 @@
         {
           "question": "筆者[ひっしゃ]によると、「わかりやすい説明[せつめい]」とはどのようなものか。",
           "choices": [
-            "専門用語を使わずに、すべてを説明したもの",
-            "誰の立場から見ても、同じ評価になるもの",
-            "忙しい人だけのために作られたもの",
-            "多くの場合、何かを切り捨てて作られたもの"
+            "専門[せんもん]用語[ようご]を使[つか]わずに、すべてを説明[せつめい]したもの",
+            "誰[だれ]の立場[たちば]から見[み]ても、同[おな]じ評価[ひょうか]になるもの",
+            "忙[いそが]しい人[ひと]だけのために作[つく]られたもの",
+            "多[おお]くの場合[ばあい]、何[なに]かを切[き]り捨[す]てて作[つく]られたもの"
           ],
           "answer": 3,
           "explanation": "Paragraph 3 ends: 'An easy-to-understand explanation is, in many cases, an explanation from which something has been cut away.' Choice 1 is the opposite (it does NOT explain everything); choice 2 contradicts the policy example."
@@ -909,10 +909,10 @@
         {
           "question": "「疑[うたが]う機会[きかい]を奪[うば]う」とあるが、どういうことか。",
           "choices": [
-            "わかりやすい説明を聞くと、全体を理解したと思い込み、自分の理解を疑わなくなる。",
-            "わかりやすい説明は間違いが多いので、聞き手は説明する人を疑うようになる。",
-            "わかりやすい説明を聞くと、違う意見を持つ人のことを疑わなくなる。",
-            "わかりやすい説明ばかり聞いていると、難しい文章を読む時間がなくなる。"
+            "わかりやすい説明[せつめい]を聞[き]くと、全体[ぜんたい]を理解[りかい]したと思[おも]い込[こ]み、自分[じぶん]の理解[りかい]を疑[うたが]わなくなる。",
+            "わかりやすい説明[せつめい]は間違[まちが]いが多[おお]いので、聞[き]き手[て]は説明[せつめい]する人[ひと]を疑[うたが]うようになる。",
+            "わかりやすい説明[せつめい]を聞[き]くと、違[ちが]う意見[いけん]を持[も]つ人[ひと]のことを疑[うたが]わなくなる。",
+            "わかりやすい説明[せつめい]ばかり聞[き]いていると、難[むずか]しい文章[ぶんしょう]を読[よ]む時間[じかん]がなくなる。"
           ],
           "answer": 0,
           "explanation": "In paragraph 4, we feel we have understood the whole, so we stop doubting that 'maybe I'm only seeing part of it'. It is our OWN understanding we stop doubting. Choice 3 reverses this: we actually think the person with a different opinion is wrong."
@@ -920,10 +920,10 @@
         {
           "question": "この文章[ぶんしょう]で筆者[ひっしゃ]が最[もっと]も言[い]いたいことは何[なに]か。",
           "choices": [
-            "説明する側は、わかりやすさよりも正確さを優先すべきだ。",
-            "受け手は、わかりやすい説明が全体の一部にすぎないと意識すべきだ。",
-            "難しい文章を読む時間を、毎日必ず作るべきだ。",
-            "複雑な問題は、一言でまとめられるように整理すべきだ。"
+            "説明[せつめい]する側[がわ]は、わかりやすさよりも正確[せいかく]さを優先[ゆうせん]すべきだ。",
+            "受[う]け手[て]は、わかりやすい説明[せつめい]が全体[ぜんたい]の一部[いちぶ]にすぎないと意識[いしき]すべきだ。",
+            "難[むずか]しい文章[ぶんしょう]を読[よ]む時間[じかん]を、毎日[まいにち]必[かなら]ず作[つく]るべきだ。",
+            "複雑[ふくざつ]な問題[もんだい]は、一言[ひとこと]でまとめられるように整理[せいり]すべきだ。"
           ],
           "answer": 1,
           "explanation": "The author states it directly: 'What I want to say is that receivers need to be aware that an easy explanation is only part of the whole.' Choice 1 targets the explainer, but the author says explainers should still aim for clarity. Choice 4 is the opposite of the author's view."
@@ -934,7 +934,7 @@
       "id": "n2-r14",
       "title": "市民[しみん]教養[きょうよう]講座[こうざ]のお知[し]らせ",
       "kind": "notice",
-      "text": "さくら市　市民教養講座　受講生募集のお知らせ\n\nさくら市では、市民の皆様の学びを支援するため、下記の講座を開講します。\n\n【講座一覧】\n① はじめての家庭菜園　全4回（土曜 10:00〜12:00）定員20名　受講料2,000円（材料費込み）\n② 中国語入門　全8回（水曜 19:00〜20:30）定員15名　受講料4,000円（テキスト代別）\n③ スマートフォン活用講座　全3回（火曜 14:00〜15:30）定員12名　受講料無料　※65歳以上の方が対象\n④ 地域の歴史を歩く　全5回（日曜 9:00〜12:00）定員25名　受講料1,500円　※第3回は屋外での見学（雨天の場合は翌週に延期）\n\n【申込資格】\n市内に在住・在勤・在学の方（③は市内在住の方のみ）\n\n【申込方法】\n5月10日（金）までに、市のホームページの申込フォーム、または往復はがきでお申し込みください。往復はがきには、希望講座名（1枚につき1講座）、氏名、住所、電話番号、年齢を記入してください。電話での申込はお受けしていません。\n定員を超えた場合は抽選となります。結果は5月20日ごろまでにお知らせします。\n\n【受講料について】\n初回の講座の際に、会場でお支払いください。一度納めた受講料はお返しできません。\n\n問い合わせ：さくら市生涯学習課　電話012-345-6789（平日9:00〜17:00）",
+      "text": "さくら市[し]　市民[しみん]教養[きょうよう]講座[こうざ]　受講[じゅこう]生[せい]募集[ぼしゅう]のお知[し]らせ\n\nさくら市[し]では、市民[しみん]の皆[みな]様[さま]の学[まな]びを支援[しえん]するため、下記[かき]の講座[こうざ]を開講[かいこう]します。\n\n【講座[こうざ]一覧[いちらん]】\n① はじめての家庭[かてい]菜園[さいえん]　全[ぜん]4回[よんかい]（土曜[どよう] 10:00〜12:00）定員[ていいん]20名[にじゅうめい]　受講[じゅこう]料[りょう]2,000円[にせんえん]（材料[ざいりょう]費[ひ]込[こ]み）\n② 中国[ちゅうごく]語[ご]入門[にゅうもん]　全[ぜん]8回[はっかい]（水曜[すいよう] 19:00〜20:30）定員[ていいん]15名[じゅうごめい]　受講[じゅこう]料[りょう]4,000円[よんせんえん]（テキスト代[だい]別[べつ]）\n③ スマートフォン活用[かつよう]講座[こうざ]　全[ぜん]3回[さんかい]（火曜[かよう] 14:00〜15:30）定員[ていいん]12名[じゅうにめい]　受講[じゅこう]料[りょう]無料[むりょう]　※65歳[ろくじゅうごさい]以上[いじょう]の方[かた]が対象[たいしょう]\n④ 地域[ちいき]の歴史[れきし]を歩[ある]く　全[ぜん]5回[ごかい]（日曜[にちよう] 9:00〜12:00）定員[ていいん]25名[にじゅうごめい]　受講[じゅこう]料[りょう]1,500円[せんごひゃくえん]　※第[だい]3回[さんかい]は屋外[おくがい]での見学[けんがく]（雨天[うてん]の場合[ばあい]は翌週[よくしゅう]に延期[えんき]）\n\n【申込[もうしこみ]資格[しかく]】\n市[し]内[ない]に在住[ざいじゅう]・在勤[ざいきん]・在学[ざいがく]の方[かた]（③は市内[しない]在住[ざいじゅう]の方[かた]のみ）\n\n【申込[もうしこみ]方法[ほうほう]】\n5月[ごがつ]10日[とおか]（金[きん]）までに、市[し]のホームページの申込[もうしこみ]フォーム、または往復[おうふく]はがきでお申[もう]し込[こ]みください。往復[おうふく]はがきには、希望[きぼう]講座[こうざ]名[めい]（1枚[いちまい]につき1講座[いちこうざ]）、氏名[しめい]、住所[じゅうしょ]、電話[でんわ]番号[ばんごう]、年齢[ねんれい]を記入[きにゅう]してください。電話[でんわ]での申込[もうしこみ]はお受[う]けしていません。\n定員[ていいん]を超[こ]えた場合[ばあい]は抽選[ちゅうせん]となります。結果[けっか]は5月[ごがつ]20日[はつか]ごろまでにお知[し]らせします。\n\n【受講[じゅこう]料[りょう]について】\n初回[しょかい]の講座[こうざ]の際[さい]に、会場[かいじょう]でお支払[しはら]いください。一度[いちど]納[おさ]めた受講[じゅこう]料[りょう]はお返[かえ]しできません。\n\n問[と]い合[あ]わせ：さくら市[し]生涯[しょうがい]学習[がくしゅう]課[か]　電話[でんわ]012-345-6789（平日[へいじつ]9:00〜17:00）",
       "translation": "Sakura City Citizens' Culture Courses: Call for Participants\n\nTo support citizens' learning, Sakura City will open the following courses.\n\n[Course list]\n1. Home vegetable gardening for beginners: 4 sessions (Saturdays 10:00-12:00), capacity 20, fee 2,000 yen (materials included)\n2. Introduction to Chinese: 8 sessions (Wednesdays 19:00-20:30), capacity 15, fee 4,000 yen (textbook not included)\n3. Making the most of your smartphone: 3 sessions (Tuesdays 14:00-15:30), capacity 12, free. For people aged 65 or over\n4. Walking through local history: 5 sessions (Sundays 9:00-12:00), capacity 25, fee 1,500 yen. Session 3 is an outdoor tour (postponed to the following week if it rains)\n\n[Eligibility]\nPeople who live, work or study in the city (course 3: city residents only)\n\n[How to apply]\nApply by Friday 10 May via the application form on the city website or by return-paid postcard. On the postcard, write the name of the course you want (one course per postcard), your name, address, phone number and age. Applications by phone are not accepted.\nIf a course is oversubscribed, participants will be chosen by lottery. Results will be sent by around 20 May.\n\n[Fees]\nPlease pay at the venue at the first session. Fees cannot be refunded once paid.\n\nInquiries: Sakura City Lifelong Learning Division, tel. 012-345-6789 (weekdays 9:00-17:00)",
       "vocab": [
         {
@@ -980,12 +980,12 @@
       ],
       "questions": [
         {
-          "question": "隣[となり]の市[し]に住[す]み、さくら市[し]の会社[かいしゃ]に勤[つと]めているリンさん（40歳[さい]）は、平日[へいじつ]の仕事[しごと]の後[あと]に受[う]けられる講座[こうざ]を申[もう]し込[こ]みたい。リンさんが申[もう]し込[こ]める講座[こうざ]はどれか。",
+          "question": "隣[となり]の市[し]に住[す]み、さくら市[し]の会社[かいしゃ]に勤[つと]めているリンさん（40歳[よんじゅっさい]）は、平日[へいじつ]の仕事[しごと]の後[あと]に受[う]けられる講座[こうざ]を申[もう]し込[こ]みたい。リンさんが申[もう]し込[こ]める講座[こうざ]はどれか。",
           "choices": [
             "②だけ",
             "②と③",
             "③だけ",
-            "申し込める講座はない"
+            "申[もう]し込[こ]める講座[こうざ]はない"
           ],
           "answer": 0,
           "explanation": "Lin works in the city, so he is eligible for courses 1, 2 and 4. Only course 2 (Wednesday 19:00) is on a weekday after work. Course 3 is a weekday afternoon, is for people 65 and over, and is open only to city residents."
@@ -993,10 +993,10 @@
         {
           "question": "申[もう]し込[こ]みについて、正[ただ]しいものはどれか。",
           "choices": [
-            "電話でも申し込むことができる。",
-            "往復はがき1枚で、2つの講座に申し込むことができる。",
-            "受講料は、申し込むときにホームページで支払う。",
-            "往復はがきで申し込む場合は、年齢も書かなければならない。"
+            "電話[でんわ]でも申[もう]し込[こ]むことができる。",
+            "往復[おうふく]はがき1枚[いちまい]で、2つの講座[こうざ]に申[もう]し込[こ]むことができる。",
+            "受講[じゅこう]料[りょう]は、申[もう]し込[こ]むときにホームページで支払[しはら]う。",
+            "往復[おうふく]はがきで申[もう]し込[こ]む場合[ばあい]は、年齢[ねんれい]も書[か]かなければならない。"
           ],
           "answer": 3,
           "explanation": "The postcard must include course name, name, address, phone number and age. Phone applications are not accepted (1), it is one course per postcard (2), and fees are paid at the venue at the first session (3)."
@@ -1007,7 +1007,7 @@
       "id": "n2-r15",
       "title": "資格[しかく]取得[しゅとく]支援[しえん]制度[せいど]のご案内[あんない]",
       "kind": "notice",
-      "text": "資格取得支援制度のご案内（社内向け）\n\n社員の皆さんの能力向上を支援するため、資格取得にかかる費用を会社が補助します。\n\n【対象者】\n正社員および契約社員で、申請時点で勤続1年以上の方（試用期間中の方は対象外）\n\n【対象となる資格と補助内容】\nAランク（例：中小企業診断士、社会保険労務士）：受験料全額＋合格祝い金50,000円\nBランク（例：日商簿記2級、TOEIC 730点以上）：受験料全額＋合格祝い金10,000円\nCランク（例：日商簿記3級、ITパスポート）：受験料全額（祝い金なし）\n※対象資格の一覧は、社内ポータルサイトでご確認ください。\n※受験料の全額補助は、合格した場合に限ります。不合格の場合は、同じ資格について年1回まで受験料の半額を補助します。\n\n【申請方法】\n合格発表日から3か月以内に、申請書、合格証明書のコピー、受験料の領収書を人事部に提出してください。期限を過ぎた申請は受け付けられません。\n\n【その他】\n・業務時間内に受験する場合は、事前に上司の許可を得てください。\n・講座の受講料や参考書代は、補助の対象外です。\n\n問い合わせ：人事部　内線2214",
+      "text": "資格[しかく]取得[しゅとく]支援[しえん]制度[せいど]のご案内[あんない]（社内[しゃない]向[む]け）\n\n社員[しゃいん]の皆[みな]さんの能力[のうりょく]向上[こうじょう]を支援[しえん]するため、資格[しかく]取得[しゅとく]にかかる費用[ひよう]を会社[かいしゃ]が補助[ほじょ]します。\n\n【対象[たいしょう]者[しゃ]】\n正[せい]社員[しゃいん]および契約[けいやく]社員[しゃいん]で、申請[しんせい]時点[じてん]で勤続[きんぞく]1年[いちねん]以上[いじょう]の方[かた]（試用[しよう]期間[きかん]中[ちゅう]の方[かた]は対象[たいしょう]外[がい]）\n\n【対象[たいしょう]となる資格[しかく]と補助[ほじょ]内容[ないよう]】\nAランク（例[れい]：中[ちゅう]小[しょう]企業[きぎょう]診断[しんだん]士[し]、社会[しゃかい]保険[ほけん]労務[ろうむ]士[し]）：受験[じゅけん]料[りょう]全額[ぜんがく]＋合格[ごうかく]祝[いわ]い金[きん]50,000円[ごまんえん]\nBランク（例[れい]：日商[にっしょう]簿記[ぼき]2級[にきゅう]、TOEIC 730点[ななひゃくさんじゅってん]以上[いじょう]）：受験[じゅけん]料[りょう]全額[ぜんがく]＋合格[ごうかく]祝[いわ]い金[きん]10,000円[いちまんえん]\nCランク（例[れい]：日商[にっしょう]簿記[ぼき]3級[さんきゅう]、ITパスポート）：受験[じゅけん]料[りょう]全額[ぜんがく]（祝[いわ]い金[きん]なし）\n※対象[たいしょう]資格[しかく]の一覧[いちらん]は、社内[しゃない]ポータルサイトでご確認[かくにん]ください。\n※受験[じゅけん]料[りょう]の全額[ぜんがく]補助[ほじょ]は、合格[ごうかく]した場合[ばあい]に限[かぎ]ります。不[ふ]合格[ごうかく]の場合[ばあい]は、同[おな]じ資格[しかく]について年[ねん]1回[いっかい]まで受験[じゅけん]料[りょう]の半額[はんがく]を補助[ほじょ]します。\n\n【申請[しんせい]方法[ほうほう]】\n合格[ごうかく]発表[はっぴょう]日[ひ]から3か月[げつ]以内[いない]に、申請[しんせい]書[しょ]、合格[ごうかく]証明[しょうめい]書[しょ]のコピー、受験[じゅけん]料[りょう]の領収[りょうしゅう]書[しょ]を人事[じんじ]部[ぶ]に提出[ていしゅつ]してください。期限[きげん]を過[す]ぎた申請[しんせい]は受[う]け付[つ]けられません。\n\n【その他[た]】\n・業務[ぎょうむ]時間[じかん]内[ない]に受験[じゅけん]する場合[ばあい]は、事前[じぜん]に上司[じょうし]の許可[きょか]を得[え]てください。\n・講座[こうざ]の受講[じゅこう]料[りょう]や参考[さんこう]書[しょ]代[だい]は、補助[ほじょ]の対象[たいしょう]外[がい]です。\n\n問[と]い合[あ]わせ：人事[じんじ]部[ぶ]　内線[ないせん]2214",
       "translation": "Guide to the Qualification Support System (for employees)\n\nTo support employees in improving their skills, the company will subsidize the costs of obtaining qualifications.\n\n[Eligible employees]\nPermanent and contract employees who have worked for the company for at least one year at the time of application (employees on probation are not eligible)\n\n[Eligible qualifications and support]\nRank A (e.g. SME management consultant, labour and social security attorney): full exam fee + 50,000 yen congratulatory bonus for passing\nRank B (e.g. Nissho Bookkeeping Level 2, TOEIC 730 or above): full exam fee + 10,000 yen congratulatory bonus\nRank C (e.g. Nissho Bookkeeping Level 3, IT Passport): full exam fee (no bonus)\n* Check the list of eligible qualifications on the company portal site.\n* The full exam fee is covered only if you pass. If you fail, half of the exam fee is covered, up to once a year for the same qualification.\n\n[How to apply]\nWithin three months of the date results are announced, submit the application form, a copy of the certificate of passing and the receipt for the exam fee to the Human Resources Department. Late applications cannot be accepted.\n\n[Other]\n- If you take an exam during working hours, get your supervisor's permission in advance.\n- Course fees and the cost of study books are not covered.\n\nInquiries: Human Resources Department, ext. 2214",
       "vocab": [
         {
@@ -1053,12 +1053,12 @@
       ],
       "questions": [
         {
-          "question": "入社[にゅうしゃ]2年目[ねんめ]の正社員[せいしゃいん]の佐藤[さとう]さんは、日商[にっしょう]簿記[ぼき]2級[きゅう]に合格[ごうかく]した。受験料[じゅけんりょう]は8,000円[えん]だった。期限内[きげんない]に申請[しんせい]した場合[ばあい]、佐藤[さとう]さんが受[う]け取[と]れる金額[きんがく]はいくらか。",
+          "question": "入社[にゅうしゃ]2年目[にねんめ]の正社員[せいしゃいん]の佐藤[さとう]さんは、日商[にっしょう]簿記[ぼき]2級[にきゅう]に合格[ごうかく]した。受験料[じゅけんりょう]は8,000円[はっせんえん]だった。期限内[きげんない]に申請[しんせい]した場合[ばあい]、佐藤[さとう]さんが受[う]け取[と]れる金額[きんがく]はいくらか。",
           "choices": [
-            "4,000円",
-            "8,000円",
-            "10,000円",
-            "18,000円"
+            "4,000円[よんせんえん]",
+            "8,000円[はっせんえん]",
+            "10,000円[いちまんえん]",
+            "18,000円[いちまんはっせんえん]"
           ],
           "answer": 3,
           "explanation": "Sato has over a year of service, so he is eligible. Bookkeeping Level 2 is Rank B: full exam fee (8,000 yen) plus a 10,000 yen bonus, 18,000 yen in total. 4,000 yen would be the half-fee support for failing."
@@ -1066,10 +1066,10 @@
         {
           "question": "この制度[せいど]について、正[ただ]しいものはどれか。",
           "choices": [
-            "試用期間中の社員も、合格すれば補助を受けられる。",
-            "不合格だった場合でも、受験料の一部が補助されることがある。",
-            "資格の勉強のための参考書代も補助される。",
-            "申請は、受験した日から3か月以内に行わなければならない。"
+            "試用[しよう]期間[きかん]中[ちゅう]の社員[しゃいん]も、合格[ごうかく]すれば補助[ほじょ]を受[う]けられる。",
+            "不[ふ]合格[ごうかく]だった場合[ばあい]でも、受験[じゅけん]料[りょう]の一部[いちぶ]が補助[ほじょ]されることがある。",
+            "資格[しかく]の勉強[べんきょう]のための参考[さんこう]書[しょ]代[だい]も補助[ほじょ]される。",
+            "申請[しんせい]は、受験[じゅけん]した日[ひ]から3か月[げつ]以内[いない]に行[おこな]わなければならない。"
           ],
           "answer": 1,
           "explanation": "If you fail, half of the exam fee is covered up to once a year. Probationary employees are excluded (1), study books are not covered (3), and the deadline counts from the results announcement date, not the exam date (4)."

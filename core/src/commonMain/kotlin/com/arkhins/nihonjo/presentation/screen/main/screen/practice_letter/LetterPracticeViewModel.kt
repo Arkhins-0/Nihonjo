@@ -54,6 +54,7 @@ class LetterPracticeViewModel(
             _state.value = ScreenState.Configuring(
                 configuration = getConfigurationUseCase(configuration)
             )
+            if (configuration.startAtOnce) configure()
         }
     }
 
@@ -94,6 +95,10 @@ class LetterPracticeViewModel(
         }
 
         reportConfiguration(configurationState)
+    }
+
+    override fun completeLesson() {
+        viewModelScope.launch { practiceQueue.completeLesson() }
     }
 
     override fun submitAnswer(answer: PracticeAnswer) {

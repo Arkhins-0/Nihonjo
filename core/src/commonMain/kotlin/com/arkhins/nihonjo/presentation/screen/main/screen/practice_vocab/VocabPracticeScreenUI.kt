@@ -44,6 +44,8 @@ fun VocabPracticeScreenUI(
     state: State<ScreenState>,
     onConfigured: () -> Unit,
     onFlashcardAnswerRevealClick: () -> Unit,
+    onFlashcardAnswerHideClick: () -> Unit,
+    onLessonDoneClick: () -> Unit,
     onReadingPickerAnswerSelected: (String) -> Unit,
     onNext: (PracticeAnswer) -> Unit,
     onInfoClick: (VocabReviewState) -> Unit,
@@ -107,6 +109,8 @@ fun VocabPracticeScreenUI(
                     ScreenReview(
                         screenState = it,
                         onFlashcardAnswerRevealClick = onFlashcardAnswerRevealClick,
+                        onFlashcardAnswerHideClick = onFlashcardAnswerHideClick,
+                        onLessonDoneClick = onLessonDoneClick,
                         onAnswerSelected = onReadingPickerAnswerSelected,
                         onNextClick = onNext,
                         onInfoClick = onInfoClick,
@@ -204,6 +208,8 @@ private fun ScreenConfiguration(
 private fun ScreenReview(
     screenState: ScreenState.Review,
     onFlashcardAnswerRevealClick: () -> Unit,
+    onFlashcardAnswerHideClick: () -> Unit,
+    onLessonDoneClick: () -> Unit,
     onAnswerSelected: (String) -> Unit,
     onNextClick: (PracticeAnswer) -> Unit,
     onInfoClick: (VocabReviewState) -> Unit,
@@ -220,6 +226,8 @@ private fun ScreenReview(
                     reviewState = currentState,
                     answers = reviewState.answers,
                     onRevealAnswerClick = onFlashcardAnswerRevealClick,
+                    onHideAnswerClick = onFlashcardAnswerHideClick,
+                    onLessonDoneClick = onLessonDoneClick,
                     onNextClick = onNextClick,
                     onInfoClick = { onInfoClick(currentState) },
                 )

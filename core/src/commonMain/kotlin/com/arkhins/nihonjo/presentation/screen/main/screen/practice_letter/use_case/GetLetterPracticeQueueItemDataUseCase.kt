@@ -171,11 +171,13 @@ class DefaultGetLetterPracticeQueueItemDataUseCase(
         isKana: Boolean,
         examples: Paginateable<LetterPracticeExampleWord>
     ): LetterPracticeItemData.ReadingData {
+        val strokes = parseKanjiStrokes(appDataRepository.getStrokes(character))
         return when {
             isKana -> {
                 val kanaInfo = getKanaInfo(character.first())
                 LetterPracticeItemData.KanaReadingData(
                     character = character,
+                    strokes = strokes,
                     examples = examples,
                     kanaSystem = kanaInfo.classification,
                     reading = kanaInfo.reading
@@ -186,6 +188,7 @@ class DefaultGetLetterPracticeQueueItemDataUseCase(
                 val readings = appDataRepository.getReadings(character)
                 LetterPracticeItemData.KanjiReadingData(
                     character = character,
+                    strokes = strokes,
                     examples = examples,
                     radicals = appDataRepository.getRadicalsInCharacter(character),
                     on = readings.filter { it.value == ReadingType.ON }

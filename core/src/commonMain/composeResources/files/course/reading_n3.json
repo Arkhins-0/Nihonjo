@@ -3,9 +3,9 @@
   "passages": [
     {
       "id": "n3-r01",
-      "title": "お客様へのメール",
+      "title": "お客[きゃく]様[さま]へのメール",
       "kind": "short",
-      "text": "株式会社[かぶしきがいしゃ]みどり商事[しょうじ]\n鈴木[すずき]様\n\nいつもお世話になっております。さくら印刷[いんさつ]の木村です。\n\nご注文いただいたパンフレット500部ですが、印刷機の故障[こしょう]のため、お約束していた20日にお届けすることができなくなりました。大変申し訳ございません。23日の午前中にはお届けできる予定です。\n\nもし20日に必要な分がございましたら、100部だけ先にお届けすることも可能です。その場合は、18日までにご連絡ください。\n\nさくら印刷　木村",
+      "text": "株式会社[かぶしきがいしゃ]みどり商事[しょうじ]\n鈴木[すずき]様[さま]\n\nいつもお世話[せわ]になっております。さくら印刷[いんさつ]の木村[きむら]です。\n\nご注文[ちゅうもん]いただいたパンフレット500部[ごひゃくぶ]ですが、印刷[いんさつ]機[き]の故障[こしょう]のため、お約束[やくそく]していた20日[はつか]にお届[とど]けすることができなくなりました。大変[たいへん]申[もう]し訳[わけ]ございません。23日[にじゅうさんにち]の午前[ごぜん]中[ちゅう]にはお届[とど]けできる予定[よてい]です。\n\nもし20日[はつか]に必要[ひつよう]な分[ぶん]がございましたら、100部[ひゃくぶ]だけ先[さき]にお届[とど]けすることも可能[かのう]です。その場合[ばあい]は、18日[じゅうはちにち]までにご連絡[れんらく]ください。\n\nさくら印刷[いんさつ]　木村[きむら]",
       "translation": "Midori Trading Co., Ltd.\nMr. Suzuki\n\nThank you as always for your business. This is Kimura from Sakura Printing.\n\nRegarding the 500 brochures you ordered: because our printing machine has broken down, we will not be able to deliver them on the 20th as promised. We sincerely apologize. We expect to be able to deliver them on the morning of the 23rd.\n\nIf you need some of them on the 20th, we can deliver just 100 copies ahead of the rest. In that case, please contact us by the 18th.\n\nKimura, Sakura Printing",
       "vocab": [
         {
@@ -46,23 +46,23 @@
       ],
       "questions": [
         {
-          "question": "鈴木さんが20日にパンフレットが必要な場合、どうしなければならないか。",
+          "question": "鈴木[すずき]さんが20日[はつか]にパンフレットが必要[ひつよう]な場合[ばあい]、どうしなければならないか。",
           "choices": [
-            "20日までに木村さんに連絡する",
-            "18日までに木村さんに連絡する",
-            "23日の午前中にパンフレットを取りに行く",
-            "注文を500部から100部に変える"
+            "20日[はつか]までに木村[きむら]さんに連絡[れんらく]する",
+            "18日[じゅうはちにち]までに木村[きむら]さんに連絡[れんらく]する",
+            "23日[にじゅうさんにち]の午前[ごぜん]中[ちゅう]にパンフレットを取[と]りに行[い]く",
+            "注文[ちゅうもん]を500部[ごひゃくぶ]から100部[ひゃくぶ]に変[か]える"
           ],
           "answer": 1,
-          "explanation": "その場合は、18日までにご連絡ください. The 20th is the day the brochures are needed, not the deadline for contacting. Sending 100 copies early is in addition to the rest, not a change of the order."
+          "explanation": "その場合[ばあい]は、18日[じゅうはちにち]までにご連絡[れんらく]ください. The 20th is the day the brochures are needed, not the deadline for contacting. Sending 100 copies early is in addition to the rest, not a change of the order."
         }
       ]
     },
     {
       "id": "n3-r02",
-      "title": "待つ時間",
+      "title": "待[ま]つ時間[じかん]",
       "kind": "short",
-      "text": "最近、どこでも待つ時間が短くなった。電車が来る時刻はスマホですぐに調べられるし、買い物もネットで注文すれば次の日には届く。便利になったのはいいことだが、そのせいで、私たちは少し待つだけでいらいらするようになったのではないだろうか。\n\n子どものころ、遠くに住む祖母[そぼ]からの手紙を、何日も楽しみに待っていたことを思い出す。待っている間の気持ちも、大切な時間の一部だったのだと思う。",
+      "text": "最近[さいきん]、どこでも待[ま]つ時間[じかん]が短[みじか]くなった。電車[でんしゃ]が来[く]る時刻[じこく]はスマホですぐに調[しら]べられるし、買[か]い物[もの]もネットで注文[ちゅうもん]すれば次[つぎ]の日[ひ]には届[とど]く。便利[べんり]になったのはいいことだが、そのせいで、私[わたし]たちは少[すこ]し待[ま]つだけでいらいらするようになったのではないだろうか。\n\n子[こ]どものころ、遠[とお]くに住[す]む祖母[そぼ]からの手紙[てがみ]を、何日[なんにち]も楽[たの]しみに待[ま]っていたことを思[おも]い出[だ]す。待[ま]っている間[あいだ]の気持[きも]ちも、大切[たいせつ]な時間[じかん]の一部[いちぶ]だったのだと思[おも]う。",
       "translation": "These days, the time we spend waiting has become shorter everywhere. You can instantly look up on your phone when the train will come, and if you order something online, it arrives the next day. It's a good thing that life has become convenient, but hasn't it also made us get irritated after waiting just a little?\n\nI remember, as a child, waiting for days, full of anticipation, for letters from my grandmother who lived far away. I think the feelings I had while waiting were also part of a precious time.",
       "vocab": [
         {
@@ -98,23 +98,23 @@
       ],
       "questions": [
         {
-          "question": "筆者[ひっしゃ]の考えに合うものはどれか。",
+          "question": "筆者[ひっしゃ]の考[かんが]えに合[あ]うものはどれか。",
           "choices": [
-            "待つ時間は、できるだけ短くしたほうがいい",
-            "便利な生活をやめて、昔の生活にもどるべきだ",
-            "待つ時間にも、大切な意味がある",
-            "手紙のほうがメールより気持ちが伝わる"
+            "待[ま]つ時間[じかん]は、できるだけ短[みじか]くしたほうがいい",
+            "便利[べんり]な生活[せいかつ]をやめて、昔[むかし]の生活[せいかつ]にもどるべきだ",
+            "待[ま]つ時間[じかん]にも、大切[たいせつ]な意味[いみ]がある",
+            "手紙[てがみ]のほうがメールより気持[きも]ちが伝[つた]わる"
           ],
           "answer": 2,
-          "explanation": "The essay ends with 待っている間の気持ちも、大切な時間の一部だった. The writer says convenience is good, so returning to the old life is too strong; letters vs. e-mail is never compared."
+          "explanation": "The essay ends with 待[ま]っている間[あいだ]の気持[きも]ちも、大切[たいせつ]な時間[じかん]の一部[いちぶ]だった. The writer says convenience is good, so returning to the old life is too strong; letters vs. e-mail is never compared."
         }
       ]
     },
     {
       "id": "n3-r03",
-      "title": "社員のみなさんへ",
+      "title": "社員[しゃいん]のみなさんへ",
       "kind": "short",
-      "text": "社員のみなさんへ\n\n来週の月曜日から、3階の会議室でエアコンの工事が始まります。工事は約1週間かかる予定です。その間、3階の会議室は使えませんので、会議をする場合は5階の会議室を使ってください。\n\n5階の会議室を使うときは、前の日までに総務課[そうむか]の山田に予約をお願いします。なお、工事の音が大きい日もありますので、ご理解ください。\n\n総務課　山田",
+      "text": "社員[しゃいん]のみなさんへ\n\n来週[らいしゅう]の月曜[げつよう]日[び]から、3階[さんがい]の会議[かいぎ]室[しつ]でエアコンの工事[こうじ]が始[はじ]まります。工事[こうじ]は約[やく]1週間[いっしゅうかん]かかる予定[よてい]です。その間[あいだ]、3階[さんがい]の会議[かいぎ]室[しつ]は使[つか]えませんので、会議[かいぎ]をする場合[ばあい]は5階[ごかい]の会議[かいぎ]室[しつ]を使[つか]ってください。\n\n5階[ごかい]の会議[かいぎ]室[しつ]を使[つか]うときは、前[まえ]の日[ひ]までに総務課[そうむか]の山田[やまだ]に予約[よやく]をお願[ねが]いします。なお、工事[こうじ]の音[おと]が大[おお]きい日[ひ]もありますので、ご理解[りかい]ください。\n\n総務[そうむ]課[か]　山田[やまだ]",
       "translation": "To all employees\n\nFrom next Monday, air-conditioning work will begin in the 3rd-floor meeting room. The work is expected to take about one week. During that time the 3rd-floor meeting room cannot be used, so if you hold a meeting, please use the 5th-floor meeting room.\n\nWhen you use the 5th-floor meeting room, please book it with Yamada in General Affairs by the day before. Also, there will be some days when the construction is loud, so we ask for your understanding.\n\nYamada, General Affairs",
       "vocab": [
         {
@@ -150,23 +150,23 @@
       ],
       "questions": [
         {
-          "question": "来週、会議室を使いたい社員はどうしなければならないか。",
+          "question": "来週[らいしゅう]、会議[かいぎ]室[しつ]を使[つか]いたい社員[しゃいん]はどうしなければならないか。",
           "choices": [
-            "前の日までに、山田さんに5階の会議室を予約する",
-            "前の日までに、山田さんに3階の会議室を予約する",
-            "工事が終わるまで、会議をしないようにする",
-            "当日、5階の会議室に直接行って使う"
+            "前[まえ]の日[ひ]までに、山田[やまだ]さんに5階[ごかい]の会議[かいぎ]室[しつ]を予約[よやく]する",
+            "前[まえ]の日[ひ]までに、山田[やまだ]さんに3階[さんがい]の会議[かいぎ]室[しつ]を予約[よやく]する",
+            "工事[こうじ]が終[お]わるまで、会議[かいぎ]をしないようにする",
+            "当日[とうじつ]、5階[ごかい]の会議[かいぎ]室[しつ]に直接[ちょくせつ]行[い]って使[つか]う"
           ],
           "answer": 0,
-          "explanation": "The 3rd-floor room is closed for the work, so the 5th-floor room must be used, and it must be booked with Yamada by the day before (前の日までに…予約をお願いします). Just going there on the day is not allowed."
+          "explanation": "The 3rd-floor room is closed for the work, so the 5th-floor room must be used, and it must be booked with Yamada by the day before (前[まえ]の日[ひ]までに…予約[よやく]をお願[ねが]いします). Just going there on the day is not allowed."
         }
       ]
     },
     {
       "id": "n3-r04",
-      "title": "友だちへのメール",
+      "title": "友[とも]だちへのメール",
       "kind": "short",
-      "text": "ゆかへ\n\nキャンプのさそい、ありがとう。すごく行きたかったんだけど、その週末は弟の結婚式[けっこんしき]があって、どうしても行けないんだ。ごめんね。\n\nそのかわり、来月の連休に、みんなで集まってバーベキューをするのはどうかな。うちの近くの川原[かわら]なら、道具も借りられるし、駅からも歩いて行けるよ。みんなの都合[つごう]を聞いてみてくれる？\n\nまゆみ",
+      "text": "ゆかへ\n\nキャンプのさそい、ありがとう。すごく行[い]きたかったんだけど、その週末[しゅうまつ]は弟[おとうと]の結婚式[けっこんしき]があって、どうしても行[い]けないんだ。ごめんね。\n\nそのかわり、来月[らいげつ]の連休[れんきゅう]に、みんなで集[あつ]まってバーベキューをするのはどうかな。うちの近[ちか]くの川原[かわら]なら、道具[どうぐ]も借[か]りられるし、駅[えき]からも歩[ある]いて行[い]けるよ。みんなの都合[つごう]を聞[き]いてみてくれる？\n\nまゆみ",
       "translation": "Yuka,\n\nThanks for inviting me camping. I really wanted to go, but my younger brother's wedding is that weekend, so there's no way I can make it. Sorry.\n\nInstead, how about we all get together for a barbecue during next month's long weekend? At the riverbank near my place you can rent equipment, and it's within walking distance of the station. Could you ask everyone when they're free?\n\nMayumi",
       "vocab": [
         {
@@ -207,15 +207,15 @@
       ],
       "questions": [
         {
-          "question": "まゆみさんがゆかさんにしてほしいことは何か。",
+          "question": "まゆみさんがゆかさんにしてほしいことは何[なに]か。",
           "choices": [
-            "キャンプの日を来月の連休に変えること",
-            "弟の結婚式にいっしょに行くこと",
-            "バーベキューの道具を借りてくること",
-            "バーベキューについて、みんなの都合を聞くこと"
+            "キャンプの日[ひ]を来月[らいげつ]の連休[れんきゅう]に変[か]えること",
+            "弟[おとうと]の結婚[けっこん]式[しき]にいっしょに行[い]くこと",
+            "バーベキューの道具[どうぐ]を借[か]りてくること",
+            "バーベキューについて、みんなの都合[つごう]を聞[き]くこと"
           ],
           "answer": 3,
-          "explanation": "The request is みんなの都合を聞いてみてくれる？ Mayumi proposes a separate barbecue rather than moving the camping trip, and the equipment can be rented at the site; she does not ask Yuka to get it."
+          "explanation": "The request is みんなの都合[つごう]を聞[き]いてみてくれる？ Mayumi proposes a separate barbecue rather than moving the camping trip, and the equipment can be rented at the site; she does not ask Yuka to get it."
         }
       ]
     },
@@ -223,7 +223,7 @@
       "id": "n3-r05",
       "title": "ビニール傘[がさ]",
       "kind": "short",
-      "text": "日本では、一年間に何千万本ものビニール傘[がさ]が売られていると言われている。安くてどこでも買えるため、急に雨が降ったときには便利だ。しかし、その手軽さのせいで、電車や店に忘れても取りに来ない人が多い。駅などに届けられる忘れ物の中でも、傘[かさ]はいつも多い物の一つだ。\n\n最近は、駅などで傘を借りて、別の場所で返せるサービスも増えてきた。必要なときだけ借りるという考え方は、ごみを減らすことにもつながるだろう。",
+      "text": "日本[にほん]では、一年間[いちねんかん]に何千[なんぜん]万本[まんぼん]ものビニール傘[がさ]が売[う]られていると言[い]われている。安[やす]くてどこでも買[か]えるため、急[きゅう]に雨[あめ]が降[ふ]ったときには便利[べんり]だ。しかし、その手軽[てがる]さのせいで、電車[でんしゃ]や店[みせ]に忘[わす]れても取[と]りに来[こ]ない人[ひと]が多[おお]い。駅[えき]などに届[とど]けられる忘[わす]れ物[もの]の中[なか]でも、傘[かさ]はいつも多[おお]い物[もの]の一[ひと]つだ。\n\n最近[さいきん]は、駅[えき]などで傘[かさ]を借[か]りて、別[べつ]の場所[ばしょ]で返[かえ]せるサービスも増[ふ]えてきた。必要[ひつよう]なときだけ借[か]りるという考[かんが]え方[かた]は、ごみを減[へ]らすことにもつながるだろう。",
       "translation": "It is said that tens of millions of clear plastic umbrellas are sold in Japan every year. Because they are cheap and can be bought anywhere, they are handy when it suddenly starts to rain. But because they are so easy to get, many people never come back for them when they leave them on a train or in a shop. Among lost items handed in at stations and similar places, umbrellas are always one of the most common.\n\nRecently, services that let you borrow an umbrella at a station or elsewhere and return it at a different place have been increasing. The idea of borrowing only when you need one will probably also help reduce waste.",
       "vocab": [
         {
@@ -259,23 +259,23 @@
       ],
       "questions": [
         {
-          "question": "筆者[ひっしゃ]は、傘[かさ]を借りるサービスについてどう考えているか。",
+          "question": "筆者[ひっしゃ]は、傘[かさ]を借[か]りるサービスについてどう考[かんが]えているか。",
           "choices": [
-            "ごみを減らすことに役に立つだろう",
-            "ビニール傘より高いので、使う人は少ないだろう",
-            "忘れ物を届ける人が増えるだろう",
-            "傘を買う人がいなくなるだろう"
+            "ごみを減[へ]らすことに役[やく]に立[た]つだろう",
+            "ビニール傘[がさ]より高[たか]いので、使[つか]う人[ひと]は少[すく]ないだろう",
+            "忘[わす]れ物[もの]を届[とど]ける人[ひと]が増[ふ]えるだろう",
+            "傘[かさ]を買[か]う人[ひと]がいなくなるだろう"
           ],
           "answer": 0,
-          "explanation": "The last sentence says borrowing only when needed ごみを減らすことにもつながるだろう. Price, the number of people handing in lost items, and people no longer buying umbrellas are not discussed."
+          "explanation": "The last sentence says borrowing only when needed ごみを減[へ]らすことにもつながるだろう. Price, the number of people handing in lost items, and people no longer buying umbrellas are not discussed."
         }
       ]
     },
     {
       "id": "n3-r06",
-      "title": "四十歳からのピアノ",
+      "title": "四十歳[よんじゅっさい]からのピアノ",
       "kind": "medium",
-      "text": "四十歳を過ぎてから、ピアノを習い始めた。子どものころ、近所の友だちがピアノ教室に通っているのを見て、ずっとうらやましく思っていたのだが、家にはピアノを買う余裕[よゆう]がなかった。そのまま大人になり、仕事や子育てに追われるうちに、そんな気持ちも忘れていた。\n\nきっかけは、娘[むすめ]が小学生のころに使っていた古いキーボードだった。部屋を片付けていたときに見つけて、何となく音を出してみたら、昔の気持ちがよみがえってきたのだ。\n\n実際に習ってみると、思っていたよりずっと難しい。右手と左手が別々の動きをすることに、なかなか慣れない。先生の前では緊張[きんちょう]して、家では弾[ひ]ける曲が弾けなくなることもある。それでも、弾ける曲が少しずつ増えていくのは本当にうれしい。\n\n若いころのように早くは上達しないが、急ぐ必要はない。だれかと比べるのではなく、去年の自分より少しうまくなっていればいいのだと考えるようになってから、練習がもっと楽しくなった。",
+      "text": "四十歳[よんじゅっさい]を過[す]ぎてから、ピアノを習[なら]い始[はじ]めた。子[こ]どものころ、近所[きんじょ]の友[とも]だちがピアノ教室[きょうしつ]に通[かよ]っているのを見[み]て、ずっとうらやましく思[おも]っていたのだが、家[いえ]にはピアノを買[か]う余裕[よゆう]がなかった。そのまま大人[おとな]になり、仕事[しごと]や子育[こそだ]てに追[お]われるうちに、そんな気持[きも]ちも忘[わす]れていた。\n\nきっかけは、娘[むすめ]が小学[しょうがく]生[せい]のころに使[つか]っていた古[ふる]いキーボードだった。部屋[へや]を片付[かたづ]けていたときに見[み]つけて、何[なん]となく音[おと]を出[だ]してみたら、昔[むかし]の気持[きも]ちがよみがえってきたのだ。\n\n実際[じっさい]に習[なら]ってみると、思[おも]っていたよりずっと難[むずか]しい。右手[みぎて]と左手[ひだりて]が別々[べつべつ]の動[うご]きをすることに、なかなか慣[な]れない。先生[せんせい]の前[まえ]では緊張[きんちょう]して、家[いえ]では弾[ひ]ける曲[きょく]が弾[ひ]けなくなることもある。それでも、弾[ひ]ける曲[きょく]が少[すこ]しずつ増[ふ]えていくのは本当[ほんとう]にうれしい。\n\n若[わか]いころのように早[はや]くは上達[じょうたつ]しないが、急[いそ]ぐ必要[ひつよう]はない。だれかと比[くら]べるのではなく、去年[きょねん]の自分[じぶん]より少[すこ]しうまくなっていればいいのだと考[かんが]えるようになってから、練習[れんしゅう]がもっと楽[たの]しくなった。",
       "translation": "I started learning the piano after turning forty. As a child, I saw friends in my neighborhood going to piano lessons and always envied them, but my family could not afford to buy a piano. I grew up like that, and while I was kept busy with work and raising children, I forgot that feeling.\n\nWhat got me started was an old keyboard my daughter used when she was in elementary school. I found it while tidying a room, and when I casually played a few notes, my old feelings came back.\n\nActually taking lessons, I find it much harder than I expected. I just can't get used to my right and left hands making different movements. In front of my teacher I get nervous, and sometimes I can't play pieces I can play at home. Even so, I'm truly happy that the number of pieces I can play is growing little by little.\n\nI don't improve as quickly as I would have when young, but there is no need to hurry. Since I started thinking that, rather than comparing myself to someone else, it's enough to be a little better than I was last year, practicing has become even more enjoyable.",
       "vocab": [
         {
@@ -321,45 +321,45 @@
       ],
       "questions": [
         {
-          "question": "筆者[ひっしゃ]が子どものころピアノを習わなかったのは、なぜか。",
+          "question": "筆者[ひっしゃ]が子[こ]どものころピアノを習[なら]わなかったのは、なぜか。",
           "choices": [
-            "ピアノに興味がなかったから",
-            "近所にピアノ教室がなかったから",
-            "家にピアノを買うお金がなかったから",
-            "勉強が忙しかったから"
+            "ピアノに興味[きょうみ]がなかったから",
+            "近所[きんじょ]にピアノ教室[きょうしつ]がなかったから",
+            "家[いえ]にピアノを買[か]うお金[かね]がなかったから",
+            "勉強[べんきょう]が忙[いそが]しかったから"
           ],
           "answer": 2,
-          "explanation": "家にはピアノを買う余裕がなかった. The writer envied friends who took lessons, so lack of interest is the opposite, and there was a piano school that the friends attended."
+          "explanation": "家[いえ]にはピアノを買[か]う余裕[よゆう]がなかった. The writer envied friends who took lessons, so lack of interest is the opposite, and there was a piano school that the friends attended."
         },
         {
-          "question": "筆者がピアノを習い始めたきっかけは何か。",
+          "question": "筆者[ひっしゃ]がピアノを習[なら]い始[はじ]めたきっかけは何[なに]か。",
           "choices": [
-            "娘にピアノを教えてほしいと言われたこと",
-            "部屋で見つけた古いキーボードを弾いてみたこと",
-            "近所の友だちがピアノを習っているのを見たこと",
-            "仕事でピアノが必要になったこと"
+            "娘[むすめ]にピアノを教[おし]えてほしいと言[い]われたこと",
+            "部屋[へや]で見[み]つけた古[ふる]いキーボードを弾[ひ]いてみたこと",
+            "近所[きんじょ]の友[とも]だちがピアノを習[なら]っているのを見[み]たこと",
+            "仕事[しごと]でピアノが必要[ひつよう]になったこと"
           ],
           "answer": 1,
-          "explanation": "きっかけは…古いキーボードだった, found while tidying. Seeing friends take lessons happened in childhood and explains the old wish, but it was not the trigger for starting now."
+          "explanation": "きっかけは…古[ふる]いキーボードだった, found while tidying. Seeing friends take lessons happened in childhood and explains the old wish, but it was not the trigger for starting now."
         },
         {
-          "question": "練習がもっと楽しくなったのは、筆者がどのように考えるようになったからか。",
+          "question": "練習[れんしゅう]がもっと楽[たの]しくなったのは、筆者[ひっしゃ]がどのように考[かんが]えるようになったからか。",
           "choices": [
-            "前の自分より少しでもうまくなっていればいい",
-            "若い人と同じぐらい早く上達しなければならない",
-            "先生の前でも緊張しないで弾けるようにしたい",
-            "弾ける曲の数をほかの人と比べたほうがいい"
+            "前[まえ]の自分[じぶん]より少[すこ]しでもうまくなっていればいい",
+            "若[わか]い人[ひと]と同[おな]じぐらい早[はや]く上達[じょうたつ]しなければならない",
+            "先生[せんせい]の前[まえ]でも緊張[きんちょう]しないで弾[ひ]けるようにしたい",
+            "弾[ひ]ける曲[きょく]の数[かず]をほかの人[ひと]と比[くら]べたほうがいい"
           ],
           "answer": 0,
-          "explanation": "The final sentence: 去年の自分より少しうまくなっていればいいのだと考えるようになってから、練習がもっと楽しくなった. The writer explicitly rejects comparing with others and says there is no need to hurry."
+          "explanation": "The final sentence: 去年[きょねん]の自分[じぶん]より少[すこ]しうまくなっていればいいのだと考[かんが]えるようになってから、練習[れんしゅう]がもっと楽[たの]しくなった. The writer explicitly rejects comparing with others and says there is no need to hurry."
         }
       ]
     },
     {
       "id": "n3-r07",
-      "title": "家で働くということ",
+      "title": "家[いえ]で働[はたら]くということ",
       "kind": "medium",
-      "text": "私の会社では、二年前から週に二日、家で仕事ができるようになった。最初は、通勤[つうきん]の時間がなくなって、朝ゆっくりできることがただうれしかった。\n\nしかし、しばらくすると、困ることも出てきた。一つは、仕事と生活の区別がつきにくいことだ。家にいると、夜遅くなってもつい仕事のメールを確認してしまう。もう一つは、同僚[どうりょう]と話す機会が減ったことだ。会社にいたときは、ちょっとしたことでもすぐに隣[となり]の人に聞けたが、家からだとわざわざ連絡しなければならないので、つい一人で悩[なや]んでしまう。\n\nそこで私は、自分なりのルールを作った。家で働く日も仕事は六時までにして、それ以降はパソコンを開かない。また、困ったことがあれば、小さなことでも遠慮[えんりょ]せずにチャットで相談するようにした。すると、同僚からも気軽に質問が来るようになり、前より仕事がスムーズに進むようになった。",
+      "text": "私[わたし]の会社[かいしゃ]では、二年[にねん]前[まえ]から週[しゅう]に二日[ふつか]、家[いえ]で仕事[しごと]ができるようになった。最初[さいしょ]は、通勤[つうきん]の時間[じかん]がなくなって、朝[あさ]ゆっくりできることがただうれしかった。\n\nしかし、しばらくすると、困[こま]ることも出[で]てきた。一[ひと]つは、仕事[しごと]と生活[せいかつ]の区別[くべつ]がつきにくいことだ。家[いえ]にいると、夜[よる]遅[おそ]くなってもつい仕事[しごと]のメールを確認[かくにん]してしまう。もう一[ひと]つは、同僚[どうりょう]と話[はな]す機会[きかい]が減[へ]ったことだ。会社[かいしゃ]にいたときは、ちょっとしたことでもすぐに隣[となり]の人[ひと]に聞[き]けたが、家[いえ]からだとわざわざ連絡[れんらく]しなければならないので、つい一人[ひとり]で悩[なや]んでしまう。\n\nそこで私[わたし]は、自分[じぶん]なりのルールを作[つく]った。家[いえ]で働[はたら]く日[ひ]も仕事[しごと]は六時[ろくじ]までにして、それ以降[いこう]はパソコンを開[ひら]かない。また、困[こま]ったことがあれば、小[ちい]さなことでも遠慮[えんりょ]せずにチャットで相談[そうだん]するようにした。すると、同僚[どうりょう]からも気軽[きがる]に質問[しつもん]が来[こ]るようになり、前[まえ]より仕事[しごと]がスムーズに進[すす]むようになった。",
       "translation": "At my company, for the past two years we have been able to work from home two days a week. At first I was simply happy that commuting time had disappeared and I could take it easy in the morning.\n\nAfter a while, however, some problems came up. One is that it's hard to separate work from the rest of life. When I'm at home, I end up checking work e-mail even late at night. The other is that I have fewer chances to talk with colleagues. When I was at the office, I could immediately ask the person next to me about even small things, but from home I have to go out of my way to contact someone, so I tend to struggle alone.\n\nSo I made my own rules. Even on days I work from home, I stop work at six and don't open my computer after that. Also, if I have a problem, even a small one, I now consult people by chat without holding back. Then my colleagues also started sending me questions casually, and work began going more smoothly than before.",
       "vocab": [
         {
@@ -405,34 +405,34 @@
       ],
       "questions": [
         {
-          "question": "筆者[ひっしゃ]が家で働くようになって困ったことは何か。",
+          "question": "筆者[ひっしゃ]が家[いえ]で働[はたら]くようになって困[こま]ったことは何[なに]か。",
           "choices": [
-            "通勤の時間が前より長くなったこと",
-            "仕事と生活の区別がつきにくく、同僚と話す機会が減ったこと",
-            "家では会社のパソコンが使えないこと",
-            "朝早く起きなければならなくなったこと"
+            "通勤[つうきん]の時間[じかん]が前[まえ]より長[なが]くなったこと",
+            "仕事[しごと]と生活[せいかつ]の区別[くべつ]がつきにくく、同僚[どうりょう]と話[はな]す機会[きかい]が減[へ]ったこと",
+            "家[いえ]では会社[かいしゃ]のパソコンが使[つか]えないこと",
+            "朝[あさ]早[はや]く起[お]きなければならなくなったこと"
           ],
           "answer": 1,
-          "explanation": "The second paragraph lists two problems: 仕事と生活の区別がつきにくいこと and 同僚と話す機会が減ったこと. Commuting time disappeared, and mornings became more relaxed, which are the opposite of choices 1 and 4."
+          "explanation": "The second paragraph lists two problems: 仕事[しごと]と生活[せいかつ]の区別[くべつ]がつきにくいこと and 同僚[どうりょう]と話[はな]す機会[きかい]が減[へ]ったこと. Commuting time disappeared, and mornings became more relaxed, which are the opposite of choices 1 and 4."
         },
         {
-          "question": "「自分なりのルール」を作った結果、どうなったか。",
+          "question": "「自分[じぶん]なりのルール」を作[つく]った結果[けっか]、どうなったか。",
           "choices": [
-            "会社に行く日が増えた",
-            "一人で悩む時間が増えた",
-            "夜もメールを確認するようになった",
-            "同僚とのやりとりが増え、仕事が進むようになった"
+            "会社[かいしゃ]に行[い]く日[ひ]が増[ふ]えた",
+            "一人[ひとり]で悩[なや]む時間[じかん]が増[ふ]えた",
+            "夜[よる]もメールを確認[かくにん]するようになった",
+            "同僚[どうりょう]とのやりとりが増[ふ]え、仕事[しごと]が進[すす]むようになった"
           ],
           "answer": 3,
-          "explanation": "After the rules, 同僚からも気軽に質問が来るようになり、前より仕事がスムーズに進むようになった. Struggling alone and checking mail at night were the problems before the rules."
+          "explanation": "After the rules, 同僚[どうりょう]からも気軽[きがる]に質問[しつもん]が来[こ]るようになり、前[まえ]より仕事[しごと]がスムーズに進[すす]むようになった. Struggling alone and checking mail at night were the problems before the rules."
         }
       ]
     },
     {
       "id": "n3-r08",
-      "title": "打ち水[うちみず]",
+      "title": "打[う]ち水[うちみず]",
       "kind": "medium",
-      "text": "夏の暑い日に、家の前や道に水をまく「打ち水[うちみず]」という習慣が日本にはある。昔から行われてきたもので、最近では町のイベントとして、たくさんの人が集まっていっせいに水をまくこともある。\n\n水をまくと涼[すず]しくなるのは、水が蒸発[じょうはつ]するときに、まわりの熱をうばうからだ。汗[あせ]をかくと体が冷えるのと同じしくみである。また、ぬれた地面を見ると、気持ちの上でも涼しく感じられるという人も多い。\n\nただし、打ち水には効果的な時間がある。日差しの強い昼間にまくと、水がすぐに蒸発してしまい、かえって蒸[む]し暑く感じることがある。そのため、朝や夕方の、比較的[ひかくてき]気温が低い時間にまくのがよいと言われている。また、水道の水ではなく、お風呂[ふろ]の残り湯や雨水を使えば、水のむだにもならない。\n\n電気を使わずに、少しでも涼しく過ごせる打ち水は、昔の人の知恵[ちえ]だと言えるだろう。",
+      "text": "夏[なつ]の暑[あつ]い日[ひ]に、家[いえ]の前[まえ]や道[みち]に水[みず]をまく「打[う]ち水[うちみず]」という習慣[しゅうかん]が日本[にほん]にはある。昔[むかし]から行[おこな]われてきたもので、最近[さいきん]では町[まち]のイベントとして、たくさんの人[ひと]が集[あつ]まっていっせいに水[みず]をまくこともある。\n\n水[みず]をまくと涼[すず]しくなるのは、水[みず]が蒸発[じょうはつ]するときに、まわりの熱[ねつ]をうばうからだ。汗[あせ]をかくと体[からだ]が冷[ひ]えるのと同[おな]じしくみである。また、ぬれた地面[じめん]を見[み]ると、気持[きも]ちの上[うえ]でも涼[すず]しく感[かん]じられるという人[ひと]も多[おお]い。\n\nただし、打[う]ち水[みず]には効果[こうか]的[てき]な時間[じかん]がある。日差[ひざ]しの強[つよ]い昼間[ひるま]にまくと、水[みず]がすぐに蒸発[じょうはつ]してしまい、かえって蒸[む]し暑[あつ]く感[かん]じることがある。そのため、朝[あさ]や夕方[ゆうがた]の、比較的[ひかくてき]気温[きおん]が低[ひく]い時間[じかん]にまくのがよいと言[い]われている。また、水道[すいどう]の水[みず]ではなく、お風呂[ふろ]の残[のこ]り湯[ゆ]や雨水[あまみず]を使[つか]えば、水[みず]のむだにもならない。\n\n電気[でんき]を使[つか]わずに、少[すこ]しでも涼[すず]しく過[す]ごせる打[う]ち水[みず]は、昔[むかし]の人[ひと]の知恵[ちえ]だと言[い]えるだろう。",
       "translation": "In Japan there is a custom called uchimizu: sprinkling water in front of the house or on the street on hot summer days. It has been practiced for a long time, and recently, as a town event, many people sometimes gather and sprinkle water all at once.\n\nSprinkling water makes it cooler because when water evaporates, it takes heat away from its surroundings. It is the same mechanism by which your body cools down when you sweat. Many people also say that just seeing the wet ground makes them feel cooler.\n\nHowever, there are times when uchimizu works best. If you sprinkle water in the middle of the day when the sun is strong, the water evaporates right away and it can actually feel more humid and hot. For that reason, it is said to be best to do it in the morning or evening, when the temperature is relatively low. Also, if you use leftover bath water or rainwater instead of tap water, no water is wasted.\n\nUchimizu, which lets you stay at least a little cooler without using electricity, can be called a piece of wisdom from people of the past.",
       "vocab": [
         {
@@ -483,34 +483,34 @@
       ],
       "questions": [
         {
-          "question": "水をまくと涼[すず]しくなるのは、なぜか。",
+          "question": "水[みず]をまくと涼[すず]しくなるのは、なぜか。",
           "choices": [
-            "水道の水が冷たくて、地面が冷えるから",
-            "水が蒸発するときに、まわりの熱をうばうから",
-            "水をまくと、風が強くなるから",
-            "水をまくと、日差しが弱くなるから"
+            "水道[すいどう]の水[みず]が冷[つめ]たくて、地面[じめん]が冷[ひ]えるから",
+            "水[みず]が蒸発[じょうはつ]するときに、まわりの熱[ねつ]をうばうから",
+            "水[みず]をまくと、風[かぜ]が強[つよ]くなるから",
+            "水[みず]をまくと、日差[ひざ]しが弱[よわ]くなるから"
           ],
           "answer": 1,
-          "explanation": "水が蒸発するときに、まわりの熱をうばうからだ. The text compares it to sweating; the temperature of tap water is not the reason, and it even suggests using other water."
+          "explanation": "水[みず]が蒸発[じょうはつ]するときに、まわりの熱[ねつ]をうばうからだ. The text compares it to sweating; the temperature of tap water is not the reason, and it even suggests using other water."
         },
         {
-          "question": "打ち水について、本文の内容と合うものはどれか。",
+          "question": "打[う]ち水[みず]について、本文[ほんぶん]の内容[ないよう]と合[あ]うものはどれか。",
           "choices": [
-            "日差しの強い昼間にまくのが、いちばん効果がある",
-            "水道の水を使わなければならない",
-            "最近は、あまり行われなくなった",
-            "朝や夕方にまくのがよいと言われている"
+            "日差[ひざ]しの強[つよ]い昼間[ひるま]にまくのが、いちばん効果[こうか]がある",
+            "水道[すいどう]の水[みず]を使[つか]わなければならない",
+            "最近[さいきん]は、あまり行[おこな]われなくなった",
+            "朝[あさ]や夕方[ゆうがた]にまくのがよいと言[い]われている"
           ],
           "answer": 3,
-          "explanation": "朝や夕方の…時間にまくのがよいと言われている. Midday sprinkling can make it feel muggier (the opposite of choice 1), bath or rain water is recommended, and it is now even held as town events."
+          "explanation": "朝[あさ]や夕方[ゆうがた]の…時間[じかん]にまくのがよいと言[い]われている. Midday sprinkling can make it feel muggier (the opposite of choice 1), bath or rain water is recommended, and it is now even held as town events."
         }
       ]
     },
     {
       "id": "n3-r09",
-      "title": "島での暮らし",
+      "title": "島[しま]での暮[く]らし",
       "kind": "medium",
-      "text": "三年前、東京の会社をやめて、家族で瀬戸内[せとうち]の小さな島に引っ越した。島の人口は約八百人で、コンビニもなければ、大きな病院もない。周りの人からは「不便じゃないの？」とよく聞かれる。\n\nたしかに不便なことは多い。買い物は週に一度、船で本土[ほんど]のスーパーまで行く。病気になったときも、すぐに専門[せんもん]の医者にみてもらえるわけではない。\n\nそれでも、ここに来てよかったと思っている。東京では、毎朝満員電車に一時間乗って会社に通い、家に帰るのは子どもが寝たあとだった。今は、家の近くの畑[はたけ]で野菜を育てながら、インターネットを使ってデザインの仕事をしている。夕方には、子どもたちと海に行くこともできる。\n\n島の人たちは、最初はよそから来た私たちを、少し離[はな]れたところから見ていた。しかし、祭りの準備[じゅんび]を手伝ったりするうちに、だんだん声をかけてくれるようになった。今では、とれた魚を玄関[げんかん]に置いていってくれる人もいる。",
+      "text": "三年[さんねん]前[まえ]、東京[とうきょう]の会社[かいしゃ]をやめて、家族[かぞく]で瀬戸内[せとうち]の小[ちい]さな島[しま]に引[ひ]っ越[こ]した。島[しま]の人口[じんこう]は約[やく]八百人[はっぴゃくにん]で、コンビニもなければ、大[おお]きな病院[びょういん]もない。周[まわ]りの人[ひと]からは「不便[ふべん]じゃないの？」とよく聞[き]かれる。\n\nたしかに不便[ふべん]なことは多[おお]い。買[か]い物[もの]は週[しゅう]に一度[いちど]、船[ふね]で本土[ほんど]のスーパーまで行[い]く。病気[びょうき]になったときも、すぐに専門[せんもん]の医者[いしゃ]にみてもらえるわけではない。\n\nそれでも、ここに来[き]てよかったと思[おも]っている。東京[とうきょう]では、毎朝[まいあさ]満員[まんいん]電車[でんしゃ]に一時間[いちじかん]乗[の]って会社[かいしゃ]に通[かよ]い、家[いえ]に帰[かえ]るのは子[こ]どもが寝[ね]たあとだった。今[いま]は、家[いえ]の近[ちか]くの畑[はたけ]で野菜[やさい]を育[そだ]てながら、インターネットを使[つか]ってデザインの仕事[しごと]をしている。夕方[ゆうがた]には、子[こ]どもたちと海[うみ]に行[い]くこともできる。\n\n島[しま]の人[ひと]たちは、最初[さいしょ]はよそから来[き]た私[わたし]たちを、少[すこ]し離[はな]れたところから見[み]ていた。しかし、祭[まつ]りの準備[じゅんび]を手伝[てつだ]ったりするうちに、だんだん声[こえ]をかけてくれるようになった。今[いま]では、とれた魚[さかな]を玄関[げんかん]に置[お]いていってくれる人[ひと]もいる。",
       "translation": "Three years ago I quit my job at a Tokyo company and moved with my family to a small island in the Seto Inland Sea. The island has a population of about 800, with no convenience store and no large hospital. People around me often ask, 'Isn't it inconvenient?'\n\nIt's true that many things are inconvenient. Once a week we go shopping by boat at a supermarket on the mainland. When someone gets sick, they can't always see a specialist right away.\n\nEven so, I think coming here was the right choice. In Tokyo, I rode a packed train for an hour every morning to get to work, and I got home after my children were asleep. Now I grow vegetables in a field near our house while doing design work over the internet. In the evenings I can even go to the sea with my children.\n\nAt first, the islanders watched us newcomers from a bit of a distance. But as we helped with things like preparing for the festival, they gradually started talking to us. Now there are even people who leave fish they caught at our front door.",
       "vocab": [
         {
@@ -556,34 +556,34 @@
       ],
       "questions": [
         {
-          "question": "筆者[ひっしゃ]が、島に来てよかったと思っているのはなぜか。",
+          "question": "筆者[ひっしゃ]が、島[しま]に来[き]てよかったと思[おも]っているのはなぜか。",
           "choices": [
-            "島には大きな病院があって安心だから",
-            "島の人たちが最初から親切にしてくれたから",
-            "家族と過ごす時間や、自然の中で暮らす時間が増えたから",
-            "東京より仕事が少なくて楽だから"
+            "島[しま]には大[おお]きな病院[びょういん]があって安心[あんしん]だから",
+            "島[しま]の人[ひと]たちが最初[さいしょ]から親切[しんせつ]にしてくれたから",
+            "家族[かぞく]と過[す]ごす時間[じかん]や、自然[しぜん]の中[なか]で暮[く]らす時間[じかん]が増[ふ]えたから",
+            "東京[とうきょう]より仕事[しごと]が少[すく]なくて楽[らく]だから"
           ],
           "answer": 2,
           "explanation": "The third paragraph contrasts Tokyo (home after the kids were asleep) with now (growing vegetables, going to the sea with the children). The island has no large hospital, and the islanders were distant at first."
         },
         {
-          "question": "島の人たちの、筆者の家族への態度は、どう変わったか。",
+          "question": "島[しま]の人[ひと]たちの、筆者[ひっしゃ]の家族[かぞく]への態度[たいど]は、どう変[か]わったか。",
           "choices": [
-            "最初は少し距離を置いていたが、だんだん親しくなった",
-            "最初は親しかったが、だんだん冷たくなった",
-            "最初から今まで、ずっと親しくしてくれている",
-            "最初から今まで、ずっと距離を置いている"
+            "最初[さいしょ]は少[すこ]し距離[きょり]を置[お]いていたが、だんだん親[した]しくなった",
+            "最初[さいしょ]は親[した]しかったが、だんだん冷[つめ]たくなった",
+            "最初[さいしょ]から今[いま]まで、ずっと親[した]しくしてくれている",
+            "最初[さいしょ]から今[いま]まで、ずっと距離[きょり]を置[お]いている"
           ],
           "answer": 0,
-          "explanation": "At first they watched from 少し離れたところ, but after helping with the festival 声をかけてくれるようになった, and now some even leave fish at the door."
+          "explanation": "At first they watched from 少[すこ]し離[はな]れたところ, but after helping with the festival 声[こえ]をかけてくれるようになった, and now some even leave fish at the door."
         }
       ]
     },
     {
       "id": "n3-r10",
-      "title": "新しくなった図書館",
+      "title": "新[あたら]しくなった図書[としょ]館[かん]",
       "kind": "medium",
-      "text": "最近、近所の図書館が新しくなった。以前は、静かに本を読んだり勉強したりする場所というイメージが強く、少しでもおしゃべりをすると職員[しょくいん]に注意された。ところが、新しい図書館の一階には、話をしてもいいスペースができた。そこでは、高校生がグループで宿題をしたり、小さい子どもを連れた親が絵本を読み聞かせたりしている。カフェもあって、飲み物を買って本を読むこともできる。\n\n一方、二階と三階は今まで通り、静かに過ごすためのフロアになっている。一人で集中したい人は上の階へ、人と話したい人は一階へ、というように使い分けができるようになったのだ。\n\n最初は、図書館がにぎやかになることに反対する人もいたそうだ。しかし、今では利用者が以前の二倍近くに増え、特に若い人が多く来るようになったという。本を借りるだけでなく、人が集まる場所としての図書館の役割も、大きくなっているのかもしれない。",
+      "text": "最近[さいきん]、近所[きんじょ]の図書[としょ]館[かん]が新[あたら]しくなった。以前[いぜん]は、静[しず]かに本[ほん]を読[よ]んだり勉強[べんきょう]したりする場所[ばしょ]というイメージが強[つよ]く、少[すこ]しでもおしゃべりをすると職員[しょくいん]に注意[ちゅうい]された。ところが、新[あたら]しい図書[としょ]館[かん]の一階[いっかい]には、話[はなし]をしてもいいスペースができた。そこでは、高校[こうこう]生[せい]がグループで宿題[しゅくだい]をしたり、小[ちい]さい子[こ]どもを連[つ]れた親[おや]が絵本[えほん]を読[よ]み聞[き]かせたりしている。カフェもあって、飲[の]み物[もの]を買[か]って本[ほん]を読[よ]むこともできる。\n\n一方[いっぽう]、二階[にかい]と三階[さんがい]は今[いま]まで通[どお]り、静[しず]かに過[す]ごすためのフロアになっている。一人[ひとり]で集中[しゅうちゅう]したい人[ひと]は上[うえ]の階[かい]へ、人[ひと]と話[はな]したい人[ひと]は一階[いっかい]へ、というように使[つか]い分[わ]けができるようになったのだ。\n\n最初[さいしょ]は、図書[としょ]館[かん]がにぎやかになることに反対[はんたい]する人[ひと]もいたそうだ。しかし、今[いま]では利用[りよう]者[しゃ]が以前[いぜん]の二倍[にばい]近[ちか]くに増[ふ]え、特[とく]に若[わか]い人[ひと]が多[おお]く来[こ]るようになったという。本[ほん]を借[か]りるだけでなく、人[ひと]が集[あつ]まる場所[ばしょ]としての図書[としょ]館[かん]の役割[やくわり]も、大[おお]きくなっているのかもしれない。",
       "translation": "Recently our local library was renovated. Before, it had a strong image as a place to read and study quietly, and if you chatted even a little, a staff member would warn you. But on the first floor of the new library there is now a space where talking is allowed. There, high school students do homework in groups and parents with small children read picture books aloud to them. There is also a café, so you can buy a drink and read.\n\nOn the other hand, the second and third floors remain, as before, floors for spending time quietly. People who want to concentrate alone go upstairs, and people who want to talk go to the first floor: the building can now be used in different ways.\n\nApparently some people at first opposed the library becoming lively. But now the number of users has nearly doubled, and in particular, many more young people have started coming. Besides lending books, the library's role as a place where people gather may be growing.",
       "vocab": [
         {
@@ -629,34 +629,34 @@
       ],
       "questions": [
         {
-          "question": "新しい図書館について、正しいものはどれか。",
+          "question": "新[あたら]しい図書[としょ]館[かん]について、正[ただ]しいものはどれか。",
           "choices": [
-            "すべての階で、話をしてもよくなった",
-            "一階では話をしてもいいが、二階と三階は静かに過ごす場所だ",
-            "一階にカフェができたので、本は二階でしか読めない",
-            "小さい子どもは一階にしか入れない"
+            "すべての階[かい]で、話[はなし]をしてもよくなった",
+            "一階[いっかい]では話[はなし]をしてもいいが、二階[にかい]と三階[さんがい]は静[しず]かに過[す]ごす場所[ばしょ]だ",
+            "一階[いっかい]にカフェができたので、本[ほん]は二階[にかい]でしか読[よ]めない",
+            "小[ちい]さい子[こ]どもは一階[いっかい]にしか入[い]れない"
           ],
           "answer": 1,
-          "explanation": "The first floor allows conversation, while 二階と三階は今まで通り、静かに過ごすためのフロア. You can read with a drink in the first-floor café, and nothing restricts children to the first floor."
+          "explanation": "The first floor allows conversation, while 二階[にかい]と三階[さんがい]は今[いま]まで通[どお]り、静[しず]かに過[す]ごすためのフロア. You can read with a drink in the first-floor café, and nothing restricts children to the first floor."
         },
         {
-          "question": "図書館が新しくなってから、どんな変化があったか。",
+          "question": "図書[としょ]館[かん]が新[あたら]しくなってから、どんな変化[へんか]があったか。",
           "choices": [
-            "反対する人が増えて、利用者が減った",
-            "静かに勉強する人がいなくなった",
-            "高校生が図書館に来なくなった",
-            "利用者が増え、特に若い人がよく来るようになった"
+            "反対[はんたい]する人[ひと]が増[ふ]えて、利用[りよう]者[しゃ]が減[へ]った",
+            "静[しず]かに勉強[べんきょう]する人[ひと]がいなくなった",
+            "高校[こうこう]生[せい]が図書[としょ]館[かん]に来[こ]なくなった",
+            "利用[りよう]者[しゃ]が増[ふ]え、特[とく]に若[わか]い人[ひと]がよく来[こ]るようになった"
           ],
           "answer": 3,
-          "explanation": "利用者が以前の二倍近くに増え、特に若い人が多く来るようになった. Opposition existed only at first, and quiet floors are still used for concentrating."
+          "explanation": "利用[りよう]者[しゃ]が以前[いぜん]の二倍[にばい]近[ちか]くに増[ふ]え、特[とく]に若[わか]い人[ひと]が多[おお]く来[こ]るようになった. Opposition existed only at first, and quiet floors are still used for concentrating."
         }
       ]
     },
     {
       "id": "n3-r11",
-      "title": "失敗から学んだこと",
+      "title": "失敗[しっぱい]から学[まな]んだこと",
       "kind": "long",
-      "text": "入社して半年がたったころ、私は初めて、取引先の会社で新しい商品の説明をすることになった。先輩[せんぱい]から「自分でやってみなさい」と言われ、一週間かけて資料を作った。商品のよさを伝えるために、データやグラフをたくさん入れ、話す内容も何度も練習した。\n\nところが、当日は散々[さんざん]だった。説明を始めて五分もたたないうちに、相手の部長が「で、結局[けっきょく]、うちにとって何がいいんですか」と言った。私は答えられず、資料のページを行ったり来たりするばかりだった。会議が終わったあと、私は恥[は]ずかしくて、先輩の顔を見ることができなかった。\n\n帰りの電車の中で、先輩は私の資料を見ながら、こう言った。「よく調べてあるね。でも、これは君が言いたいことの資料で、相手が知りたいことの資料じゃないんだよ。」\n\nその言葉を聞いて、私ははっとした。私は商品のことばかり考えていて、相手の会社が何に困っているのか、まったく考えていなかったのだ。\n\nそれから私は、説明の準備[じゅんび]をする前に、まず相手のことを調べるようにした。どんな仕事をしている会社なのか、今どんな問題をかかえているのか。それがわかると、何を話せばいいのかが自然に見えてくる。資料のページ数は以前の半分になったが、相手の反応はずっとよくなった。\n\n今、私には後輩[こうはい]がいる。後輩が失敗して落ち込んでいるとき、私はすぐに答えを教えないようにしている。あの日の先輩のように、何がいけなかったのかを自分で気づけるような一言をかけたいと思うからだ。失敗はつらい。しかし、その意味に気づいたとき、失敗は一番の先生になるのだと思う。",
+      "text": "入社[にゅうしゃ]して半年[はんとし]がたったころ、私[わたし]は初[はじ]めて、取引[とりひき]先[さき]の会社[かいしゃ]で新[あたら]しい商品[しょうひん]の説明[せつめい]をすることになった。先輩[せんぱい]から「自分[じぶん]でやってみなさい」と言[い]われ、一週間[いっしゅうかん]かけて資料[しりょう]を作[つく]った。商品[しょうひん]のよさを伝[つた]えるために、データやグラフをたくさん入[い]れ、話[はな]す内容[ないよう]も何度[なんど]も練習[れんしゅう]した。\n\nところが、当日[とうじつ]は散々[さんざん]だった。説明[せつめい]を始[はじ]めて五分[ごふん]もたたないうちに、相手[あいて]の部長[ぶちょう]が「で、結局[けっきょく]、うちにとって何[なに]がいいんですか」と言[い]った。私[わたし]は答[こた]えられず、資料[しりょう]のページを行[おこな]ったり来[き]たりするばかりだった。会議[かいぎ]が終[お]わったあと、私[わたし]は恥[は]ずかしくて、先輩[せんぱい]の顔[かお]を見[み]ることができなかった。\n\n帰[かえ]りの電車[でんしゃ]の中[なか]で、先輩[せんぱい]は私[わたし]の資料[しりょう]を見[み]ながら、こう言[い]った。「よく調[しら]べてあるね。でも、これは君[きみ]が言[い]いたいことの資料[しりょう]で、相手[あいて]が知[し]りたいことの資料[しりょう]じゃないんだよ。」\n\nその言葉[ことば]を聞[き]いて、私[わたし]ははっとした。私[わたし]は商品[しょうひん]のことばかり考[かんが]えていて、相手[あいて]の会社[かいしゃ]が何[なに]に困[こま]っているのか、まったく考[かんが]えていなかったのだ。\n\nそれから私[わたし]は、説明[せつめい]の準備[じゅんび]をする前[まえ]に、まず相手[あいて]のことを調[しら]べるようにした。どんな仕事[しごと]をしている会社[かいしゃ]なのか、今[いま]どんな問題[もんだい]をかかえているのか。それがわかると、何[なに]を話[はな]せばいいのかが自然[しぜん]に見[み]えてくる。資料[しりょう]のページ数[かず]は以前[いぜん]の半分[はんぶん]になったが、相手[あいて]の反応[はんのう]はずっとよくなった。\n\n今[いま]、私[わたし]には後輩[こうはい]がいる。後輩[こうはい]が失敗[しっぱい]して落[お]ち込[こ]んでいるとき、私[わたし]はすぐに答[こた]えを教[おし]えないようにしている。あの日[ひ]の先輩[せんぱい]のように、何[なに]がいけなかったのかを自分[じぶん]で気[き]づけるような一言[ひとこと]をかけたいと思[おも]うからだ。失敗[しっぱい]はつらい。しかし、その意味[いみ]に気[き]づいたとき、失敗[しっぱい]は一番[いちばん]の先生[せんせい]になるのだと思[おも]う。",
       "translation": "About six months after joining the company, I was given my first chance to present a new product at a client's company. My senior colleague told me, 'Try doing it yourself,' and I spent a week preparing the materials. To get across how good the product was, I included lots of data and graphs, and I practiced what I would say again and again.\n\nBut on the day, it was a disaster. Less than five minutes into my explanation, the other company's manager said, 'So, in the end, what's in it for us?' I couldn't answer and just flipped back and forth through the pages. After the meeting I was so embarrassed that I couldn't look my senior in the face.\n\nOn the train home, looking through my materials, my senior said: 'You've researched this well. But these are materials about what you want to say, not about what they want to know.'\n\nHearing that, I suddenly realized it. I had been thinking only about the product and had given no thought at all to what problems the client's company had.\n\nAfter that, before preparing any presentation, I made a point of first researching the other party. What kind of business is it? What problems is it dealing with right now? Once I understand that, what I should talk about becomes naturally clear. My materials became half as long as before, but the reactions I got became much better.\n\nNow I have juniors of my own. When a junior has failed and is feeling down, I try not to give them the answer right away. That's because, like my senior that day, I want to say the one thing that lets them notice for themselves what went wrong. Failure is painful. But I believe that when you realize what it means, failure becomes your best teacher.",
       "vocab": [
         {
@@ -712,56 +712,56 @@
       ],
       "questions": [
         {
-          "question": "当日、筆者[ひっしゃ]の説明がうまくいかなかったのは、なぜか。",
+          "question": "当日[とうじつ]、筆者[ひっしゃ]の説明[せつめい]がうまくいかなかったのは、なぜか。",
           "choices": [
-            "資料を作るのに、あまり時間をかけなかったから",
-            "相手が知りたいことを考えずに資料を作ったから",
-            "話す内容を一度も練習しなかったから",
-            "部長の言葉の意味がわからなかったから"
+            "資料[しりょう]を作[つく]るのに、あまり時間[じかん]をかけなかったから",
+            "相手[あいて]が知[し]りたいことを考[かんが]えずに資料[しりょう]を作[つく]ったから",
+            "話[はな]す内容[ないよう]を一度[いちど]も練習[れんしゅう]しなかったから",
+            "部長[ぶちょう]の言葉[ことば]の意味[いみ]がわからなかったから"
           ],
           "answer": 1,
           "explanation": "The senior's comment and the next paragraph explain it: the writer thought only about the product and not about what the client needed. The writer spent a week on the materials and practiced many times, and the problem was not understanding the manager's words but having no answer."
         },
         {
-          "question": "「はっとした」とあるが、筆者はどんなことに気づいたのか。",
+          "question": "「はっとした」とあるが、筆者[ひっしゃ]はどんなことに気[き]づいたのか。",
           "choices": [
-            "資料のページ数が多すぎたこと",
-            "先輩が自分の資料をよく見てくれていたこと",
-            "説明の練習がまだ足りなかったこと",
-            "相手の会社が何に困っているかを考えていなかったこと"
+            "資料[しりょう]のページ数[かず]が多[おお]すぎたこと",
+            "先輩[せんぱい]が自分[じぶん]の資料[しりょう]をよく見[み]てくれていたこと",
+            "説明[せつめい]の練習[れんしゅう]がまだ足[た]りなかったこと",
+            "相手[あいて]の会社[かいしゃ]が何[なに]に困[こま]っているかを考[かんが]えていなかったこと"
           ],
           "answer": 3,
-          "explanation": "Right after はっとした: 相手の会社が何に困っているのか、まったく考えていなかったのだ. The page count did go down later, but that was a result, not what the writer realized."
+          "explanation": "Right after はっとした: 相手[あいて]の会社[かいしゃ]が何[なに]に困[こま]っているのか、まったく考[かんが]えていなかったのだ. The page count did go down later, but that was a result, not what the writer realized."
         },
         {
-          "question": "筆者は、後輩が失敗したとき、どうしているか。",
+          "question": "筆者[ひっしゃ]は、後輩[こうはい]が失敗[しっぱい]したとき、どうしているか。",
           "choices": [
-            "自分で問題に気づけるような言葉をかけている",
-            "すぐに正しいやり方を教えている",
-            "失敗しないように、前もって資料を直している",
-            "何も言わずに、見守っている"
+            "自分[じぶん]で問題[もんだい]に気[き]づけるような言葉[ことば]をかけている",
+            "すぐに正[ただ]しいやり方[かた]を教[おし]えている",
+            "失敗[しっぱい]しないように、前[まえ]もって資料[しりょう]を直[なお]している",
+            "何[なに]も言[い]わずに、見守[みまも]っている"
           ],
           "answer": 0,
-          "explanation": "The writer avoids giving the answer immediately and instead wants to say 何がいけなかったのかを自分で気づけるような一言. So the writer does say something, rather than staying silent."
+          "explanation": "The writer avoids giving the answer immediately and instead wants to say 何[なに]がいけなかったのかを自分[じぶん]で気[き]づけるような一言[ひとこと]. So the writer does say something, rather than staying silent."
         },
         {
-          "question": "筆者がこの文章でいちばん言いたいことは何か。",
+          "question": "筆者[ひっしゃ]がこの文章[ぶんしょう]でいちばん言[い]いたいことは何[なに]か。",
           "choices": [
-            "説明の資料は、できるだけ短いほうがいい",
-            "失敗の意味に気づけば、失敗から多くを学ぶことができる",
-            "先輩の言うことは、いつも正しい",
-            "失敗しないためには、しっかり練習することが大切だ"
+            "説明[せつめい]の資料[しりょう]は、できるだけ短[みじか]いほうがいい",
+            "失敗[しっぱい]の意味[いみ]に気[き]づけば、失敗[しっぱい]から多[おお]くを学[まな]ぶことができる",
+            "先輩[せんぱい]の言[い]うことは、いつも正[ただ]しい",
+            "失敗[しっぱい]しないためには、しっかり練習[れんしゅう]することが大切[たいせつ]だ"
           ],
           "answer": 1,
-          "explanation": "The conclusion: その意味に気づいたとき、失敗は一番の先生になる. Shorter materials were one outcome of the lesson, not the main message."
+          "explanation": "The conclusion: その意味[いみ]に気[き]づいたとき、失敗[しっぱい]は一番[いちばん]の先生[せんせい]になる. Shorter materials were one outcome of the lesson, not the main message."
         }
       ]
     },
     {
       "id": "n3-r12",
-      "title": "食品ロスを減らすために",
+      "title": "食品[しょくひん]ロスを減[へ]らすために",
       "kind": "long",
-      "text": "まだ食べられるのに捨てられてしまう食べ物のことを「食品ロス」という。日本では、毎年数百万トンもの食品ロスが出ていると言われており、その約半分は家庭から出ている。\n\n家庭で食べ物が捨てられる理由は、いくつかある。まず、買いすぎだ。安売りの日にまとめて買ったものの、使い切れずに悪くしてしまった経験は、だれにでもあるだろう。次に、作りすぎ。食べきれなかった料理が冷蔵庫[れいぞうこ]の奥[おく]に残ったまま、忘れられてしまう。そして、もう一つ大きいのが、期限についての誤解[ごかい]である。\n\n食品には、「消費期限[しょうひきげん]」か「賞味期限[しょうみきげん]」が書かれている。消費期限は「安全に食べられる期限」で、お弁当[べんとう]やサンドイッチなど、悪くなりやすい食品に表示されている。一方、賞味期限は「おいしく食べられる期限」で、スナック菓子[がし]やかんづめなど、比較的[ひかくてき]長く保存できる食品に表示されている。つまり、袋を開けずに、書かれた方法で保存していれば、賞味期限を少し過ぎても、すぐに食べられなくなるわけではないのだ。ところが、この二つの違いを知らずに、期限が過ぎたというだけで捨ててしまう人は少なくない。\n\n食品ロスを減らすために、私たちにできることは多い。買い物の前に冷蔵庫の中を確認する、食べきれる量だけ作る、期限の近いものから使う。どれも小さなことだが、一人一人が続ければ、大きな違いになるはずだ。最近では、期限の近い商品を安く売る店や、余った食品を必要な人に届ける活動も広がっている。\n\n食べ物を大切にすることは、お金の節約[せつやく]になるだけでなく、ごみを減らし、環境[かんきょう]を守ることにもつながる。今日の夕食を作る前に、まず冷蔵庫を開けてみてはどうだろうか。",
+      "text": "まだ食[た]べられるのに捨[す]てられてしまう食[た]べ物[もの]のことを「食品[しょくひん]ロス」という。日本[にほん]では、毎年[まいとし]数百[すうひゃく]万[まん]トンもの食品[しょくひん]ロスが出[で]ていると言[い]われており、その約[やく]半分[はんぶん]は家庭[かてい]から出[で]ている。\n\n家庭[かてい]で食[た]べ物[もの]が捨[す]てられる理由[りゆう]は、いくつかある。まず、買[か]いすぎだ。安売[やすう]りの日[ひ]にまとめて買[か]ったものの、使[つか]い切[き]れずに悪[わる]くしてしまった経験[けいけん]は、だれにでもあるだろう。次[つぎ]に、作[つく]りすぎ。食[た]べきれなかった料理[りょうり]が冷蔵庫[れいぞうこ]の奥[おく]に残[のこ]ったまま、忘[わす]れられてしまう。そして、もう一[ひと]つ大[おお]きいのが、期限[きげん]についての誤解[ごかい]である。\n\n食品[しょくひん]には、「消費期限[しょうひきげん]」か「賞味期限[しょうみきげん]」が書[か]かれている。消費[しょうひ]期限[きげん]は「安全[あんぜん]に食[た]べられる期限[きげん]」で、お弁当[べんとう]やサンドイッチなど、悪[わる]くなりやすい食品[しょくひん]に表示[ひょうじ]されている。一方[いっぽう]、賞味[しょうみ]期限[きげん]は「おいしく食[た]べられる期限[きげん]」で、スナック菓子[がし]やかんづめなど、比較的[ひかくてき]長[なが]く保存[ほぞん]できる食品[しょくひん]に表示[ひょうじ]されている。つまり、袋[ふくろ]を開[あ]けずに、書[か]かれた方法[ほうほう]で保存[ほぞん]していれば、賞味[しょうみ]期限[きげん]を少[すこ]し過[す]ぎても、すぐに食[た]べられなくなるわけではないのだ。ところが、この二[ふた]つの違[ちが]いを知[し]らずに、期限[きげん]が過[す]ぎたというだけで捨[す]ててしまう人[ひと]は少[すく]なくない。\n\n食品[しょくひん]ロスを減[へ]らすために、私[わたし]たちにできることは多[おお]い。買[か]い物[もの]の前[まえ]に冷蔵[れいぞう]庫[こ]の中[なか]を確認[かくにん]する、食[た]べきれる量[りょう]だけ作[つく]る、期限[きげん]の近[ちか]いものから使[つか]う。どれも小[ちい]さなことだが、一人一人[ひとりひとり]が続[つづ]ければ、大[おお]きな違[ちが]いになるはずだ。最近[さいきん]では、期限[きげん]の近[ちか]い商品[しょうひん]を安[やす]く売[う]る店[みせ]や、余[あま]った食品[しょくひん]を必要[ひつよう]な人[ひと]に届[とど]ける活動[かつどう]も広[ひろ]がっている。\n\n食[た]べ物[もの]を大切[たいせつ]にすることは、お金[かね]の節約[せつやく]になるだけでなく、ごみを減[へ]らし、環境[かんきょう]を守[まも]ることにもつながる。今日[きょう]の夕食[ゆうしょく]を作[つく]る前[まえ]に、まず冷蔵[れいぞう]庫[こ]を開[あ]けてみてはどうだろうか。",
       "translation": "Food that is thrown away even though it can still be eaten is called 'food loss.' In Japan, it is said that several million tons of food loss are produced every year, and about half of it comes from households.\n\nThere are several reasons why food is thrown away at home. First, buying too much. Most of us have bought a lot at once on a sale day, only to be unable to use it all and let it go bad. Second, cooking too much. Leftover dishes stay at the back of the fridge and are forgotten. And another big one is misunderstanding about date labels.\n\nFood carries either a 'consume-by date' or a 'best-before date.' The consume-by date is 'the date until which it can be eaten safely,' and it is shown on foods that spoil easily, such as boxed lunches and sandwiches. The best-before date, on the other hand, is 'the date until which it tastes good,' and it is shown on foods that keep relatively long, such as snacks and canned food. In other words, if the package is unopened and stored as directed, the food does not suddenly become inedible a little after the best-before date. Yet quite a few people, not knowing the difference, throw food away just because the date has passed.\n\nThere is a lot we can do to reduce food loss. Check inside the fridge before shopping, cook only as much as you can eat, use things with closer dates first. Each of these is a small thing, but if each of us keeps doing them, it should make a big difference. Recently, shops that sell products close to their dates at a discount, and activities that deliver surplus food to people in need, have also been spreading.\n\nValuing food not only saves money but also reduces waste and helps protect the environment. Before you cook dinner today, why not start by opening your fridge?",
       "vocab": [
         {
@@ -817,45 +817,45 @@
       ],
       "questions": [
         {
-          "question": "家庭で食品ロスが出る理由として、本文で挙[あ]げられていないものはどれか。",
+          "question": "家庭[かてい]で食品[しょくひん]ロスが出[で]る理由[りゆう]として、本文[ほんぶん]で挙[あ]げられていないものはどれか。",
           "choices": [
-            "必要以上に買ってしまうこと",
-            "料理を作りすぎてしまうこと",
-            "外で食事をすることが増えたこと",
-            "期限の意味を誤解していること"
+            "必要[ひつよう]以上[いじょう]に買[か]ってしまうこと",
+            "料理[りょうり]を作[つく]りすぎてしまうこと",
+            "外[そと]で食事[しょくじ]をすることが増[ふ]えたこと",
+            "期限[きげん]の意味[いみ]を誤解[ごかい]していること"
           ],
           "answer": 2,
           "explanation": "The text gives three reasons: buying too much, cooking too much, and misunderstanding date labels. Eating out more is never mentioned."
         },
         {
-          "question": "賞味期限について、本文の内容と合うものはどれか。",
+          "question": "賞味[しょうみ]期限[きげん]について、本文[ほんぶん]の内容[ないよう]と合[あ]うものはどれか。",
           "choices": [
-            "安全に食べられる期限のことである",
-            "お弁当など、悪くなりやすい食品に表示されている",
-            "過ぎたら、すぐに捨てなければならない",
-            "正しく保存していれば、少し過ぎてもすぐに食べられなくなるわけではない"
+            "安全[あんぜん]に食[た]べられる期限[きげん]のことである",
+            "お弁当[べんとう]など、悪[わる]くなりやすい食品[しょくひん]に表示[ひょうじ]されている",
+            "過[す]ぎたら、すぐに捨[す]てなければならない",
+            "正[ただ]しく保存[ほぞん]していれば、少[すこ]し過[す]ぎてもすぐに食[た]べられなくなるわけではない"
           ],
           "answer": 3,
-          "explanation": "The text says unopened food stored as directed does not become inedible right after the best-before date. Choices 1 and 2 describe the consume-by date (消費期限), a classic mix-up trap, and choice 3 is the misunderstanding the writer criticizes."
+          "explanation": "The text says unopened food stored as directed does not become inedible right after the best-before date. Choices 1 and 2 describe the consume-by date (消費[しょうひ]期限[きげん]), a classic mix-up trap, and choice 3 is the misunderstanding the writer criticizes."
         },
         {
-          "question": "筆者[ひっしゃ]がこの文章でいちばん言いたいことは何か。",
+          "question": "筆者[ひっしゃ]がこの文章[ぶんしょう]でいちばん言[い]いたいことは何[なに]か。",
           "choices": [
-            "一人一人が小さなことを続ければ、食品ロスを減らすことができる",
-            "期限の近い商品は安く買えるので、得だ",
-            "食品ロスは家庭ではなく、店の問題だ",
-            "賞味期限の表示は、やめたほうがいい"
+            "一人一人[ひとりひとり]が小[ちい]さなことを続[つづ]ければ、食品[しょくひん]ロスを減[へ]らすことができる",
+            "期限[きげん]の近[ちか]い商品[しょうひん]は安[やす]く買[か]えるので、得[とく]だ",
+            "食品[しょくひん]ロスは家庭[かてい]ではなく、店[みせ]の問題[もんだい]だ",
+            "賞味[しょうみ]期限[きげん]の表示[ひょうじ]は、やめたほうがいい"
           ],
           "answer": 0,
-          "explanation": "The fourth and fifth paragraphs stress small everyday actions: どれも小さなことだが、一人一人が続ければ、大きな違いになるはずだ. The text says about half of food loss comes from households, so it is not only a shop problem."
+          "explanation": "The fourth and fifth paragraphs stress small everyday actions: どれも小[ちい]さなことだが、一人一人[ひとりひとり]が続[つづ]ければ、大[おお]きな違[ちが]いになるはずだ. The text says about half of food loss comes from households, so it is not only a shop problem."
         }
       ]
     },
     {
       "id": "n3-r13",
-      "title": "日本語ボランティア",
+      "title": "日本[にほん]語[ご]ボランティア",
       "kind": "long",
-      "text": "私は週に一度、市の国際交流[こくさいこうりゅう]センターで、外国人に日本語を教えるボランティアをしている。始めたのは、定年で会社をやめた次の年だった。時間ができたので、何か人の役に立つことがしたいと思ったのだ。\n\n最初のころは、正直に言って、「教えてあげる」という気持ちが強かった。日本語は自分の国の言葉なのだから、教えるのは簡単だろうと思っていた。しかし、すぐにその考えが間違っていたことに気づいた。\n\nある日、ベトナムから来た学生に「『は』と『が』はどう違いますか」と聞かれた。毎日使っている言葉なのに、私はうまく説明できなかった。家に帰ってから文法の本を何冊も読んで、次の週にやっと答えることができた。それ以来、私は授業[じゅぎょう]の前に必ず予習をするようになった。教えることは、自分の国の言葉をもう一度学ぶことでもあったのだ。\n\nまた、学生たちからは、言葉以外のことも多く学んだ。母国では医者だったのに、日本ではその資格[しかく]が使えず、工場で働きながら試験の勉強を続けている人。家族に仕送りをするために、夜遅くまで働いている人。彼らの話を聞くたびに、自分がどれほど狭[せま]い世界で生きてきたかを知らされた。\n\n今では、「教えてあげる」という気持ちはなくなった。学生と私は、お互[たが]いに教え合う仲間だと思っている。先月、あのときのベトナムの学生から、日本語能力試験に合格したというメールが届いた。最後に「先生のおかげです」と書いてあったが、お礼を言いたいのは、むしろ私のほうである。",
+      "text": "私[わたし]は週[しゅう]に一度[いちど]、市[し]の国際交流[こくさいこうりゅう]センターで、外国[がいこく]人[じん]に日本[にほん]語[ご]を教[おし]えるボランティアをしている。始[はじ]めたのは、定年[ていねん]で会社[かいしゃ]をやめた次[つぎ]の年[とし]だった。時間[じかん]ができたので、何[なに]か人[ひと]の役[やく]に立[た]つことがしたいと思[おも]ったのだ。\n\n最初[さいしょ]のころは、正直[しょうじき]に言[い]って、「教[おし]えてあげる」という気持[きも]ちが強[つよ]かった。日本[にほん]語[ご]は自分[じぶん]の国[くに]の言葉[ことば]なのだから、教[おし]えるのは簡単[かんたん]だろうと思[おも]っていた。しかし、すぐにその考[かんが]えが間違[まちが]っていたことに気[き]づいた。\n\nある日[ひ]、ベトナムから来[き]た学生[がくせい]に「『は』と『が』はどう違[ちが]いますか」と聞[き]かれた。毎日[まいにち]使[つか]っている言葉[ことば]なのに、私[わたし]はうまく説明[せつめい]できなかった。家[いえ]に帰[かえ]ってから文法[ぶんぽう]の本[ほん]を何冊[なんさつ]も読[よ]んで、次[つぎ]の週[しゅう]にやっと答[こた]えることができた。それ以来[いらい]、私[わたし]は授業[じゅぎょう]の前[まえ]に必[かなら]ず予習[よしゅう]をするようになった。教[おし]えることは、自分[じぶん]の国[くに]の言葉[ことば]をもう一度[いちど]学[まな]ぶことでもあったのだ。\n\nまた、学生[がくせい]たちからは、言葉[ことば]以外[いがい]のことも多[おお]く学[まな]んだ。母国[ぼこく]では医者[いしゃ]だったのに、日本[にほん]ではその資格[しかく]が使[つか]えず、工場[こうじょう]で働[はたら]きながら試験[しけん]の勉強[べんきょう]を続[つづ]けている人[ひと]。家族[かぞく]に仕送[しおく]りをするために、夜[よる]遅[おそ]くまで働[はたら]いている人[ひと]。彼[かれ]らの話[はなし]を聞[き]くたびに、自分[じぶん]がどれほど狭[せま]い世界[せかい]で生[い]きてきたかを知[し]らされた。\n\n今[いま]では、「教[おし]えてあげる」という気持[きも]ちはなくなった。学生[がくせい]と私[わたし]は、お互[たが]いに教[おし]え合[あ]う仲間[なかま]だと思[おも]っている。先月[せんげつ]、あのときのベトナムの学生[がくせい]から、日本[にほん]語[ご]能力[のうりょく]試験[しけん]に合格[ごうかく]したというメールが届[とど]いた。最後[さいご]に「先生[せんせい]のおかげです」と書[か]いてあったが、お礼[れい]を言[い]いたいのは、むしろ私[わたし]のほうである。",
       "translation": "Once a week I volunteer at the city's international exchange center, teaching Japanese to foreigners. I started the year after I retired from my company. I had free time, so I wanted to do something useful for others.\n\nIn the beginning, to be honest, I strongly felt that I was 'teaching them as a favor.' I thought that since Japanese is my own language, teaching it would be easy. But I soon realized that idea was wrong.\n\nOne day a student from Vietnam asked me, 'What is the difference between wa and ga?' Even though I use the language every day, I couldn't explain it well. After getting home I read several grammar books, and the following week I was finally able to answer. Since then I have always prepared before class. Teaching turned out to also mean learning my own language all over again.\n\nI also learned many things beyond language from the students. A person who was a doctor in their home country but cannot use that qualification in Japan, and keeps studying for exams while working in a factory. A person who works until late at night to send money home to their family. Every time I heard their stories, I was made aware of how narrow a world I had been living in.\n\nNow the feeling of 'teaching them as a favor' is gone. I think of the students and myself as companions who teach each other. Last month I received an e-mail from that Vietnamese student saying they had passed the Japanese-Language Proficiency Test. At the end it said, 'It's thanks to you, teacher,' but if anything, I am the one who wants to say thank you.",
       "vocab": [
         {
@@ -906,56 +906,56 @@
       ],
       "questions": [
         {
-          "question": "筆者[ひっしゃ]がボランティアを始めたのは、なぜか。",
+          "question": "筆者[ひっしゃ]がボランティアを始[はじ]めたのは、なぜか。",
           "choices": [
-            "日本語を教える仕事がしたかったから",
-            "時間ができて、人の役に立つことがしたかったから",
-            "外国の言葉を学びたかったから",
-            "会社で外国人と話す必要があったから"
+            "日本[にほん]語[ご]を教[おし]える仕事[しごと]がしたかったから",
+            "時間[じかん]ができて、人[ひと]の役[やく]に立[た]つことがしたかったから",
+            "外国[がいこく]の言葉[ことば]を学[まな]びたかったから",
+            "会社[かいしゃ]で外国[がいこく]人[じん]と話[はな]す必要[ひつよう]があったから"
           ],
           "answer": 1,
-          "explanation": "時間ができたので、何か人の役に立つことがしたいと思ったのだ. It is volunteer work started after retirement, not a paid job or company requirement."
+          "explanation": "時間[じかん]ができたので、何[なに]か人[ひと]の役[やく]に立[た]つことがしたいと思[おも]ったのだ. It is volunteer work started after retirement, not a paid job or company requirement."
         },
         {
-          "question": "「その考えが間違っていた」とあるが、どんな考えか。",
+          "question": "「その考[かんが]えが間違[まちが]っていた」とあるが、どんな考[かんが]えか。",
           "choices": [
-            "自分の国の言葉なので、日本語を教えるのは簡単だという考え",
-            "外国人に日本語を教えるのは無理だという考え",
-            "ボランティアは人の役に立たないという考え",
-            "学生は文法の本で勉強するべきだという考え"
+            "自分[じぶん]の国[くに]の言葉[ことば]なので、日本[にほん]語[ご]を教[おし]えるのは簡単[かんたん]だという考[かんが]え",
+            "外国[がいこく]人[じん]に日本[にほん]語[ご]を教[おし]えるのは無理[むり]だという考[かんが]え",
+            "ボランティアは人[ひと]の役[やく]に立[た]たないという考[かんが]え",
+            "学生[がくせい]は文法[ぶんぽう]の本[ほん]で勉強[べんきょう]するべきだという考[かんが]え"
           ],
           "answer": 0,
-          "explanation": "The sentence just before is 日本語は自分の国の言葉なのだから、教えるのは簡単だろうと思っていた. その考え refers back to that."
+          "explanation": "The sentence just before is 日本[にほん]語[ご]は自分[じぶん]の国[くに]の言葉[ことば]なのだから、教[おし]えるのは簡単[かんたん]だろうと思[おも]っていた. その考[かんが]え refers back to that."
         },
         {
-          "question": "筆者は、学生たちの話を聞いて、どう感じたか。",
+          "question": "筆者[ひっしゃ]は、学生[がくせい]たちの話[はなし]を聞[き]いて、どう感[かん]じたか。",
           "choices": [
-            "学生たちは、もっと日本語を勉強したほうがいい",
-            "日本で医者として働くのは簡単だ",
-            "学生たちに、日本の仕事を紹介したい",
-            "自分は狭い世界で生きてきた"
+            "学生[がくせい]たちは、もっと日本[にほん]語[ご]を勉強[べんきょう]したほうがいい",
+            "日本[にほん]で医者[いしゃ]として働[はたら]くのは簡単[かんたん]だ",
+            "学生[がくせい]たちに、日本[にほん]の仕事[しごと]を紹介[しょうかい]したい",
+            "自分[じぶん]は狭[せま]い世界[せかい]で生[い]きてきた"
           ],
           "answer": 3,
-          "explanation": "彼らの話を聞くたびに、自分がどれほど狭い世界で生きてきたかを知らされた. The doctor could not use the qualification in Japan, so choice 2 is the opposite."
+          "explanation": "彼[かれ]らの話[はなし]を聞[き]くたびに、自分[じぶん]がどれほど狭[せま]い世界[せかい]で生[い]きてきたかを知[し]らされた. The doctor could not use the qualification in Japan, so choice 2 is the opposite."
         },
         {
-          "question": "筆者の今の気持ちに最も近いものはどれか。",
+          "question": "筆者[ひっしゃ]の今[いま]の気持[きも]ちに最[もっと]も近[ちか]いものはどれか。",
           "choices": [
-            "学生が合格して、先生として自信がついた",
-            "学生と自分は教え合う仲間で、自分のほうこそ感謝している",
-            "これからは、学生にもっと教えてあげなければならない",
+            "学生[がくせい]が合格[ごうかく]して、先生[せんせい]として自信[じしん]がついた",
+            "学生[がくせい]と自分[じぶん]は教[おし]え合[あ]う仲間[なかま]で、自分[じぶん]のほうこそ感謝[かんしゃ]している",
+            "これからは、学生[がくせい]にもっと教[おし]えてあげなければならない",
             "そろそろボランティアをやめて、ほかのことがしたい"
           ],
           "answer": 1,
-          "explanation": "The last paragraph: 学生と私は、お互いに教え合う仲間 and お礼を言いたいのは、むしろ私のほうである. The 'teaching as a favor' attitude is exactly what the writer has given up."
+          "explanation": "The last paragraph: 学生[がくせい]と私[わたし]は、お互[たが]いに教[おし]え合[あ]う仲間[なかま] and お礼[れい]を言[い]いたいのは、むしろ私[わたし]のほうである. The 'teaching as a favor' attitude is exactly what the writer has given up."
         }
       ]
     },
     {
       "id": "n3-r14",
-      "title": "市民マラソン　ボランティア募集[ぼしゅう]",
+      "title": "市民[しみん]マラソン　ボランティア募集[ぼしゅう]",
       "kind": "notice",
-      "text": "第10回　みどり市市民マラソン　ボランティア募集[ぼしゅう]\n\n大会日：10月20日（日）※雨でも行います\n\n募集する仕事と人数\n① 給水[きゅうすい]：コースの途中で、選手に水をわたす（午前8時～午後1時／40人）\n② 受付：スタート会場で、選手の受付をする（午前6時30分～午前9時／20人）\n③ 案内：駅から会場までの道で、来た人に道を案内する（午前7時～午前11時／15人）\n\n参加できる人：高校生以上（高校生は保護者[ほごしゃ]の同意書が必要です）\n\n申し込み方法：9月30日（月）までに、市のホームページの申し込みフォームから申し込んでください。希望する仕事を、第2希望まで書いてください。希望者が多い場合は、第2希望の仕事をお願いすることがあります。\n\n※参加した方には、大会オリジナルTシャツとお弁当[べんとう]をお渡しします。\n※交通費は出ません。\n\nみどり市スポーツ課　電話：0123-45-6789",
+      "text": "第[だい]10回[じゅっかい]　みどり市[し]市民[しみん]マラソン　ボランティア募集[ぼしゅう]\n\n大会[たいかい]日[にち]：10月[じゅうがつ]20日[はつか]（日[にち]）※雨[あめ]でも行[おこな]います\n\n募集[ぼしゅう]する仕事[しごと]と人数[にんずう]\n① 給水[きゅうすい]：コースの途中[とちゅう]で、選手[せんしゅ]に水[みず]をわたす（午前[ごぜん]8時[はちじ]～午後[ごご]1時[いちじ]／40人[よんじゅうにん]）\n② 受付[うけつけ]：スタート会場[かいじょう]で、選手[せんしゅ]の受付[うけつけ]をする（午前[ごぜん]6時[ろくじ]30分[さんじゅっぷん]～午前[ごぜん]9時[くじ]／20人[にじゅうにん]）\n③ 案内[あんない]：駅[えき]から会場[かいじょう]までの道[みち]で、来[き]た人[ひと]に道[みち]を案内[あんない]する（午前[ごぜん]7時[しちじ]～午前[ごぜん]11時[じゅういちじ]／15人[じゅうごにん]）\n\n参加[さんか]できる人[ひと]：高校[こうこう]生[せい]以上[いじょう]（高校[こうこう]生[せい]は保護者[ほごしゃ]の同意[どうい]書[しょ]が必要[ひつよう]です）\n\n申[もう]し込[こ]み方法[ほうほう]：9月[くがつ]30日[さんじゅうにち]（月[がつ]）までに、市[し]のホームページの申[もう]し込[こ]みフォームから申[もう]し込[こ]んでください。希望[きぼう]する仕事[しごと]を、第[だい]2希望[にきぼう]まで書[か]いてください。希望[きぼう]者[しゃ]が多[おお]い場合[ばあい]は、第[だい]2希望[にきぼう]の仕事[しごと]をお願[ねが]いすることがあります。\n\n※参加[さんか]した方[かた]には、大会[たいかい]オリジナルTシャツとお弁当[べんとう]をお渡[わた]しします。\n※交通[こうつう]費[ひ]は出[で]ません。\n\nみどり市[し]スポーツ課[か]　電話[でんわ]：0123-45-6789",
       "translation": "10th Midori City Marathon - Volunteers Wanted\n\nRace day: Sunday, October 20 (held even if it rains)\n\nJobs and numbers needed\n(1) Water station: hand out water to runners along the course (8 a.m. - 1 p.m. / 40 people)\n(2) Reception: check in runners at the starting area (6:30 a.m. - 9 a.m. / 20 people)\n(3) Guide: show visitors the way along the route from the station to the venue (7 a.m. - 11 a.m. / 15 people)\n\nEligibility: high school students and older (high school students need a consent form from a parent or guardian)\n\nHow to apply: By Monday, September 30, apply using the application form on the city's website. Write the jobs you want, up to your second choice. If many people apply, we may ask you to do your second-choice job.\n\n* Participants will receive an original event T-shirt and a boxed lunch.\n* Travel expenses are not covered.\n\nMidori City Sports Section, Tel: 0123-45-6789",
       "vocab": [
         {
@@ -1001,7 +1001,7 @@
       ],
       "questions": [
         {
-          "question": "大学生のキムさんは、10月20日の午前10時から午後3時までアルバイトがある。キムさんができる仕事はどれか。",
+          "question": "大学[だいがく]生[せい]のキムさんは、10月[じゅうがつ]20日[はつか]の午前[ごぜん]10時[じゅうじ]から午後[ごご]3時[さんじ]までアルバイトがある。キムさんができる仕事[しごと]はどれか。",
           "choices": [
             "①だけ",
             "②だけ",
@@ -1012,12 +1012,12 @@
           "explanation": "Only (2) Reception (6:30-9:00 a.m.) ends before 10 a.m. Water station (until 1 p.m.) and Guide (until 11 a.m.) overlap with the part-time job."
         },
         {
-          "question": "高校生の山田さんがボランティアに参加したい場合、どうしなければならないか。",
+          "question": "高校[こうこう]生[せい]の山田[やまだ]さんがボランティアに参加[さんか]したい場合[ばあい]、どうしなければならないか。",
           "choices": [
-            "9月30日までに電話で申し込み、当日Tシャツを持っていく",
-            "10月20日に保護者といっしょに会場へ行って申し込む",
-            "保護者の同意書を用意して、9月30日までにホームページから申し込む",
-            "第1希望の仕事だけを書いて、スポーツ課に申し込む"
+            "9月[くがつ]30日[さんじゅうにち]までに電話[でんわ]で申[もう]し込[こ]み、当日[とうじつ]Tシャツを持[も]っていく",
+            "10月[じゅうがつ]20日[はつか]に保護[ほご]者[しゃ]といっしょに会場[かいじょう]へ行[い]って申[もう]し込[こ]む",
+            "保護[ほご]者[しゃ]の同意[どうい]書[しょ]を用意[ようい]して、9月[くがつ]30日[さんじゅうにち]までにホームページから申[もう]し込[こ]む",
+            "第[だい]1希望[いちきぼう]の仕事[しごと]だけを書[か]いて、スポーツ課[か]に申[もう]し込[こ]む"
           ],
           "answer": 2,
           "explanation": "High school students need a guardian's consent form, and applications are made through the website form by September 30. The phone number is for the organizer, the T-shirt is given to participants, and applicants should list up to a second choice."
@@ -1026,9 +1026,9 @@
     },
     {
       "id": "n3-r15",
-      "title": "スポーツクラブの料金案内",
+      "title": "スポーツクラブの料金[りょうきん]案内[あんない]",
       "kind": "notice",
-      "text": "スポーツクラブ　さくら　会員料金のご案内\n\n【月会費】\n・フル会員（全日 9:00～22:00）：8,000円\n・デイ会員（平日 9:00～17:00）：5,000円\n・ナイト会員（全日 17:00～22:00）：6,000円\n・ホリデー会員（土・日・祝日 9:00～22:00）：5,500円\n\n※入会金：3,000円（今月中にご入会の方は無料）\n※プールを利用する方は、月会費のほかに1,000円かかります。\n※学生の方は、学生証を見せると、月会費が1,000円安くなります（デイ会員はのぞく）。\n※休館日：毎週木曜日\n\nお問い合わせ・お申し込みは、受付まで。",
+      "text": "スポーツクラブ　さくら　会員[かいいん]料金[りょうきん]のご案内[あんない]\n\n【月会費[つきかいひ]】\n・フル会員[かいいん]（全日[ぜんにち] 9:00～22:00）：8,000円[はっせんえん]\n・デイ会員[かいいん]（平日[へいじつ] 9:00～17:00）：5,000円[ごせんえん]\n・ナイト会員[かいいん]（全日[ぜんにち] 17:00～22:00）：6,000円[ろくせんえん]\n・ホリデー会員[かいいん]（土[ど]・日[にち]・祝日[しゅくじつ] 9:00～22:00）：5,500円[ごせんごひゃくえん]\n\n※入会[にゅうかい]金[きん]：3,000円[さんぜんえん]（今月[こんげつ]中[ちゅう]にご入会[にゅうかい]の方[かた]は無料[むりょう]）\n※プールを利用[りよう]する方[かた]は、月会費[つきかいひ]のほかに1,000円[せんえん]かかります。\n※学生[がくせい]の方[かた]は、学生[がくせい]証[しょう]を見[み]せると、月会費[つきかいひ]が1,000円[せんえん]安[やす]くなります（デイ会員[かいいん]はのぞく）。\n※休館[きゅうかん]日[にち]：毎週[まいしゅう]木曜[もくよう]日[び]\n\nお問[と]い合[あ]わせ・お申[もう]し込[こ]みは、受付[うけつけ]まで。",
       "translation": "Sports Club Sakura - Membership Fees\n\n[Monthly fees]\n- Full member (every day, 9:00-22:00): 8,000 yen\n- Day member (weekdays, 9:00-17:00): 5,000 yen\n- Night member (every day, 17:00-22:00): 6,000 yen\n- Holiday member (Sat., Sun., national holidays, 9:00-22:00): 5,500 yen\n\n* Joining fee: 3,000 yen (free for those who join this month)\n* Members who use the pool pay 1,000 yen in addition to the monthly fee.\n* Students who show a student ID get 1,000 yen off the monthly fee (except Day members).\n* Closed every Thursday.\n\nFor inquiries and applications, please ask at reception.",
       "vocab": [
         {
@@ -1074,26 +1074,26 @@
       ],
       "questions": [
         {
-          "question": "大学生のジョンさんは、平日の夜6時からトレーニングをしたい。土日はアルバイトがあるので行けない。プールも使いたい。いちばん安い方法で入会すると、1か月の会費はいくらになるか（入会金はのぞく）。",
+          "question": "大学[だいがく]生[せい]のジョンさんは、平日[へいじつ]の夜[よる]6時[ろくじ]からトレーニングをしたい。土日[どにち]はアルバイトがあるので行[い]けない。プールも使[つか]いたい。いちばん安[やす]い方法[ほうほう]で入会[にゅうかい]すると、1か月[げつ]の会費[かいひ]はいくらになるか（入会[にゅうかい]金[きん]はのぞく）。",
           "choices": [
-            "5,000円",
-            "6,000円",
-            "7,000円",
-            "8,000円"
+            "5,000円[ごせんえん]",
+            "6,000円[ろくせんえん]",
+            "7,000円[ななせんえん]",
+            "8,000円[はっせんえん]"
           ],
           "answer": 1,
           "explanation": "Weekday evenings at 6 p.m. are covered by Night (6,000 yen) or Full (8,000 yen); Day ends at 17:00 and Holiday is weekends only. Night: 6,000 - 1,000 (student discount) + 1,000 (pool) = 6,000 yen."
         },
         {
-          "question": "このスポーツクラブについて、正しいものはどれか。",
+          "question": "このスポーツクラブについて、正[ただ]しいものはどれか。",
           "choices": [
-            "学生のデイ会員は、月会費が4,000円になる",
-            "木曜日は、夜だけ利用できる",
-            "今月入会すれば、入会金はかからない",
-            "プールは、フル会員しか使えない"
+            "学生[がくせい]のデイ会員[かいいん]は、月会費[つきかいひ]が4,000円[よんせんえん]になる",
+            "木曜[もくよう]日[び]は、夜[よる]だけ利用[りよう]できる",
+            "今月[こんげつ]入会[にゅうかい]すれば、入会[にゅうかい]金[きん]はかからない",
+            "プールは、フル会員[かいいん]しか使[つか]えない"
           ],
           "answer": 2,
-          "explanation": "入会金：3,000円（今月中にご入会の方は無料）. The student discount excludes Day members, the club is closed all day Thursday, and any member can use the pool for an extra 1,000 yen."
+          "explanation": "入会[にゅうかい]金[きん]：3,000円[さんぜんえん]（今月[こんげつ]中[ちゅう]にご入会[にゅうかい]の方[かた]は無料[むりょう]）. The student discount excludes Day members, the club is closed all day Thursday, and any member can use the pool for an extra 1,000 yen."
         }
       ]
     }

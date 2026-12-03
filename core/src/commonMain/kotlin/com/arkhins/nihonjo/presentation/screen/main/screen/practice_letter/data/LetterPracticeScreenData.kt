@@ -25,6 +25,8 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.use_c
 data class LetterPracticeScreenConfiguration(
     val practiceType: ScreenLetterPracticeType,
     val cards: List<Card>,
+    /** Skip the options page (card count, shuffle) and begin: the course has already picked the day's cards. */
+    val startAtOnce: Boolean = false
 ) {
 
     @Serializable
@@ -104,7 +106,9 @@ sealed interface LetterPracticeReviewState {
         override val layout: LetterPracticeLayoutConfiguration.ReadingLayoutConfiguration,
         override val itemData: LetterPracticeItemData.ReadingData,
         val answers: PracticeAnswers,
-        val revealed: MutableState<Boolean> = mutableStateOf(false)
+        val revealed: MutableState<Boolean> = mutableStateOf(false),
+        /** A new character being taught: everything is shown and "Got it" moves on; no grade yet. */
+        val isLesson: Boolean = false
     ) : LetterPracticeReviewState
 
 }
@@ -159,7 +163,10 @@ interface LetterPracticeItemData {
         val strokes: List<Path>
     }
 
-    sealed interface ReadingData : LetterPracticeItemData
+    sealed interface ReadingData : LetterPracticeItemData {
+        /** For the stroke order shown when the character is taught. */
+        val strokes: List<Path>
+    }
 
     val character: String
     val examples: Paginateable<LetterPracticeExampleWord>
@@ -174,6 +181,7 @@ interface LetterPracticeItemData {
 
     data class KanaReadingData(
         override val character: String,
+        override val strokes: List<Path>,
         override val examples: Paginateable<LetterPracticeExampleWord>,
         override val kanaSystem: CharacterClassification.Kana,
         override val reading: KanaReading
@@ -192,6 +200,7 @@ interface LetterPracticeItemData {
 
     data class KanjiReadingData(
         override val character: String,
+        override val strokes: List<Path>,
         override val examples: Paginateable<LetterPracticeExampleWord>,
         override val radicals: List<CharacterRadical>,
         override val on: List<String>,

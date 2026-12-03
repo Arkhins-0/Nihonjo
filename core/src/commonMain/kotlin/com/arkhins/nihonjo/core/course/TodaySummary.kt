@@ -65,9 +65,19 @@ fun CourseDashboard.toTodaySummary(): TodaySummary {
     )
 
     val reading = nextReading
+    val kanaPart = kana?.takeIf { kanaStage || it.all.isNotEmpty() }?.let { cards("あ", "Kana", it) }
+    val kanaReviewPart = kanaReview?.takeIf { it.all.isNotEmpty() }?.let { cards("か", "Kana review", it) }
+    // Kana first: until every kana has been started, kana is the whole day.
+    if (kanaStage) return TodaySummary(listOfNotNull(kanaPart, kanaReviewPart), courseRunning = true)
+    // Learning by writing: new kanji are written, and flashcards review them.
+    val kanjiParts = if (kanjiWriting != null) listOf(
+        cards("書", "Kanji", kanjiWriting),
+        cards("字", "Kanji review", kanjiRecognition)
+    ) else listOf(cards("字", "Kanji", kanjiRecognition))
     val parts = listOfNotNull(
-        cards("字", "Kanji", kanjiRecognition),
-        kanjiWriting?.let { cards("書", "Kanji writing", it) },
+        kanaPart,
+        kanaReviewPart,
+        *kanjiParts.toTypedArray(),
         cards("語", "Words", vocab),
         TodaySummary.Part(
             glyph = "文",
@@ -80,6 +90,7 @@ fun CourseDashboard.toTodaySummary(): TodaySummary {
             title = "Reading",
             detail = when {
                 readingDoneToday -> "Done for today"
+                readingOpensAtPercent != null -> "Opens when ${currentLevel.label} is $readingOpensAtPercent% learned"
                 reading == null -> "All passages read"
                 else -> "${reading.first.label} · ${stripFuriganaMarkup(reading.second.title)}"
             },
