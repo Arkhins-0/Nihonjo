@@ -91,7 +91,8 @@ fun ListeningAudio.toSpeakText() = SpeakText(kana = lines.joinToString("\n"), di
 fun ExamQuestion.spoken(): SpeakText? = when {
     audio != null -> audio.toSpeakText()
     reading != null -> speakTextOfWord(kana = reading)
-    kind == QuestionKind.GrammarOrder -> speakTextOfMarkup(prefix.orEmpty() + parts.joinToString("") + suffix.orEmpty())
+    kind == QuestionKind.GrammarOrder || kind == QuestionKind.GrammarStar ->
+        speakTextOfMarkup(prefix.orEmpty() + parts.joinToString("") + suffix.orEmpty())
     kind == QuestionKind.GrammarCloze -> speakTextOfMarkup(prompt.replace(Regex("＿+"), choices.getOrNull(answer).orEmpty()))
     else -> null
 }?.takeIf { !it.isBlank }

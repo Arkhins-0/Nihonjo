@@ -9,6 +9,7 @@ import com.arkhins.nihonjo.core.course.GrammarQuizItem
 import com.arkhins.nihonjo.core.course.ReadingPassage
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.listening.ListeningBuilder
+import kotlin.random.Random
 
 /**
  * Builds a test from data the app already has: the JLPT word and kanji lists, the course's
@@ -213,7 +214,21 @@ class ExamBuilder(
                 quiz.en.takeIf { it.isNotBlank() },
                 "${stripFuriganaMarkup(point.pattern)}: ${point.meaning}"
             ).joinToString("\n")
-            if (quiz.isOrdering) {
+            if (quiz.isOrdering && mock && quiz.parts.size == 4 && quiz.parts.distinct().size == 4) {
+                // The real 文の組み立て: four parts to order in the head, and only the ★ one to pick.
+                val star = if (Random.nextBoolean()) 1 else 2
+                val choices = quiz.parts.shuffled()
+                val blanks = List(4) { if (it == star) "＿★＿" else "＿＿＿" }.joinToString(" ")
+                val sentence = quiz.prefix.orEmpty() + quiz.parts.joinToString("") + quiz.suffix.orEmpty()
+                ExamQuestion(
+                    id = "", section = ExamSection.Grammar, kind = QuestionKind.GrammarStar,
+                    prompt = listOfNotNull(quiz.prefix?.takeIf { it.isNotBlank() }, blanks, quiz.suffix?.takeIf { it.isNotBlank() })
+                        .joinToString(" "),
+                    choices = choices, answer = choices.indexOf(quiz.parts[star]),
+                    parts = quiz.parts, prefix = quiz.prefix, suffix = quiz.suffix,
+                    explanation = sentence + "\n" + explanation, source = ExamSource.Grammar(point.id)
+                )
+            } else if (quiz.isOrdering) {
                 ExamQuestion(
                     id = "", section = ExamSection.Grammar, kind = QuestionKind.GrammarOrder,
                     prompt = "", parts = quiz.parts, prefix = quiz.prefix, suffix = quiz.suffix,
@@ -232,7 +247,14 @@ class ExamBuilder(
     private fun reading(passages: List<ReadingPassage>, count: Int, byPassages: Boolean): List<ExamQuestion> {
         val questions = mutableListOf<ExamQuestion>()
         var passagesUsed = 0
-        for (passage in passages.shuffled()) {
+        val shuffled = passages.shuffled()
+        // A mock exam's Reading ends with one notice to search, as every level's real paper does.
+        val ordered = if (byPassages) {
+            val notice = shuffled.firstOrNull { it.kind == "notice" }
+            val texts = shuffled.filter { it.kind != "notice" }
+            texts.take(count - if (notice != null) 1 else 0) + listOfNotNull(notice)
+        } else shuffled
+        for (passage in ordered) {
             if (byPassages && passagesUsed >= count) break
             if (!byPassages && questions.size >= count) break
             passagesUsed++

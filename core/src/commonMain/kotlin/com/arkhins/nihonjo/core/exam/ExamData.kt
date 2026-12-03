@@ -102,6 +102,7 @@ enum class QuestionKind(val instruction: String) {
     KanjiMeaning("What does this kanji mean?"),
     GrammarCloze("Choose what fits the blank"),
     GrammarOrder("Put the parts in order"),
+    GrammarStar("Which part goes in the ★ place?"),
     ReadingQuestion("Answer from the passage"),
     ListenWord("Which word did you hear?"),
     ListenMeaning("What does the word you heard mean?"),
@@ -116,6 +117,43 @@ enum class QuestionKind(val instruction: String) {
     ListenGist("Listen to the talk, then to the question and the choices"),
     ListenReply("Listen to the line, then pick the right reply"),
     ListenIntegrated("Listen to everyone, then pick what fits")
+}
+
+/** The question type as the results page names it, with the real paper's name where it has one. */
+val QuestionKind.paperName: String
+    get() = when (this) {
+        QuestionKind.WordReading -> "Kanji reading  漢字読み"
+        QuestionKind.WordWriting -> "Writing in kanji  表記"
+        QuestionKind.WordMeaning -> "Word meaning"
+        QuestionKind.MeaningToWord -> "Meaning to word"
+        QuestionKind.KanjiReading -> "Single kanji: reading"
+        QuestionKind.KanjiMeaning -> "Single kanji: meaning"
+        QuestionKind.GrammarCloze -> "Grammar form  文法形式の判断"
+        QuestionKind.GrammarOrder, QuestionKind.GrammarStar -> "Sentence building  文の組み立て"
+        QuestionKind.ReadingQuestion -> "Reading  読解"
+        QuestionKind.ListenWord -> "Hearing a word"
+        QuestionKind.ListenMeaning -> "Hearing a word's meaning"
+        QuestionKind.ListenSentence -> "Hearing a sentence"
+        QuestionKind.ListenDictation -> "Dictation"
+        QuestionKind.ListenPassage -> "Hearing a passage"
+        QuestionKind.ListenNumber -> "Numbers and times"
+        QuestionKind.ListenLongShort -> "Long and short sounds"
+        QuestionKind.ListenCasual -> "Casual speech"
+        QuestionKind.ListenTask -> "Task  課題理解"
+        QuestionKind.ListenPoint -> "Key point  ポイント理解"
+        QuestionKind.ListenGist -> "Gist  概要理解"
+        QuestionKind.ListenReply -> "Quick reply  即時応答"
+        QuestionKind.ListenIntegrated -> "Integrated  統合理解"
+    }
+
+/** The real score report's grade for a question type: A for 67% or more right, C for under 34%. */
+fun typeGrade(correct: Int, total: Int): String {
+    val percent = if (total == 0) 0 else correct * 100 / total
+    return when {
+        percent >= 67 -> "A"
+        percent >= 34 -> "B"
+        else -> "C"
+    }
 }
 
 /**
@@ -292,7 +330,7 @@ data class ExamHistory(
 
 /**
  * Estimated pass marks. The JLPT needs a total score per level and at least 19 of 60
- * (about a third) in every section; this uses the same idea on percentages. It is an
+ * (about a third) in every scored part; this uses the same idea on percentages. It is an
  * estimate from a shorter test, not the real scale.
  */
 object PassMark {
@@ -306,12 +344,38 @@ object PassMark {
         JlptLevel.N1 -> 56
     }
 
+    /**
+     * The parts the real test scores, each needing the minimum: N5 and N4 score vocabulary,
+     * grammar and reading as one part; N3 to N1 score vocabulary and grammar as one, and reading
+     * by itself. Listening is always its own part.
+     */
+    fun scoredParts(level: JlptLevel): List<Set<ExamSection>> = when (level) {
+        JlptLevel.N5, JlptLevel.N4 -> listOf(
+            setOf(ExamSection.Vocabulary, ExamSection.Grammar, ExamSection.Reading),
+            setOf(ExamSection.Listening)
+        )
+
+        else -> listOf(
+            setOf(ExamSection.Vocabulary, ExamSection.Grammar),
+            setOf(ExamSection.Reading),
+            setOf(ExamSection.Listening)
+        )
+    }
+
+    /** The sections of every scored part that came out under the minimum. */
+    fun underMinimum(level: JlptLevel, sections: List<SectionScore>): Set<ExamSection> =
+        scoredParts(level).filter { part ->
+            val scores = sections.filter { score -> score.section?.let { it in part } == true }
+            val total = scores.sumOf { it.total }
+            total > 0 && scores.sumOf { it.correct } * 100 / total < sectionMinimum
+        }.flatten().toSet()
+
     fun passed(level: JlptLevel, mock: Boolean, sections: List<SectionScore>): Boolean {
         val correct = sections.sumOf { it.correct }
         val total = sections.sumOf { it.total }
         if (total == 0) return false
         val overall = correct * 100 / total
-        return overall >= total(level, mock) && sections.all { it.total == 0 || it.percent >= sectionMinimum }
+        return overall >= total(level, mock) && underMinimum(level, sections).isEmpty()
     }
 }
 

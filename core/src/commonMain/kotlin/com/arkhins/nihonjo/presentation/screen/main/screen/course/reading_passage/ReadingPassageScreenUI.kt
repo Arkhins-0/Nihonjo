@@ -30,6 +30,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.ChoiceS
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseCard
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseChoice
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseJapaneseText
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.NoticeCard
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.ProvideKnownKanji
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLevelBadge
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
@@ -96,13 +97,24 @@ fun ReadingPassageScreenUI(
                             style = MaterialTheme.typography.headlineSmall
                         )
                         val paragraphs = remember(passage) { passage.text.split("\n").filter { it.isNotBlank() } }
-                        PlayPill(
-                            text = remember(passage) { speakTextOfMarkup(paragraphs.joinToString("\n")) },
-                            label = "Read aloud"
-                        )
+                        val isNotice = passage.kind == "notice"
+                        if (isNotice) {
+                            // Searched for what a question needs, not read through: drawn as the sheet it is.
+                            Text(
+                                text = "In the test, read the questions first, then look for what they need.",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            NoticeCard(text = passage.text, showFurigana = showFurigana)
+                        } else {
+                            PlayPill(
+                                text = remember(passage) { speakTextOfMarkup(paragraphs.joinToString("\n")) },
+                                label = "Read aloud"
+                            )
+                        }
                         // A little larger than body text; the line height is left to make room for furigana.
                         val passageStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp)
-                        paragraphs.forEach { paragraph ->
+                        if (!isNotice) paragraphs.forEach { paragraph ->
                             Row(verticalAlignment = Alignment.Top) {
                                 CourseJapaneseText(paragraph, showFurigana, Modifier.weight(1f), style = passageStyle)
                                 // One paragraph alone, when the passage has more than one.

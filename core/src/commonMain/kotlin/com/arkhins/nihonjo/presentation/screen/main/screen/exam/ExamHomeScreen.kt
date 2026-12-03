@@ -223,7 +223,7 @@ private fun MockSheet(level: JlptLevel, listening: Boolean, onDismiss: () -> Uni
         Text(
             "Nothing is marked until you finish. You can go back, change answers and flag questions. " +
                     "The pass mark is an estimate: about ${PassMark.total(level, mock = true)}% overall " +
-                    "and ${PassMark.sectionMinimum}% in each part.",
+                    "and ${PassMark.sectionMinimum}% in each scored part.",
             style = body, color = muted
         )
         InvertedButton(

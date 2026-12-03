@@ -304,6 +304,79 @@
       ]
     },
     {
+      "id": "n4-r13",
+      "title": "フリーマーケットのお知[し]らせ",
+      "kind": "notice",
+      "text": "みなと公園[こうえん]　フリーマーケットのお知[し]らせ\n\n毎年[まいとし]たくさんの人[ひと]が来[く]るフリーマーケットを、今年[ことし]も開[ひら]きます。いらなくなった服[ふく]や本[ほん]、おもちゃなどを売[う]ってみませんか。\n\n日時[にちじ]：10月[じゅうがつ]12日[じゅうににち]（日[にち]）午前[ごぜん]10時[じゅうじ]～午後[ごご]3時[さんじ]\n※雨[あめ]の場合[ばあい]は、19日[じゅうくにち]（日[にち]）に行[おこな]います。\n場所[ばしょ]：みなと公園[こうえん]の広場[ひろば]\n\n【店[みせ]を出[だ]したい方[かた]へ】\n・店[みせ]を出[だ]せるのは、この市[し]に住[す]んでいる高校生[こうこうせい]以上[いじょう]の方[かた]です。中学生[ちゅうがくせい]以下[いか]の方[かた]は、大人[おとな]といっしょに申[もう]し込[こ]んでください。\n・お金[かね]：場所[ばしょ]1[ひと]つで1,500円[せんごひゃくえん]です。車[くるま]で来[く]る方[かた]は、駐車場[ちゅうしゃじょう]のお金[かね]が500円[ごひゃくえん]かかります。\n・申[もう]し込[こ]み：10月[じゅうがつ]3日[みっか]までに、公園[こうえん]の事務所[じむしょ]に来[き]て申[もう]し込[こ]んでください。電話[でんわ]では申[もう]し込[こ]めません。場所[ばしょ]は30[さんじゅう]しかありませんから、早[はや]く申[もう]し込[こ]んだ人[ひと]から決[き]まります。\n・当日[とうじつ]は、午前[ごぜん]9時[くじ]までに来[き]て、準備[じゅんび]をしてください。雨[あめ]で19日[じゅうくにち]になった場合[ばあい]も、時間[じかん]は同[おな]じです。\n・食[た]べ物[もの]や飲[の]み物[もの]は売[う]れません。\n・ごみは持[も]って帰[かえ]ってください。\n\n買[か]い物[もの]だけの方[かた]は、申[もう]し込[こ]みもお金[かね]もいりません。",
+      "translation": "Minato Park - Flea market notice\n\nThe flea market that many people visit every year will be held again this year. Why not try selling clothes, books, toys and other things you no longer need?\n\nDate and time: Sunday, October 12, 10 a.m. - 3 p.m.\n* If it rains, it will be held on Sunday the 19th.\nPlace: the open square in Minato Park\n\n[For people who want to open a stall]\n- Stalls are open to people of high school age and over who live in this city. Junior high school students and younger should apply together with an adult.\n- Cost: 1,500 yen for one space. People who come by car pay 500 yen for parking.\n- Application: please come to the park office and apply by October 3. You cannot apply by telephone. There are only 30 spaces, so they are given in the order people apply.\n- On the day, please come by 9 a.m. and get ready. If rain moves the market to the 19th, the times are the same.\n- You cannot sell food or drinks.\n- Please take your rubbish home.\n\nPeople who only come to shop need no application and no money.",
+      "vocab": [
+        {
+          "word": "フリーマーケット",
+          "reading": "フリーマーケット",
+          "meaning": "flea market"
+        },
+        {
+          "word": "場合",
+          "reading": "ばあい",
+          "meaning": "case, in the event of"
+        },
+        {
+          "word": "行う",
+          "reading": "おこなう",
+          "meaning": "to hold, to carry out"
+        },
+        {
+          "word": "広場",
+          "reading": "ひろば",
+          "meaning": "open square, plaza"
+        },
+        {
+          "word": "駐車場",
+          "reading": "ちゅうしゃじょう",
+          "meaning": "car park"
+        },
+        {
+          "word": "事務所",
+          "reading": "じむしょ",
+          "meaning": "office"
+        },
+        {
+          "word": "当日",
+          "reading": "とうじつ",
+          "meaning": "on the day (of the event)"
+        },
+        {
+          "word": "準備",
+          "reading": "じゅんび",
+          "meaning": "preparation"
+        }
+      ],
+      "questions": [
+        {
+          "question": "リーさんは、友[とも]だちと二人[ふたり]で店[みせ]を出[だ]します。場所[ばしょ]は1[ひと]つで、リーさんの車[くるま]で行[い]きます。お金[かね]は二人[ふたり]で半分[はんぶん]ずつ払[はら]います。リーさんはいくら払[はら]いますか。",
+          "choices": [
+            "750円[ななひゃくごじゅうえん]",
+            "1,000円[せんえん]",
+            "1,500円[せんごひゃくえん]",
+            "2,000円[にせんえん]"
+          ],
+          "answer": 1,
+          "explanation": "One space is 1,500 yen and coming by car adds 500 yen for parking: 2,000 yen in all, so half is 1,000 yen. 750 yen forgets the parking, and 2,000 yen is the total for the two of them."
+        },
+        {
+          "question": "山田[やまだ]さんは、10月[じゅうがつ]5日[いつか]にこのお知[し]らせを見[み]ました。12日[じゅうににち]のフリーマーケットで、山田[やまだ]さんができることはどれですか。",
+          "choices": [
+            "電話[でんわ]で申[もう]し込[こ]んで、店[みせ]を出[だ]す",
+            "事務所[じむしょ]で申[もう]し込[こ]んで、店[みせ]を出[だ]す",
+            "午前[ごぜん]9時[くじ]に行[い]って、その場[ば]で申[もう]し込[こ]む",
+            "申[もう]し込[こ]まないで、買[か]い物[もの]をする"
+          ],
+          "answer": 3,
+          "explanation": "Applications for a stall closed on October 3, so on October 5 it is too late to open one, by any method. People who only shop need no application, so Yamada can still go and shop."
+        }
+      ]
+    },
+    {
       "id": "n4-r06",
       "title": "料理[りょうり]教室[きょうしつ]のお知[し]らせ",
       "kind": "notice",
@@ -368,6 +441,79 @@
           ],
           "answer": 3,
           "explanation": "If many people apply, only the first 20 are accepted, so someone who applies may not get a place. The class starts at 10 a.m., the food is eaten together on the spot, and an application in advance is required."
+        }
+      ]
+    },
+    {
+      "id": "n4-r14",
+      "title": "カラオケの料金[りょうきん]",
+      "kind": "notice",
+      "text": "カラオケ　うたひろば　料金[りょうきん]のご案内[あんない]\n\n【30分[さんじゅっぷん]の料金[りょうきん]（一人[ひとり]）】\n時間[じかん]　月曜日[げつようび]～金曜日[きんようび]　土曜日[どようび]・日曜日[にちようび]\n午前[ごぜん]11時[じゅういちじ]～午後[ごご]6時[ろくじ]　150円[ひゃくごじゅうえん]　250円[にひゃくごじゅうえん]\n午後[ごご]6時[ろくじ]～午後[ごご]11時[じゅういちじ]　300円[さんびゃくえん]　400円[よんひゃくえん]\n\n【フリータイム（午前[ごぜん]11時[じゅういちじ]～午後[ごご]6時[ろくじ]の間[あいだ]、何時間[なんじかん]でも同[おな]じ料金[りょうきん]）】\n月曜日[げつようび]～金曜日[きんようび]　900円[きゅうひゃくえん]\n土曜日[どようび]・日曜日[にちようび]　1,500円[せんごひゃくえん]\n\n・学生[がくせい]の方[かた]は、学生証[がくせいしょう]を見[み]せると、30分[さんじゅっぷん]の料金[りょうきん]が50円[ごじゅうえん]安[やす]くなります。フリータイムは安[やす]くなりません。\n・フリータイムの方[かた]は、午後[ごご]6時[ろくじ]までに部屋[へや]を出[で]てください。6時[ろくじ]をすぎると、30分[さんじゅっぷん]の料金[りょうきん]がかかります。\n・一人[ひとり]1[ひと]つ、飲[の]み物[もの]を注文[ちゅうもん]してください。飲[の]み物[もの]はどれでも200円[にひゃくえん]です。\n・小学生[しょうがくせい]以下[いか]のお子[こ]さんは、午後[ごご]6時[ろくじ]からは入[はい]れません。\n・食[た]べ物[もの]を持[も]って入[はい]ることはできません。\n・5人[ごにん]以上[いじょう]で来[く]る場合[ばあい]は、前[まえ]の日[ひ]までに電話[でんわ]で予約[よやく]してください。大[おお]きい部屋[へや]を用意[ようい]します。\n・たんじょうびの方[かた]には、ケーキをプレゼントします。たんじょうびがわかるものを持[も]ってきてください。",
+      "translation": "Karaoke Utahiroba - Prices\n\n[Price for 30 minutes (per person)]\nTime / Monday to Friday / Saturday and Sunday\n11 a.m. - 6 p.m.: 150 yen, 250 yen\n6 p.m. - 11 p.m.: 300 yen, 400 yen\n\n[Free Time (the same price for any number of hours between 11 a.m. and 6 p.m.)]\nMonday to Friday: 900 yen\nSaturday and Sunday: 1,500 yen\n\n- Students who show a student ID get 50 yen off the 30-minute price. Free Time is not discounted.\n- Free Time customers must leave the room by 6 p.m. After 6 p.m. the 30-minute price is charged.\n- Each person must order one drink. Every drink is 200 yen.\n- Children of primary school age and under cannot come in from 6 p.m.\n- You cannot bring food in.\n- If five or more people are coming, please book by telephone by the day before. We will prepare a large room.\n- We give a cake to people on their birthday. Please bring something that shows your birthday.",
+      "vocab": [
+        {
+          "word": "料金",
+          "reading": "りょうきん",
+          "meaning": "charge, price"
+        },
+        {
+          "word": "案内",
+          "reading": "あんない",
+          "meaning": "guide, information"
+        },
+        {
+          "word": "間",
+          "reading": "あいだ",
+          "meaning": "between, during"
+        },
+        {
+          "word": "学生証",
+          "reading": "がくせいしょう",
+          "meaning": "student ID card"
+        },
+        {
+          "word": "注文",
+          "reading": "ちゅうもん",
+          "meaning": "order (in a shop or restaurant)"
+        },
+        {
+          "word": "以下",
+          "reading": "いか",
+          "meaning": "~ and under"
+        },
+        {
+          "word": "会社員",
+          "reading": "かいしゃいん",
+          "meaning": "company employee"
+        },
+        {
+          "word": "予約",
+          "reading": "よやく",
+          "meaning": "reservation, booking"
+        }
+      ],
+      "questions": [
+        {
+          "question": "大学生[だいがくせい]のパクさんは、同[おな]じ大学[だいがく]の友[とも]だちと二人[ふたり]で、水曜日[すいようび]の午後[ごご]2時[にじ]から4時[よじ]まで歌[うた]います。二人[ふたり]とも学生証[がくせいしょう]を持[も]っています。いちばん安[やす]いのは、飲[の]み物[もの]も入[い]れて、二人[ふたり]でいくらですか。",
+          "choices": [
+            "800円[はっぴゃくえん]",
+            "1,200円[せんにひゃくえん]",
+            "1,600円[せんろっぴゃくえん]",
+            "2,200円[にせんにひゃくえん]"
+          ],
+          "answer": 1,
+          "explanation": "On a weekday afternoon 30 minutes is 150 yen, or 100 yen for a student. Two hours is four times that: 400 yen. With one drink (200 yen) it is 600 yen each, so 1,200 yen for two. 800 yen forgets the drinks, 1,600 yen forgets the student discount, and 2,200 yen is the Free Time price (900 + 200 each), which costs more."
+        },
+        {
+          "question": "会社員[かいしゃいん]の木村[きむら]さんは、日曜日[にちようび]の午前[ごぜん]11時[じゅういちじ]から午後[ごご]4時[よじ]まで、一人[ひとり]で歌[うた]いたいと思[おも]っています。いちばん安[やす]いのは、飲[の]み物[もの]も入[い]れていくらですか。",
+          "choices": [
+            "1,100円[せんひゃくえん]",
+            "1,500円[せんごひゃくえん]",
+            "1,700円[せんななひゃくえん]",
+            "2,700円[にせんななひゃくえん]"
+          ],
+          "answer": 2,
+          "explanation": "Five hours on a Sunday at the 30-minute price is 250 x 10 = 2,500 yen, but Free Time on Sunday is 1,500 yen. With the 200-yen drink that is 1,700 yen. 1,500 yen forgets the drink, 1,100 yen uses the weekday Free Time price, and 2,700 yen is the 30-minute price plus a drink."
         }
       ]
     },
@@ -456,6 +602,74 @@
       ]
     },
     {
+      "id": "n4-r15",
+      "title": "空港[くうこう]バスの時間[じかん]",
+      "kind": "notice",
+      "text": "空港[くうこう]バス　時間[じかん]のご案内[あんない]（北山駅[きたやまえき] → みどり空港[くうこう]）\n\n北山駅[きたやまえき]を出[で]る　中央[ちゅうおう]ホテル前[まえ]を出[で]る　空港[くうこう]に着[つ]く\n6時[ろくじ]30分[さんじゅっぷん]　6時[ろくじ]40分[よんじゅっぷん]　7時[しちじ]30分[さんじゅっぷん]\n8時[はちじ]　8時[はちじ]10分[じゅっぷん]　9時[くじ]\n10時[じゅうじ]　10時[じゅうじ]10分[じゅっぷん]　11時[じゅういちじ]\n13時[じゅうさんじ]　13時[じゅうさんじ]10分[じゅっぷん]　14時[じゅうよじ]\n16時[じゅうろくじ]　16時[じゅうろくじ]10分[じゅっぷん]　17時[じゅうしちじ]\n18時[じゅうはちじ]30分[さんじゅっぷん]　18時[じゅうはちじ]40分[よんじゅっぷん]　19時[じゅうくじ]30分[さんじゅっぷん]\n\n・バスは、北山駅[きたやまえき]の東口[ひがしぐち]にある3番[さんばん]のりばから出[で]ます。\n・料金[りょうきん]：大人[おとな]1,200円[せんにひゃくえん]、子[こ]ども（小学生[しょうがくせい]まで）600円[ろっぴゃくえん]\n・行[い]きと帰[かえ]りのきっぷをいっしょに買[か]うと、大人[おとな]は2,000円[にせんえん]になります。子[こ]どもは安[やす]くなりません。\n・きっぷは、乗[の]る前[まえ]に駅[えき]の案内所[あんないじょ]で買[か]ってください。ホテル前[まえ]から乗[の]る方[かた]は、バスの中[なか]で払[はら]えます。\n・道[みち]がこんでいて、おくれることがあります。飛行機[ひこうき]が出[で]る時間[じかん]の2時間[にじかん]前[まえ]までに空港[くうこう]に着[つ]くバスに乗[の]ってください。\n・席[せき]の予約[よやく]はできません。席[せき]がなくなったら、次[つぎ]のバスに乗[の]っていただきます。朝[あさ]のバスはこみますから、早[はや]めに来[き]てください。\n・大[おお]きい荷物[にもつ]は、一人[ひとり]2[ふた]つまでバスの下[した]に入[い]れられます。",
+      "translation": "Airport bus - Times (Kitayama Station → Midori Airport)\n\nLeaves Kitayama Station / Leaves Chuo Hotel / Arrives at the airport\n6:30 / 6:40 / 7:30\n8:00 / 8:10 / 9:00\n10:00 / 10:10 / 11:00\n13:00 / 13:10 / 14:00\n16:00 / 16:10 / 17:00\n18:30 / 18:40 / 19:30\n\n- The bus leaves from stop number 3 at the east exit of Kitayama Station.\n- Fare: adults 1,200 yen, children (up to primary school age) 600 yen\n- If you buy the tickets there and back together, an adult pays 2,000 yen. There is no discount for children.\n- Please buy your ticket at the station information desk before you get on. People who get on at the hotel can pay on the bus.\n- The bus may be late when the roads are crowded. Please take a bus that reaches the airport at least 2 hours before your plane leaves.\n- Seats cannot be booked. When the seats are full, you will be asked to take the next bus. The morning buses get crowded, so please come early.\n- Each person can put up to two large pieces of luggage under the bus.",
+      "vocab": [
+        {
+          "word": "空港",
+          "reading": "くうこう",
+          "meaning": "airport"
+        },
+        {
+          "word": "案内所",
+          "reading": "あんないじょ",
+          "meaning": "information desk"
+        },
+        {
+          "word": "きっぷ",
+          "reading": "きっぷ",
+          "meaning": "ticket"
+        },
+        {
+          "word": "こむ",
+          "reading": "こむ",
+          "meaning": "to be crowded"
+        },
+        {
+          "word": "おくれる",
+          "reading": "おくれる",
+          "meaning": "to be late"
+        },
+        {
+          "word": "飛行機",
+          "reading": "ひこうき",
+          "meaning": "aeroplane"
+        },
+        {
+          "word": "〜とおりに",
+          "reading": "とおりに",
+          "meaning": "just as ~, in the way that ~"
+        }
+      ],
+      "questions": [
+        {
+          "question": "スミスさんの飛行機[ひこうき]は、16時[じゅうろくじ]30分[さんじゅっぷん]に出[で]ます。スミスさんは北山駅[きたやまえき]からバスに乗[の]ります。お知[し]らせに書[か]いてあるとおりにすると、スミスさんが乗[の]れるいちばんおそいバスは、何時[なんじ]に駅[えき]を出[で]ますか。",
+          "choices": [
+            "8時[はちじ]",
+            "10時[じゅうじ]",
+            "13時[じゅうさんじ]",
+            "16時[じゅうろくじ]"
+          ],
+          "answer": 2,
+          "explanation": "The notice asks passengers to reach the airport 2 hours before the plane leaves, so by 14:30. The 13:00 bus arrives at 14:00, which is in time, and the next one (16:00) arrives at 17:00, after the plane has gone. The 8:00 and 10:00 buses are in time but are not the latest."
+        },
+        {
+          "question": "大人[おとな]二人[ふたり]と小学生[しょうがくせい]一人[ひとり]が、北山駅[きたやまえき]から空港[くうこう]までバスで行[い]って、次[つぎ]の週[しゅう]にバスで帰[かえ]ってきます。行[い]きと帰[かえ]りのきっぷをいっしょに買[か]うと、全部[ぜんぶ]でいくらですか。",
+          "choices": [
+            "4,600円[よんせんろっぴゃくえん]",
+            "5,200円[ごせんにひゃくえん]",
+            "6,000円[ろくせんえん]",
+            "7,200円[ななせんにひゃくえん]"
+          ],
+          "answer": 1,
+          "explanation": "Each adult pays 2,000 yen for both ways: 4,000 yen. The child gets no discount, so 600 yen each way: 1,200 yen. 4,000 + 1,200 = 5,200 yen. 4,600 yen counts the child only one way, 6,000 yen is the price without the adults' discount, and 7,200 yen charges the child as an adult."
+        }
+      ]
+    },
+    {
       "id": "n4-r08",
       "title": "妹[いもうと]からのメモ",
       "kind": "short",
@@ -503,6 +717,69 @@
       ]
     },
     {
+      "id": "n4-r16",
+      "title": "国際[こくさい]センターの日本語[にほんご]教室[きょうしつ]",
+      "kind": "notice",
+      "text": "みなみ市[し]国際[こくさい]センター　日本語[にほんご]教室[きょうしつ]（4月[しがつ]～7月[しちがつ]）\n\nみなみ市[し]に住[す]んでいる外国[がいこく]の方[かた]や、みなみ市[し]で働[はたら]いている外国[がいこく]の方[かた]のための教室[きょうしつ]です。先生[せんせい]は市[し]のボランティアです。\n\nクラス　どんな人[ひと]のクラスか　曜日[ようび]　時間[じかん]　1[いっ]か月[げつ]の料金[りょうきん]\nひまわり　はじめて勉強[べんきょう]する人[ひと]　火[か]・木[もく]　10時[じゅうじ]～12時[じゅうにじ]　2,000円[にせんえん]\nさくら　かんたんな会話[かいわ]ができる人[ひと]　月[げつ]・水[すい]　19時[じゅうくじ]～20時[にじゅうじ]30分[さんじゅっぷん]　2,000円[にせんえん]\nもみじ　漢字[かんじ]を勉強[べんきょう]したい人[ひと]　土[ど]　10時[じゅうじ]～12時[じゅうにじ]　1,000円[せんえん]\nすみれ　話[はな]す練習[れんしゅう]をしたい人[ひと]　土[ど]　13時[じゅうさんじ]～15時[じゅうごじ]　1,000円[せんえん]\n\n・テキストは、はじめの日[ひ]に教室[きょうしつ]で買[か]います（どのクラスも1,500円[せんごひゃくえん]）。「すみれ」はテキストを使[つか]いません。\n・二[ふた]つのクラスに入[はい]ることもできます。\n・月[つき]のとちゅうから入[はい]ることもできますが、その月[つき]の料金[りょうきん]は同[おな]じです。\n・休[やす]むときは、前[まえ]の日[ひ]までにセンターに電話[でんわ]してください。\n・「ひまわり」は、小[ちい]さい子[こ]どもをつれて来[き]てもかまいません。\n・申[もう]し込[こ]みは、3月[さんがつ]25日[にじゅうごにち]までに、センターの受付[うけつけ]でしてください。",
+      "translation": "Minami City International Centre - Japanese classes (April to July)\n\nThese classes are for people from other countries who live or work in Minami City. The teachers are city volunteers.\n\nClass / Who it is for / Days and time / Price for one month\nHimawari: people studying for the first time; Tue. and Thu., 10:00-12:00; 2,000 yen\nSakura: people who can hold a simple conversation; Mon. and Wed., 19:00-20:30; 2,000 yen\nMomiji: people who want to study kanji; Sat., 10:00-12:00; 1,000 yen\nSumire: people who want to practise speaking; Sat., 13:00-15:00; 1,000 yen\n\n- You buy the textbook in the classroom on the first day (1,500 yen for every class). Sumire does not use a textbook.\n- You can also join two classes.\n- You can join in the middle of a month, but the price for that month is the same.\n- If you will be absent, please telephone the centre by the day before.\n- You may bring small children to Himawari.\n- Please apply at the centre's reception desk by March 25.",
+      "vocab": [
+        {
+          "word": "国際",
+          "reading": "こくさい",
+          "meaning": "international"
+        },
+        {
+          "word": "会話",
+          "reading": "かいわ",
+          "meaning": "conversation"
+        },
+        {
+          "word": "テキスト",
+          "reading": "テキスト",
+          "meaning": "textbook"
+        },
+        {
+          "word": "つれる",
+          "reading": "つれる",
+          "meaning": "to bring (a person) along"
+        },
+        {
+          "word": "かまいません",
+          "reading": "かまいません",
+          "meaning": "it is all right, no problem"
+        },
+        {
+          "word": "受付",
+          "reading": "うけつけ",
+          "meaning": "reception desk"
+        }
+      ],
+      "questions": [
+        {
+          "question": "ホセさんは、月曜日[げつようび]から金曜日[きんようび]まで、午前[ごぜん]9時[くじ]から午後[ごご]6時[ろくじ]まで仕事[しごと]があります。かんたんな会話[かいわ]はできますが、漢字[かんじ]がぜんぜん読[よ]めないので、話[はな]す練習[れんしゅう]より先[さき]に漢字[かんじ]を勉強[べんきょう]しようと思[おも]っています。どのクラスがいちばんいいですか。",
+          "choices": [
+            "ひまわり",
+            "さくら",
+            "もみじ",
+            "すみれ"
+          ],
+          "answer": 2,
+          "explanation": "José wants to study kanji first, and Momiji is the kanji class; it is on Saturday morning, when he has no work. Himawari is during his working hours and is for beginners. Sakura and Sumire fit his free time, but they are conversation and speaking classes."
+        },
+        {
+          "question": "リンさんは、「さくら」と「すみれ」の二[ふた]つのクラスに入[はい]ります。はじめの月[つき]に払[はら]うお金[かね]は、テキストも入[い]れて全部[ぜんぶ]でいくらですか。",
+          "choices": [
+            "3,000円[さんぜんえん]",
+            "3,500円[さんぜんごひゃくえん]",
+            "4,500円[よんせんごひゃくえん]",
+            "6,000円[ろくせんえん]"
+          ],
+          "answer": 2,
+          "explanation": "Sakura is 2,000 yen and Sumire is 1,000 yen a month. Only Sakura needs a textbook (1,500 yen), because Sumire uses none. 2,000 + 1,000 + 1,500 = 4,500 yen. 3,000 yen forgets the textbook, and 6,000 yen buys a textbook for both classes."
+        }
+      ]
+    },
+    {
       "id": "n4-r09",
       "title": "朝[あさ]の時間[じかん]",
       "kind": "short",
@@ -546,6 +823,79 @@
           ],
           "answer": 2,
           "explanation": "朝[あさ]は静[しず]かで、勉強[べんきょう]がよくできるからです gives the reason. Going to bed by 11 is what made early rising easier, not the reason for starting it."
+        }
+      ]
+    },
+    {
+      "id": "n4-r17",
+      "title": "夏[なつ]まつりのお知[し]らせ",
+      "kind": "notice",
+      "text": "みどり町[まち]　夏[なつ]まつりのお知[し]らせ\n\n今年[ことし]も夏[なつ]まつりの季節[きせつ]になりました。家族[かぞく]や友[とも]だちといっしょに、ぜひ来[き]てください。\n\n日[ひ]にち：8月[はちがつ]2日[ふつか]（土[ど]）・3日[みっか]（日[にち]）\n時間[じかん]：午後[ごご]4時[よじ]～午後[ごご]9時[くじ]\n場所[ばしょ]：みどり小学校[しょうがっこう]の運動場[うんどうじょう]\n\n【予定[よてい]】\n・午後[ごご]4時[よじ]～　子[こ]どもゲーム大会[たいかい]（小学生[しょうがくせい]まで。2日[ふつか]だけ）\n・午後[ごご]5時[ごじ]～　食[た]べ物[もの]の店[みせ]が開[ひら]きます（やきそば、かき氷[ごおり]、ジュースなど）\n・午後[ごご]6時[ろくじ]30分[さんじゅっぷん]～　ぼんおどり（はじめての人[ひと]にも教[おし]えますから、だれでもおどれます）\n・午後[ごご]8時[はちじ]～　花火[はなび]（3日[みっか]だけ）\n\n【お願[ねが]い】\n・学校[がっこう]に駐車場[ちゅうしゃじょう]はありません。歩[ある]いて来[く]るか、自転車[じてんしゃ]で来[き]てください。\n・雨[あめ]の場合[ばあい]、ぼんおどりは体育館[たいいくかん]で行[おこな]います。ゲーム大会[たいかい]と花火[はなび]は中止[ちゅうし]です。\n・ごみは、ごみ箱[ばこ]に分[わ]けてすててください。\n・ゆかたを着[き]て来[き]た方[かた]には、飲[の]み物[もの]を1本[いっぽん]さしあげます。\n・手伝[てつだ]ってくれる中学生[ちゅうがくせい]と高校生[こうこうせい]をさがしています。7月[しちがつ]20日[はつか]までに、町[まち]の事務所[じむしょ]に連絡[れんらく]してください。",
+      "translation": "Midori Town - Summer festival notice\n\nThe season of the summer festival has come again this year. Please do come with your family and friends.\n\nDates: Saturday, August 2 and Sunday, August 3\nTime: 4 p.m. - 9 p.m.\nPlace: the sports ground of Midori Primary School\n\n[Programme]\n- From 4 p.m.: children's games contest (up to primary school age; the 2nd only)\n- From 5 p.m.: the food stalls open (fried noodles, shaved ice, juice and so on)\n- From 6:30 p.m.: Bon dance (we teach first-timers too, so anyone can dance)\n- From 8 p.m.: fireworks (the 3rd only)\n\n[Requests]\n- The school has no car park. Please come on foot or by bicycle.\n- If it rains, the Bon dance will be held in the gym. The games contest and the fireworks will be cancelled.\n- Please sort your rubbish and put it in the bins.\n- People who come wearing a yukata will be given one drink.\n- We are looking for junior high and high school students to help. Please contact the town office by July 20.",
+      "vocab": [
+        {
+          "word": "運動場",
+          "reading": "うんどうじょう",
+          "meaning": "sports ground, playground"
+        },
+        {
+          "word": "予定",
+          "reading": "よてい",
+          "meaning": "schedule, plan"
+        },
+        {
+          "word": "ぼんおどり",
+          "reading": "ぼんおどり",
+          "meaning": "Bon dance (a summer festival dance)"
+        },
+        {
+          "word": "花火",
+          "reading": "はなび",
+          "meaning": "fireworks"
+        },
+        {
+          "word": "体育館",
+          "reading": "たいいくかん",
+          "meaning": "gymnasium"
+        },
+        {
+          "word": "中止",
+          "reading": "ちゅうし",
+          "meaning": "cancellation"
+        },
+        {
+          "word": "ゆかた",
+          "reading": "ゆかた",
+          "meaning": "yukata (light summer kimono)"
+        },
+        {
+          "word": "連絡",
+          "reading": "れんらく",
+          "meaning": "contact, getting in touch"
+        }
+      ],
+      "questions": [
+        {
+          "question": "小学生[しょうがくせい]のけんたくんは、ゲーム大会[たいかい]に出[で]て、花火[はなび]も見[み]たいと思[おも]っています。天気[てんき]がいい場合[ばあい]、どうすればいいですか。",
+          "choices": [
+            "2日[ふつか]の午後[ごご]4時[よじ]に行[い]って、午後[ごご]9時[くじ]までいる",
+            "3日[みっか]の午後[ごご]4時[よじ]に行[い]って、午後[ごご]9時[くじ]までいる",
+            "2日[ふつか]は午後[ごご]8時[はちじ]までに行[い]き、3日[みっか]は午後[ごご]4時[よじ]に行[い]く",
+            "2日[ふつか]は午後[ごご]4時[よじ]に行[い]き、3日[みっか]は午後[ごご]8時[はちじ]までに行[い]く"
+          ],
+          "answer": 3,
+          "explanation": "The games contest is only on the 2nd, from 4 p.m., and the fireworks are only on the 3rd, from 8 p.m., so Kenta has to go on both days. Staying all evening on one day gives him only one of the two, and the third choice has the days the wrong way round."
+        },
+        {
+          "question": "3日[みっか]は朝[あさ]からずっと雨[あめ]です。田中[たなか]さんは、ぼんおどりをして、花火[はなび]も見[み]たいと思[おも]っていました。田中[たなか]さんについて、正[ただ]しいものはどれですか。",
+          "choices": [
+            "体育館[たいいくかん]でぼんおどりはできるが、花火[はなび]は見[み]られない",
+            "運動場[うんどうじょう]でぼんおどりをして、花火[はなび]も見[み]られる",
+            "ぼんおどりはできないが、体育館[たいいくかん]から花火[はなび]が見[み]られる",
+            "ぼんおどりも花火[はなび]も、次[つぎ]の日[ひ]にする"
+          ],
+          "answer": 0,
+          "explanation": "In rain the Bon dance moves to the gym, and the fireworks (planned for the 3rd) are cancelled. Nothing is moved to another day."
         }
       ]
     },
@@ -618,6 +968,74 @@
       ]
     },
     {
+      "id": "n4-r18",
+      "title": "市民[しみん]体育館[たいいくかん]の予定[よてい]",
+      "kind": "notice",
+      "text": "あおば市民[しみん]体育館[たいいくかん]　5月[ごがつ]の予定[よてい]\n\nだれでも使[つか]える時間[じかん]のお知[し]らせです。一人[ひとり]でも、友[とも]だちといっしょでも、申[もう]し込[こ]まないで使[つか]えます。\n\n曜日[ようび]　午前[ごぜん]（9時[くじ]～12時[じゅうにじ]）　午後[ごご]（1時[いちじ]～5時[ごじ]）　夜[よる]（6時[ろくじ]～9時[くじ]）\n火[か]　バドミントン　卓球[たっきゅう]　バスケットボール\n水[すい]　卓球[たっきゅう]　バレーボール　バドミントン\n木[もく]　バレーボール　バドミントン　卓球[たっきゅう]\n金[きん]　バドミントン　バスケットボール　バレーボール\n土[ど]　子[こ]ども体操[たいそう]教室[きょうしつ]　卓球[たっきゅう]　バドミントン\n日[にち]　バスケットボール　バレーボール　休[やす]み\n\n・月曜日[げつようび]は休[やす]みです。\n・料金[りょうきん]（午前[ごぜん]・午後[ごご]・夜[よる]のどれか1回[いっかい]）：大人[おとな]300円[さんびゃくえん]、高校生[こうこうせい]以下[いか]100円[ひゃくえん]\n・ラケットやボールは、1[ひと]つ100円[ひゃくえん]で借[か]りられます。\n・体育館[たいいくかん]の中[なか]ではくくつを持[も]ってきてください。\n・土曜日[どようび]の午前[ごぜん]は、子[こ]ども体操[たいそう]教室[きょうしつ]に申[もう]し込[こ]んだ人[ひと]だけが使[つか]えます。\n・人[ひと]が多[おお]いときは、30分[さんじゅっぷん]ずつ、かわって使[つか]っていただきます。\n・シャワーは1階[いっかい]にあります（無料[むりょう]）。\n・駐車場[ちゅうしゃじょう]には30台[さんじゅうだい]しか止[と]められません。できるだけ自転車[じてんしゃ]かバスで来[き]てください。",
+      "translation": "Aoba Citizens' Gym - Schedule for May\n\nThese are the times when anyone can use the gym. You can use it alone or with friends, without applying.\n\nDay / Morning (9-12) / Afternoon (1-5) / Evening (6-9)\nTue.: badminton, table tennis, basketball\nWed.: table tennis, volleyball, badminton\nThu.: volleyball, badminton, table tennis\nFri.: badminton, basketball, volleyball\nSat.: children's gymnastics class, table tennis, badminton\nSun.: basketball, volleyball, closed\n\n- Closed on Mondays.\n- Price (for one session: morning, afternoon or evening): adults 300 yen, high school students and younger 100 yen\n- Rackets and balls can be rented for 100 yen each.\n- Please bring shoes to wear inside the gym.\n- On Saturday mornings only people who have signed up for the children's gymnastics class can use the gym.\n- When there are many people, you will be asked to take turns of 30 minutes.\n- The showers are on the 1st floor (free).\n- The car park has room for only 30 cars. Please come by bicycle or bus if you can.",
+      "vocab": [
+        {
+          "word": "市民",
+          "reading": "しみん",
+          "meaning": "citizen, city resident"
+        },
+        {
+          "word": "体育館",
+          "reading": "たいいくかん",
+          "meaning": "gymnasium"
+        },
+        {
+          "word": "予定",
+          "reading": "よてい",
+          "meaning": "schedule, plan"
+        },
+        {
+          "word": "卓球",
+          "reading": "たっきゅう",
+          "meaning": "table tennis"
+        },
+        {
+          "word": "体操",
+          "reading": "たいそう",
+          "meaning": "gymnastics"
+        },
+        {
+          "word": "以下",
+          "reading": "いか",
+          "meaning": "~ and under"
+        },
+        {
+          "word": "無料",
+          "reading": "むりょう",
+          "meaning": "free of charge"
+        }
+      ],
+      "questions": [
+        {
+          "question": "会社員[かいしゃいん]の中山[なかやま]さんは、毎日[まいにち]午後[ごご]5時[ごじ]30分[さんじゅっぷん]まで仕事[しごと]があります。仕事[しごと]が終[お]わってから、体育館[たいいくかん]で卓球[たっきゅう]をしたいと思[おも]っています。何曜日[なんようび]に行[い]けばいいですか。",
+          "choices": [
+            "月曜日[げつようび]",
+            "火曜日[かようび]",
+            "水曜日[すいようび]",
+            "木曜日[もくようび]"
+          ],
+          "answer": 3,
+          "explanation": "After 5:30 p.m. Nakayama can only use the evening session, and table tennis is in the evening only on Thursday. The gym is closed on Monday, Tuesday evening is basketball, and on Wednesday table tennis is in the morning (the evening is badminton)."
+        },
+        {
+          "question": "高校生[こうこうせい]のたろうくんは、お父[とう]さんと二人[ふたり]で、日曜日[にちようび]の午前[ごぜん]にバスケットボールをします。ボールを1[ひと]つ借[か]ります。全部[ぜんぶ]でいくら払[はら]いますか。",
+          "choices": [
+            "500円[ごひゃくえん]",
+            "600円[ろっぴゃくえん]",
+            "700円[ななひゃくえん]",
+            "800円[はっぴゃくえん]"
+          ],
+          "answer": 0,
+          "explanation": "The father pays the adult price of 300 yen, Taro pays the high school price of 100 yen, and one ball is 100 yen: 300 + 100 + 100 = 500 yen. 700 yen charges Taro as an adult, and 600 yen rents two balls."
+        }
+      ]
+    },
+    {
       "id": "n4-r11",
       "title": "美術館[びじゅつかん]の案内[あんない]",
       "kind": "notice",
@@ -682,6 +1100,79 @@
           ],
           "answer": 3,
           "explanation": "Wednesday at 2 p.m. is within opening hours. Mondays are closed, last admission is 4:30 p.m., and the museum does not open until 9:30 a.m."
+        }
+      ]
+    },
+    {
+      "id": "n4-r19",
+      "title": "荷物[にもつ]を送[おく]る料金[りょうきん]",
+      "kind": "notice",
+      "text": "はやぶさ便[びん]　荷物[にもつ]を送[おく]る料金[りょうきん]\n\nサイズ　重[おも]さ　同[おな]じ市[し]の中[なか]　ほかの市[し]\nS　5[ご]キロまで　700円[ななひゃくえん]　900円[きゅうひゃくえん]\nM　10[じゅっ]キロまで　1,000円[せんえん]　1,300円[せんさんびゃくえん]\nL　20[にじゅっ]キロまで　1,400円[せんよんひゃくえん]　1,800円[せんはっぴゃくえん]\n\n・20[にじゅっ]キロより重[おも]い荷物[にもつ]は送[おく]れません。\n・冷[つめ]たいまま送[おく]りたい物[もの]は、上[うえ]の料金[りょうきん]に300円[さんびゃくえん]かかります。\n・荷物[にもつ]を自分[じぶん]で店[みせ]に持[も]ってきた方[かた]は、1[ひと]つ100円[ひゃくえん]安[やす]くなります。電話[でんわ]をくだされば、家[いえ]まで取[と]りに行[い]くこともできます。\n・午後[ごご]5時[ごじ]までに出[だ]した荷物[にもつ]は、同[おな]じ市[し]の中[なか]なら次[つぎ]の日[ひ]に、ほかの市[し]なら2日後[ふつかご]に着[つ]きます。午後[ごご]5時[ごじ]をすぎると、1日[いちにち]おそくなります。\n・着[つ]く時間[じかん]は、午前[ごぜん]、午後[ごご]、夜[よる]からえらべます。\n・こわれやすい物[もの]を送[おく]るときは、店[みせ]の人[ひと]に言[い]ってください。箱[はこ]にシールをはります（無料[むりょう]）。\n・店[みせ]は午前[ごぜん]9時[くじ]から午後[ごご]7時[しちじ]までです。日曜日[にちようび]は休[やす]みですが、荷物[にもつ]は日曜日[にちようび]にも着[つ]きます。\n・料金[りょうきん]は、送[おく]る人[ひと]が払[はら]っても、受[う]け取[と]る人[ひと]が払[はら]ってもかまいません。",
+      "translation": "Hayabusa Delivery - Prices for sending parcels\n\nSize / Weight / Within the same city / To another city\nS: up to 5 kg, 700 yen, 900 yen\nM: up to 10 kg, 1,000 yen, 1,300 yen\nL: up to 20 kg, 1,400 yen, 1,800 yen\n\n- Parcels heavier than 20 kg cannot be sent.\n- Things you want to send chilled cost 300 yen on top of the price above.\n- People who bring their parcel to the shop themselves get 100 yen off each parcel. If you telephone us, we can also come to your home to collect it.\n- A parcel handed in by 5 p.m. arrives the next day within the same city and two days later in another city. After 5 p.m. it arrives one day later.\n- You can choose the delivery time: morning, afternoon or evening.\n- When you send something that breaks easily, please tell the shop staff. We will put a sticker on the box (free).\n- The shop is open from 9 a.m. to 7 p.m. It is closed on Sundays, but parcels are delivered on Sundays too.\n- The price may be paid either by the sender or by the person who receives the parcel.",
+      "vocab": [
+        {
+          "word": "荷物",
+          "reading": "にもつ",
+          "meaning": "parcel, luggage"
+        },
+        {
+          "word": "送る",
+          "reading": "おくる",
+          "meaning": "to send"
+        },
+        {
+          "word": "重さ",
+          "reading": "おもさ",
+          "meaning": "weight"
+        },
+        {
+          "word": "冷たい",
+          "reading": "つめたい",
+          "meaning": "cold (to the touch), chilled"
+        },
+        {
+          "word": "すぎる",
+          "reading": "すぎる",
+          "meaning": "to pass, to go past (a time)"
+        },
+        {
+          "word": "えらぶ",
+          "reading": "えらぶ",
+          "meaning": "to choose"
+        },
+        {
+          "word": "こわれやすい",
+          "reading": "こわれやすい",
+          "meaning": "easy to break, fragile"
+        },
+        {
+          "word": "無料",
+          "reading": "むりょう",
+          "meaning": "free of charge"
+        }
+      ],
+      "questions": [
+        {
+          "question": "ワンさんは、7[なな]キロの荷物[にもつ]を、ほかの市[し]に住[す]んでいる友[とも]だちに送[おく]ります。肉[にく]が入[はい]っているので、冷[つめ]たいまま送[おく]ります。荷物[にもつ]は自分[じぶん]で店[みせ]に持[も]っていきます。いくら払[はら]いますか。",
+          "choices": [
+            "1,000円[せんえん]",
+            "1,200円[せんにひゃくえん]",
+            "1,300円[せんさんびゃくえん]",
+            "1,500円[せんごひゃくえん]"
+          ],
+          "answer": 3,
+          "explanation": "7 kg is size M (up to 10 kg), and to another city that is 1,300 yen. Sending it chilled adds 300 yen, and bringing it to the shop takes off 100 yen: 1,300 + 300 - 100 = 1,500 yen. 1,200 yen forgets the chilled charge, 1,300 yen is only the basic price, and 1,000 yen is the price within the same city."
+        },
+        {
+          "question": "山本[やまもと]さんは、月曜日[げつようび]の午後[ごご]6時[ろくじ]に、同[おな]じ市[し]に住[す]んでいる両親[りょうしん]に荷物[にもつ]を出[だ]しました。荷物[にもつ]は何曜日[なんようび]に着[つ]きますか。",
+          "choices": [
+            "火曜日[かようび]",
+            "水曜日[すいようび]",
+            "木曜日[もくようび]",
+            "金曜日[きんようび]"
+          ],
+          "answer": 1,
+          "explanation": "Within the same city a parcel arrives the next day, but this one was handed in after 5 p.m., so it is one day later: Wednesday. Tuesday would be right before 5 p.m., and Thursday is for a parcel to another city sent after 5 p.m."
         }
       ]
     },
@@ -756,6 +1247,225 @@
           ],
           "answer": 0,
           "explanation": "わたしも来月[らいげつ]から、自分[じぶん]でおべんとうを作[つく]ってみようと思[おも]っています. The other plans are not mentioned."
+        }
+      ]
+    },
+    {
+      "id": "n4-r20",
+      "title": "いちごがりバスツアー",
+      "kind": "notice",
+      "text": "日帰[ひがえ]り　いちごがりバスツアー\n\nあまくておいしいいちごを、好[す]きなだけ食[た]べませんか。\n\n行[い]く日[ひ]：3月[さんがつ]8日[ようか]（土[ど]）、9日[ここのか]（日[にち]）、15日[じゅうごにち]（土[ど]）\n料金[りょうきん]：大人[おとな]4,500円[よんせんごひゃくえん]、小学生[しょうがくせい]3,000円[さんぜんえん]、小学校[しょうがっこう]に入[はい]る前[まえ]の子[こ]ども1,000円[せんえん]\n※バス、いちごがり、昼[ひる]ごはんのお金[かね]が入[はい]っています。\n\n【予定[よてい]】\n8時[はちじ]　みどり駅[えき]の東口[ひがしぐち]を出発[しゅっぱつ]\n10時[じゅうじ]　いちご園[えん]に着[つ]く（いちごがりは40分[よんじゅっぷん]）\n12時[じゅうにじ]　レストランで昼[ひる]ごはん\n13時[じゅうさんじ]30分[さんじゅっぷん]　湖[みずうみ]のまわりを散歩[さんぽ]\n17時[じゅうしちじ]ごろ　みどり駅[えき]に着[つ]く\n\n・出発[しゅっぱつ]の10分[じゅっぷん]前[まえ]までに集[あつ]まってください。\n・申[もう]し込[こ]みは、行[い]く日[ひ]の1週間[いっしゅうかん]前[まえ]までです。\n・4人[よにん]以上[いじょう]でいっしょに申[もう]し込[こ]むと、全部[ぜんぶ]で500円[ごひゃくえん]安[やす]くなります。\n・申[もう]し込[こ]んだ人[ひと]が15人[じゅうごにん]より少[すく]ない日[ひ]は、ツアーをやめることがあります。\n・いちごがりは建物[たてもの]の中[なか]でしますから、雨[あめ]の日[ひ]も行[い]きます。\n・料金[りょうきん]は、当日[とうじつ]、バスに乗[の]るときに払[はら]ってください。\n・早[はや]く申[もう]し込[こ]んだ人[ひと]から、バスの前[まえ]の席[せき]になります。\n・帰[かえ]りに、おみやげのいちごを一人[ひとり]1[ひと]パックさしあげます。",
+      "translation": "Day trip - Strawberry-picking bus tour\n\nWon't you eat as many sweet, delicious strawberries as you like?\n\nDates: Saturday, March 8; Sunday, March 9; Saturday, March 15\nPrice: adults 4,500 yen, primary school children 3,000 yen, children not yet at primary school 1,000 yen\n* The price includes the bus, strawberry picking and lunch.\n\n[Schedule]\n8:00 Leave from the east exit of Midori Station\n10:00 Arrive at the strawberry farm (40 minutes of picking)\n12:00 Lunch at a restaurant\n13:30 Walk around the lake\nAbout 17:00 Arrive back at Midori Station\n\n- Please gather at least 10 minutes before departure.\n- Applications close one week before the day of the tour.\n- If four or more people apply together, the total is 500 yen cheaper.\n- A tour may be cancelled on a day when fewer than 15 people have applied.\n- The strawberry picking is indoors, so the tour goes ahead even on rainy days.\n- Please pay on the day, when you get on the bus.\n- Seats are given from the front of the bus in the order people apply.\n- On the way back, each person will be given one pack of strawberries to take home.",
+      "vocab": [
+        {
+          "word": "日帰り",
+          "reading": "ひがえり",
+          "meaning": "day trip (going and coming back the same day)"
+        },
+        {
+          "word": "いちごがり",
+          "reading": "いちごがり",
+          "meaning": "strawberry picking"
+        },
+        {
+          "word": "出発",
+          "reading": "しゅっぱつ",
+          "meaning": "departure"
+        },
+        {
+          "word": "湖",
+          "reading": "みずうみ",
+          "meaning": "lake"
+        },
+        {
+          "word": "集まる",
+          "reading": "あつまる",
+          "meaning": "to gather, to meet up"
+        },
+        {
+          "word": "以上",
+          "reading": "いじょう",
+          "meaning": "~ or more"
+        },
+        {
+          "word": "建物",
+          "reading": "たてもの",
+          "meaning": "building"
+        },
+        {
+          "word": "当日",
+          "reading": "とうじつ",
+          "meaning": "on the day (of the event)"
+        }
+      ],
+      "questions": [
+        {
+          "question": "山下[やました]さんは、おくさんと、小学[しょうがく]3年生[さんねんせい]の子[こ]どもと、4[よん]さいの子[こ]どもの4人[よにん]で申[もう]し込[こ]みます。料金[りょうきん]は全部[ぜんぶ]でいくらですか。",
+          "choices": [
+            "12,500円[いちまんにせんごひゃくえん]",
+            "13,000円[いちまんさんぜんえん]",
+            "14,500円[いちまんよんせんごひゃくえん]",
+            "15,000円[いちまんごせんえん]"
+          ],
+          "answer": 0,
+          "explanation": "Two adults are 4,500 x 2 = 9,000 yen, the primary school child is 3,000 yen and the 4-year-old is 1,000 yen: 13,000 yen. Four people applying together get 500 yen off the total, so 12,500 yen. 13,000 yen forgets that discount, and 14,500 or 15,000 yen charges the 4-year-old the primary school price."
+        },
+        {
+          "question": "キムさんは、3月[さんがつ]9日[ここのか]のツアーに行[い]きたいと思[おも]っています。キムさんは、どうしなければなりませんか。",
+          "choices": [
+            "3月[さんがつ]8日[ようか]までに申[もう]し込[こ]んで、当日[とうじつ]は8時[はちじ]までに集[あつ]まる",
+            "3月[さんがつ]8日[ようか]までに申[もう]し込[こ]んで、当日[とうじつ]は7時[しちじ]50分[ごじゅっぷん]までに集[あつ]まる",
+            "3月[さんがつ]2日[ふつか]までに申[もう]し込[こ]んで、当日[とうじつ]は8時[はちじ]までに集[あつ]まる",
+            "3月[さんがつ]2日[ふつか]までに申[もう]し込[こ]んで、当日[とうじつ]は7時[しちじ]50分[ごじゅっぷん]までに集[あつ]まる"
+          ],
+          "answer": 3,
+          "explanation": "Applications close one week before the tour, and one week before March 9 is March 2. The bus leaves at 8:00 and people must gather 10 minutes before, so by 7:50. March 8 is only the day before, and 8:00 is the departure time itself."
+        }
+      ]
+    },
+    {
+      "id": "n4-r21",
+      "title": "文化祭[ぶんかさい]のプログラム",
+      "kind": "notice",
+      "text": "北[きた]高校[こうこう]　文化祭[ぶんかさい]のプログラム\n11月[じゅういちがつ]3日[みっか]（月[げつ]）　どなたでも見[み]に来[こ]られます。\n\n時間[じかん]　体育館[たいいくかん]　音楽室[おんがくしつ]　2階[にかい]の教室[きょうしつ]\n10時[じゅうじ]～10時[じゅうじ]50分[ごじゅっぷん]　ダンス　ピアノ　お茶[ちゃ]の会[かい]\n11時[じゅういちじ]～11時[じゅういちじ]50分[ごじゅっぷん]　英語[えいご]の劇[げき]　ギター　お茶[ちゃ]の会[かい]\n12時[じゅうにじ]～13時[じゅうさんじ]　昼休[ひるやす]み\n13時[じゅうさんじ]～13時[じゅうさんじ]50分[ごじゅっぷん]　バンド　ピアノ　ゲーム大会[たいかい]\n14時[じゅうよじ]～14時[じゅうよじ]50分[ごじゅっぷん]　ダンス　歌[うた]　ゲーム大会[たいかい]\n\n・ダンスとピアノは2回[にかい]ありますが、どちらも同[おな]じものです。\n・英語[えいご]の劇[げき]を見[み]るには、チケットがいります。チケットは、9時[くじ]30分[さんじゅっぷん]から体育館[たいいくかん]の入口[いりぐち]でわたします（無料[むりょう]、100人[ひゃくにん]まで）。\n・お茶[ちゃ]の会[かい]は300円[さんびゃくえん]です（お茶[ちゃ]とおかし）。ほかはお金[かね]がいりません。\n・食[た]べ物[もの]の店[みせ]は、11時[じゅういちじ]から14時[じゅうよじ]まで、1階[いっかい]にあります。\n・学校[がっこう]の中[なか]では、スリッパにはきかえてください。スリッパは入口[いりぐち]にあります。\n・写真[しゃしん]をとってもかまいませんが、インターネットにはのせないでください。\n・車[くるま]では来[こ]ないでください。\n・雨[あめ]の日[ひ]も行[おこな]います。かさは入口[いりぐち]のかさ立[た]てに入[い]れてください。",
+      "translation": "Kita High School - School festival programme\nMonday, November 3. Anyone can come and watch.\n\nTime / Gym / Music room / 2nd-floor classroom\n10:00-10:50: dance, piano, tea gathering\n11:00-11:50: play in English, guitar, tea gathering\n12:00-13:00: lunch break\n13:00-13:50: band, piano, games contest\n14:00-14:50: dance, singing, games contest\n\n- The dance and the piano are each on twice, and both times are the same performance.\n- You need a ticket to see the play in English. Tickets are handed out at the gym entrance from 9:30 (free, up to 100 people).\n- The tea gathering costs 300 yen (tea and a sweet). Everything else is free.\n- The food stalls are on the 1st floor from 11:00 to 14:00.\n- Inside the school, please change into slippers. The slippers are at the entrance.\n- You may take photos, but please do not put them on the internet.\n- Please do not come by car.\n- The festival is held even if it rains. Please put your umbrella in the stand at the entrance.",
+      "vocab": [
+        {
+          "word": "文化祭",
+          "reading": "ぶんかさい",
+          "meaning": "school festival"
+        },
+        {
+          "word": "劇",
+          "reading": "げき",
+          "meaning": "play, drama"
+        },
+        {
+          "word": "音楽室",
+          "reading": "おんがくしつ",
+          "meaning": "music room"
+        },
+        {
+          "word": "昼休み",
+          "reading": "ひるやすみ",
+          "meaning": "lunch break"
+        },
+        {
+          "word": "わたす",
+          "reading": "わたす",
+          "meaning": "to hand over"
+        },
+        {
+          "word": "はきかえる",
+          "reading": "はきかえる",
+          "meaning": "to change (shoes)"
+        },
+        {
+          "word": "無料",
+          "reading": "むりょう",
+          "meaning": "free of charge"
+        },
+        {
+          "word": "両方",
+          "reading": "りょうほう",
+          "meaning": "both"
+        }
+      ],
+      "questions": [
+        {
+          "question": "リーさんは、午前中[ごぜんちゅう]は用事[ようじ]があって、12時[じゅうにじ]30分[さんじゅっぷん]に学校[がっこう]に着[つ]きます。ダンスとピアノを両方[りょうほう]見[み]たいと思[おも]っています。どうすればいいですか。",
+          "choices": [
+            "13時[じゅうさんじ]に音楽室[おんがくしつ]へ行[い]って、14時[じゅうよじ]に体育館[たいいくかん]へ行[い]く",
+            "13時[じゅうさんじ]に体育館[たいいくかん]へ行[い]って、14時[じゅうよじ]に音楽室[おんがくしつ]へ行[い]く",
+            "14時[じゅうよじ]に体育館[たいいくかん]でダンスを見[み]てから、音楽室[おんがくしつ]へ行[い]く",
+            "午後[ごご]は、ダンスかピアノのどちらか一[ひと]つしか見[み]られない"
+          ],
+          "answer": 0,
+          "explanation": "In the afternoon the piano is at 13:00 in the music room and the dance is at 14:00 in the gym, so Lee can see both in that order. At 13:00 the gym has the band, and at 14:00 the music room has singing, so the other orders miss the piano."
+        },
+        {
+          "question": "キムさんは、英語[えいご]の劇[げき]を見[み]て、お茶[ちゃ]の会[かい]にも行[い]きたいと思[おも]っています。キムさんは、どうすればいいですか。",
+          "choices": [
+            "10時[じゅうじ]にお茶[ちゃ]の会[かい]に行[い]き、11時[じゅういちじ]に体育館[たいいくかん]へ行[い]く。お金[かね]もチケットもいらない",
+            "チケットを300円[さんびゃくえん]で買[か]って劇[げき]を見[み]てから、11時[じゅういちじ]のお茶[ちゃ]の会[かい]に行[い]く",
+            "劇[げき]のチケットをもらい、10時[じゅうじ]のお茶[ちゃ]の会[かい]に行[い]って300円[さんびゃくえん]払[はら]う",
+            "劇[げき]のチケットをもらい、11時[じゅういちじ]のお茶[ちゃ]の会[かい]に行[い]って300円[さんびゃくえん]払[はら]う"
+          ],
+          "answer": 2,
+          "explanation": "The play is at 11:00 and needs a free ticket handed out from 9:30. The tea gathering is at 10:00 and at 11:00 and costs 300 yen, so Kim must go to the 10:00 one, because the 11:00 one is at the same time as the play. The ticket is free; it is the tea that costs 300 yen."
+        }
+      ]
+    },
+    {
+      "id": "n4-r22",
+      "title": "駅前[えきまえ]駐車場[ちゅうしゃじょう]の料金[りょうきん]",
+      "kind": "notice",
+      "text": "みなみ駅前[えきまえ]駐車場[ちゅうしゃじょう]　料金[りょうきん]のご案内[あんない]\n\nみなみ駅[えき]の北口[きたぐち]から歩[ある]いて1分[いっぷん]です。車[くるま]を150台[ひゃくごじゅうだい]止[と]められます。\n\n時間[じかん]　料金[りょうきん]\n午前[ごぜん]7時[しちじ]～午後[ごご]8時[はちじ]　30分[さんじゅっぷん]200円[にひゃくえん]\n午後[ごご]8時[はちじ]～午前[ごぜん]7時[しちじ]　1時間[いちじかん]100円[ひゃくえん]\n入[はい]ってから24時間[にじゅうよじかん]まで　いちばん高[たか]くても1,500円[せんごひゃくえん]\n\n・駐車場[ちゅうしゃじょう]は24時間[にじゅうよじかん]開[あ]いています。\n・駅前[えきまえ]デパートで買[か]い物[もの]をした方[かた]は、出[で]る前[まえ]にデパートの受付[うけつけ]でレシートを見[み]せてください。2,000円[にせんえん]以上[いじょう]の買[か]い物[もの]で1時間[いちじかん]、5,000円[ごせんえん]以上[いじょう]で2時間[にじかん]、無料[むりょう]になります。\n・料金[りょうきん]は、出[で]るときに機械[きかい]で払[はら]ってください。1万円[いちまんえん]さつは使[つか]えません。\n・高[たか]さが2[に]メートル以上[いじょう]の車[くるま]は入[はい]れません。バイクも止[と]められません。\n・1[いっ]か月[げつ]ずっと使[つか]いたい方[かた]は、月[つき]15,000円[いちまんごせんえん]です。駅前[えきまえ]の事務所[じむしょ]で申[もう]し込[こ]んでください。\n・車[くるま]の中[なか]に、大切[たいせつ]な物[もの]を置[お]いたままにしないでください。\n・土曜日[どようび]と日曜日[にちようび]は、昼[ひる]ごろにいっぱいになることがあります。そのときは、空[あ]くまで入口[いりぐち]でお待[ま]ちください。",
+      "translation": "Minami Station Car Park - Prices\n\nOne minute on foot from the north exit of Minami Station. There is room for 150 cars.\n\nTime / Price\n7 a.m. - 8 p.m.: 200 yen for 30 minutes\n8 p.m. - 7 a.m.: 100 yen for 1 hour\nUp to 24 hours after entering: 1,500 yen at most\n\n- The car park is open 24 hours a day.\n- If you shopped at the department store by the station, please show your receipt at the store's reception desk before you leave. Spending 2,000 yen or more gives 1 hour free, and 5,000 yen or more gives 2 hours free.\n- Please pay at the machine when you leave. 10,000-yen notes cannot be used.\n- Cars 2 metres or more in height cannot enter. Motorcycles cannot park either.\n- People who want to use the car park for a whole month pay 15,000 yen a month. Please apply at the office by the station.\n- Please do not leave valuable things in your car.\n- On Saturdays and Sundays the car park may be full around midday. In that case, please wait at the entrance until a space opens.",
+      "vocab": [
+        {
+          "word": "駐車場",
+          "reading": "ちゅうしゃじょう",
+          "meaning": "car park"
+        },
+        {
+          "word": "駅前",
+          "reading": "えきまえ",
+          "meaning": "the area in front of the station"
+        },
+        {
+          "word": "受付",
+          "reading": "うけつけ",
+          "meaning": "reception desk"
+        },
+        {
+          "word": "以上",
+          "reading": "いじょう",
+          "meaning": "~ or more"
+        },
+        {
+          "word": "無料",
+          "reading": "むりょう",
+          "meaning": "free of charge"
+        },
+        {
+          "word": "機械",
+          "reading": "きかい",
+          "meaning": "machine"
+        },
+        {
+          "word": "止める",
+          "reading": "とめる",
+          "meaning": "to park, to stop (a vehicle)"
+        },
+        {
+          "word": "大切",
+          "reading": "たいせつ",
+          "meaning": "important, valuable"
+        }
+      ],
+      "questions": [
+        {
+          "question": "田中[たなか]さんは、午前[ごぜん]10時[じゅうじ]から午後[ごご]1時[いちじ]まで車[くるま]を止[と]めて、駅前[えきまえ]デパートで3,000円[さんぜんえん]の買[か]い物[もの]をしました。レシートを見[み]せた場合[ばあい]、駐車場[ちゅうしゃじょう]の料金[りょうきん]はいくらですか。",
+          "choices": [
+            "400円[よんひゃくえん]",
+            "800円[はっぴゃくえん]",
+            "1,000円[せんえん]",
+            "1,200円[せんにひゃくえん]"
+          ],
+          "answer": 1,
+          "explanation": "Three hours in the daytime is six 30-minute units: 200 x 6 = 1,200 yen. Shopping for 3,000 yen (2,000 or more, but less than 5,000) makes 1 hour free, which is 400 yen, so 1,200 - 400 = 800 yen. 400 yen would need 2 free hours, and 1,200 yen is the price without the receipt."
+        },
+        {
+          "question": "山川[やまかわ]さんは、土曜日[どようび]の午前[ごぜん]9時[くじ]に車[くるま]を止[と]めて、その日[ひ]の午後[ごご]6時[ろくじ]に出[で]ました。買[か]い物[もの]はしませんでした。いくら払[はら]いますか。",
+          "choices": [
+            "1,500円[せんごひゃくえん]",
+            "1,800円[せんはっぴゃくえん]",
+            "3,200円[さんぜんにひゃくえん]",
+            "3,600円[さんぜんろっぴゃくえん]"
+          ],
+          "answer": 0,
+          "explanation": "Nine hours in the daytime would be 200 x 18 = 3,600 yen, but the most anyone pays within 24 hours of entering is 1,500 yen. 1,800 yen counts 200 yen an hour instead of 200 yen per 30 minutes."
         }
       ]
     }

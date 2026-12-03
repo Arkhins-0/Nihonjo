@@ -248,6 +248,74 @@
       ]
     },
     {
+      "id": "n5-r13",
+      "title": "びょういん行[い]きの バス",
+      "kind": "notice",
+      "text": "ひまわりびょういん行[い]きの バス\n\nみどり駅[えき] → ひまわりびょういん\n\n月曜日[げつようび]～金曜日[きんようび]\n午前[ごぜん]　8時[はちじ]10分[じゅっぷん]　9時[くじ]10分[じゅっぷん]　10時[じゅうじ]40分[よんじゅっぷん]\n午後[ごご]　1時[いちじ]20分[にじゅっぷん]　3時[さんじ]20分[にじゅっぷん]　5時[ごじ]30分[さんじゅっぷん]\n\n土曜日[どようび]・日曜日[にちようび]\n午前[ごぜん]　9時[くじ]30分[さんじゅっぷん]　11時[じゅういちじ]30分[さんじゅっぷん]\n午後[ごご]　2時[にじ]30分[さんじゅっぷん]\n\n・バスは 駅[えき]の 北口[きたぐち]から 出[で]ます。\n・駅[えき]から びょういんまで 20分[にじゅっぷん] かかります。\n・お金[かね]：大人[おとな] 200円[にひゃくえん]、子[こ]ども（7[なな]さいから 12[じゅうに]さいまで）100円[ひゃくえん]\n・6[ろく]さいまでの 子[こ]どもは、お金[かね]が いりません。\n・お金[かね]は バスの 中[なか]で はらってください。\n・大[おお]きい にもつが ある 人[ひと]は、うしろの ドアから 乗[の]ってください。",
+      "translation": "Bus to Himawari Hospital\n\nMidori Station → Himawari Hospital\n\nMonday to Friday\nMorning: 8:10, 9:10, 10:40\nAfternoon: 1:20, 3:20, 5:30\n\nSaturday and Sunday\nMorning: 9:30, 11:30\nAfternoon: 2:30\n\n- The bus leaves from the north exit of the station.\n- It takes 20 minutes from the station to the hospital.\n- Fare: adults 200 yen, children (from 7 to 12 years old) 100 yen\n- Children up to 6 years old do not need to pay.\n- Please pay on the bus.\n- If you have large luggage, please get on by the back door.",
+      "vocab": [
+        {
+          "word": "びょういん",
+          "reading": "びょういん",
+          "meaning": "hospital"
+        },
+        {
+          "word": "〜行き",
+          "reading": "いき",
+          "meaning": "bound for ~, going to ~"
+        },
+        {
+          "word": "北口",
+          "reading": "きたぐち",
+          "meaning": "north exit"
+        },
+        {
+          "word": "かかる",
+          "reading": "かかる",
+          "meaning": "to take (time, money)"
+        },
+        {
+          "word": "着く",
+          "reading": "つく",
+          "meaning": "to arrive"
+        },
+        {
+          "word": "次",
+          "reading": "つぎ",
+          "meaning": "next"
+        },
+        {
+          "word": "いる",
+          "reading": "いる",
+          "meaning": "to need (お金がいりません: no money is needed)"
+        }
+      ],
+      "questions": [
+        {
+          "question": "リンさんは 火曜日[かようび]の 午前[ごぜん]9時[くじ]40分[よんじゅっぷん]に 駅[えき]に 来[き]ました。次[つぎ]の バスに 乗[の]ります。何時[なんじ]に びょういんに 着[つ]きますか。",
+          "choices": [
+            "午前[ごぜん]10時[じゅうじ]",
+            "午前[ごぜん]10時[じゅうじ]40分[よんじゅっぷん]",
+            "午前[ごぜん]11時[じゅういちじ]",
+            "午前[ごぜん]11時[じゅういちじ]30分[さんじゅっぷん]"
+          ],
+          "answer": 2,
+          "explanation": "Tuesday uses the Monday-to-Friday times. At 9:40 the 9:10 bus has gone, so the next bus leaves at 10:40, and the ride takes 20 minutes: 11:00. 10:40 is when the bus leaves, not when it arrives; 10:00 only adds 20 minutes to 9:40; 11:30 is a weekend bus."
+        },
+        {
+          "question": "日曜日[にちようび]の 午後[ごご]、大人[おとな] 二人[ふたり]と 7[なな]さいの 子[こ]ども 一人[ひとり]が、駅[えき]から バスに 乗[の]ります。何時[なんじ]の バスですか。ぜんぶで いくら はらいますか。",
+          "choices": [
+            "2時[にじ]30分[さんじゅっぷん]の バスで、500円[ごひゃくえん]",
+            "2時[にじ]30分[さんじゅっぷん]の バスで、400円[よんひゃくえん]",
+            "1時[いちじ]20分[にじゅっぷん]の バスで、500円[ごひゃくえん]",
+            "3時[さんじ]20分[にじゅっぷん]の バスで、400円[よんひゃくえん]"
+          ],
+          "answer": 0,
+          "explanation": "On Sunday afternoon there is only one bus, at 2:30. Two adults pay 200 + 200, and a 7-year-old pays the child fare of 100 yen, so 500 yen. 400 yen would be right only if the child were 6 or younger. 1:20 and 3:20 are weekday buses."
+        }
+      ]
+    },
+    {
       "id": "n5-r06",
       "title": "はじめての雪[ゆき]",
       "kind": "medium",
@@ -316,6 +384,74 @@
       ]
     },
     {
+      "id": "n5-r14",
+      "title": "スーパーの 安[やす]い もの",
+      "kind": "notice",
+      "text": "スーパー あさひ　今週[こんしゅう]の 安[やす]い もの\n\n月曜日[げつようび]・火曜日[かようび]　やさいと くだもの\n・りんご 1[ひと]つ 100円[ひゃくえん]\n・トマト 1[ひと]つ 60円[ろくじゅうえん]\n・バナナ 1本[いっぽん] 30円[さんじゅうえん]\n\n水曜日[すいようび]・木曜日[もくようび]　肉[にく]と 魚[さかな]\n・とり肉[にく] 300円[さんびゃくえん]\n・魚[さかな] 250円[にひゃくごじゅうえん]\n・牛肉[ぎゅうにく] 500円[ごひゃくえん]\n\n金曜日[きんようび]　たまごと 牛乳[ぎゅうにゅう]\n・たまご 150円[ひゃくごじゅうえん]\n・牛乳[ぎゅうにゅう] 170円[ひゃくななじゅうえん]\n\n土曜日[どようび]・日曜日[にちようび]　パンと おかし\n・パン 120円[ひゃくにじゅうえん]\n・おかし 90円[きゅうじゅうえん]\n・ケーキ 200円[にひゃくえん]\n\n店[みせ]は 午前[ごぜん]10時[じゅうじ]から 午後[ごご]8時[はちじ]まで あいています。日曜日[にちようび]は 午後[ごご]6時[ろくじ]までです。\n安[やす]いのは その 曜日[ようび]だけです。ほかの 日[ひ]は 安[やす]く ありません。\n店[みせ]は みどり駅[えき]の 前[まえ]に あります。",
+      "translation": "Supermarket Asahi - This week's cheap items\n\nMonday and Tuesday: vegetables and fruit\n- Apples, 100 yen each\n- Tomatoes, 60 yen each\n- Bananas, 30 yen each\n\nWednesday and Thursday: meat and fish\n- Chicken 300 yen\n- Fish 250 yen\n- Beef 500 yen\n\nFriday: eggs and milk\n- Eggs 150 yen\n- Milk 170 yen\n\nSaturday and Sunday: bread and sweets\n- Bread 120 yen\n- Sweets 90 yen\n- Cake 200 yen\n\nThe shop is open from 10 a.m. to 8 p.m. On Sundays it is open until 6 p.m.\nThe items are cheap only on those days. On other days they are not cheap.\nThe shop is in front of Midori Station.",
+      "vocab": [
+        {
+          "word": "今週",
+          "reading": "こんしゅう",
+          "meaning": "this week"
+        },
+        {
+          "word": "安い",
+          "reading": "やすい",
+          "meaning": "cheap"
+        },
+        {
+          "word": "やさい",
+          "reading": "やさい",
+          "meaning": "vegetables"
+        },
+        {
+          "word": "くだもの",
+          "reading": "くだもの",
+          "meaning": "fruit"
+        },
+        {
+          "word": "牛乳",
+          "reading": "ぎゅうにゅう",
+          "meaning": "milk"
+        },
+        {
+          "word": "おかし",
+          "reading": "おかし",
+          "meaning": "sweets, snacks"
+        },
+        {
+          "word": "曜日",
+          "reading": "ようび",
+          "meaning": "day of the week"
+        }
+      ],
+      "questions": [
+        {
+          "question": "マリアさんは 火曜日[かようび]に りんごを 2[ふた]つ 買[か]いました。金曜日[きんようび]に たまごと 牛乳[ぎゅうにゅう]を 買[か]いました。ぜんぶで いくら はらいましたか。",
+          "choices": [
+            "370円[さんびゃくななじゅうえん]",
+            "420円[よんひゃくにじゅうえん]",
+            "470円[よんひゃくななじゅうえん]",
+            "520円[ごひゃくにじゅうえん]"
+          ],
+          "answer": 3,
+          "explanation": "Two apples on Tuesday are 100 + 100 = 200 yen. On Friday eggs are 150 yen and milk is 170 yen. 200 + 150 + 170 = 520 yen. 420 yen counts only one apple."
+        },
+        {
+          "question": "ジョンさんは 安[やす]い パンを 買[か]いたいです。いつ 行[い]きますか。",
+          "choices": [
+            "金曜日[きんようび]の 午後[ごご]7時[しちじ]",
+            "土曜日[どようび]の 午後[ごご]7時[しちじ]",
+            "日曜日[にちようび]の 午後[ごご]7時[しちじ]",
+            "月曜日[げつようび]の 午前[ごぜん]11時[じゅういちじ]"
+          ],
+          "answer": 1,
+          "explanation": "Bread is cheap on Saturday and Sunday, and on Saturday the shop is open until 8 p.m. On Sunday it closes at 6 p.m., so 7 p.m. is too late. Friday is the day for eggs and milk, and Monday is for vegetables and fruit."
+        }
+      ]
+    },
+    {
       "id": "n5-r07",
       "title": "先生[せんせい]からのお知[し]らせ",
       "kind": "short",
@@ -368,6 +504,69 @@
       ]
     },
     {
+      "id": "n5-r15",
+      "title": "日本語学校[にほんごがっこう]の クラス",
+      "kind": "notice",
+      "text": "あおぞら日本語学校[にほんごがっこう]　4月[しがつ]からの クラス\n\nクラス　曜日[ようび]　時間[じかん]\nAクラス（はじめての 人[ひと]）　月[げつ]・水[すい]　午前[ごぜん]9時[くじ]～11時[じゅういちじ]\nBクラス（ひらがなが わかる 人[ひと]）　火[か]・木[もく]　午前[ごぜん]9時[くじ]～11時[じゅういちじ]\nCクラス（かんじ）　金[きん]　午後[ごご]1時[いちじ]～3時[さんじ]\nDクラス（話[はな]す れんしゅう）　土[ど]　午前[ごぜん]10時[じゅうじ]～12時[じゅうにじ]\n\n・お金[かね]（1[いっ]か月[げつ]）：A・Bクラスは 8,000円[はっせんえん]、C・Dクラスは 4,000円[よんせんえん]です。\n・二[ふた]つの クラスで べんきょうしても いいです。\n・クラスは 4月[しがつ]8日[ようか]に はじまります。\n・学校[がっこう]は みどり駅[えき]から 歩[ある]いて 5分[ごふん]です。教室[きょうしつ]は 2階[にかい]です。\n・はじめの 日[ひ]に、えんぴつと ノートを 持[も]ってきてください。",
+      "translation": "Aozora Japanese School - Classes from April\n\nClass / Days / Time\nClass A (for beginners): Mon., Wed., 9-11 a.m.\nClass B (for people who know hiragana): Tue., Thu., 9-11 a.m.\nClass C (kanji): Fri., 1-3 p.m.\nClass D (speaking practice): Sat., 10 a.m.-12 noon\n\n- Fee (one month): classes A and B are 8,000 yen; classes C and D are 4,000 yen.\n- You may study in two classes.\n- Classes begin on April 8.\n- The school is 5 minutes on foot from Midori Station. The classroom is on the 2nd floor.\n- Please bring a pencil and a notebook on the first day.",
+      "vocab": [
+        {
+          "word": "クラス",
+          "reading": "クラス",
+          "meaning": "class"
+        },
+        {
+          "word": "曜日",
+          "reading": "ようび",
+          "meaning": "day of the week"
+        },
+        {
+          "word": "はじめて",
+          "reading": "はじめて",
+          "meaning": "for the first time"
+        },
+        {
+          "word": "わかる",
+          "reading": "わかる",
+          "meaning": "to understand, to know"
+        },
+        {
+          "word": "れんしゅう",
+          "reading": "れんしゅう",
+          "meaning": "practice"
+        },
+        {
+          "word": "1か月",
+          "reading": "いっかげつ",
+          "meaning": "one month"
+        }
+      ],
+      "questions": [
+        {
+          "question": "ヤンさんは ひらがなが わかります。月曜日[げつようび]と 金曜日[きんようび]と 土曜日[どようび]は しごとが あります。どの クラスに 行[い]きますか。",
+          "choices": [
+            "Aクラス",
+            "Bクラス",
+            "Cクラス",
+            "Dクラス"
+          ],
+          "answer": 1,
+          "explanation": "Class B is for people who know hiragana and meets on Tuesday and Thursday, when Yan is free. Class A meets on Monday, class C on Friday and class D on Saturday, and Yan works on those days."
+        },
+        {
+          "question": "リーさんは 月曜日[げつようび]と 水曜日[すいようび]の クラスと、土曜日[どようび]の クラスで べんきょうします。1[いっ]か月[げつ]に いくら はらいますか。",
+          "choices": [
+            "8,000円[はっせんえん]",
+            "10,000円[いちまんえん]",
+            "12,000円[いちまんにせんえん]",
+            "16,000円[いちまんろくせんえん]"
+          ],
+          "answer": 2,
+          "explanation": "The Monday and Wednesday class is class A (8,000 yen) and the Saturday class is class D (4,000 yen). 8,000 + 4,000 = 12,000 yen. 8,000 yen is class A alone, and 16,000 yen would be classes A and B."
+        }
+      ]
+    },
+    {
       "id": "n5-r08",
       "title": "レストラン あおばの ランチ",
       "kind": "notice",
@@ -415,6 +614,74 @@
       ]
     },
     {
+      "id": "n5-r16",
+      "title": "アパートの へや",
+      "kind": "notice",
+      "text": "みどりアパート　あいている へや\n\nへや　1[いっ]か月[げつ]の お金[かね]　駅[えき]から　かい\nA　40,000円[よんまんえん]　歩[ある]いて 15分[じゅうごふん]　1階[いっかい]\nB　45,000円[よんまんごせんえん]　歩[ある]いて 8分[はっぷん]　2階[にかい]\nC　52,000円[ごまんにせんえん]　歩[ある]いて 3分[さんぷん]　3階[さんがい]\nD　48,000円[よんまんはっせんえん]　歩[ある]いて 10分[じゅっぷん]　2階[にかい]\n\n・Aと Cは 新[あたら]しい へやです。Bと Dは 少[すこ]し 古[ふる]いです。\n・犬[いぬ]や ねこと 住[す]んでも いい へやは、Aと Dだけです。\n・どの へやにも おふろと だいどころが あります。\n・1階[いっかい]に じてんしゃを おく ところが あります。\n・アパートの となりに スーパーと 公園[こうえん]が あります。\n・へやを 見[み]たい 人[ひと]は、午前[ごぜん]10時[じゅうじ]から 午後[ごご]6時[ろくじ]までに 電話[でんわ]を してください。水曜日[すいようび]は 休[やす]みです。",
+      "translation": "Midori Apartments - Rooms available\n\nRoom / Rent for one month / From the station / Floor\nA: 40,000 yen, 15 minutes on foot, 1st floor\nB: 45,000 yen, 8 minutes on foot, 2nd floor\nC: 52,000 yen, 3 minutes on foot, 3rd floor\nD: 48,000 yen, 10 minutes on foot, 2nd floor\n\n- A and C are new rooms. B and D are a little old.\n- Only rooms A and D allow you to live with a dog or a cat.\n- Every room has a bath and a kitchen.\n- There is a place for bicycles on the 1st floor.\n- There are a supermarket and a park next to the apartments.\n- If you would like to see a room, please call us between 10 a.m. and 6 p.m. We are closed on Wednesdays.",
+      "vocab": [
+        {
+          "word": "アパート",
+          "reading": "アパート",
+          "meaning": "apartment building"
+        },
+        {
+          "word": "へや",
+          "reading": "へや",
+          "meaning": "room"
+        },
+        {
+          "word": "歩く",
+          "reading": "あるく",
+          "meaning": "to walk"
+        },
+        {
+          "word": "〜階",
+          "reading": "かい",
+          "meaning": "~ floor"
+        },
+        {
+          "word": "住む",
+          "reading": "すむ",
+          "meaning": "to live (somewhere)"
+        },
+        {
+          "word": "古い",
+          "reading": "ふるい",
+          "meaning": "old (of things)"
+        },
+        {
+          "word": "だいどころ",
+          "reading": "だいどころ",
+          "meaning": "kitchen"
+        }
+      ],
+      "questions": [
+        {
+          "question": "サラさんは 犬[いぬ]と 住[す]んでいます。1[いっ]か月[げつ] 50,000円[ごまんえん]までで、駅[えき]から 歩[ある]いて 10分[じゅっぷん]までの へやが いいです。どの へやが いいですか。",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "answer": 3,
+          "explanation": "Dogs are allowed only in A and D. A is 15 minutes from the station, which is too far, so D (48,000 yen, 10 minutes) is the one. B is cheap and near but does not allow dogs, and C costs more than 50,000 yen."
+        },
+        {
+          "question": "トムさんは 新[あたら]しい へやが いいです。でも、1階[いっかい]の へやは 好[す]きじゃ ありません。トムさんの へやは、駅[えき]から 歩[ある]いて 何分[なんぷん]ですか。",
+          "choices": [
+            "3分[さんぷん]",
+            "8分[はっぷん]",
+            "10分[じゅっぷん]",
+            "15分[じゅうごふん]"
+          ],
+          "answer": 0,
+          "explanation": "The new rooms are A and C. A is on the 1st floor, so Tom takes C, which is 3 minutes from the station. 15 minutes is room A; 8 and 10 minutes are the older rooms B and D."
+        }
+      ]
+    },
+    {
       "id": "n5-r09",
       "title": "くつを買[か]いました",
       "kind": "short",
@@ -458,6 +725,69 @@
           ],
           "answer": 3,
           "explanation": "The writer wanted the white shoes, but they were a little small (少し小さかったです), so they bought the black ones (それで). The black shoes were more expensive, not cheaper, and the writer actually wanted the white pair."
+        }
+      ]
+    },
+    {
+      "id": "n5-r17",
+      "title": "りゅうがくせいの パーティー",
+      "kind": "notice",
+      "text": "りゅうがくせい パーティーの お知[し]らせ\n\n4月[しがつ]に 新[あたら]しい りゅうがくせいが 来[き]ました。みんなで パーティーを しましょう。\n\n・日[ひ]：4月[しがつ]20日[はつか]（土曜日[どようび]）\n・時間[じかん]：午後[ごご]1時[いちじ]から 4時[よじ]まで\n・ところ：学校[がっこう]の しょくどう\n・お金[かね]：学生[がくせい] 500円[ごひゃくえん]、先生[せんせい] 1,000円[せんえん]\n　新[あたら]しい りゅうがくせいは お金[かね]が いりません。\n\n・パーティーでは、みんなで 歌[うた]を 歌[うた]ったり、ゲームを したり します。\n・家[いえ]の 人[ひと]や 友[とも]だちと 来[き]ても いいです（一人[ひとり] 500円[ごひゃくえん]）。\n・国[くに]の 食[た]べものを 一[ひと]つ 持[も]ってきてください。飲[の]みものは 学校[がっこう]に あります。\n・行[い]きたい 人[ひと]は、4月[しがつ]15日[じゅうごにち]までに 山田先生[やまだせんせい]に 言[い]ってください。",
+      "translation": "Notice: party for international students\n\nNew international students came in April. Let's all have a party.\n\n- Date: April 20 (Saturday)\n- Time: 1 p.m. to 4 p.m.\n- Place: the school cafeteria\n- Cost: students 500 yen, teachers 1,000 yen\n  New international students do not need to pay.\n\n- At the party we will sing songs and play games together.\n- You may come with your family or friends (500 yen per person).\n- Please bring one food from your country. There are drinks at the school.\n- If you want to come, please tell Mr. Yamada by April 15.",
+      "vocab": [
+        {
+          "word": "りゅうがくせい",
+          "reading": "りゅうがくせい",
+          "meaning": "international student"
+        },
+        {
+          "word": "お知らせ",
+          "reading": "おしらせ",
+          "meaning": "notice, announcement"
+        },
+        {
+          "word": "しょくどう",
+          "reading": "しょくどう",
+          "meaning": "cafeteria, dining hall"
+        },
+        {
+          "word": "いる",
+          "reading": "いる",
+          "meaning": "to need (お金がいりません: no money is needed)"
+        },
+        {
+          "word": "国",
+          "reading": "くに",
+          "meaning": "country, home country"
+        },
+        {
+          "word": "〜までに",
+          "reading": "までに",
+          "meaning": "by ~ (a deadline)"
+        }
+      ],
+      "questions": [
+        {
+          "question": "先生[せんせい] 一人[ひとり]と 学生[がくせい] 三人[さんにん]が パーティーに 行[い]きます。学生[がくせい]の 一人[ひとり]は 新[あたら]しい りゅうがくせいです。ぜんぶで いくら はらいますか。",
+          "choices": [
+            "1,500円[せんごひゃくえん]",
+            "2,000円[にせんえん]",
+            "2,500円[にせんごひゃくえん]",
+            "3,000円[さんぜんえん]"
+          ],
+          "answer": 1,
+          "explanation": "The teacher pays 1,000 yen, two students pay 500 yen each, and the new international student pays nothing: 1,000 + 500 + 500 = 2,000 yen. 2,500 yen makes all three students pay."
+        },
+        {
+          "question": "アリさんは 学生[がくせい]です。この パーティーに 行[い]きたいです。何[なに]を しますか。",
+          "choices": [
+            "4月[しがつ]20日[はつか]までに 先生[せんせい]に 言[い]って、飲[の]みものを 持[も]っていきます",
+            "4月[しがつ]15日[じゅうごにち]までに 先生[せんせい]に 言[い]って、飲[の]みものを 持[も]っていきます",
+            "4月[しがつ]20日[はつか]までに 先生[せんせい]に 言[い]って、国[くに]の 食[た]べものを 持[も]っていきます",
+            "4月[しがつ]15日[じゅうごにち]までに 先生[せんせい]に 言[い]って、国[くに]の 食[た]べものを 持[も]っていきます"
+          ],
+          "answer": 3,
+          "explanation": "People who want to come tell Mr. Yamada by April 15, and everyone brings one food from their country. April 20 is the day of the party, not the deadline, and drinks are already at the school."
         }
       ]
     },
@@ -515,6 +845,69 @@
           ],
           "answer": 0,
           "explanation": "先週は、川の近くで白い鳥の写真をとりました. The park is where the writer usually goes, and the room is where the photo was put up, not where it was taken."
+        }
+      ]
+    },
+    {
+      "id": "n5-r18",
+      "title": "公園[こうえん]の かしじてんしゃ",
+      "kind": "notice",
+      "text": "みずうみ公園[こうえん]　かしじてんしゃ\n\nじてんしゃ　1時間[いちじかん]　4時間[よじかん]　1日[いちにち]\n大人[おとな]の じてんしゃ　300円[さんびゃくえん]　800円[はっぴゃくえん]　1,200円[せんにひゃくえん]\n子[こ]どもの じてんしゃ　200円[にひゃくえん]　500円[ごひゃくえん]　800円[はっぴゃくえん]\n\n・時間[じかん]：午前[ごぜん]9時[くじ]から 午後[ごご]5時[ごじ]まで\n・火曜日[かようび]は 休[やす]みです。雨[あめ]の 日[ひ]も 休[やす]みです。\n・じてんしゃは 午後[ごご]5時[ごじ]までに かえしてください。\n・じてんしゃで 公園[こうえん]の 外[そと]に 出[で]ないでください。\n・かりる とき、名前[なまえ]と 電話[でんわ]ばんごうを 書[か]いてください。\n・6[ろく]さいまでの 子[こ]どもは、大人[おとな]と いっしょに 来[き]てください。\n・土曜日[どようび]と 日曜日[にちようび]は 人[ひと]が 多[おお]いです。早[はや]く 来[き]てください。\n・じてんしゃは 公園[こうえん]の 入口[いりぐち]の 右[みぎ]に あります。",
+      "translation": "Lake Park - Rental bicycles\n\nBicycle / 1 hour / 4 hours / 1 day\nAdult's bicycle: 300 yen, 800 yen, 1,200 yen\nChild's bicycle: 200 yen, 500 yen, 800 yen\n\n- Hours: 9 a.m. to 5 p.m.\n- Closed on Tuesdays. Also closed on rainy days.\n- Please return the bicycle by 5 p.m.\n- Please do not ride the bicycle outside the park.\n- When you rent, please write your name and telephone number.\n- Children up to 6 years old should come with an adult.\n- There are many people on Saturdays and Sundays. Please come early.\n- The bicycles are to the right of the park entrance.",
+      "vocab": [
+        {
+          "word": "かしじてんしゃ",
+          "reading": "かしじてんしゃ",
+          "meaning": "rental bicycle"
+        },
+        {
+          "word": "公園",
+          "reading": "こうえん",
+          "meaning": "park"
+        },
+        {
+          "word": "かりる",
+          "reading": "かりる",
+          "meaning": "to borrow, to rent"
+        },
+        {
+          "word": "かえす",
+          "reading": "かえす",
+          "meaning": "to return (something)"
+        },
+        {
+          "word": "〜までに",
+          "reading": "までに",
+          "meaning": "by ~ (a deadline)"
+        },
+        {
+          "word": "外",
+          "reading": "そと",
+          "meaning": "outside"
+        }
+      ],
+      "questions": [
+        {
+          "question": "お父[とう]さんと 子[こ]ども 二人[ふたり]が、日曜日[にちようび]に じてんしゃを 2時間[にじかん] かります。子[こ]どもは 子[こ]どもの じてんしゃに 乗[の]ります。ぜんぶで いくら はらいますか。",
+          "choices": [
+            "700円[ななひゃくえん]",
+            "1,000円[せんえん]",
+            "1,400円[せんよんひゃくえん]",
+            "1,800円[せんはっぴゃくえん]"
+          ],
+          "answer": 2,
+          "explanation": "For two hours the father pays 300 x 2 = 600 yen and each child pays 200 x 2 = 400 yen. 600 + 400 + 400 = 1,400 yen. 700 yen is the price for one hour, and 1,800 yen is the 4-hour price for the three of them."
+        },
+        {
+          "question": "キムさんは 大人[おとな]です。午前[ごぜん]10時[じゅうじ]から 午後[ごご]4時[よじ]まで じてんしゃを かりたいです。いちばん 安[やす]いのは いくらですか。",
+          "choices": [
+            "1,200円[せんにひゃくえん]",
+            "1,400円[せんよんひゃくえん]",
+            "1,600円[せんろっぴゃくえん]",
+            "1,800円[せんはっぴゃくえん]"
+          ],
+          "answer": 0,
+          "explanation": "From 10 a.m. to 4 p.m. is six hours. Six hours at 300 yen is 1,800 yen, and 4 hours plus 2 hours is 800 + 600 = 1,400 yen, but the 1-day price is 1,200 yen, which is the cheapest."
         }
       ]
     },
@@ -587,6 +980,69 @@
       ]
     },
     {
+      "id": "n5-r19",
+      "title": "はいしゃの 時間[じかん]",
+      "kind": "notice",
+      "text": "もり はいしゃ　あいている 時間[じかん]\n\n曜日[ようび]　午前[ごぜん]（9時[くじ]～12時[じゅうにじ]）　午後[ごご]（2時[にじ]～6時[ろくじ]）\n月曜日[げつようび]　○　○\n火曜日[かようび]　○　○\n水曜日[すいようび]　○　×\n木曜日[もくようび]　×　×\n金曜日[きんようび]　○　○\n土曜日[どようび]　○　×\n日曜日[にちようび]　×　×\n\n○は あいています。×は 休[やす]みです。\n・金曜日[きんようび]の 午後[ごご]は、8時[はちじ]まで あいています。\n・はじめて 来[く]る 人[ひと]は、来[く]る 前[まえ]に 電話[でんわ]を してください。\n・電話[でんわ]は 午前[ごぜん]9時[くじ]から できます。\n・12[じゅうに]さいまでの 子[こ]どもは、お父[とう]さんか お母[かあ]さんと いっしょに 来[き]てください。\n・はいしゃは、みどり駅[えき]の 南口[みなみぐち]から 歩[ある]いて 3分[さんぷん]です。花[はな]やの となりに あります。\n・車[くるま]で 来[く]る 人[ひと]は、はいしゃの うしろに 車[くるま]を おいてください。",
+      "translation": "Mori Dental Clinic - Opening hours\n\nDay / Morning (9-12) / Afternoon (2-6)\nMonday: open, open\nTuesday: open, open\nWednesday: open, closed\nThursday: closed, closed\nFriday: open, open\nSaturday: open, closed\nSunday: closed, closed\n\n○ means open. × means closed.\n- On Friday afternoons we are open until 8 p.m.\n- If you are coming for the first time, please telephone before you come.\n- You can telephone from 9 a.m.\n- Children up to 12 years old should come with their father or mother.\n- The clinic is 3 minutes on foot from the south exit of Midori Station. It is next to the flower shop.\n- If you come by car, please leave your car behind the clinic.",
+      "vocab": [
+        {
+          "word": "はいしゃ",
+          "reading": "はいしゃ",
+          "meaning": "dentist"
+        },
+        {
+          "word": "あく",
+          "reading": "あく",
+          "meaning": "to be open"
+        },
+        {
+          "word": "休み",
+          "reading": "やすみ",
+          "meaning": "closed, day off"
+        },
+        {
+          "word": "はじめて",
+          "reading": "はじめて",
+          "meaning": "for the first time"
+        },
+        {
+          "word": "前",
+          "reading": "まえ",
+          "meaning": "before"
+        },
+        {
+          "word": "いっしょに",
+          "reading": "いっしょに",
+          "meaning": "together (with)"
+        }
+      ],
+      "questions": [
+        {
+          "question": "ワンさんは、月曜日[げつようび]から 金曜日[きんようび]まで、午後[ごご]6時[ろくじ]まで しごとを します。土曜日[どようび]の 午前[ごぜん]は 学校[がっこう]に 行[い]きます。ワンさんは いつ はいしゃに 行[い]きますか。",
+          "choices": [
+            "水曜日[すいようび]の 午後[ごご]3時[さんじ]",
+            "金曜日[きんようび]の 午後[ごご]7時[しちじ]",
+            "土曜日[どようび]の 午後[ごご]3時[さんじ]",
+            "日曜日[にちようび]の 午前[ごぜん]10時[じゅうじ]"
+          ],
+          "answer": 1,
+          "explanation": "On Fridays the clinic stays open until 8 p.m., so Wang can go at 7 p.m. after work. The clinic is closed on Wednesday afternoon (and Wang is at work), on Saturday afternoon and all day Sunday."
+        },
+        {
+          "question": "アンさんは はじめて この はいしゃに 行[い]きます。水曜日[すいようび]に 行[い]きたいです。どう しますか。",
+          "choices": [
+            "電話[でんわ]を しないで、午前[ごぜん]10時[じゅうじ]に 行[い]きます",
+            "電話[でんわ]を しないで、午後[ごご]3時[さんじ]に 行[い]きます",
+            "電話[でんわ]を して、午後[ごご]3時[さんじ]に 行[い]きます",
+            "電話[でんわ]を して、午前[ごぜん]10時[じゅうじ]に 行[い]きます"
+          ],
+          "answer": 3,
+          "explanation": "On Wednesday the clinic is open only in the morning, and a first-time patient must telephone before coming. So Ann calls and goes at 10 a.m. 3 p.m. on Wednesday is closed, and going without calling is not allowed for a first visit."
+        }
+      ]
+    },
+    {
       "id": "n5-r12",
       "title": "図書館[としょかん]からのお知[し]らせ",
       "kind": "notice",
@@ -635,6 +1091,74 @@
           ],
           "answer": 2,
           "explanation": "The library is closed on May 4, and CDs and DVDs must not go in the box. They should be returned at the counter from May 6 (五月六日からカウンターにかえしてください)."
+        }
+      ]
+    },
+    {
+      "id": "n5-r20",
+      "title": "山[やま]に 行[い]きましょう",
+      "kind": "notice",
+      "text": "みんなで 山[やま]に 行[い]きませんか\n\n・日[ひ]：5月[ごがつ]12日[じゅうににち]（日曜日[にちようび]）\n　雨[あめ]の ときは、次[つぎ]の 日曜日[にちようび]（19日[じゅうくにち]）に 行[い]きます。\n・午前[ごぜん]8時[はちじ]30分[さんじゅっぷん]に、みどり駅[えき]の 前[まえ]に 来[き]てください。\n・バスは 8時[はちじ]45分[よんじゅうごふん]に 駅[えき]を 出[で]ます。山[やま]まで 40分[よんじゅっぷん] かかります。\n・お金[かね]：バスの お金[かね] 600円[ろっぴゃくえん]（行[い]きと 帰[かえ]り）\n・持[も]ってくる もの：おべんとう、飲[の]みもの、ぼうし\n・山[やま]の 上[うえ]で、みんなで おべんとうを 食[た]べます。\n・2時間[にじかん]ぐらい 歩[ある]きます。いつも はいている くつで 来[き]てください。\n・午後[ごご]4時[よじ]ごろ 駅[えき]に 帰[かえ]ります。\n\n行[い]きたい 人[ひと]は、5月[ごがつ]8日[ようか]までに 田中先生[たなかせんせい]に 電話[でんわ]を してください。",
+      "translation": "Won't you come to the mountain with everyone?\n\n- Date: May 12 (Sunday)\n  If it rains, we will go on the next Sunday (the 19th).\n- Please come to the front of Midori Station at 8:30 a.m.\n- The bus leaves the station at 8:45. It takes 40 minutes to the mountain.\n- Cost: bus fare 600 yen (there and back)\n- Things to bring: a packed lunch, a drink, a hat\n- We will eat our packed lunches together at the top of the mountain.\n- We will walk for about two hours. Please come in the shoes you usually wear.\n- We will return to the station at about 4 p.m.\n\nIf you want to come, please telephone Mr. Tanaka by May 8.",
+      "vocab": [
+        {
+          "word": "山",
+          "reading": "やま",
+          "meaning": "mountain"
+        },
+        {
+          "word": "次",
+          "reading": "つぎ",
+          "meaning": "next"
+        },
+        {
+          "word": "かかる",
+          "reading": "かかる",
+          "meaning": "to take (time, money)"
+        },
+        {
+          "word": "おべんとう",
+          "reading": "おべんとう",
+          "meaning": "packed lunch"
+        },
+        {
+          "word": "ぼうし",
+          "reading": "ぼうし",
+          "meaning": "hat, cap"
+        },
+        {
+          "word": "帰り",
+          "reading": "かえり",
+          "meaning": "the way back, return"
+        },
+        {
+          "word": "着く",
+          "reading": "つく",
+          "meaning": "to arrive"
+        }
+      ],
+      "questions": [
+        {
+          "question": "トムさんは 午前[ごぜん]8時[はちじ]30分[さんじゅっぷん]に 駅[えき]に 来[き]て、みんなと バスに 乗[の]りました。何時[なんじ]に 山[やま]に 着[つ]きますか。",
+          "choices": [
+            "9時[くじ]10分[じゅっぷん]",
+            "9時[くじ]15分[じゅうごふん]",
+            "9時[くじ]25分[にじゅうごふん]",
+            "9時[くじ]40分[よんじゅっぷん]"
+          ],
+          "answer": 2,
+          "explanation": "The bus leaves at 8:45, not at 8:30, and takes 40 minutes: 8:45 + 40 minutes = 9:25. 9:10 counts 40 minutes from the meeting time of 8:30."
+        },
+        {
+          "question": "5月[ごがつ]12日[じゅうににち]の 朝[あさ]、雨[あめ]が ふっています。山[やま]に 行[い]く 人[ひと]は どう しますか。",
+          "choices": [
+            "19日[じゅうくにち]の 午前[ごぜん]8時[はちじ]30分[さんじゅっぷん]に、駅[えき]の 前[まえ]に 行[い]きます",
+            "12日[じゅうににち]の 午前[ごぜん]8時[はちじ]30分[さんじゅっぷん]に、駅[えき]の 前[まえ]に 行[い]きます",
+            "13日[じゅうさんにち]の 午前[ごぜん]8時[はちじ]30分[さんじゅっぷん]に、駅[えき]の 前[まえ]に 行[い]きます",
+            "19日[じゅうくにち]の 午後[ごご]4時[よじ]に、駅[えき]の 前[まえ]に 行[い]きます"
+          ],
+          "answer": 0,
+          "explanation": "If it rains, the trip moves to the next Sunday, the 19th, and the meeting time stays 8:30 a.m. in front of the station. The 13th is the next day, not the next Sunday, and 4 p.m. is when the group comes back."
         }
       ]
     }

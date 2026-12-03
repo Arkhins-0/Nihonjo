@@ -52,6 +52,8 @@ import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.exam.ExamConfig
 import com.arkhins.nihonjo.core.exam.ExamQuestion
 import com.arkhins.nihonjo.core.exam.PassMark
+import com.arkhins.nihonjo.core.exam.paperName
+import com.arkhins.nihonjo.core.exam.typeGrade
 import com.arkhins.nihonjo.presentation.common.InvertedButton
 import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
 import com.arkhins.nihonjo.presentation.common.PlayButton
@@ -80,6 +82,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseJ
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseMessage
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.FuriganaToggle
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.NoticeCard
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamSessionScreenContract.MistakesState
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamSessionScreenContract.ScreenState
 
@@ -476,7 +479,9 @@ private fun QuestionBody(
     /** Shown in place of the text for a question that is heard. */
     player: @Composable () -> Unit
 ) {
-    question.passage?.let { passage ->
+    // A notice comes after its question, as in the real 情報検索: you search it for what is asked.
+    val notice = question.passage?.takeIf { it.kind == "notice" }
+    question.passage?.takeIf { notice == null }?.let { passage ->
         CourseCard {
             Text(
                 text = stripFuriganaMarkup(passage.title),
@@ -528,6 +533,8 @@ private fun QuestionBody(
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal)
         )
     }
+
+    notice?.let { NoticeCard(text = it.text, showFurigana = showFurigana) }
 
     if (question.isOrdering) {
         OrderingInput(question, response.orEmpty(), showFurigana, onRespond)
@@ -777,12 +784,19 @@ private fun ResultsUI(
             buildString {
                 if (state.timedOut) append("Time ran out, so the test finished on its own. ")
                 append("Estimated pass mark: ${PassMark.total(config.level, config.mock)}% overall")
-                if (config.mock) append(" and ${PassMark.sectionMinimum}% in every part")
+                if (config.mock) {
+                    append(" and ${PassMark.sectionMinimum}% in every scored part. As in the real test, ")
+                    append(
+                        if (PassMark.scoredParts(config.level).first().size == 3) "vocabulary, grammar and reading are scored together"
+                        else "vocabulary and grammar are scored together"
+                    )
+                }
                 append(". Took ${state.seconds / 60} min ${state.seconds % 60} s.")
             }
         )
 
         EditorialSection("By part", "内訳")
+        val underMinimum = remember(state.sections) { PassMark.underMinimum(config.level, state.sections) }
         state.sections.forEach { score ->
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 8.dp),
@@ -798,11 +812,48 @@ private fun ResultsUI(
                         "${score.correct}/${score.total} · ${score.percent}%",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = if (config.mock && score.percent < PassMark.sectionMinimum) error
+                        color = if (config.mock && score.section?.let { it in underMinimum } == true) error
                         else MaterialTheme.colorScheme.onSurface
                     )
                 }
                 EditorialProgressBar(score.correct.toFloat() / score.total.coerceAtLeast(1), height = 6)
+            }
+        }
+
+        // The real score report grades each question type A, B or C, to show where to work.
+        val byType = remember(state.exam, state.answers) {
+            state.exam.questions.groupBy { it.kind.paperName }.map { (name, questions) ->
+                Triple(name, questions.count { it.isCorrect(state.answers[it.id]) }, questions.size)
+            }
+        }
+        if (byType.size > 1) {
+            EditorialSection("By question type", "参考")
+            EditorialNote("Graded as on the real score report: A is 67% or more right, B is 34 to 66%, C is less.")
+            byType.forEach { (name, correct, total) ->
+                val grade = typeGrade(correct, total)
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    Text(
+                        "$correct/$total",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    val gradeColor = when (grade) {
+                        "A" -> success
+                        "B" -> MaterialTheme.colorScheme.onSurfaceVariant
+                        else -> error
+                    }
+                    Box(
+                        Modifier.size(32.dp).clip(CircleShape).background(gradeColor.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(grade, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.ExtraBold, color = gradeColor)
+                    }
+                }
             }
         }
 
