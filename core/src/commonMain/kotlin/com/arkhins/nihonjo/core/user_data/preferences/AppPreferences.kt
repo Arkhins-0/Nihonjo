@@ -7,6 +7,7 @@ import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalTime
 import com.arkhins.nihonjo.core.course.CourseProgress
 import com.arkhins.nihonjo.core.course.CourseSettings
+import com.arkhins.nihonjo.core.listening.ListeningSetup
 import com.arkhins.nihonjo.core.speech.SpeechRate
 import com.arkhins.nihonjo.core.suspended_property.BooleanSuspendedPropertyType
 import com.arkhins.nihonjo.core.suspended_property.EnumSuspendedPropertyType.Companion.enumSuspendedPropertyType
@@ -284,6 +285,13 @@ class AppPreferences(
         key = "speech_autoplay",
         affectSync = false,
         initialValue = { false }
+    )
+
+    override val listeningSetup: SuspendedProperty<ListeningSetup> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "listening_setup",
+        affectSync = false,
+        initialValue = { ListeningSetup() }
     )
 
 }

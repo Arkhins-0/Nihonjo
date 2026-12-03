@@ -5,12 +5,18 @@ import kotlinx.serialization.Serializable
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.ReadingPassage
 
-/** The parts of a test, named and ordered like the JLPT. Listening is left out: the app has no sentence audio. */
+/** The parts of a test, named and ordered like the JLPT. */
 @Serializable
 enum class ExamSection(val label: String, val japanese: String) {
     Vocabulary("Vocabulary", "文字・語彙"),
     Grammar("Grammar", "文法"),
-    Reading("Reading", "読解")
+    Reading("Reading", "読解"),
+    Listening("Listening", "聴解");
+
+    companion object {
+        /** The parts that are read. Listening needs a voice, so it isn't on every device. */
+        val written: List<ExamSection> = listOf(Vocabulary, Grammar, Reading)
+    }
 }
 
 /** Where a test's questions come from. */
@@ -39,7 +45,7 @@ data class ExamConfig(
         fun mock(level: JlptLevel) = ExamConfig(
             mock = true,
             levelNumber = level.number,
-            sections = ExamSection.entries,
+            sections = ExamSection.written,
             questionCount = MockShape.total,
             minutes = MockShape.minutes(level),
             pool = ExamPool.Syllabus
@@ -74,8 +80,28 @@ enum class QuestionKind(val instruction: String) {
     KanjiMeaning("What does this kanji mean?"),
     GrammarCloze("Choose what fits the blank"),
     GrammarOrder("Put the parts in order"),
-    ReadingQuestion("Answer from the passage")
+    ReadingQuestion("Answer from the passage"),
+    ListenWord("Which word did you hear?"),
+    ListenMeaning("What does the word you heard mean?"),
+    ListenSentence("What does the sentence you heard mean?"),
+    ListenDictation("Type the word you heard, in kana"),
+    ListenPassage("Answer from what you heard"),
+    ListenNumber("What did you hear?"),
+    ListenLongShort("Which word did you hear in the sentence?"),
+    ListenCasual("What is the full form of what you heard?")
 }
+
+/**
+ * What a listening question plays instead of showing. [lines] are said one after another, in
+ * kana so the voice can't misread a kanji; [script] is the same as written (furigana markup),
+ * shown only after the answer, with its [translation].
+ */
+@Serializable
+data class ListeningAudio(
+    val lines: List<String>,
+    val script: String,
+    val translation: String? = null
+)
 
 /** The item a question is about, so a wrong answer can be sent back to review. */
 @Serializable
@@ -96,7 +122,8 @@ sealed interface ExamSource {
 /**
  * One question. Choice questions have [choices] and [answer]; ordering questions have
  * [parts] (in the right order) with an optional [prefix] and [suffix] around them.
- * Japanese text may hold furigana markup.
+ * Japanese text may hold furigana markup. A listening question has [audio]; a dictation
+ * has the kana to type in [typed] instead of choices.
  */
 @Serializable
 data class ExamQuestion(
@@ -113,7 +140,9 @@ data class ExamQuestion(
     val suffix: String? = null,
     val passage: ReadingPassage? = null,
     val explanation: String? = null,
-    val source: ExamSource = ExamSource.None
+    val source: ExamSource = ExamSource.None,
+    val audio: ListeningAudio? = null,
+    val typed: String? = null
 ) {
     val isOrdering: Boolean get() = kind == QuestionKind.GrammarOrder
 

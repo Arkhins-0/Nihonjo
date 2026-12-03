@@ -213,7 +213,7 @@ private fun MockSheet(level: JlptLevel, onDismiss: () -> Unit, onStart: (ExamCon
 @Composable
 private fun CustomTestSheet(onDismiss: () -> Unit, onStart: (ExamConfig) -> Unit) {
     var level by remember { mutableStateOf(JlptLevel.N5) }
-    val sections = remember { mutableStateListOf(*ExamSection.entries.toTypedArray()) }
+    val sections = remember { mutableStateListOf(*ExamSection.written.toTypedArray()) }
     var count by remember { mutableStateOf(20) }
     var minutes by remember { mutableStateOf<Int?>(null) }
     var pool by remember { mutableStateOf(ExamPool.Syllabus) }
@@ -232,7 +232,7 @@ private fun CustomTestSheet(onDismiss: () -> Unit, onStart: (ExamConfig) -> Unit
 
         SetupLabel("Parts")
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            ExamSection.entries.forEach { section ->
+            ExamSection.written.forEach { section ->
                 val on = section in sections
                 FilterChip(
                     selected = on,
@@ -286,7 +286,7 @@ private fun CustomTestSheet(onDismiss: () -> Unit, onStart: (ExamConfig) -> Unit
                     ExamConfig(
                         mock = false,
                         levelNumber = level.number,
-                        sections = ExamSection.entries.filter { it in sections },
+                        sections = ExamSection.written.filter { it in sections },
                         questionCount = count,
                         minutes = minutes,
                         pool = pool

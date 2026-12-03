@@ -1,0 +1,122 @@
+package com.arkhins.nihonjo.core.listening
+
+import kotlinx.serialization.Serializable
+import com.arkhins.nihonjo.core.course.JlptLevel
+import com.arkhins.nihonjo.core.exam.ExamPool
+import com.arkhins.nihonjo.core.exam.ExamQuestion
+import com.arkhins.nihonjo.core.exam.ListeningAudio
+import com.arkhins.nihonjo.core.speech.SpeakText
+
+/**
+ * The listening drills. The first five are built from the word lists and the course; the last
+ * three train the sounds of spoken Japanese and don't depend on what has been studied.
+ */
+@Serializable
+enum class ListeningDrill(
+    val title: String,
+    val glyph: String,
+    val detail: String,
+    /** The easiest level the drill opens at: casual speech waits for N4, where plain forms are taught. */
+    val fromLevel: JlptLevel = JlptLevel.N5,
+    val usesPool: Boolean = true
+) {
+    WhichWord("Which word?", "語", "Hear a word and pick it from four that sound alike"),
+    WordMeaning("What does it mean?", "意", "Hear a word and pick its meaning"),
+    SentenceMeaning("Sentence meaning", "文", "Hear a sentence and pick what it means"),
+    Dictation("Dictation", "書", "Hear a word and type how it is read"),
+    Passage("Passage", "話", "Hear a short passage, then answer its questions"),
+    Numbers("Numbers and times", "数", "Prices, times, dates and counts", usesPool = false),
+    LongShort("Long or short?", "長", "おばさん or おばあさん: hear the difference in a sentence", usesPool = false),
+    CasualSpeech("Casual speech", "略", "食べちゃった is 食べてしまった: pick the full form", fromLevel = JlptLevel.N4, usesPool = false);
+
+    fun opensAt(level: JlptLevel): Boolean = level.number <= fromLevel.number
+}
+
+/** One listening session to build. */
+@Serializable
+data class ListeningConfig(
+    val drill: ListeningDrill,
+    val levelNumber: Int,
+    val questionCount: Int,
+    val pool: ExamPool
+) {
+    val level: JlptLevel get() = JlptLevel.of(levelNumber)
+    val title: String get() = "${level.label} · ${drill.title}"
+}
+
+/** What the Listening page was last set to, so it opens the same way next time. */
+@Serializable
+data class ListeningSetup(
+    val levelNumber: Int = JlptLevel.N5.number,
+    val questionCount: Int = 10,
+    val pool: ExamPool = ExamPool.Studied
+)
+
+/** What the voice is given for a question: its lines in order, one utterance each. */
+fun ListeningAudio.toSpeakText() = SpeakText(kana = lines.joinToString("\n"), display = script)
+
+/** An answer to a listening question: a choice picked, or kana typed for a dictation. */
+data class ListeningResponse(
+    val choice: Int? = null,
+    val typed: String? = null,
+    val correct: Boolean
+)
+
+fun ExamQuestion.respond(choice: Int) = ListeningResponse(choice = choice, correct = choice == answer)
+
+/** Typed kana is right when it sounds the same: hiragana or katakana, spaces ignored. */
+fun ExamQuestion.respond(typed: String) = ListeningResponse(
+    typed = typed,
+    correct = typed.isNotBlank() && typed.toPlainHiragana() == this.typed.orEmpty().toPlainHiragana()
+)
+
+private fun String.toPlainHiragana(): String = buildString {
+    for (character in this@toPlainHiragana) {
+        when {
+            character.isWhitespace() -> Unit
+            character in 'ァ'..'ヶ' -> append(character - 0x60)
+            else -> append(character)
+        }
+    }
+}
+
+// region Bundled sound drills (files/course/listening_sounds.json)
+
+@Serializable
+data class ListeningSounds(
+    val pairs: List<SoundSet> = emptyList(),
+    val casual: List<CasualItem> = emptyList()
+)
+
+/**
+ * Words that differ by a long vowel, a small っ or an ん, with a sentence either fits:
+ * [frame] has ＿＿ where the word goes, and [en] where its meaning goes.
+ */
+@Serializable
+data class SoundSet(
+    val id: String,
+    val level: Int,
+    val kind: String = "long",
+    val frame: String,
+    val en: String,
+    val words: List<SoundWord>
+)
+
+@Serializable
+data class SoundWord(val text: String, val en: String)
+
+/** A sentence with a spoken contraction, its [full] form, and three other forms it isn't. */
+@Serializable
+data class CasualItem(
+    val id: String,
+    val level: Int,
+    val rule: String,
+    val sentence: String,
+    val en: String,
+    val full: String,
+    val wrong: List<String>
+)
+
+const val SoundBlank = "＿＿"
+
+// endregion

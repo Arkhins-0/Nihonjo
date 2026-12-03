@@ -4,13 +4,14 @@ import org.koin.dsl.module
 import com.arkhins.nihonjo.core.exam.ExamBuilder
 import com.arkhins.nihonjo.core.exam.ExamHistoryManager
 import com.arkhins.nihonjo.core.exam.ExamMistakes
+import com.arkhins.nihonjo.core.exam.ExamPools
 import com.arkhins.nihonjo.presentation.multiplatformViewModel
 
 /** The Exam section: building tests, their history, sending mistakes to review, and its two screens. */
 val examModule = module {
 
     factory {
-        ExamBuilder(
+        ExamPools(
             appData = get(),
             content = get(),
             srsCards = get(),
@@ -18,6 +19,8 @@ val examModule = module {
             readingProgress = get()
         )
     }
+
+    factory { ExamBuilder(pools = get()) }
 
     single { ExamHistoryManager(appPreferences = get()) }
 

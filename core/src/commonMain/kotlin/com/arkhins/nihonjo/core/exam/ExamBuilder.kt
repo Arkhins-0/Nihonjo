@@ -3,19 +3,11 @@ package com.arkhins.nihonjo.core.exam
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
-import com.arkhins.nihonjo.core.app_data.AppDataRepository
 import com.arkhins.nihonjo.core.app_data.ImportDeckWord
-import com.arkhins.nihonjo.core.course.CourseContentRepository
 import com.arkhins.nihonjo.core.course.GrammarPoint
 import com.arkhins.nihonjo.core.course.GrammarQuizItem
-import com.arkhins.nihonjo.core.course.GrammarReviewManager
-import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.ReadingPassage
-import com.arkhins.nihonjo.core.course.ReadingProgressManager
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
-import com.arkhins.nihonjo.core.srs.LetterPracticeType
-import com.arkhins.nihonjo.core.srs.SrsCardRepository
-import com.arkhins.nihonjo.core.srs.VocabPracticeType
 
 /**
  * Builds a test from data the app already has: the JLPT word and kanji lists, the course's
@@ -23,16 +15,12 @@ import com.arkhins.nihonjo.core.srs.VocabPracticeType
  * the same level and look alike (same length, a shared kana or kanji) so they aren't giveaways.
  */
 class ExamBuilder(
-    private val appData: AppDataRepository,
-    private val content: CourseContentRepository,
-    private val srsCards: SrsCardRepository,
-    private val grammarReviews: GrammarReviewManager,
-    private val readingProgress: ReadingProgressManager
+    private val pools: ExamPools
 ) {
 
     suspend fun build(config: ExamConfig): Exam = withContext(Dispatchers.IO) {
         val level = config.level
-        val pool = loadPool(level, config.pool)
+        val pool = pools.load(level, config.pool)
 
         val perSection: Map<ExamSection, Int> = if (config.mock) {
             mapOf(
@@ -41,7 +29,7 @@ class ExamBuilder(
                 ExamSection.Reading to MockShape.readingPassages
             )
         } else {
-            val sections = config.sections.ifEmpty { ExamSection.entries }
+            val sections = config.sections.ifEmpty { ExamSection.written }
             val base = config.questionCount / sections.size
             val extra = config.questionCount % sections.size
             sections.mapIndexed { i, s -> s to base + if (i < extra) 1 else 0 }.toMap()
@@ -55,6 +43,7 @@ class ExamBuilder(
                 ExamSection.Grammar -> grammar(pool.grammar, count, config.mock)
                 // A mock exam counts passages; a custom test counts questions.
                 ExamSection.Reading -> reading(pool.passages, count, byPassages = config.mock)
+                ExamSection.Listening -> emptyList()
             }
         }
 
@@ -64,60 +53,9 @@ class ExamBuilder(
         )
     }
 
-    // region Pool
-
-    private class Pool(
-        val words: List<ImportDeckWord>,
-        val allWords: List<ImportDeckWord>,
-        val kanji: List<KanjiFacts>,
-        val allKanji: List<KanjiFacts>,
-        val grammar: List<GrammarPoint>,
-        val passages: List<ReadingPassage>
-    )
-
-    private class KanjiFacts(val character: String, val readings: List<String>, val meaning: String?)
-
-    private suspend fun loadPool(level: JlptLevel, pool: ExamPool): Pool {
-        val allWords = appData.getImportDeckWords(level.dbValue).filter { it.meaning.isNullOrBlank().not() }
-        val allKanji = appData.getKanjiForClassification(level.dbValue).map { character ->
-            KanjiFacts(
-                character = character,
-                readings = appData.getReadings(character).keys.map(::cleanReading).filter { it.isNotBlank() }.distinct(),
-                meaning = appData.getMeanings(character).firstOrNull()
-            )
-        }
-        val allGrammar = content.grammar(level)
-        val allPassages = content.reading(level)
-
-        if (pool == ExamPool.Syllabus) {
-            return Pool(allWords, allWords, allKanji, allKanji, allGrammar, allPassages)
-        }
-
-        // Only what's been started: an existing review card for the item.
-        val keys = srsCards.getAll().keys
-        val letterTypes = LetterPracticeType.srsPracticeTypeValues.toSet()
-        val vocabTypes = VocabPracticeType.srsPracticeTypeValues.toSet()
-        val studiedLetters = keys.filter { it.practiceType in letterTypes }.map { it.itemKey }.toSet()
-        val studiedWords = keys.filter { it.practiceType in vocabTypes }.mapNotNull { it.itemKey.toLongOrNull() }.toSet()
-        val learnedGrammar = grammarReviews.learnedIds()
-        val readPassages = readingProgress.scores().keys
-
-        return Pool(
-            words = allWords.filter { it.id in studiedWords },
-            allWords = allWords,
-            kanji = allKanji.filter { it.character in studiedLetters },
-            allKanji = allKanji,
-            grammar = allGrammar.filter { it.id in learnedGrammar },
-            // Only passages already read. With none read, Reading is left out and the test says so.
-            passages = allPassages.filter { it.id in readPassages }
-        )
-    }
-
-    // endregion
-
     // region Vocabulary
 
-    private fun vocabulary(pool: Pool, count: Int, mock: Boolean): List<ExamQuestion> {
+    private fun vocabulary(pool: StudyPool, count: Int, mock: Boolean): List<ExamQuestion> {
         // A mock exam asks what the JLPT asks: reading, writing and meaning of words.
         // A custom test mixes in single kanji and meaning-to-word too.
         val kinds = if (mock) {
@@ -301,18 +239,6 @@ class ExamBuilder(
 
     // region Helpers
 
-    /** Three wrong answers: alike ones first, then close ones, then any. Null when there aren't three. */
-    private fun pickAlike(
-        candidates: List<String>,
-        right: String,
-        alike: (String) -> Boolean,
-        close: (String) -> Boolean
-    ): List<String>? {
-        val pool = candidates.filter { it.isNotBlank() && it != right }.distinct().shuffled()
-        val picked = (pool.filter(alike) + pool.filter(close) + pool).distinct().take(3)
-        return picked.takeIf { it.size == 3 }
-    }
-
     private fun choice(
         section: ExamSection,
         kind: QuestionKind,
@@ -331,16 +257,6 @@ class ExamBuilder(
             explanation = explanation, source = source
         )
     }
-
-    /** The first sense of a dictionary meaning, short enough for an answer button. */
-    private fun shortMeaning(meaning: String?): String? = meaning
-        ?.split(";")?.firstOrNull()
-        ?.trim()
-        ?.let { if (it.length > 60) it.take(57).trimEnd(',', ' ') + "…" else it }
-        ?.takeIf { it.isNotBlank() }
-
-    /** Kun readings come as "た.べる" or "-かた": show them as plain kana. */
-    private fun cleanReading(reading: String): String = reading.replace(".", "").replace("-", "").trim()
 
     // endregion
 

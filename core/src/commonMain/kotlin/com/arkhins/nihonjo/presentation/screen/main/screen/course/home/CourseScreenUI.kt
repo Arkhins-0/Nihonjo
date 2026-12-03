@@ -31,7 +31,8 @@ fun CourseScreenUI(
     onOpenReading: (passageId: String) -> Unit,
     onOpenGrammarList: (JlptLevel) -> Unit,
     onOpenReadingList: (JlptLevel) -> Unit,
-    onOpenExam: () -> Unit = {}
+    onOpenExam: () -> Unit = {},
+    onOpenListening: () -> Unit = {}
 ) {
 
     when (val current = state.value) {
@@ -62,7 +63,8 @@ fun CourseScreenUI(
             onOpenReading = onOpenReading,
             onOpenGrammarList = onOpenGrammarList,
             onOpenReadingList = onOpenReadingList,
-            onOpenExam = onOpenExam
+            onOpenExam = onOpenExam,
+            onOpenListening = onOpenListening
         )
     }
 

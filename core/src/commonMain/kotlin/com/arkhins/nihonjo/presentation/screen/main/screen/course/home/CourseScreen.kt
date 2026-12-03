@@ -50,7 +50,8 @@ fun CourseScreen(
         onOpenReading = { passageId -> mainNavigationState.navigate(MainDestination.ReadingPassage(passageId)) },
         onOpenGrammarList = { level -> mainNavigationState.navigate(MainDestination.GrammarList(level.number)) },
         onOpenReadingList = { level -> mainNavigationState.navigate(MainDestination.ReadingList(level.number)) },
-        onOpenExam = { mainNavigationState.navigate(MainDestination.Exam) }
+        onOpenExam = { mainNavigationState.navigate(MainDestination.Exam) },
+        onOpenListening = { mainNavigationState.navigate(MainDestination.Listening) }
     )
 
 }

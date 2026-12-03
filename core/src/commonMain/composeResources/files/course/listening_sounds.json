@@ -1,0 +1,1564 @@
+{
+ "version": 1,
+ "pairs": [
+  {
+   "id": "ls-001",
+   "level": 5,
+   "kind": "long",
+   "frame": "あの＿＿は親切[しんせつ]です。",
+   "en": "That ＿＿ is kind.",
+   "words": [
+    {
+     "text": "おばさん",
+     "en": "aunt; middle-aged woman"
+    },
+    {
+     "text": "おばあさん",
+     "en": "grandmother; old woman"
+    }
+   ]
+  },
+  {
+   "id": "ls-002",
+   "level": 5,
+   "kind": "long",
+   "frame": "＿＿に手紙[てがみ]を書[か]きました。",
+   "en": "I wrote a letter to my ＿＿.",
+   "words": [
+    {
+     "text": "おじさん",
+     "en": "uncle"
+    },
+    {
+     "text": "おじいさん",
+     "en": "grandfather"
+    }
+   ]
+  },
+  {
+   "id": "ls-003",
+   "level": 5,
+   "kind": "long",
+   "frame": "あの＿＿は高[たか]いですね。",
+   "en": "That ＿＿ is tall / expensive, isn't it?",
+   "words": [
+    {
+     "text": "ビル",
+     "en": "building"
+    },
+    {
+     "text": "ビール",
+     "en": "beer"
+    }
+   ]
+  },
+  {
+   "id": "ls-004",
+   "level": 5,
+   "kind": "long",
+   "frame": "＿＿が好[す]きです。",
+   "en": "I like ＿＿.",
+   "words": [
+    {
+     "text": "彼[かれ]",
+     "en": "him"
+    },
+    {
+     "text": "カレー",
+     "en": "curry"
+    }
+   ]
+  },
+  {
+   "id": "ls-005",
+   "level": 5,
+   "kind": "long",
+   "frame": "＿＿を買[か]いたいです。",
+   "en": "I want to buy ＿＿.",
+   "words": [
+    {
+     "text": "地図[ちず]",
+     "en": "a map"
+    },
+    {
+     "text": "チーズ",
+     "en": "cheese"
+    }
+   ]
+  },
+  {
+   "id": "ls-006",
+   "level": 5,
+   "kind": "long",
+   "frame": "＿＿は静[しず]かです。",
+   "en": "＿＿ is quiet.",
+   "words": [
+    {
+     "text": "ここ",
+     "en": "here"
+    },
+    {
+     "text": "高校[こうこう]",
+     "en": "the high school"
+    }
+   ]
+  },
+  {
+   "id": "ls-007",
+   "level": 5,
+   "kind": "long",
+   "frame": "＿＿をお願[ねが]いします。",
+   "en": "＿＿, please.",
+   "words": [
+    {
+     "text": "コピー",
+     "en": "a copy"
+    },
+    {
+     "text": "コーヒー",
+     "en": "a coffee"
+    }
+   ]
+  },
+  {
+   "id": "ls-008",
+   "level": 5,
+   "kind": "long",
+   "frame": "あした＿＿に行[い]きます。",
+   "en": "Tomorrow I'm going to the ＿＿.",
+   "words": [
+    {
+     "text": "病院[びょういん]",
+     "en": "hospital"
+    },
+    {
+     "text": "美容院[びよういん]",
+     "en": "hair salon"
+    }
+   ]
+  },
+  {
+   "id": "ls-009",
+   "level": 4,
+   "kind": "long",
+   "frame": "＿＿がありません。",
+   "en": "There is no ＿＿.",
+   "words": [
+    {
+     "text": "雪[ゆき]",
+     "en": "snow"
+    },
+    {
+     "text": "勇気[ゆうき]",
+     "en": "courage"
+    }
+   ]
+  },
+  {
+   "id": "ls-010",
+   "level": 4,
+   "kind": "long",
+   "frame": "この＿＿はきれいですね。",
+   "en": "This ＿＿ is beautiful, isn't it?",
+   "words": [
+    {
+     "text": "鳥[とり]",
+     "en": "bird"
+    },
+    {
+     "text": "通[とお]り",
+     "en": "street"
+    }
+   ]
+  },
+  {
+   "id": "ls-011",
+   "level": 4,
+   "kind": "long",
+   "frame": "その＿＿を見[み]てください。",
+   "en": "Please look at that ＿＿.",
+   "words": [
+    {
+     "text": "角[かど]",
+     "en": "corner"
+    },
+    {
+     "text": "カード",
+     "en": "card"
+    }
+   ]
+  },
+  {
+   "id": "ls-012",
+   "level": 4,
+   "kind": "long",
+   "frame": "＿＿の試合[しあい]はすごかったです。",
+   "en": "＿＿ match was amazing.",
+   "words": [
+    {
+     "text": "選手[せんしゅ]",
+     "en": "the player's"
+    },
+    {
+     "text": "先週[せんしゅう]",
+     "en": "last week's"
+    }
+   ]
+  },
+  {
+   "id": "ls-013",
+   "level": 4,
+   "kind": "long",
+   "frame": "＿＿があります。",
+   "en": "There is / are ＿＿.",
+   "words": [
+    {
+     "text": "十[じゅう]",
+     "en": "ten"
+    },
+    {
+     "text": "自由[じゆう]",
+     "en": "freedom"
+    }
+   ]
+  },
+  {
+   "id": "ls-014",
+   "level": 4,
+   "kind": "long",
+   "frame": "かわいい＿＿ですね。",
+   "en": "What a cute ＿＿.",
+   "words": [
+    {
+     "text": "人魚[にんぎょ]",
+     "en": "mermaid"
+    },
+    {
+     "text": "人形[にんぎょう]",
+     "en": "doll"
+    }
+   ]
+  },
+  {
+   "id": "ls-015",
+   "level": 4,
+   "kind": "long",
+   "frame": "＿＿がかわいいです。",
+   "en": "Her ＿＿ cute.",
+   "words": [
+    {
+     "text": "目[め]",
+     "en": "eyes are"
+    },
+    {
+     "text": "姪[めい]",
+     "en": "niece is"
+    }
+   ]
+  },
+  {
+   "id": "ls-016",
+   "level": 3,
+   "kind": "long",
+   "frame": "＿＿はひとつです。",
+   "en": "There is one ＿＿.",
+   "words": [
+    {
+     "text": "世界[せかい]",
+     "en": "world"
+    },
+    {
+     "text": "正解[せいかい]",
+     "en": "right answer"
+    }
+   ]
+  },
+  {
+   "id": "ls-017",
+   "level": 3,
+   "kind": "long",
+   "frame": "＿＿できました。",
+   "en": "＿＿",
+   "words": [
+    {
+     "text": "予約[よやく]",
+     "en": "I was able to make a reservation."
+    },
+    {
+     "text": "ようやく",
+     "en": "It's finally done."
+    }
+   ]
+  },
+  {
+   "id": "ls-018",
+   "level": 3,
+   "kind": "long",
+   "frame": "広[ひろ]い＿＿ですね。",
+   "en": "What a wide ＿＿.",
+   "words": [
+    {
+     "text": "部屋[へや]",
+     "en": "room"
+    },
+    {
+     "text": "平野[へいや]",
+     "en": "plain"
+    }
+   ]
+  },
+  {
+   "id": "ls-019",
+   "level": 3,
+   "kind": "long",
+   "frame": "＿＿に荷物[にもつ]を置[お]いてください。",
+   "en": "Please put the luggage ＿＿.",
+   "words": [
+    {
+     "text": "そこ",
+     "en": "there"
+    },
+    {
+     "text": "倉庫[そうこ]",
+     "en": "in the storeroom"
+    }
+   ]
+  },
+  {
+   "id": "ls-020",
+   "level": 3,
+   "kind": "long",
+   "frame": "＿＿がひどいですね。",
+   "en": "The ＿＿ is terrible, isn't it?",
+   "words": [
+    {
+     "text": "泥[どろ]",
+     "en": "mud"
+    },
+    {
+     "text": "道路[どうろ]",
+     "en": "road"
+    }
+   ]
+  },
+  {
+   "id": "ls-021",
+   "level": 3,
+   "kind": "long",
+   "frame": "＿＿に電話[でんわ]しました。",
+   "en": "I phoned my ＿＿.",
+   "words": [
+    {
+     "text": "親[おや]",
+     "en": "parents"
+    },
+    {
+     "text": "大家[おおや]",
+     "en": "landlord"
+    }
+   ]
+  },
+  {
+   "id": "ls-022",
+   "level": 3,
+   "kind": "long",
+   "frame": "＿＿の話[はなし]を聞[き]きました。",
+   "en": "I heard about the ＿＿.",
+   "words": [
+    {
+     "text": "竜[りゅう]",
+     "en": "dragon"
+    },
+    {
+     "text": "理由[りゆう]",
+     "en": "reason"
+    }
+   ]
+  },
+  {
+   "id": "ls-023",
+   "level": 3,
+   "kind": "long",
+   "frame": "この＿＿を見[み]てください。",
+   "en": "Please look at this ＿＿.",
+   "words": [
+    {
+     "text": "表[ひょう]",
+     "en": "table"
+    },
+    {
+     "text": "費用[ひよう]",
+     "en": "cost"
+    }
+   ]
+  },
+  {
+   "id": "ls-024",
+   "level": 3,
+   "kind": "long",
+   "frame": "あの＿＿を見学[けんがく]しました。",
+   "en": "We visited that ＿＿.",
+   "words": [
+    {
+     "text": "古城[こじょう]",
+     "en": "old castle"
+    },
+    {
+     "text": "工場[こうじょう]",
+     "en": "factory"
+    }
+   ]
+  },
+  {
+   "id": "ls-025",
+   "level": 3,
+   "kind": "long",
+   "frame": "この＿＿はおもしろいですね。",
+   "en": "This ＿＿ is interesting.",
+   "words": [
+    {
+     "text": "筋[すじ]",
+     "en": "plot"
+    },
+    {
+     "text": "数字[すうじ]",
+     "en": "number"
+    }
+   ]
+  },
+  {
+   "id": "ls-026",
+   "level": 3,
+   "kind": "long",
+   "frame": "＿＿が多[おお]いです。",
+   "en": "There is a lot of ＿＿.",
+   "words": [
+    {
+     "text": "黒[くろ]",
+     "en": "black"
+    },
+    {
+     "text": "苦労[くろう]",
+     "en": "hardship"
+    }
+   ]
+  },
+  {
+   "id": "ls-027",
+   "level": 3,
+   "kind": "long",
+   "frame": "＿＿に人気[にんき]があります。",
+   "en": "It's popular with ＿＿.",
+   "words": [
+    {
+     "text": "女子[じょし]",
+     "en": "girls"
+    },
+    {
+     "text": "上司[じょうし]",
+     "en": "the bosses"
+    }
+   ]
+  },
+  {
+   "id": "ls-028",
+   "level": 3,
+   "kind": "long",
+   "frame": "＿＿がきれいです。",
+   "en": "The ＿＿ is clean / pretty.",
+   "words": [
+    {
+     "text": "茎[くき]",
+     "en": "stem"
+    },
+    {
+     "text": "空気[くうき]",
+     "en": "air"
+    }
+   ]
+  },
+  {
+   "id": "ls-029",
+   "level": 2,
+   "kind": "long",
+   "frame": "＿＿は無料[むりょう]です。",
+   "en": "＿＿ is free.",
+   "words": [
+    {
+     "text": "初回[しょかい]",
+     "en": "The first time"
+    },
+    {
+     "text": "紹介[しょうかい]",
+     "en": "An introduction"
+    }
+   ]
+  },
+  {
+   "id": "ls-030",
+   "level": 2,
+   "kind": "long",
+   "frame": "それはあなたの＿＿ですね。",
+   "en": "That's your ＿＿, isn't it?",
+   "words": [
+    {
+     "text": "主観[しゅかん]",
+     "en": "personal view"
+    },
+    {
+     "text": "習慣[しゅうかん]",
+     "en": "habit"
+    }
+   ]
+  },
+  {
+   "id": "ls-031",
+   "level": 2,
+   "kind": "long",
+   "frame": "＿＿が大[おお]きいです。",
+   "en": "The ＿＿ is big.",
+   "words": [
+    {
+     "text": "規模[きぼ]",
+     "en": "scale"
+    },
+    {
+     "text": "希望[きぼう]",
+     "en": "hope"
+    }
+   ]
+  },
+  {
+   "id": "ls-032",
+   "level": 2,
+   "kind": "long",
+   "frame": "＿＿が必要[ひつよう]です。",
+   "en": "＿＿ is needed.",
+   "words": [
+    {
+     "text": "地位[ちい]",
+     "en": "Status"
+    },
+    {
+     "text": "注意[ちゅうい]",
+     "en": "Care"
+    }
+   ]
+  },
+  {
+   "id": "ls-101",
+   "level": 5,
+   "kind": "small-tsu",
+   "frame": "ちょっと＿＿ください。",
+   "en": "Please ＿＿ a moment.",
+   "words": [
+    {
+     "text": "来[き]て",
+     "en": "come here"
+    },
+    {
+     "text": "切[き]って",
+     "en": "cut it"
+    },
+    {
+     "text": "聞[き]いて",
+     "en": "listen"
+    }
+   ]
+  },
+  {
+   "id": "ls-102",
+   "level": 5,
+   "kind": "small-tsu",
+   "frame": "田中[たなか]さんは東京[とうきょう]に＿＿。",
+   "en": "Mr Tanaka ＿＿ Tokyo.",
+   "words": [
+    {
+     "text": "いた",
+     "en": "was in"
+    },
+    {
+     "text": "行[い]った",
+     "en": "went to"
+    }
+   ]
+  },
+  {
+   "id": "ls-103",
+   "level": 5,
+   "kind": "small-tsu",
+   "frame": "その仕事[しごと]は父[ちち]が＿＿。",
+   "en": "My father ＿＿ that job.",
+   "words": [
+    {
+     "text": "しています",
+     "en": "does"
+    },
+    {
+     "text": "知[し]っています",
+     "en": "knows"
+    }
+   ]
+  },
+  {
+   "id": "ls-104",
+   "level": 5,
+   "kind": "small-tsu",
+   "frame": "これを＿＿ください。",
+   "en": "Please ＿＿ this.",
+   "words": [
+    {
+     "text": "書[か]いて",
+     "en": "write"
+    },
+    {
+     "text": "買[か]って",
+     "en": "buy"
+    }
+   ]
+  },
+  {
+   "id": "ls-105",
+   "level": 4,
+   "kind": "small-tsu",
+   "frame": "すぐ＿＿ください。",
+   "en": "Please ＿＿ at once.",
+   "words": [
+    {
+     "text": "変[か]えて",
+     "en": "change it"
+    },
+    {
+     "text": "帰[かえ]って",
+     "en": "go home"
+    }
+   ]
+  },
+  {
+   "id": "ls-106",
+   "level": 4,
+   "kind": "small-tsu",
+   "frame": "＿＿がうるさいです。",
+   "en": "The ＿＿ is noisy.",
+   "words": [
+    {
+     "text": "音[おと]",
+     "en": "sound"
+    },
+    {
+     "text": "夫[おっと]",
+     "en": "husband"
+    }
+   ]
+  },
+  {
+   "id": "ls-107",
+   "level": 4,
+   "kind": "small-tsu",
+   "frame": "この＿＿は古[ふる]いです。",
+   "en": "This ＿＿ is old.",
+   "words": [
+    {
+     "text": "町[まち]",
+     "en": "town"
+    },
+    {
+     "text": "マッチ",
+     "en": "match"
+    }
+   ]
+  },
+  {
+   "id": "ls-108",
+   "level": 3,
+   "kind": "small-tsu",
+   "frame": "＿＿は気[き]にしないでください。",
+   "en": "Please don't worry about ＿＿.",
+   "words": [
+    {
+     "text": "過去[かこ]",
+     "en": "the past"
+    },
+    {
+     "text": "かっこ",
+     "en": "the brackets"
+    }
+   ]
+  },
+  {
+   "id": "ls-109",
+   "level": 3,
+   "kind": "small-tsu",
+   "frame": "あの＿＿は有名[ゆうめい]です。",
+   "en": "That ＿＿ is famous.",
+   "words": [
+    {
+     "text": "坂[さか]",
+     "en": "slope"
+    },
+    {
+     "text": "作家[さっか]",
+     "en": "writer"
+    }
+   ]
+  },
+  {
+   "id": "ls-110",
+   "level": 3,
+   "kind": "small-tsu",
+   "frame": "この＿＿は大[おお]きいですね。",
+   "en": "This ＿＿ is big, isn't it?",
+   "words": [
+    {
+     "text": "猫[ねこ]",
+     "en": "cat"
+    },
+    {
+     "text": "根[ね]っこ",
+     "en": "root"
+    }
+   ]
+  },
+  {
+   "id": "ls-111",
+   "level": 3,
+   "kind": "small-tsu",
+   "frame": "その＿＿はニュースになりました。",
+   "en": "That ＿＿ was in the news.",
+   "words": [
+    {
+     "text": "事件[じけん]",
+     "en": "incident"
+    },
+    {
+     "text": "実験[じっけん]",
+     "en": "experiment"
+    }
+   ]
+  },
+  {
+   "id": "ls-112",
+   "level": 3,
+   "kind": "small-tsu",
+   "frame": "部長[ぶちょう]の＿＿について聞[き]きました。",
+   "en": "I heard about the manager's ＿＿.",
+   "words": [
+    {
+     "text": "主張[しゅちょう]",
+     "en": "claim"
+    },
+    {
+     "text": "出張[しゅっちょう]",
+     "en": "business trip"
+    }
+   ]
+  },
+  {
+   "id": "ls-113",
+   "level": 3,
+   "kind": "small-tsu",
+   "frame": "まだ＿＿がありません。",
+   "en": "＿＿",
+   "words": [
+    {
+     "text": "時間[じかん]",
+     "en": "I don't have time yet."
+    },
+    {
+     "text": "実感[じっかん]",
+     "en": "It doesn't feel real yet."
+    }
+   ]
+  },
+  {
+   "id": "ls-114",
+   "level": 2,
+   "kind": "small-tsu",
+   "frame": "＿＿のことで困[こま]っています。",
+   "en": "I'm troubled about ＿＿.",
+   "words": [
+    {
+     "text": "部下[ぶか]",
+     "en": "my staff"
+    },
+    {
+     "text": "物価[ぶっか]",
+     "en": "prices"
+    }
+   ]
+  },
+  {
+   "id": "ls-115",
+   "level": 2,
+   "kind": "small-tsu",
+   "frame": "＿＿は冷[つめ]たいです。",
+   "en": "＿＿ is cold.",
+   "words": [
+    {
+     "text": "世間[せけん]",
+     "en": "The world"
+    },
+    {
+     "text": "石[せっ]けん",
+     "en": "The soap"
+    }
+   ]
+  },
+  {
+   "id": "ls-116",
+   "level": 2,
+   "kind": "small-tsu",
+   "frame": "その＿＿は人気[にんき]があります。",
+   "en": "That ＿＿ is popular.",
+   "words": [
+    {
+     "text": "画家[がか]",
+     "en": "painter"
+    },
+    {
+     "text": "学科[がっか]",
+     "en": "department"
+    }
+   ]
+  },
+  {
+   "id": "ls-117",
+   "level": 2,
+   "kind": "small-tsu",
+   "frame": "すばらしい＿＿でした。",
+   "en": "It was a wonderful ＿＿.",
+   "words": [
+    {
+     "text": "衣装[いしょう]",
+     "en": "costume"
+    },
+    {
+     "text": "一生[いっしょう]",
+     "en": "life"
+    }
+   ]
+  },
+  {
+   "id": "ls-118",
+   "level": 2,
+   "kind": "small-tsu",
+   "frame": "＿＿を確[たし]かめます。",
+   "en": "I'll check ＿＿.",
+   "words": [
+    {
+     "text": "位置[いち]",
+     "en": "the position"
+    },
+    {
+     "text": "一致[いっち]",
+     "en": "that they match"
+    }
+   ]
+  },
+  {
+   "id": "ls-201",
+   "level": 4,
+   "kind": "n",
+   "frame": "＿＿は大変[たいへん]です。",
+   "en": "＿＿ is hard work.",
+   "words": [
+    {
+     "text": "家事[かじ]",
+     "en": "Housework"
+    },
+    {
+     "text": "漢字[かんじ]",
+     "en": "Kanji"
+    }
+   ]
+  },
+  {
+   "id": "ls-202",
+   "level": 4,
+   "kind": "n",
+   "frame": "＿＿があります。",
+   "en": "＿＿",
+   "words": [
+    {
+     "text": "日記[にっき]",
+     "en": "There is a diary."
+    },
+    {
+     "text": "人気[にんき]",
+     "en": "It is popular."
+    }
+   ]
+  },
+  {
+   "id": "ls-203",
+   "level": 4,
+   "kind": "n",
+   "frame": "＿＿です。",
+   "en": "＿＿",
+   "words": [
+    {
+     "text": "結構[けっこう]",
+     "en": "No, thank you."
+    },
+    {
+     "text": "健康[けんこう]",
+     "en": "I'm healthy."
+    }
+   ]
+  },
+  {
+   "id": "ls-204",
+   "level": 4,
+   "kind": "n",
+   "frame": "この＿＿を使[つか]ってください。",
+   "en": "Please use this ＿＿.",
+   "words": [
+    {
+     "text": "箱[はこ]",
+     "en": "box"
+    },
+    {
+     "text": "はんこ",
+     "en": "name stamp"
+    }
+   ]
+  },
+  {
+   "id": "ls-205",
+   "level": 3,
+   "kind": "n",
+   "frame": "ここは＿＿の場所[ばしょ]です。",
+   "en": "This is a ＿＿ place.",
+   "words": [
+    {
+     "text": "記念[きねん]",
+     "en": "memorial"
+    },
+    {
+     "text": "禁煙[きんえん]",
+     "en": "no-smoking"
+    }
+   ]
+  },
+  {
+   "id": "ls-206",
+   "level": 3,
+   "kind": "n",
+   "frame": "＿＿は海[うみ]の近[ちか]くに住[す]んでいます。",
+   "en": "＿＿ by the sea.",
+   "words": [
+    {
+     "text": "漁師[りょうし]",
+     "en": "The fisherman lives"
+    },
+    {
+     "text": "両親[りょうしん]",
+     "en": "My parents live"
+    }
+   ]
+  },
+  {
+   "id": "ls-207",
+   "level": 3,
+   "kind": "n",
+   "frame": "＿＿は何人[なんにん]ですか。",
+   "en": "＿＿",
+   "words": [
+    {
+     "text": "店員[てんいん]",
+     "en": "How many shop staff are there?"
+    },
+    {
+     "text": "定員[ていいん]",
+     "en": "How many people can it take?"
+    }
+   ]
+  },
+  {
+   "id": "ls-208",
+   "level": 3,
+   "kind": "n",
+   "frame": "＿＿は寒[さむ]いですね。",
+   "en": "＿＿ is cold, isn't it?",
+   "words": [
+    {
+     "text": "小屋[こや]",
+     "en": "The hut"
+    },
+    {
+     "text": "今夜[こんや]",
+     "en": "Tonight"
+    }
+   ]
+  },
+  {
+   "id": "ls-209",
+   "level": 3,
+   "kind": "n",
+   "frame": "＿＿について話[はな]しました。",
+   "en": "We talked about ＿＿.",
+   "words": [
+    {
+     "text": "坂[さか]",
+     "en": "the slope"
+    },
+    {
+     "text": "作家[さっか]",
+     "en": "the writer"
+    },
+    {
+     "text": "参加[さんか]",
+     "en": "taking part"
+    }
+   ]
+  }
+ ],
+ "casual": [
+  {
+   "id": "lc-001",
+   "level": 4,
+   "rule": "〜ちゃう = 〜てしまう",
+   "sentence": "ケーキを全部[ぜんぶ]食[た]べちゃった。",
+   "en": "I ate up all the cake.",
+   "full": "食[た]べてしまった",
+   "wrong": [
+    "食[た]べていた",
+    "食[た]べておいた",
+    "食[た]べてあった"
+   ]
+  },
+  {
+   "id": "lc-002",
+   "level": 4,
+   "rule": "〜じゃう = 〜でしまう",
+   "sentence": "薬[くすり]をまちがえて飲[の]んじゃった。",
+   "en": "I took the wrong medicine by mistake.",
+   "full": "飲[の]んでしまった",
+   "wrong": [
+    "飲[の]んでいた",
+    "飲[の]んでおいた",
+    "飲[の]んではいけなかった"
+   ]
+  },
+  {
+   "id": "lc-003",
+   "level": 4,
+   "rule": "〜ちゃう = 〜てしまう",
+   "sentence": "早[はや]くしないと、バスが行[い]っちゃうよ。",
+   "en": "Hurry up, or the bus will leave.",
+   "full": "行[い]ってしまう",
+   "wrong": [
+    "行[い]っている",
+    "行[い]っておく",
+    "行[い]ってはいけない"
+   ]
+  },
+  {
+   "id": "lc-004",
+   "level": 4,
+   "rule": "〜なきゃ = 〜なければ（ならない）",
+   "sentence": "もう帰[かえ]らなきゃ。",
+   "en": "I have to go home now.",
+   "full": "帰[かえ]らなければならない",
+   "wrong": [
+    "帰[かえ]らなくてもいい",
+    "帰[かえ]らないでください",
+    "帰[かえ]らないかもしれない"
+   ]
+  },
+  {
+   "id": "lc-005",
+   "level": 4,
+   "rule": "〜なくちゃ = 〜なくては（いけない）",
+   "sentence": "あしたまでに宿題[しゅくだい]を出[だ]さなくちゃ。",
+   "en": "I have to hand in my homework by tomorrow.",
+   "full": "出[だ]さなくてはいけない",
+   "wrong": [
+    "出[だ]さなくてもいい",
+    "出[だ]してはいけない",
+    "出[だ]さないほうがいい"
+   ]
+  },
+  {
+   "id": "lc-006",
+   "level": 4,
+   "rule": "〜とく = 〜ておく",
+   "sentence": "会議[かいぎ]の前[まえ]に資料[しりょう]を見[み]とくね。",
+   "en": "I'll look over the papers before the meeting.",
+   "full": "見[み]ておく",
+   "wrong": [
+    "見[み]ている",
+    "見[み]てしまう",
+    "見[み]てみる"
+   ]
+  },
+  {
+   "id": "lc-007",
+   "level": 4,
+   "rule": "〜といて = 〜ておいて",
+   "sentence": "牛乳[ぎゅうにゅう]、買[か]っといて。",
+   "en": "Buy some milk for later, will you?",
+   "full": "買[か]っておいて",
+   "wrong": [
+    "買[か]っていて",
+    "買[か]ってしまって",
+    "買[か]ってあげて"
+   ]
+  },
+  {
+   "id": "lc-008",
+   "level": 4,
+   "rule": "〜てる = 〜ている",
+   "sentence": "その話[はなし]、もう知[し]ってるよ。",
+   "en": "I already know about that.",
+   "full": "知[し]っている",
+   "wrong": [
+    "知[し]っておく",
+    "知[し]ってしまう",
+    "知[し]っていく"
+   ]
+  },
+  {
+   "id": "lc-009",
+   "level": 4,
+   "rule": "〜てて = 〜ていて",
+   "sentence": "ここで待[ま]ってて。",
+   "en": "Wait here.",
+   "full": "待[ま]っていて",
+   "wrong": [
+    "待[ま]っておいて",
+    "待[ま]ってみて",
+    "待[ま]ってしまって"
+   ]
+  },
+  {
+   "id": "lc-010",
+   "level": 4,
+   "rule": "〜てんの = 〜ているの",
+   "sentence": "そこで何[なに]してんの？",
+   "en": "What are you doing there?",
+   "full": "何[なに]しているの",
+   "wrong": [
+    "何[なに]しておくの",
+    "何[なに]してしまうの",
+    "何[なに]してみるの"
+   ]
+  },
+  {
+   "id": "lc-011",
+   "level": 4,
+   "rule": "〜てない = 〜ていない",
+   "sentence": "朝[あさ]から何[なに]も食[た]べてない。",
+   "en": "I haven't eaten anything since morning.",
+   "full": "食[た]べていない",
+   "wrong": [
+    "食[た]べておかない",
+    "食[た]べてしまわない",
+    "食[た]べてはいけない"
+   ]
+  },
+  {
+   "id": "lc-012",
+   "level": 4,
+   "rule": "〜てく = 〜ていく",
+   "sentence": "かさを持[も]ってくね。",
+   "en": "I'll take an umbrella with me.",
+   "full": "持[も]っていく",
+   "wrong": [
+    "持[も]っている",
+    "持[も]っておく",
+    "持[も]ってくる"
+   ]
+  },
+  {
+   "id": "lc-013",
+   "level": 4,
+   "rule": "〜てって = 〜ていって",
+   "sentence": "駅[えき]まで連[つ]れてって。",
+   "en": "Take me to the station.",
+   "full": "連[つ]れていって",
+   "wrong": [
+    "連[つ]れていて",
+    "連[つ]れてきて",
+    "連[つ]れておいて"
+   ]
+  },
+  {
+   "id": "lc-014",
+   "level": 4,
+   "rule": "〜といた = 〜ておいた",
+   "sentence": "名前[なまえ]はここに書[か]いといたよ。",
+   "en": "I've written the name here for you.",
+   "full": "書[か]いておいた",
+   "wrong": [
+    "書[か]いていた",
+    "書[か]いてしまった",
+    "書[か]いてみた"
+   ]
+  },
+  {
+   "id": "lc-015",
+   "level": 4,
+   "rule": "〜ちゃ = 〜ては",
+   "sentence": "ここに入[はい]っちゃだめだよ。",
+   "en": "You mustn't come in here.",
+   "full": "入[はい]ってはだめ",
+   "wrong": [
+    "入[はい]らなくてはだめ",
+    "入[はい]ってもだめ",
+    "入[はい]らないとだめ"
+   ]
+  },
+  {
+   "id": "lc-016",
+   "level": 4,
+   "rule": "〜じゃ = 〜では",
+   "sentence": "この川[かわ]で泳[およ]いじゃいけない。",
+   "en": "You must not swim in this river.",
+   "full": "泳[およ]いではいけない",
+   "wrong": [
+    "泳[およ]がなくてはいけない",
+    "泳[およ]いでもいい",
+    "泳[およ]いでしまわない"
+   ]
+  },
+  {
+   "id": "lc-017",
+   "level": 5,
+   "rule": "〜じゃない = 〜ではない",
+   "sentence": "これは私[わたし]のかばんじゃない。",
+   "en": "This isn't my bag.",
+   "full": "かばんではない",
+   "wrong": [
+    "かばんだ",
+    "かばんでした",
+    "かばんでしょう"
+   ]
+  },
+  {
+   "id": "lc-018",
+   "level": 4,
+   "rule": "〜んだ = 〜のだ",
+   "sentence": "きのうは熱[ねつ]があったんだ。",
+   "en": "The thing is, I had a fever yesterday.",
+   "full": "あったのだ",
+   "wrong": [
+    "あったのに",
+    "あったので",
+    "あったもの"
+   ]
+  },
+  {
+   "id": "lc-019",
+   "level": 4,
+   "rule": "〜んで = 〜ので",
+   "sentence": "ちょっと急[いそ]いでるんで、また後[あと]で。",
+   "en": "I'm in a bit of a hurry, so see you later.",
+   "full": "急[いそ]いでいるので",
+   "wrong": [
+    "急[いそ]いでいるのに",
+    "急[いそ]いでいるのだ",
+    "急[いそ]いでいるけれど"
+   ]
+  },
+  {
+   "id": "lc-020",
+   "level": 4,
+   "rule": "わかんない = わからない",
+   "sentence": "この漢字[かんじ]の読[よ]み方[かた]、わかんない。",
+   "en": "I don't know how to read this kanji.",
+   "full": "わからない",
+   "wrong": [
+    "わかりたい",
+    "わかっていない",
+    "わかれない"
+   ]
+  },
+  {
+   "id": "lc-021",
+   "level": 3,
+   "rule": "〜らんない = 〜られない",
+   "sentence": "こんなにたくさん食[た]べらんないよ。",
+   "en": "I can't eat this much.",
+   "full": "食[た]べられない",
+   "wrong": [
+    "食[た]べたくない",
+    "食[た]べていない",
+    "食[た]べさせない"
+   ]
+  },
+  {
+   "id": "lc-022",
+   "level": 4,
+   "rule": "〜って = 〜と",
+   "sentence": "田中[たなか]さんは来[こ]ないって言[い]ってた。",
+   "en": "Tanaka said he isn't coming.",
+   "full": "来[こ]ないと言[い]っていた",
+   "wrong": [
+    "来[こ]ないで言[い]っていた",
+    "来[こ]ないのに言[い]っていた",
+    "来[こ]ないから言[い]っていた"
+   ]
+  },
+  {
+   "id": "lc-023",
+   "level": 4,
+   "rule": "〜っていう = 〜という",
+   "sentence": "「さくら」っていう店[みせ]、知[し]ってる？",
+   "en": "Do you know a shop called Sakura?",
+   "full": "という店[みせ]",
+   "wrong": [
+    "と思[おも]う店[みせ]",
+    "と聞[き]いた店[みせ]",
+    "とは違[ちが]う店[みせ]"
+   ]
+  },
+  {
+   "id": "lc-024",
+   "level": 4,
+   "rule": "〜って = 〜は",
+   "sentence": "山田[やまだ]さんって、どんな人[ひと]？",
+   "en": "What kind of person is Yamada?",
+   "full": "山田[やまだ]さんは",
+   "wrong": [
+    "山田[やまだ]さんも",
+    "山田[やまだ]さんと",
+    "山田[やまだ]さんに"
+   ]
+  },
+  {
+   "id": "lc-025",
+   "level": 4,
+   "rule": "やっぱ = やはり",
+   "sentence": "やっぱ、行[い]くのをやめるよ。",
+   "en": "On second thought, I won't go.",
+   "full": "やはり",
+   "wrong": [
+    "やっと",
+    "きっと",
+    "ずっと"
+   ]
+  },
+  {
+   "id": "lc-026",
+   "level": 4,
+   "rule": "あんまり = あまり",
+   "sentence": "この映画[えいが]はあんまりおもしろくなかった。",
+   "en": "This film wasn't very interesting.",
+   "full": "あまり",
+   "wrong": [
+    "あんなに",
+    "あまりにも",
+    "あとは"
+   ]
+  },
+  {
+   "id": "lc-027",
+   "level": 5,
+   "rule": "どっち = どちら",
+   "sentence": "コーヒーと紅茶[こうちゃ]、どっちがいい？",
+   "en": "Coffee or tea: which would you like?",
+   "full": "どちら",
+   "wrong": [
+    "どなた",
+    "どこ",
+    "どう"
+   ]
+  },
+  {
+   "id": "lc-028",
+   "level": 4,
+   "rule": "いろんな = いろいろな",
+   "sentence": "旅行[りょこう]でいろんな人[ひと]に会[あ]った。",
+   "en": "I met all kinds of people on the trip.",
+   "full": "いろいろな",
+   "wrong": [
+    "いろいろと",
+    "色[いろ]のある",
+    "いらない"
+   ]
+  },
+  {
+   "id": "lc-029",
+   "level": 3,
+   "rule": "〜とこ = 〜ところ",
+   "sentence": "今[いま]、出[で]かけるとこなんだ。",
+   "en": "I'm just about to go out.",
+   "full": "出[で]かけるところ",
+   "wrong": [
+    "出[で]かけること",
+    "出[で]かけるとき",
+    "出[で]かけるつもり"
+   ]
+  },
+  {
+   "id": "lc-030",
+   "level": 3,
+   "rule": "〜もん = 〜もの",
+   "sentence": "だって、知[し]らなかったんだもん。",
+   "en": "But I didn't know!",
+   "full": "知[し]らなかったのだもの",
+   "wrong": [
+    "知[し]らなかったものの",
+    "知[し]らなかったものか",
+    "知[し]らなかったものだ"
+   ]
+  },
+  {
+   "id": "lc-031",
+   "level": 3,
+   "rule": "〜たって = 〜ても",
+   "sentence": "今[いま]から走[はし]ったって、間[ま]に合[あ]わないよ。",
+   "en": "Even if you run now, you won't make it.",
+   "full": "走[はし]っても",
+   "wrong": [
+    "走[はし]ったら",
+    "走[はし]ったので",
+    "走[はし]ったと"
+   ]
+  },
+  {
+   "id": "lc-032",
+   "level": 3,
+   "rule": "〜きゃ = 〜けば",
+   "sentence": "先生[せんせい]に聞[き]きゃいいのに。",
+   "en": "You should just ask the teacher.",
+   "full": "聞[き]けば",
+   "wrong": [
+    "聞[き]かなければ",
+    "聞[き]いては",
+    "聞[き]いたら"
+   ]
+  },
+  {
+   "id": "lc-033",
+   "level": 3,
+   "rule": "〜けりゃ = 〜ければ",
+   "sentence": "よけりゃ、これ使[つか]って。",
+   "en": "Use this if you like.",
+   "full": "よければ",
+   "wrong": [
+    "よくても",
+    "よくなくて",
+    "よかったのに"
+   ]
+  },
+  {
+   "id": "lc-034",
+   "level": 4,
+   "rule": "〜ちゃって = 〜てしまって",
+   "sentence": "電車[でんしゃ]が遅[おく]れちゃって、すみません。",
+   "en": "Sorry, the train was late.",
+   "full": "遅[おく]れてしまって",
+   "wrong": [
+    "遅[おく]れていて",
+    "遅[おく]れておいて",
+    "遅[おく]れてはいけなくて"
+   ]
+  },
+  {
+   "id": "lc-035",
+   "level": 4,
+   "rule": "〜てる = 〜ている",
+   "sentence": "外[そと]は雨[あめ]が降[ふ]ってるよ。",
+   "en": "It's raining outside.",
+   "full": "降[ふ]っている",
+   "wrong": [
+    "降[ふ]ってくる",
+    "降[ふ]ってしまう",
+    "降[ふ]っておく"
+   ]
+  },
+  {
+   "id": "lc-036",
+   "level": 4,
+   "rule": "〜てた = 〜ていた",
+   "sentence": "ごめん、寝[ね]てた。",
+   "en": "Sorry, I was asleep.",
+   "full": "寝[ね]ていた",
+   "wrong": [
+    "寝[ね]てしまった",
+    "寝[ね]ておいた",
+    "寝[ね]てみた"
+   ]
+  },
+  {
+   "id": "lc-037",
+   "level": 3,
+   "rule": "〜とけば = 〜ておけば",
+   "sentence": "もっと早[はや]く言[い]っとけばよかった。",
+   "en": "I should have said so sooner.",
+   "full": "言[い]っておけば",
+   "wrong": [
+    "言[い]っていれば",
+    "言[い]ってしまえば",
+    "言[い]ってみれば"
+   ]
+  },
+  {
+   "id": "lc-038",
+   "level": 3,
+   "rule": "〜じゃん = 〜ではないか",
+   "sentence": "その服[ふく]、いいじゃん。",
+   "en": "Those clothes look good, don't they!",
+   "full": "いいではないか",
+   "wrong": [
+    "いいはずがない",
+    "よくないのではないか",
+    "いいわけではない"
+   ]
+  },
+  {
+   "id": "lc-039",
+   "level": 3,
+   "rule": "そりゃ = それは",
+   "sentence": "そりゃ大変[たいへん]だったね。",
+   "en": "That must have been hard.",
+   "full": "それは",
+   "wrong": [
+    "それで",
+    "それなら",
+    "それも"
+   ]
+  },
+  {
+   "id": "lc-040",
+   "level": 4,
+   "rule": "〜かも = 〜かもしれない",
+   "sentence": "あした、雪[ゆき]が降[ふ]るかも。",
+   "en": "It might snow tomorrow.",
+   "full": "降[ふ]るかもしれない",
+   "wrong": [
+    "降[ふ]るはずだ",
+    "降[ふ]るにちがいない",
+    "降[ふ]るそうだ"
+   ]
+  },
+  {
+   "id": "lc-041",
+   "level": 3,
+   "rule": "何て = 何と",
+   "sentence": "すみません、今[いま]何[なん]て言[い]いましたか。",
+   "en": "Sorry, what did you just say?",
+   "full": "何[なん]と",
+   "wrong": [
+    "何[なに]で",
+    "何[なに]を",
+    "何[なに]が"
+   ]
+  },
+  {
+   "id": "lc-042",
+   "level": 3,
+   "rule": "〜てく = 〜ていく",
+   "sentence": "これからも人口[じんこう]は減[へ]ってくだろう。",
+   "en": "The population will probably keep falling.",
+   "full": "減[へ]っていく",
+   "wrong": [
+    "減[へ]ってくる",
+    "減[へ]っている",
+    "減[へ]っておく"
+   ]
+  }
+ ]
+}
