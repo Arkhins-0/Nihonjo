@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +42,7 @@ import com.arkhins.nihonjo.core.course.LevelProgress
 import com.arkhins.nihonjo.core.course.ExtraBatch
 import com.arkhins.nihonjo.core.course.TodayCards
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
+import com.arkhins.nihonjo.core.listening.ListeningRecordings
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
@@ -93,8 +95,12 @@ fun CourseDashboardUI(
     onOpenListening: () -> Unit = {}
 ) {
     var confirmStop by remember { mutableStateOf(false) }
-    // Listening is spoken by the device's Japanese voice: where there is none, it isn't offered.
+    // Listening is spoken by the device's Japanese voice. Where there is none, it is offered
+    // only if there are recorded voices to download.
     val speechAvailability by koinInject<JapaneseSpeech>().availability.collectAsState()
+    val recordings = koinInject<ListeningRecordings>()
+    LaunchedEffect(recordings) { recordings.load() }
+    val recordedLevels by recordings.packs.collectAsState()
 
     if (confirmStop) {
         PullUpAlert(
@@ -378,14 +384,14 @@ fun CourseDashboardUI(
             detail = "A JLPT-style mock exam or your own test, with a score and pass or fail",
             onClick = onOpenExam
         )
-        if (speechAvailability != SpeechAvailability.Unavailable) {
+        if (speechAvailability != SpeechAvailability.Unavailable || recordedLevels.isNotEmpty()) {
             EditorialRow(
                 glyph = "聴",
                 title = "Listening",
-                detail = if (speechAvailability == SpeechAvailability.Ready) {
-                    "Hear words, sentences, numbers and passages, then answer"
-                } else {
-                    "Needs the Japanese voice: open to install it"
+                detail = when (speechAvailability) {
+                    SpeechAvailability.Ready -> "Hear words, sentences, numbers and passages, then answer"
+                    SpeechAvailability.NeedsInstall -> "Needs the Japanese voice: open to install it"
+                    SpeechAvailability.Unavailable -> "JLPT listening questions with recorded voices"
                 },
                 onClick = onOpenListening
             )

@@ -39,6 +39,8 @@ import com.arkhins.nihonjo.core.exam.ExamPool
 import com.arkhins.nihonjo.core.exam.ExamSection
 import com.arkhins.nihonjo.core.exam.MockShape
 import com.arkhins.nihonjo.core.exam.PassMark
+import com.arkhins.nihonjo.core.listening.ListeningRecordings
+import com.arkhins.nihonjo.core.listening.PackState
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import org.koin.compose.koinInject
@@ -114,9 +116,16 @@ fun ExamHomeScreen(
         }
     }
 
-    // The Listening part is spoken by the device's Japanese voice: without one it is left out.
+    // The Listening part is spoken by the device's Japanese voice, or played from the level's
+    // recorded voices. Where a level has neither, the part is left out.
     val voice by koinInject<JapaneseSpeech>().availability.collectAsState()
-    val listening = voice == SpeechAvailability.Ready
+    val recordings = koinInject<ListeningRecordings>()
+    LaunchedEffect(recordings) { recordings.load() }
+    val packs by recordings.packs.collectAsState()
+    val listeningAt: (JlptLevel) -> Boolean = { level ->
+        voice == SpeechAvailability.Ready || packs[level] is PackState.Installed
+    }
+    val listening = JlptLevel.entries.any(listeningAt)
 
     var mockLevel by remember { mutableStateOf<JlptLevel?>(null) }
     var showCustom by remember { mutableStateOf(false) }
@@ -126,8 +135,16 @@ fun ExamHomeScreen(
         mainNavigationState.navigate(MainDestination.ExamSession(config))
     }
 
-    mockLevel?.let { level -> MockSheet(level, listening, onDismiss = { mockLevel = null }, onStart = start) }
-    if (showCustom) CustomTestSheet(listening, onDismiss = { showCustom = false }, onStart = start)
+    mockLevel?.let { level ->
+        MockSheet(
+            level = level,
+            listening = listeningAt(level),
+            recordingsOffered = level in packs,
+            onDismiss = { mockLevel = null },
+            onStart = start
+        )
+    }
+    if (showCustom) CustomTestSheet(listeningAt, onDismiss = { showCustom = false }, onStart = start)
 
     EditorialPage(
         title = "Exam",
@@ -155,10 +172,12 @@ fun ExamHomeScreen(
                     "You get a score, a percentage and an estimated pass or fail."
         )
         JlptLevel.entries.forEach { level ->
+            val heard = listeningAt(level)
+            val levelParts = if (heard) "Vocabulary, grammar, reading and listening" else "Vocabulary, grammar and reading"
             EditorialRow(
                 glyph = level.label,
                 title = "${level.label} mock exam",
-                detail = "${parts.replaceFirstChar { it.uppercase() }} · ${ExamConfig.mock(level, listening).minutes} min",
+                detail = "$levelParts · ${ExamConfig.mock(level, heard).minutes} min",
                 onClick = { mockLevel = level }
             )
         }
@@ -195,7 +214,13 @@ private fun AttemptRow(attempt: ExamAttempt) {
 }
 
 @Composable
-private fun MockSheet(level: JlptLevel, listening: Boolean, onDismiss: () -> Unit, onStart: (ExamConfig) -> Unit) {
+private fun MockSheet(
+    level: JlptLevel,
+    listening: Boolean,
+    recordingsOffered: Boolean,
+    onDismiss: () -> Unit,
+    onStart: (ExamConfig) -> Unit
+) {
     val config = ExamConfig.mock(level, listening)
     PullUpSheet(onDismiss = onDismiss, title = "${level.label} mock exam") {
         val body = MaterialTheme.typography.bodyLarge
@@ -215,6 +240,9 @@ private fun MockSheet(level: JlptLevel, listening: Boolean, onDismiss: () -> Uni
             if (listening) {
                 "Listening comes last. Each recording starts by itself and plays once, as in the JLPT, " +
                         "so have the sound on."
+            } else if (recordingsOffered) {
+                "Listening is left out here: it needs a Japanese voice on the device, or this level's " +
+                        "recorded voices from the Listening page."
             } else {
                 "Listening is left out here: it needs a phone with the Japanese voice."
             },
@@ -235,11 +263,12 @@ private fun MockSheet(level: JlptLevel, listening: Boolean, onDismiss: () -> Uni
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun CustomTestSheet(listening: Boolean, onDismiss: () -> Unit, onStart: (ExamConfig) -> Unit) {
-    // Listening is a part to tick only where the device can speak.
-    val parts: List<ExamSection> = if (listening) ExamSection.entries else ExamSection.written
+private fun CustomTestSheet(listeningAt: (JlptLevel) -> Boolean, onDismiss: () -> Unit, onStart: (ExamConfig) -> Unit) {
     var level by remember { mutableStateOf(JlptLevel.N5) }
-    val sections = remember { mutableStateListOf(*parts.toTypedArray()) }
+    // Listening is a part to tick only where the level picked can be heard on this device.
+    val parts: List<ExamSection> = if (listeningAt(level)) ExamSection.entries else ExamSection.written
+    val sections = remember { mutableStateListOf(*ExamSection.entries.toTypedArray()) }
+    val chosen = parts.filter { it in sections }
     var count by remember { mutableStateOf(20) }
     var minutes by remember { mutableStateOf<Int?>(null) }
     var pool by remember { mutableStateOf(ExamPool.Syllabus) }
@@ -263,7 +292,7 @@ private fun CustomTestSheet(listening: Boolean, onDismiss: () -> Unit, onStart: 
                 FilterChip(
                     selected = on,
                     // At least one part stays on.
-                    onClick = { if (on) { if (sections.size > 1) sections.remove(section) } else sections.add(section) },
+                    onClick = { if (on) { if (chosen.size > 1) sections.remove(section) } else sections.add(section) },
                     label = { Text(section.label) }, colors = courseChipColors()
                 )
             }
@@ -299,7 +328,7 @@ private fun CustomTestSheet(listening: Boolean, onDismiss: () -> Unit, onStart: 
             }
         }
         Text(pool.detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (ExamSection.Listening in sections) {
+        if (ExamSection.Listening in chosen) {
             Text(
                 "Listening: each recording starts by itself and can be replayed once.",
                 style = MaterialTheme.typography.bodyMedium,
@@ -319,7 +348,7 @@ private fun CustomTestSheet(listening: Boolean, onDismiss: () -> Unit, onStart: 
                     ExamConfig(
                         mock = false,
                         levelNumber = level.number,
-                        sections = parts.filter { it in sections },
+                        sections = chosen,
                         questionCount = count,
                         minutes = minutes,
                         pool = pool

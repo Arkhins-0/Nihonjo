@@ -14,6 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -28,16 +29,20 @@ import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.exam.ExamPool
 import com.arkhins.nihonjo.core.listening.ListeningConfig
 import com.arkhins.nihonjo.core.listening.ListeningDrill
+import com.arkhins.nihonjo.core.listening.ListeningRecordings
 import com.arkhins.nihonjo.core.listening.ListeningSetup
 import com.arkhins.nihonjo.core.listening.ListeningSkill
+import com.arkhins.nihonjo.core.listening.PackState
 import com.arkhins.nihonjo.core.listening.skillCounts
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
+import com.arkhins.nihonjo.presentation.common.PullUpAlert
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialProgressBar
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.editorial.TileState
@@ -61,9 +66,15 @@ interface ListeningHomeScreenContract {
         /** The skills the level's items train, with how many items each has. */
         val skills: StateFlow<List<Pair<ListeningSkill, Int>>>
 
+        /** The levels that have recorded voices to download, and where each download stands. */
+        val packs: StateFlow<Map<JlptLevel, PackState>>
+
         fun load()
         fun change(setup: ListeningSetup)
         fun installVoice()
+        fun downloadPack(level: JlptLevel)
+        fun cancelPack(level: JlptLevel)
+        fun removePack(level: JlptLevel)
     }
 }
 
@@ -71,7 +82,8 @@ class ListeningHomeViewModel(
     private val viewModelScope: CoroutineScope,
     private val appPreferences: PreferencesContract.AppPreferences,
     private val speech: JapaneseSpeech,
-    private val content: CourseContentRepository
+    private val content: CourseContentRepository,
+    private val recordings: ListeningRecordings
 ) : ListeningHomeScreenContract.ViewModel {
 
     private val _setup = MutableStateFlow<ListeningSetup?>(null)
@@ -85,10 +97,13 @@ class ListeningHomeViewModel(
     private val _skills = MutableStateFlow<List<Pair<ListeningSkill, Int>>>(emptyList())
     override val skills: StateFlow<List<Pair<ListeningSkill, Int>>> = _skills
 
+    override val packs: StateFlow<Map<JlptLevel, PackState>> get() = recordings.packs
+
     override fun load() {
         // Coming back from the system's voice settings may have changed what the device can say.
         speech.refresh()
         if (_setup.value != null) return
+        viewModelScope.launch { recordings.load() }
         viewModelScope.launch {
             val setup = appPreferences.listeningSetup.get()
             _setup.value = setup
@@ -112,11 +127,18 @@ class ListeningHomeViewModel(
 
     override fun installVoice() = speech.installVoice()
 
+    override fun downloadPack(level: JlptLevel) = recordings.download(level)
+    override fun cancelPack(level: JlptLevel) = recordings.cancel(level)
+    override fun removePack(level: JlptLevel) = recordings.remove(level)
+
 }
 
 // endregion
 
-/** The Listening page: pick a level and a drill. Every drill is spoken by the device's Japanese voice. */
+/**
+ * The Listening page: pick a level and a drill. The drills are spoken by the device's Japanese
+ * voice; the JLPT questions also have recorded voices to download, which need no voice.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ListeningHomeScreen(
@@ -128,7 +150,9 @@ fun ListeningHomeScreen(
     val availability by viewModel.availability.collectAsState()
     val jlptTypes by viewModel.jlptTypes.collectAsState()
     val skills by viewModel.skills.collectAsState()
+    val packs by viewModel.packs.collectAsState()
     var showSkills by rememberSaveable { mutableStateOf(false) }
+    var removing by remember { mutableStateOf<JlptLevel?>(null) }
 
     val current = setup
     if (current == null) {
@@ -137,6 +161,21 @@ fun ListeningHomeScreen(
     }
     val level = JlptLevel.of(current.levelNumber)
     val ready = availability == SpeechAvailability.Ready
+    val pack = packs[level]
+    // With the level's recordings on the device, its JLPT questions play without a voice.
+    val jlptReady = ready || pack is PackState.Installed
+
+    removing?.let { target ->
+        PullUpAlert(
+            title = "Remove the ${target.label} recordings?",
+            message = "The questions stay, read by your device's voice where it has one. You can download the recordings again.",
+            confirmLabel = "Remove",
+            onConfirm = { viewModel.removePack(target); removing = null },
+            dismissLabel = "Keep them",
+            onDismiss = { removing = null },
+            destructive = true
+        )
+    }
 
     EditorialPage(
         title = "Listening",
@@ -166,7 +205,12 @@ fun ListeningHomeScreen(
             }
 
             SpeechAvailability.Unavailable -> EditorialNote(
-                "This device has no Japanese voice, so the drills can't be played here."
+                if (packs.isEmpty()) {
+                    "This device has no Japanese voice, so the drills can't be played here."
+                } else {
+                    "This device has no Japanese voice. The JLPT questions are played with recorded voices: " +
+                            "download them for the level you want."
+                }
             )
         }
 
@@ -232,26 +276,38 @@ fun ListeningHomeScreen(
         if (jlptTypes.isNotEmpty()) {
             EditorialSection("JLPT questions", "聴解")
             EditorialNote(
-                "Written like the real paper, with a reason for every choice after you answer. " +
-                        "Your device's voice plays every speaker: lower for men, higher for women."
+                "Written like the real paper, with a reason for every choice after you answer. " + when {
+                    pack is PackState.Installed -> "Recorded voices play the speakers."
+                    ready -> "Your device's voice plays every speaker: lower for men, higher for women."
+                    else -> "They need the recorded voices, or a Japanese voice on the device."
+                }
             )
+            pack?.let { state ->
+                PackRow(
+                    level = level,
+                    state = state,
+                    onDownload = { viewModel.downloadPack(level) },
+                    onCancel = { viewModel.cancelPack(level) },
+                    onRemove = { removing = level }
+                )
+            }
             ListeningDrill.entries.filter { it.jlpt }.forEach { drill ->
                 // A type the level's paper has, but with nothing written for it yet, is left out.
                 val written = drill.type == null || drill.type.key in jlptTypes
-                if (written || !drill.opensAt(level)) DrillRow(drill, level, ready, onOpen = { open(drill) })
+                if (written || !drill.opensAt(level)) DrillRow(drill, level, jlptReady, onOpen = { open(drill) })
             }
             if (skills.isNotEmpty()) {
                 EditorialRow(
                     glyph = "技",
                     title = "Train a skill",
                     detail = "One thing the paper tests at a time: ${skills.size} skills at ${level.label}",
-                    state = if (ready) TileState.Open else TileState.Locked,
-                    onClick = if (ready) {
+                    state = if (jlptReady) TileState.Open else TileState.Locked,
+                    onClick = if (jlptReady) {
                         { showSkills = !showSkills }
                     } else null,
                     trailing = { EditorialChip(if (showSkills) "Hide" else "Show") }
                 )
-                if (showSkills && ready) skills.forEach { (skill, count) ->
+                if (showSkills && jlptReady) skills.forEach { (skill, count) ->
                     EditorialRow(
                         glyph = skill.glyph,
                         title = skill.title,
@@ -264,18 +320,69 @@ fun ListeningHomeScreen(
             }
         }
 
-        EditorialSection("Words and sentences", "練習")
-        ListeningDrill.entries.filter { it.usesPool }.forEach { drill ->
-            DrillRow(drill, level, ready, onOpen = { open(drill) })
-        }
+        // These are made on the spot from the word lists, so only a voice can say them.
+        if (availability != SpeechAvailability.Unavailable) {
+            EditorialSection("Words and sentences", "練習")
+            ListeningDrill.entries.filter { it.usesPool }.forEach { drill ->
+                DrillRow(drill, level, ready, onOpen = { open(drill) })
+            }
 
-        EditorialSection("Sounds of spoken Japanese", "音")
-        EditorialNote("These don't depend on what you've studied: they train the ear for the level you picked.")
-        ListeningDrill.entries.filter { !it.usesPool && !it.jlpt }.forEach { drill ->
-            DrillRow(drill, level, ready, onOpen = { open(drill) })
+            EditorialSection("Sounds of spoken Japanese", "音")
+            EditorialNote("These don't depend on what you've studied: they train the ear for the level you picked.")
+            ListeningDrill.entries.filter { !it.usesPool && !it.jlpt }.forEach { drill ->
+                DrillRow(drill, level, ready, onOpen = { open(drill) })
+            }
         }
     }
 }
+
+/** The level's recorded voices: to download, on their way, or on the device. */
+@Composable
+private fun PackRow(
+    level: JlptLevel,
+    state: PackState,
+    onDownload: () -> Unit,
+    onCancel: () -> Unit,
+    onRemove: () -> Unit
+) {
+    when (state) {
+        is PackState.Offered -> EditorialRow(
+            glyph = "録",
+            title = if (state.failed) "The download didn't finish" else "Download recorded voices",
+            detail = if (state.failed) {
+                "Check the connection and tap to go on. What has arrived is kept."
+            } else {
+                "${level.label} · ${megabytes(state.bytes)}. A different voice for each speaker, kept on this device."
+            },
+            onClick = onDownload,
+            trailing = { EditorialChip(if (state.failed) "Retry" else "Get") }
+        )
+
+        is PackState.Downloading -> {
+            EditorialRow(
+                glyph = "録",
+                title = "Downloading… ${state.percent}%",
+                detail = "${megabytes(state.received)} of ${megabytes(state.bytes)}. Keep the app open.",
+                onClick = onCancel,
+                trailing = { EditorialChip("Stop") }
+            )
+            EditorialProgressBar(
+                fraction = state.percent / 100f,
+                modifier = Modifier.padding(horizontal = EditorialMargin).padding(bottom = 8.dp)
+            )
+        }
+
+        is PackState.Installed -> EditorialRow(
+            glyph = "録",
+            title = "Recorded voices",
+            detail = "${level.label} · ${megabytes(state.bytes)} on this device",
+            onClick = onRemove,
+            trailing = { EditorialChip("Remove") }
+        )
+    }
+}
+
+private fun megabytes(bytes: Long): String = "${((bytes + 500_000) / 1_000_000).coerceAtLeast(1)} MB"
 
 @Composable
 private fun DrillRow(drill: ListeningDrill, level: JlptLevel, ready: Boolean, onOpen: () -> Unit) {

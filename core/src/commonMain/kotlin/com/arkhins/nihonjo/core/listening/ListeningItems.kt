@@ -216,7 +216,8 @@ private fun said(markup: String): String = speakTextOfMarkup(markup).kana.replac
  * The item as questions to ask. Everything heard in the test is in the recording, in the test's
  * order: the situation, the conversation, the question, and the choices where they are spoken.
  * Nothing but written choices is shown before the answer. An item with two questions gives two
- * questions on one recording.
+ * questions on one recording. The recorded packs are made from the same lines in the same order
+ * (docs/listening/audio), so a change here has to be made there too.
  */
 fun ListeningItem.toQuestions(): List<ExamQuestion> {
     val type = ListeningType.of(type) ?: return emptyList()
@@ -251,7 +252,8 @@ fun ListeningItem.toQuestions(): List<ExamQuestion> {
         script = spoken.joinToString("\n") { (voice, japanese, _) -> speakerLabel(voice) + japanese },
         translation = spoken.joinToString("\n") { (voice, _, english) -> speakerLabelEn(voice) + english },
         voices = voices,
-        summary = situation.ifBlank { lines.first().text }
+        summary = situation.ifBlank { lines.first().text },
+        clip = id
     )
 
     return asks.mapIndexed { index, ask ->

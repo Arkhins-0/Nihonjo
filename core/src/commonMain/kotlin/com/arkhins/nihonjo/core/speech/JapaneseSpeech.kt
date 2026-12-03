@@ -10,6 +10,8 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import com.arkhins.nihonjo.core.app_data.data.FuriganaString
 import com.arkhins.nihonjo.core.course.parseFuriganaMarkup
+import com.arkhins.nihonjo.core.listening.ClipPlayer
+import com.arkhins.nihonjo.core.listening.ListeningRecordings
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
 import kotlin.coroutines.resume
 
@@ -32,7 +34,9 @@ data class SpeakText(
     val kana: String,
     val display: String,
     /** A conversation: the speaker of each line of [kana] (N, M, F, M2, F2), told apart by pitch. */
-    val voices: List<String> = emptyList()
+    val voices: List<String> = emptyList(),
+    /** The listening item this is the text of: its recording is played where the level's pack is on the device. */
+    val clip: String? = null
 ) {
     val isBlank: Boolean get() = kana.isBlank()
 
@@ -131,13 +135,19 @@ object NoSpeechEngine : SpeechEngine {
     override fun installVoice() = Unit
 }
 
-/** Says Japanese aloud with the device's voice, at the speed chosen in settings. */
+/**
+ * Says Japanese aloud, at the speed chosen in settings: with the device's voice, or by playing
+ * the recording of a listening item whose pack has been downloaded.
+ */
 class JapaneseSpeech(
     private val engine: SpeechEngine,
     private val appPreferences: PreferencesContract.AppPreferences,
-    private val scope: CoroutineScope
+    private val scope: CoroutineScope,
+    private val recordings: ListeningRecordings,
+    private val clips: ClipPlayer
 ) {
 
+    /** Whether the device has a Japanese voice. Recordings play without one. */
     val availability: StateFlow<SpeechAvailability> get() = engine.availability
 
     private val _speaking = MutableStateFlow<SpeakText?>(null)
@@ -160,14 +170,30 @@ class JapaneseSpeech(
         if (_speaking.value == text) stop() else speak(text)
     }
 
-    /** Says [text] and returns when it has ended or was cut off, or at once when there is no voice. */
+    /**
+     * Says [text] and returns when it has ended or was cut off, or at once when there is neither
+     * a recording of it nor a voice.
+     */
     suspend fun speakAndWait(text: SpeakText, rate: SpeechRate? = null) {
-        if (text.isBlank || availability.value != SpeechAvailability.Ready) return
+        if (text.isBlank) return
+        val recording = text.clip?.let { recordings.find(it) }
+        if (recording == null && availability.value != SpeechAvailability.Ready) return
         withContext(Dispatchers.Main) {
             val factor = (rate ?: appPreferences.speechRate.get()).factor
             val id = ++current
             _speaking.value = text
             try {
+                if (recording != null) {
+                    engine.stop()
+                    suspendCancellableCoroutine { continuation ->
+                        clips.play(recording, factor) {
+                            if (continuation.isActive) continuation.resume(Unit)
+                        }
+                        continuation.invokeOnCancellation { if (current == id) clips.stop() }
+                    }
+                    return@withContext
+                }
+                clips.stop()
                 for (utterance in text.utterances()) {
                     if (current != id) break
                     if (utterance.afterPause) {
@@ -196,6 +222,7 @@ class JapaneseSpeech(
         current++
         _speaking.value = null
         engine.stop()
+        clips.stop()
     }
 
     private companion object {

@@ -19,6 +19,8 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,6 +39,8 @@ import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import com.arkhins.nihonjo.Res
 import com.arkhins.nihonjo.arkhins_logo
+import com.arkhins.nihonjo.core.listening.ListeningRecordings
+import org.koin.compose.koinInject
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
@@ -164,7 +168,40 @@ private fun CreditsSheet(
                     )
                 }
             }
+            RecordedVoices()
         }
+    }
+}
+
+/** The credit each recorded voice asks for. Shown once the app lists recordings to download. */
+@Composable
+private fun RecordedVoices() {
+    val recordings = koinInject<ListeningRecordings>()
+    LaunchedEffect(recordings) { recordings.load() }
+    val voices by recordings.credits.collectAsState()
+    if (voices.isEmpty()) return
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Text(
+            text = "Recorded voices",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp)
+        )
+        voices.forEach { voice ->
+            Text(text = voice, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+        }
+        Text(
+            text = "The listening recordings are made with VOICEVOX. They are not under the app's licence: " +
+                    "each voice's own terms apply to them.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
+        )
     }
 }
 

@@ -91,7 +91,8 @@ data class ListeningSetup(
 )
 
 /** What the voice is given for a question: its lines in order, one utterance each. */
-fun ListeningAudio.toSpeakText() = SpeakText(kana = lines.joinToString("\n"), display = script, voices = voices)
+fun ListeningAudio.toSpeakText() =
+    SpeakText(kana = lines.joinToString("\n"), display = script, voices = voices, clip = clip)
 
 /**
  * What the answer review can say aloud for a question: its recording, the word it asks about,

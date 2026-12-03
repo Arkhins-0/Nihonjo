@@ -22,6 +22,7 @@ import com.arkhins.nihonjo.core.feedback.FeedbackManager
 import com.arkhins.nihonjo.core.feedback.FeedbackUserDataProvider
 import com.arkhins.nihonjo.core.japanese.CharacterClassifier
 import com.arkhins.nihonjo.core.japanese.DefaultCharacterClassifier
+import com.arkhins.nihonjo.core.listening.ListeningRecordings
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.srs.applySrsDefinitions
 import com.arkhins.nihonjo.core.sync.addSyncDefinitions
@@ -49,10 +50,20 @@ val coreModule = module {
     single<AnalyticsManager> { PrintAnalyticsManager() }
 
     single {
+        ListeningRecordings(
+            folder = get(),
+            engineFactory = get(),
+            scope = CoroutineScope(Dispatchers.Main)
+        )
+    }
+
+    single {
         JapaneseSpeech(
             engine = get(),
             appPreferences = get(),
-            scope = CoroutineScope(Dispatchers.Main)
+            scope = CoroutineScope(Dispatchers.Main),
+            recordings = get(),
+            clips = get()
         )
     }
 
