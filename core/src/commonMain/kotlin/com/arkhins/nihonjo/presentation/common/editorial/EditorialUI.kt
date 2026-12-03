@@ -73,6 +73,8 @@ fun EditorialHeader(
     eyebrow: String? = null,
     margin: Dp = EditorialMargin,
     topPadding: Dp = 40.dp,
+    /** A small pill after the eyebrow, such as the study streak. */
+    badge: String? = null,
     trailing: @Composable RowScope.() -> Unit = {}
 ) {
     Box(modifier.fillMaxWidth().clipToBounds()) {
@@ -111,12 +113,27 @@ fun EditorialHeader(
             modifier = Modifier.padding(start = margin, end = 12.dp, top = topPadding, bottom = 16.dp)
         ) {
             if (eyebrow != null) {
-                Text(
-                    text = eyebrow,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    letterSpacing = 0.6.sp
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = eyebrow,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        letterSpacing = 0.6.sp
+                    )
+                    if (badge != null) {
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            text = badge,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
+                        )
+                    }
+                }
                 Spacer(Modifier.height(4.dp))
             }
             Row(verticalAlignment = Alignment.CenterVertically) {

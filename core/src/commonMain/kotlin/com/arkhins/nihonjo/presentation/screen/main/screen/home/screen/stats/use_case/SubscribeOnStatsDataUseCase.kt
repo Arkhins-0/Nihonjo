@@ -26,6 +26,7 @@ import com.arkhins.nihonjo.core.srs.SrsCardRepository
 import com.arkhins.nihonjo.core.srs.VocabPracticeType
 import com.arkhins.nihonjo.core.time.TimeUtils
 import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryRepository
+import com.arkhins.nihonjo.core.user_data.database.currentStreak
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
 import com.arkhins.nihonjo.presentation.LifecycleState
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.DayStats
@@ -93,10 +94,8 @@ class DefaultSubscribeOnStatsDataUseCase(
 
     private suspend fun getStreak(today: LocalDate, resetTime: LocalTime): StreakStats {
         val streaks = reviewHistoryRepository.getStreaks(resetTime)
-        val yesterday = today.minus(1, DateTimeUnit.DAY)
         return StreakStats(
-            // Still alive if the last study day was today or yesterday.
-            current = streaks.filter { it.end == today || it.end == yesterday }.maxOfOrNull { it.length } ?: 0,
+            current = streaks.currentStreak(today),
             longest = streaks.maxOfOrNull { it.length } ?: 0
         )
     }

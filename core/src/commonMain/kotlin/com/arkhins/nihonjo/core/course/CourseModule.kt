@@ -46,7 +46,9 @@ fun Module.addCourseDefinitions() {
             grammarReviews = get(),
             readingProgress = get(),
             courseChanges = get(),
-            timeUtils = get()
+            timeUtils = get(),
+            reviewHistory = get(),
+            srsScheduler = get()
         )
     }
 

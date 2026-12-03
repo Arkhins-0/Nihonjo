@@ -1,8 +1,10 @@
 package com.arkhins.nihonjo.core.user_data.database
 
 import app.cash.sqldelight.db.SqlDriver
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
 import com.arkhins.nihonjo.core.file.PlatformFile
 import com.arkhins.nihonjo.core.srs.LetterPracticeType
 import com.arkhins.nihonjo.core.user_data.db.UserDataDatabase
@@ -90,4 +92,10 @@ class StreakData(
     val end: LocalDate,
     val length: Int
 )
+
+/** The streak still running on [today]: it is alive if the last study day was today or yesterday. */
+fun List<StreakData>.currentStreak(today: LocalDate): Int {
+    val yesterday = today.minus(1, DateTimeUnit.DAY)
+    return filter { it.end == today || it.end == yesterday }.maxOfOrNull { it.length } ?: 0
+}
 

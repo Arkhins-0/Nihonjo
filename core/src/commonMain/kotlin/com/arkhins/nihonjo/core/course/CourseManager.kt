@@ -17,12 +17,16 @@ import com.arkhins.nihonjo.core.srs.SrsDeckData
 import com.arkhins.nihonjo.core.srs.LetterPracticeType
 import com.arkhins.nihonjo.core.srs.LetterSrsManager
 import com.arkhins.nihonjo.core.srs.PracticeLimit
+import com.arkhins.nihonjo.core.srs.SrsScheduler
+import com.arkhins.nihonjo.core.srs.reviewsInFirstDays
 import com.arkhins.nihonjo.core.srs.VocabPracticeType
 import com.arkhins.nihonjo.core.srs.VocabSrsManager
 import com.arkhins.nihonjo.core.time.TimeUtils
 import com.arkhins.nihonjo.core.user_data.database.LetterPracticeRepository
+import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryRepository
 import com.arkhins.nihonjo.core.user_data.database.VocabCardData
 import com.arkhins.nihonjo.core.user_data.database.VocabPracticeRepository
+import com.arkhins.nihonjo.core.user_data.database.currentStreak
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
 import kotlin.math.max
 import kotlin.math.min
@@ -48,7 +52,9 @@ class CourseManager(
     private val grammarReviews: GrammarReviewManager,
     private val readingProgress: ReadingProgressManager,
     private val courseChanges: CourseChanges,
-    private val timeUtils: TimeUtils
+    private val timeUtils: TimeUtils,
+    private val reviewHistory: ReviewHistoryRepository,
+    private val srsScheduler: SrsScheduler
 ) {
 
     /** Anything the dashboard shows changed: settings, grammar, reading, kanji or vocab reviews. */
@@ -530,8 +536,10 @@ class CourseManager(
             val words = min(plan.vocabPerDay, progress.vocabTotal - progress.vocabLearned).coerceAtLeast(0)
             val grammar = min(plan.grammarPerDay, currentGrammarLeft - (plan.grammarPerDay * dayShare - grammarNewToday)
                 .coerceAtLeast(0)).coerceAtLeast(0)
-            val cards = kanji * (if (settings.writes) 2 else 1) + words
-            ExtraBatch(kanji = kanji, words = words, grammar = grammar, reviewsThisWeek = cards * 2)
+            // A kanji learned by writing also comes back on a flashcard.
+            val cards = kanji * (if (settings.writes) 2 else 1) + words + grammar
+            val reviewsPerCard = srsScheduler.reviewsInFirstDays(timeUtils.now())
+            ExtraBatch(kanji = kanji, words = words, grammar = grammar, reviewsThisWeek = cards * reviewsPerCard)
                 .takeIf { kanji + words + grammar > 0 || nextReading != null }
         }.takeUnless { holdNew }
 
@@ -558,7 +566,8 @@ class CourseManager(
             kana = kanaToday,
             kanaReview = kanaReview,
             kanaStage = kanaStage,
-            readingOpensAtPercent = readingOpensAt.takeIf { readingHeld && !kanaStage }
+            readingOpensAtPercent = readingOpensAt.takeIf { readingHeld && !kanaStage },
+            streak = reviewHistory.getStreaks(resetTime).currentStreak(today)
         )
     }
 

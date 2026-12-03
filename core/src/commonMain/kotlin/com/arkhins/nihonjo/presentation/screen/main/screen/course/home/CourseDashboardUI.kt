@@ -219,7 +219,11 @@ fun CourseDashboardUI(
 
     // The page in blocks, so a phone stacks them and a desktop window sets them in two columns.
     val header: @Composable () -> Unit = {
-        EditorialHeader(title = "Study", glyph = "学", eyebrow = today.courseFormat())
+        EditorialHeader(
+            title = "Study", glyph = "学", eyebrow = today.courseFormat(),
+            // A streak worth showing: two days or more in a row.
+            badge = dashboard.streak.takeIf { it >= 2 }?.let { "連 $it days" }
+        )
     }
 
     // Level and countdown, set like a magazine standfirst.

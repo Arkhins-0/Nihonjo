@@ -187,7 +187,7 @@ data class ExtraBatch(
     val kanji: Int,
     val words: Int,
     val grammar: Int,
-    /** New cards come back about twice in their first week. */
+    /** Reviews these cards bring in their first week, from the review schedule itself. */
     val reviewsThisWeek: Int
 )
 
@@ -296,7 +296,9 @@ data class CourseDashboard(
     /** Kana are still being learned: kanji, words, grammar and reading wait until every kana is started. */
     val kanaStage: Boolean = false,
     /** Reading is held back until this much (percent) of the current level is learned; null when it is open. */
-    val readingOpensAtPercent: Int? = null
+    val readingOpensAtPercent: Int? = null,
+    /** Days in a row with reviews, counting today or up to yesterday. */
+    val streak: Int = 0
 )
 
 /** Course decks that hold back new cards until the levels before them are done. Reviews stay open. */
