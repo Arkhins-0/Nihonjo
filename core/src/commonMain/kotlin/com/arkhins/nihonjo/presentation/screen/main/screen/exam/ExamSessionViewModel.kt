@@ -16,6 +16,7 @@ import com.arkhins.nihonjo.core.exam.ExamConfig
 import com.arkhins.nihonjo.core.exam.ExamHistoryManager
 import com.arkhins.nihonjo.core.exam.ExamMistakes
 import com.arkhins.nihonjo.core.exam.ExamPool
+import com.arkhins.nihonjo.core.exam.ExamQuestion
 import com.arkhins.nihonjo.core.exam.ExamSection
 import com.arkhins.nihonjo.core.exam.ExamSource
 import com.arkhins.nihonjo.core.exam.InProgressExam
@@ -23,12 +24,23 @@ import com.arkhins.nihonjo.core.exam.MistakesSent
 import com.arkhins.nihonjo.core.exam.PassMark
 import com.arkhins.nihonjo.core.exam.SavedAnswers
 import com.arkhins.nihonjo.core.exam.SectionScore
+import com.arkhins.nihonjo.core.listening.toSpeakText
+import com.arkhins.nihonjo.core.speech.JapaneseSpeech
+import com.arkhins.nihonjo.core.speech.SpeakText
 
 interface ExamSessionScreenContract {
 
     interface ViewModel {
         val state: StateFlow<ScreenState>
+
+        /** What is being said right now, so a listening question can show that it is playing. */
+        val speaking: StateFlow<SpeakText?>
+
         fun start(config: ExamConfig)
+
+        /** Plays the current listening question, if its recording has a play left. */
+        fun play()
+        fun stopPlaying()
         fun answer(questionId: String, response: List<Int>?)
         fun toggleFlag(questionId: String)
         fun goTo(index: Int)
@@ -72,9 +84,14 @@ interface ExamSessionScreenContract {
             val startedAt: Long,
             /** Shown once before the first question when the test came out smaller than asked. */
             val notice: String?,
-            val resumed: Boolean
+            val resumed: Boolean,
+            /** How often each recording has been played, by [Exam.audioKey]. */
+            val played: Map<String, Int> = emptyMap()
         ) : ScreenState {
             val answeredCount: Int get() = exam.questions.count { answers[it.id]?.isNotEmpty() == true }
+
+            fun playsLeft(question: ExamQuestion): Int =
+                (exam.config.maxPlays - (played[exam.audioKey(question)] ?: 0)).coerceAtLeast(0)
         }
 
         /**
@@ -118,14 +135,18 @@ class ExamSessionViewModel(
     private val viewModelScope: CoroutineScope,
     private val builder: ExamBuilder,
     private val history: ExamHistoryManager,
-    private val mistakes: ExamMistakes
+    private val mistakes: ExamMistakes,
+    private val speech: JapaneseSpeech
 ) : ExamSessionScreenContract.ViewModel {
 
     private val _state = MutableStateFlow<ExamSessionScreenContract.ScreenState>(ExamSessionScreenContract.ScreenState.Loading)
     override val state: StateFlow<ExamSessionScreenContract.ScreenState> = _state
 
+    override val speaking: StateFlow<SpeakText?> get() = speech.speaking
+
     private var timer: Job? = null
     private var saving: Job? = null
+    private var autoPlay: Job? = null
 
     private fun now(): Long = Clock.System.now().toEpochMilliseconds()
 
@@ -181,6 +202,7 @@ class ExamSessionViewModel(
             // The questions are written once; each tap after that only writes the small answers record.
             history.startInProgress(exam, startedAt)
             config.minutes?.let { startTimer(it * 60, startedAt) }
+            playWhenShown()
         }
     }
 
@@ -195,7 +217,8 @@ class ExamSessionViewModel(
             secondsLeft = left,
             startedAt = saved.startedAt,
             notice = null,
-            resumed = true
+            resumed = true,
+            played = saved.played
         )
         when {
             total == null -> _state.value = taking
@@ -205,13 +228,52 @@ class ExamSessionViewModel(
                 startTimer(total, saved.startedAt)
             }
         }
+        playWhenShown()
     }
+
+    // region Listening
+
+    /**
+     * A listening question starts by itself the first time it is shown, as the recording does in
+     * the real test. It waits a moment first, so passing through on the way to another question
+     * doesn't use the play up.
+     */
+    private fun playWhenShown() {
+        stopPlaying()
+        val taking = _state.value as? ExamSessionScreenContract.ScreenState.Taking ?: return
+        if (taking.notice != null) return
+        val question = taking.exam.questions[taking.current]
+        if (question.audio == null || taking.played[taking.exam.audioKey(question)] != null) return
+        autoPlay = viewModelScope.launch {
+            delay(AutoPlayDelay)
+            play()
+        }
+    }
+
+    override fun play() {
+        val taking = _state.value as? ExamSessionScreenContract.ScreenState.Taking ?: return
+        val question = taking.exam.questions[taking.current]
+        val audio = question.audio ?: return
+        val key = taking.exam.audioKey(question) ?: return
+        if (taking.playsLeft(question) == 0) return
+        // Counted when it starts: stopping part-way doesn't give the play back.
+        updateTaking { it.copy(played = it.played + (key to (it.played[key] ?: 0) + 1)) }
+        speech.speak(audio.toSpeakText())
+    }
+
+    override fun stopPlaying() {
+        autoPlay?.cancel()
+        speech.stop()
+    }
+
+    // endregion
 
     /** The test whose time ran out, kept until the learner sees the result or throws it away. */
     private var timedOut: ExamSessionScreenContract.ScreenState.Taking? = null
 
     private fun timeUp(taking: ExamSessionScreenContract.ScreenState.Taking, whileAway: Boolean) {
         timer?.cancel()
+        stopPlaying()
         timedOut = taking.copy(secondsLeft = 0)
         _state.value = ExamSessionScreenContract.ScreenState.TimeUp(
             title = taking.exam.config.title,
@@ -232,13 +294,15 @@ class ExamSessionViewModel(
         val taking = _state.value as? ExamSessionScreenContract.ScreenState.Taking ?: return onSaved()
         timer?.cancel()
         saving?.cancel()
+        stopPlaying()
         viewModelScope.launch {
             history.saveAnswers(
                 SavedAnswers(
                     startedAt = taking.startedAt,
                     answers = taking.answers,
                     flagged = taking.flagged,
-                    current = taking.current
+                    current = taking.current,
+                    played = taking.played
                 )
             )
             onSaved()
@@ -304,7 +368,8 @@ class ExamSessionViewModel(
                     startedAt = taking.startedAt,
                     answers = taking.answers,
                     flagged = taking.flagged,
-                    current = taking.current
+                    current = taking.current,
+                    played = taking.played
                 )
             )
         }
@@ -329,12 +394,14 @@ class ExamSessionViewModel(
         it.copy(flagged = if (questionId in it.flagged) it.flagged - questionId else it.flagged + questionId)
     }
 
-    override fun goTo(index: Int) = updateTaking {
-        it.copy(current = index.coerceIn(0, it.exam.questions.lastIndex))
+    override fun goTo(index: Int) {
+        updateTaking { it.copy(current = index.coerceIn(0, it.exam.questions.lastIndex)) }
+        playWhenShown()
     }
 
     override fun dismissNotice() {
         _state.update { if (it is ExamSessionScreenContract.ScreenState.Taking) it.copy(notice = null) else it }
+        playWhenShown()
     }
 
     override fun finish() = finishInternal(timedOut = false)
@@ -342,6 +409,7 @@ class ExamSessionViewModel(
     override fun abandon() {
         timer?.cancel()
         saving?.cancel()
+        stopPlaying()
         viewModelScope.launch { history.clearInProgress() }
     }
 
@@ -349,6 +417,7 @@ class ExamSessionViewModel(
         val taking = _state.value as? ExamSessionScreenContract.ScreenState.Taking ?: return
         timer?.cancel()
         saving?.cancel()
+        stopPlaying()
         val exam = taking.exam
         val sections = ExamSection.entries.mapNotNull { section ->
             val questions = exam.questions.filter { it.section == section }
@@ -404,6 +473,10 @@ class ExamSessionViewModel(
                 } else it
             }
         }
+    }
+
+    private companion object {
+        const val AutoPlayDelay = 1200L
     }
 
 }

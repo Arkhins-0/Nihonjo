@@ -8,6 +8,7 @@ import com.arkhins.nihonjo.core.course.GrammarPoint
 import com.arkhins.nihonjo.core.course.GrammarQuizItem
 import com.arkhins.nihonjo.core.course.ReadingPassage
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
+import com.arkhins.nihonjo.core.listening.ListeningBuilder
 
 /**
  * Builds a test from data the app already has: the JLPT word and kanji lists, the course's
@@ -15,7 +16,8 @@ import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
  * the same level and look alike (same length, a shared kana or kanji) so they aren't giveaways.
  */
 class ExamBuilder(
-    private val pools: ExamPools
+    private val pools: ExamPools,
+    private val listening: ListeningBuilder
 ) {
 
     suspend fun build(config: ExamConfig): Exam = withContext(Dispatchers.IO) {
@@ -26,8 +28,9 @@ class ExamBuilder(
             mapOf(
                 ExamSection.Vocabulary to MockShape.vocabulary,
                 ExamSection.Grammar to MockShape.grammar,
-                ExamSection.Reading to MockShape.readingPassages
-            )
+                ExamSection.Reading to MockShape.readingPassages,
+                ExamSection.Listening to MockShape.listening
+            ).filterKeys { it in config.sections }
         } else {
             val sections = config.sections.ifEmpty { ExamSection.written }
             val base = config.questionCount / sections.size
@@ -43,7 +46,9 @@ class ExamBuilder(
                 ExamSection.Grammar -> grammar(pool.grammar, count, config.mock)
                 // A mock exam counts passages; a custom test counts questions.
                 ExamSection.Reading -> reading(pool.passages, count, byPassages = config.mock)
-                ExamSection.Listening -> emptyList()
+                ExamSection.Listening -> listening.examPart(
+                    pool, count, config.mock, read = questions.mapNotNull { it.passage?.id }.toSet()
+                )
             }
         }
 
@@ -103,7 +108,10 @@ class ExamBuilder(
             alike = { it.length == right.length && it.first() == right.first() },
             close = { kotlin.math.abs(it.length - right.length) <= 1 }
         ) ?: return null
-        return choice(ExamSection.Vocabulary, QuestionKind.WordReading, word.kanji!!, right, wrong, ExamSource.Word(word.id))
+        return choice(
+            ExamSection.Vocabulary, QuestionKind.WordReading, word.kanji!!, right, wrong, ExamSource.Word(word.id),
+            reading = word.kana
+        )
     }
 
     private fun wordWriting(word: ImportDeckWord, all: List<ImportDeckWord>): ExamQuestion? {
@@ -114,7 +122,10 @@ class ExamBuilder(
             alike = { it.length == right.length && it.any { c -> c in right } },
             close = { it.length == right.length }
         ) ?: return null
-        return choice(ExamSection.Vocabulary, QuestionKind.WordWriting, word.kana, right, wrong, ExamSource.Word(word.id))
+        return choice(
+            ExamSection.Vocabulary, QuestionKind.WordWriting, word.kana, right, wrong, ExamSource.Word(word.id),
+            reading = word.kana
+        )
     }
 
     private fun wordMeaning(word: ImportDeckWord, all: List<ImportDeckWord>): ExamQuestion? {
@@ -128,7 +139,8 @@ class ExamBuilder(
         return choice(
             ExamSection.Vocabulary, QuestionKind.WordMeaning, word.kanji ?: word.kana, right, wrong,
             ExamSource.Word(word.id), choicesAreJapanese = false,
-            explanation = word.kanji?.let { "${it}（${word.kana}）" }
+            explanation = word.kanji?.let { "${it}（${word.kana}）" },
+            reading = word.kana
         )
     }
 
@@ -144,7 +156,8 @@ class ExamBuilder(
         return choice(
             ExamSection.Vocabulary, QuestionKind.MeaningToWord, meaning, right, wrong,
             ExamSource.Word(word.id), promptIsJapanese = false,
-            explanation = word.kanji?.let { "${it}（${word.kana}）" }
+            explanation = word.kanji?.let { "${it}（${word.kana}）" },
+            reading = word.kana
         )
     }
 
@@ -248,13 +261,14 @@ class ExamBuilder(
         source: ExamSource,
         promptIsJapanese: Boolean = true,
         choicesAreJapanese: Boolean = true,
-        explanation: String? = null
+        explanation: String? = null,
+        reading: String? = null
     ): ExamQuestion {
         val choices = (wrong + right).shuffled()
         return ExamQuestion(
             id = "", section = section, kind = kind, prompt = prompt, promptIsJapanese = promptIsJapanese,
             choices = choices, choicesAreJapanese = choicesAreJapanese, answer = choices.indexOf(right),
-            explanation = explanation, source = source
+            explanation = explanation, source = source, reading = reading
         )
     }
 

@@ -5,7 +5,10 @@ import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.exam.ExamPool
 import com.arkhins.nihonjo.core.exam.ExamQuestion
 import com.arkhins.nihonjo.core.exam.ListeningAudio
+import com.arkhins.nihonjo.core.exam.QuestionKind
 import com.arkhins.nihonjo.core.speech.SpeakText
+import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
+import com.arkhins.nihonjo.core.speech.speakTextOfWord
 
 /**
  * The listening drills. The first five are built from the word lists and the course; the last
@@ -54,6 +57,18 @@ data class ListeningSetup(
 
 /** What the voice is given for a question: its lines in order, one utterance each. */
 fun ListeningAudio.toSpeakText() = SpeakText(kana = lines.joinToString("\n"), display = script)
+
+/**
+ * What the answer review can say aloud for a question: its recording, the word it asks about,
+ * or the finished sentence. Null when there is nothing to say or no reading to say it with.
+ */
+fun ExamQuestion.spoken(): SpeakText? = when {
+    audio != null -> audio.toSpeakText()
+    reading != null -> speakTextOfWord(kana = reading)
+    kind == QuestionKind.GrammarOrder -> speakTextOfMarkup(prefix.orEmpty() + parts.joinToString("") + suffix.orEmpty())
+    kind == QuestionKind.GrammarCloze -> speakTextOfMarkup(prompt.replace(Regex("＿+"), choices.getOrNull(answer).orEmpty()))
+    else -> null
+}?.takeIf { !it.isBlank }
 
 /** An answer to a listening question: a choice picked, or kana typed for a dictation. */
 data class ListeningResponse(

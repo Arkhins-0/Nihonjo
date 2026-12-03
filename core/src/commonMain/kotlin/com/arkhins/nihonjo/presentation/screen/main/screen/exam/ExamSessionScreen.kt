@@ -54,6 +54,13 @@ import com.arkhins.nihonjo.core.exam.ExamQuestion
 import com.arkhins.nihonjo.core.exam.PassMark
 import com.arkhins.nihonjo.presentation.common.InvertedButton
 import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
+import com.arkhins.nihonjo.presentation.common.PlayButton
+import com.arkhins.nihonjo.presentation.common.PlayPill
+import com.arkhins.nihonjo.core.listening.spoken
+import com.arkhins.nihonjo.core.listening.toSpeakText
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.PlayArrow
 import com.arkhins.nihonjo.presentation.common.PullUpAlert
 import com.arkhins.nihonjo.presentation.common.PullUpSheet
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
@@ -157,8 +164,14 @@ private fun TakingUI(
     var showNavigator by remember { mutableStateOf(false) }
     var showFurigana by remember { mutableStateOf(false) }
 
-    // Back asks first: leaving loses the answers.
-    MultiplatformBackHandler { confirmLeave = true }
+    val speaking by viewModel.speaking.collectAsState()
+    val isPlaying = question.audio?.toSpeakText().let { it != null && it == speaking }
+    // Leaving the test any way ends what is being said.
+    DisposableEffect(Unit) { onDispose { viewModel.stopPlaying() } }
+
+    // Back asks first: leaving loses the answers. The recording stops while it asks.
+    val askToLeave = { viewModel.stopPlaying(); confirmLeave = true }
+    MultiplatformBackHandler { askToLeave() }
 
     if (confirmLeave) {
         PullUpSheet(onDismiss = { confirmLeave = false }, title = "Leave the test?") {
@@ -228,7 +241,7 @@ private fun TakingUI(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            IconButton(onClick = { confirmLeave = true }) { Icon(Icons.Rounded.Close, "Leave the test") }
+            IconButton(onClick = askToLeave) { Icon(Icons.Rounded.Close, "Leave the test") }
             Spacer(Modifier.weight(1f))
             FuriganaToggle(showFurigana) { showFurigana = !showFurigana }
             state.secondsLeft?.let { TimerPill(it) }
@@ -271,7 +284,15 @@ private fun TakingUI(
                     question = question,
                     response = state.answers[question.id],
                     showFurigana = showFurigana,
-                    onRespond = { viewModel.answer(question.id, it) }
+                    onRespond = { viewModel.answer(question.id, it) },
+                    player = {
+                        ListeningPlayer(
+                            isPlaying = isPlaying,
+                            playsLeft = state.playsLeft(question),
+                            once = state.exam.config.mock,
+                            onPlay = viewModel::play
+                        )
+                    }
                 )
             }
         }
@@ -451,7 +472,9 @@ private fun QuestionBody(
     question: ExamQuestion,
     response: List<Int>?,
     showFurigana: Boolean,
-    onRespond: (List<Int>?) -> Unit
+    onRespond: (List<Int>?) -> Unit,
+    /** Shown in place of the text for a question that is heard. */
+    player: @Composable () -> Unit
 ) {
     question.passage?.let { passage ->
         CourseCard {
@@ -472,6 +495,8 @@ private fun QuestionBody(
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 
+    if (question.audio != null) player()
+
     // Short prompts (a word or a kanji) are shown large; sentences at reading size.
     val prompt = question.prompt
     when {
@@ -482,7 +507,7 @@ private fun QuestionBody(
             fontWeight = FontWeight.Bold
         )
 
-        stripFuriganaMarkup(prompt).length <= 8 && question.passage == null -> Box(
+        stripFuriganaMarkup(prompt).length <= 8 && question.passage == null && question.audio == null -> Box(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainerLow)
                 .padding(vertical = 28.dp),
@@ -533,6 +558,62 @@ private fun QuestionBody(
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * A listening question's recording. It starts by itself and can be played only as often as the
+ * test allows: once in a mock exam, with one replay in a custom test. What is said is shown in
+ * the answer review, never here.
+ */
+@Composable
+private fun ListeningPlayer(isPlaying: Boolean, playsLeft: Int, once: Boolean, onPlay: () -> Unit) {
+    val canPlay = !isPlaying && playsLeft > 0
+    Row(
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = 20.dp, vertical = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Box(
+            modifier = Modifier.size(64.dp).clip(CircleShape)
+                .background(
+                    if (canPlay || isPlaying) MaterialTheme.colorScheme.primary
+                    else MaterialTheme.colorScheme.surfaceContainerHighest
+                )
+                .then(if (canPlay) Modifier.clickable(onClick = onPlay) else Modifier),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = if (isPlaying) Icons.AutoMirrored.Rounded.VolumeUp else Icons.Rounded.PlayArrow,
+                contentDescription = if (canPlay) "Play" else null,
+                tint = if (canPlay || isPlaying) MaterialTheme.colorScheme.onPrimary
+                else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(36.dp)
+            )
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = when {
+                    isPlaying -> "Listening…"
+                    playsLeft == 0 -> "Played"
+                    else -> "Play"
+                },
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = when {
+                    once -> "Each recording plays once, as in the JLPT"
+                    playsLeft == 0 -> "No replays left"
+                    playsLeft == 1 -> "One replay left"
+                    else -> "You can replay it once"
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
@@ -808,6 +889,25 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
             )
         }
 
+        // What was heard, shown only now, and a way to hear the word or sentence again.
+        val spoken = remember(question) { question.spoken() }
+        val audio = question.audio
+        if (audio != null) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        stripFuriganaMarkup(audio.script),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontFamily = MaterialTheme.japaneseFontFamily
+                    )
+                    audio.translation?.takeIf { it.isNotBlank() }?.let {
+                        Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                spoken?.let { PlayButton(it) }
+            }
+        }
+
         if (question.isOrdering) {
             val sentence = { order: List<Int> ->
                 stripFuriganaMarkup(question.prefix.orEmpty()) +
@@ -822,13 +922,18 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
                 )
             }
             ReviewLine(label = "Right order", text = sentence(question.parts.indices.toList()), color = success)
+            if (spoken != null) PlayPill(spoken, "Listen")
         } else {
             if (question.prompt.isNotBlank()) {
-                Text(
-                    stripFuriganaMarkup(question.prompt),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontFamily = if (question.promptIsJapanese) MaterialTheme.japaneseFontFamily else null
-                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        stripFuriganaMarkup(question.prompt),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontFamily = if (question.promptIsJapanese) MaterialTheme.japaneseFontFamily else null,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (spoken != null && audio == null) PlayButton(spoken)
+                }
             }
             // Every choice: the right one green, a wrong pick red, the rest faded.
             val picked = response?.firstOrNull()

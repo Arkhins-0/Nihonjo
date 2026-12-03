@@ -15,7 +15,10 @@ import kotlinx.coroutines.flow.StateFlow
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
-/** The phone's text-to-speech voice, set to Japanese. */
+/**
+ * The phone's text-to-speech voice, set to Japanese. The phone's chosen engine is asked first;
+ * when it has no Japanese, the other engines on the phone are tried, Google's first.
+ */
 class AndroidSpeechEngine(context: Context) : SpeechEngine {
 
     private val context = context.applicationContext
@@ -26,6 +29,9 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
 
     private var tts: TextToSpeech? = null
     private var connecting = false
+
+    // The engine whose Japanese voice is there to download, for the install screen.
+    private var installEngine: String? = null
     private val pending = ConcurrentHashMap<String, () -> Unit>()
     private var utterances = 0
 
@@ -50,24 +56,62 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
     }
 
     private fun connect() {
+        installEngine = null
+        connect(engineName = null, tried = emptySet(), best = SpeechAvailability.Unavailable)
+    }
+
+    /**
+     * Connects to [engineName], or to the phone's chosen engine when null. If it can't speak Japanese,
+     * goes on to the engines not yet [tried]; [best] is the most that the tried ones could offer.
+     */
+    private fun connect(engineName: String?, tried: Set<String>, best: SpeechAvailability) {
         connecting = true
         finishAll()
         tts?.shutdown()
         tts = null
         var engine: TextToSpeech? = null
-        engine = TextToSpeech(context) { status ->
+        engine = TextToSpeech(context, { status ->
             mainThread.post {
-                connecting = false
-                if (status == TextToSpeech.SUCCESS) engine?.let(::checkLanguage)
-                else _availability.value = SpeechAvailability.Unavailable
+                val connected = engine
+                // A newer connection has taken this one's place.
+                if (connected == null || tts !== connected) return@post
+                val found = if (status == TextToSpeech.SUCCESS) languageOf(connected) else SpeechAvailability.Unavailable
+                if (found == SpeechAvailability.Ready) {
+                    connecting = false
+                    _availability.value = found
+                    return@post
+                }
+                val name = engineName ?: runCatching { connected.defaultEngine }.getOrNull()
+                val seen = tried + listOfNotNull(name)
+                var offer = best
+                if (found == SpeechAvailability.NeedsInstall && best != SpeechAvailability.NeedsInstall) {
+                    installEngine = name
+                    offer = found
+                }
+                val next = runCatching { connected.engines }.getOrNull().orEmpty()
+                    .map { it.name }
+                    .filter { it !in seen }
+                    .sortedByDescending { it == GoogleEngine }
+                    .firstOrNull()
+                if (next != null) {
+                    connect(next, seen, offer)
+                } else {
+                    connecting = false
+                    _availability.value = offer
+                }
             }
-        }
+        }, engineName)
         engine.setOnUtteranceProgressListener(listener)
         tts = engine
     }
 
     private fun checkLanguage(engine: TextToSpeech) {
-        _availability.value = when (runCatching { engine.isLanguageAvailable(Locale.JAPAN) }.getOrNull()) {
+        _availability.value = languageOf(engine)
+    }
+
+    /** Whether [engine] can speak Japanese; when it can, it is set to its best Japanese voice. */
+    private fun languageOf(engine: TextToSpeech): SpeechAvailability =
+        when (runCatching { engine.isLanguageAvailable(Locale.JAPAN) }.getOrNull()) {
             TextToSpeech.LANG_AVAILABLE,
             TextToSpeech.LANG_COUNTRY_AVAILABLE,
             TextToSpeech.LANG_COUNTRY_VAR_AVAILABLE -> {
@@ -79,7 +123,6 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
             TextToSpeech.LANG_MISSING_DATA -> SpeechAvailability.NeedsInstall
             else -> SpeechAvailability.Unavailable
         }
-    }
 
     /** A voice already on the phone works without a connection and starts sooner. */
     private fun preferOfflineVoice(engine: TextToSpeech) {
@@ -121,6 +164,7 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
 
     override fun installVoice() {
         val install = Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            .apply { installEngine?.let(::setPackage) }
         val settings = Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         try {
             context.startActivity(install)
@@ -134,5 +178,9 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
     }
 
     private fun finishAll() = pending.keys.toList().forEach(::finish)
+
+    private companion object {
+        const val GoogleEngine = "com.google.android.tts"
+    }
 
 }

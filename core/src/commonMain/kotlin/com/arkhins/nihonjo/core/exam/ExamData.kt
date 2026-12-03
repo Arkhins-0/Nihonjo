@@ -41,13 +41,17 @@ data class ExamConfig(
     val title: String
         get() = if (mock) "${level.label} mock exam" else "${level.label} custom test"
 
+    /** How often a recording may be played: once in a mock exam, as in the JLPT; once more in a custom test. */
+    val maxPlays: Int get() = if (mock) 1 else 2
+
     companion object {
-        fun mock(level: JlptLevel) = ExamConfig(
+        /** [listening] adds the Listening part, which only a device with a Japanese voice can play. */
+        fun mock(level: JlptLevel, listening: Boolean = false) = ExamConfig(
             mock = true,
             levelNumber = level.number,
-            sections = ExamSection.written,
-            questionCount = MockShape.total,
-            minutes = MockShape.minutes(level),
+            sections = if (listening) ExamSection.entries else ExamSection.written,
+            questionCount = MockShape.total + if (listening) MockShape.listening else 0,
+            minutes = MockShape.minutes(level) + if (listening) MockShape.listeningMinutes else 0,
             pool = ExamPool.Syllabus
         )
     }
@@ -59,6 +63,10 @@ object MockShape {
     const val grammar = 12
     const val readingPassages = 3
     const val total = vocabulary + grammar + 6
+
+    /** Listening questions, where the device can speak, and the time they add to the test. */
+    const val listening = 8
+    const val listeningMinutes = 5
 
     fun minutes(level: JlptLevel): Int = when (level) {
         JlptLevel.N5 -> 25
@@ -123,7 +131,8 @@ sealed interface ExamSource {
  * One question. Choice questions have [choices] and [answer]; ordering questions have
  * [parts] (in the right order) with an optional [prefix] and [suffix] around them.
  * Japanese text may hold furigana markup. A listening question has [audio]; a dictation
- * has the kana to type in [typed] instead of choices.
+ * has the kana to type in [typed] instead of choices. A question about a word keeps its
+ * [reading], so the answer review can say it.
  */
 @Serializable
 data class ExamQuestion(
@@ -142,7 +151,8 @@ data class ExamQuestion(
     val explanation: String? = null,
     val source: ExamSource = ExamSource.None,
     val audio: ListeningAudio? = null,
-    val typed: String? = null
+    val typed: String? = null,
+    val reading: String? = null
 ) {
     val isOrdering: Boolean get() = kind == QuestionKind.GrammarOrder
 
@@ -159,7 +169,13 @@ data class ExamQuestion(
 data class Exam(
     val config: ExamConfig,
     val questions: List<ExamQuestion>
-)
+) {
+    /** What the plays of [question]'s recording are counted under: questions on one recording share them. */
+    fun audioKey(question: ExamQuestion): String? {
+        val audio = question.audio ?: return null
+        return questions.firstOrNull { it.audio == audio }?.id
+    }
+}
 
 /**
  * A test being taken, saved after every answer so it survives Android closing the app.
@@ -173,13 +189,17 @@ data class SavedExam(
     val startedAt: Long
 )
 
-/** The answers, flags and position of a test in progress; [startedAt] ties them to their [SavedExam]. */
+/**
+ * The answers, flags and position of a test in progress; [startedAt] ties them to their [SavedExam].
+ * [played] counts how often each recording has been played, so leaving and coming back can't give a fresh play.
+ */
 @Serializable
 data class SavedAnswers(
     val startedAt: Long,
     val answers: Map<String, List<Int>>,
     val flagged: Set<String>,
-    val current: Int
+    val current: Int,
+    val played: Map<String, Int> = emptyMap()
 )
 
 data class InProgressExam(
@@ -187,7 +207,8 @@ data class InProgressExam(
     val answers: Map<String, List<Int>>,
     val flagged: Set<String>,
     val current: Int,
-    val startedAt: Long
+    val startedAt: Long,
+    val played: Map<String, Int> = emptyMap()
 ) {
     val answeredCount: Int get() = exam.questions.count { answers[it.id]?.isNotEmpty() == true }
 }

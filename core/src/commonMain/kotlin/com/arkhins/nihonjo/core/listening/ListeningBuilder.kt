@@ -56,6 +56,23 @@ class ListeningBuilder(
     private suspend fun pool(config: ListeningConfig): StudyPool =
         pools.load(config.level, config.pool, withKanji = false)
 
+    /**
+     * The Exam's Listening part, spoken by the device's voice: words, then sentences, then one
+     * passage with its questions. A mock exam asks only for the word itself, as its other parts
+     * already ask for meanings. A passage the test already shows in its Reading part ([read]) is
+     * never the one read aloud.
+     */
+    fun examPart(pool: StudyPool, count: Int, mock: Boolean, read: Set<String> = emptySet()): List<ExamQuestion> {
+        val passage = pool.passages.filter { it.kind in SpokenKinds && it.id !in read }.shuffled(random).firstOrNull()
+            ?.let(::passageQuestions).orEmpty().take(count / 4)
+        val rest = count - passage.size
+        var asked = 0
+        val heardWords = words(pool, (rest + 1) / 2) { word ->
+            if (mock || asked++ % 2 == 0) whichWord(word, pool.allWords) else wordMeaning(word, pool.allWords)
+        }
+        return heardWords + sentences(pool, rest - heardWords.size) + passage
+    }
+
     // region Words
 
     private fun words(pool: StudyPool, count: Int, make: (ImportDeckWord) -> ExamQuestion?): List<ExamQuestion> =

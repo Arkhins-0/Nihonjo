@@ -40,7 +40,8 @@ class ExamHistoryManager(
             answers = answers?.answers.orEmpty(),
             flagged = answers?.flagged.orEmpty(),
             current = answers?.current ?: 0,
-            startedAt = saved.startedAt
+            startedAt = saved.startedAt,
+            played = answers?.played.orEmpty()
         )
     }
 

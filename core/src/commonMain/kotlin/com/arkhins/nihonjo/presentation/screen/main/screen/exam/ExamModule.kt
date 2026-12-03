@@ -20,7 +20,7 @@ val examModule = module {
         )
     }
 
-    factory { ExamBuilder(pools = get()) }
+    factory { ExamBuilder(pools = get(), listening = get()) }
 
     single { ExamHistoryManager(appPreferences = get()) }
 
@@ -45,7 +45,8 @@ val examModule = module {
             viewModelScope = it.component1(),
             builder = get(),
             history = get(),
-            mistakes = get()
+            mistakes = get(),
+            speech = get()
         )
     }
 
