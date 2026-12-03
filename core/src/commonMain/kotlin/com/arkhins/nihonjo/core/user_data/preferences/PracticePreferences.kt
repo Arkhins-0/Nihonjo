@@ -60,6 +60,12 @@ class PracticePreferences(
         initialValue = { PreferencesLetterPracticeWritingInputMode.Stroke }
     )
 
+    override val writingHintMode: SuspendedProperty<PreferencesWritingHintMode> = createProperty(
+        type = enumSuspendedPropertyType<PreferencesWritingHintMode>(),
+        key = "writing_hint_mode",
+        initialValue = { PreferencesWritingHintMode.OnlyNew }
+    )
+
     override val writingRomajiInsteadOfKanaWords: SuspendedProperty<Boolean> = createProperty(
         type = BooleanSuspendedPropertyType,
         key = "writing_kana_words_romaji",

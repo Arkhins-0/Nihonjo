@@ -10,6 +10,7 @@ import com.arkhins.nihonjo.core.course.CourseSettings
 import com.arkhins.nihonjo.core.listening.ListeningSeen
 import com.arkhins.nihonjo.core.listening.ListeningSetup
 import com.arkhins.nihonjo.core.speech.SpeechRate
+import com.arkhins.nihonjo.core.srs.KnownItems
 import com.arkhins.nihonjo.core.suspended_property.BooleanSuspendedPropertyType
 import com.arkhins.nihonjo.core.suspended_property.EnumSuspendedPropertyType.Companion.enumSuspendedPropertyType
 import com.arkhins.nihonjo.core.suspended_property.InstantSuspendedPropertyType
@@ -300,6 +301,13 @@ class AppPreferences(
         key = "listening_seen",
         affectSync = false,
         initialValue = { ListeningSeen() }
+    )
+
+    override val knownItems: SuspendedProperty<KnownItems> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "known_items",
+        affectSync = true,
+        initialValue = { KnownItems() }
     )
 
 }

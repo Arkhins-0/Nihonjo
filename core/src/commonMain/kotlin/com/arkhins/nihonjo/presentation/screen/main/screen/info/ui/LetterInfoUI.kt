@@ -35,6 +35,7 @@ fun LetterInfoUI(
     letterData: LetterInfoData,
     listState: LazyListState,
     listSpacerState: ExtraListSpacerState,
+    memory: @Composable () -> Unit,
     onFuriganaClick: (String) -> Unit,
     onWordClick: (JapaneseWord) -> Unit
 ) {
@@ -73,6 +74,7 @@ fun LetterInfoUI(
                     data = letterData,
                 )
             }
+            item { memory() }
         }
 
 
@@ -84,6 +86,7 @@ fun LetterInfoUI(
                         data = letterData
                     )
                 }
+                item { memory() }
                 val radicalsData = letterData.radicalsSectionData
                 infoScreenExpandableSection(
                     headerText = "Radicals",

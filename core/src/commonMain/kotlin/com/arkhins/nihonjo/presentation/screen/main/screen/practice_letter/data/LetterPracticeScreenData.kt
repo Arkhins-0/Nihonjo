@@ -11,6 +11,7 @@ import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
 import com.arkhins.nihonjo.core.japanese.CharacterClassification
 import com.arkhins.nihonjo.core.japanese.KanaReading
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesLetterPracticeWritingInputMode
+import com.arkhins.nihonjo.core.user_data.preferences.PreferencesWritingHintMode
 import com.arkhins.nihonjo.presentation.common.Paginateable
 import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
 import com.arkhins.nihonjo.presentation.common.resources.string.StringResolveScope
@@ -115,17 +116,24 @@ sealed interface LetterPracticeReviewState {
 
 enum class WritingPracticeHintMode(
     override val titleResolver: StringResolveScope<String>,
+    val repoType: PreferencesWritingHintMode
 ) : DisplayableEnum {
     OnlyNew(
-        titleResolver = { letterPractice.hintStrokeNewOnlyMode }
+        titleResolver = { letterPractice.hintStrokeNewOnlyMode },
+        repoType = PreferencesWritingHintMode.OnlyNew
     ),
     All(
-        titleResolver = { letterPractice.hintStrokeAllMode }
+        titleResolver = { letterPractice.hintStrokeAllMode },
+        repoType = PreferencesWritingHintMode.All
     ),
     None(
-        titleResolver = { letterPractice.hintStrokeNoneMode }
+        titleResolver = { letterPractice.hintStrokeNoneMode },
+        repoType = PreferencesWritingHintMode.None
     )
 }
+
+fun PreferencesWritingHintMode.toScreenType(): WritingPracticeHintMode =
+    WritingPracticeHintMode.entries.first { it.repoType == this }
 
 enum class WritingPracticeInputMode(
     override val titleResolver: StringResolveScope<String>,

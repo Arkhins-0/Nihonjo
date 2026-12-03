@@ -23,6 +23,7 @@ class DefaultUpdateLetterPracticeConfigurationUseCase(
                 leftHandMode.set(configuration.leftHandedMode.value)
                 writingRomajiInsteadOfKanaWords.set(configuration.useRomajiForKanaWords.value)
                 writingInputMethod.set(configuration.inputMode.value.repoType)
+                writingHintMode.set(configuration.hintMode.value.repoType)
                 altStrokeEvaluator.set(configuration.altStrokeEvaluatorEnabled.value)
             }
 

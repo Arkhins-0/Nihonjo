@@ -77,6 +77,7 @@ fun VocabInfoUI(
     vocabData: VocabInfoData,
     listState: LazyListState,
     listSpacerState: ExtraListSpacerState,
+    memory: @Composable () -> Unit,
     onLetterClick: (String) -> Unit
 ) {
 
@@ -101,6 +102,7 @@ fun VocabInfoUI(
             ) {
 
                 item { VocabReadingSection(vocabData.word) }
+                item { memory() }
 
                 expandableSenseSection(
                     senseList = vocabData.senseList,
@@ -138,6 +140,7 @@ fun VocabInfoUI(
                         .fillMaxHeight()
                 ) {
                     item { VocabReadingSection(vocabData.word) }
+                item { memory() }
 
                     expandableSenseSection(
                         senseList = vocabData.senseList,

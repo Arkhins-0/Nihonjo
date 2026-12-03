@@ -41,9 +41,7 @@ import com.arkhins.nihonjo.core.logger.Logger
 data class RecordingPacksFile(
     /** Where the pack files are downloaded from: each [RecordingPack.file] is added to it. */
     val base: String = "",
-    val packs: List<RecordingPack> = emptyList(),
-    /** The credit line each voice asks for. */
-    val credits: List<String> = emptyList()
+    val packs: List<RecordingPack> = emptyList()
 )
 
 /** One level's pack. The app takes only the file with this size and [sha256]. */
@@ -169,11 +167,6 @@ class ListeningRecordings(
     /** The levels that have a pack, and where each stands. A level without one isn't in the map. */
     val packs: StateFlow<Map<JlptLevel, PackState>> = _packs
 
-    private val _credits = MutableStateFlow<List<String>>(emptyList())
-
-    /** The voices' credit lines; empty while no pack is published. */
-    val credits: StateFlow<List<String>> = _credits
-
     fun installed(level: JlptLevel): Boolean = _packs.value[level] is PackState.Installed
 
     /** Reads the list of packs and finds those already on this device. Does it once. */
@@ -181,7 +174,6 @@ class ListeningRecordings(
         if (manifest != null) return@withLock
         val file = listed()
         manifest = file
-        _credits.value = file.credits
         _packs.value = withContext(Dispatchers.IO) {
             file.packs.mapNotNull { pack ->
                 val level = levelOf(pack) ?: return@mapNotNull null

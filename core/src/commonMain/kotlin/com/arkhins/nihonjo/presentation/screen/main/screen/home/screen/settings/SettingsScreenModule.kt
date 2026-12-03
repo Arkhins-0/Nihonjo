@@ -7,6 +7,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.SystemFontSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.ThemeSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.VoiceSettingItem
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.WritingHintSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.DailyResetTimeSettingItem
 
 val defaultSettingItemsQualifier = qualifier("default_setting_items")
@@ -28,7 +29,8 @@ val settingsScreenModule = module {
             SystemFontSettingItem(themeManager = get()),
             DefaultHomeTabSettingItem(appPreferences = get()),
             DailyResetTimeSettingItem(appPreferences = get()),
-            VoiceSettingItem(speech = get(), appPreferences = get())
+            VoiceSettingItem(speech = get(), appPreferences = get()),
+            WritingHintSettingItem(practicePreferences = get())
         )
     }
 

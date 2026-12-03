@@ -87,6 +87,8 @@ import com.arkhins.nihonjo.presentation.common.theme.neutralButtonColors
 import com.arkhins.nihonjo.presentation.common.trackOverlay
 import com.arkhins.nihonjo.presentation.common.ui.ClickableFuriganaText
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.InfoScreenContract.ScreenState
+import com.arkhins.nihonjo.core.srs.MemoryState
+import com.arkhins.nihonjo.presentation.screen.main.screen.info.ui.InfoMemorySection
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.ui.LetterInfoUI
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.ui.VocabInfoUI
 
@@ -95,10 +97,16 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.info.ui.VocabInfoUI
 @Composable
 fun InfoScreenUI(
     state: State<ScreenState>,
+    memory: State<MemoryState?>,
+    onSetKnown: (Boolean) -> Unit,
     onUpButtonClick: () -> Unit,
     onLetterClick: (String) -> Unit,
     onWordClick: (JapaneseWord) -> Unit
 ) {
+
+    val memorySection: @Composable () -> Unit = {
+        memory.value?.let { InfoMemorySection(memory = it, onSetKnown = onSetKnown) }
+    }
 
     ScreenLayout(
         state = state,
@@ -118,6 +126,7 @@ fun InfoScreenUI(
                 letterData = data,
                 listState = listState,
                 listSpacerState = listSpacerState,
+                memory = memorySection,
                 onFuriganaClick = onLetterClick,
                 onWordClick = onWordClick
             )
@@ -127,6 +136,7 @@ fun InfoScreenUI(
                 vocabData = data,
                 listState = listState,
                 listSpacerState = listSpacerState,
+                memory = memorySection,
                 onLetterClick = onLetterClick
             )
         },
