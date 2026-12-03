@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main
 
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.ui.TutorialDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Snackbar
@@ -65,6 +66,10 @@ fun MainScreen(
     if (viewModel.showVersionChangeDialog.value) {
         VersionChangeDialog { viewModel.showVersionChangeDialog.value = false }
         return
+    }
+
+    if (viewModel.showTutorial.value) {
+        TutorialDialog { viewModel.showTutorial.value = false }
     }
 
     HandleSnackbarNotificationsLaunchedEffect(

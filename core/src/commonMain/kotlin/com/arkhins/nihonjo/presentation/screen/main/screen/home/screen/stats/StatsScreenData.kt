@@ -12,7 +12,21 @@ data class StatsData(
     val todayStats: DayStats,
     val monthStats: RefreshableStats<YearMonth, TimePeriodStats>,
     val yearStats: RefreshableStats<Int, TimePeriodStats>,
-    val totalStats: TotalStats
+    val totalStats: TotalStats,
+    val streak: StreakStats = StreakStats(0, 0),
+    /** Reviews due on each of the next seven study days, today first (overdue counts as today). */
+    val forecast: List<ForecastDay> = emptyList()
+)
+
+/** Study days in a row: the run that includes today or yesterday, and the longest ever. */
+data class StreakStats(
+    val current: Int,
+    val longest: Int
+)
+
+data class ForecastDay(
+    val date: LocalDate,
+    val due: Int
 )
 
 data class DayStats(

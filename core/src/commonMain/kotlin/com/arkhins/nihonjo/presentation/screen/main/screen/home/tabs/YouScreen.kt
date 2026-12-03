@@ -95,7 +95,7 @@ fun YouScreen(
                     Spacer(Modifier.width(8.dp))
                     AppIconMark(
                         size = 96.dp,
-                        onClick = { say("Long press to check for updates. Updates are required to keep using Nihonjo.") },
+                        onClick = { say("Long press to check for updates.") },
                         onLongClick = { checkForUpdates() }
                     )
                 }
@@ -115,7 +115,7 @@ fun YouScreen(
             screenState.items.forEach { it.content(mainNavigationState) }
             SettingsTextButton(
                 title = "Daily limits",
-                subtitle = "New cards and reviews per day. The course sets these to its pace."
+                subtitle = "New cards and reviews per day for your own decks. The course keeps its own pace."
             ) { mainNavigationState.navigate(MainDestination.DailyLimit) }
         },
         footerContent = {

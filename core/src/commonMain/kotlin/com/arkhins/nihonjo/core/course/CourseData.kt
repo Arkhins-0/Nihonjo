@@ -19,6 +19,10 @@ enum class JlptLevel(val number: Int) {
 
         /** Every level a learner sitting [target] needs, easiest first. */
         fun upTo(target: JlptLevel): List<JlptLevel> = entries.filter { it.number >= target.number }
+
+        /** The levels of a course that begins at [start] and ends at [target], easiest first. */
+        fun between(start: JlptLevel, target: JlptLevel): List<JlptLevel> =
+            entries.filter { it.number in target.number..start.number }
     }
 }
 
@@ -107,8 +111,60 @@ data class CourseSettings(
     val examDate: String,
     val kanjiWriting: Boolean,
     val letterDeckIds: Map<Int, Long>,
-    val vocabDeckIds: Map<Int, Long>
-)
+    val vocabDeckIds: Map<Int, Long>,
+    /** Days kept free before the exam for review; null in courses saved before this was a choice. */
+    val reviewDays: Int? = null,
+    /** The learner couldn't read kana yet, so the course starts with a kana stage. */
+    val kanaFirst: Boolean = false,
+    /** The hiragana and katakana decks of the kana stage, in that order. */
+    val kanaDeckIds: List<Long> = emptyList(),
+    /**
+     * The level the course begins at, for a learner who has already done the easier ones
+     * (N2 only: start 2, target 2). Null means the first level, N5.
+     */
+    val startLevel: Int? = null,
+    /**
+     * Set when the learner studies without an exam date, at a pace of their own
+     * (a [CoursePace] id). [examDate] is then not used.
+     */
+    val ownPace: String? = null,
+    /**
+     * New kanji and kana are learned by writing them (strokes shown first), and flashcards
+     * review them. Null in courses saved before this was a choice: those follow the platform
+     * ([LearnByWritingDefault], on for phones, off on desktop). Off: flashcards only, each new
+     * one taught on a lesson card.
+     */
+    val learnByWriting: Boolean? = null
+) {
+    val reviewDaysOrDefault: Int get() = reviewDays ?: DefaultReviewDays
+
+    val writes: Boolean get() = learnByWriting ?: LearnByWritingDefault
+
+    /** The chosen own pace, or null when the course is paced to an exam date. */
+    val pace: CoursePace? get() = CoursePace.entries.firstOrNull { it.id == ownPace }
+
+    val start: JlptLevel get() = startLevel?.let { JlptLevel.of(it) } ?: JlptLevel.N5
+
+    /** The levels this course teaches, easiest first. */
+    val levels: List<JlptLevel> get() = JlptLevel.between(start, JlptLevel.of(targetLevel))
+
+    /** Levels skipped as already known: their kanji count as met. */
+    val skippedLevels: List<JlptLevel> get() = JlptLevel.entries.filter { it.number > start.number }
+}
+
+/** A daily amount of new material for a learner with no exam date. */
+enum class CoursePace(val id: String, val label: String, val kanji: Int, val words: Int, val grammar: Int, val time: String) {
+    Light("light", "Light", 3, 10, 2, "about 15 minutes a day"),
+    Steady("steady", "Steady", 5, 20, 3, "about 30 minutes a day"),
+    Fast("fast", "Fast", 10, 40, 5, "an hour or more a day")
+}
+
+/** Review time before the exam when none was chosen, and the choices offered at setup. */
+const val DefaultReviewDays = 30
+val ReviewDaysChoices = listOf(0, 14, 30, 60)
+
+/** New kana a day in the kana stage: both syllabaries in a bit over a week. */
+const val KanaPerDay = 20
 
 @Serializable
 data class CourseProgress(
@@ -169,7 +225,13 @@ data class CoursePlan(
     /** Every level is started; only reviews remain. */
     val allStarted: Boolean,
     /** Exam day has come (or passed): no new material until a new exam date is set. */
-    val examReached: Boolean = false
+    val examReached: Boolean = false,
+    /** The date new material is planned to be finished by; the days after it are for review. */
+    val finishDate: LocalDate? = null,
+    /** The finish date has passed with material left, so new material now runs up to the exam. */
+    val behindSchedule: Boolean = false,
+    /** No exam date: the learner set the pace, and [daysLeft] is the days left to finish at it. */
+    val ownPace: Boolean = false
 ) {
     /** Days kept free before the exam for review. */
     val reviewDays: Int get() = daysLeft - studyDaysLeft
@@ -209,7 +271,9 @@ data class CourseDashboard(
     val plan: CoursePlan,
     /** The level new material comes from; the ones after it are locked until it is done. */
     val currentLevel: JlptLevel,
+    /** Kanji flashcards. When the course writes, these are reviews only; new kanji come in [kanjiWriting]. */
     val kanjiRecognition: TodayCards<String>,
+    /** Kanji writing: new kanji and writing reviews. Null when the course doesn't write. */
     val kanjiWriting: TodayCards<String>?,
     val vocab: TodayCards<Long>,
     val grammarNewLeft: Int,
@@ -224,7 +288,15 @@ data class CourseDashboard(
     /** Extra days' worth studied today with "Study more". */
     val extraBatchesToday: Int = 0,
     /** What another "Study more" would add; null when the course has no new material left. */
-    val nextExtraBatch: ExtraBatch? = null
+    val nextExtraBatch: ExtraBatch? = null,
+    /** Today's kana, when the course teaches kana; null otherwise. Written when the course writes. */
+    val kana: TodayCards<String>? = null,
+    /** Kana flashcard reviews, when the course writes and teaches kana. */
+    val kanaReview: TodayCards<String>? = null,
+    /** Kana are still being learned: kanji, words, grammar and reading wait until every kana is started. */
+    val kanaStage: Boolean = false,
+    /** Reading is held back until this much (percent) of the current level is learned; null when it is open. */
+    val readingOpensAtPercent: Int? = null
 )
 
 /** Course decks that hold back new cards until the levels before them are done. Reviews stay open. */

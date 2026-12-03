@@ -6,6 +6,7 @@
         <item name="android:windowSplashScreenBackground">@color/splash_background</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/anim_splash</item>
         <item name="android:windowSplashScreenAnimationDuration">1200</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/splash_branding</item>
     </style>
 
 </resources>

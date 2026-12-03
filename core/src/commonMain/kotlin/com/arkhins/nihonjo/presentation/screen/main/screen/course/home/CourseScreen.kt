@@ -21,8 +21,12 @@ fun CourseScreen(
     CourseScreenUI(
         state = viewModel.state.collectAsState(),
         onTargetSelected = { viewModel.selectTarget(it) },
+        onStartLevelSelected = { viewModel.selectStartLevel(it) },
         onExamDateSelected = { viewModel.selectExamDate(it) },
+        onOwnPaceSelected = { viewModel.selectOwnPace(it) },
         onKanjiWritingChanged = { viewModel.setKanjiWriting(it) },
+        onReviewDaysSelected = { viewModel.setReviewDays(it) },
+        onKnowsKanaSelected = { viewModel.setKnowsKana(it) },
         onSaveSetup = { viewModel.saveSetup() },
         onEditSetup = { viewModel.editSetup() },
         onCancelEdit = { viewModel.cancelEdit() },
@@ -37,7 +41,8 @@ fun CourseScreen(
         onStudyVocab = { cards ->
             val configuration = VocabPracticeScreenConfiguration(
                 cards = cards.all.map { (id, deck) -> VocabPracticeScreenConfiguration.Card(id, deck) },
-                practiceType = ScreenVocabPracticeType.Flashcard
+                practiceType = ScreenVocabPracticeType.Flashcard,
+                startAtOnce = true
             )
             mainNavigationState.navigate(MainDestination.VocabPractice(configuration))
         },
@@ -56,6 +61,7 @@ private fun letterPractice(
 ): MainDestination = MainDestination.LetterPractice(
     LetterPracticeScreenConfiguration(
         practiceType = type,
-        cards = cards.all.map { (letter, deck) -> LetterPracticeScreenConfiguration.Card(letter, deck) }
+        cards = cards.all.map { (letter, deck) -> LetterPracticeScreenConfiguration.Card(letter, deck) },
+        startAtOnce = true
     )
 )

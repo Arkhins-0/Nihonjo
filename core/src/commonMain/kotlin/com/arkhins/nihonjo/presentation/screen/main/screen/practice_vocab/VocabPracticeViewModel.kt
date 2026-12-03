@@ -69,6 +69,7 @@ class VocabPracticeViewModel(
                     )
                 )
             )
+            if (configuration.startAtOnce) configure()
         }
     }
 
@@ -102,6 +103,16 @@ class VocabPracticeViewModel(
     override fun revealFlashcard() {
         val currentState = _reviewState.value.state as MutableVocabReviewState.Flashcard
         currentState.showAnswer.value = true
+    }
+
+    override fun completeLesson() {
+        viewModelScope.launch { practiceQueue.completeLesson() }
+    }
+
+    /** Back to the question, to test yourself again; nothing is graded until a grade is picked. */
+    override fun hideFlashcard() {
+        val currentState = _reviewState.value.state as? MutableVocabReviewState.Flashcard ?: return
+        currentState.showAnswer.value = false
     }
 
     override fun submitReadingPickerAnswer(answer: String) {

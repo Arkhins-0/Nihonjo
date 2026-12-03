@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.exam
 
+import kotlinx.datetime.Clock
+import kotlinx.coroutines.delay
+import com.arkhins.nihonjo.core.exam.InProgressExam
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -55,6 +58,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.courseF
 interface ExamHomeScreenContract {
     interface ViewModel {
         val history: StateFlow<List<ExamAttempt>?>
+        val inProgress: StateFlow<InProgressExam?>
         fun load()
     }
 }
@@ -67,15 +71,23 @@ class ExamHomeViewModel(
     private val _history = MutableStateFlow<List<ExamAttempt>?>(null)
     override val history: StateFlow<List<ExamAttempt>?> = _history
 
+    private val _inProgress = MutableStateFlow<InProgressExam?>(null)
+    override val inProgress: StateFlow<InProgressExam?> = _inProgress
+
     init {
-        // A finished test adds to the list while this page waits underneath.
+        // A finished or started test changes the page while it waits underneath.
         historyManager.changesFlow
-            .onEach { _history.value = historyManager.history().attempts }
+            .onEach { refresh() }
             .launchIn(viewModelScope)
     }
 
     override fun load() {
-        viewModelScope.launch { _history.value = historyManager.history().attempts }
+        viewModelScope.launch { refresh() }
+    }
+
+    private suspend fun refresh() {
+        _history.value = historyManager.history().attempts
+        _inProgress.value = historyManager.inProgress()
     }
 }
 
@@ -89,6 +101,15 @@ fun ExamHomeScreen(
 ) {
     LaunchedEffect(Unit) { viewModel.load() }
     val history by viewModel.history.collectAsState()
+    val unfinished by viewModel.inProgress.collectAsState()
+    // The unfinished test's timer runs on, so its "min left" line is refreshed while the page is open.
+    var now by remember { mutableStateOf(Clock.System.now().toEpochMilliseconds()) }
+    LaunchedEffect(unfinished) {
+        while (unfinished?.exam?.config?.minutes != null) {
+            now = Clock.System.now().toEpochMilliseconds()
+            delay(15_000)
+        }
+    }
 
     var mockLevel by remember { mutableStateOf<JlptLevel?>(null) }
     var showCustom by remember { mutableStateOf(false) }
@@ -107,6 +128,18 @@ fun ExamHomeScreen(
         eyebrow = "Test what you know",
         onBack = { mainNavigationState.navigateBack() }
     ) {
+
+        unfinished?.let { saved ->
+            EditorialSection("Unfinished", "続き")
+            EditorialRow(
+                glyph = "続",
+                title = "Continue ${saved.exam.config.title}",
+                detail = "${saved.answeredCount} of ${saved.exam.questions.size} answered" +
+                        unfinishedTimeText(saved.exam.config.minutes, saved.startedAt, now),
+                onClick = { mainNavigationState.navigate(MainDestination.ExamSession(saved.exam.config)) }
+            )
+            EditorialNote("Starting another test asks before throwing this one away.")
+        }
 
         EditorialSection("Mock exam", "模試")
         EditorialNote(
@@ -240,6 +273,12 @@ private fun CustomTestSheet(onDismiss: () -> Unit, onStart: (ExamConfig) -> Unit
             }
         }
         Text(pool.detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            "Pass mark: ${PassMark.total(level, mock = false)}% overall. If the pool is too small for $count " +
+                    "questions, you'll be told before the test starts.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
 
         InvertedButton(
             onClick = {
@@ -268,4 +307,12 @@ private fun SetupLabel(text: String) {
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.padding(top = 4.dp)
     )
+}
+
+/** How the unfinished test's timer stands: the timer keeps running while the app is closed. */
+private fun unfinishedTimeText(minutes: Int?, startedAt: Long, now: Long): String {
+    if (minutes == null) return ""
+    val left = minutes * 60 - ((now - startedAt) / 1000).toInt()
+    return if (left <= 0) " · time ran out: open it to see the result or throw it away"
+    else " · about ${(left + 59) / 60} min left"
 }

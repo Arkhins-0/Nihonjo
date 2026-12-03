@@ -25,6 +25,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.ChoiceS
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseCard
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseChoice
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseJapaneseText
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.ProvideKnownKanji
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLevelBadge
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CoursePage
@@ -44,6 +45,8 @@ fun ReadingPassageScreenUI(
     var showFurigana by rememberSaveable { mutableStateOf(true) }
     var showTranslation by rememberSaveable { mutableStateOf(false) }
 
+    // Readings show only over kanji not met yet; the toggle still hides them all.
+    ProvideKnownKanji {
     CoursePage(
         title = "Reading",
         glyph = "読",
@@ -172,6 +175,7 @@ fun ReadingPassageScreenUI(
             }
         }
     }
+    }
 }
 
 @Composable
@@ -202,10 +206,11 @@ private fun QuestionBlock(
                 },
                 onClick = { onPick(index) }
             ) {
-                Text(
-                    text = choice,
+                // Choices carry readings like the passage does, and follow the furigana switch.
+                CourseJapaneseText(
+                    markup = choice,
+                    showFurigana = showFurigana,
                     style = MaterialTheme.typography.bodyLarge,
-                    fontFamily = MaterialTheme.japaneseFontFamily,
                     modifier = Modifier.weight(1f)
                 )
             }

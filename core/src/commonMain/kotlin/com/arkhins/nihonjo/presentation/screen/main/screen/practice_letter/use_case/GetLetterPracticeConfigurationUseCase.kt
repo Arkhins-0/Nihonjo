@@ -60,7 +60,10 @@ class DefaultGetLetterPracticeConfigurationUseCase(
             fun <T> List<T>.withShuffleApplied(): List<T> =
                 if (shuffle) shuffled() else this
 
-            when (newCardsOrder) {
+            // A course session teaches its new characters in the course's order (kana in
+            // their usual order) and shuffles only the reviews.
+            if (configuration.startAtOnce) newCards + nonNewCards.shuffled()
+            else when (newCardsOrder) {
                 PreferencesNewCardsOrder.First -> newCards.withShuffleApplied()
                     .plus(nonNewCards.withShuffleApplied())
 

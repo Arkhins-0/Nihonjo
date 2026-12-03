@@ -13,8 +13,11 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import com.arkhins.nihonjo.core.course.CourseDashboard
 import com.arkhins.nihonjo.core.course.CourseManager
+import com.arkhins.nihonjo.core.course.CoursePace
 import com.arkhins.nihonjo.core.course.CoursePlanner
+import com.arkhins.nihonjo.core.course.DefaultReviewDays
 import com.arkhins.nihonjo.core.course.JlptLevel
+import com.arkhins.nihonjo.core.course.LearnByWritingDefault
 import com.arkhins.nihonjo.presentation.LifecycleAwareViewModel
 import com.arkhins.nihonjo.presentation.LifecycleState
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.home.CourseScreenContract.ScreenState
@@ -56,18 +59,22 @@ class CourseViewModel(
             return
         }
         _state.value = ScreenState.Started(dashboard)
-        // Keeps the pace current as days pass.
-        courseManager.applyDailyLimits(dashboard.settings, dashboard.plan)
     }
 
     private fun showSetup(existing: CourseDashboard?) {
         val upcoming = planner.upcomingExamDates()
         val dates = (upcoming + listOfNotNull(existing?.examDate)).distinct().sorted()
         _state.value = ScreenState.Setup(
-            target = existing?.target ?: JlptLevel.N2,
+            // A first course starts at the first level; someone aiming higher picks it.
+            target = existing?.target ?: JlptLevel.N5,
+            startLevel = existing?.settings?.start ?: JlptLevel.N5,
             examDate = existing?.examDate ?: planner.suggestedExamDate(upcoming),
             examDates = dates,
-            kanjiWriting = existing?.settings?.kanjiWriting ?: false,
+            pace = existing?.settings?.pace,
+            kanjiWriting = existing?.settings?.writes ?: LearnByWritingDefault,
+            reviewDays = existing?.settings?.reviewDaysOrDefault ?: DefaultReviewDays,
+            // Asked once, when the course is first set up; editing keeps the earlier answer.
+            knowsKana = existing?.settings?.let { !it.kanaFirst },
             plan = null,
             isEditing = existing != null,
             isSaving = false
@@ -84,18 +91,38 @@ class CourseViewModel(
         val setup = _state.value as? ScreenState.Setup ?: return
         previewJob?.cancel()
         previewJob = viewModelScope.launch {
-            val plan = courseManager.preview(setup.target, setup.examDate)
-            updateSetup { if (it.target == setup.target && it.examDate == setup.examDate) it.copy(plan = plan) else it }
+            val plan = courseManager.preview(setup.target, setup.examDate, setup.reviewDays, setup.startLevel, setup.pace)
+            updateSetup {
+                if (it.target == setup.target && it.examDate == setup.examDate &&
+                    it.reviewDays == setup.reviewDays && it.startLevel == setup.startLevel && it.pace == setup.pace
+                ) {
+                    it.copy(plan = plan)
+                } else it
+            }
         }
     }
 
     override fun selectTarget(level: JlptLevel) {
-        updateSetup { it.copy(target = level, plan = null) }
+        // The start can't be harder than the level being sat.
+        updateSetup {
+            it.copy(target = level, startLevel = if (it.startLevel.number < level.number) level else it.startLevel, plan = null)
+        }
+        updatePlanPreview()
+    }
+
+    override fun selectStartLevel(level: JlptLevel) {
+        updateSetup { if (level.number >= it.target.number) it.copy(startLevel = level, plan = null) else it }
         updatePlanPreview()
     }
 
     override fun selectExamDate(date: LocalDate) {
-        updateSetup { it.copy(examDate = date, plan = null) }
+        // Picking a date goes back to a course paced to the exam.
+        updateSetup { it.copy(examDate = date, pace = null, plan = null) }
+        updatePlanPreview()
+    }
+
+    override fun selectOwnPace(pace: CoursePace) {
+        updateSetup { it.copy(pace = pace, plan = null) }
         updatePlanPreview()
     }
 
@@ -103,12 +130,30 @@ class CourseViewModel(
         updateSetup { it.copy(kanjiWriting = enabled) }
     }
 
+    override fun setReviewDays(days: Int) {
+        updateSetup { it.copy(reviewDays = days, plan = null) }
+        updatePlanPreview()
+    }
+
+    override fun setKnowsKana(knows: Boolean) {
+        updateSetup { it.copy(knowsKana = knows) }
+    }
+
     override fun saveSetup() {
         val setup = _state.value as? ScreenState.Setup ?: return
         if (setup.isSaving) return
+        val knowsKana = setup.knowsKana ?: return
         _state.value = setup.copy(isSaving = true)
         viewModelScope.launch {
-            courseManager.start(setup.target, setup.examDate, setup.kanjiWriting)
+            courseManager.start(
+                target = setup.target,
+                examDate = setup.examDate,
+                kanjiWriting = setup.kanjiWriting,
+                reviewDays = setup.reviewDays,
+                kanaFirst = !knowsKana,
+                startLevel = setup.startLevel,
+                pace = setup.pace
+            )
             _state.value = ScreenState.Loading
             refresh()
         }

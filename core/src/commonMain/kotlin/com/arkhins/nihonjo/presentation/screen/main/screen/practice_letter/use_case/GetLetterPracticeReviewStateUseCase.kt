@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.use_case
 
+import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.CoroutineScope
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.CharacterWriterConfiguration
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.DefaultCharacterWriterState
@@ -58,7 +59,10 @@ class DefaultGetLetterPracticeReviewStateUseCase(
                 LetterPracticeReviewState.Reading(
                     layout = descriptor.layoutConfiguration,
                     itemData = queueState.data as LetterPracticeItemData.ReadingData,
-                    answers = queueState.answers
+                    answers = queueState.answers,
+                    // A lesson is the card with its answer already in view.
+                    revealed = mutableStateOf(queueState.isLesson),
+                    isLesson = queueState.isLesson
                 )
             }
         }

@@ -69,9 +69,10 @@ fun PullUpAlert(
 fun PullUpSheet(
     onDismiss: () -> Unit,
     title: String,
+    dismissible: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    MultiplatformDialog(onDismissRequest = onDismiss) {
+    MultiplatformDialog(onDismissRequest = onDismiss, dismissible = dismissible) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)

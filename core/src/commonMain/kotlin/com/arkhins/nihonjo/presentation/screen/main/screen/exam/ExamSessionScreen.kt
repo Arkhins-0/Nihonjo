@@ -56,7 +56,6 @@ import com.arkhins.nihonjo.presentation.common.InvertedButton
 import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
 import com.arkhins.nihonjo.presentation.common.PullUpAlert
 import com.arkhins.nihonjo.presentation.common.PullUpSheet
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
@@ -97,6 +96,45 @@ fun ExamSessionScreen(
             onAction = back
         )
 
+        is ScreenState.OtherTestUnfinished -> {
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+            PullUpAlert(
+                title = "You have a test in progress",
+                message = "${current.savedTitle}: ${current.answered} of ${current.total} answered. " +
+                        "Starting this test throws it away. To finish it instead, open it from Continue on the Exam page.",
+                confirmLabel = "Discard it and start",
+                onConfirm = { viewModel.discardAndStart() },
+                dismissLabel = "Keep it",
+                onDismiss = back,
+                destructive = true
+            )
+        }
+
+        is ScreenState.TimeUp -> {
+            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+            // Swiping it away mustn't decide for the learner, so only the two buttons close it.
+            PullUpSheet(
+                onDismiss = { },
+                title = if (current.whileAway) "Time ran out while you were away" else "Time's up",
+                dismissible = false
+            ) {
+                Text(
+                    text = "${current.title}: ${current.answered} of ${current.total} answered. " +
+                            "See the result to mark it and save it to your history, or throw the test away " +
+                            "and nothing is saved.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                SheetButtons(
+                    primary = "See my result",
+                    onPrimary = { viewModel.seeTimedOutResult() },
+                    secondary = "Throw it away",
+                    onSecondary = { viewModel.abandon(); back() },
+                    secondaryIsDestructive = true
+                )
+            }
+        }
+
         is ScreenState.Taking -> TakingUI(current, viewModel, onLeave = back)
         is ScreenState.Finished -> ResultsUI(current, onSendMistakes = viewModel::sendMistakes, onDone = back)
     }
@@ -123,14 +161,36 @@ private fun TakingUI(
     MultiplatformBackHandler { confirmLeave = true }
 
     if (confirmLeave) {
+        PullUpSheet(onDismiss = { confirmLeave = false }, title = "Leave the test?") {
+            Text(
+                text = buildString {
+                    append("Save and leave keeps your answers: continue from the Exam page.")
+                    if (state.secondsLeft != null) append(" The timer keeps running while you're away.")
+                    append(" Discard throws the test away and saves nothing.")
+                },
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            SheetButtons(
+                primary = "Save and leave",
+                onPrimary = { confirmLeave = false; viewModel.saveAndLeave(onLeave) },
+                secondary = "Discard the test",
+                onSecondary = { confirmLeave = false; viewModel.abandon(); onLeave() },
+                secondaryIsDestructive = true,
+                tertiary = "Keep going",
+                onTertiary = { confirmLeave = false }
+            )
+        }
+    }
+
+    state.notice?.let { notice ->
         PullUpAlert(
-            title = "Leave the test?",
-            message = "Your answers so far are lost and nothing is saved to your history.",
-            confirmLabel = "Leave",
-            onConfirm = { confirmLeave = false; onLeave() },
-            dismissLabel = "Keep going",
-            onDismiss = { confirmLeave = false },
-            destructive = true
+            title = "Fewer questions than asked",
+            message = notice,
+            confirmLabel = "Start with ${questions.size} questions",
+            onConfirm = { viewModel.dismissNotice() },
+            dismissLabel = "Back",
+            onDismiss = { viewModel.abandon(); onLeave() }
         )
     }
 
@@ -172,24 +232,30 @@ private fun TakingUI(
             Spacer(Modifier.weight(1f))
             FuriganaToggle(showFurigana) { showFurigana = !showFurigana }
             state.secondsLeft?.let { TimerPill(it) }
-            Text(
-                text = "${state.current + 1} / ${questions.size}",
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                    .clickable { showNavigator = true }
-                    .padding(horizontal = 14.dp, vertical = 8.dp)
+            CountsPill(
+                answered = state.answeredCount,
+                unanswered = questions.size - state.answeredCount,
+                flagged = state.flagged.size,
+                onClick = { showNavigator = true }
             )
         }
 
         Column(Modifier.padding(horizontal = EditorialMargin, vertical = 8.dp)) {
-            Text(
-                text = "${question.section.japanese}  ${question.section.label.uppercase()}",
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = "${question.section.japanese}  ${question.section.label.uppercase()}",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = "Question ${state.current + 1} of ${questions.size}",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
             Spacer(Modifier.size(8.dp))
             EditorialProgressBar(state.answeredCount.toFloat() / questions.size)
         }
@@ -240,6 +306,46 @@ private fun TakingUI(
     }
 }
 
+/** A sheet's buttons: a filled main choice, an outlined second one, and an optional quiet third. */
+@Composable
+private fun SheetButtons(
+    primary: String,
+    onPrimary: () -> Unit,
+    secondary: String,
+    onSecondary: () -> Unit,
+    secondaryIsDestructive: Boolean = false,
+    tertiary: String? = null,
+    onTertiary: () -> Unit = {}
+) {
+    Column(
+        modifier = Modifier.padding(top = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        InvertedButton(
+            onClick = onPrimary,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text(primary) }
+        OutlinedButton(
+            onClick = onSecondary,
+            shape = CircleShape,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+        ) {
+            Text(
+                secondary,
+                fontWeight = FontWeight.Bold,
+                color = if (secondaryIsDestructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+            )
+        }
+        if (tertiary != null) {
+            TextButton(
+                onClick = onTertiary,
+                shape = CircleShape,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+            ) { Text(tertiary, fontWeight = FontWeight.Bold) }
+        }
+    }
+}
+
 @Composable
 private fun TimerPill(secondsLeft: Int) {
     val low = secondsLeft < 120
@@ -251,6 +357,47 @@ private fun TimerPill(secondsLeft: Int) {
         modifier = Modifier.clip(CircleShape)
             .background(if (low) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh)
             .padding(horizontal = 14.dp, vertical = 8.dp)
+    )
+}
+
+/** Answered (green dot), not answered (red dot) and flagged counts. Opens the question list. */
+@Composable
+private fun CountsPill(answered: Int, unanswered: Int, flagged: Int, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier.clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        CountDot(MaterialTheme.extraColorScheme.success)
+        CountText(answered)
+        Spacer(Modifier.size(4.dp))
+        CountDot(MaterialTheme.colorScheme.error)
+        CountText(unanswered)
+        Spacer(Modifier.size(4.dp))
+        Icon(
+            imageVector = Icons.Rounded.Flag,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(16.dp)
+        )
+        CountText(flagged)
+    }
+}
+
+@Composable
+private fun CountDot(color: Color) {
+    Box(Modifier.size(8.dp).background(color, CircleShape))
+}
+
+@Composable
+private fun CountText(count: Int) {
+    Text(
+        text = "$count",
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.Bold
     )
 }
 
@@ -275,7 +422,7 @@ private fun NavigatorSheet(state: ScreenState.Taking, onPick: (Int) -> Unit, onD
                 Box(
                     modifier = Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))
                         .background(
-                            if (answered) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+                            if (answered) MaterialTheme.extraColorScheme.success.copy(alpha = 0.16f)
                             else MaterialTheme.colorScheme.surfaceContainer
                         )
                         .border(
@@ -290,7 +437,7 @@ private fun NavigatorSheet(state: ScreenState.Taking, onPick: (Int) -> Unit, onD
                     Text(
                         "${index + 1}",
                         fontWeight = if (current) FontWeight.ExtraBold else FontWeight.SemiBold,
-                        color = if (answered) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                        color = if (answered) MaterialTheme.extraColorScheme.success else MaterialTheme.colorScheme.onSurface
                     )
                 }
             }
@@ -367,14 +514,23 @@ private fun QuestionBody(
                     state = if (picked) ChoiceState.Selected else ChoiceState.Idle,
                     onClick = { onRespond(if (picked) null else listOf(index)) }
                 ) {
-                    Text(
-                        text = stripFuriganaMarkup(choice),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontSize = if (question.choicesAreJapanese) 18.sp else 16.sp,
-                        fontFamily = if (question.choicesAreJapanese) MaterialTheme.japaneseFontFamily else null,
-                        fontWeight = FontWeight.Medium,
-                        modifier = Modifier.weight(1f)
-                    )
+                    // Japanese choices may carry furigana markup; it follows the Furigana switch.
+                    if (question.choicesAreJapanese) {
+                        CourseJapaneseText(
+                            markup = choice,
+                            showFurigana = showFurigana,
+                            style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, fontWeight = FontWeight.Medium),
+                            modifier = Modifier.weight(1f)
+                        )
+                    } else {
+                        Text(
+                            text = choice,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Medium,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
             }
         }
@@ -411,6 +567,7 @@ private fun OrderingInput(
                     val partIndex = order.getOrNull(slot)
                     PartChip(
                         text = partIndex?.let { question.parts[it] } ?: "　　",
+                        showFurigana = showFurigana,
                         border = MaterialTheme.colorScheme.outline,
                         onClick = { if (partIndex != null) onRespond(order - partIndex) }
                     )
@@ -427,6 +584,7 @@ private fun OrderingInput(
         shuffled.filter { it !in order }.forEach { index ->
             PartChip(
                 text = question.parts[index],
+                showFurigana = showFurigana,
                 border = MaterialTheme.colorScheme.primary,
                 container = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
                 onClick = { onRespond(order + index) }
@@ -442,6 +600,7 @@ private fun OrderingInput(
 @Composable
 private fun PartChip(
     text: String,
+    showFurigana: Boolean,
     border: Color,
     container: Color = Color.Transparent,
     onClick: () -> Unit
@@ -453,11 +612,11 @@ private fun PartChip(
             .border(1.5.dp, border, MaterialTheme.shapes.small)
             .clickable(onClick = onClick)
     ) {
-        Text(
-            text = stripFuriganaMarkup(text),
-            style = MaterialTheme.typography.titleMedium,
-            fontFamily = MaterialTheme.japaneseFontFamily,
-            fontWeight = FontWeight.Medium,
+        // Parts may carry furigana markup; it follows the Furigana switch.
+        CourseJapaneseText(
+            markup = text,
+            showFurigana = showFurigana,
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium),
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
         )
     }
@@ -476,7 +635,7 @@ private fun ResultsUI(
     val config = state.exam.config
     val success = MaterialTheme.extraColorScheme.success
     val error = MaterialTheme.colorScheme.error
-    var showAnswers by remember { mutableStateOf(false) }
+    var onlyWrong by remember { mutableStateOf(false) }
 
     EditorialPage(
         title = if (state.passed) "Passed" else "Not passed yet",
@@ -542,7 +701,7 @@ private fun ResultsUI(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "${score.section.label}  ${score.section.japanese}",
+                        "${score.label}  ${score.japanese}",
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f)
                     )
@@ -582,17 +741,20 @@ private fun ResultsUI(
             )
         }
 
+        // Every question with what you chose and the right answer, in green and red.
         EditorialSection("Answers", "答え")
-        if (!showAnswers) {
-            OutlinedButton(
-                onClick = { showAnswers = true },
-                shape = CircleShape,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin).heightIn(min = 52.dp)
-            ) { Text("Show every answer", fontWeight = FontWeight.Bold) }
-        } else {
-            state.exam.questions.forEachIndexed { index, question ->
-                AnswerReview(index, question, state.answers[question.id])
+        if (wrong > 0) {
+            Row(
+                modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FilterPill("All ${state.total}", selected = !onlyWrong) { onlyWrong = false }
+                FilterPill("Wrong $wrong", selected = onlyWrong) { onlyWrong = true }
             }
+        }
+        state.exam.questions.forEachIndexed { index, question ->
+            val response = state.answers[question.id]
+            if (!onlyWrong || !question.isCorrect(response)) AnswerReview(index, question, response)
         }
 
         Spacer(Modifier.size(12.dp))
@@ -609,49 +771,101 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
     val success = MaterialTheme.extraColorScheme.success
     val error = MaterialTheme.colorScheme.error
 
-    fun textOf(answer: List<Int>?): String = when {
-        answer.isNullOrEmpty() -> "Not answered"
-        question.isOrdering -> answer.joinToString("") { stripFuriganaMarkup(question.parts[it]) }
-        else -> stripFuriganaMarkup(question.choices[answer.first()])
-    }
+    val unanswered = response.isNullOrEmpty()
+    val verdictColor = if (right) success else error
 
-    val rightAnswer = if (question.isOrdering) question.parts.indices.toList() else listOf(question.answer)
-
-    CourseCard(modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 6.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("${index + 1}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.ExtraBold)
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        // Number, what was asked, and right / wrong / not answered.
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Box(
+                Modifier.size(32.dp).clip(CircleShape).background(verdictColor.copy(alpha = 0.16f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("${index + 1}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.ExtraBold, color = verdictColor)
+            }
             Text(
-                question.kind.instruction,
+                question.passage?.let { "${question.kind.instruction} · ${stripFuriganaMarkup(it.title)}" }
+                    ?: question.kind.instruction,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f)
             )
-            EditorialChip(if (right) "Right" else "Wrong", emphasis = !right)
-        }
-        val prompt = when {
-            question.isOrdering -> stripFuriganaMarkup(question.prefix.orEmpty()) + "＿＿" + stripFuriganaMarkup(question.suffix.orEmpty())
-            else -> stripFuriganaMarkup(question.prompt)
-        }
-        if (prompt.isNotBlank()) {
-            Spacer(Modifier.size(6.dp))
             Text(
-                prompt,
-                style = MaterialTheme.typography.titleMedium,
-                fontFamily = if (question.promptIsJapanese) MaterialTheme.japaneseFontFamily else null
+                text = when {
+                    right -> "Right"
+                    unanswered -> "Not answered"
+                    else -> "Wrong"
+                },
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = verdictColor,
+                modifier = Modifier.clip(RoundedCornerShape(10.dp))
+                    .background(verdictColor.copy(alpha = 0.12f))
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
             )
         }
-        Spacer(Modifier.size(6.dp))
-        if (!right) {
-            Text("Your answer: ${textOf(response)}", style = MaterialTheme.typography.bodyLarge, color = error)
+
+        if (question.isOrdering) {
+            val sentence = { order: List<Int> ->
+                stripFuriganaMarkup(question.prefix.orEmpty()) +
+                        order.joinToString("") { stripFuriganaMarkup(question.parts[it]) } +
+                        stripFuriganaMarkup(question.suffix.orEmpty())
+            }
+            if (!right) {
+                ReviewLine(
+                    label = "Your order",
+                    text = if (unanswered) "Not answered" else sentence(response.orEmpty()),
+                    color = error
+                )
+            }
+            ReviewLine(label = "Right order", text = sentence(question.parts.indices.toList()), color = success)
+        } else {
+            if (question.prompt.isNotBlank()) {
+                Text(
+                    stripFuriganaMarkup(question.prompt),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontFamily = if (question.promptIsJapanese) MaterialTheme.japaneseFontFamily else null
+                )
+            }
+            // Every choice: the right one green, a wrong pick red, the rest faded.
+            val picked = response?.firstOrNull()
+            question.choices.forEachIndexed { choiceIndex, choice ->
+                CourseChoice(
+                    state = when {
+                        choiceIndex == question.answer -> ChoiceState.Right
+                        choiceIndex == picked -> ChoiceState.Wrong
+                        else -> ChoiceState.Dimmed
+                    },
+                    onClick = { }
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            text = stripFuriganaMarkup(choice),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontSize = if (question.choicesAreJapanese) 18.sp else 16.sp,
+                            fontWeight = FontWeight.Medium,
+                            fontFamily = if (question.choicesAreJapanese) MaterialTheme.japaneseFontFamily else null
+                        )
+                        if (choiceIndex == picked) {
+                            Text(
+                                "Your answer",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = if (right) success else error
+                            )
+                        }
+                    }
+                }
+            }
+            if (unanswered) {
+                Text("You didn't answer this one.", style = MaterialTheme.typography.bodyMedium, color = error)
+            }
         }
-        Text(
-            "Answer: ${textOf(rightAnswer)}",
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = success
-        )
+
         question.explanation?.takeIf { it.isNotBlank() }?.let {
-            Spacer(Modifier.size(4.dp))
             Text(
                 stripFuriganaMarkup(it),
                 style = MaterialTheme.typography.bodyMedium,
@@ -659,6 +873,35 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
             )
         }
     }
+}
+
+/** A labelled sentence in the review, tinted green or red. */
+@Composable
+private fun ReviewLine(label: String, text: String, color: Color) {
+    Column(
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+            .background(color.copy(alpha = 0.12f))
+            .border(1.5.dp, color, RoundedCornerShape(16.dp))
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = color)
+        Text(text, style = MaterialTheme.typography.titleMedium, fontFamily = MaterialTheme.japaneseFontFamily)
+    }
+}
+
+@Composable
+private fun FilterPill(text: String, selected: Boolean, onClick: () -> Unit) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.Bold,
+        color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.clip(CircleShape)
+            .background(if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+    )
 }
 
 // endregion

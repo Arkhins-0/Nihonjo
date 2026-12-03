@@ -46,7 +46,10 @@ class DefaultGetVocabPracticeQueueDataUseCase(
                 fun <T> List<T>.withShuffleApplied(): List<T> =
                     if (shuffle) shuffled() else this
 
-                when (newCardsOrder) {
+                // A course session teaches its new words in the course's order (kana-only
+                // words first, then words whose kanji are known) and shuffles only the reviews.
+                if (configuration.startAtOnce) newCards + nonNewCards.shuffled()
+                else when (newCardsOrder) {
                     PreferencesNewCardsOrder.First -> newCards.withShuffleApplied()
                         .plus(nonNewCards.withShuffleApplied())
 

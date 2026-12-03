@@ -46,6 +46,7 @@ import com.arkhins.nihonjo.presentation.common.ui.LocalOrientation
 import com.arkhins.nihonjo.presentation.common.ui.Orientation
 import com.arkhins.nihonjo.presentation.common.ui.TinyCircularProgressBar
 import com.arkhins.nihonjo.presentation.dialog.SaveWordDialog
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.FlashcardLessonButtonRow
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.FlashcardPracticeAnswerButtonsRow
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeAnswer
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.LetterPracticeScreenContract
@@ -56,6 +57,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.
 fun LetterPracticeReadingUI(
     reviewState: LetterPracticeReviewState.Reading,
     onNextClick: (PracticeAnswer) -> Unit,
+    onLessonDoneClick: () -> Unit,
     speakKana: (KanaReading) -> Unit,
     onWordClick: (JapaneseWord) -> Unit
 ) {
@@ -136,11 +138,16 @@ fun LetterPracticeReadingUI(
 
         }
 
-        FlashcardPracticeAnswerButtonsRow(
+        if (reviewState.isLesson) {
+            // A new character: taught first, so one button and no grades.
+            FlashcardLessonButtonRow(onGotItClick = onLessonDoneClick)
+        } else FlashcardPracticeAnswerButtonsRow(
             answers = reviewState.answers,
             showAnswer = reviewState.revealed,
             onRevealAnswerClick = { reviewState.revealed.value = true },
             onAnswerClick = onNextClick,
+            // Back to the question, to test yourself again; only the grade picked counts.
+            onHideAnswerClick = { reviewState.revealed.value = false }
         )
 
     }

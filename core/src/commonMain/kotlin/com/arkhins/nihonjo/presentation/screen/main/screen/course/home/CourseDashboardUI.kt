@@ -34,6 +34,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
 import com.arkhins.nihonjo.core.course.CourseDashboard
 import com.arkhins.nihonjo.core.course.JlptLevel
+import com.arkhins.nihonjo.core.course.KanaPerDay
 import com.arkhins.nihonjo.core.course.LevelProgress
 import com.arkhins.nihonjo.core.course.ExtraBatch
 import com.arkhins.nihonjo.core.course.TodayCards
@@ -60,6 +61,10 @@ private data class StudyPart(
     val title: String,
     val detail: String,
     val hasWork: Boolean,
+    /** Not open yet (reading held back until the level is far enough along). */
+    val locked: Boolean = false,
+    /** Reviews only: having none left doesn't mean anything was studied today. */
+    val reviewOnly: Boolean = false,
     val start: () -> Unit
 )
 
@@ -107,21 +112,56 @@ fun CourseDashboardUI(
     }
 
     val reading = dashboard.nextReading
-    val parts = listOfNotNull(
+    // Learning by writing: new kanji and kana show their strokes and are written; flashcards
+    // review them. Otherwise everything is on flashcards.
+    val writes = dashboard.settings.writes
+    val kana = dashboard.kana
+    val kanaPart = kana?.takeIf { dashboard.kanaStage || it.all.isNotEmpty() }?.let {
+        StudyPart(
+            glyph = "あ", title = "Kana",
+            detail = cardsDetail(it),
+            hasWork = it.all.isNotEmpty(),
+            start = { if (writes) onStudyKanjiWriting(it) else onStudyKanji(it) }
+        )
+    }
+    val kanaReviewPart = dashboard.kanaReview?.takeIf { it.all.isNotEmpty() }?.let {
+        StudyPart(
+            glyph = "か", title = "Kana review",
+            detail = "${it.due.size} to review",
+            hasWork = true,
+            reviewOnly = true,
+            start = { onStudyKanji(it) }
+        )
+    }
+    val kanjiParts = dashboard.kanjiWriting?.let { writing ->
+        listOf(
+            StudyPart(
+                glyph = "書", title = "Kanji",
+                detail = cardsDetail(writing),
+                hasWork = writing.all.isNotEmpty(),
+                start = { onStudyKanjiWriting(writing) }
+            ),
+            StudyPart(
+                glyph = "字", title = "Kanji review",
+                detail = dashboard.kanjiRecognition.due.size.let { if (it == 0) "Nothing to review now" else "${it} to review" },
+                hasWork = dashboard.kanjiRecognition.all.isNotEmpty(),
+                reviewOnly = true,
+                start = { onStudyKanji(dashboard.kanjiRecognition) }
+            )
+        )
+    } ?: listOf(
         StudyPart(
             glyph = "字", title = "Kanji",
             detail = cardsDetail(dashboard.kanjiRecognition),
             hasWork = dashboard.kanjiRecognition.all.isNotEmpty(),
             start = { onStudyKanji(dashboard.kanjiRecognition) }
-        ),
-        dashboard.kanjiWriting?.let { writing ->
-            StudyPart(
-                glyph = "書", title = "Kanji writing",
-                detail = cardsDetail(writing),
-                hasWork = writing.all.isNotEmpty(),
-                start = { onStudyKanjiWriting(writing) }
-            )
-        },
+        )
+    )
+    // Kana first: until every kana has been started, kana is the whole day.
+    val parts = if (dashboard.kanaStage) listOfNotNull(kanaPart, kanaReviewPart) else listOfNotNull(
+        kanaPart,
+        kanaReviewPart,
+        *kanjiParts.toTypedArray(),
         StudyPart(
             glyph = "語", title = "Words",
             detail = cardsDetail(dashboard.vocab),
@@ -143,10 +183,13 @@ fun CourseDashboardUI(
             glyph = "読", title = "Reading",
             detail = when {
                 dashboard.readingDoneToday -> "Done for today"
+                dashboard.readingOpensAtPercent != null ->
+                    "Opens when ${level.label} is ${dashboard.readingOpensAtPercent}% learned"
                 reading == null -> "All passages read"
                 else -> "${reading.first.label} · ${stripFuriganaMarkup(reading.second.title)}"
             },
             hasWork = !dashboard.readingDoneToday && reading != null,
+            locked = !dashboard.readingDoneToday && dashboard.readingOpensAtPercent != null,
             start = { reading?.let { onOpenReading(it.second.id) } }
         ),
         // Decks you made yourself (Library > My decks) join the day after the course.
@@ -169,7 +212,8 @@ fun CourseDashboardUI(
     )
     val next = parts.firstOrNull { it.hasWork }
     val partsLeft = parts.count { it.hasWork }
-    val anyDone = parts.any { !it.hasWork }
+    // Something was finished today (a part still locked doesn't count), so the button says Continue.
+    val anyDone = parts.any { !it.hasWork && !it.locked && !it.reviewOnly }
 
     val today = remember { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
 
@@ -197,7 +241,11 @@ fun CourseDashboardUI(
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = if (plan.daysLeft == 1) " day to the exam" else " days to the exam",
+                text = when {
+                    plan.ownPace -> if (plan.daysLeft == 1) " day left at your pace" else " days left at your pace"
+                    plan.daysLeft == 1 -> " day to the exam"
+                    else -> " days to the exam"
+                },
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -249,7 +297,13 @@ fun CourseDashboardUI(
             glyph = part.glyph,
             title = part.title,
             detail = part.detail,
-            state = if (part.hasWork) TileState.Open else TileState.Done,
+            state = when {
+                part.locked -> TileState.Locked
+                part.hasWork -> TileState.Open
+                // No reviews due isn't something done today: no tick.
+                part.reviewOnly -> TileState.Open
+                else -> TileState.Done
+            },
             onClick = if (part.hasWork) part.start else null
         )
     }
@@ -257,9 +311,16 @@ fun CourseDashboardUI(
     val paceNote: @Composable () -> Unit = {
         Spacer(Modifier.height(4.dp))
         EditorialNote(
-            if (plan.examReached) {
+            if (dashboard.kanaStage) {
+                "Kana comes first: about $KanaPerDay new kana a day, " +
+                        (if (writes) "each written from its strokes before it is asked. " else "each taught before it is asked. ") +
+                        "Kanji, words, grammar and reading open when every kana has been started."
+            } else if (plan.examReached) {
                 "Exam day has come, so no new material is added. Reviews carry on. " +
                         "To keep learning, choose your next exam date with Change level or date below."
+            } else if (plan.behindSchedule) {
+                "The planned finish date has passed, so new material now runs up to the exam. " +
+                        "A later exam date or a lower level makes the days lighter."
             } else if (plan.allStarted) {
                 "Every level is started. Until the exam the days are for review."
             } else if (dashboard.extraBatchesToday > 0) {
@@ -317,7 +378,9 @@ fun CourseDashboardUI(
             TextButton(onClick = { confirmStop = true }) { Text("Stop course") }
         }
         EditorialNote(
-            "Exam on ${dashboard.examDate.courseFormat()}. Grammar and reading are original material written for Nihonjo."
+            (dashboard.settings.pace?.let { "No exam date: ${it.label.lowercase()} pace. " }
+                ?: "Exam on ${dashboard.examDate.courseFormat()}. ") +
+                    "Grammar and reading are original material written for Nihonjo."
         )
     }
 

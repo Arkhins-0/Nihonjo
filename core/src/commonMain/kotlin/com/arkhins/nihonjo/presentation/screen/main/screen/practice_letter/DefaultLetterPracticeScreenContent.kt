@@ -35,6 +35,7 @@ object DefaultLetterPracticeScreenContent : LetterPracticeScreenContract.Content
             onConfigured = { viewModel.configure() },
             speakKana = { viewModel.speakKana(it) },
             onNextClick = { viewModel.submitAnswer(it) },
+            onLessonDoneClick = { viewModel.completeLesson() },
             onWordClick = {
                 val destination = MainDestination.Info(it.toInfoScreenData())
                 mainNavigationState.navigate(destination)

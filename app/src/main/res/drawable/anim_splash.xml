@@ -4,18 +4,17 @@
     <aapt:attr name="android:drawable">
         <vector android:width="768dp" android:height="768dp"
             android:viewportWidth="1024" android:viewportHeight="1024">
-            <clip-path android:pathData="M512,171 a341,341 0,1 1,0 682 a341,341 0,1 1,0 -682 Z" />
-            <path android:pathData="M0,0h1024v1024h-1024z">
+            <path android:pathData="M359.98,236.00h304.03a123.98,123.98 0,0 1,123.98 123.98v304.03a123.98,123.98 0,0 1,-123.98 123.98h-304.03a123.98,123.98 0,0 1,-123.98 -123.98v-304.03a123.98,123.98 0,0 1,123.98 -123.98z">
                 <aapt:attr name="android:fillColor">
-                    <gradient android:type="linear" android:startX="270.7" android:startY="270.7"
-                        android:endX="753.3" android:endY="753.3">
+                    <gradient android:type="linear" android:startX="316.9" android:startY="316.9"
+                        android:endX="707.1" android:endY="707.1">
                         <item android:offset="0" android:color="#D7263D" />
                         <item android:offset="1" android:color="#FF6B5B" />
                     </gradient>
                 </aapt:attr>
             </path>
-            <group android:scaleX="4.2813" android:scaleY="4.2813"
-                android:translateX="278.67" android:translateY="286.67">
+            <group android:scaleX="3.4619" android:scaleY="3.4619"
+                android:translateX="323.33" android:translateY="329.80">
                 <path android:name="s1" android:trimPathEnd="0" android:pathData="M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,20-2.12,29.5-4.25c1.51-0.34,4.62-0.88,6.62-0.5"
                     android:strokeColor="#FFF2EF" android:strokeWidth="11"
                     android:strokeLineCap="round" android:strokeLineJoin="round" />
@@ -27,8 +26,8 @@
                     android:strokeLineCap="round" android:strokeLineJoin="round" />
             </group>
             <group android:name="star" android:scaleX="0" android:scaleY="0"
-                android:pivotX="694.67" android:pivotY="328.00">
-                <path android:fillColor="#FFF2EF" android:pathData="M694.67,284.00 Q701.71,320.96 738.67,328.00 Q701.71,335.04 694.67,372.00 Q687.63,335.04 650.67,328.00 Q687.63,320.96 694.67,284.00 Z" />
+                android:pivotX="659.70" android:pivotY="363.22">
+                <path android:fillColor="#FFF2EF" android:pathData="M659.70,327.64 Q665.40,357.53 695.28,363.22 Q665.40,368.91 659.70,398.80 Q654.01,368.91 624.12,363.22 Q654.01,357.53 659.70,327.64 Z" />
             </group>
         </vector>
     </aapt:attr>

@@ -108,8 +108,8 @@ class ExamBuilder(
             kanji = allKanji.filter { it.character in studiedLetters },
             allKanji = allKanji,
             grammar = allGrammar.filter { it.id in learnedGrammar },
-            // Reading tests understanding, so unread passages are fair when none are read yet.
-            passages = allPassages.filter { it.id in readPassages }.ifEmpty { allPassages }
+            // Only passages already read. With none read, Reading is left out and the test says so.
+            passages = allPassages.filter { it.id in readPassages }
         )
     }
 

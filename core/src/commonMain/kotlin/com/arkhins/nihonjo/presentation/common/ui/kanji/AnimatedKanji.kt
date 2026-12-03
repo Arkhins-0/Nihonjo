@@ -27,13 +27,15 @@ fun AnimatedKanji(
     strokes: List<Path>,
     modifier: Modifier = Modifier,
     strokeColor: Color = defaultStrokeColor(),
-    strokeWidth: Float = StrokeWidth
+    strokeWidth: Float = StrokeWidth,
+    /** Draws the strokes once as soon as it shows, without waiting for a tap. */
+    autoPlay: Boolean = false
 ) {
 
     val strokesToDraw = remember { mutableStateOf(strokes) }
     val lastStrokeAnimationProgress = remember { Animatable(1f) }
 
-    var clicksCount by remember { mutableStateOf(0) }
+    var clicksCount by remember { mutableStateOf(if (autoPlay) 1 else 0) }
     val strokeAlpha = if (clicksCount == 0) 0.5f else strokeColor.alpha
 
     LaunchedEffect(clicksCount) {

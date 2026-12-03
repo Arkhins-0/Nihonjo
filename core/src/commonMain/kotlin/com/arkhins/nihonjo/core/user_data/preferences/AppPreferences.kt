@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.core.user_data.preferences
 
+import com.arkhins.nihonjo.core.exam.SavedAnswers
+import com.arkhins.nihonjo.core.exam.SavedExam
 import com.arkhins.nihonjo.core.exam.ExamHistory
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalTime
@@ -217,7 +219,8 @@ class AppPreferences(
     override val dailyResetTime: SuspendedProperty<LocalTime> = createProperty(
         type = LocalTimeSuspendedPropertyType,
         key = "daily_reset_time",
-        initialValue = { LocalTime(0, 0) },
+        // 4 AM, not midnight: late-night study still counts for the day it belongs to.
+        initialValue = { LocalTime(4, 0) },
         affectSync = true
     )
 
@@ -246,6 +249,25 @@ class AppPreferences(
         key = "exam_history",
         initialValue = { ExamHistory() },
         affectSync = true
+    )
+
+    // A test being taken right now, so it survives Android closing the app. It belongs to this
+    // device only: never backed up or synced. The questions are written once when the test starts;
+    // the small answers record is what each tap writes.
+    override val examInProgress: SuspendedProperty<SavedExam?> = createNullableProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "exam_in_progress",
+        enableBackup = false,
+        affectSync = false,
+        initialValue = { null }
+    )
+
+    override val examInProgressAnswers: SuspendedProperty<SavedAnswers?> = createNullableProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "exam_in_progress_answers",
+        enableBackup = false,
+        affectSync = false,
+        initialValue = { null }
     )
 
 }

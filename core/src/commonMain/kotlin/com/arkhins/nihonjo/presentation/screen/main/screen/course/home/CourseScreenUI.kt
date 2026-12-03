@@ -3,6 +3,7 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.course.home
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import kotlinx.datetime.LocalDate
+import com.arkhins.nihonjo.core.course.CoursePace
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.TodayCards
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
@@ -12,8 +13,12 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.home.CourseScr
 fun CourseScreenUI(
     state: State<ScreenState>,
     onTargetSelected: (JlptLevel) -> Unit,
+    onStartLevelSelected: (JlptLevel) -> Unit,
     onExamDateSelected: (LocalDate) -> Unit,
+    onOwnPaceSelected: (CoursePace) -> Unit,
     onKanjiWritingChanged: (Boolean) -> Unit,
+    onReviewDaysSelected: (Int) -> Unit,
+    onKnowsKanaSelected: (Boolean) -> Unit,
     onSaveSetup: () -> Unit,
     onEditSetup: () -> Unit,
     onCancelEdit: () -> Unit,
@@ -35,8 +40,12 @@ fun CourseScreenUI(
         is ScreenState.Setup -> CourseSetupUI(
             state = current,
             onTargetSelected = onTargetSelected,
+            onStartLevelSelected = onStartLevelSelected,
             onExamDateSelected = onExamDateSelected,
+            onOwnPaceSelected = onOwnPaceSelected,
             onKanjiWritingChanged = onKanjiWritingChanged,
+            onReviewDaysSelected = onReviewDaysSelected,
+            onKnowsKanaSelected = onKnowsKanaSelected,
             onSave = onSaveSetup,
             onCancel = onCancelEdit
         )

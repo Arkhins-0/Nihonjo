@@ -18,7 +18,9 @@ import kotlin.time.Duration
 @Serializable
 data class VocabPracticeScreenConfiguration(
     val cards: List<Card>,
-    val practiceType: ScreenVocabPracticeType
+    val practiceType: ScreenVocabPracticeType,
+    /** Skip the options page (card count, shuffle) and begin: the course has already picked the day's cards. */
+    val startAtOnce: Boolean = false
 ) {
 
     @Serializable
@@ -63,6 +65,10 @@ sealed interface VocabReviewState {
         val exampleSentence: VocabExampleSentence?
         val showMeaningInFront: Boolean
         val showAnswer: State<Boolean>
+        /** A new word being taught: everything is shown and "Got it" moves on; no grade yet. */
+        val isLesson: Boolean
+        /** Parts of [reading] holding a kanji not met yet: their furigana shows on the question too. */
+        val readingHelp: Set<Int>
     }
 
     interface Reading : VocabReviewState {
@@ -108,7 +114,9 @@ data class SelectedReadingAnswer(
 data class VocabExampleSentence(
     val text: String,
     val furigana: FuriganaString,
-    val translation: String
+    val translation: String,
+    /** Parts of [furigana] holding a kanji not met yet: their reading shows on the question too. */
+    val help: Set<Int> = emptySet()
 )
 
 data class VocabPracticeReviewState(

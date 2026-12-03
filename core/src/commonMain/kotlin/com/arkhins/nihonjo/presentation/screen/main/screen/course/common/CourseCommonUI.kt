@@ -44,6 +44,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,6 +57,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.datetime.LocalDate
 import com.arkhins.nihonjo.core.course.JlptLevel
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.produceState
+import org.koin.compose.koinInject
+import com.arkhins.nihonjo.core.course.KnownKanji
+import com.arkhins.nihonjo.core.course.unmetKanjiParts
 import com.arkhins.nihonjo.core.course.parseFuriganaMarkup
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
@@ -430,12 +437,26 @@ fun CourseJapaneseText(
     val textStyle = if (fontFamily != null) style.copy(fontFamily = fontFamily) else style
     if (showFurigana) {
         val furigana = remember(markup) { parseFuriganaMarkup(markup) }
-        FuriganaText(
-            furiganaString = furigana,
-            color = color,
-            textStyle = textStyle,
-            modifier = modifier
-        )
+        // Inside ProvideKnownKanji, readings show only over kanji not met yet: the ones
+        // already learned are left for the learner to read.
+        val known = LocalKnownKanji.current
+        if (known == null) {
+            FuriganaText(
+                furiganaString = furigana,
+                color = color,
+                textStyle = textStyle,
+                modifier = modifier
+            )
+        } else {
+            FuriganaText(
+                furiganaString = furigana,
+                color = color,
+                annotationColor = Color.Transparent,
+                alwaysShownParts = remember(furigana, known) { furigana.unmetKanjiParts(known) },
+                textStyle = textStyle,
+                modifier = modifier
+            )
+        }
     } else {
         Text(
             text = remember(markup) { stripFuriganaMarkup(markup) },
@@ -444,6 +465,20 @@ fun CourseJapaneseText(
             modifier = modifier
         )
     }
+}
+
+/**
+ * The kanji the learner has met, for course text that shows readings only over the rest.
+ * Null (the default, and when no course runs) shows every reading.
+ */
+val LocalKnownKanji = compositionLocalOf<Set<Char>?> { null }
+
+/** Course text inside [content] shows furigana only over kanji the learner hasn't met yet. */
+@Composable
+fun ProvideKnownKanji(content: @Composable () -> Unit) {
+    val source = koinInject<KnownKanji>()
+    val known by produceState<Set<Char>?>(null) { value = source.get() }
+    CompositionLocalProvider(LocalKnownKanji provides known, content = content)
 }
 
 fun LocalDate.courseFormat(): String {

@@ -35,7 +35,7 @@ private fun UpdateTheme() {
             val style = when (it) {
                 PreferencesTheme.System -> UIUserInterfaceStyle.UIUserInterfaceStyleUnspecified
                 PreferencesTheme.Light -> UIUserInterfaceStyle.UIUserInterfaceStyleLight
-                PreferencesTheme.Dark -> UIUserInterfaceStyle.UIUserInterfaceStyleDark
+                PreferencesTheme.Dark, PreferencesTheme.Amoled -> UIUserInterfaceStyle.UIUserInterfaceStyleDark
             }
             controller.overrideUserInterfaceStyle = style
             controller.setNeedsStatusBarAppearanceUpdate()

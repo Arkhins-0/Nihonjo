@@ -56,16 +56,26 @@ class MainScreenViewModel(
     override val syncDialogState: StateFlow<SyncDialogState> = _syncDialogState
 
     override val showVersionChangeDialog: MutableState<Boolean> = mutableStateOf(false)
+    override val showTutorial: MutableState<Boolean> = mutableStateOf(false)
 
     init {
 
         viewModelScope.launch {
             val currentVersion = BuildConfig.versionName
-            val showVersionNotification = appPreferences
-                .lastAppVersionWhenChangesDialogShown.get() != currentVersion
-            if (!showVersionNotification) return@launch
+            val lastShown = appPreferences.lastAppVersionWhenChangesDialogShown.get()
+            if (lastShown == currentVersion) return@launch
 
             appPreferences.lastAppVersionWhenChangesDialogShown.set(currentVersion)
+
+            // A fresh install has no earlier version to compare with: it gets the tutorial once,
+            // not an "app updated" note about changes it never saw.
+            if (lastShown.isEmpty()) {
+                if (!appPreferences.tutorialSeen.get()) {
+                    appPreferences.tutorialSeen.set(true)
+                    showTutorial.value = true
+                }
+                return@launch
+            }
 
             val notification = MainSnackbarNotification(
                 message = getString(Res.string.update_snackbar_title),

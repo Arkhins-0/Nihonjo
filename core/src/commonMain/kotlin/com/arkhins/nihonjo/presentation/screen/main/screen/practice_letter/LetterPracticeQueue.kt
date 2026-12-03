@@ -8,6 +8,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import com.arkhins.nihonjo.core.analytics.AnalyticsManager
+import com.arkhins.nihonjo.core.srs.LetterPracticeType
 import com.arkhins.nihonjo.core.srs.SrsCardRepository
 import com.arkhins.nihonjo.core.srs.SrsScheduler
 import com.arkhins.nihonjo.core.time.TimeUtils
@@ -92,16 +93,27 @@ class DefaultLetterPracticeQueue(
         return LetterPracticeQueueState.Loading
     }
 
+    /**
+     * New kanji and kana on recognition cards are taught first, unless they were already
+     * learned by writing them. Writing practice teaches a new character through its own
+     * "Learn this kanji" step.
+     */
+    override suspend fun teachesFirst(item: LetterPracticeQueueItem): Boolean =
+        item.descriptor is LetterPracticeQueueItemDescriptor.Reading &&
+                srsCardRepository.get(LetterPracticeType.Writing.toSrsKey(item.descriptor.character))?.lastReview == null
+
     override suspend fun getReviewState(
         item: LetterPracticeQueueItem,
-        answers: PracticeAnswers
+        answers: PracticeAnswers,
+        isLesson: Boolean
     ): LetterPracticeQueueState {
         return LetterPracticeQueueState.Review(
             descriptor = item.descriptor,
             data = item.data.await(),
             currentItemRepeat = item.repeats,
             progress = getProgress(),
-            answers = answers
+            answers = answers,
+            isLesson = isLesson
         )
     }
 

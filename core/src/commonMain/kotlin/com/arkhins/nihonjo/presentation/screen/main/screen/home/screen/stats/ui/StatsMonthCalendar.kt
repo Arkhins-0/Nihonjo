@@ -1,24 +1,27 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.DateTimeUnit
@@ -26,9 +29,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
-import com.arkhins.nihonjo.presentation.common.copyCentered
-import com.arkhins.nihonjo.presentation.common.textDp
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.IndicatorCircle
+import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.RefreshableStats
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.TimePeriodStats
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.YearMonth
@@ -37,85 +38,68 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.Yea
 // Weeks start on Sunday.
 private val DayLabels = listOf("日", "月", "火", "水", "木", "金", "土")
 
-sealed interface MonthCalendarItem {
-
-    val dayNumber: Int
-
-    data class DayFromOtherMonth(override val dayNumber: Int) : MonthCalendarItem
-
-    data class DayFromCurrentMonth(
-        override val dayNumber: Int,
-        val isPracticed: Boolean,
-        val isToday: Boolean
-    ) : MonthCalendarItem
-
-}
-
+/**
+ * A month of study. A studied day is a rose circle, fuller the more reviews it had; today
+ * has a rose ring; the tapped day a dark one. Tapping a day of the month selects it.
+ */
 @Composable
 fun StatsMonthCalendar(
     today: LocalDate,
-    monthStats: RefreshableStats<YearMonth, TimePeriodStats>
+    monthStats: RefreshableStats<YearMonth, TimePeriodStats>,
+    selectedDay: LocalDate? = null,
+    onDaySelected: (LocalDate) -> Unit = {}
 ) {
 
     val yearMonth = monthStats.selectedTimePeriodState.value
-    val currentStats = monthStats.statsState.value
+    val reviews = monthStats.statsState.value.dateToReviewsMap
+    val most = reviews.values.maxOfOrNull { it.size }?.coerceAtLeast(1) ?: 1
 
     val firstDayOfMonth = yearMonth.monthStart
-    val firstDay = firstDayOfMonth.minus(
-        DatePeriod(days = firstDayOfMonth.dayOfWeek.isoDayNumber % 7)
-    )
+    val firstDay = firstDayOfMonth.minus(DatePeriod(days = firstDayOfMonth.dayOfWeek.isoDayNumber % 7))
+    val lastDayOfMonth = firstDayOfMonth.plus(1, DateTimeUnit.MONTH).minus(1, DateTimeUnit.DAY)
+    val lastDay = lastDayOfMonth.plus(6 - lastDayOfMonth.dayOfWeek.isoDayNumber % 7, DateTimeUnit.DAY)
 
-    val lastDayOfMonth = firstDayOfMonth.plus(1, DateTimeUnit.MONTH)
-        .minus(1, DateTimeUnit.DAY)
-    val lastDay = lastDayOfMonth.plus(
-        value = 6 - lastDayOfMonth.dayOfWeek.isoDayNumber % 7,
-        unit = DateTimeUnit.DAY
-    )
-
-    val gridItems = mutableListOf<MonthCalendarItem>()
-
-    var day = firstDay
-    while (day <= lastDay) {
-        if (day.month != yearMonth.month) {
-            gridItems.add(MonthCalendarItem.DayFromOtherMonth(dayNumber = day.dayOfMonth))
-        } else {
-            gridItems.add(
-                MonthCalendarItem.DayFromCurrentMonth(
-                    dayNumber = day.dayOfMonth,
-                    isPracticed = currentStats.dateToReviewsMap.containsKey(day),
-                    isToday = day == today
-                )
-            )
+    val days = buildList {
+        var day = firstDay
+        while (day <= lastDay) {
+            add(day)
+            day = day.plus(1, DateTimeUnit.DAY)
         }
-        day = day.plus(1, DateTimeUnit.DAY)
     }
 
     Column(
-        modifier = Modifier.fillMaxWidth().wrapContentSize(),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
 
-
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             DayLabels.forEach {
                 Text(
                     text = it,
-                    modifier = Modifier.weight(1f)
-                        .wrapContentWidth()
-                        .size(45.dp)
-                        .wrapContentSize(),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontSize = 22.textDp
+                    modifier = Modifier.weight(1f).padding(bottom = 4.dp),
+                    style = MaterialTheme.typography.labelLarge,
+                    fontFamily = MaterialTheme.japaneseFontFamily,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
                 )
             }
         }
 
-        gridItems.chunked(7).forEach { weekDays ->
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.height(IntrinsicSize.Min)
-            ) {
-                weekDays.forEach { MonthCalendarDay(it) }
+        days.chunked(7).forEach { week ->
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                week.forEach { day ->
+                    val inMonth = day.month == yearMonth.month
+                    MonthDay(
+                        day = day,
+                        inMonth = inMonth,
+                        // How full the circle is: a light day still shows clearly.
+                        strength = reviews[day]?.takeIf { inMonth }?.let { 0.3f + 0.7f * it.size / most },
+                        isToday = day == today,
+                        isSelected = day == selectedDay,
+                        onClick = { onDaySelected(day) }
+                    )
+                }
             }
         }
     }
@@ -123,69 +107,46 @@ fun StatsMonthCalendar(
 }
 
 @Composable
-private fun RowScope.MonthCalendarDay(item: MonthCalendarItem) {
-
-    val bgColor: Color
-    val textColor: Color
-    val todayIndicatorColor: Color
-
-    when (item) {
-        is MonthCalendarItem.DayFromOtherMonth -> {
-            bgColor = MaterialTheme.colorScheme.surface
-            textColor = MaterialTheme.colorScheme.onSurface.copy(0.5f)
-            todayIndicatorColor = bgColor
-        }
-
-        is MonthCalendarItem.DayFromCurrentMonth -> {
-            if (item.isPracticed) {
-                bgColor = MaterialTheme.colorScheme.primary
-                textColor = MaterialTheme.colorScheme.onPrimary
-            } else {
-                bgColor = MaterialTheme.colorScheme.surface
-                textColor = MaterialTheme.colorScheme.onSurface
-            }
-
-            todayIndicatorColor = when {
-                !item.isToday -> Color.Transparent
-                else -> textColor
-            }
-        }
+private fun RowScope.MonthDay(
+    day: LocalDate,
+    inMonth: Boolean,
+    strength: Float?,
+    isToday: Boolean,
+    isSelected: Boolean,
+    onClick: () -> Unit
+) {
+    val scheme = MaterialTheme.colorScheme
+    val fill = strength?.let { scheme.primary.copy(alpha = it) } ?: Color.Transparent
+    val textColor = when {
+        !inMonth -> scheme.onSurface.copy(alpha = 0.3f)
+        strength != null && strength > 0.6f -> scheme.onPrimary
+        else -> scheme.onSurface
     }
-
-    Layout(
-        content = {
+    val ring = when {
+        isSelected && inMonth -> scheme.onSurface
+        isToday && inMonth -> scheme.primary
+        else -> Color.Transparent
+    }
+    Box(
+        modifier = Modifier.weight(1f),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .sizeIn(maxWidth = 44.dp)
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .clip(CircleShape)
+                .background(fill)
+                .border(2.dp, ring, CircleShape)
+                .then(if (inMonth) Modifier.clickable(onClick = onClick) else Modifier),
+            contentAlignment = Alignment.Center
+        ) {
             Text(
-                text = item.dayNumber.toString(),
-                color = textColor,
-                style = MaterialTheme.typography.bodyMedium.copyCentered()
-            )
-            IndicatorCircle(
-                color = todayIndicatorColor
-            )
-        },
-        modifier = Modifier
-            .weight(1f)
-            .wrapContentWidth()
-            .background(bgColor, MaterialTheme.shapes.medium)
-            .padding(4.dp)
-            .aspectRatio(1f)
-            .wrapContentSize()
-    ) { measurables, constraints ->
-        val minConstraints = constraints.copy(minWidth = 0, minHeight = 0)
-        val textPlaceable = measurables.first().measure(minConstraints)
-        val indicatorPlaceable = measurables.last().measure(minConstraints)
-
-        val height = textPlaceable.height + indicatorPlaceable.height * 2
-        val width = height
-
-        layout(width, height) {
-            indicatorPlaceable.place(
-                width - indicatorPlaceable.width,
-                0
-            )
-            textPlaceable.place(
-                width / 2 - textPlaceable.width / 2,
-                height / 2 - textPlaceable.height / 2,
+                text = day.dayOfMonth.toString(),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = if (isToday && inMonth) FontWeight.Bold else FontWeight.Medium,
+                color = textColor
             )
         }
     }

@@ -25,6 +25,8 @@ fun VocabPracticeScreen(
         state = viewModel.state.collectAsState(),
         onConfigured = { viewModel.configure() },
         onFlashcardAnswerRevealClick = { viewModel.revealFlashcard() },
+        onFlashcardAnswerHideClick = { viewModel.hideFlashcard() },
+        onLessonDoneClick = { viewModel.completeLesson() },
         onReadingPickerAnswerSelected = { viewModel.submitReadingPickerAnswer(it) },
         onNext = { viewModel.next(it) },
         onInfoClick = { mainNavigationState.navigate(MainDestination.Info(it.vocabReference)) },

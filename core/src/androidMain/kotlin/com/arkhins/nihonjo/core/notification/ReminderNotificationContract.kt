@@ -21,8 +21,3 @@ interface ReminderNotificationContract {
     }
 
 }
-
-data class ReminderNotificationConfiguration(
-    val enabled: Boolean,
-    val time: LocalTime
-)

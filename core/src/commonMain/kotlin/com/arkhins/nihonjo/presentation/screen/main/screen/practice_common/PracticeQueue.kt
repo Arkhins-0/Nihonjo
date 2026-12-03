@@ -32,6 +32,9 @@ interface PracticeQueue<State, Descriptor> {
 
     suspend fun initialize(items: List<Descriptor>)
     suspend fun submitAnswer(answer: PracticeAnswer)
+
+    /** "Got it" on a lesson card: the card comes back as a question a few cards later. */
+    suspend fun completeLesson()
     fun immediateFinish()
 
 }
@@ -77,7 +80,15 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
     protected lateinit var practiceStartInstant: Instant
     private lateinit var currentReviewStartInstant: Instant
 
-    private val submittedAnswersChannel = Channel<PracticeAnswer>()
+    /** A [PracticeAnswer], or [LessonDone] for "Got it" on a lesson card. */
+    private val submittedAnswersChannel = Channel<Any>()
+
+    /**
+     * New cards that are taught before they are asked: each is first shown as a lesson with
+     * everything visible, and leaves this set on "Got it". Nothing is saved for a lesson;
+     * only the answer to the question that follows schedules the card.
+     */
+    private val lessonsPending = mutableSetOf<SrsCardKey>()
 
     private val _state: MutableStateFlow<State> = MutableStateFlow(value = this.getLoadingState())
     override val state: StateFlow<State> = _state
@@ -87,9 +98,12 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
     init {
         submittedAnswersChannel.consumeAsFlow()
             .debounceFirst()
-            .onEach { handleAnswer(it) }
+            .onEach { if (it is PracticeAnswer) handleAnswer(it) else handleLessonDone() }
             .launchIn(practiceScope)
     }
+
+    /** Whether a new card of this kind opens as a lesson. Off unless a practice turns it on. */
+    protected open suspend fun teachesFirst(item: QueueItem): Boolean = false
 
     protected abstract suspend fun Descriptor.toQueueItem(): QueueItem
     protected abstract fun createSummaryItem(
@@ -98,17 +112,27 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
     ): SummaryItem
 
     protected abstract fun getLoadingState(): State
-    protected abstract suspend fun getReviewState(item: QueueItem, answers: PracticeAnswers): State
+    protected abstract suspend fun getReviewState(
+        item: QueueItem,
+        answers: PracticeAnswers,
+        isLesson: Boolean
+    ): State
     protected abstract fun getSummaryState(): State
 
     override suspend fun initialize(items: List<Descriptor>) {
         practiceStartInstant = timeUtils.now()
         queue = items.map { it.toQueueItem() }.toMutableList()
+        queue.filter { it.srsCard.lastReview == null && teachesFirst(it) }
+            .forEach { lessonsPending.add(it.srsCardKey) }
         updateState()
     }
 
     override suspend fun submitAnswer(answer: PracticeAnswer) {
         submittedAnswersChannel.send(answer)
+    }
+
+    override suspend fun completeLesson() {
+        submittedAnswersChannel.send(LessonDone)
     }
 
     override fun immediateFinish() {
@@ -139,7 +163,18 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
         )
     }
 
+    private suspend fun handleLessonDone() {
+        val item = queue.firstOrNull() ?: return
+        if (!lessonsPending.remove(item.srsCardKey)) return
+        // A few cards later, so the answer has to be recalled rather than read off the lesson.
+        queue.removeAt(0)
+        queue.add(min(LESSON_TO_QUESTION_DISTANCE, queue.size), item)
+        updateState()
+    }
+
     private suspend fun handleAnswer(answer: PracticeAnswer) {
+        // A lesson can't be graded: only "Got it" moves on from it.
+        if (queue.firstOrNull()?.srsCardKey in lessonsPending) return
         val item = queue.removeFirstOrNull() ?: return
         val updatedItem = item.copyForRepeat(answer)
 
@@ -173,7 +208,11 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
             item.data.await()
             currentReviewStartInstant = timeUtils.now()
 
-            _state.value = getReviewState(item, getAnswers(srsAnswers))
+            _state.value = getReviewState(
+                item = item,
+                answers = getAnswers(srsAnswers),
+                isLesson = item.srsCardKey in lessonsPending
+            )
 
             queue.getOrNull(1)?.apply {
                 data.start()
@@ -238,7 +277,12 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
     companion object {
         private const val MIN_QUEUE_POSITION_SHIFT = 3
         private const val MAX_QUEUE_POSITION_SHIFT = 10
+
+        /** How many cards come between a lesson and its first question. */
+        private const val LESSON_TO_QUESTION_DISTANCE = 3
     }
+
+    private object LessonDone
 
 }
 

@@ -207,12 +207,11 @@ private fun ChoiceQuiz(
                     }
                 }
             ) {
-                Text(
-                    text = choice,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontSize = 18.sp,
-                    fontFamily = MaterialTheme.japaneseFontFamily,
-                    fontWeight = FontWeight.Medium,
+                // Choices carry readings like the sentence does, and follow the furigana switch.
+                CourseJapaneseText(
+                    markup = choice,
+                    showFurigana = showFurigana,
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, fontWeight = FontWeight.Medium),
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -253,6 +252,7 @@ private fun OrderingQuiz(
                     val partIndex = order.getOrNull(slot)
                     PartChip(
                         text = partIndex?.let { quiz.parts[it] } ?: "　　",
+                        showFurigana = showFurigana,
                         border = when {
                             result == null -> MaterialTheme.colorScheme.outline
                             partIndex == slot -> success
@@ -275,6 +275,7 @@ private fun OrderingQuiz(
             shuffled.filter { it !in order }.forEach { index ->
                 PartChip(
                     text = quiz.parts[index],
+                    showFurigana = showFurigana,
                     border = MaterialTheme.colorScheme.primary,
                     container = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
                     onClick = { order.add(index) }
@@ -288,7 +289,7 @@ private fun OrderingQuiz(
         )
     } else {
         Text(
-            text = stripFuriganaMarkup(quiz.prefix.orEmpty()) + quiz.parts.joinToString("") +
+            text = stripFuriganaMarkup(quiz.prefix.orEmpty()) + quiz.parts.joinToString("") { stripFuriganaMarkup(it) } +
                     stripFuriganaMarkup(quiz.suffix.orEmpty()),
             style = MaterialTheme.typography.bodyLarge,
             fontFamily = MaterialTheme.japaneseFontFamily,
@@ -321,6 +322,7 @@ private fun QuizFeedback(step: GrammarStep.Quiz, correct: Boolean) {
 @Composable
 private fun PartChip(
     text: String,
+    showFurigana: Boolean,
     border: Color,
     container: Color = Color.Transparent,
     onClick: () -> Unit
@@ -332,11 +334,10 @@ private fun PartChip(
             .border(1.5.dp, border, MaterialTheme.shapes.small)
             .clickable(onClick = onClick)
     ) {
-        Text(
-            text = text,
-            style = MaterialTheme.typography.titleMedium,
-            fontFamily = MaterialTheme.japaneseFontFamily,
-            fontWeight = FontWeight.Medium,
+        CourseJapaneseText(
+            markup = text,
+            showFurigana = showFurigana,
+            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium),
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
         )
     }

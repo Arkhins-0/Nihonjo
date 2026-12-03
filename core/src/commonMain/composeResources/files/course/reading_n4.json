@@ -3,9 +3,9 @@
   "passages": [
     {
       "id": "n4-r01",
-      "title": "会社のメール",
+      "title": "会社[かいしゃ]のメール",
       "kind": "short",
-      "text": "林[はやし]さん\n\nあしたの会議[かいぎ]は十時からの予定[よてい]でしたが、部長[ぶちょう]が急に出張[しゅっちょう]することになったので、あさっての午後二時に変[か]わりました。部長は、あさっての朝、出張から帰ってくるそうです。\n\n会議の資料[しりょう]は、今日中[きょうじゅう]に五人分[ごにんぶん]コピーして、会議室[かいぎしつ]の机[つくえ]の上に置[お]いておいてください。会議室のかぎは、受付[うけつけ]で借りてください。何か質問があれば、わたしに電話してください。\n\n山本",
+      "text": "林[はやし]さん\n\nあしたの会議[かいぎ]は十時[じゅうじ]からの予定[よてい]でしたが、部長[ぶちょう]が急[きゅう]に出張[しゅっちょう]することになったので、あさっての午後[ごご]二時[にじ]に変[か]わりました。部長[ぶちょう]は、あさっての朝[あさ]、出張[しゅっちょう]から帰[かえ]ってくるそうです。\n\n会議[かいぎ]の資料[しりょう]は、今日中[きょうじゅう]に五人分[ごにんぶん]コピーして、会議室[かいぎしつ]の机[つくえ]の上[うえ]に置[お]いておいてください。会議[かいぎ]室[しつ]のかぎは、受付[うけつけ]で借[か]りてください。何[なに]か質問[しつもん]があれば、わたしに電話[でんわ]してください。\n\n山本[やまもと]",
       "translation": "Mr. Hayashi,\n\nTomorrow's meeting was scheduled for ten o'clock, but because the department manager suddenly has to go on a business trip, it has been changed to two o'clock the day after tomorrow. I hear the manager will come back from the trip on the morning of that day.\n\nPlease make five copies of the meeting materials today and leave them on the desk in the meeting room. Please borrow the meeting room key at reception. If you have any questions, please call me.\n\nYamamoto",
       "vocab": [
         {
@@ -51,23 +51,23 @@
       ],
       "questions": [
         {
-          "question": "林[はやし]さんは、今日 何をしなければなりませんか。",
+          "question": "林[はやし]さんは、今日[きょう] 何[なに]をしなければなりませんか。",
           "choices": [
-            "部長と いっしょに 出張に 行く",
-            "会議の 資料を コピーして、机の 上に 置いておく",
-            "山本さんに 電話を かける",
-            "十時から 会議に 出る"
+            "部長[ぶちょう]と いっしょに 出張[しゅっちょう]に 行[い]く",
+            "会議[かいぎ]の 資料[しりょう]を コピーして、机[つくえ]の 上[うえ]に 置[お]いておく",
+            "山本[やまもと]さんに 電話[でんわ]を かける",
+            "十時[じゅうじ]から 会議[かいぎ]に 出[で]る"
           ],
           "answer": 1,
-          "explanation": "Yamamoto asks him to copy the materials 今日中 and leave them on the desk. Calling is only needed if he has questions, and the meeting has moved from tomorrow at ten to the day after tomorrow."
+          "explanation": "Yamamoto asks him to copy the materials 今日[きょう]中[じゅう] and leave them on the desk. Calling is only needed if he has questions, and the meeting has moved from tomorrow at ten to the day after tomorrow."
         }
       ]
     },
     {
       "id": "n4-r02",
-      "title": "古い自転車",
+      "title": "古[ふる]い自転[じてん]車[しゃ]",
       "kind": "short",
-      "text": "先月、駅の近くに住んでいる友だちから、古い自転車をもらった。少しさびているが、まだ十分に乗[の]れる。\n\n今までは毎朝バスで会社に行っていたが、今は自転車で通[かよ]っている。バスより時間がかかるけれど、朝の空気が気持ちよくて、体の調子[ちょうし]もよくなった。バス代も使わなくなったので、とても助[たす]かっている。これからも、雨の日以外は、できるだけ自転車で通うつもりだ。",
+      "text": "先月[せんげつ]、駅[えき]の近[ちか]くに住[す]んでいる友[とも]だちから、古[ふる]い自転[じてん]車[しゃ]をもらった。少[すこ]しさびているが、まだ十分[じゅうぶん]に乗[の]れる。\n\n今[いま]までは毎朝[まいあさ]バスで会社[かいしゃ]に行[い]っていたが、今[いま]は自転[じてん]車[しゃ]で通[かよ]っている。バスより時間[じかん]がかかるけれど、朝[あさ]の空気[くうき]が気持[きも]ちよくて、体[からだ]の調子[ちょうし]もよくなった。バス代[だい]も使[つか]わなくなったので、とても助[たす]かっている。これからも、雨[あめ]の日[ひ]以外[いがい]は、できるだけ自転[じてん]車[しゃ]で通[かよ]うつもりだ。",
       "translation": "Last month I got an old bicycle from a friend who lives near the station. It is a little rusty, but it can still be ridden just fine.\n\nUntil now I took the bus to work every morning, but now I commute by bike. It takes longer than the bus, but the morning air feels good, and my health has improved too. I also no longer spend money on bus fares, which is a big help. From now on, too, I plan to cycle to work as much as possible, except on rainy days.",
       "vocab": [
         {
@@ -103,23 +103,23 @@
       ],
       "questions": [
         {
-          "question": "この人が自転車で会社に行くようになって、よかったことは何ですか。",
+          "question": "この人[ひと]が自転[じてん]車[しゃ]で会社[かいしゃ]に行[い]くようになって、よかったことは何[なん]ですか。",
           "choices": [
-            "バスより 早く 会社に 着くように なった",
-            "体の 調子が よくなって、バス代も かからなく なった",
-            "駅の 近くに 住めるように なった",
-            "新しい 自転車を 買うことが できた"
+            "バスより 早[はや]く 会社[かいしゃ]に 着[つ]くように なった",
+            "体[からだ]の 調子[ちょうし]が よくなって、バス代[だい]も かからなく なった",
+            "駅[えき]の 近[ちか]くに 住[す]めるように なった",
+            "新[あたら]しい 自転[じてん]車[しゃ]を 買[か]うことが できた"
           ],
           "answer": 1,
-          "explanation": "The writer says 体の調子もよくなった and バス代も使わなくなった. Cycling actually takes longer than the bus (バスより時間がかかる), and the bike is an old one received from a friend, not a new one."
+          "explanation": "The writer says 体[からだ]の調子[ちょうし]もよくなった and バス代[だい]も使[つか]わなくなった. Cycling actually takes longer than the bus (バスより時間[じかん]がかかる), and the bike is an old one received from a friend, not a new one."
         }
       ]
     },
     {
       "id": "n4-r03",
-      "title": "ごみの出し方",
+      "title": "ごみの出[だ]し方[かた]",
       "kind": "notice",
-      "text": "さくらマンションのみなさんへ\n\nごみを出す日\n・燃[も]えるごみ：月曜日と木曜日\n・プラスチック：水曜日\n・びん・かん：第[だい]二、第四金曜日\n・古い紙（新聞・雑誌[ざっし]）：第一土曜日\n\nごみは、その日の朝八時までに、一階の入口の横[よこ]に出してください。前の日の夜には出さないでください。夜に出すと、カラスがごみを食べてしまいます。\n\n管理人[かんりにん]",
+      "text": "さくらマンションのみなさんへ\n\nごみを出[だ]す日[ひ]\n・燃[も]えるごみ：月曜[げつよう]日[び]と木曜[もくよう]日[び]\n・プラスチック：水曜[すいよう]日[び]\n・びん・かん：第[だい]二[に]、第[だい]四[よん]金曜[きんよう]日[び]\n・古[ふる]い紙[かみ]（新聞[しんぶん]・雑誌[ざっし]）：第[だい]一[いち]土曜[どよう]日[び]\n\nごみは、その日[ひ]の朝[あさ]八時[はちじ]までに、一階[いっかい]の入口[いりぐち]の横[よこ]に出[だ]してください。前[まえ]の日[ひ]の夜[よる]には出[だ]さないでください。夜[よる]に出[だ]すと、カラスがごみを食[た]べてしまいます。\n\n管理人[かんりにん]",
       "translation": "To all residents of Sakura Mansion\n\nGarbage days\n- Burnable garbage: Mondays and Thursdays\n- Plastic: Wednesdays\n- Bottles and cans: second and fourth Fridays\n- Old paper (newspapers, magazines): first Saturday\n\nPlease put your garbage out beside the first-floor entrance by 8 a.m. on the collection day. Do not put it out the night before. If you put it out at night, crows will eat the garbage.\n\nThe building manager",
       "vocab": [
         {
@@ -160,26 +160,26 @@
       ],
       "questions": [
         {
-          "question": "今日は第[だい]二金曜日です。何を出すことができますか。",
+          "question": "今日[きょう]は第[だい]二[に]金曜[きんよう]日[び]です。何[なに]を出[だ]すことができますか。",
           "choices": [
-            "燃えるごみ",
+            "燃[も]えるごみ",
             "プラスチック",
             "びん・かん",
-            "古い 新聞"
+            "古[ふる]い 新聞[しんぶん]"
           ],
           "answer": 2,
-          "explanation": "Bottles and cans go out on the second and fourth Fridays (第二、第四金曜日). Old newspapers are only on the first Saturday."
+          "explanation": "Bottles and cans go out on the second and fourth Fridays (第[だい]二[に]、第[だい]四[よん]金曜[きんよう]日[び]). Old newspapers are only on the first Saturday."
         },
         {
-          "question": "ごみを出すとき、気をつけなければならないことは何ですか。",
+          "question": "ごみを出[だ]すとき、気[き]をつけなければならないことは何[なん]ですか。",
           "choices": [
-            "前の 日の 夜に 出すこと",
-            "管理人に ごみを わたすこと",
-            "朝 八時から 出すこと",
-            "朝 八時までに 入口の 横に 出すこと"
+            "前[まえ]の 日[ひ]の 夜[よる]に 出[だ]すこと",
+            "管理[かんり]人[にん]に ごみを わたすこと",
+            "朝[あさ] 八時[はちじ]から 出[だ]すこと",
+            "朝[あさ] 八時[はちじ]までに 入口[いりぐち]の 横[よこ]に 出[だ]すこと"
           ],
           "answer": 3,
-          "explanation": "その日の朝八時までに、一階の入口の横に出してください. Putting it out the night before is exactly what is forbidden, and the deadline is by eight, not from eight."
+          "explanation": "その日[ひ]の朝[あさ]八時[はちじ]までに、一階[いっかい]の入口[いりぐち]の横[よこ]に出[だ]してください. Putting it out the night before is exactly what is forbidden, and the deadline is by eight, not from eight."
         }
       ]
     },
@@ -187,7 +187,7 @@
       "id": "n4-r04",
       "title": "はじめてのアルバイト",
       "kind": "medium",
-      "text": "わたしは大学一年生のとき、はじめてアルバイトをしました。家の近くのコンビニで、週に三回、夕方から夜まで働[はたら]きました。\n\nはじめは、とても大変[たいへん]でした。レジの使い方をなかなか覚[おぼ]えられませんでしたし、お客[きゃく]さんの言っていることがわからなくて、何度も店長に聞きに行きました。でも、店長はいつも「ゆっくりでいいよ」と言ってくれました。\n\n三か月ぐらいたつと、仕事にもなれて、お客さんと話すのが楽しくなりました。毎晩[まいばん]来るおじいさんは、わたしの名前を覚えて、「今日もがんばってるね」と声[こえ]をかけてくれるようになりました。\n\nアルバイトで、わたしはお金をもらうことの大変さを知りました。そして、人と話すことが前より好きになりました。",
+      "text": "わたしは大学[だいがく]一年生[いちねんせい]のとき、はじめてアルバイトをしました。家[いえ]の近[ちか]くのコンビニで、週[しゅう]に三回[さんかい]、夕方[ゆうがた]から夜[よる]まで働[はたら]きました。\n\nはじめは、とても大変[たいへん]でした。レジの使[つか]い方[かた]をなかなか覚[おぼ]えられませんでしたし、お客[きゃく]さんの言[い]っていることがわからなくて、何度[なんど]も店長[てんちょう]に聞[き]きに行[い]きました。でも、店長[てんちょう]はいつも「ゆっくりでいいよ」と言[い]ってくれました。\n\n三[さん]か月[げつ]ぐらいたつと、仕事[しごと]にもなれて、お客[きゃく]さんと話[はな]すのが楽[たの]しくなりました。毎晩[まいばん]来[く]るおじいさんは、わたしの名前[なまえ]を覚[おぼ]えて、「今日[きょう]もがんばってるね」と声[こえ]をかけてくれるようになりました。\n\nアルバイトで、わたしはお金[かね]をもらうことの大変[たいへん]さを知[し]りました。そして、人[ひと]と話[はな]すことが前[まえ]より好[す]きになりました。",
       "translation": "I did a part-time job for the first time when I was a first-year university student. I worked at a convenience store near my home three times a week, from evening until night.\n\nAt first it was very hard. I just couldn't learn how to use the register, and I often didn't understand what customers were saying, so I went to ask the manager many times. But the manager always told me, 'Take your time.'\n\nAfter about three months I got used to the work, and talking with customers became fun. An old man who came every night learned my name and started greeting me with, 'Working hard again today, huh?'\n\nThrough the job I learned how hard it is to earn money. And I came to like talking with people more than before.",
       "vocab": [
         {
@@ -233,34 +233,34 @@
       ],
       "questions": [
         {
-          "question": "はじめ、この人が大変だったことは何ですか。",
+          "question": "はじめ、この人[ひと]が大変[たいへん]だったことは何[なん]ですか。",
           "choices": [
-            "夜 おそくまで 働かなければ ならなかったこと",
-            "店長が やさしく なかったこと",
-            "レジの 使い方や お客さんの 言うことが わからなかったこと",
-            "お客さんと 話すのが きらいだったこと"
+            "夜[よる] おそくまで 働[はたら]かなければ ならなかったこと",
+            "店長[てんちょう]が やさしく なかったこと",
+            "レジの 使[つか]い方[かた]や お客[きゃく]さんの 言[い]うことが わからなかったこと",
+            "お客[きゃく]さんと 話[はな]すのが きらいだったこと"
           ],
           "answer": 2,
           "explanation": "The second paragraph says she couldn't learn the register and didn't understand customers. The manager was kind (ゆっくりでいいよ), and late-night work is not mentioned as a difficulty."
         },
         {
-          "question": "この人がアルバイトをして、変[か]わったことは何ですか。",
+          "question": "この人[ひと]がアルバイトをして、変[か]わったことは何[なん]ですか。",
           "choices": [
-            "人と 話すことが 前より 好きに なった",
-            "お金を たくさん もらえるように なった",
-            "店長に なることが できた",
-            "コンビニで 買い物を しなく なった"
+            "人[ひと]と 話[はな]すことが 前[まえ]より 好[す]きに なった",
+            "お金[かね]を たくさん もらえるように なった",
+            "店長[てんちょう]に なることが できた",
+            "コンビニで 買[か]い物[もの]を しなく なった"
           ],
           "answer": 0,
-          "explanation": "The last sentence: 人と話すことが前より好きになりました. She learned that earning money is hard, not that she earned a lot."
+          "explanation": "The last sentence: 人[ひと]と話[はな]すことが前[まえ]より好[す]きになりました. She learned that earning money is hard, not that she earned a lot."
         }
       ]
     },
     {
       "id": "n4-r05",
-      "title": "電話のメモ",
+      "title": "電話[でんわ]のメモ",
       "kind": "short",
-      "text": "マイクさんへ\n\n12時ごろ、ABC旅行の田中さんから電話がありました。来週の京都[きょうと]旅行のホテルのことで、話したいことがあるそうです。マイクさんの携帯[けいたい]にも電話したそうですが、出なかったそうです。\n\n田中さんは今日5時まで会社にいるので、5時までに電話をしてください、と言っていました。電話番号[ばんごう]は03-1234-5678です。\n\n12:10　佐藤[さとう]",
+      "text": "マイクさんへ\n\n12時[じゅうにじ]ごろ、ABC旅行[りょこう]の田中[たなか]さんから電話[でんわ]がありました。来週[らいしゅう]の京都[きょうと]旅行[りょこう]のホテルのことで、話[はな]したいことがあるそうです。マイクさんの携帯[けいたい]にも電話[でんわ]したそうですが、出[で]なかったそうです。\n\n田中[たなか]さんは今日[きょう]5時[ごじ]まで会社[かいしゃ]にいるので、5時[ごじ]までに電話[でんわ]をしてください、と言[い]っていました。電話[でんわ]番号[ばんごう]は03-1234-5678です。\n\n12:10　佐藤[さとう]",
       "translation": "To Mike,\n\nAround twelve o'clock, Mr. Tanaka from ABC Travel called. He says there is something he wants to talk to you about regarding the hotel for next week's Kyoto trip. He says he also called your mobile phone, but you didn't answer.\n\nHe said he will be at his office until five today, so please call him by five. His phone number is 03-1234-5678.\n\n12:10, Sato",
       "vocab": [
         {
@@ -291,23 +291,23 @@
       ],
       "questions": [
         {
-          "question": "マイクさんは、何をしなければなりませんか。",
+          "question": "マイクさんは、何[なに]をしなければなりませんか。",
           "choices": [
-            "5時までに 田中さんに 電話する",
-            "5時までに ABC旅行へ 行く",
-            "来週、田中さんと ホテルへ 行く",
-            "12時ごろ 佐藤さんに 電話する"
+            "5時[ごじ]までに 田中[たなか]さんに 電話[でんわ]する",
+            "5時[ごじ]までに ABC旅行[りょこう]へ 行[い]く",
+            "来週[らいしゅう]、田中[たなか]さんと ホテルへ 行[い]く",
+            "12時[じゅうにじ]ごろ 佐藤[さとう]さんに 電話[でんわ]する"
           ],
           "answer": 0,
-          "explanation": "Tanaka asked for a call back by five (5時までに電話をしてください). Twelve o'clock is when Tanaka called, and Sato is the person who wrote the memo."
+          "explanation": "Tanaka asked for a call back by five (5時[ごじ]までに電話[でんわ]をしてください). Twelve o'clock is when Tanaka called, and Sato is the person who wrote the memo."
         }
       ]
     },
     {
       "id": "n4-r06",
-      "title": "料理教室のお知らせ",
+      "title": "料理[りょうり]教室[きょうしつ]のお知[し]らせ",
       "kind": "notice",
-      "text": "市民[しみん]センター　料理教室のお知らせ\n\n「やさしい和食[わしょく]を作りましょう」\n\n日時：6月14日（土）午前10時～午後1時\n場所：市民センター　2階　料理室\nお金：1,000円（材料[ざいりょう]のお金です）\n人数[にんずう]：20人\n\n申[もう]し込[こ]み：6月7日（土）までに、電話かメールで申し込んでください。申し込む人が多いときは、早く申し込んだ人から20人までです。\n\nエプロンとタオルを持ってきてください。作った料理は、みんなでいっしょに食べます。",
+      "text": "市民[しみん]センター　料理[りょうり]教室[きょうしつ]のお知[し]らせ\n\n「やさしい和食[わしょく]を作[つく]りましょう」\n\n日時[にちじ]：6月[ろくがつ]14日[じゅうよっか]（土[ど]）午前[ごぜん]10時[じゅうじ]～午後[ごご]1時[いちじ]\n場所[ばしょ]：市民[しみん]センター　2階[にかい]　料理[りょうり]室[しつ]\nお金[かね]：1,000円[せんえん]（材料[ざいりょう]のお金[かね]です）\n人数[にんずう]：20人[にじゅうにん]\n\n申[もう]し込[こ]み：6月[ろくがつ]7日[なのか]（土[ど]）までに、電話[でんわ]かメールで申[もう]し込[こ]んでください。申[もう]し込[こ]む人[ひと]が多[おお]いときは、早[はや]く申[もう]し込[こ]んだ人[ひと]から20人[にじゅうにん]までです。\n\nエプロンとタオルを持[も]ってきてください。作[つく]った料理[りょうり]は、みんなでいっしょに食[た]べます。",
       "translation": "Community Center - Cooking Class Notice\n\n'Let's Make Easy Japanese Food'\n\nDate and time: Saturday, June 14, 10 a.m. - 1 p.m.\nPlace: Community Center, 2nd floor, cooking room\nFee: 1,000 yen (for ingredients)\nCapacity: 20 people\n\nApplication: Please apply by phone or e-mail by Saturday, June 7. If many people apply, the first 20 to apply will be accepted.\n\nPlease bring an apron and a towel. We will all eat the food we make together.",
       "vocab": [
         {
@@ -348,23 +348,23 @@
       ],
       "questions": [
         {
-          "question": "この料理教室に出たい人は、どうしなければなりませんか。",
+          "question": "この料理[りょうり]教室[きょうしつ]に出[で]たい人[ひと]は、どうしなければなりませんか。",
           "choices": [
-            "6月14日に 市民センターで 申し込む",
-            "6月7日までに 電話か メールで 申し込む",
-            "6月7日までに 1,000円を はらう",
-            "材料を 買って 持っていく"
+            "6月[ろくがつ]14日[じゅうよっか]に 市民[しみん]センターで 申[もう]し込[こ]む",
+            "6月[ろくがつ]7日[なのか]までに 電話[でんわ]か メールで 申[もう]し込[こ]む",
+            "6月[ろくがつ]7日[なのか]までに 1,000円[せんえん]を はらう",
+            "材料[ざいりょう]を 買[か]って 持[も]っていく"
           ],
           "answer": 1,
-          "explanation": "申し込み: 6月7日（土）までに、電話かメールで申し込んでください. The 1,000 yen is the ingredient fee; the notice does not say it must be paid by June 7, and the ingredients are not brought by participants."
+          "explanation": "申[もう]し込[こ]み: 6月[ろくがつ]7日[なのか]（土[ど]）までに、電話[でんわ]かメールで申[もう]し込[こ]んでください. The 1,000 yen is the ingredient fee; the notice does not say it must be paid by June 7, and the ingredients are not brought by participants."
         },
         {
-          "question": "この料理教室について、正しいものはどれですか。",
+          "question": "この料理[りょうり]教室[きょうしつ]について、正[ただ]しいものはどれですか。",
           "choices": [
-            "料理教室は 午後だけです",
-            "作った 料理は 家に 持って 帰ります",
-            "だれでも、当日 行けば 出られます",
-            "申し込んでも、出られない ことが あります"
+            "料理[りょうり]教室[きょうしつ]は 午後[ごご]だけです",
+            "作[つく]った 料理[りょうり]は 家[いえ]に 持[も]って 帰[かえ]ります",
+            "だれでも、当日[とうじつ] 行[い]けば 出[で]られます",
+            "申[もう]し込[こ]んでも、出[で]られない ことが あります"
           ],
           "answer": 3,
           "explanation": "If many people apply, only the first 20 are accepted, so someone who applies may not get a place. The class starts at 10 a.m., the food is eaten together on the spot, and an application in advance is required."
@@ -373,9 +373,9 @@
     },
     {
       "id": "n4-r07",
-      "title": "電車の中で",
+      "title": "電車[でんしゃ]の中[なか]で",
       "kind": "medium",
-      "text": "先週の金曜日、会社の帰りに、電車の中でスマホをなくしました。家に着いてから、かばんの中を見ましたが、どこにもありませんでした。スマホの中には、家族の写真や友だちの電話番号[ばんごう]がたくさん入っています。とても心配[しんぱい]になりました。\n\nすぐに妻[つま]の電話を借りて、駅に電話しました。駅の人は「今はまだありませんが、見つかったら連絡[れんらく]します」と言いました。\n\n次[つぎ]の日の朝、駅から電話がありました。若[わか]い男の人が、電車のいすの上にあったスマホを、駅に持ってきてくれたそうです。わたしはすぐに駅へ取[と]りに行きました。\n\nその人の名前はわかりませんでしたが、本当[ほんとう]にうれしかったです。わたしも、だれかが困[こま]っていたら、助[たす]けてあげたいと思いました。",
+      "text": "先週[せんしゅう]の金曜[きんよう]日[び]、会社[かいしゃ]の帰[かえ]りに、電車[でんしゃ]の中[なか]でスマホをなくしました。家[いえ]に着[つ]いてから、かばんの中[なか]を見[み]ましたが、どこにもありませんでした。スマホの中[なか]には、家族[かぞく]の写真[しゃしん]や友[とも]だちの電話[でんわ]番号[ばんごう]がたくさん入[はい]っています。とても心配[しんぱい]になりました。\n\nすぐに妻[つま]の電話[でんわ]を借[か]りて、駅[えき]に電話[でんわ]しました。駅[えき]の人[ひと]は「今[いま]はまだありませんが、見[み]つかったら連絡[れんらく]します」と言[い]いました。\n\n次[つぎ]の日[ひ]の朝[あさ]、駅[えき]から電話[でんわ]がありました。若[わか]い男[おとこ]の人[ひと]が、電車[でんしゃ]のいすの上[うえ]にあったスマホを、駅[えき]に持[も]ってきてくれたそうです。わたしはすぐに駅[えき]へ取[と]りに行[い]きました。\n\nその人[ひと]の名前[なまえ]はわかりませんでしたが、本当[ほんとう]にうれしかったです。わたしも、だれかが困[こま]っていたら、助[たす]けてあげたいと思[おも]いました。",
       "translation": "Last Friday, on my way home from work, I lost my smartphone on the train. After I got home I looked in my bag, but it wasn't anywhere. My phone has lots of family photos and friends' phone numbers in it. I got very worried.\n\nI immediately borrowed my wife's phone and called the station. The station staff said, 'We don't have it yet, but we'll contact you if it's found.'\n\nThe next morning the station called me. Apparently a young man had brought the phone, which had been on a train seat, to the station. I went to the station right away to pick it up.\n\nI didn't learn that person's name, but I was really happy. I thought that I, too, want to help someone if they are in trouble.",
       "vocab": [
         {
@@ -421,37 +421,37 @@
       ],
       "questions": [
         {
-          "question": "この人は、どうして心配[しんぱい]になりましたか。",
+          "question": "この人[ひと]は、どうして心配[しんぱい]になりましたか。",
           "choices": [
-            "スマホに 家族の 写真や 友だちの 電話番号が 入っていたから",
-            "駅の 人が スマホを 見つけて くれなかったから",
-            "妻の 電話が 使えなかったから",
-            "会社に スマホを わすれたから"
+            "スマホに 家族[かぞく]の 写真[しゃしん]や 友[とも]だちの 電話[でんわ]番号[ばんごう]が 入[はい]っていたから",
+            "駅[えき]の 人[ひと]が スマホを 見[み]つけて くれなかったから",
+            "妻[つま]の 電話[でんわ]が 使[つか]えなかったから",
+            "会社[かいしゃ]に スマホを わすれたから"
           ],
           "answer": 0,
-          "explanation": "Right before とても心配になりました, he explains that the phone holds family photos and friends' numbers. The station did find it, and it was lost on the train, not at the office."
+          "explanation": "Right before とても心配[しんぱい]になりました, he explains that the phone holds family photos and friends' numbers. The station did find it, and it was lost on the train, not at the office."
         },
         {
-          "question": "スマホを駅に持ってきたのは、だれですか。",
+          "question": "スマホを駅[えき]に持[も]ってきたのは、だれですか。",
           "choices": [
-            "この 人の 妻",
-            "駅の 人",
-            "この 人の 友だち",
-            "若い 男の 人"
+            "この 人[ひと]の 妻[つま]",
+            "駅[えき]の 人[ひと]",
+            "この 人[ひと]の 友[とも]だち",
+            "若[わか]い 男[おとこ]の 人[ひと]"
           ],
           "answer": 3,
-          "explanation": "若い男の人が、電車のいすの上にあったスマホを、駅に持ってきてくれたそうです. The station staff only phoned him."
+          "explanation": "若[わか]い男[おとこ]の人[ひと]が、電車[でんしゃ]のいすの上[うえ]にあったスマホを、駅[えき]に持[も]ってきてくれたそうです. The station staff only phoned him."
         },
         {
-          "question": "この人は、このことのあと、どう思いましたか。",
+          "question": "この人[ひと]は、このことのあと、どう思[おも]いましたか。",
           "choices": [
-            "電車の 中では スマホを 使わないように したい",
-            "持ってきて くれた 人に 会って お礼を 言いたい",
-            "困って いる 人が いたら、助けて あげたい",
-            "スマホの 写真を 全部 けしたい"
+            "電車[でんしゃ]の 中[なか]では スマホを 使[つか]わないように したい",
+            "持[も]ってきて くれた 人[ひと]に 会[あ]って お礼[れい]を 言[い]いたい",
+            "困[こま]って いる 人[ひと]が いたら、助[たす]けて あげたい",
+            "スマホの 写真[しゃしん]を 全部[ぜんぶ] けしたい"
           ],
           "answer": 2,
-          "explanation": "The final sentence: だれかが困っていたら、助けてあげたいと思いました. He does not know the man's name, and the text never says he wants to meet him."
+          "explanation": "The final sentence: だれかが困[こま]っていたら、助[たす]けてあげたいと思[おも]いました. He does not know the man's name, and the text never says he wants to meet him."
         }
       ]
     },
@@ -459,7 +459,7 @@
       "id": "n4-r08",
       "title": "妹[いもうと]からのメモ",
       "kind": "short",
-      "text": "お兄ちゃんへ\n\n今日、お母さんから荷物[にもつ]が届[とど]くことになっているけど、わたしは夜までアルバイトで、家にいません。お兄ちゃんは3時ごろ帰ってくるって言ってたよね。\n\nもし5時になっても荷物が来なかったら、この番号[ばんごう]に電話して、明日[あした]の午前にもう一度持ってきてもらうように頼[たの]んでね。荷物の中には、お母さんが作ったおかしが入っているそうだよ。楽しみだね。\n\nあや",
+      "text": "お兄[にい]ちゃんへ\n\n今日[きょう]、お母[かあ]さんから荷物[にもつ]が届[とど]くことになっているけど、わたしは夜[よる]までアルバイトで、家[いえ]にいません。お兄[にい]ちゃんは3時[さんじ]ごろ帰[かえ]ってくるって言[い]ってたよね。\n\nもし5時[ごじ]になっても荷物[にもつ]が来[こ]なかったら、この番号[ばんごう]に電話[でんわ]して、明日[あした]の午前[ごぜん]にもう一度[いちど]持[も]ってきてもらうように頼[たの]んでね。荷物[にもつ]の中[なか]には、お母[かあ]さんが作[つく]ったおかしが入[はい]っているそうだよ。楽[たの]しみだね。\n\nあや",
       "translation": "To my big brother,\n\nA package from Mom is supposed to arrive today, but I have my part-time job until night and won't be home. You said you'd be back around three, right?\n\nIf the package still hasn't come by five, please call this number and ask them to bring it again tomorrow morning. Apparently there are sweets Mom made in the package. Can't wait!\n\nAya",
       "vocab": [
         {
@@ -490,23 +490,23 @@
       ],
       "questions": [
         {
-          "question": "お兄さんは、5時になっても荷物[にもつ]が来なかったら、何をしますか。",
+          "question": "お兄[にい]さんは、5時[ごじ]になっても荷物[にもつ]が来[こ]なかったら、何[なに]をしますか。",
           "choices": [
-            "夜、あやさんに 電話する",
-            "お母さんに 電話して、もう一度 送って もらう",
-            "電話して、明日の 午前に もう一度 持ってきて もらう",
-            "明日の 午前、自分で 荷物を 取りに 行く"
+            "夜[よる]、あやさんに 電話[でんわ]する",
+            "お母[かあ]さんに 電話[でんわ]して、もう一度[いちど] 送[おく]って もらう",
+            "電話[でんわ]して、明日[あした]の 午前[ごぜん]に もう一度[いちど] 持[も]ってきて もらう",
+            "明日[あした]の 午前[ごぜん]、自分[じぶん]で 荷物[にもつ]を 取[と]りに 行[い]く"
           ],
           "answer": 2,
-          "explanation": "Aya asks him to call the number and ask for redelivery tomorrow morning (明日の午前にもう一度持ってきてもらうように頼んでね). The call is to the delivery number, not to Mom or to Aya."
+          "explanation": "Aya asks him to call the number and ask for redelivery tomorrow morning (明日[あした]の午前[ごぜん]にもう一度[いちど]持[も]ってきてもらうように頼[たの]んでね). The call is to the delivery number, not to Mom or to Aya."
         }
       ]
     },
     {
       "id": "n4-r09",
-      "title": "朝の時間",
+      "title": "朝[あさ]の時間[じかん]",
       "kind": "short",
-      "text": "わたしは前は、夜おそくまで起きていて、朝はいつもぎりぎりまでねていました。でも、去年から、毎朝5時半に起きるようにしています。朝は静[しず]かで、勉強がよくできるからです。\n\nはじめはねむくて大変[たいへん]でしたが、夜11時までにねるようにしたら、だんだん楽になりました。今は、朝の1時間が、一日の中でいちばん大切な時間です。",
+      "text": "わたしは前[まえ]は、夜[よる]おそくまで起[お]きていて、朝[あさ]はいつもぎりぎりまでねていました。でも、去年[きょねん]から、毎朝[まいあさ]5時[ごじ]半[はん]に起[お]きるようにしています。朝[あさ]は静[しず]かで、勉強[べんきょう]がよくできるからです。\n\nはじめはねむくて大変[たいへん]でしたが、夜[よる]11時[じゅういちじ]までにねるようにしたら、だんだん楽[らく]になりました。今[いま]は、朝[あさ]の1時間[いちじかん]が、一日[いちにち]の中[なか]でいちばん大切[たいせつ]な時間[じかん]です。",
       "translation": "I used to stay up late at night and always sleep until the last minute in the morning. But since last year I have been making a point of getting up at 5:30 every morning. That's because mornings are quiet and I can study well.\n\nAt first I was sleepy and it was hard, but once I started going to bed by 11 p.m., it gradually got easier. Now that hour in the morning is the most important time of my day.",
       "vocab": [
         {
@@ -537,23 +537,23 @@
       ],
       "questions": [
         {
-          "question": "この人が朝早く起きるようにしたのは、どうしてですか。",
+          "question": "この人[ひと]が朝[あさ]早[はや]く起[お]きるようにしたのは、どうしてですか。",
           "choices": [
-            "夜 おそくまで 起きて いられないから",
-            "夜 11時までに ねなければ ならないから",
-            "朝は 静かで、勉強が よく できるから",
-            "朝 早く 仕事が あるから"
+            "夜[よる] おそくまで 起[お]きて いられないから",
+            "夜[よる] 11時[じゅういちじ]までに ねなければ ならないから",
+            "朝[あさ]は 静[しず]かで、勉強[べんきょう]が よく できるから",
+            "朝[あさ] 早[はや]く 仕事[しごと]が あるから"
           ],
           "answer": 2,
-          "explanation": "朝は静かで、勉強がよくできるからです gives the reason. Going to bed by 11 is what made early rising easier, not the reason for starting it."
+          "explanation": "朝[あさ]は静[しず]かで、勉強[べんきょう]がよくできるからです gives the reason. Going to bed by 11 is what made early rising easier, not the reason for starting it."
         }
       ]
     },
     {
       "id": "n4-r10",
-      "title": "先生への手紙",
+      "title": "先生[せんせい]への手紙[てがみ]",
       "kind": "medium",
-      "text": "田中先生\n\nお元気ですか。日本で一年間、日本語を教えていただいて、本当[ほんとう]にありがとうございました。\n\n国に帰ってから、もう三か月になります。今は、町の旅行会社で働[はたら]いています。日本から来るお客[きゃく]さんの案内[あんない]をする仕事です。毎日日本語を使うので、日本で勉強したことがとても役[やく]に立っています。でも、敬語[けいご]はまだむずかしくて、ときどきまちがえてしまいます。\n\n先週、日本人のお客さんに「日本語が上手ですね。どこで勉強したんですか」と聞かれました。先生のクラスで勉強したと話すことができて、とてもうれしかったです。\n\n来年の春、休みを取[と]って日本へ遊[あそ]びに行くつもりです。そのとき、また先生に会えたらうれしいです。\n\nリー・ミン",
+      "text": "田中[たなか]先生[せんせい]\n\nお元気[げんき]ですか。日本[にほん]で一年間[いちねんかん]、日本[にほん]語[ご]を教[おし]えていただいて、本当[ほんとう]にありがとうございました。\n\n国[くに]に帰[かえ]ってから、もう三[さん]か月[げつ]になります。今[いま]は、町[まち]の旅行[りょこう]会社[がいしゃ]で働[はたら]いています。日本[にほん]から来[く]るお客[きゃく]さんの案内[あんない]をする仕事[しごと]です。毎日[まいにち]日本[にほん]語[ご]を使[つか]うので、日本[にほん]で勉強[べんきょう]したことがとても役[やく]に立[た]っています。でも、敬語[けいご]はまだむずかしくて、ときどきまちがえてしまいます。\n\n先週[せんしゅう]、日本[にほん]人[じん]のお客[きゃく]さんに「日本[にほん]語[ご]が上手[じょうず]ですね。どこで勉強[べんきょう]したんですか」と聞[き]かれました。先生[せんせい]のクラスで勉強[べんきょう]したと話[はな]すことができて、とてもうれしかったです。\n\n来年[らいねん]の春[はる]、休[やす]みを取[と]って日本[にほん]へ遊[あそ]びに行[い]くつもりです。そのとき、また先生[せんせい]に会[あ]えたらうれしいです。\n\nリー・ミン",
       "translation": "Dear Ms. Tanaka,\n\nHow are you? Thank you very much for teaching me Japanese for a year in Japan.\n\nIt has already been three months since I went back to my country. I now work at a travel company in my town. My job is guiding customers who come from Japan. I use Japanese every day, so what I studied in Japan is very useful. But honorific language is still difficult, and I sometimes make mistakes.\n\nLast week a Japanese customer asked me, 'Your Japanese is very good. Where did you study it?' I was very happy to be able to say that I studied in your class.\n\nNext spring I plan to take some time off and visit Japan. I would be happy if I could see you again then.\n\nLi Min",
       "vocab": [
         {
@@ -594,26 +594,26 @@
       ],
       "questions": [
         {
-          "question": "リーさんは今、どんな仕事をしていますか。",
+          "question": "リーさんは今[いま]、どんな仕事[しごと]をしていますか。",
           "choices": [
-            "国で 日本語を 教える 仕事",
-            "日本から 来た お客さんを 案内する 仕事",
-            "日本へ 行く 人の 旅行を 考える 仕事",
-            "日本の 会社で 通訳を する 仕事"
+            "国[くに]で 日本[にほん]語[ご]を 教[おし]える 仕事[しごと]",
+            "日本[にほん]から 来[き]た お客[きゃく]さんを 案内[あんない]する 仕事[しごと]",
+            "日本[にほん]へ 行[い]く 人[ひと]の 旅行[りょこう]を 考[かんが]える 仕事[しごと]",
+            "日本[にほん]の 会社[かいしゃ]で 通訳[つうやく]を する 仕事[しごと]"
           ],
           "answer": 1,
-          "explanation": "日本から来るお客さんの案内をする仕事です. She works at a travel company in her own town, guiding visitors from Japan; she does not teach Japanese."
+          "explanation": "日本[にほん]から来[く]るお客[きゃく]さんの案内[あんない]をする仕事[しごと]です. She works at a travel company in her own town, guiding visitors from Japan; she does not teach Japanese."
         },
         {
-          "question": "リーさんについて、正しいものはどれですか。",
+          "question": "リーさんについて、正[ただ]しいものはどれですか。",
           "choices": [
-            "敬語は もう まちがえなく なった",
-            "国に 帰ってから 一年に なる",
-            "先週、田中先生に 会った",
-            "来年の 春、日本へ 行く つもりだ"
+            "敬語[けいご]は もう まちがえなく なった",
+            "国[くに]に 帰[かえ]ってから 一年[いちねん]に なる",
+            "先週[せんしゅう]、田中[たなか]先生[せんせい]に 会[あ]った",
+            "来年[らいねん]の 春[はる]、日本[にほん]へ 行[い]く つもりだ"
           ],
           "answer": 3,
-          "explanation": "来年の春、休みを取って日本へ遊びに行くつもりです. She still makes mistakes with keigo, she has been back for three months (she studied in Japan for one year), and last week she met a Japanese customer, not the teacher."
+          "explanation": "来年[らいねん]の春[はる]、休[やす]みを取[と]って日本[にほん]へ遊[あそ]びに行[い]くつもりです. She still makes mistakes with keigo, she has been back for three months (she studied in Japan for one year), and last week she met a Japanese customer, not the teacher."
         }
       ]
     },
@@ -621,7 +621,7 @@
       "id": "n4-r11",
       "title": "美術館[びじゅつかん]の案内[あんない]",
       "kind": "notice",
-      "text": "みどり市[し]美術館[びじゅつかん]\n\n開館時間：午前9時30分～午後5時（入館は午後4時30分まで）\n休館日：毎週月曜日（月曜日が祝日[しゅくじつ]のときは、次[つぎ]の火曜日）\n\n入館料\n・大人：800円\n・大学生・高校生：500円\n・中学生以下：無料[むりょう]\n・65さい以上：400円\n\n※毎月第[だい]一日曜日は、だれでも無料です。\n※20人以上のグループは、一人100円安くなります。",
+      "text": "みどり市[し]美術館[びじゅつかん]\n\n開館[かいかん]時間[じかん]：午前[ごぜん]9時[くじ]30分[さんじゅっぷん]～午後[ごご]5時[ごじ]（入館[にゅうかん]は午後[ごご]4時[よじ]30分[さんじゅっぷん]まで）\n休館[きゅうかん]日[にち]：毎週[まいしゅう]月曜[げつよう]日[び]（月曜[げつよう]日[び]が祝日[しゅくじつ]のときは、次[つぎ]の火曜[かよう]日[び]）\n\n入館[にゅうかん]料[りょう]\n・大人[おとな]：800円[はっぴゃくえん]\n・大学[だいがく]生[せい]・高校[こうこう]生[せい]：500円[ごひゃくえん]\n・中学[ちゅうがく]生[せい]以下[いか]：無料[むりょう]\n・65さい以上[いじょう]：400円[よんひゃくえん]\n\n※毎月[まいつき]第[だい]一[いち]日曜[にちよう]日[び]は、だれでも無料[むりょう]です。\n※20人[にじゅうにん]以上[いじょう]のグループは、一人[ひとり]100円[ひゃくえん]安[やす]くなります。",
       "translation": "Midori City Art Museum\n\nOpening hours: 9:30 a.m. - 5 p.m. (last admission 4:30 p.m.)\nClosed: every Monday (when Monday is a national holiday, the following Tuesday)\n\nAdmission\n- Adults: 800 yen\n- University and high school students: 500 yen\n- Junior high school students and younger: free\n- 65 and over: 400 yen\n\n* Admission is free for everyone on the first Sunday of every month.\n* Groups of 20 or more get 100 yen off per person.",
       "vocab": [
         {
@@ -662,23 +662,23 @@
       ],
       "questions": [
         {
-          "question": "高校生のマリさんと、45さいのお母さんが、第[だい]二土曜日に行きます。二人でいくら はらいますか。",
+          "question": "高校[こうこう]生[せい]のマリさんと、45さいのお母[かあ]さんが、第[だい]二[に]土曜[どよう]日[び]に行[い]きます。二人[ふたり]でいくら はらいますか。",
           "choices": [
-            "800円",
-            "1,000円",
-            "1,300円",
-            "1,600円"
+            "800円[はっぴゃくえん]",
+            "1,000円[せんえん]",
+            "1,300円[せんさんびゃくえん]",
+            "1,600円[せんろっぴゃくえん]"
           ],
           "answer": 2,
           "explanation": "A high school student pays 500 yen and an adult pays 800 yen: 500 + 800 = 1,300 yen. The free day is the first Sunday, not the second Saturday, and two people is not a group of 20."
         },
         {
-          "question": "美術館に入ることができるのは、どれですか。",
+          "question": "美術[びじゅつ]館[かん]に入[はい]ることができるのは、どれですか。",
           "choices": [
-            "月曜日（祝日ではない）の 午前10時",
-            "火曜日の 午後4時45分",
-            "日曜日の 午前9時",
-            "水曜日の 午後2時"
+            "月曜[げつよう]日[び]（祝日[しゅくじつ]ではない）の 午前[ごぜん]10時[じゅうじ]",
+            "火曜[かよう]日[び]の 午後[ごご]4時[よじ]45分[よんじゅうごふん]",
+            "日曜[にちよう]日[び]の 午前[ごぜん]9時[くじ]",
+            "水曜[すいよう]日[び]の 午後[ごご]2時[にじ]"
           ],
           "answer": 3,
           "explanation": "Wednesday at 2 p.m. is within opening hours. Mondays are closed, last admission is 4:30 p.m., and the museum does not open until 9:30 a.m."
@@ -687,9 +687,9 @@
     },
     {
       "id": "n4-r12",
-      "title": "日本のおべんとう",
+      "title": "日本[にほん]のおべんとう",
       "kind": "medium",
-      "text": "日本に来て、おどろいたことの一つは、おべんとうです。わたしの国では、昼ごはんは近くの店で買って食べる人が多いです。でも、日本では、毎朝自分でおべんとうを作って、会社や学校に持っていく人がたくさんいます。\n\nホストファミリーのお母さんも、毎朝早く起きて、家族みんなのおべんとうを作ります。わたしの分[ぶん]も作ってくれます。ごはんの上に、のりで顔[かお]がかいてあったこともあって、とてもかわいかったです。\n\nお母さんに「毎日大変[たいへん]じゃないですか」と聞くと、「前の日の晩[ばん]ごはんを少し多めに作って、次[つぎ]の日のおべんとうに入れるから、そんなに大変じゃないよ」と教えてくれました。\n\nわたしも来月から、自分でおべんとうを作ってみようと思っています。お金もあまりかからないし、体にもいいからです。",
+      "text": "日本[にほん]に来[き]て、おどろいたことの一[ひと]つは、おべんとうです。わたしの国[くに]では、昼[ひる]ごはんは近[ちか]くの店[みせ]で買[か]って食[た]べる人[ひと]が多[おお]いです。でも、日本[にほん]では、毎朝[まいあさ]自分[じぶん]でおべんとうを作[つく]って、会社[かいしゃ]や学校[がっこう]に持[も]っていく人[ひと]がたくさんいます。\n\nホストファミリーのお母[かあ]さんも、毎朝[まいあさ]早[はや]く起[お]きて、家族[かぞく]みんなのおべんとうを作[つく]ります。わたしの分[ぶん]も作[つく]ってくれます。ごはんの上[うえ]に、のりで顔[かお]がかいてあったこともあって、とてもかわいかったです。\n\nお母[かあ]さんに「毎日[まいにち]大変[たいへん]じゃないですか」と聞[き]くと、「前[まえ]の日[ひ]の晩[ばん]ごはんを少[すこ]し多[おお]めに作[つく]って、次[つぎ]の日[ひ]のおべんとうに入[い]れるから、そんなに大変[たいへん]じゃないよ」と教[おし]えてくれました。\n\nわたしも来月[らいげつ]から、自分[じぶん]でおべんとうを作[つく]ってみようと思[おも]っています。お金[かね]もあまりかからないし、体[からだ]にもいいからです。",
       "translation": "One of the things that surprised me when I came to Japan is bento lunches. In my country, many people buy lunch at a nearby shop and eat it. But in Japan, many people make a bento themselves every morning and take it to work or school.\n\nThe mother of my host family also gets up early every morning and makes bento for the whole family. She makes one for me too. Once there was a face drawn with seaweed on top of the rice, and it was really cute.\n\nWhen I asked her, 'Isn't it hard every day?', she told me, 'I make a little extra dinner the day before and put it in the next day's bento, so it's not that hard.'\n\nI'm thinking of trying to make my own bento from next month. It doesn't cost much, and it's good for my health.",
       "vocab": [
         {
@@ -725,37 +725,37 @@
       ],
       "questions": [
         {
-          "question": "この人が日本に来て おどろいたのは、どんなことですか。",
+          "question": "この人[ひと]が日本[にほん]に来[き]て おどろいたのは、どんなことですか。",
           "choices": [
-            "昼ごはんを 店で 買って 食べる 人が 多いこと",
-            "自分で おべんとうを 作って 持っていく 人が 多いこと",
-            "おべんとうの 値段が 高いこと",
-            "会社で おべんとうを 売って いること"
+            "昼[ひる]ごはんを 店[みせ]で 買[か]って 食[た]べる 人[ひと]が 多[おお]いこと",
+            "自分[じぶん]で おべんとうを 作[つく]って 持[も]っていく 人[ひと]が 多[おお]いこと",
+            "おべんとうの 値段[ねだん]が 高[たか]いこと",
+            "会社[かいしゃ]で おべんとうを 売[う]って いること"
           ],
           "answer": 1,
           "explanation": "In Japan many people make their own bento and take it with them, which is what surprised her. Buying lunch at shops is what people do in her own country."
         },
         {
-          "question": "お母さんが、おべんとう作りは大変[たいへん]じゃないと言うのは、どうしてですか。",
+          "question": "お母[かあ]さんが、おべんとう作[つく]りは大変[たいへん]じゃないと言[い]うのは、どうしてですか。",
           "choices": [
-            "朝 早く 起きるのが 好きだから",
-            "家族が 手伝って くれるから",
-            "店で おかずを 買って くるから",
-            "晩ごはんを 多めに 作って、次の 日の おべんとうに 入れるから"
+            "朝[あさ] 早[はや]く 起[お]きるのが 好[す]きだから",
+            "家族[かぞく]が 手伝[てつだ]って くれるから",
+            "店[みせ]で おかずを 買[か]って くるから",
+            "晩[ばん]ごはんを 多[おお]めに 作[つく]って、次[つぎ]の 日[ひ]の おべんとうに 入[い]れるから"
           ],
           "answer": 3,
-          "explanation": "She says she makes extra dinner the day before and puts it in the next day's bento (前の日の晩ごはんを少し多めに作って…). Nothing is said about help from the family or buying side dishes."
+          "explanation": "She says she makes extra dinner the day before and puts it in the next day's bento (前[まえ]の日[ひ]の晩[ばん]ごはんを少[すこ]し多[おお]めに作[つく]って…). Nothing is said about help from the family or buying side dishes."
         },
         {
-          "question": "この人は、これから何をしようと思っていますか。",
+          "question": "この人[ひと]は、これから何[なに]をしようと思[おも]っていますか。",
           "choices": [
-            "来月から 自分で おべんとうを 作る",
-            "ホストファミリーに おべんとうを 作って あげる",
-            "国で おべんとうの 店を 開く",
-            "毎晩 晩ごはんを 作る 手伝いを する"
+            "来月[らいげつ]から 自分[じぶん]で おべんとうを 作[つく]る",
+            "ホストファミリーに おべんとうを 作[つく]って あげる",
+            "国[くに]で おべんとうの 店[みせ]を 開[ひら]く",
+            "毎晩[まいばん] 晩[ばん]ごはんを 作[つく]る 手伝[てつだ]いを する"
           ],
           "answer": 0,
-          "explanation": "わたしも来月から、自分でおべんとうを作ってみようと思っています. The other plans are not mentioned."
+          "explanation": "わたしも来月[らいげつ]から、自分[じぶん]でおべんとうを作[つく]ってみようと思[おも]っています. The other plans are not mentioned."
         }
       ]
     }

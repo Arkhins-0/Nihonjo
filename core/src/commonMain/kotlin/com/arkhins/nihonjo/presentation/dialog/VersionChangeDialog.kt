@@ -49,6 +49,27 @@ fun VersionChangeDialog(
             LazyColumn(
                 modifier = Modifier.weight(1f).fillMaxWidth()
             ) {
+                version("1.0.0.1", LocalDate(2026, 12, 3)) {
+                    append(
+                        """
+                        Course
+                        - New kanji and kana are learned by writing them, then reviewed on flashcards (you can turn writing off at setup)
+                        - Start from a later level, or study without an exam date at your own pace
+                        - Readings over kanji you haven't learned yet, in every passage and grammar quiz
+                        - The course no longer overwrites your Daily limits
+
+                        Progress
+                        - A new Progress page with your streak and a review forecast
+                        - A new day starts at 4 AM
+
+                        Exam
+                        - See how many questions are answered, unanswered and flagged while you take a test
+                        - Results show your answer and the right one for every question
+                        - Save a test and continue it later
+                        - When time runs out, you choose whether the result is saved
+                        """.trimIndent()
+                    )
+                }
                 version("1.0.0.0", LocalDate(2026, 12, 2)) {
                     append(
                         """

@@ -22,7 +22,9 @@ sealed interface LetterPracticeQueueState {
         val data: LetterPracticeItemData,
         val currentItemRepeat: Int,
         val progress: PracticeQueueProgress,
-        val answers: PracticeAnswers
+        val answers: PracticeAnswers,
+        /** A new character's first showing: taught with everything visible, not graded. */
+        val isLesson: Boolean = false
     ) : LetterPracticeQueueState
 
     data class Summary(

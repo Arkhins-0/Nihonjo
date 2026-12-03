@@ -38,6 +38,7 @@ interface LetterPracticeScreenContract {
         fun configure()
 
         fun submitAnswer(answer: PracticeAnswer)
+        fun completeLesson()
         fun speakKana(reading: KanaReading)
         fun finishPractice()
 
