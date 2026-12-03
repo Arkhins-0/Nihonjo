@@ -143,7 +143,7 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
         if (engine != null && _availability.value == SpeechAvailability.Ready) checkLanguage(engine) else connect()
     }
 
-    override fun speak(text: String, rate: Float, onDone: () -> Unit) {
+    override fun speak(text: String, rate: Float, pitch: Float, onDone: () -> Unit) {
         val engine = tts
         if (engine == null || _availability.value != SpeechAvailability.Ready) {
             onDone()
@@ -154,6 +154,7 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
         val id = "nihonjo-${utterances++}"
         pending[id] = onDone
         engine.setSpeechRate(rate)
+        engine.setPitch(pitch)
         if (engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) finish(id)
     }
 

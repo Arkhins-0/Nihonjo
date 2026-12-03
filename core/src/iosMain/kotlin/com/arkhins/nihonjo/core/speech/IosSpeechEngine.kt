@@ -46,7 +46,7 @@ class IosSpeechEngine : SpeechEngine {
         sessionReady = true
     }
 
-    override fun speak(text: String, rate: Float, onDone: () -> Unit) {
+    override fun speak(text: String, rate: Float, pitch: Float, onDone: () -> Unit) {
         val voice = japaneseVoice()
         if (voice == null) {
             onDone()
@@ -57,6 +57,7 @@ class IosSpeechEngine : SpeechEngine {
         val utterance = AVSpeechUtterance.speechUtteranceWithString(text)
         utterance.voice = voice
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * rate
+        utterance.pitchMultiplier = pitch.coerceIn(0.5f, 2f)
         this.onDone = onDone
         synthesizer.speakUtterance(utterance)
         // The synthesizer reports its end through a delegate; watching it is simpler and enough here.

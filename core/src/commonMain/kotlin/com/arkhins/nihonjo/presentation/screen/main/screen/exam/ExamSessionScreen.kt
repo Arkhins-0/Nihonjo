@@ -539,8 +539,16 @@ private fun QuestionBody(
                     state = if (picked) ChoiceState.Selected else ChoiceState.Idle,
                     onClick = { onRespond(if (picked) null else listOf(index)) }
                 ) {
-                    // Japanese choices may carry furigana markup; it follows the Furigana switch.
-                    if (question.choicesAreJapanese) {
+                    if (question.choicesSpoken) {
+                        // Heard, not read: only its number is shown, as on the real answer sheet.
+                        Text(
+                            text = "${index + 1}",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.ExtraBold,
+                            modifier = Modifier.weight(1f)
+                        )
+                    } else if (question.choicesAreJapanese) {
+                        // Japanese choices may carry furigana markup; it follows the Furigana switch.
                         CourseJapaneseText(
                             markup = choice,
                             showFurigana = showFurigana,
@@ -948,12 +956,16 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(
-                            text = stripFuriganaMarkup(choice),
+                            text = (if (question.choicesSpoken) "${choiceIndex + 1}  " else "") + stripFuriganaMarkup(choice),
                             style = MaterialTheme.typography.titleMedium,
                             fontSize = if (question.choicesAreJapanese) 18.sp else 16.sp,
                             fontWeight = FontWeight.Medium,
                             fontFamily = if (question.choicesAreJapanese) MaterialTheme.japaneseFontFamily else null
                         )
+                        // Why this choice is right, or why it only sounds right.
+                        question.reasons.getOrNull(choiceIndex)?.takeIf { it.isNotBlank() }?.let {
+                            Text(it, style = MaterialTheme.typography.bodyMedium)
+                        }
                         if (choiceIndex == picked) {
                             Text(
                                 "Your answer",

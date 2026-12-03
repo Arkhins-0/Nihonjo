@@ -29,7 +29,7 @@ class ExamBuilder(
                 ExamSection.Vocabulary to MockShape.vocabulary,
                 ExamSection.Grammar to MockShape.grammar,
                 ExamSection.Reading to MockShape.readingPassages,
-                ExamSection.Listening to MockShape.listening
+                ExamSection.Listening to MockShape.listening(level)
             ).filterKeys { it in config.sections }
         } else {
             val sections = config.sections.ifEmpty { ExamSection.written }
@@ -47,7 +47,7 @@ class ExamBuilder(
                 // A mock exam counts passages; a custom test counts questions.
                 ExamSection.Reading -> reading(pool.passages, count, byPassages = config.mock)
                 ExamSection.Listening -> listening.examPart(
-                    pool, count, config.mock, read = questions.mapNotNull { it.passage?.id }.toSet()
+                    level, pool, count, config.mock, read = questions.mapNotNull { it.passage?.id }.toSet()
                 )
             }
         }

@@ -2,6 +2,7 @@ package com.arkhins.nihonjo.core.speech
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -27,14 +28,33 @@ sealed interface SpeechAvailability {
  * What to say. A voice reading kanji can guess wrong (今日 as こんにち), so wherever the app
  * knows the reading the voice is given [kana]; [display] is the text as written.
  */
-data class SpeakText(val kana: String, val display: String) {
+data class SpeakText(
+    val kana: String,
+    val display: String,
+    /** A conversation: the speaker of each line of [kana] (N, M, F, M2, F2), told apart by pitch. */
+    val voices: List<String> = emptyList()
+) {
     val isBlank: Boolean get() = kana.isBlank()
 
     /** One utterance per sentence: voices cap the length of a single one, and pause between them. */
-    fun sentences(): List<String> {
+    fun sentences(): List<String> = sentencesOf(kana)
+
+    /** What to say, piece by piece: the sentences, each in its speaker's pitch when there are [voices]. */
+    fun utterances(): List<Utterance> {
+        if (voices.isEmpty()) return sentences().map { Utterance(it) }
+        return kana.split("\n").flatMapIndexed { index, line ->
+            val voice = voices.getOrNull(index)
+            val turn = index > 0 && voice != voices.getOrNull(index - 1)
+            sentencesOf(line).mapIndexed { part, sentence ->
+                Utterance(sentence, pitch = SpeakerPitch[voice] ?: 1f, afterPause = turn && part == 0)
+            }
+        }
+    }
+
+    private fun sentencesOf(text: String): List<String> {
         val sentences = mutableListOf<String>()
         val sentence = StringBuilder()
-        for (character in kana) {
+        for (character in text) {
             sentence.append(character)
             if (character in SentenceEnds) {
                 sentences += sentence.toString()
@@ -47,8 +67,14 @@ data class SpeakText(val kana: String, val display: String) {
 
     private companion object {
         const val SentenceEnds = "。！？!?\n"
+
+        // One device voice plays everyone: men lower, women higher, the narrator as it is.
+        val SpeakerPitch = mapOf("M" to 0.78f, "F" to 1.12f, "M2" to 0.66f, "F2" to 1.3f)
     }
 }
+
+/** One thing for the voice to say. [afterPause] marks a change of speaker. */
+data class Utterance(val text: String, val pitch: Float = 1f, val afterPause: Boolean = false)
 
 /** A word: its kana reading, and how it is written. */
 fun speakTextOfWord(kana: String, written: String? = null) = SpeakText(kana = kana, display = written ?: kana)
@@ -85,8 +111,11 @@ interface SpeechEngine {
     /** Check again, for example after coming back from installing the voice. */
     fun refresh()
 
-    /** Says [text], replacing anything being said. [onDone] is called once, when it ends or is cut off. */
-    fun speak(text: String, rate: Float, onDone: () -> Unit)
+    /**
+     * Says [text], replacing anything being said. [pitch] is 1 for the voice as it is.
+     * [onDone] is called once, when it ends or is cut off.
+     */
+    fun speak(text: String, rate: Float, pitch: Float, onDone: () -> Unit)
 
     fun stop()
 
@@ -97,7 +126,7 @@ interface SpeechEngine {
 object NoSpeechEngine : SpeechEngine {
     override val availability: StateFlow<SpeechAvailability> = MutableStateFlow(SpeechAvailability.Unavailable)
     override fun refresh() = Unit
-    override fun speak(text: String, rate: Float, onDone: () -> Unit) = onDone()
+    override fun speak(text: String, rate: Float, pitch: Float, onDone: () -> Unit) = onDone()
     override fun stop() = Unit
     override fun installVoice() = Unit
 }
@@ -139,10 +168,14 @@ class JapaneseSpeech(
             val id = ++current
             _speaking.value = text
             try {
-                for (sentence in text.sentences()) {
+                for (utterance in text.utterances()) {
                     if (current != id) break
+                    if (utterance.afterPause) {
+                        delay(TurnPause)
+                        if (current != id) break
+                    }
                     suspendCancellableCoroutine { continuation ->
-                        engine.speak(sentence, factor) {
+                        engine.speak(utterance.text, factor, utterance.pitch) {
                             if (continuation.isActive) continuation.resume(Unit)
                         }
                         continuation.invokeOnCancellation { if (current == id) engine.stop() }
@@ -163,6 +196,11 @@ class JapaneseSpeech(
         current++
         _speaking.value = null
         engine.stop()
+    }
+
+    private companion object {
+        /** The gap when the speaker changes in a conversation. */
+        const val TurnPause = 350L
     }
 
 }

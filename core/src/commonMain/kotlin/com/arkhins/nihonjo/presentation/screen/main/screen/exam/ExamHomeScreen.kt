@@ -203,7 +203,7 @@ private fun MockSheet(level: JlptLevel, listening: Boolean, onDismiss: () -> Uni
         Text(
             if (listening) {
                 "${MockShape.vocabulary} vocabulary questions, ${MockShape.grammar} grammar questions, " +
-                        "${MockShape.readingPassages} reading passages and ${MockShape.listening} listening questions, " +
+                        "${MockShape.readingPassages} reading passages and ${MockShape.listening(level)} listening questions, " +
                         "in ${config.minutes} minutes."
             } else {
                 "${MockShape.vocabulary} vocabulary questions, ${MockShape.grammar} grammar questions " +

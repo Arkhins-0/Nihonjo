@@ -49,6 +49,12 @@ class ListeningBuilder(
             ListeningDrill.Numbers -> List(count) { number(level, NumberKind.entries[it % NumberKind.entries.size]) }.shuffled(random)
             ListeningDrill.LongShort -> longShort(content.listeningSounds().pairs, level, count)
             ListeningDrill.CasualSpeech -> casual(content.listeningSounds().casual, level, count)
+            ListeningDrill.JlptMix -> mix(content.listeningItems(level), level, count)
+            ListeningDrill.Task, ListeningDrill.Point, ListeningDrill.Gist, ListeningDrill.Reply,
+            ListeningDrill.Integrated -> content.listeningItems(level)
+                .filter { it.type == config.drill.type?.key }
+                .shuffled(random).take(count)
+                .flatMap { it.toQuestions() }
         }
         questions.mapIndexed { index, question -> question.copy(id = "l$index") }
     }
@@ -57,12 +63,50 @@ class ListeningBuilder(
         pools.load(config.level, config.pool, withKanji = false)
 
     /**
-     * The Exam's Listening part, spoken by the device's voice: words, then sentences, then one
-     * passage with its questions. A mock exam asks only for the word itself, as its other parts
-     * already ask for meanings. A passage the test already shows in its Reading part ([read]) is
-     * never the one read aloud.
+     * The Exam's Listening part. Where the level has JLPT-style items it is made of them, in the
+     * real paper's order; a mock exam at N5 or N4 starts with two questions on course words or
+     * sentences, standing in for the picture questions those papers also have. Without items
+     * it falls back to [coursePart].
      */
-    fun examPart(pool: StudyPool, count: Int, mock: Boolean, read: Set<String> = emptySet()): List<ExamQuestion> {
+    suspend fun examPart(
+        level: JlptLevel,
+        pool: StudyPool,
+        count: Int,
+        mock: Boolean,
+        read: Set<String> = emptySet()
+    ): List<ExamQuestion> {
+        val items = content.listeningItems(level)
+        if (items.isEmpty()) return coursePart(pool, count, mock, read)
+        if (!mock) return mix(items, level, count).take(count)
+        val standIns = when (level) {
+            JlptLevel.N5 -> words(pool, 2) { whichWord(it, pool.allWords) }
+            JlptLevel.N4 -> sentences(pool, 2)
+            else -> emptyList()
+        }
+        return standIns + mix(items, level, ListeningType.mockShape(level).sumOf { it.second })
+    }
+
+    /**
+     * About [count] questions in the proportions and order of the level's real paper: tasks,
+     * key points, gist, quick replies, integrated talks.
+     */
+    private fun mix(items: List<ListeningItem>, level: JlptLevel, count: Int): List<ExamQuestion> {
+        val shape = ListeningType.mockShape(level)
+        val total = shape.sumOf { it.second }
+        val byType = items.groupBy { it.type }
+        return shape.flatMap { (type, share) ->
+            val wanted = ((share * count + total / 2) / total).coerceAtLeast(1)
+            byType[type.key].orEmpty().shuffled(random).take(wanted)
+        }.flatMap { it.toQuestions() }
+    }
+
+    /**
+     * A Listening part from the course alone: words, then sentences, then one passage with its
+     * questions. A mock exam asks only for the word itself, as its other parts already ask for
+     * meanings. A passage the test already shows in its Reading part ([read]) is never the one
+     * read aloud.
+     */
+    private fun coursePart(pool: StudyPool, count: Int, mock: Boolean, read: Set<String>): List<ExamQuestion> {
         val passage = pool.passages.filter { it.kind in SpokenKinds && it.id !in read }.shuffled(random).firstOrNull()
             ?.let(::passageQuestions).orEmpty().take(count / 4)
         val rest = count - passage.size

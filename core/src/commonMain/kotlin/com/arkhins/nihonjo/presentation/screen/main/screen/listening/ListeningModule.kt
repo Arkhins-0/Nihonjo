@@ -13,7 +13,8 @@ val listeningModule = module {
         ListeningHomeViewModel(
             viewModelScope = it.component1(),
             appPreferences = get(),
-            speech = get()
+            speech = get(),
+            content = get()
         )
     }
 

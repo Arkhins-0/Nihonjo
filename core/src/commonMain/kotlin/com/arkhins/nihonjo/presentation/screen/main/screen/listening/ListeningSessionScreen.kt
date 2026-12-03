@@ -304,7 +304,18 @@ private fun Choices(
                 },
                 onClick = { if (response == null) onPick(index) }
             ) {
-                if (question.choicesAreJapanese) {
+                if (question.choicesSpoken) {
+                    Text(
+                        text = "${index + 1}",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier.padding(end = 14.dp)
+                    )
+                }
+                if (question.choicesSpoken && response == null) {
+                    // Heard, not read: the words appear with the answer.
+                    Spacer(Modifier.weight(1f))
+                } else if (question.choicesAreJapanese) {
                     CourseJapaneseText(
                         markup = choice,
                         showFurigana = showFurigana,
@@ -338,11 +349,55 @@ private fun Feedback(question: ExamQuestion, response: ListeningResponse, showFu
                 color = accent
             )
             if (audio != null) {
-                audio.script.split("\n").filter { it.isNotBlank() }.forEach { line ->
-                    CourseJapaneseText(markup = line, showFurigana = showFurigana)
+                val japanese = audio.script.split("\n").filter { it.isNotBlank() }
+                val english = audio.translation.orEmpty().split("\n").filter { it.isNotBlank() }
+                if (japanese.size > 1 && english.size == japanese.size) {
+                    // A conversation: each line with its translation under it.
+                    japanese.forEachIndexed { index, line ->
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            CourseJapaneseText(markup = line, showFurigana = showFurigana)
+                            Text(
+                                english[index],
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                } else {
+                    japanese.forEach { line -> CourseJapaneseText(markup = line, showFurigana = showFurigana) }
+                    audio.translation?.takeIf { it.isNotBlank() }?.let {
+                        Text(it, style = MaterialTheme.typography.bodyLarge)
+                    }
                 }
-                audio.translation?.takeIf { it.isNotBlank() }?.let {
-                    Text(it, style = MaterialTheme.typography.bodyLarge)
+            }
+            if (question.reasons.any { it.isNotBlank() }) {
+                Text(
+                    text = "WHY",
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(top = 6.dp)
+                )
+                question.reasons.forEachIndexed { index, reason ->
+                    val isRight = index == question.answer
+                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(
+                            text = "${index + 1}",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = if (isRight) MaterialTheme.extraColorScheme.success else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                            question.choicesEn.getOrNull(index)?.takeIf { it.isNotBlank() }?.let {
+                                Text(it, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                            }
+                            Text(
+                                reason,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                 }
             }
             question.explanation?.takeIf { it.isNotBlank() }?.let {
@@ -592,13 +647,16 @@ private fun AnswerRow(index: Int, question: ExamQuestion, response: ListeningRes
                     fontFamily = MaterialTheme.japaneseFontFamily
                 )
             } else if (audio != null) {
+                // A conversation is listed by its opening line; a word or sentence in full.
                 Text(
-                    text = stripFuriganaMarkup(audio.script),
+                    text = stripFuriganaMarkup(audio.summary ?: audio.script),
                     style = MaterialTheme.typography.titleMedium,
                     fontFamily = MaterialTheme.japaneseFontFamily
                 )
-                audio.translation?.takeIf { it.isNotBlank() }?.let {
-                    Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (audio.summary == null) {
+                    audio.translation?.takeIf { it.isNotBlank() }?.let {
+                        Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
             }
             val rightAnswer = question.typed ?: question.choices.getOrNull(question.answer)?.let(::stripFuriganaMarkup)

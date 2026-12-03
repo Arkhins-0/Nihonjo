@@ -50,8 +50,8 @@ data class ExamConfig(
             mock = true,
             levelNumber = level.number,
             sections = if (listening) ExamSection.entries else ExamSection.written,
-            questionCount = MockShape.total + if (listening) MockShape.listening else 0,
-            minutes = MockShape.minutes(level) + if (listening) MockShape.listeningMinutes else 0,
+            questionCount = MockShape.total + if (listening) MockShape.listening(level) else 0,
+            minutes = MockShape.minutes(level) + if (listening) MockShape.listeningMinutes(level) else 0,
             pool = ExamPool.Syllabus
         )
     }
@@ -64,9 +64,23 @@ object MockShape {
     const val readingPassages = 3
     const val total = vocabulary + grammar + 6
 
-    /** Listening questions, where the device can speak, and the time they add to the test. */
-    const val listening = 8
-    const val listeningMinutes = 5
+    /**
+     * Listening questions, where the device can speak: the real paper's question types in its
+     * order, at about a third of its length.
+     */
+    fun listening(level: JlptLevel): Int = when (level) {
+        JlptLevel.N5, JlptLevel.N4 -> 10
+        JlptLevel.N3 -> 9
+        JlptLevel.N2, JlptLevel.N1 -> 11
+    }
+
+    /** The time the Listening part adds: its recordings, played once, and a moment to answer each. */
+    fun listeningMinutes(level: JlptLevel): Int = when (level) {
+        JlptLevel.N5 -> 8
+        JlptLevel.N4 -> 9
+        JlptLevel.N3 -> 11
+        JlptLevel.N2, JlptLevel.N1 -> 14
+    }
 
     fun minutes(level: JlptLevel): Int = when (level) {
         JlptLevel.N5 -> 25
@@ -96,19 +110,27 @@ enum class QuestionKind(val instruction: String) {
     ListenPassage("Answer from what you heard"),
     ListenNumber("What did you hear?"),
     ListenLongShort("Which word did you hear in the sentence?"),
-    ListenCasual("What is the full form of what you heard?")
+    ListenCasual("What is the full form of what you heard?"),
+    ListenTask("Listen for what the person will do"),
+    ListenPoint("Listen for the answer to the question you hear"),
+    ListenGist("Listen to the talk, then to the question and the choices"),
+    ListenReply("Listen to the line, then pick the right reply"),
+    ListenIntegrated("Listen to everyone, then pick what fits")
 }
 
 /**
  * What a listening question plays instead of showing. [lines] are said one after another, in
  * kana so the voice can't misread a kanji; [script] is the same as written (furigana markup),
- * shown only after the answer, with its [translation].
+ * shown only after the answer, with its [translation]. A conversation names the speaker of
+ * each line in [voices], and has a one-line [summary] for lists of answers.
  */
 @Serializable
 data class ListeningAudio(
     val lines: List<String>,
     val script: String,
-    val translation: String? = null
+    val translation: String? = null,
+    val voices: List<String> = emptyList(),
+    val summary: String? = null
 )
 
 /** The item a question is about, so a wrong answer can be sent back to review. */
@@ -132,7 +154,8 @@ sealed interface ExamSource {
  * [parts] (in the right order) with an optional [prefix] and [suffix] around them.
  * Japanese text may hold furigana markup. A listening question has [audio]; a dictation
  * has the kana to type in [typed] instead of choices. A question about a word keeps its
- * [reading], so the answer review can say it.
+ * [reading], so the answer review can say it. A JLPT-style listening question may have its
+ * choices heard and not shown ([choicesSpoken]), and has a reason for every choice ([reasons]).
  */
 @Serializable
 data class ExamQuestion(
@@ -152,7 +175,11 @@ data class ExamQuestion(
     val source: ExamSource = ExamSource.None,
     val audio: ListeningAudio? = null,
     val typed: String? = null,
-    val reading: String? = null
+    val reading: String? = null,
+    val choicesSpoken: Boolean = false,
+    val choicesEn: List<String> = emptyList(),
+    val reasons: List<String> = emptyList(),
+    val skill: String? = null
 ) {
     val isOrdering: Boolean get() = kind == QuestionKind.GrammarOrder
 

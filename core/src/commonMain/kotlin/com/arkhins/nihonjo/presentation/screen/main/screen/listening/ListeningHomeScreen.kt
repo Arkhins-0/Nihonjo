@@ -20,6 +20,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import com.arkhins.nihonjo.core.course.CourseContentRepository
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.exam.ExamPool
 import com.arkhins.nihonjo.core.listening.ListeningConfig
@@ -49,6 +50,9 @@ interface ListeningHomeScreenContract {
         val setup: StateFlow<ListeningSetup?>
         val availability: StateFlow<SpeechAvailability>
 
+        /** The 聴解 question types the level picked has items for; empty when it has none. */
+        val jlptTypes: StateFlow<Set<String>>
+
         fun load()
         fun change(setup: ListeningSetup)
         fun installVoice()
@@ -58,7 +62,8 @@ interface ListeningHomeScreenContract {
 class ListeningHomeViewModel(
     private val viewModelScope: CoroutineScope,
     private val appPreferences: PreferencesContract.AppPreferences,
-    private val speech: JapaneseSpeech
+    private val speech: JapaneseSpeech,
+    private val content: CourseContentRepository
 ) : ListeningHomeScreenContract.ViewModel {
 
     private val _setup = MutableStateFlow<ListeningSetup?>(null)
@@ -66,16 +71,30 @@ class ListeningHomeViewModel(
 
     override val availability: StateFlow<SpeechAvailability> get() = speech.availability
 
+    private val _jlptTypes = MutableStateFlow<Set<String>>(emptySet())
+    override val jlptTypes: StateFlow<Set<String>> = _jlptTypes
+
     override fun load() {
         // Coming back from the system's voice settings may have changed what the device can say.
         speech.refresh()
         if (_setup.value != null) return
-        viewModelScope.launch { _setup.value = appPreferences.listeningSetup.get() }
+        viewModelScope.launch {
+            val setup = appPreferences.listeningSetup.get()
+            _setup.value = setup
+            loadTypes(setup.levelNumber)
+        }
     }
 
     override fun change(setup: ListeningSetup) {
         _setup.value = setup
-        viewModelScope.launch { appPreferences.listeningSetup.set(setup) }
+        viewModelScope.launch {
+            appPreferences.listeningSetup.set(setup)
+            loadTypes(setup.levelNumber)
+        }
+    }
+
+    private suspend fun loadTypes(levelNumber: Int) {
+        _jlptTypes.value = content.listeningItems(JlptLevel.of(levelNumber)).map { it.type }.toSet()
     }
 
     override fun installVoice() = speech.installVoice()
@@ -94,6 +113,7 @@ fun ListeningHomeScreen(
     LaunchedEffect(Unit) { viewModel.load() }
     val setup by viewModel.setup.collectAsState()
     val availability by viewModel.availability.collectAsState()
+    val jlptTypes by viewModel.jlptTypes.collectAsState()
 
     val current = setup
     if (current == null) {
@@ -192,6 +212,19 @@ fun ListeningHomeScreen(
             )
         }
 
+        if (jlptTypes.isNotEmpty()) {
+            EditorialSection("JLPT questions", "聴解")
+            EditorialNote(
+                "Written like the real paper, with a reason for every choice after you answer. " +
+                        "Your device's voice plays every speaker: lower for men, higher for women."
+            )
+            ListeningDrill.entries.filter { it.jlpt }.forEach { drill ->
+                // A type the level's paper has, but with nothing written for it yet, is left out.
+                val written = drill.type == null || drill.type.key in jlptTypes
+                if (written || !drill.opensAt(level)) DrillRow(drill, level, ready, onOpen = { open(drill) })
+            }
+        }
+
         EditorialSection("Words and sentences", "練習")
         ListeningDrill.entries.filter { it.usesPool }.forEach { drill ->
             DrillRow(drill, level, ready, onOpen = { open(drill) })
@@ -199,7 +232,7 @@ fun ListeningHomeScreen(
 
         EditorialSection("Sounds of spoken Japanese", "音")
         EditorialNote("These don't depend on what you've studied: they train the ear for the level you picked.")
-        ListeningDrill.entries.filter { !it.usesPool }.forEach { drill ->
+        ListeningDrill.entries.filter { !it.usesPool && !it.jlpt }.forEach { drill ->
             DrillRow(drill, level, ready, onOpen = { open(drill) })
         }
     }

@@ -11,8 +11,9 @@ import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
 import com.arkhins.nihonjo.core.speech.speakTextOfWord
 
 /**
- * The listening drills. The first five are built from the word lists and the course; the last
- * three train the sounds of spoken Japanese and don't depend on what has been studied.
+ * The listening drills. The first five are built from the word lists and the course; the next
+ * three train the sounds of spoken Japanese and don't depend on what has been studied; the
+ * last six ask the question types of the real 聴解 paper from the bundled listening items.
  */
 @Serializable
 enum class ListeningDrill(
@@ -21,7 +22,11 @@ enum class ListeningDrill(
     val detail: String,
     /** The easiest level the drill opens at: casual speech waits for N4, where plain forms are taught. */
     val fromLevel: JlptLevel = JlptLevel.N5,
-    val usesPool: Boolean = true
+    val usesPool: Boolean = true,
+    /** The 聴解 question type the drill asks. */
+    val type: ListeningType? = null,
+    /** Asked from the JLPT-style listening items. */
+    val jlpt: Boolean = type != null
 ) {
     WhichWord("Which word?", "語", "Hear a word and pick it from four that sound alike"),
     WordMeaning("What does it mean?", "意", "Hear a word and pick its meaning"),
@@ -30,7 +35,28 @@ enum class ListeningDrill(
     Passage("Passage", "話", "Hear a short passage, then answer its questions"),
     Numbers("Numbers and times", "数", "Prices, times, dates and counts", usesPool = false),
     LongShort("Long or short?", "長", "おばさん or おばあさん: hear the difference in a sentence", usesPool = false),
-    CasualSpeech("Casual speech", "略", "食べちゃった is 食べてしまった: pick the full form", fromLevel = JlptLevel.N4, usesPool = false);
+    CasualSpeech("Casual speech", "略", "食べちゃった is 食べてしまった: pick the full form", fromLevel = JlptLevel.N4, usesPool = false),
+    JlptMix("JLPT mix", "聴", "Every question type of this level's paper, in the paper's order", usesPool = false, jlpt = true),
+    Task(
+        "Task", "課", "課題理解: hear a conversation and pick what the person does next",
+        fromLevel = JlptLevel.N3, usesPool = false, type = ListeningType.Task
+    ),
+    Point(
+        "Key point", "点", "ポイント理解: hear the question first, then listen for that one detail",
+        usesPool = false, type = ListeningType.Point
+    ),
+    Gist(
+        "Gist", "概", "概要理解: a talk with nothing to read; the question comes after it",
+        fromLevel = JlptLevel.N3, usesPool = false, type = ListeningType.Gist
+    ),
+    Reply(
+        "Quick reply", "応", "即時応答: hear one line and pick the right reply out of three",
+        usesPool = false, type = ListeningType.Reply
+    ),
+    Integrated(
+        "Integrated", "統", "統合理解: a long talk with three speakers, or two linked talks",
+        fromLevel = JlptLevel.N2, usesPool = false, type = ListeningType.Integrated
+    );
 
     fun opensAt(level: JlptLevel): Boolean = level.number <= fromLevel.number
 }
@@ -56,7 +82,7 @@ data class ListeningSetup(
 )
 
 /** What the voice is given for a question: its lines in order, one utterance each. */
-fun ListeningAudio.toSpeakText() = SpeakText(kana = lines.joinToString("\n"), display = script)
+fun ListeningAudio.toSpeakText() = SpeakText(kana = lines.joinToString("\n"), display = script, voices = voices)
 
 /**
  * What the answer review can say aloud for a question: its recording, the word it asks about,
