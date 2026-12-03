@@ -75,7 +75,10 @@ import com.arkhins.nihonjo.presentation.common.AppListItem
 import com.arkhins.nihonjo.presentation.common.ExpandButton
 import com.arkhins.nihonjo.presentation.common.ExtraListSpacerState
 import com.arkhins.nihonjo.presentation.common.FuriganaWordHeadline
+import com.arkhins.nihonjo.core.speech.speakTextOfWord
+import com.arkhins.nihonjo.core.speech.toSpeakText
 import com.arkhins.nihonjo.presentation.common.JapaneseWordUI
+import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.PaginateableState
 import com.arkhins.nihonjo.presentation.common.copyCentered
 import com.arkhins.nihonjo.presentation.common.rememberExtraListSpacerState
@@ -343,6 +346,9 @@ fun LazyListScope.infoScreenExpandableVocabSection(
                 item = { index, word ->
                     JapaneseWordUI(
                         index = index,
+                        speakText = remember(word) {
+                            speakTextOfWord(word.reading.kanaReading, word.reading.kanjiReading)
+                        },
                         headline = {
                             SelectionContainer {
                                 FuriganaWordHeadline(
@@ -376,7 +382,10 @@ fun LazyListScope.infoScreenExpandableSentenceSection(
             paginateableContent(
                 paginateable = paginateable,
                 item = { index, sentence ->
-                    InfoScreenRow(index) {
+                    InfoScreenRow(
+                        index = index,
+                        trailing = { PlayButton(remember(sentence) { sentence.furigana.toSpeakText() }) }
+                    ) {
                         ClickableFuriganaText(
                             furiganaString = sentence.furigana,
                             onClick = onFuriganaClick
@@ -412,6 +421,7 @@ fun InfoScreenPaddedListIndex(i: Int) {
 fun InfoScreenRow(
     index: Int,
     modifier: Modifier = Modifier,
+    trailing: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
     Row(
@@ -420,5 +430,6 @@ fun InfoScreenRow(
     ) {
         Box(Modifier.padding(top = 14.dp)) { InfoScreenPaddedListIndex(index) }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp), content = content)
+        trailing()
     }
 }

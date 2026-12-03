@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.core
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.json.Json
 import org.koin.dsl.binds
 import org.koin.dsl.module
@@ -20,6 +22,7 @@ import com.arkhins.nihonjo.core.feedback.FeedbackManager
 import com.arkhins.nihonjo.core.feedback.FeedbackUserDataProvider
 import com.arkhins.nihonjo.core.japanese.CharacterClassifier
 import com.arkhins.nihonjo.core.japanese.DefaultCharacterClassifier
+import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.srs.applySrsDefinitions
 import com.arkhins.nihonjo.core.sync.addSyncDefinitions
 import com.arkhins.nihonjo.core.theme_manager.ThemeManager
@@ -44,6 +47,14 @@ val coreModule = module {
     addUserDataDatabaseDefinitions()
 
     single<AnalyticsManager> { PrintAnalyticsManager() }
+
+    single {
+        JapaneseSpeech(
+            engine = get(),
+            appPreferences = get(),
+            scope = CoroutineScope(Dispatchers.Main)
+        )
+    }
 
     addCourseDefinitions()
 

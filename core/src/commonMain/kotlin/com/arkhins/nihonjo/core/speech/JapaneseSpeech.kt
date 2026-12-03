@@ -1,0 +1,158 @@
+package com.arkhins.nihonjo.core.speech
+
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
+import com.arkhins.nihonjo.core.app_data.data.FuriganaString
+import com.arkhins.nihonjo.core.course.parseFuriganaMarkup
+import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
+import kotlin.coroutines.resume
+
+/** Whether this device can speak Japanese. */
+sealed interface SpeechAvailability {
+    data object Ready : SpeechAvailability
+
+    /** A voice exists but its data isn't on the device yet (Android). */
+    data object NeedsInstall : SpeechAvailability
+
+    /** No Japanese voice; always the case on desktop. */
+    data object Unavailable : SpeechAvailability
+}
+
+/**
+ * What to say. A voice reading kanji can guess wrong (今日 as こんにち), so wherever the app
+ * knows the reading the voice is given [kana]; [display] is the text as written.
+ */
+data class SpeakText(val kana: String, val display: String) {
+    val isBlank: Boolean get() = kana.isBlank()
+
+    /** One utterance per sentence: voices cap the length of a single one, and pause between them. */
+    fun sentences(): List<String> {
+        val sentences = mutableListOf<String>()
+        val sentence = StringBuilder()
+        for (character in kana) {
+            sentence.append(character)
+            if (character in SentenceEnds) {
+                sentences += sentence.toString()
+                sentence.clear()
+            }
+        }
+        sentences += sentence.toString()
+        return sentences.map { it.trim() }.filter { it.isNotEmpty() }
+    }
+
+    private companion object {
+        const val SentenceEnds = "。！？!?\n"
+    }
+}
+
+/** A word: its kana reading, and how it is written. */
+fun speakTextOfWord(kana: String, written: String? = null) = SpeakText(kana = kana, display = written ?: kana)
+
+/** Text with furigana: every annotated part is said by its reading. */
+fun FuriganaString.toSpeakText() = SpeakText(
+    kana = compounds.joinToString("") { it.annotation ?: it.text },
+    display = compounds.joinToString("") { it.text }
+)
+
+/** Course text in furigana markup, `私[わたし]は学生[がくせい]です。` */
+fun speakTextOfMarkup(markup: String): SpeakText = parseFuriganaMarkup(markup).toSpeakText()
+
+/** How fast the voice speaks. */
+enum class SpeechRate(val factor: Float) {
+    Slow(0.75f),
+    Normal(1f)
+}
+
+/** The device's own voice. One per platform; desktop has none. */
+interface SpeechEngine {
+    val availability: StateFlow<SpeechAvailability>
+
+    /** Check again, for example after coming back from installing the voice. */
+    fun refresh()
+
+    /** Says [text], replacing anything being said. [onDone] is called once, when it ends or is cut off. */
+    fun speak(text: String, rate: Float, onDone: () -> Unit)
+
+    fun stop()
+
+    /** Opens the system screen that installs the Japanese voice. */
+    fun installVoice()
+}
+
+object NoSpeechEngine : SpeechEngine {
+    override val availability: StateFlow<SpeechAvailability> = MutableStateFlow(SpeechAvailability.Unavailable)
+    override fun refresh() = Unit
+    override fun speak(text: String, rate: Float, onDone: () -> Unit) = onDone()
+    override fun stop() = Unit
+    override fun installVoice() = Unit
+}
+
+/** Says Japanese aloud with the device's voice, at the speed chosen in settings. */
+class JapaneseSpeech(
+    private val engine: SpeechEngine,
+    private val appPreferences: PreferencesContract.AppPreferences,
+    private val scope: CoroutineScope
+) {
+
+    val availability: StateFlow<SpeechAvailability> get() = engine.availability
+
+    private val _speaking = MutableStateFlow<SpeakText?>(null)
+
+    /** What is being said right now, so a play button can show a stop sign for its own text only. */
+    val speaking: StateFlow<SpeakText?> = _speaking
+
+    // Tells an utterance's own ending apart from being replaced by a newer one.
+    private var current = 0
+
+    fun refresh() = engine.refresh()
+    fun installVoice() = engine.installVoice()
+
+    fun speak(text: SpeakText, rate: SpeechRate? = null) {
+        scope.launch { speakAndWait(text, rate) }
+    }
+
+    /** Stops if [text] is being said, says it otherwise. */
+    fun toggle(text: SpeakText) {
+        if (_speaking.value == text) stop() else speak(text)
+    }
+
+    /** Says [text] and returns when it has ended or was cut off, or at once when there is no voice. */
+    suspend fun speakAndWait(text: SpeakText, rate: SpeechRate? = null) {
+        if (text.isBlank || availability.value != SpeechAvailability.Ready) return
+        withContext(Dispatchers.Main) {
+            val factor = (rate ?: appPreferences.speechRate.get()).factor
+            val id = ++current
+            _speaking.value = text
+            try {
+                for (sentence in text.sentences()) {
+                    if (current != id) break
+                    suspendCancellableCoroutine { continuation ->
+                        engine.speak(sentence, factor) {
+                            if (continuation.isActive) continuation.resume(Unit)
+                        }
+                        continuation.invokeOnCancellation { if (current == id) engine.stop() }
+                    }
+                }
+            } finally {
+                if (current == id) _speaking.value = null
+            }
+        }
+    }
+
+    /** Says [text] only if the learner turned on "Play words in practice". */
+    suspend fun autoPlay(text: SpeakText) {
+        if (appPreferences.speechAutoPlay.get()) speakAndWait(text)
+    }
+
+    fun stop() {
+        current++
+        _speaking.value = null
+        engine.stop()
+    }
+
+}

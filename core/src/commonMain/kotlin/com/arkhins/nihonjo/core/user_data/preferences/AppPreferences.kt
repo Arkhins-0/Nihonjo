@@ -7,6 +7,7 @@ import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalTime
 import com.arkhins.nihonjo.core.course.CourseProgress
 import com.arkhins.nihonjo.core.course.CourseSettings
+import com.arkhins.nihonjo.core.speech.SpeechRate
 import com.arkhins.nihonjo.core.suspended_property.BooleanSuspendedPropertyType
 import com.arkhins.nihonjo.core.suspended_property.EnumSuspendedPropertyType.Companion.enumSuspendedPropertyType
 import com.arkhins.nihonjo.core.suspended_property.InstantSuspendedPropertyType
@@ -268,6 +269,21 @@ class AppPreferences(
         enableBackup = false,
         affectSync = false,
         initialValue = { null }
+    )
+
+    // The voice belongs to the device (a phone may have one, a desktop has none): not synced.
+    override val speechRate: SuspendedProperty<SpeechRate> = createProperty(
+        type = enumSuspendedPropertyType(),
+        key = "speech_rate",
+        affectSync = false,
+        initialValue = { SpeechRate.Normal }
+    )
+
+    override val speechAutoPlay: SuspendedProperty<Boolean> = createProperty(
+        type = BooleanSuspendedPropertyType,
+        key = "speech_autoplay",
+        affectSync = false,
+        initialValue = { false }
     )
 
 }

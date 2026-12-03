@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -19,6 +20,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.ReadingQuestion
+import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
+import com.arkhins.nihonjo.presentation.common.PlayButton
+import com.arkhins.nihonjo.presentation.common.PlayPill
 import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.ChoiceState
@@ -90,10 +94,24 @@ fun ReadingPassageScreenUI(
                             showFurigana = showFurigana,
                             style = MaterialTheme.typography.headlineSmall
                         )
+                        val paragraphs = remember(passage) { passage.text.split("\n").filter { it.isNotBlank() } }
+                        PlayPill(
+                            text = remember(passage) { speakTextOfMarkup(paragraphs.joinToString("\n")) },
+                            label = "Read aloud"
+                        )
                         // A little larger than body text; the line height is left to make room for furigana.
                         val passageStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp)
-                        passage.text.split("\n").filter { it.isNotBlank() }.forEach { paragraph ->
-                            CourseJapaneseText(paragraph, showFurigana, style = passageStyle)
+                        paragraphs.forEach { paragraph ->
+                            Row(verticalAlignment = Alignment.Top) {
+                                CourseJapaneseText(paragraph, showFurigana, Modifier.weight(1f), style = passageStyle)
+                                // One paragraph alone, when the passage has more than one.
+                                if (paragraphs.size > 1) {
+                                    PlayButton(
+                                        text = remember(paragraph) { speakTextOfMarkup(paragraph) },
+                                        tint = MaterialTheme.colorScheme.outline
+                                    )
+                                }
+                            }
                         }
                     }
                 }

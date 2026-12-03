@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.GrammarQuizItem
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
+import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
+import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.ChoiceState
@@ -303,11 +305,15 @@ private fun QuizFeedback(step: GrammarStep.Quiz, correct: Boolean) {
     val accent = if (correct) MaterialTheme.extraColorScheme.success else MaterialTheme.colorScheme.error
     CourseCard {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(
-                text = if (correct) "Right" else "Not quite",
-                style = MaterialTheme.typography.titleMedium,
-                color = accent
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = if (correct) "Right" else "Not quite",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = accent,
+                    modifier = Modifier.weight(1f)
+                )
+                PlayButton(remember(step) { speakTextOfMarkup(step.quiz.completeSentence()) })
+            }
             if (step.quiz.en.isNotBlank()) Text(step.quiz.en, style = MaterialTheme.typography.bodyLarge)
             Text(
                 text = "${step.item.level.label} · ${stripFuriganaMarkup(step.item.point.pattern)} · ${step.item.point.meaning}",

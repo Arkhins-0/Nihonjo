@@ -5,6 +5,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.layout.Arrangement
@@ -32,7 +33,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.arkhins.nihonjo.core.speech.speakTextOfWord
+import com.arkhins.nihonjo.core.speech.toSpeakText
+import com.arkhins.nihonjo.presentation.common.AutoPlaySpeech
 import com.arkhins.nihonjo.presentation.common.AutopaddedScrollableColumn
+import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.theme.Dimens
 import com.arkhins.nihonjo.presentation.common.ui.CenteredBoxWithSide
 import com.arkhins.nihonjo.presentation.common.ui.FuriganaText
@@ -133,6 +138,17 @@ fun VocabPracticeFlashcardUI(
                 )
             }
 
+            // The word said aloud belongs to the answer: it keeps its place and floats in with it.
+            val wordSpeech = remember(reviewState) {
+                val reference = reviewState.vocabReference
+                reference.kanaReading?.let { speakTextOfWord(it, reference.kanjiReading) }
+                    ?: reviewState.reading.toSpeakText()
+            }
+            val listenUI = @Composable {
+                PlayButton(text = wordSpeech, enabled = shown, modifier = Modifier.answerPart())
+            }
+            AutoPlaySpeech(wordSpeech, active = shown)
+
             val sentenceUI = @Composable { isAnswer: Boolean ->
                 reviewState.exampleSentence?.let {
                     Spacer(Modifier.height(Dimens.SpacingBig))
@@ -183,12 +199,14 @@ fun VocabPracticeFlashcardUI(
                     meaningUI(false)
                     Spacer(Modifier.height(8.dp))
                     wordUI(true)
+                    listenUI()
                     sentenceUI(true)
 
                 } else {
                     // Question: the word and its sentence, as written. Answer: how they are
                     // read and what they mean.
                     wordUI(false)
+                    listenUI()
                     Spacer(Modifier.height(Dimens.SpacingMid))
                     meaningUI(true)
                     sentenceUI(false)

@@ -65,6 +65,11 @@ data class GrammarQuizItem(
 ) {
     /** The JLPT ★ question: build the sentence from its parts. */
     val isOrdering: Boolean get() = type == "order"
+
+    /** The sentence with its answer in place, in furigana markup: what is read aloud after answering. */
+    fun completeSentence(): String =
+        if (isOrdering) prefix.orEmpty() + parts.joinToString("") + suffix.orEmpty()
+        else sentence.orEmpty().replace(Regex("＿+"), choices.getOrNull(answer).orEmpty())
 }
 
 @Serializable

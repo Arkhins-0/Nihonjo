@@ -63,6 +63,9 @@ interface PreferencesContract {
         val examHistory: SuspendedProperty<com.arkhins.nihonjo.core.exam.ExamHistory>
         val examInProgress: SuspendedProperty<com.arkhins.nihonjo.core.exam.SavedExam?>
         val examInProgressAnswers: SuspendedProperty<com.arkhins.nihonjo.core.exam.SavedAnswers?>
+
+        val speechRate: SuspendedProperty<com.arkhins.nihonjo.core.speech.SpeechRate>
+        val speechAutoPlay: SuspendedProperty<Boolean>
     }
 
     interface PracticePreferences {

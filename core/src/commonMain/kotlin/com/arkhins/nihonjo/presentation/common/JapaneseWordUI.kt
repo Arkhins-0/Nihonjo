@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
 import com.arkhins.nihonjo.core.app_data.data.VocabReading
 import com.arkhins.nihonjo.core.app_data.data.formattedVocabDefinition
+import com.arkhins.nihonjo.core.speech.SpeakText
 import com.arkhins.nihonjo.presentation.common.ui.ClickableFuriganaText
 import com.arkhins.nihonjo.presentation.common.ui.FuriganaText
 
@@ -39,7 +40,8 @@ fun JapaneseWordUI(
     onClick: (() -> Unit)? = null,
     addWordToVocabDeckClick: (() -> Unit)? = null,
     headline: @Composable () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    speakText: SpeakText? = null
 ) {
 
     val trailingContent: @Composable (() -> Unit)?
@@ -69,6 +71,7 @@ fun JapaneseWordUI(
             modifier = Modifier.width(22.dp)
         )
         Box(Modifier.weight(1f)) { headline() }
+        if (speakText != null) PlayButton(speakText, tint = MaterialTheme.colorScheme.outline)
         trailingContent?.invoke()
     }
 

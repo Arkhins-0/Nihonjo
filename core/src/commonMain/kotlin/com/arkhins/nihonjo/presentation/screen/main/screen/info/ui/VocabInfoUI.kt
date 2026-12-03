@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,10 +42,12 @@ import com.arkhins.nihonjo.baseline_open_in_new_24
 import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
 import com.arkhins.nihonjo.core.app_data.data.VocabReading
 import com.arkhins.nihonjo.core.app_data.data.formattedKanaReading
+import com.arkhins.nihonjo.core.speech.speakTextOfWord
 import com.arkhins.nihonjo.presentation.common.AppListItem
 import com.arkhins.nihonjo.presentation.common.ExtraListSpacerState
 import com.arkhins.nihonjo.presentation.common.ExtraSpacer
 import com.arkhins.nihonjo.presentation.common.PaginationLoadLaunchedEffect
+import com.arkhins.nihonjo.presentation.common.PlayPill
 import com.arkhins.nihonjo.presentation.common.collectAsState
 import com.arkhins.nihonjo.presentation.common.theme.neutralTextButtonColors
 import com.arkhins.nihonjo.presentation.common.trackList
@@ -246,6 +249,11 @@ private fun VocabReadingSection(word: JapaneseWord) {
                 primary = true,
                 onClick = { showAddToDeckDialog = true }
             ) { tint -> Icon(Icons.Default.Add, null, Modifier.size(18.dp), tint) }
+
+            PlayPill(
+                text = remember(reading) { speakTextOfWord(reading.kanaReading, reading.kanjiReading) },
+                label = "Listen"
+            )
 
             ActionPill(
                 text = "Jisho",
