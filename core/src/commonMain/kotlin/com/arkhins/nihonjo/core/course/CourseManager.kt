@@ -393,7 +393,8 @@ class CourseManager(
         val holdNew = plan.examReached || kanaStage
 
         // Flashcard reviews when new characters are learned by writing: the usual due cards, plus
-        // the first flashcard of each one already written (it is asked, not taught again).
+        // the first flashcard of each one written on an earlier day (it is asked, not taught again).
+        // One written today waits until tomorrow: asking for it straight after writing it tests nothing.
         fun flashcardReviews(decks: List<SrsDeckData<LetterPracticeType, String>>): TodayCards<String> {
             val left = letterData.dailyProgress.leftoversByPracticeTypeMap[LetterPracticeType.Reading]
             val due = decks.flatMap { deck ->
@@ -401,7 +402,8 @@ class CourseManager(
             }.distinctBy { it.first }.take(left?.due ?: Int.MAX_VALUE)
             val written = decks.flatMap { deck ->
                 val writing = deck.progressMap[LetterPracticeType.Writing] ?: return@flatMap emptyList()
-                val met = (writing.done + writing.due).toSet()
+                val met = (writing.done + writing.due)
+                    .filter { writing.itemsData[it]?.firstReviewSrsDate != today }.toSet()
                 deck.progressMap[LetterPracticeType.Reading]?.new.orEmpty().filter { it in met }.map { it to deck.id }
             }
             return TodayCards(new = emptyList(), due = (due + written).distinctBy { it.first })

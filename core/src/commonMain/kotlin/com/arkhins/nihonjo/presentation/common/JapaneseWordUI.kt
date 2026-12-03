@@ -31,6 +31,8 @@ import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
 import com.arkhins.nihonjo.core.app_data.data.VocabReading
 import com.arkhins.nihonjo.core.app_data.data.formattedVocabDefinition
 import com.arkhins.nihonjo.core.speech.SpeakText
+import com.arkhins.nihonjo.core.speech.speakTextOfWord
+import com.arkhins.nihonjo.presentation.screen.main.screen.info.InfoScreenData
 import com.arkhins.nihonjo.presentation.common.ui.ClickableFuriganaText
 import com.arkhins.nihonjo.presentation.common.ui.FuriganaText
 
@@ -87,14 +89,21 @@ fun JapaneseWordUI(
     headline: @Composable () -> Unit = {
         FuriganaWordHeadline(word.reading, word.combinedGlossary(), onFuriganaClick)
     },
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    speakText: SpeakText? = null
 ) = JapaneseWordUI(
     index = index,
     onClick = onClick,
     addWordToVocabDeckClick = addWordToVocabDeckClick,
     headline = headline,
-    modifier = modifier
+    modifier = modifier,
+    speakText = speakText
 )
+
+/** What the voice is given for a word: its kana reading, so a kanji can't be misread. */
+fun JapaneseWord.speakText(): SpeakText = speakTextOfWord(reading.kanaReading, reading.kanjiReading)
+
+fun InfoScreenData.Vocab.speakText(): SpeakText? = kanaReading?.let { speakTextOfWord(it, kanjiReading) }
 
 @Composable
 fun FuriganaWordHeadline(

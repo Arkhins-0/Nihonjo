@@ -62,6 +62,16 @@ fun FuriganaString.toSpeakText() = SpeakText(
 /** Course text in furigana markup, `私[わたし]は学生[がくせい]です。` */
 fun speakTextOfMarkup(markup: String): SpeakText = parseFuriganaMarkup(markup).toSpeakText()
 
+/** A kanji's readings said one after another, without the dots and dashes that mark okurigana. */
+fun speakTextOfReadings(on: List<String>, kun: List<String>): SpeakText {
+    val readings = (on + kun)
+        .map { reading -> reading.filter { it != '.' && it != '-' && it != '．' && it != '－' } }
+        .filter { it.isNotBlank() }
+        .distinct()
+        .joinToString("、")
+    return SpeakText(kana = readings, display = readings)
+}
+
 /** How fast the voice speaks. */
 enum class SpeechRate(val factor: Float) {
     Slow(0.75f),

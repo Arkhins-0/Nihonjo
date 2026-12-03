@@ -34,6 +34,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
+import com.arkhins.nihonjo.presentation.common.AutoPlaySpeech
+import com.arkhins.nihonjo.presentation.common.PlayButton
+import com.arkhins.nihonjo.presentation.common.speakText
 import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
 import com.arkhins.nihonjo.presentation.common.ui.CenteredBoxWithSide
 import com.arkhins.nihonjo.presentation.common.ui.FuriganaText
@@ -91,6 +94,13 @@ fun VocabPracticeReadingPickerUI(
                     }
                 }
             )
+        }
+
+        // The word said aloud is the answer here, so it comes after the pick.
+        val wordSpeech = remember(reviewState) { reviewState.vocabReference.speakText() }
+        if (wordSpeech != null) {
+            if (selectedAnswer != null) PlayButton(wordSpeech)
+            AutoPlaySpeech(wordSpeech, active = selectedAnswer != null)
         }
 
         Spacer(modifier = Modifier.weight(1f))

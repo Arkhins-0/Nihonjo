@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.ReadingQuestion
 import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
+import com.arkhins.nihonjo.core.speech.speakTextOfWord
 import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.PlayPill
 import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
@@ -125,18 +126,24 @@ fun ReadingPassageScreenUI(
                         )
                         Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             passage.vocab.forEach { word ->
-                                Column {
-                                    Text(
-                                        text = "${word.word}（${word.reading}）",
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        fontFamily = MaterialTheme.japaneseFontFamily,
-                                        fontWeight = FontWeight.Medium
-                                    )
-                                    Text(
-                                        text = word.meaning,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Column(Modifier.weight(1f)) {
+                                        Text(
+                                            text = "${word.word}（${word.reading}）",
+                                            style = MaterialTheme.typography.bodyLarge,
+                                            fontFamily = MaterialTheme.japaneseFontFamily,
+                                            fontWeight = FontWeight.Medium
+                                        )
+                                        Text(
+                                            text = word.meaning,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+                                    PlayButton(
+                                        text = remember(word) { speakTextOfWord(word.reading, word.word) },
+                                        tint = MaterialTheme.colorScheme.outline
                                     )
                                 }
                             }

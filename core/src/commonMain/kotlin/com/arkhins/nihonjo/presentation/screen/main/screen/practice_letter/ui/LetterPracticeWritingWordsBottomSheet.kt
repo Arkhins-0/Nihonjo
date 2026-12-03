@@ -43,6 +43,7 @@ import kotlinx.coroutines.flow.onEach
 import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
 import com.arkhins.nihonjo.core.logger.Logger
 import com.arkhins.nihonjo.presentation.common.JapaneseWordUI
+import com.arkhins.nihonjo.presentation.common.speakText
 import com.arkhins.nihonjo.presentation.common.Paginateable
 import com.arkhins.nihonjo.presentation.common.PaginationLoadLaunchedEffect
 import com.arkhins.nihonjo.presentation.common.collectAsState
@@ -249,6 +250,7 @@ private fun WordExample(
         onClick = { onWordClick(example.word) }
             .takeIf { currentState.reveal },
         addWordToVocabDeckClick = { onAddButtonClick(example.word) }
-            .takeIf { currentState.reveal }
+            .takeIf { currentState.reveal },
+        speakText = remember(example) { example.word.speakText() }
     )
 }

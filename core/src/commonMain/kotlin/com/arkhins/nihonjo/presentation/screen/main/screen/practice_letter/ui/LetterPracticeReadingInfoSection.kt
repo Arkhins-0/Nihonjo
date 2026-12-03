@@ -33,6 +33,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.arkhins.nihonjo.core.japanese.KanaReading
+import com.arkhins.nihonjo.core.speech.speakTextOfReadings
+import com.arkhins.nihonjo.presentation.common.PlayPill
 import com.arkhins.nihonjo.presentation.common.textDp
 import com.arkhins.nihonjo.presentation.common.ui.kanji.KanjiReadingsContainer
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeItemData
@@ -119,7 +121,8 @@ fun LetterPracticeReadingInfoSection(
             is LetterPracticeItemData.KanjiReadingData -> {
                 KanjiDetails(
                     data = state.itemData,
-                    alpha = alpha
+                    alpha = alpha,
+                    clickable = clickable
                 )
             }
 
@@ -159,7 +162,8 @@ private fun ColumnScope.KanaDetails(
 @Composable
 private fun ColumnScope.KanjiDetails(
     data: LetterPracticeItemData.KanjiReadingData,
-    alpha: State<Float>
+    alpha: State<Float>,
+    clickable: Boolean
 ) {
 
     if (data.meanings.isNotEmpty()) {
@@ -180,6 +184,15 @@ private fun ColumnScope.KanjiDetails(
         kun = data.kun,
         modifier = Modifier.fillMaxWidth().alpha(alpha.value)
     )
+
+    // The readings said aloud belong to the answer: there only once it shows.
+    if (clickable) {
+        PlayPill(
+            text = remember(data) { speakTextOfReadings(data.on, data.kun) },
+            label = "Hear the readings",
+            modifier = Modifier.align(Alignment.CenterHorizontally).alpha(alpha.value)
+        )
+    }
 
     if (data.variants != null) {
         KanjiVariantsRow(

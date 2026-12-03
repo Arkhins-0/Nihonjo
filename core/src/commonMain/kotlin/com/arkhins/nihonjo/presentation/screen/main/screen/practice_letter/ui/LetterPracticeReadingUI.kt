@@ -37,6 +37,7 @@ import com.arkhins.nihonjo.core.app_data.data.formattedVocabDefinition
 import com.arkhins.nihonjo.core.japanese.KanaReading
 import com.arkhins.nihonjo.presentation.common.FuriganaWordHeadline
 import com.arkhins.nihonjo.presentation.common.JapaneseWordUI
+import com.arkhins.nihonjo.presentation.common.speakText
 import com.arkhins.nihonjo.presentation.common.PaginateableState
 import com.arkhins.nihonjo.presentation.common.PaginationLoadLaunchedEffect
 import com.arkhins.nihonjo.presentation.common.collectAsState
@@ -180,7 +181,9 @@ private fun LazyListScope.addWordItems(
             index = index,
             headline = { VocabExampleHeader(word, revealed.value) },
             onClick = { onWordClick(word.word) }.takeIf { revealed.value },
-            addWordToVocabDeckClick = { addWordToDeck(word.word) }.takeIf { revealed.value }
+            addWordToVocabDeckClick = { addWordToDeck(word.word) }.takeIf { revealed.value },
+            // Hearing the word would give its reading away, so it waits for the answer.
+            speakText = remember(word) { word.word.speakText() }.takeIf { revealed.value }
         )
     }
 

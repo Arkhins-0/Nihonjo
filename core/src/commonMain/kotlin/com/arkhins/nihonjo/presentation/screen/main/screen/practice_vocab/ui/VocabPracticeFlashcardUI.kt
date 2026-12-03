@@ -180,6 +180,12 @@ fun VocabPracticeFlashcardUI(
                             modifier = Modifier.width(Dimens.ScreenWidth)
                                 .then(if (isAnswer) Modifier else Modifier.answerPart())
                         )
+                        // The sentence said aloud is part of the answer, like the word.
+                        PlayButton(
+                            text = remember(it) { it.furigana.toSpeakText() },
+                            enabled = shown,
+                            modifier = Modifier.answerPart()
+                        )
                     }
                 }
             }
