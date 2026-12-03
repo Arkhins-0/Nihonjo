@@ -148,6 +148,9 @@ private val Rule = 1.dp
 private val NarrowestColumn = 44.dp
 private val WidestColumn = 152.dp
 
+/** Readings make a cell wider than its words; a narrow cap would fold it into five lines. */
+private val WidestColumnWithReadings = 216.dp
+
 /**
  * A notice, flyer or timetable drawn as the 情報検索 question prints it: a framed sheet with its
  * heading on top, tables as ruled rows and lists as bullet rows.
@@ -217,9 +220,10 @@ private fun NoticeTable(table: NoticeBlock.Table, showFurigana: Boolean, style: 
     val line = MaterialTheme.colorScheme.outlineVariant
     val shape = RoundedCornerShape(8.dp)
     val character = with(LocalDensity.current) { style.fontSize.toDp() }
+    val widest = if (showFurigana) WidestColumnWithReadings else WidestColumn
     val asked = remember(table, showFurigana, character) {
         noticeColumnWidths(table.rows, showFurigana).map {
-            (character * (it * 1.06f) + CellPadding * 2).coerceIn(NarrowestColumn, WidestColumn)
+            (character * (it * 1.06f) + CellPadding * 2).coerceIn(NarrowestColumn, widest)
         }
     }
 
