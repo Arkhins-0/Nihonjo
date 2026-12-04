@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import androidx.compose.foundation.layout.padding
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticePrompt
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -68,14 +70,26 @@ fun LetterPracticeReadingInfoSection(
             modifier = Modifier.align(Alignment.CenterHorizontally)
         )
 
-        Text(
-            text = state.itemData.character,
-            fontSize = 112.textDp,
-            lineHeight = 128.textDp,
-            fontFamily = MaterialTheme.japaneseFontFamily,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.align(Alignment.CenterHorizontally)
-        )
+        // A new one is shown on a panel in its part's colour: kanji red, kana teal.
+        val tint = if (state.itemData is LetterPracticeItemData.KanaReadingData) StudyTint.Skill else StudyTint.Kanji
+        Box(
+            modifier = Modifier.fillMaxWidth()
+                .then(
+                    if (state.isLesson) Modifier.clip(RoundedCornerShape(28.dp)).background(tint.soft)
+                        .padding(vertical = 8.dp)
+                    else Modifier
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = state.itemData.character,
+                fontSize = 112.textDp,
+                lineHeight = 128.textDp,
+                fontFamily = MaterialTheme.japaneseFontFamily,
+                fontWeight = if (state.isLesson) FontWeight.Bold else null,
+                color = if (state.isLesson) tint.color else MaterialTheme.colorScheme.onSurface
+            )
+        }
 
         // How it is written, when it is being taught: plays once, and again on a tap.
         if (state.isLesson && state.itemData.strokes.isNotEmpty()) {

@@ -459,13 +459,14 @@ data class LevelNode(
  */
 @Composable
 fun LevelPath(nodes: List<LevelNode>, modifier: Modifier = Modifier) {
-    val primary = MaterialTheme.colorScheme.primary
     val quiet = MaterialTheme.colorScheme.outlineVariant
     Row(
         modifier = modifier.fillMaxWidth().padding(horizontal = EditorialMargin),
         verticalAlignment = Alignment.Top
     ) {
         nodes.forEachIndexed { index, node ->
+            // Each level in its own colour.
+            val primary = levelTint(node.label).color
             if (index > 0) {
                 Box(
                     Modifier.weight(1f).padding(top = 21.dp).height(2.dp)
@@ -489,7 +490,7 @@ fun LevelPath(nodes: List<LevelNode>, modifier: Modifier = Modifier) {
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
                         color = when (node.state) {
-                            LevelNodeState.Done -> MaterialTheme.colorScheme.onPrimary
+                            LevelNodeState.Done -> Color.White
                             LevelNodeState.Current -> primary
                             LevelNodeState.Locked -> MaterialTheme.colorScheme.outline
                         }

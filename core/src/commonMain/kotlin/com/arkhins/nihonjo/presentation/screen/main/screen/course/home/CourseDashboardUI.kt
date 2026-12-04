@@ -15,6 +15,9 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import com.arkhins.nihonjo.presentation.common.editorial.SwipeUpHint
+import com.arkhins.nihonjo.presentation.common.editorial.PartCard
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.levelTint
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -73,8 +76,19 @@ private data class StudyPart(
     val locked: Boolean = false,
     /** Reviews only: having none left doesn't mean anything was studied today. */
     val reviewOnly: Boolean = false,
+    /** Its colour: kanji red, words blue, grammar amber… */
+    val tint: StudyTint = tintOf(glyph),
     val start: () -> Unit
 )
+
+private fun tintOf(glyph: String): StudyTint = when (glyph) {
+    "あ", "か" -> StudyTint.Skill
+    "書", "字", "自" -> StudyTint.Kanji
+    "語", "単" -> StudyTint.Words
+    "文" -> StudyTint.Grammar
+    "読" -> StudyTint.Sentences
+    else -> StudyTint.Neutral
+}
 
 /**
  * The Study tab: where the course stands, one button that opens the next
@@ -312,10 +326,11 @@ fun CourseDashboardUI(
     }
 
     val partRow: @Composable (StudyPart) -> Unit = { part ->
-        EditorialRow(
+        PartCard(
             glyph = part.glyph,
             title = part.title,
             detail = part.detail,
+            tint = part.tint,
             state = when {
                 part.locked -> TileState.Locked
                 part.hasWork -> TileState.Open
@@ -355,8 +370,10 @@ fun CourseDashboardUI(
 
     val levelRow: @Composable (LevelProgress) -> Unit = { progress ->
         val node = progress.toNode(level)
-        EditorialRow(
+        PartCard(
             glyph = progress.level.label,
+            tint = levelTint(progress.level.label),
+            progress = if (node.state == LevelNodeState.Locked) null else node.fraction,
             title = when (node.state) {
                 LevelNodeState.Done -> "${progress.level.label} finished"
                 LevelNodeState.Current -> "${progress.level.label} in progress"
@@ -380,15 +397,17 @@ fun CourseDashboardUI(
 
     val examBlock: @Composable () -> Unit = {
         EditorialSection("Test yourself", "試験")
-        EditorialRow(
+        PartCard(
             glyph = "試",
+            tint = StudyTint.Kanji,
             title = "Take a test",
             detail = "A JLPT-style mock exam or your own test, with a score and pass or fail",
             onClick = onOpenExam
         )
         if (speechAvailability != SpeechAvailability.Unavailable || recordedLevels.isNotEmpty()) {
-            EditorialRow(
+            PartCard(
                 glyph = "聴",
+                tint = StudyTint.Dialogue,
                 title = "Listening",
                 detail = when (speechAvailability) {
                     SpeechAvailability.Ready -> "Hear words, sentences, numbers and passages, then answer"
