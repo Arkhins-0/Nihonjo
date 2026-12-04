@@ -144,8 +144,8 @@ fun ReadingPassageScreenUI(
                             val lit = lineBeingRead == index
                             Row(
                                 verticalAlignment = Alignment.Top,
-                                modifier = Modifier.clip(RoundedCornerShape(12.dp))
-                                    .background(if (lit) green.soft else Color.Transparent)
+                                // Not clipped: a reading at the start of a line may hang a little to the left.
+                                modifier = Modifier.background(if (lit) green.soft else Color.Transparent, RoundedCornerShape(12.dp))
                             ) {
                                 CourseJapaneseText(paragraph, showFurigana, Modifier.weight(1f), style = passageStyle)
                                 // One paragraph alone, when the passage has more than one.

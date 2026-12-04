@@ -63,9 +63,15 @@ fun VersionChangeDialog(
                         - How well you remember each kanji and word, and "I know this already" on its page
                         - Trouble spots: practise the kanji and words you keep missing
                         - Study more shows what it adds
+                        - Reviews come before new cards, with a catch-up day when they pile up, and the minutes a day on your pace
+                        - Reading opens once you know nearly all of a passage's kanji
+                        - Guess a new word from its kanji before it's shown, with a different example sentence each day
+                        - One rest day a week keeps your streak, and listening, tests and reading count as study
 
                         Listening
-                        - A Japanese voice for words, sentences and passages
+                        - Your phone's Japanese voices: a woman's voice for the women and a man's for the men
+                        - Read aloud lights up each paragraph of a passage as it is read
+                        - Shadow it: say each line of a conversation after the speaker
                         - Listening drills: which word, meanings, numbers and times, long or short sounds, casual speech, dictation
                         - JLPT-style listening for every level, with worked examples and results by skill
 

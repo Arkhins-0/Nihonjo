@@ -71,7 +71,11 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
 
     private fun connect() {
         installEngine = null
-        connect(engineName = null, tried = emptySet(), best = SpeechAvailability.Unavailable)
+        // Google's engine first where it is on the phone: it has two women's and two men's Japanese
+        // voices, where other engines often have one. Without its Japanese voice, the phone's chosen
+        // engine and then the others are tried.
+        val google = runCatching { context.packageManager.getPackageInfo(GoogleEngine, 0) }.isSuccess
+        connect(engineName = if (google) GoogleEngine else null, tried = emptySet(), best = SpeechAvailability.Unavailable)
     }
 
     /**
