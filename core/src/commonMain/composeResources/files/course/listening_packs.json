@@ -1,4 +1,35 @@
 {
   "base": "https://github.com/Arkhins-0/Nihonjo/releases/download/listening-v1/",
-  "packs": []
+  "packs": [
+    {
+      "level": "N5",
+      "file": "listening-n5.njp",
+      "bytes": 9722736,
+      "sha256": "ddf7448356515b87f09cbb2409d0fdb5a8b81a66e14201a962653ae52d231869"
+    },
+    {
+      "level": "N4",
+      "file": "listening-n4.njp",
+      "bytes": 11955484,
+      "sha256": "db0e9927a3c6eed10b2483e356495c589062b37d6eb94010bc4aaee47d9f995c"
+    },
+    {
+      "level": "N3",
+      "file": "listening-n3.njp",
+      "bytes": 24358696,
+      "sha256": "45774d127c9ade9ce2a8e2bef49c0ef4caea7167d7148a36d39d3cacafb19cba"
+    },
+    {
+      "level": "N2",
+      "file": "listening-n2.njp",
+      "bytes": 37409054,
+      "sha256": "3f1434c1c79df22b0817cd7b60d97e64e3703680100f6ee07a6c129b85ccf534"
+    },
+    {
+      "level": "N1",
+      "file": "listening-n1.njp",
+      "bytes": 39725865,
+      "sha256": "72590675d2e3a32064e33408a91132da5faa41d73f2a9cf829bd69bae6f7e861"
+    }
+  ]
 }
