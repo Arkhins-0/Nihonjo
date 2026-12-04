@@ -9,8 +9,22 @@ class SpeakTextTest {
     @Test
     fun markupIsSaidByItsReadings() {
         val text = speakTextOfMarkup("私[わたし]は学生[がくせい]です。")
-        assertEquals("わたしはがくせいです。", text.kana)
+        assertEquals("わたしわがくせいです。", text.kana)
         assertEquals("私は学生です。", text.display)
+    }
+
+    @Test
+    fun particlesAreGivenAsTheySound() {
+        fun said(markup: String) = speakTextOfMarkup(markup).kana
+        assertEquals("わたしわたなかです。", said("わたしは田中[たなか]です。"))
+        assertEquals("これわほんです。", said("これは本[ほん]です。"))
+        assertEquals("テレビわたかいです。", said("テレビは高[たか]いです。"))
+        assertEquals("がっこうでわ、にほんごをはなします。", said("学校[がっこう]では、日本語[にほんご]を話[はな]します。"))
+        assertEquals("がっこうえいきます。", said("学校[がっこう]へ行[い]きます。"))
+        assertEquals("にほんえのたび", said("日本[にほん]への旅[たび]"))
+        assertEquals("はい、ごはんをたべます。", said("はい、ご飯[はん]を食[た]べます。"))
+        assertEquals("こんにちは。", said("こんにちは。"))
+        assertEquals("はなしました。", said("話[はな]しました。"))
     }
 
     @Test
@@ -29,7 +43,7 @@ class SpeakTextTest {
     @Test
     fun aPassageIsSaidSentenceBySentence() {
         val passage = speakTextOfMarkup("今日[きょう]は雨[あめ]です。\n出[で]かけますか？ いいえ")
-        assertEquals(listOf("きょうはあめです。", "でかけますか？", "いいえ"), passage.sentences())
+        assertEquals(listOf("きょうわあめです。", "でかけますか？", "いいえ"), passage.sentences())
     }
 
     @Test

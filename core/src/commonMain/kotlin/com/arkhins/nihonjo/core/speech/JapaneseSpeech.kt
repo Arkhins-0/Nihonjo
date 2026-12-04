@@ -83,11 +83,79 @@ data class Utterance(val text: String, val pitch: Float = 1f, val afterPause: Bo
 /** A word: its kana reading, and how it is written. */
 fun speakTextOfWord(kana: String, written: String? = null) = SpeakText(kana = kana, display = written ?: kana)
 
-/** Text with furigana: every annotated part is said by its reading. */
+/**
+ * Text with furigana: every annotated part is said by its reading. In all-kana text a voice
+ * can't see that は and へ are particles and says "ha" and "he" (わたしは as "watashi ha"), so
+ * where the markup shows a particle it is given as it sounds: わ and え.
+ */
 fun FuriganaString.toSpeakText() = SpeakText(
-    kana = compounds.joinToString("") { it.annotation ?: it.text },
+    kana = spokenKana(),
     display = compounds.joinToString("") { it.text }
 )
+
+private fun FuriganaString.spokenKana(): String {
+    val out = StringBuilder()
+    compounds.forEachIndexed { index, compound ->
+        val reading = compound.annotation
+        if (reading != null) {
+            out.append(reading)
+            return@forEachIndexed
+        }
+        val text = compound.text
+        // What comes before and after this plain run: a word written in kanji, or its own letters.
+        val afterKanji = compounds.getOrNull(index - 1)?.annotation != null
+        val beforeKanji = compounds.getOrNull(index + 1)?.annotation != null
+        text.forEachIndexed { i, c ->
+            val prev = if (i == 0) (if (afterKanji) KanjiMark else null) else text[i - 1]
+            val next = if (i == text.lastIndex) (if (beforeKanji) KanjiMark else null) else text[i + 1]
+            out.append(
+                when {
+                    c == 'は' && isTopicWa(out, prev, next) -> 'わ'
+                    c == 'へ' && isDirectionE(prev, next) -> 'え'
+                    else -> c
+                }
+            )
+        }
+    }
+    return out.toString()
+}
+
+/** Stands for a word in kanji next to a plain run. */
+private const val KanjiMark = '漢'
+
+/** Particles after which は is the topic は too: では, には, とは, へは, からは, までは. */
+private const val ParticlesBeforeWa = "でにとへら"
+
+/** Words often written in kana that are followed by the topic は: わたしは, これは. */
+private val KanaNouns = listOf(
+    "わたし", "わたくし", "あなた", "ぼく", "おれ", "かれ", "かのじょ", "みんな", "これ", "それ", "あれ",
+    "どれ", "ここ", "そこ", "あそこ", "どこ", "きょう", "あした", "きのう", "いま", "こんど", "ぜんぶ"
+)
+
+private fun Char?.isHiragana(): Boolean = this != null && this in 'ぁ'..'ゖ'
+
+/** Whether a letter is part of a word: kanji, kana or a long-vowel mark, not a break. */
+private fun Char?.isWordLetter(): Boolean = this != null && (this.isHiragana() || this in 'ァ'..'ヺ' ||
+    this == 'ー' || this == KanjiMark || this in '一'..'鿿' || this == '々')
+
+/** Whether a letter starts a new word or ends a phrase: anything that isn't hiragana. */
+private fun Char?.endsPhrase(): Boolean = !this.isHiragana()
+
+/**
+ * は right after a word in kanji or katakana (私は, テレビは), after a word often written in
+ * kana (わたしは, これは), or after a particle before a break (学校では、 ではない).
+ * は inside kana words (はい, ごはん, こんにちは) is left alone.
+ */
+private fun isTopicWa(before: CharSequence, prev: Char?, next: Char?): Boolean = when {
+    prev == null -> false
+    !prev.isHiragana() -> prev.isWordLetter()
+    KanaNouns.any { before.endsWith(it) } -> true
+    else -> prev in ParticlesBeforeWa && (next.endsPhrase() || next == 'な')
+}
+
+/** へ after a word in kanji or katakana and before a break or の (学校へ行く, 日本への). */
+private fun isDirectionE(prev: Char?, next: Char?): Boolean =
+    prev != null && !prev.isHiragana() && prev.isWordLetter() && (next.endsPhrase() || next == 'の')
 
 /** Course text in furigana markup, `私[わたし]は学生[がくせい]です。` */
 fun speakTextOfMarkup(markup: String): SpeakText = parseFuriganaMarkup(markup).toSpeakText()
