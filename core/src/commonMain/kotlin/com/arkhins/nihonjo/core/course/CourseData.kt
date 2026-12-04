@@ -187,7 +187,9 @@ data class CourseProgress(
     val extraDate: String? = null,
     val extraBatches: Int = 0,
     /** SRS date (ISO) the unit's sentences were last read. */
-    val sentencesDate: String? = null
+    val sentencesDate: String? = null,
+    /** SRS date (ISO) the day's dialogue was last opened. */
+    val dialogueDate: String? = null
 )
 
 /** What one press of "Study more" adds today: one more day's worth of the current level. */
@@ -313,7 +315,18 @@ data class CourseDashboard(
     val unlockedWords: List<String> = emptyList(),
     /** Today's sentences, built from kanji already met; empty once read or when there are none. */
     val unitSentences: List<Sentence> = emptyList(),
-    val sentencesDoneToday: Boolean = false
+    val sentencesDoneToday: Boolean = false,
+    /** Today's conversation, from the level being learned; null in the kana stage. */
+    val dialogue: DayDialogue? = null
+)
+
+/** The day's dialogue: one two-person conversation from the level's listening items. */
+data class DayDialogue(
+    val itemId: String,
+    val level: JlptLevel,
+    /** What it is about, in English. */
+    val about: String,
+    val doneToday: Boolean
 )
 
 /** Course decks that hold back new cards until the levels before them are done. Reviews stay open. */

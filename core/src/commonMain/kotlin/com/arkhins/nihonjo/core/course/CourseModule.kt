@@ -50,7 +50,8 @@ fun Module.addCourseDefinitions() {
             courseChanges = get(),
             timeUtils = get(),
             reviewHistory = get(),
-            srsScheduler = get()
+            srsScheduler = get(),
+            knownKanji = get()
         )
     }
 

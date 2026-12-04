@@ -6,6 +6,7 @@ import kotlinx.datetime.LocalDate
 import com.arkhins.nihonjo.core.course.CoursePace
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.TodayCards
+import com.arkhins.nihonjo.core.course.DayDialogue
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.home.CourseScreenContract.ScreenState
 
@@ -32,7 +33,8 @@ fun CourseScreenUI(
     onOpenGrammarList: (JlptLevel) -> Unit,
     onOpenReadingList: (JlptLevel) -> Unit,
     onOpenExam: () -> Unit = {},
-    onOpenListening: () -> Unit = {}
+    onOpenListening: () -> Unit = {},
+    onOpenDialogue: (DayDialogue) -> Unit = {}
 ) {
 
     when (val current = state.value) {
@@ -74,7 +76,8 @@ fun CourseScreenUI(
             onOpenGrammarList = onOpenGrammarList,
             onOpenReadingList = onOpenReadingList,
             onOpenExam = onOpenExam,
-            onOpenListening = onOpenListening
+            onOpenListening = onOpenListening,
+            onOpenDialogue = onOpenDialogue
         )
     }
 

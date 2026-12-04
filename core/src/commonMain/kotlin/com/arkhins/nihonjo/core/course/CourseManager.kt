@@ -10,6 +10,7 @@ import kotlinx.datetime.LocalDate
 import com.arkhins.nihonjo.core.app_data.AppDataRepository
 import com.arkhins.nihonjo.core.app_data.Sentence
 import com.arkhins.nihonjo.core.japanese.CharacterClassification
+import com.arkhins.nihonjo.core.japanese.isKanji
 import com.arkhins.nihonjo.core.srs.DailyLeftover
 import com.arkhins.nihonjo.core.srs.DefaultPracticeLimit
 import com.arkhins.nihonjo.core.srs.SrsDeckProgress
@@ -55,7 +56,8 @@ class CourseManager(
     private val courseChanges: CourseChanges,
     private val timeUtils: TimeUtils,
     private val reviewHistory: ReviewHistoryRepository,
-    private val srsScheduler: SrsScheduler
+    private val srsScheduler: SrsScheduler,
+    private val knownKanji: KnownKanji
 ) {
 
     /** Anything the dashboard shows changed: settings, grammar, reading, kanji or vocab reviews. */
@@ -251,6 +253,9 @@ class CourseManager(
     private companion object {
         /** How much of a level (percent) is learned before its first reading passage opens. */
         const val ReadingOpensAtPercent = 50
+
+        /** New grammar is picked from this many next points in course order. */
+        const val GrammarLookAhead = 6
 
         /** Example sentences in a day's unit. */
         const val UnitSentenceCount = 3
@@ -592,7 +597,8 @@ class CourseManager(
             unitKanji = unitKanji,
             unlockedWords = vocabToday.new.mapNotNull { (cardId, _) -> wordWriting[cardId]?.takeIf { it.isOpened() } },
             unitSentences = if (holdNew || sentencesDone) emptyList() else unitSentences(kanjiOrder, readableKanji),
-            sentencesDoneToday = sentencesDone
+            sentencesDoneToday = sentencesDone,
+            dialogue = if (holdNew) null else dayDialogue(currentLevel, today)
         )
     }
 
@@ -611,6 +617,24 @@ class CourseManager(
                 ?.let(picked::add)
         }
         return picked
+    }
+
+    /** A conversation a day, going round the level's two-person conversations in order. */
+    private suspend fun dayDialogue(level: JlptLevel, today: LocalDate): DayDialogue? {
+        val talks = content.listeningItems(level).filter { item ->
+            item.type == "point" && item.lines.map { it.speaker }.distinct().size >= 2
+        }
+        if (talks.isEmpty()) return null
+        val item = talks[(today.toEpochDays() % talks.size).toInt().let { if (it < 0) it + talks.size else it }]
+        val done = appPreferences.courseProgress.get().dialogueDate == today.toString()
+        return DayDialogue(item.id, level, item.situationEn.ifBlank { "A conversation" }, done)
+    }
+
+    /** The day's dialogue was opened: it counts as done for today. */
+    suspend fun markDialogueDone() = withContext(Dispatchers.IO) {
+        val progress = appPreferences.courseProgress.get()
+        appPreferences.courseProgress.set(progress.copy(dialogueDate = currentStudyDate(appPreferences, timeUtils).toString()))
+        courseChanges.notifyChanged()
     }
 
     /** The unit's sentences were read: they count as done for today. */
@@ -711,9 +735,16 @@ class CourseManager(
                 .filter { (_, point) -> cards[point.id]?.let { grammarReviews.isDue(it, today, resetTime) } == true }
                 .sortedBy { (_, point) -> cards[point.id]?.expectedReview }
                 .map { (level, point) -> GrammarSessionItem(level, point, isNew = false) }
-            // New points only from the level being learned; due points from every level.
+            // New points only from the level being learned; due points from every level. Of the
+            // next few in course order, those whose examples hold the fewest kanji not met yet
+            // come first, so a grammar lesson shows words the learner can read.
+            val known = knownKanji.get().orEmpty()
+            fun unmet(point: GrammarPoint): Int =
+                point.examples.flatMap { example -> example.ja.filter { it.isKanji() && it !in known }.toList() }.distinct().size
             val new = all
                 .filter { (level, point) -> level == dashboard.currentLevel && point.id !in cards }
+                .take(GrammarLookAhead.coerceAtLeast(dashboard.grammarNewLeft))
+                .sortedBy { (_, point) -> unmet(point) }
                 .take(dashboard.grammarNewLeft)
                 .map { (level, point) -> GrammarSessionItem(level, point, isNew = true) }
             due + new

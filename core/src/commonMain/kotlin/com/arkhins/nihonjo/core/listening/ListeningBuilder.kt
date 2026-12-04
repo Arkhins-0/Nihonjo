@@ -44,7 +44,8 @@ class ListeningBuilder(
     suspend fun build(config: ListeningConfig): List<ExamQuestion> = withContext(Dispatchers.IO) {
         val level = config.level
         val count = config.questionCount
-        val questions = when (config.drill) {
+        val single = config.itemId?.let { id -> playable(level).filter { it.id == id }.flatMap { it.toQuestions() } }
+        val questions = single ?: when (config.drill) {
             ListeningDrill.WhichWord -> pool(config).let { pool -> words(pool, count) { whichWord(it, pool.allWords) } }
             ListeningDrill.WordMeaning -> pool(config).let { pool -> words(pool, count) { wordMeaning(it, pool.allWords) } }
             ListeningDrill.Dictation -> pool(config).let { pool -> words(pool, count, ::dictation) }

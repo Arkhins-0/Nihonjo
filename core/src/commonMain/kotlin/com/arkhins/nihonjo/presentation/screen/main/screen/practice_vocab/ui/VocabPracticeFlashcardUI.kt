@@ -43,6 +43,7 @@ import com.arkhins.nihonjo.presentation.common.ui.CenteredBoxWithSide
 import com.arkhins.nihonjo.presentation.common.ui.FuriganaText
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.FlashcardLessonButtonRow
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.FlashcardPracticeAnswerButtonsRow
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.swipeToAnswer
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.LessonPrompt
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeAnswer
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeAnswers
@@ -66,7 +67,12 @@ fun VocabPracticeFlashcardUI(
 ) {
 
     AutopaddedScrollableColumn(
-        modifier = Modifier.fillMaxSize(),
+        // Once the answer is shown: swipe left for Again, right for Good.
+        modifier = Modifier.fillMaxSize().swipeToAnswer(
+            enabled = reviewState.showAnswer.value && !reviewState.isLesson,
+            onAgain = { onNextClick(answers.again) },
+            onGood = { onNextClick(answers.good) }
+        ),
         bottomOverlayContent = {
             if (reviewState.isLesson) {
                 // A new word: taught first, so one button and no grades.

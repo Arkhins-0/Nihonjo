@@ -69,7 +69,9 @@ data class ListeningConfig(
     val questionCount: Int,
     val pool: ExamPool,
     /** A [ListeningSkill] key: the session asks only JLPT-style items that train it. */
-    val skill: String? = null
+    val skill: String? = null,
+    /** One listening item only: the day's dialogue on the Study tab. */
+    val itemId: String? = null
 ) {
     val level: JlptLevel get() = JlptLevel.of(levelNumber)
 

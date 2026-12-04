@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import com.arkhins.nihonjo.core.course.CourseManager
+import com.arkhins.nihonjo.core.course.DayDialogue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -53,6 +54,7 @@ import com.arkhins.nihonjo.core.course.ExtraBatch
 import com.arkhins.nihonjo.core.course.TodayCards
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.listening.ListeningRecordings
+import com.arkhins.nihonjo.core.listening.PackState
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
@@ -113,7 +115,8 @@ fun CourseDashboardUI(
     onOpenGrammarList: (JlptLevel) -> Unit,
     onOpenReadingList: (JlptLevel) -> Unit,
     onOpenExam: () -> Unit = {},
-    onOpenListening: () -> Unit = {}
+    onOpenListening: () -> Unit = {},
+    onOpenDialogue: (DayDialogue) -> Unit = {}
 ) {
     var confirmStop by remember { mutableStateOf(false) }
     var showSentences by remember { mutableStateOf(false) }
@@ -223,6 +226,18 @@ fun CourseDashboardUI(
             tint = StudyTint.Sentences,
             start = { showSentences = true }
         ).takeIf { dashboard.unitSentences.isNotEmpty() || dashboard.sentencesDoneToday },
+        // The day's conversation, when there is a voice to say it: the device's, or a recorded pack.
+        dashboard.dialogue?.takeIf {
+            speechAvailability == SpeechAvailability.Ready || recordedLevels[it.level] is PackState.Installed
+        }?.let { dialogue ->
+            StudyPart(
+                glyph = "話", title = "Dialogue",
+                detail = if (dialogue.doneToday) "Done for today" else dialogue.about,
+                hasWork = !dialogue.doneToday,
+                tint = StudyTint.Dialogue,
+                start = { scope.launch { courseManager.markDialogueDone() }; onOpenDialogue(dialogue) }
+            )
+        },
         StudyPart(
             glyph = "文", title = "Grammar",
             detail = when {

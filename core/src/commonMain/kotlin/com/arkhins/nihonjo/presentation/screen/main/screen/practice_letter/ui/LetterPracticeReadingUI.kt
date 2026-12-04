@@ -48,6 +48,7 @@ import com.arkhins.nihonjo.presentation.common.ui.Orientation
 import com.arkhins.nihonjo.presentation.common.ui.TinyCircularProgressBar
 import com.arkhins.nihonjo.presentation.dialog.SaveWordDialog
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.FlashcardLessonButtonRow
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.swipeToAnswer
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.FlashcardPracticeAnswerButtonsRow
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeAnswer
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.LetterPracticeScreenContract
@@ -92,7 +93,13 @@ fun LetterPracticeReadingUI(
             LazyColumn(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    // Once the answer is shown: swipe left for Again, right for Good.
+                    .swipeToAnswer(
+                        enabled = reviewState.revealed.value && !reviewState.isLesson,
+                        onAgain = { onNextClick(reviewState.answers.again) },
+                        onGood = { onNextClick(reviewState.answers.good) }
+                    ),
                 state = listState
             ) {
                 item {
