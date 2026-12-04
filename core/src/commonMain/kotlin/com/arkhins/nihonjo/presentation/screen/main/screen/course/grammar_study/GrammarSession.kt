@@ -53,14 +53,17 @@ class GrammarSession(items: List<GrammarSessionItem>) {
 
     init {
         val recaps = mutableListOf<GrammarStep>()
-        items.forEach { item ->
-            if (item.isNew) {
-                steps.add(GrammarStep.Lesson(item, recap = false))
-                steps.addAll(groupOf(item, item.point.quiz))
-                recaps.addAll(groupOf(item, listOf(item.point.quiz.random())))
-            } else {
-                steps.addAll(groupOf(item, listOf(item.point.quiz.random())))
-            }
+        // Reviews come in a mixed order, not the course's: points that look alike (ために and
+        // ように) then meet in one session and have to be told apart, which keeps them better
+        // than asking them in a fixed sequence.
+        val (new, due) = items.partition { it.isNew }
+        due.shuffled().forEach { item ->
+            steps.addAll(groupOf(item, listOf(item.point.quiz.random())))
+        }
+        new.forEach { item ->
+            steps.add(GrammarStep.Lesson(item, recap = false))
+            steps.addAll(groupOf(item, item.point.quiz))
+            recaps.addAll(groupOf(item, listOf(item.point.quiz.random())))
         }
         steps.addAll(recaps.shuffled())
     }

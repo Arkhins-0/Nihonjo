@@ -57,7 +57,9 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
+import com.arkhins.nihonjo.core.speech.speakTextOfWord
 import com.arkhins.nihonjo.presentation.common.AutopaddedScrollableColumn
+import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
 import com.arkhins.nihonjo.presentation.common.ui.CenteredBoxWithSide
 import com.arkhins.nihonjo.presentation.common.ui.LocalOrientation
@@ -229,6 +231,11 @@ private fun Progress(
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
+        }
+
+        // Hearing the word names it, so it is offered with the reading or once the word is written.
+        if (reviewState.showKanaReading || revealAnswer.value) {
+            PlayButton(remember(reviewState) { speakTextOfWord(reviewState.kanaReading, reviewState.vocabReference.kanjiReading) })
         }
 
         val lazyListState = rememberLazyListState()

@@ -18,6 +18,8 @@ private fun Preview(
     AppTheme {
         InfoScreenUI(
             state = rememberUpdatedState(state),
+            memory = rememberUpdatedState(null),
+            onSetKnown = {},
             onUpButtonClick = {},
             onLetterClick = {},
             onWordClick = {}

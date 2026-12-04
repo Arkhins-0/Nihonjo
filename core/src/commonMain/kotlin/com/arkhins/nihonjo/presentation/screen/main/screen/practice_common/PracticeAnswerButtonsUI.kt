@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_common
 
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.font.FontWeight
@@ -50,9 +52,10 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.srs.SrsAnswer
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
-import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import kotlin.time.Duration
 
 data class PracticeAnswers(
@@ -95,6 +98,11 @@ fun PracticeAnswerButtonsRow(
     /** Space, when the row has the keyboard: flashcards hide the answer again with it. */
     onSpacebar: (() -> Unit)? = null
 ) {
+    val haptic = rememberHaptic()
+    val answer: (PracticeAnswer) -> Unit = {
+        haptic(if (it == answers.again) Haptic.Reject else Haptic.Confirm)
+        onClick(it)
+    }
 
     val keyboardControlsModifier = if (enableKeyboardControls) {
         val focusRequester = remember { FocusRequester() }
@@ -117,7 +125,7 @@ fun PracticeAnswerButtonsRow(
                     else -> null
                 }
 
-                srsCard?.let { onClick(it); true } ?: false
+                srsCard?.let { answer(it); true } ?: false
             }
     } else {
         Modifier
@@ -134,34 +142,38 @@ fun PracticeAnswerButtonsRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.Top
         ) {
+            // Solid grade colours: Again red, Hard amber, Good green, Easy blue.
             SrsAnswerButton(
                 label = resolveString { commonPractice.againButton },
                 interval = answers.again.srsAnswer.card.interval,
-                onClick = { onClick(answers.again) },
-                color = MaterialTheme.colorScheme.error
+                onClick = { answer(answers.again) },
+                color = AgainColor
             )
             SrsAnswerButton(
                 label = resolveString { commonPractice.hardButton },
                 interval = answers.hard.srsAnswer.card.interval,
-                onClick = { onClick(answers.hard) },
-                color = MaterialTheme.extraColorScheme.due
+                onClick = { answer(answers.hard) },
+                color = StudyTint.Grammar.light
             )
             SrsAnswerButton(
                 label = resolveString { commonPractice.goodButton },
                 interval = answers.good.srsAnswer.card.interval,
-                onClick = { onClick(answers.good) },
-                color = MaterialTheme.extraColorScheme.success
+                onClick = { answer(answers.good) },
+                color = StudyTint.Sentences.light
             )
             SrsAnswerButton(
                 label = resolveString { commonPractice.easyButton },
                 interval = answers.easy.srsAnswer.card.interval,
-                onClick = { onClick(answers.easy) },
-                color = MaterialTheme.extraColorScheme.new
+                onClick = { answer(answers.easy) },
+                color = StudyTint.Words.light
             )
         }
     }
 
 }
+
+/** The red of "Again": a little softer than the error red. */
+private val AgainColor = Color(0xFFE5484D)
 
 data class ExpandableVocabPracticeAnswersRowState(
     val answers: PracticeAnswers,
@@ -208,6 +220,8 @@ fun FlashcardPracticeAnswerButtonsRow(
     onAnswerClick: (PracticeAnswer) -> Unit,
     onHideAnswerClick: (() -> Unit)? = null
 ) {
+    val haptic = rememberHaptic()
+    val reveal = { haptic(Haptic.Tick); onRevealAnswerClick() }
 
   Column(
       modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background),
@@ -242,14 +256,14 @@ fun FlashcardPracticeAnswerButtonsRow(
 
             SrsWholeRowButton(
                 text = resolveString { commonPractice.flashcardRevealButton },
-                onClick = onRevealAnswerClick,
+                onClick = reveal,
                 modifier = Modifier
                     .graphicsLayer { if (!isVisible) alpha = 0f }
                     .focusable()
                     .focusRequester(focusRequester)
                     .onKeyEvent {
                         if (it.type == KeyEventType.KeyUp && it.key == Key.Spacebar) {
-                            onRevealAnswerClick()
+                            reveal()
                             true
                         } else false
                     }
@@ -288,23 +302,27 @@ fun FlashcardPracticeAnswerButtonsRow(
 /**
  * The bottom of a lesson card (a new kanji or word shown with everything visible): one
  * button, because there is nothing to grade yet. The card returns as a question soon after.
+ * [color] fills it in the colour of the part being taught; the rose otherwise.
  */
 @Composable
-fun FlashcardLessonButtonRow(onGotItClick: () -> Unit) {
+fun FlashcardLessonButtonRow(onGotItClick: () -> Unit, color: Color? = null, text: String = "Got it") {
+    val haptic = rememberHaptic()
+    val gotIt = { haptic(Haptic.Confirm); onGotItClick() }
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
     // The button fills the height it is given, so it gets exactly its own: without this
     // it grew over the whole card.
     Box(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
         SrsWholeRowButton(
-            text = "Got it",
-            onClick = onGotItClick,
+            text = text,
+            onClick = gotIt,
+            color = color,
             modifier = Modifier
                 .focusable()
                 .focusRequester(focusRequester)
                 .onKeyEvent {
                     if (it.type == KeyEventType.KeyUp && (it.key == Key.Spacebar || it.key == Key.Enter)) {
-                        onGotItClick()
+                        gotIt()
                         true
                     } else false
                 }
@@ -312,30 +330,25 @@ fun FlashcardLessonButtonRow(onGotItClick: () -> Unit) {
     }
 }
 
-/** The line over a lesson card that says this one is being taught, not asked. */
+/**
+ * The line over a lesson card that says this one is being taught, not asked: "NEW KANJI · MEET IT",
+ * small capitals in the part's colour.
+ */
 @Composable
-fun LessonPrompt(what: String, modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-        Text(
-            text = "New $what",
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onPrimary,
-            modifier = Modifier.clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary)
-                .padding(horizontal = 12.dp, vertical = 4.dp)
-        )
-        Text(
-            text = "Take it in. You'll be asked about it in a moment.",
-            style = MaterialTheme.typography.bodyMedium,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-    }
+fun LessonPrompt(
+    what: String,
+    modifier: Modifier = Modifier,
+    tint: StudyTint = StudyTint.Kanji,
+    detail: String? = null
+) {
+    Text(
+        text = listOfNotNull("New $what", detail).joinToString(" · ").uppercase(),
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 1.2.sp,
+        color = tint.color,
+        modifier = modifier
+    )
 }
 
 expect val SrsAnswerButtonTextBlurRadius: Float
@@ -347,14 +360,14 @@ fun RowScope.SrsAnswerButton(
     color: Color,
     onClick: () -> Unit
 ) {
-    // A soft pill tinted with the grade's colour: the grade in bold, when it comes back under it.
+    // A solid button in the grade's colour: the grade in bold white, when it comes back under it.
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp),
         modifier = Modifier
             .weight(1f)
             .clip(RoundedCornerShape(18.dp))
-            .background(color.copy(alpha = 0.13f))
+            .background(color)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 12.dp)
     ) {
@@ -362,7 +375,7 @@ fun RowScope.SrsAnswerButton(
             text = label,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = color,
+            color = Color.White,
             maxLines = 1
         )
         Text(
@@ -370,7 +383,7 @@ fun RowScope.SrsAnswerButton(
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = Color.White.copy(alpha = 0.85f),
             maxLines = 1
         )
     }
@@ -381,7 +394,8 @@ fun RowScope.SrsAnswerButton(
 private fun SrsWholeRowButton(
     text: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    color: Color? = null
 ) {
 
     PracticeAnswerButtonsContainer(modifier = modifier) {
@@ -391,14 +405,14 @@ private fun SrsWholeRowButton(
             text = text,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onPrimary,
+            color = if (color != null) Color.White else MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier
                 .fillMaxSize()
                 .wrapContentWidth()
                 .width(400.dp)
                 .padding(horizontal = 16.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary)
+                .background(color ?: MaterialTheme.colorScheme.primary)
                 .clickable(onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 18.dp)
                 .wrapContentSize()

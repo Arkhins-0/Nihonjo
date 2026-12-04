@@ -4,6 +4,7 @@ import kotlinx.coroutines.Deferred
 import com.arkhins.nihonjo.core.app_data.data.CharacterRadical
 import com.arkhins.nihonjo.core.app_data.data.DetailedJapaneseWord
 import com.arkhins.nihonjo.core.app_data.data.DetailedVocabReading
+import com.arkhins.nihonjo.core.app_data.data.withJapanesePunctuation
 import com.arkhins.nihonjo.core.app_data.data.DetailedVocabSense
 import com.arkhins.nihonjo.core.app_data.data.FuriganaDBEntityCreator
 import com.arkhins.nihonjo.core.app_data.data.FuriganaString
@@ -17,6 +18,7 @@ import com.arkhins.nihonjo.core.app_data.data.VocabReadingInfo
 import com.arkhins.nihonjo.core.app_data.db.AppDataDatabase
 import com.arkhins.nihonjo.core.appdata.db.LettersQueries
 import com.arkhins.nihonjo.core.appdata.db.VocabQueries
+import com.arkhins.nihonjo.core.japanese.englishWordPattern
 import com.arkhins.nihonjo.core.logger.Logger
 
 class SqlDelightAppDataRepository(
@@ -263,9 +265,9 @@ class SqlDelightAppDataRepository(
 
         rows.map {
             Sentence(
-                value = it.sentence,
+                value = it.sentence.withJapanesePunctuation(),
                 translation = it.translation,
-                furigana = it.furigana.parseAsFurigana()
+                furigana = it.furigana.parseAsFurigana().withJapanesePunctuation()
             )
         }
     }
@@ -312,6 +314,132 @@ class SqlDelightAppDataRepository(
                     meaning = it.definition
                 )
             }
+    }
+
+    override suspend fun searchJlptWordsByMeaning(
+        text: String
+    ): List<DictionaryWordRef> = vocabQuery {
+        searchJlptWordsByMeaning(text).executeAsList().map {
+            DictionaryWordRef(
+                id = it.jmdict_seq,
+                kanji = it.kanji,
+                kana = it.kana,
+                rank = ((it.match_rank as Long?) ?: 2L).toInt(),
+                level = (it.level_deck as String?)?.uppercase()
+            )
+        }
+    }
+
+    override suspend fun searchAllWordsByMeaning(
+        text: String,
+        limit: Int
+    ): List<DictionaryWordRef> = vocabQuery {
+        searchAllWordsByMeaning(text, limit.toLong()).executeAsList().map {
+            DictionaryWordRef(
+                id = it.entry_id,
+                kanji = null,
+                kana = null,
+                rank = ((it.gloss_rank as Long?) ?: 2L).toInt()
+            )
+        }
+    }
+
+    override suspend fun searchWordsByKana(
+        hiragana: String,
+        katakana: String,
+        limit: Int
+    ): List<DictionaryWordRef> = vocabQuery {
+        searchKanaReadings(hiragana, katakana, limit.toLong()).executeAsList().map {
+            DictionaryWordRef(
+                id = it.entry_id,
+                kanji = null,
+                kana = it.reading,
+                rank = ((it.match_rank as Long?) ?: 2L).toInt()
+            )
+        }
+    }
+
+    override suspend fun getJlptDeckWords(deck: String): List<DictionaryWordRef> = vocabQuery {
+        val level = deck.uppercase()
+        getJlptDeckWords(deck).executeAsList()
+            .distinctBy { it.jmdict_seq }
+            .map { DictionaryWordRef(id = it.jmdict_seq, kanji = it.kanji, kana = it.kana, level = level) }
+    }
+
+    override suspend fun getJlptDeckSizes(): Map<String, Int> = vocabQuery {
+        getJlptDeckSizes().executeAsList().associate { it.deck to it.words.toInt() }
+    }
+
+    override suspend fun getJlptLevels(ids: Collection<Long>): Map<Long, String> = vocabQuery {
+        ids.distinct().chunked(500).flatMap { chunk ->
+            getJlptLevelsForEntries(chunk).executeAsList().mapNotNull { row ->
+                (row.level_deck as String?)?.let { row.jmdict_seq to it.uppercase() }
+            }
+        }.toMap()
+    }
+
+    override suspend fun getWordsFromRefs(
+        refs: List<DictionaryWordRef>,
+        meaning: String?
+    ): List<JapaneseWord> = vocabQuery {
+        val pattern = meaning?.takeIf { it.isNotBlank() }?.let { englishWordPattern(it) }
+        refs.mapNotNull { getWordForRef(it, pattern) }
+    }
+
+    override suspend fun getWordOfTheDay(dayNumber: Long): WordOfTheDay? = vocabQuery {
+        val count = getStarterDeckCardCount().executeAsOne()
+        if (count <= 0L) return@vocabQuery null
+        // A large odd step, so one day's word is far in the list from the day before's.
+        val offset = ((dayNumber * 7919L) % count + count) % count
+        val card = getStarterDeckCardAt(offset).executeAsOneOrNull() ?: return@vocabQuery null
+        val word = getWordForRef(DictionaryWordRef(card.jmdict_seq, card.kanji, card.kana), null)
+            ?: return@vocabQuery null
+        WordOfTheDay(
+            word = word,
+            meaning = card.definition?.takeIf { it.isNotBlank() } ?: word.combinedGlossary(),
+            level = card.deck.uppercase()
+        )
+    }
+
+    override suspend fun getWordCount(): Int = vocabQuery {
+        getVocabEntryCount().executeAsOne().toInt()
+    }
+
+    /**
+     * The word as the results list shows it: the ref's spelling where the dictionary has it,
+     * and, when searching a meaning, the sense that holds that meaning.
+     */
+    private fun VocabQueries.getWordForRef(
+        ref: DictionaryWordRef,
+        meaning: Regex?
+    ): JapaneseWord? {
+        val detailed = getDetailedWordInternal(ref.id) ?: return null
+
+        fun pick(kanji: String?, kana: String?, matchKanji: Boolean): JapaneseWord? {
+            val candidates = detailed.senseList.flatMap { sense ->
+                sense.readings
+                    .filter { (!matchKanji || it.kanji == kanji) && (kana == null || it.kana == kana) }
+                    .map { sense to it }
+            }
+            if (candidates.isEmpty()) return null
+            val (sense, reading) = meaning
+                ?.let { pattern -> candidates.firstOrNull { (sense, _) -> sense.glossary.any { pattern.containsMatchIn(it) } } }
+                ?: candidates.first()
+            return JapaneseWord(
+                id = ref.id,
+                reading = VocabReading(
+                    kanjiReading = reading.kanji,
+                    kanaReading = reading.kana,
+                    furigana = reading.furigana
+                ),
+                glossary = sense.glossary,
+                partOfSpeechList = sense.partOfSpeechList
+            )
+        }
+
+        return (if (ref.kanji != null) pick(ref.kanji, ref.kana, matchKanji = true) else null)
+            ?: pick(null, ref.kana, matchKanji = false)
+            ?: pick(null, null, matchKanji = false)
     }
 
     private fun VocabQueries.getDetailedWordInternal(id: Long): DetailedJapaneseWord? {

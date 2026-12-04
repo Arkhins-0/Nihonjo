@@ -9,6 +9,7 @@ import kotlinx.coroutines.async
 import com.arkhins.nihonjo.core.analytics.AnalyticsManager
 import com.arkhins.nihonjo.core.srs.SrsCardRepository
 import com.arkhins.nihonjo.core.srs.SrsScheduler
+import com.arkhins.nihonjo.core.srs.VocabPracticeType
 import com.arkhins.nihonjo.core.time.TimeUtils
 import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryRepository
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.BasePracticeQueue
@@ -82,16 +83,32 @@ class DefaultVocabPracticeQueue(
 
     override fun getLoadingState(): VocabPracticeQueueState = VocabPracticeQueueState.Loading
 
-    /** New words on flashcards are taught first. The other word practices have no lesson card yet. */
-    override suspend fun teachesFirst(item: VocabPracticeQueueItem): Boolean =
-        item.descriptor is VocabPracticeQueueItemDescriptor.Flashcard
+    /**
+     * New words are taught first. In the reading and writing practices a word already met on
+     * flashcards is known, so it is asked straight away.
+     */
+    override suspend fun teachesFirst(item: VocabPracticeQueueItem): Boolean = when (item.descriptor) {
+        is VocabPracticeQueueItemDescriptor.Flashcard -> true
+        else -> srsCardRepository.get(VocabPracticeType.Flashcard.toSrsKey(item.descriptor.cardId))?.lastReview == null
+    }
 
     override suspend fun getReviewState(
         item: VocabPracticeQueueItem,
         answers: PracticeAnswers,
         isLesson: Boolean
     ): VocabPracticeQueueState {
-        val state = item.data.await().toReviewState(coroutineScope)
+        val state = when {
+            // The reading and writing practices teach with the word's flashcard: word, reading and meaning.
+            isLesson && item.descriptor !is VocabPracticeQueueItemDescriptor.Flashcard -> getFlashcardReviewStateUseCase(
+                VocabPracticeQueueItemDescriptor.Flashcard(
+                    cardId = item.descriptor.cardId,
+                    deckId = item.descriptor.deckId,
+                    translationInFont = false
+                )
+            ).toReviewState(coroutineScope)
+
+            else -> item.data.await().toReviewState(coroutineScope)
+        }
         if (isLesson && state is MutableVocabReviewState.Flashcard) {
             // A lesson is the card with its answer already in view.
             state.isLesson = true

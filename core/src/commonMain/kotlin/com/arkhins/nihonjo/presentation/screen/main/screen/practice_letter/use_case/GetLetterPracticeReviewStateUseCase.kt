@@ -39,6 +39,7 @@ class DefaultGetLetterPracticeReviewStateUseCase(
 
                         false -> null
                     },
+                    isLesson = descriptor.isNew && queueState.currentItemRepeat == 0,
                     reviewWriterState = DefaultCharacterWriterState(
                         coroutineScope = characterWriterCoroutineScope,
                         strokeEvaluator = descriptor.evaluator,

@@ -3,6 +3,9 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.course.home
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import com.arkhins.nihonjo.core.course.TodayCards
+import com.arkhins.nihonjo.core.exam.ExamPool
+import com.arkhins.nihonjo.core.listening.ListeningConfig
+import com.arkhins.nihonjo.core.listening.ListeningDrill
 import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
 import com.arkhins.nihonjo.presentation.common.ScreenVocabPracticeType
 import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
@@ -50,7 +53,21 @@ fun CourseScreen(
         onOpenReading = { passageId -> mainNavigationState.navigate(MainDestination.ReadingPassage(passageId)) },
         onOpenGrammarList = { level -> mainNavigationState.navigate(MainDestination.GrammarList(level.number)) },
         onOpenReadingList = { level -> mainNavigationState.navigate(MainDestination.ReadingList(level.number)) },
-        onOpenExam = { mainNavigationState.navigate(MainDestination.Exam) }
+        onOpenExam = { mainNavigationState.navigate(MainDestination.Exam) },
+        onOpenListening = { mainNavigationState.navigate(MainDestination.Listening) },
+        onOpenDialogue = { dialogue ->
+            mainNavigationState.navigate(
+                MainDestination.ListeningSession(
+                    ListeningConfig(
+                        drill = ListeningDrill.Point,
+                        levelNumber = dialogue.level.number,
+                        questionCount = 1,
+                        pool = ExamPool.Studied,
+                        itemId = dialogue.itemId
+                    )
+                )
+            )
+        }
     )
 
 }

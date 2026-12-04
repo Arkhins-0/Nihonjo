@@ -48,11 +48,14 @@ import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryItem
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialStatCard
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import com.arkhins.nihonjo.presentation.common.ui.FancyLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.StatsScreenContract.ScreenState
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.StatTile
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.StatTiles
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.StatsMonthCalendar
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.StreakCard
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.StatsYearCalendar
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
@@ -60,6 +63,9 @@ import kotlin.time.Duration.Companion.minutes
 @Composable
 fun StatsScreenUI(
     state: State<ScreenState>,
+    /** The page title, above the streak card. */
+    title: LazyStaggeredGridScope.() -> Unit = {},
+    /** Shown under the streak card, before the history. */
     header: LazyStaggeredGridScope.() -> Unit = {}
 ) {
 
@@ -75,7 +81,7 @@ fun StatsScreenUI(
             }
 
             is ScreenState.Loaded -> {
-                LoadedState(it, header)
+                LoadedState(it, title, header)
             }
         }
 
@@ -94,7 +100,11 @@ private val SingleReviewLimit = 1.minutes
  * calendars shaded by how much was studied, the reviews coming up, and the totals.
  */
 @Composable
-private fun LoadedState(screenState: ScreenState.Loaded, header: LazyStaggeredGridScope.() -> Unit) {
+private fun LoadedState(
+    screenState: ScreenState.Loaded,
+    title: LazyStaggeredGridScope.() -> Unit,
+    header: LazyStaggeredGridScope.() -> Unit
+) {
     val statsData = screenState.stats
     val strings = resolveString { stats }
     val today = statsData.todayStats.date
@@ -107,6 +117,18 @@ private fun LoadedState(screenState: ScreenState.Loaded, header: LazyStaggeredGr
             .padding(horizontal = 20.dp)
     ) {
 
+        title()
+
+        // ---- The streak, warm and first
+        item(span = StaggeredGridItemSpan.FullLine) {
+            StreakCard(
+                current = statsData.streak.current,
+                longest = statsData.streak.longest,
+                lastWeek = statsData.lastWeek,
+                margin = SectionMargin
+            )
+        }
+
         header()
 
         // ---- Today
@@ -115,18 +137,22 @@ private fun LoadedState(screenState: ScreenState.Loaded, header: LazyStaggeredGr
         }
         item(span = StaggeredGridItemSpan.FullLine) {
             Column {
-                EditorialStatCard(
-                    stats = listOf(
-                        statsData.todayStats.reviews.grouped() to "Reviews",
-                        statsData.todayStats.timeSpent.short() to "Time",
-                        statsData.streak.current.toString() to "Day streak"
+                StatTiles(
+                    tiles = listOf(
+                        StatTile(statsData.todayStats.reviews.grouped(), "Reviews", StudyTint.Words),
+                        StatTile(statsData.todayStats.timeSpent.short(), "Time", StudyTint.Skill),
+                        StatTile(statsData.streak.current.toString(), "Day streak", StudyTint.Grammar)
                     ),
                     margin = SectionMargin
                 )
                 if (statsData.todayStats.reviews == 0) {
                     QuietLine(
-                        if (statsData.streak.current > 0) "Nothing yet today. Study to keep your streak going."
-                        else "Nothing yet today."
+                        when {
+                            // Listening, a test or reading today: no card reviews, but studied.
+                            statsData.lastWeek.lastOrNull() == true -> "No card reviews yet, but you studied today: the streak is kept."
+                            statsData.streak.current > 0 -> "Nothing yet today. Study to keep your streak going."
+                            else -> "Nothing yet today."
+                        }
                     )
                 }
             }
@@ -230,13 +256,14 @@ private fun LoadedState(screenState: ScreenState.Loaded, header: LazyStaggeredGr
             EditorialSection(strings.totalTitle, "合計", margin = SectionMargin)
         }
         item(span = StaggeredGridItemSpan.FullLine) {
-            EditorialStatCard(
-                stats = listOf(
-                    statsData.totalStats.timeSpent.short() to "Time",
-                    statsData.totalStats.reviews.grouped() to "Reviews",
-                    statsData.totalStats.uniqueLettersStudied.grouped() to "Kanji",
-                    statsData.totalStats.uniqueWordsStudied.grouped() to "Words"
+            StatTiles(
+                tiles = listOf(
+                    StatTile(statsData.totalStats.timeSpent.short(), "Time", StudyTint.Skill),
+                    StatTile(statsData.totalStats.reviews.grouped(), "Reviews", StudyTint.Dialogue),
+                    StatTile(statsData.totalStats.uniqueLettersStudied.grouped(), "Kanji", StudyTint.Kanji),
+                    StatTile(statsData.totalStats.uniqueWordsStudied.grouped(), "Words", StudyTint.Words)
                 ),
+                columns = 2,
                 margin = SectionMargin
             )
         }
@@ -274,6 +301,8 @@ private fun QuietLine(text: String, margin: androidx.compose.ui.unit.Dp = Sectio
 @Composable
 private fun ForecastBars(days: List<ForecastDay>, modifier: Modifier = Modifier) {
     val most = days.maxOf { it.due }.coerceAtLeast(1)
+    // Reviews are the Words colour, blue, like elsewhere in the app.
+    val bar = StudyTint.Words.color
     Row(
         modifier = modifier.fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
@@ -302,8 +331,8 @@ private fun ForecastBars(days: List<ForecastDay>, modifier: Modifier = Modifier)
                         .background(
                             when {
                                 day.due == 0 -> MaterialTheme.colorScheme.surfaceContainerHighest
-                                index == 0 -> MaterialTheme.colorScheme.primary
-                                else -> MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
+                                index == 0 -> bar
+                                else -> bar.copy(alpha = 0.45f)
                             }
                         )
                 )

@@ -1,6 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.info
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
 import com.arkhins.nihonjo.presentation.screen.main.MainDestination
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
@@ -15,6 +16,8 @@ fun InfoScreen(
 
     InfoScreenUI(
         state = viewModel.state,
+        memory = viewModel.memory.collectAsState(),
+        onSetKnown = { viewModel.setKnown(it) },
         onUpButtonClick = { mainNavigationState.navigateBack() },
         onLetterClick = {
             val nextScreenData = InfoScreenData.Letter(it)

@@ -5,6 +5,8 @@ import io.ktor.http.URLProtocol
 import io.ktor.http.appendPathSegments
 import io.ktor.http.buildUrl
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.StateFlow
+import com.arkhins.nihonjo.core.srs.MemoryState
 
 interface InfoScreenContract {
 
@@ -26,6 +28,12 @@ interface InfoScreenContract {
 
     interface ViewModel {
         val state: State<ScreenState>
+
+        /** How well the item is remembered; null while loading and for items in no deck. */
+        val memory: StateFlow<MemoryState?>
+
+        /** Marks the item as known (out of lessons and reviews), or takes the mark off. */
+        fun setKnown(known: Boolean)
     }
 
     sealed interface ScreenState {

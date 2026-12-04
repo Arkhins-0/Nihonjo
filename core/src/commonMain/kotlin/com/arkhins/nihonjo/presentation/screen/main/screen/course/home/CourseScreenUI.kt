@@ -6,6 +6,7 @@ import kotlinx.datetime.LocalDate
 import com.arkhins.nihonjo.core.course.CoursePace
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.TodayCards
+import com.arkhins.nihonjo.core.course.DayDialogue
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.home.CourseScreenContract.ScreenState
 
@@ -31,13 +32,25 @@ fun CourseScreenUI(
     onOpenReading: (passageId: String) -> Unit,
     onOpenGrammarList: (JlptLevel) -> Unit,
     onOpenReadingList: (JlptLevel) -> Unit,
-    onOpenExam: () -> Unit = {}
+    onOpenExam: () -> Unit = {},
+    onOpenListening: () -> Unit = {},
+    onOpenDialogue: (DayDialogue) -> Unit = {}
 ) {
 
     when (val current = state.value) {
         ScreenState.Loading -> CourseLoading()
 
-        is ScreenState.Setup -> CourseSetupUI(
+        // The first start is the intro, one question a screen; changing the plan later is one page.
+        is ScreenState.Setup -> if (!current.isEditing) CourseIntroUI(
+            state = current,
+            onTargetSelected = onTargetSelected,
+            onStartLevelSelected = onStartLevelSelected,
+            onExamDateSelected = onExamDateSelected,
+            onOwnPaceSelected = onOwnPaceSelected,
+            onKanjiWritingChanged = onKanjiWritingChanged,
+            onKnowsKanaSelected = onKnowsKanaSelected,
+            onSave = onSaveSetup
+        ) else CourseSetupUI(
             state = current,
             onTargetSelected = onTargetSelected,
             onStartLevelSelected = onStartLevelSelected,
@@ -62,7 +75,9 @@ fun CourseScreenUI(
             onOpenReading = onOpenReading,
             onOpenGrammarList = onOpenGrammarList,
             onOpenReadingList = onOpenReadingList,
-            onOpenExam = onOpenExam
+            onOpenExam = onOpenExam,
+            onOpenListening = onOpenListening,
+            onOpenDialogue = onOpenDialogue
         )
     }
 

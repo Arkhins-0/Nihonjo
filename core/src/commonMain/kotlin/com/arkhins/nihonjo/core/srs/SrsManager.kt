@@ -46,7 +46,8 @@ abstract class SrsManager<ItemType, PracticeType, Deck>(
             deckChangesFlow,
             srsChangesFlow,
             dailyLimitManager.changesFlow,
-            appPreferences.dailyResetTime.onModified
+            appPreferences.dailyResetTime.onModified,
+            appPreferences.knownItems.onModified
         )
             .onEach {
                 cache = null
@@ -165,6 +166,10 @@ abstract class SrsManager<ItemType, PracticeType, Deck>(
             localDateTime.date
         }
     }
+
+    /** An item marked as known is done for good: never new, never due. */
+    protected fun getSrsStatus(srsCard: SrsCard?, known: Boolean): SrsItemStatus =
+        if (known) SrsItemStatus.Done else getSrsStatus(srsCard)
 
     protected fun getSrsStatus(srsCard: SrsCard?): SrsItemStatus {
         val expectedReviewTime = srsCard?.run { lastReview?.plus(interval) }

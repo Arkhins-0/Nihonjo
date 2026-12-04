@@ -36,6 +36,13 @@ val searchScreenModule = module {
         )
     }
 
+    factory<SearchScreenContract.DictionaryHomeUseCase> {
+        SearchScreenDictionaryHomeUseCase(
+            appDataRepository = get(),
+            appPreferences = get()
+        )
+    }
+
     multiplatformViewModel<SearchScreenContract.ViewModel> {
         SearchViewModel(
             viewModelScope = it.component1(),
@@ -44,6 +51,7 @@ val searchScreenModule = module {
             loadRadicalsUseCase = get(),
             searchByRadicalsUseCase = get(),
             updateEnabledRadicalsUseCase = get(),
+            dictionaryHomeUseCase = get(),
             analyticsManager = get()
         )
     }

@@ -20,6 +20,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.statsScreenModule
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.vocab_dashboard.vocabDashboardScreenModule
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.infoScreenModule
+import com.arkhins.nihonjo.presentation.screen.main.screen.listening.listeningModule
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.letterPracticeScreenModule
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.vocabPracticeScreenModule
 import com.arkhins.nihonjo.presentation.screen.main.screen.sync.syncScreenModule
@@ -47,7 +48,8 @@ private val screenModules = listOf(
     dailyLimitScreenModule,
     vocabCardScreenModule,
     courseScreenModule,
-    examModule
+    examModule,
+    listeningModule
 )
 
 val appModules: List<Module> = screenModules + listOf(

@@ -5,6 +5,9 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import com.arkhins.nihonjo.Res
+import com.arkhins.nihonjo.core.listening.ListeningItem
+import com.arkhins.nihonjo.core.listening.ListeningItemsFile
+import com.arkhins.nihonjo.core.listening.ListeningSounds
 import com.arkhins.nihonjo.core.logger.Logger
 
 /** The grammar points and reading passages bundled with the app, read once and kept. */
@@ -31,6 +34,22 @@ class CourseContentRepository {
         readingCache.getOrPut(level) {
             loadFile<ReadingFile>("reading_${level.fileSuffix}.json")?.passages ?: emptyList()
         }
+    }
+
+    private var soundsCache: ListeningSounds? = null
+
+    private val listeningCache = mutableMapOf<JlptLevel, List<ListeningItem>>()
+
+    /** The JLPT-style listening items of [level]; empty when none are bundled for it. */
+    suspend fun listeningItems(level: JlptLevel): List<ListeningItem> = mutex.withLock {
+        listeningCache.getOrPut(level) {
+            loadFile<ListeningItemsFile>("listening_${level.fileSuffix}.json")?.items ?: emptyList()
+        }
+    }
+
+    /** The long/short word sets and casual-speech sentences of the listening sound drills. */
+    suspend fun listeningSounds(): ListeningSounds = mutex.withLock {
+        soundsCache ?: (loadFile<ListeningSounds>("listening_sounds.json") ?: ListeningSounds()).also { soundsCache = it }
     }
 
     suspend fun findGrammar(id: String): Pair<JlptLevel, GrammarPoint>? {

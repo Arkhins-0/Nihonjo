@@ -5,12 +5,18 @@ import kotlinx.serialization.Serializable
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.ReadingPassage
 
-/** The parts of a test, named and ordered like the JLPT. Listening is left out: the app has no sentence audio. */
+/** The parts of a test, named and ordered like the JLPT. */
 @Serializable
 enum class ExamSection(val label: String, val japanese: String) {
     Vocabulary("Vocabulary", "文字・語彙"),
     Grammar("Grammar", "文法"),
-    Reading("Reading", "読解")
+    Reading("Reading", "読解"),
+    Listening("Listening", "聴解");
+
+    companion object {
+        /** The parts that are read. Listening needs a voice, so it isn't on every device. */
+        val written: List<ExamSection> = listOf(Vocabulary, Grammar, Reading)
+    }
 }
 
 /** Where a test's questions come from. */
@@ -35,13 +41,17 @@ data class ExamConfig(
     val title: String
         get() = if (mock) "${level.label} mock exam" else "${level.label} custom test"
 
+    /** How often a recording may be played: once in a mock exam, as in the JLPT; once more in a custom test. */
+    val maxPlays: Int get() = if (mock) 1 else 2
+
     companion object {
-        fun mock(level: JlptLevel) = ExamConfig(
+        /** [listening] adds the Listening part, which only a device with a Japanese voice can play. */
+        fun mock(level: JlptLevel, listening: Boolean = false) = ExamConfig(
             mock = true,
             levelNumber = level.number,
-            sections = ExamSection.entries,
-            questionCount = MockShape.total,
-            minutes = MockShape.minutes(level),
+            sections = if (listening) ExamSection.entries else ExamSection.written,
+            questionCount = MockShape.total + if (listening) MockShape.listening(level) else 0,
+            minutes = MockShape.minutes(level) + if (listening) MockShape.listeningMinutes(level) else 0,
             pool = ExamPool.Syllabus
         )
     }
@@ -53,6 +63,24 @@ object MockShape {
     const val grammar = 12
     const val readingPassages = 3
     const val total = vocabulary + grammar + 6
+
+    /**
+     * Listening questions, where the device can speak: the real paper's question types in its
+     * order, at about a third of its length.
+     */
+    fun listening(level: JlptLevel): Int = when (level) {
+        JlptLevel.N5, JlptLevel.N4 -> 10
+        JlptLevel.N3 -> 9
+        JlptLevel.N2, JlptLevel.N1 -> 11
+    }
+
+    /** The time the Listening part adds: its recordings, played once, and a moment to answer each. */
+    fun listeningMinutes(level: JlptLevel): Int = when (level) {
+        JlptLevel.N5 -> 8
+        JlptLevel.N4 -> 9
+        JlptLevel.N3 -> 11
+        JlptLevel.N2, JlptLevel.N1 -> 14
+    }
 
     fun minutes(level: JlptLevel): Int = when (level) {
         JlptLevel.N5 -> 25
@@ -74,8 +102,76 @@ enum class QuestionKind(val instruction: String) {
     KanjiMeaning("What does this kanji mean?"),
     GrammarCloze("Choose what fits the blank"),
     GrammarOrder("Put the parts in order"),
-    ReadingQuestion("Answer from the passage")
+    GrammarStar("Which part goes in the ★ place?"),
+    ReadingQuestion("Answer from the passage"),
+    ListenWord("Which word did you hear?"),
+    ListenMeaning("What does the word you heard mean?"),
+    ListenSentence("What does the sentence you heard mean?"),
+    ListenDictation("Type the word you heard, in kana"),
+    ListenPassage("Answer from what you heard"),
+    ListenNumber("What did you hear?"),
+    ListenLongShort("Which word did you hear in the sentence?"),
+    ListenCasual("What is the full form of what you heard?"),
+    ListenTask("Listen for what the person will do"),
+    ListenPoint("Listen for the answer to the question you hear"),
+    ListenGist("Listen to the talk, then to the question and the choices"),
+    ListenUtterance("Hear the scene, then pick what the person says"),
+    ListenReply("Listen to the line, then pick the right reply"),
+    ListenIntegrated("Listen to everyone, then pick what fits")
 }
+
+/** The question type as the results page names it, with the real paper's name where it has one. */
+val QuestionKind.paperName: String
+    get() = when (this) {
+        QuestionKind.WordReading -> "Kanji reading  漢字読み"
+        QuestionKind.WordWriting -> "Writing in kanji  表記"
+        QuestionKind.WordMeaning -> "Word meaning"
+        QuestionKind.MeaningToWord -> "Meaning to word"
+        QuestionKind.KanjiReading -> "Single kanji: reading"
+        QuestionKind.KanjiMeaning -> "Single kanji: meaning"
+        QuestionKind.GrammarCloze -> "Grammar form  文法形式の判断"
+        QuestionKind.GrammarOrder, QuestionKind.GrammarStar -> "Sentence building  文の組み立て"
+        QuestionKind.ReadingQuestion -> "Reading  読解"
+        QuestionKind.ListenWord -> "Hearing a word"
+        QuestionKind.ListenMeaning -> "Hearing a word's meaning"
+        QuestionKind.ListenSentence -> "Hearing a sentence"
+        QuestionKind.ListenDictation -> "Dictation"
+        QuestionKind.ListenPassage -> "Hearing a passage"
+        QuestionKind.ListenNumber -> "Numbers and times"
+        QuestionKind.ListenLongShort -> "Long and short sounds"
+        QuestionKind.ListenCasual -> "Casual speech"
+        QuestionKind.ListenTask -> "Task  課題理解"
+        QuestionKind.ListenPoint -> "Key point  ポイント理解"
+        QuestionKind.ListenGist -> "Gist  概要理解"
+        QuestionKind.ListenUtterance -> "Utterance  発話表現"
+        QuestionKind.ListenReply -> "Quick reply  即時応答"
+        QuestionKind.ListenIntegrated -> "Integrated  統合理解"
+    }
+
+/** The real score report's grade for a question type: A for 67% or more right, C for under 34%. */
+fun typeGrade(correct: Int, total: Int): String {
+    val percent = if (total == 0) 0 else correct * 100 / total
+    return when {
+        percent >= 67 -> "A"
+        percent >= 34 -> "B"
+        else -> "C"
+    }
+}
+
+/**
+ * What a listening question plays instead of showing. [lines] are said one after another, in
+ * kana so the voice can't misread a kanji; [script] is the same as written (furigana markup),
+ * shown only after the answer, with its [translation]. A conversation names the speaker of
+ * each line in [voices], and has a one-line [summary] for lists of answers.
+ */
+@Serializable
+data class ListeningAudio(
+    val lines: List<String>,
+    val script: String,
+    val translation: String? = null,
+    val voices: List<String> = emptyList(),
+    val summary: String? = null
+)
 
 /** The item a question is about, so a wrong answer can be sent back to review. */
 @Serializable
@@ -96,7 +192,10 @@ sealed interface ExamSource {
 /**
  * One question. Choice questions have [choices] and [answer]; ordering questions have
  * [parts] (in the right order) with an optional [prefix] and [suffix] around them.
- * Japanese text may hold furigana markup.
+ * Japanese text may hold furigana markup. A listening question has [audio]; a dictation
+ * has the kana to type in [typed] instead of choices. A question about a word keeps its
+ * [reading], so the answer review can say it. A JLPT-style listening question may have its
+ * choices heard and not shown ([choicesSpoken]), and has a reason for every choice ([reasons]).
  */
 @Serializable
 data class ExamQuestion(
@@ -113,7 +212,14 @@ data class ExamQuestion(
     val suffix: String? = null,
     val passage: ReadingPassage? = null,
     val explanation: String? = null,
-    val source: ExamSource = ExamSource.None
+    val source: ExamSource = ExamSource.None,
+    val audio: ListeningAudio? = null,
+    val typed: String? = null,
+    val reading: String? = null,
+    val choicesSpoken: Boolean = false,
+    val choicesEn: List<String> = emptyList(),
+    val reasons: List<String> = emptyList(),
+    val skill: String? = null
 ) {
     val isOrdering: Boolean get() = kind == QuestionKind.GrammarOrder
 
@@ -130,7 +236,13 @@ data class ExamQuestion(
 data class Exam(
     val config: ExamConfig,
     val questions: List<ExamQuestion>
-)
+) {
+    /** What the plays of [question]'s recording are counted under: questions on one recording share them. */
+    fun audioKey(question: ExamQuestion): String? {
+        val audio = question.audio ?: return null
+        return questions.firstOrNull { it.audio == audio }?.id
+    }
+}
 
 /**
  * A test being taken, saved after every answer so it survives Android closing the app.
@@ -144,13 +256,17 @@ data class SavedExam(
     val startedAt: Long
 )
 
-/** The answers, flags and position of a test in progress; [startedAt] ties them to their [SavedExam]. */
+/**
+ * The answers, flags and position of a test in progress; [startedAt] ties them to their [SavedExam].
+ * [played] counts how often each recording has been played, so leaving and coming back can't give a fresh play.
+ */
 @Serializable
 data class SavedAnswers(
     val startedAt: Long,
     val answers: Map<String, List<Int>>,
     val flagged: Set<String>,
-    val current: Int
+    val current: Int,
+    val played: Map<String, Int> = emptyMap()
 )
 
 data class InProgressExam(
@@ -158,7 +274,8 @@ data class InProgressExam(
     val answers: Map<String, List<Int>>,
     val flagged: Set<String>,
     val current: Int,
-    val startedAt: Long
+    val startedAt: Long,
+    val played: Map<String, Int> = emptyMap()
 ) {
     val answeredCount: Int get() = exam.questions.count { answers[it.id]?.isNotEmpty() == true }
 }
@@ -215,7 +332,7 @@ data class ExamHistory(
 
 /**
  * Estimated pass marks. The JLPT needs a total score per level and at least 19 of 60
- * (about a third) in every section; this uses the same idea on percentages. It is an
+ * (about a third) in every scored part; this uses the same idea on percentages. It is an
  * estimate from a shorter test, not the real scale.
  */
 object PassMark {
@@ -229,12 +346,38 @@ object PassMark {
         JlptLevel.N1 -> 56
     }
 
+    /**
+     * The parts the real test scores, each needing the minimum: N5 and N4 score vocabulary,
+     * grammar and reading as one part; N3 to N1 score vocabulary and grammar as one, and reading
+     * by itself. Listening is always its own part.
+     */
+    fun scoredParts(level: JlptLevel): List<Set<ExamSection>> = when (level) {
+        JlptLevel.N5, JlptLevel.N4 -> listOf(
+            setOf(ExamSection.Vocabulary, ExamSection.Grammar, ExamSection.Reading),
+            setOf(ExamSection.Listening)
+        )
+
+        else -> listOf(
+            setOf(ExamSection.Vocabulary, ExamSection.Grammar),
+            setOf(ExamSection.Reading),
+            setOf(ExamSection.Listening)
+        )
+    }
+
+    /** The sections of every scored part that came out under the minimum. */
+    fun underMinimum(level: JlptLevel, sections: List<SectionScore>): Set<ExamSection> =
+        scoredParts(level).filter { part ->
+            val scores = sections.filter { score -> score.section?.let { it in part } == true }
+            val total = scores.sumOf { it.total }
+            total > 0 && scores.sumOf { it.correct } * 100 / total < sectionMinimum
+        }.flatten().toSet()
+
     fun passed(level: JlptLevel, mock: Boolean, sections: List<SectionScore>): Boolean {
         val correct = sections.sumOf { it.correct }
         val total = sections.sumOf { it.total }
         if (total == 0) return false
         val overall = correct * 100 / total
-        return overall >= total(level, mock) && sections.all { it.total == 0 || it.percent >= sectionMinimum }
+        return overall >= total(level, mock) && underMinimum(level, sections).isEmpty()
     }
 }
 

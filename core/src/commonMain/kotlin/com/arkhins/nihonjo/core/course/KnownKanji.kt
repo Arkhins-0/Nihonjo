@@ -9,7 +9,7 @@ import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
 
 /**
  * Which kanji the learner has met, so words and sentences can show furigana over the rest.
- * A kanji counts as met once it has been answered in any kanji practice.
+ * A kanji counts as met once it has been answered in any kanji practice, or marked as known.
  *
  * Only while the course runs: it teaches the kanji in order, so "not met yet" is known.
  * Without a course (word decks only, kanji learned elsewhere) nothing is assumed unknown,
@@ -34,7 +34,9 @@ class KnownKanji(
         val skipped = settings.skippedLevels
             .flatMap { appDataRepository.getKanjiForClassification(it.dbValue) }
             .mapNotNull { it.singleOrNull() }
-        return studied + skipped
+        // And those the learner marked as known.
+        val marked = appPreferences.knownItems.get().letters.mapNotNull { it.singleOrNull() }.filter { it.isKanji() }
+        return studied + skipped + marked
     }
 
 }

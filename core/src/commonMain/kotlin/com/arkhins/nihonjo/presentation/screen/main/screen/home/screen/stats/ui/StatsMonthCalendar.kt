@@ -29,6 +29,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.RefreshableStats
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.TimePeriodStats
@@ -39,8 +40,8 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.Yea
 private val DayLabels = listOf("日", "月", "火", "水", "木", "金", "土")
 
 /**
- * A month of study. A studied day is a rose circle, fuller the more reviews it had; today
- * has a rose ring; the tapped day a dark one. Tapping a day of the month selects it.
+ * A month of study. A studied day is a green circle, fuller the more reviews it had; today
+ * has a green ring; the tapped day a dark one. Tapping a day of the month selects it.
  */
 @Composable
 fun StatsMonthCalendar(
@@ -116,15 +117,17 @@ private fun RowScope.MonthDay(
     onClick: () -> Unit
 ) {
     val scheme = MaterialTheme.colorScheme
-    val fill = strength?.let { scheme.primary.copy(alpha = it) } ?: Color.Transparent
+    // Studied days in green shades, the Sentences colour, like the year.
+    val green = StudyTint.Sentences.color
+    val fill = strength?.let { green.copy(alpha = it) } ?: Color.Transparent
     val textColor = when {
         !inMonth -> scheme.onSurface.copy(alpha = 0.3f)
-        strength != null && strength > 0.6f -> scheme.onPrimary
+        strength != null && strength > 0.6f -> Color.White
         else -> scheme.onSurface
     }
     val ring = when {
         isSelected && inMonth -> scheme.onSurface
-        isToday && inMonth -> scheme.primary
+        isToday && inMonth -> green
         else -> Color.Transparent
     }
     Box(

@@ -72,8 +72,17 @@ data class VocabInfoData(
     val word: JapaneseWord,
     val senseList: List<Sense>,
     val detailedJapaneseWord: DetailedJapaneseWord,
-    val sentences: Paginateable<Sentence>
+    val sentences: Paginateable<Sentence>,
+    /** Each character of the word once, with a kanji's meaning and readings for its card. */
+    val letters: List<WordLetter> = emptyList()
 ) {
+
+    data class WordLetter(
+        val character: String,
+        val isKana: Boolean,
+        val meaning: String?,
+        val readings: String?
+    )
 
     data class Sense(
         val glossary: String,

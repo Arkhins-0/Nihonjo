@@ -1,79 +1,82 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.info.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import io.ktor.http.URLProtocol
-import io.ktor.http.appendPathSegments
-import io.ktor.http.buildUrl
+import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.painterResource
 import com.arkhins.nihonjo.Res
 import com.arkhins.nihonjo.baseline_open_in_new_24
-import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
-import com.arkhins.nihonjo.core.app_data.data.VocabReading
-import com.arkhins.nihonjo.core.app_data.data.formattedKanaReading
-import com.arkhins.nihonjo.presentation.common.AppListItem
+import com.arkhins.nihonjo.core.speech.speakTextOfWord
 import com.arkhins.nihonjo.presentation.common.ExtraListSpacerState
 import com.arkhins.nihonjo.presentation.common.ExtraSpacer
 import com.arkhins.nihonjo.presentation.common.PaginationLoadLaunchedEffect
 import com.arkhins.nihonjo.presentation.common.collectAsState
-import com.arkhins.nihonjo.presentation.common.theme.neutralTextButtonColors
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
+import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.common.trackList
-import com.arkhins.nihonjo.presentation.common.ui.FuriganaText
 import com.arkhins.nihonjo.presentation.common.ui.LocalOrientation
 import com.arkhins.nihonjo.presentation.common.ui.Orientation
-import com.arkhins.nihonjo.presentation.common.ui.kanji.HighlightedLetter
 import com.arkhins.nihonjo.presentation.dialog.SaveWordDialog
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.InfoScreenContract
-import com.arkhins.nihonjo.presentation.screen.main.screen.info.InfoScreenPaddedListIndex
-import com.arkhins.nihonjo.presentation.screen.main.screen.info.InfoScreenRow
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.VocabInfoData
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.infoScreenExpandableSection
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.infoScreenExpandableSentenceSection
+
+/*
+ * A word's page: a blue hero with the reading, the word, its meaning, facts and
+ * the voice; then its meanings numbered, its kanji as red cards, sentences in
+ * green and how well you remember it.
+ */
 
 @Composable
 fun VocabInfoUI(
     vocabData: VocabInfoData,
     listState: LazyListState,
     listSpacerState: ExtraListSpacerState,
+    memory: @Composable () -> Unit,
+    onBack: () -> Unit,
     onLetterClick: (String) -> Unit
 ) {
 
@@ -97,7 +100,8 @@ fun VocabInfoUI(
                     .trackList(listSpacerState)
             ) {
 
-                item { VocabReadingSection(vocabData.word) }
+                item { VocabHero(vocabData, onBack) }
+                item { memory() }
 
                 expandableSenseSection(
                     senseList = vocabData.senseList,
@@ -105,7 +109,7 @@ fun VocabInfoUI(
                 )
 
                 expandableVocabLettersSection(
-                    reading = vocabData.word.reading,
+                    letters = vocabData.letters,
                     onLetterClick = onLetterClick,
                     expanded = lettersExpanded
                 )
@@ -123,6 +127,7 @@ fun VocabInfoUI(
 
         Orientation.Landscape -> {
 
+            // Two panes: the word on the left, its sentences on the right.
             Row(
                 modifier = Modifier
                     .fillMaxSize()
@@ -134,7 +139,8 @@ fun VocabInfoUI(
                         .weight(1f)
                         .fillMaxHeight()
                 ) {
-                    item { VocabReadingSection(vocabData.word) }
+                    item { VocabHero(vocabData, onBack) }
+                    item { memory() }
 
                     expandableSenseSection(
                         senseList = vocabData.senseList,
@@ -142,7 +148,7 @@ fun VocabInfoUI(
                     )
 
                     expandableVocabLettersSection(
-                        reading = vocabData.word.reading,
+                        letters = vocabData.letters,
                         onLetterClick = onLetterClick,
                         expanded = lettersExpanded
                     )
@@ -156,6 +162,8 @@ fun VocabInfoUI(
                         .weight(1f)
                         .fillMaxHeight()
                 ) {
+
+                    item { Spacer(Modifier.height(8.dp)) }
 
                     infoScreenExpandableSentenceSection(
                         expanded = sentencesExpanded,
@@ -175,7 +183,10 @@ fun VocabInfoUI(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun VocabReadingSection(word: JapaneseWord) {
+private fun VocabHero(vocabData: VocabInfoData, onBack: () -> Unit) {
+
+    val word = vocabData.word
+    val tint = StudyTint.Words
 
     var showAddToDeckDialog by rememberSaveable { mutableStateOf(false) }
     if (showAddToDeckDialog) {
@@ -186,93 +197,108 @@ private fun VocabReadingSection(word: JapaneseWord) {
     }
 
     val uriHandler = LocalUriHandler.current
-
     val reading = word.reading
-    val readingStyle = MaterialTheme.typography.headlineLarge.copy(
-        textAlign = TextAlign.Center,
-        fontWeight = FontWeight.Bold,
-        fontSize = 40.sp,
-        lineHeight = 48.sp
-    )
+    val written = reading.kanjiReading ?: reading.kanaReading
+    // Long words step down so they stay on one or two lines.
+    val bigSize = when {
+        written.length <= 3 -> 60.sp
+        written.length <= 5 -> 48.sp
+        else -> 36.sp
+    }
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = EditorialMargin)
-            .padding(top = 8.dp, bottom = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+    InfoHero(
+        tint = tint,
+        onBack = onBack,
+        actions = {
+            HeroPill(text = "+ Add", onClick = { showAddToDeckDialog = true })
+        }
     ) {
-
         SelectionContainer {
-            when {
-                reading.furigana != null -> {
-                    FuriganaText(
-                        furiganaString = reading.furigana,
-                        textStyle = readingStyle
-                    )
-                }
-
-                reading.kanjiReading != null -> Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                if (reading.kanjiReading != null) {
                     Text(
-                        text = reading.kanjiReading,
-                        style = readingStyle
-                    )
-                    Text(
-                        text = formattedKanaReading(reading.kanaReading),
+                        text = reading.kanaReading,
+                        fontFamily = MaterialTheme.japaneseFontFamily,
+                        fontSize = 15.sp,
+                        letterSpacing = 3.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = tint.color,
                         textAlign = TextAlign.Center
                     )
                 }
+                Text(
+                    text = written,
+                    fontFamily = MaterialTheme.japaneseFontFamily,
+                    fontSize = bigSize,
+                    lineHeight = bigSize * 1.2f,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
 
-                else -> {
-                    Text(
-                        text = reading.kanaReading,
-                        style = readingStyle
-                    )
-                }
+        val meaning = word.glossary.take(3).joinToString(", ")
+        if (meaning.isNotEmpty()) {
+            Text(
+                text = meaning,
+                fontSize = 18.sp,
+                lineHeight = 24.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        val facts = listOfNotNull(
+            word.partOfSpeechList.firstOrNull()?.takeIf { it.isNotBlank() },
+            vocabData.senseList.size.takeIf { it > 1 }?.let { "$it meanings" }
+        )
+        if (facts.isNotEmpty()) {
+            FlowRow(
+                modifier = Modifier.padding(top = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                facts.forEach { HeroChip(it) }
             }
         }
 
         FlowRow(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.padding(top = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            ActionPill(
-                text = "Add to deck",
-                primary = true,
-                onClick = { showAddToDeckDialog = true }
-            ) { tint -> Icon(Icons.Default.Add, null, Modifier.size(18.dp), tint) }
-
-            ActionPill(
+            ListenPill(
+                text = remember(reading) { speakTextOfWord(reading.kanaReading, reading.kanjiReading) },
+                tint = tint
+            )
+            HeroPill(
                 text = "Jisho",
-                primary = false,
-                onClick = {
-                    val searchTerm = reading.kanjiReading ?: reading.kanaReading
-                    uriHandler.openUri(InfoScreenContract.getJishoSearchUrl(searchTerm))
+                onClick = { uriHandler.openUri(InfoScreenContract.getJishoSearchUrl(written)) },
+                icon = { color ->
+                    Icon(painterResource(Res.drawable.baseline_open_in_new_24), null, Modifier.size(16.dp), color)
                 }
-            ) { tint -> Icon(painterResource(Res.drawable.baseline_open_in_new_24), null, Modifier.size(18.dp), tint) }
+            )
         }
-
     }
 }
 
 
+/** The word's kanji as soft red cards (kana as teal ones); each opens its own page. */
 @OptIn(ExperimentalLayoutApi::class)
 private fun LazyListScope.expandableVocabLettersSection(
-    reading: VocabReading,
+    letters: List<VocabInfoData.WordLetter>,
     onLetterClick: (String) -> Unit,
     expanded: MutableState<Boolean>
 ) {
-
-    val text = reading.kanjiReading ?: reading.kanaReading
-    val letters = text.map { it.toString() }.distinct()
+    if (letters.isEmpty()) return
 
     infoScreenExpandableSection(
-        headerText = "Letters",
+        headerText = if (letters.any { !it.isKana }) "Its kanji" else "Its kana",
+        japanese = "字",
         headerCount = letters.size,
         expanded = expanded,
         expandedContent = {
@@ -280,16 +306,13 @@ private fun LazyListScope.expandableVocabLettersSection(
                 FlowRow(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = EditorialMargin, vertical = 8.dp),
+                        .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    maxItemsInEachRow = 2
                 ) {
-                    letters.forEach {
-                        HighlightedLetter(
-                            letter = it,
-                            onClick = onLetterClick,
-                            modifier = Modifier.size(56.dp)
-                        )
+                    letters.forEach { letter ->
+                        WordLetterCard(letter, onLetterClick, Modifier.weight(1f))
                     }
                 }
             }
@@ -297,55 +320,108 @@ private fun LazyListScope.expandableVocabLettersSection(
     )
 }
 
+@Composable
+private fun WordLetterCard(
+    letter: VocabInfoData.WordLetter,
+    onClick: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val haptic = rememberHaptic()
+    val tint = if (letter.isKana) StudyTint.Skill else StudyTint.Kanji
+    Row(
+        modifier = modifier.clip(RoundedCornerShape(18.dp))
+            .background(tint.soft)
+            .clickable { haptic(Haptic.Tick); onClick(letter.character) }
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text(
+            text = letter.character,
+            fontFamily = MaterialTheme.japaneseFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 28.sp,
+            color = tint.color
+        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = letter.meaning ?: if (letter.isKana) "kana" else "kanji",
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            letter.readings?.let {
+                Text(
+                    text = it,
+                    fontFamily = MaterialTheme.japaneseFontFamily,
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+/** The meanings as numbered rows, the number in a small blue circle. */
 private fun LazyListScope.expandableSenseSection(
     senseList: List<VocabInfoData.Sense>,
     expanded: MutableState<Boolean>
 ) {
     infoScreenExpandableSection(
-        headerText = "Sense",
+        headerText = "Meanings",
         headerCount = senseList.size,
         expanded = expanded,
         expandedContent = {
             itemsIndexed(senseList) { i, sense ->
-                InfoScreenRow(i) {
-                    SelectionContainer {
-                        Text(
-                            text = sense.glossary,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                    sense.pos?.let {
-                        Text(
-                            text = it,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
+                SenseRow(i, sense, last = i == senseList.lastIndex)
             }
         }
     )
 }
 
-/** A word's action as a rounded pill: rose for the main one, quiet for the rest. */
 @Composable
-private fun ActionPill(
-    text: String,
-    primary: Boolean,
-    onClick: () -> Unit,
-    icon: @Composable (Color) -> Unit
-) {
-    val container = if (primary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh
-    val content = if (primary) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
-    Row(
-        modifier = Modifier.clip(CircleShape).background(container).clickable(onClick = onClick)
-            .padding(start = 18.dp, end = 14.dp, top = 10.dp, bottom = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Text(text = text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = content)
-        icon(content)
+private fun SenseRow(index: Int, sense: VocabInfoData.Sense, last: Boolean) {
+    val tint = StudyTint.Words
+    Column(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 4.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Box(
+                modifier = Modifier.padding(top = 1.dp).size(24.dp).clip(CircleShape).background(tint.soft),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = (index + 1).toString(),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = tint.color
+                )
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                SelectionContainer {
+                    Text(
+                        text = sense.glossary,
+                        fontSize = 15.sp,
+                        lineHeight = 21.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+                sense.pos?.let {
+                    Text(
+                        text = it,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+        if (!last) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     }
 }

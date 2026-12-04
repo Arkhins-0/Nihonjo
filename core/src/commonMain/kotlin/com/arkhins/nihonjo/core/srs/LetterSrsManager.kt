@@ -62,6 +62,7 @@ class DefaultLetterSrsManager(
 
     private suspend fun getDeckDescriptor(it: LetterDeck): LetterSrsDeckDescriptor {
         val items = practiceRepository.getDeckCharacters(it.id)
+        val known = appPreferences.knownItems.get().letters
         val historyStats = reviewHistoryRepository
             .getReviewHistoryStatsForKeys(keys = items.map { it })
 
@@ -75,7 +76,7 @@ class DefaultLetterSrsManager(
                 SrsCardData(
                     key = key,
                     card = card,
-                    status = getSrsStatus(card),
+                    status = getSrsStatus(card, letter in known),
                     lapses = card?.fsrsCard?.lapses ?: 0,
                     repeats = card?.fsrsCard?.repeats ?: 0,
                     firstReview = practiceTypeStat?.firstReview,

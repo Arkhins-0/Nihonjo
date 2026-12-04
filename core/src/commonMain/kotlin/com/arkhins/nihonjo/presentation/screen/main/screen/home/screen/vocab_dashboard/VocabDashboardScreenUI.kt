@@ -21,6 +21,7 @@ import com.arkhins.nihonjo.presentation.common.rememberExtraListSpacerState
 import com.arkhins.nihonjo.presentation.common.theme.snapSizeTransform
 import com.arkhins.nihonjo.presentation.common.ui.FancyLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.DeckDashboardEmptyState
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.DeckDashboardListItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.DeckDashboardListMode
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.DeckDashboardListState
@@ -150,7 +151,8 @@ private fun DeckDashboardListState.addBrowseItems(
             studyProgress = studyProgress.value,
             onDetailsClick = { navigateToDetails(item) },
             onEditClick = { navigateToEdit(item) },
-            navigateToPractice = { navigateToPractice(item, practiceType.value, it) }
+            navigateToPractice = { navigateToPractice(item, practiceType.value, it) },
+            tint = StudyTint.Words
         )
 
     }

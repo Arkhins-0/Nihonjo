@@ -85,19 +85,19 @@ fun CourseDashboard.toTodaySummary(): TodaySummary {
             detail = countsDetail(grammarNewLeft, grammarDue),
             hasWork = grammarNewLeft + grammarDue > 0
         ),
+        ownKanji?.let { cards("自", "Your kanji decks", it) },
+        ownVocab?.let { cards("単", "Your word decks", it) },
         TodaySummary.Part(
             glyph = "読",
             title = "Reading",
             detail = when {
                 readingDoneToday -> "Done for today"
-                readingOpensAtPercent != null -> "Opens when ${currentLevel.label} is $readingOpensAtPercent% learned"
+                readingKanjiToGo != null -> readingWaitsFor(readingKanjiToGo)
                 reading == null -> "All passages read"
                 else -> "${reading.first.label} · ${stripFuriganaMarkup(reading.second.title)}"
             },
             hasWork = !readingDoneToday && reading != null
-        ),
-        ownKanji?.let { cards("自", "Your kanji decks", it) },
-        ownVocab?.let { cards("単", "Your word decks", it) }
+        )
     )
     return TodaySummary(parts, courseRunning = true)
 }
@@ -108,3 +108,7 @@ private fun countsDetail(new: Int, due: Int): String = when {
     new == 0 -> "$due to review"
     else -> "$new new · $due to review"
 }
+
+/** What a reading passage still waiting needs: the kanji to meet before it can be read with ease. */
+fun readingWaitsFor(kanjiToGo: Int): String =
+    if (kanjiToGo == 1) "Opens after 1 more kanji" else "Opens after $kanjiToGo more kanji"

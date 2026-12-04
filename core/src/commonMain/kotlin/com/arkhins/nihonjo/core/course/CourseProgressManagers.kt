@@ -133,6 +133,7 @@ class ReadingProgressManager(
     suspend fun scores(): Map<String, Int> = appPreferences.courseProgress.get().readingScores
 
     suspend fun saveScore(passageId: String, correct: Int) {
+        appPreferences.markStudiedToday()
         val progress = appPreferences.courseProgress.get()
         val best = max(progress.readingScores[passageId] ?: 0, correct)
         val today = currentStudyDate(appPreferences, timeUtils).toString()

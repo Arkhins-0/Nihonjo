@@ -70,8 +70,9 @@ class DefaultHomeTabSettingItem(
 
         SettingsTextButton(
             title = label,
-            subtitle = resolveString(configuration.value.titleResolver),
-            glyph = "開",
+            subtitle = "The tab Nihonjo opens on",
+            glyph = "家",
+            value = resolveString(configuration.value.titleResolver),
             onClick = { showPicker = true }
         )
 

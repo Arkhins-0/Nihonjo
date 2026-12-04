@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.use_case
 
+import com.arkhins.nihonjo.core.course.otherStudyDates
+import com.arkhins.nihonjo.core.user_data.database.withDays
+import com.arkhins.nihonjo.core.user_data.database.withRestDays
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.CoroutineScope
@@ -237,10 +240,11 @@ class DefaultSubscribeOnGeneralDashboardScreenDataUseCase(
         }
 
         val resetTime = preferencesRepository.dailyResetTime.get()
-        val streaks = reviewHistoryRepository.getStreaks(resetTime)
-        val longestStreak = streaks.maxByOrNull { it.length }
-
+        val streaks = reviewHistoryRepository.getStreaks(resetTime).withDays(preferencesRepository.otherStudyDates())
         val currentDate = timeUtils.getCurrentDate()
+        // The streak counts rest days; the calendar shows only the days studied.
+        val rested = streaks.withRestDays(currentDate)
+        val longestStreak = rested.maxByOrNull { it.length }
         val streakCalendarStartDate = currentDate.minus(
             value = STREAK_CALENDAR_DAYS - 1,
             unit = DateTimeUnit.DAY
@@ -260,7 +264,7 @@ class DefaultSubscribeOnGeneralDashboardScreenDataUseCase(
         val currentStreakSearchDates = setOf(
             currentDate, currentDate.minus(1, DateTimeUnit.DAY)
         )
-        val currentStreak = streaks.find { streak ->
+        val currentStreak = rested.find { streak ->
             currentStreakSearchDates.any { streak.includesDate(it) }
         }
 

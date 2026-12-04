@@ -3,6 +3,9 @@ package com.arkhins.nihonjo.presentation.screen.main
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamSessionScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamHomeScreen
 import com.arkhins.nihonjo.core.exam.ExamConfig
+import com.arkhins.nihonjo.core.listening.ListeningConfig
+import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningHomeScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningSessionScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import kotlinx.serialization.Serializable
@@ -384,6 +387,32 @@ interface MainDestination {
     }
 
     @Serializable
+    data object Listening : MainDestination {
+
+        override val analyticsName: String = "listening"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            ListeningHomeScreen(mainNavigationState = state)
+        }
+
+    }
+
+    @Serializable
+    data class ListeningSession(
+        val config: ListeningConfig
+    ) : MainDestination {
+
+        override val analyticsName: String = "listening_session"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            ListeningSessionScreen(config = config, mainNavigationState = state)
+        }
+
+    }
+
+    @Serializable
     data class ReadingPassage(
         val passageId: String
     ) : MainDestination {
@@ -465,4 +494,6 @@ val defaultMainDestinations: List<MainDestinationConfiguration<*>> = listOf(
     MainDestination.ReadingPassage::class.configuration(),
     MainDestination.Exam.configuration(),
     MainDestination.ExamSession::class.configuration(),
+    MainDestination.Listening.configuration(),
+    MainDestination.ListeningSession::class.configuration(),
 )

@@ -9,6 +9,21 @@ import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
 import kotlin.time.DurationUnit
 
+/**
+ * The chance (0 to 1) that the card is still remembered at [now], from the same forgetting
+ * curve the schedule is built on: 0.9 when the review falls due, less after it. Null for a
+ * card that was never reviewed.
+ */
+fun FsrsCard.retrievability(
+    now: Instant,
+    configuration: FsrsAlgorithmConfiguration = fsrs5Configuration
+): Double? {
+    val existing = params as? FsrsCardParams.Existing ?: return null
+    if (existing.stability <= 0) return null
+    val days = (now - existing.reviewTime).toDouble(DurationUnit.DAYS).coerceAtLeast(0.0)
+    return (1 + configuration.factor * days / existing.stability).pow(configuration.decay)
+}
+
 interface FsrsAlgorithm {
 
     fun updatedParams(

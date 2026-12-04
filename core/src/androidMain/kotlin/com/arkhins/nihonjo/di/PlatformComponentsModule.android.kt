@@ -25,6 +25,8 @@ import com.arkhins.nihonjo.core.notification.ReminderNotificationContract
 import com.arkhins.nihonjo.core.notification.ReminderNotificationHandleScheduledActionUseCase
 import com.arkhins.nihonjo.core.notification.ReminderNotificationManager
 import com.arkhins.nihonjo.core.notification.ReminderNotificationScheduler
+import com.arkhins.nihonjo.core.speech.AndroidSpeechEngine
+import com.arkhins.nihonjo.core.speech.SpeechEngine
 import com.arkhins.nihonjo.core.sync.AndroidSyncBackupFileProvider
 import com.arkhins.nihonjo.core.sync.SyncBackupFileProvider
 import com.arkhins.nihonjo.core.theme_manager.ThemeManager
@@ -58,6 +60,8 @@ actual val platformComponentsModule: Module = module {
             )
         )
     }
+
+    single<SpeechEngine> { AndroidSpeechEngine(context = androidContext()) }
 
     single<AppDataDatabaseProvider> {
         AndroidAppDataDatabaseProvider(

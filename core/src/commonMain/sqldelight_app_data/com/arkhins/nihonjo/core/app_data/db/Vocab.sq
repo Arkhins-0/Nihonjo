@@ -330,3 +330,124 @@ FROM sentence
 WHERE sentence LIKE '%' || :text || '%'
 ORDER BY score
 LIMIT :offset, :limit;
+
+-- Dictionary: English meanings of the JLPT words. A match must be a whole word ("eat" finds
+-- "to eat", not "great"). Ranked: the meaning is exactly it ("eat", "to eat"), then a meaning
+-- starting with it, then any meaning holding it; then the easiest level first.
+searchJlptWordsByMeaning:
+WITH cards AS (
+    SELECT jmdict_seq, kanji, kana, deck,
+           ',' || replace(replace(replace(definition, ', ', ','), '; ', ','), ';', ',') || ',' AS items,
+           ' ' || replace(replace(replace(replace(replace(replace(replace(definition, ',', ' '), ';', ' '), '(', ' '), ')', ' '), '/', ' '), '.', ' '), '!', ' ') || ' ' AS spaced
+    FROM vocab_deck_card
+    WHERE deck IN ('n5', 'n4', 'n3', 'n2', 'n1')
+      AND definition LIKE '%' || :text || '%'
+)
+SELECT jmdict_seq,
+       kanji,
+       kana,
+       MAX(deck) AS level_deck,
+       MIN(CASE
+           WHEN items LIKE '%,' || :text || ',%' OR items LIKE '%,to ' || :text || ',%'
+             OR items LIKE '%) ' || :text || ',%' OR items LIKE '%) to ' || :text || ',%' THEN 0
+           WHEN items LIKE '%,' || :text || ' %' OR items LIKE '%,to ' || :text || ' %' THEN 1
+           ELSE 2
+       END) AS match_rank
+FROM cards
+WHERE spaced LIKE '% ' || :text || ' %'
+GROUP BY jmdict_seq, kanji, kana
+ORDER BY match_rank, level_deck DESC, kana;
+
+-- Dictionary: English meanings across the whole dictionary, for when the JLPT words are not
+-- enough. Slow (about 0.3 s on a PC), so it runs only when needed and off the main thread.
+-- Ranked like the JLPT search, then by how common the word is (lowest priority first).
+searchAllWordsByMeaning:
+WITH
+    matched AS (
+        SELECT vocab_sense.entry_id AS entry_id,
+               MIN(CASE
+                   WHEN gloss_text LIKE :text OR gloss_text LIKE 'to ' || :text THEN 0
+                   WHEN gloss_text LIKE :text || ' %' OR gloss_text LIKE 'to ' || :text || ' %' THEN 1
+                   ELSE 2
+               END) AS gloss_rank
+        FROM vocab_sense_gloss
+            INNER JOIN vocab_sense ON vocab_sense.id = vocab_sense_gloss.sense_id
+        WHERE gloss_text LIKE '%' || :text || '%'
+          AND ' ' || replace(replace(replace(replace(replace(replace(replace(gloss_text, ',', ' '), ';', ' '), '(', ' '), ')', ' '), '/', ' '), '.', ' '), '!', ' ') || ' '
+              LIKE '% ' || :text || ' %'
+        GROUP BY vocab_sense.entry_id
+    ),
+    element_priorities AS (
+        SELECT entry_id, priority FROM vocab_kanji_element WHERE entry_id IN (SELECT entry_id FROM matched)
+        UNION ALL
+        SELECT entry_id, priority FROM vocab_kana_element WHERE entry_id IN (SELECT entry_id FROM matched)
+    ),
+    best AS (
+        SELECT entry_id, MIN(priority) AS best_priority
+        FROM element_priorities
+        GROUP BY entry_id
+    )
+SELECT matched.entry_id, matched.gloss_rank, best.best_priority
+FROM matched
+    LEFT JOIN best ON best.entry_id = matched.entry_id
+ORDER BY matched.gloss_rank, best.best_priority IS NULL, best.best_priority, matched.entry_id
+LIMIT :limit;
+
+-- Dictionary: words by a kana reading typed as romaji, in hiragana or katakana.
+-- The reading itself first, then readings starting with it, then any holding it.
+searchKanaReadings:
+WITH found AS (
+    SELECT entry_id, reading, priority,
+           CASE
+               WHEN reading = :hiragana OR reading = :katakana THEN 0
+               WHEN reading LIKE :hiragana || '%' OR reading LIKE :katakana || '%' THEN 1
+               ELSE 2
+           END AS kana_rank
+    FROM vocab_kana_element
+    WHERE reading LIKE '%' || :hiragana || '%' OR reading LIKE '%' || :katakana || '%'
+)
+SELECT entry_id, reading, MIN(kana_rank) AS match_rank, MIN(priority) AS best_priority
+FROM found
+GROUP BY entry_id
+ORDER BY match_rank, best_priority IS NULL, best_priority, LENGTH(reading)
+LIMIT :limit;
+
+-- Dictionary: one JLPT level's word list.
+getJlptDeckWords:
+SELECT jmdict_seq, kanji, kana
+FROM vocab_deck_card
+WHERE deck = :deck
+ORDER BY priority IS NULL, priority, kana;
+
+-- Dictionary: how many words each JLPT level has.
+getJlptDeckSizes:
+SELECT deck, COUNT(DISTINCT jmdict_seq) AS words
+FROM vocab_deck_card
+WHERE deck IN ('n5', 'n4', 'n3', 'n2', 'n1')
+GROUP BY deck;
+
+-- Dictionary: the easiest JLPT level of each word, for its level pill.
+getJlptLevelsForEntries:
+SELECT jmdict_seq, MAX(deck) AS level_deck
+FROM vocab_deck_card
+WHERE deck IN ('n5', 'n4', 'n3', 'n2', 'n1')
+  AND jmdict_seq IN :ids
+GROUP BY jmdict_seq;
+
+-- Dictionary: word of the day, picked from the N5 and N4 lists.
+getStarterDeckCardCount:
+SELECT COUNT(*)
+FROM vocab_deck_card
+WHERE deck IN ('n5', 'n4');
+
+getStarterDeckCardAt:
+SELECT jmdict_seq, kanji, kana, definition, deck
+FROM vocab_deck_card
+WHERE deck IN ('n5', 'n4')
+ORDER BY jmdict_seq, kana, deck
+LIMIT 1 OFFSET :offset;
+
+-- Dictionary: how many words there are in all.
+getVocabEntryCount:
+SELECT COUNT(*)
+FROM vocab_entry;

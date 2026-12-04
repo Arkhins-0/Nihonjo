@@ -63,6 +63,23 @@ interface PreferencesContract {
         val examHistory: SuspendedProperty<com.arkhins.nihonjo.core.exam.ExamHistory>
         val examInProgress: SuspendedProperty<com.arkhins.nihonjo.core.exam.SavedExam?>
         val examInProgressAnswers: SuspendedProperty<com.arkhins.nihonjo.core.exam.SavedAnswers?>
+
+        val speechRate: SuspendedProperty<com.arkhins.nihonjo.core.speech.SpeechRate>
+        val speechAutoPlay: SuspendedProperty<Boolean>
+        val listeningSetup: SuspendedProperty<com.arkhins.nihonjo.core.listening.ListeningSetup>
+        val listeningSeen: SuspendedProperty<com.arkhins.nihonjo.core.listening.ListeningSeen>
+
+        /** Small vibrations on taps (choices, answers, buttons). */
+        val hapticsEnabled: SuspendedProperty<Boolean>
+
+        /** Kanji and words marked as known: kept out of lessons and reviews. */
+        val knownItems: SuspendedProperty<com.arkhins.nihonjo.core.srs.KnownItems>
+
+        /** The dictionary's last searches, newest first. */
+        val dictionaryRecentSearches: SuspendedProperty<List<String>>
+
+        /** Study days (ISO dates) spent on listening, a test or reading: they keep the streak too. */
+        val otherStudyDays: SuspendedProperty<List<String>>
     }
 
     interface PracticePreferences {
@@ -80,6 +97,9 @@ interface PreferencesContract {
         val writingInputMethod: SuspendedProperty<PreferencesLetterPracticeWritingInputMode>
         val writingRomajiInsteadOfKanaWords: SuspendedProperty<Boolean>
 
+        /** When a character's strokes are shown to trace before it is written from memory. */
+        val writingHintMode: SuspendedProperty<PreferencesWritingHintMode>
+
         val readingRomajiFuriganaForKanaWords: SuspendedProperty<Boolean>
 
         val vocabFlashcardMeaningInFront: SuspendedProperty<Boolean>
@@ -96,6 +116,7 @@ enum class PreferencesLetterSortOption { AddOrder, Frequency, Name, ReviewTime }
 enum class PreferencesDeckDetailsLetterLayout { Character, Groups }
 enum class PreferencesTheme { System, Light, Dark, Amoled }
 enum class PreferencesLetterPracticeWritingInputMode { Stroke, Character }
+enum class PreferencesWritingHintMode { OnlyNew, All, None }
 enum class PreferencesVocabPracticeType { Flashcard, ReadingPicker, Writing }
 enum class PreferencesDefaultHomeTab { GeneralDashboard, Letters, Vocab }
 
