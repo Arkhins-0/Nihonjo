@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.arkhins.nihonjo.presentation.common.editorial.SwipeUpHint
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -437,8 +439,10 @@ fun CourseDashboardUI(
                 }
             }
         } else {
+            val listState = rememberLazyListState()
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier.fillMaxHeight().widthIn(max = CourseContentMaxWidth),
                     contentPadding = PaddingValues(bottom = 32.dp)
                 ) {
@@ -455,6 +459,7 @@ fun CourseDashboardUI(
                     item { examBlock() }
                     item { footer() }
                 }
+                SwipeUpHint(listState, Modifier.align(Alignment.BottomCenter))
             }
         }
     }

@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.common
 
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -364,6 +367,9 @@ fun CourseChoice(
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit
 ) {
+    val haptic = rememberHaptic()
+    // A wrong pick is felt as well as seen.
+    LaunchedEffect(state) { if (state == ChoiceState.Wrong) haptic(Haptic.Reject) }
     val scheme = MaterialTheme.colorScheme
     val success = MaterialTheme.extraColorScheme.success
     val container: Color
@@ -396,7 +402,7 @@ fun CourseChoice(
         modifier = modifier.fillMaxWidth()
             .clip(MaterialTheme.shapes.small)
             .border(1.5.dp, border, MaterialTheme.shapes.small)
-            .clickable(onClick = onClick),
+            .clickable { haptic(Haptic.Tick); onClick() },
         shape = MaterialTheme.shapes.small,
         color = container,
         contentColor = contentColor

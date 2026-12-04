@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.common.editorial
 
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -302,9 +304,10 @@ fun EditorialRow(
     tileSize: Int = 52,
     trailing: (@Composable () -> Unit)? = null
 ) {
+    val haptic = rememberHaptic()
     Row(
         modifier = modifier.fillMaxWidth()
-            .then(if (onClick != null && state != TileState.Locked) Modifier.clickable(onClick = onClick) else Modifier)
+            .then(if (onClick != null && state != TileState.Locked) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
             .padding(horizontal = margin, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -347,12 +350,13 @@ fun EditorialStartButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true
 ) {
+    val haptic = rememberHaptic()
     val container = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh
     val content = if (enabled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = EditorialMargin).heightIn(min = 68.dp)
             .clip(CircleShape)
-            .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier),
+            .then(if (enabled) Modifier.clickable { haptic(Haptic.Confirm); onClick() } else Modifier),
         color = container,
         contentColor = content,
         shape = CircleShape
@@ -397,6 +401,7 @@ fun <T> EditorialTabs(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val haptic = rememberHaptic()
     Row(
         modifier = modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
             .padding(horizontal = EditorialMargin - 8.dp),
@@ -405,7 +410,7 @@ fun <T> EditorialTabs(
         options.forEach { option ->
             val isSelected = option == selected
             Column(
-                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { onSelect(option) }
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { haptic(Haptic.Tick); onSelect(option) }
                     .padding(horizontal = 8.dp, vertical = 8.dp),
                 horizontalAlignment = Alignment.Start
             ) {

@@ -303,6 +303,14 @@ class AppPreferences(
         initialValue = { ListeningSeen() }
     )
 
+    // A feel of this device: not synced.
+    override val hapticsEnabled: SuspendedProperty<Boolean> = createProperty(
+        type = BooleanSuspendedPropertyType,
+        key = "haptics_enabled",
+        affectSync = false,
+        initialValue = { true }
+    )
+
     override val knownItems: SuspendedProperty<KnownItems> = createProperty(
         type = jsonPojoSuspendedPropertyType(),
         key = "known_items",

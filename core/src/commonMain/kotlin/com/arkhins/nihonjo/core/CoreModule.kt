@@ -49,6 +49,8 @@ val coreModule = module {
 
     single<AnalyticsManager> { PrintAnalyticsManager() }
 
+    single { com.arkhins.nihonjo.presentation.common.haptics.AppHaptics(appPreferences = get()) }
+
     single {
         ListeningRecordings(
             folder = get(),

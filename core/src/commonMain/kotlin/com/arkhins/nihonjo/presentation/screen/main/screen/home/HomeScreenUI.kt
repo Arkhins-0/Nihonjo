@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home
 
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -96,6 +98,11 @@ fun HomeScreenUI(
     onSyncButtonClick: () -> Unit,
     screenTabContent: @Composable () -> Unit
 ) {
+    val haptic = rememberHaptic()
+    val onTabSelected: (HomeScreenTab) -> Unit = { tab ->
+        if (tab != selectedTabState.value) haptic(Haptic.Tick)
+        onTabSelected(tab)
+    }
 
     if (LocalOrientation.current == Orientation.Landscape) {
         // Ctrl+1..4 switch tabs, like the sidebar of a desktop app. The root takes focus

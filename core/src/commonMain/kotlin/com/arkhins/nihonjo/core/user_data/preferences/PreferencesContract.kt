@@ -69,6 +69,9 @@ interface PreferencesContract {
         val listeningSetup: SuspendedProperty<com.arkhins.nihonjo.core.listening.ListeningSetup>
         val listeningSeen: SuspendedProperty<com.arkhins.nihonjo.core.listening.ListeningSeen>
 
+        /** Small vibrations on taps (choices, answers, buttons). */
+        val hapticsEnabled: SuspendedProperty<Boolean>
+
         /** Kanji and words marked as known: kept out of lessons and reviews. */
         val knownItems: SuspendedProperty<com.arkhins.nihonjo.core.srs.KnownItems>
     }
