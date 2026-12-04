@@ -122,6 +122,8 @@ class ListeningItemsTest {
         assertEquals(listOf(false, true, true, true), utterances.map { it.afterPause })
         assertTrue(utterances[1].pitch > 1f && utterances[2].pitch < 1f)
         assertEquals(1f, utterances.first().pitch)
+        // Each line names its speaker, so a phone with several voices can give each their own.
+        assertEquals(listOf("N", "F", "M", "N"), utterances.map { it.speaker })
     }
 
     @Test

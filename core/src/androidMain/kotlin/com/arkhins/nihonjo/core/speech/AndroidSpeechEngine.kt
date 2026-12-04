@@ -7,17 +7,21 @@ import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.speech.tts.Voice
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import com.arkhins.nihonjo.core.logger.Logger
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * The phone's text-to-speech voice, set to Japanese. The phone's chosen engine is asked first;
- * when it has no Japanese, the other engines on the phone are tried, Google's first.
+ * The phone's text-to-speech voices, set to Japanese. The phone's chosen engine is asked first;
+ * when it has no Japanese, the other engines on the phone are tried, Google's first. Where the
+ * engine has several Japanese voices, the speakers of a conversation are each given one: a female
+ * voice for the women and a male one for the men, as Yomaru does with the same engine.
  */
 class AndroidSpeechEngine(context: Context) : SpeechEngine {
 
@@ -34,6 +38,16 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
     private var installEngine: String? = null
     private val pending = ConcurrentHashMap<String, () -> Unit>()
     private var utterances = 0
+
+    // Who says what: the casting of each speaker (F, F2, M, M2, N), and under null that of words
+    // and sentences, which also stands in for a speaker the cast doesn't name.
+    private var cast: Map<String?, Casting> = emptyMap()
+
+    // The voice the engine was last set to, so it is only set again when the speaker changes.
+    private var voiceInUse: Voice? = null
+
+    // The cast as last written to the log, so it is logged once and again only when it changes.
+    private var castLogged: String? = null
 
     private val listener = object : UtteranceProgressListener() {
         override fun onStart(utteranceId: String?) = Unit
@@ -109,14 +123,14 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
         _availability.value = languageOf(engine)
     }
 
-    /** Whether [engine] can speak Japanese; when it can, it is set to its best Japanese voice. */
+    /** Whether [engine] can speak Japanese; when it can, its Japanese voices are given to the speakers. */
     private fun languageOf(engine: TextToSpeech): SpeechAvailability =
         when (runCatching { engine.isLanguageAvailable(Locale.JAPAN) }.getOrNull()) {
             TextToSpeech.LANG_AVAILABLE,
             TextToSpeech.LANG_COUNTRY_AVAILABLE,
             TextToSpeech.LANG_COUNTRY_VAR_AVAILABLE -> {
                 engine.language = Locale.JAPAN
-                preferOfflineVoice(engine)
+                castVoices(engine)
                 SpeechAvailability.Ready
             }
 
@@ -124,15 +138,67 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
             else -> SpeechAvailability.Unavailable
         }
 
-    /** A voice already on the phone works without a connection and starts sooner. */
-    private fun preferOfflineVoice(engine: TextToSpeech) {
-        runCatching {
-            engine.voices
-                ?.filter { it.locale.language == Locale.JAPAN.language }
-                ?.filter { !it.isNetworkConnectionRequired }
-                ?.filter { TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty() }
-                ?.maxByOrNull { it.quality }
-                ?.let { engine.voice = it }
+    /**
+     * Gives each speaker a voice from the Japanese voices installed on the phone. Google's are
+     * known by name: htm and jab are women's voices, jac and jad men's. Other engines are asked
+     * by a "female" or "male" in the voice's name. Where fewer than two voices can be told
+     * apart, everyone shares the best one and the pitch tells them apart, men lower and women
+     * higher, as before.
+     */
+    private fun castVoices(engine: TextToSpeech) {
+        val installed = runCatching { engine.voices }.getOrNull().orEmpty()
+            .filter { it.locale?.language == Locale.JAPAN.language }
+            .filter { TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED !in it.features.orEmpty() }
+            // A voice already on the phone works without a connection and starts sooner.
+            .sortedWith(compareBy<Voice> { it.isNetworkConnectionRequired }.thenByDescending { it.quality })
+        // Google lists most voices twice, on the phone and online: the first of each, the one on the phone, is kept.
+        val distinct = installed.distinctBy { googleCode(it) ?: it.name }
+        val best = distinct.firstOrNull()
+        val females = distinct.filter { genderOf(it) == Gender.Female }.sortedBy { rank(it, FemaleOrder) }
+        val males = distinct.filter { genderOf(it) == Gender.Male }.sortedBy { rank(it, MaleOrder) }
+
+        // Everyone in one voice, said in the pitch asked for.
+        val shared = Casting(best, pitch = null)
+        if (distinct.size < 2 || (females.isEmpty() && males.isEmpty())) {
+            setCast(mapOf(null to shared), installed)
+            return
+        }
+
+        val female = females.firstOrNull()
+        val male = males.firstOrNull()
+        // A speaker without a voice of their gender keeps the shared voice and their pitch. A second
+        // woman or man who has to share the first one's voice is set a little higher or lower.
+        val f = female?.let { Casting(it, 1f) } ?: shared
+        val f2 = females.getOrNull(1)?.let { Casting(it, 1f) } ?: female?.let { Casting(it, SecondWomanPitch) } ?: shared
+        val m = male?.let { Casting(it, 1f) } ?: shared
+        val m2 = males.getOrNull(1)?.let { Casting(it, 1f) } ?: male?.let { Casting(it, SecondManPitch) } ?: shared
+
+        // The narrator: Google's jab a little lower, as it is also the second woman's voice; on
+        // other phones a voice no one else has, or else one shared a little lower.
+        val used = setOf(f.voice, f2.voice, m.voice, m2.voice)
+        val jab = distinct.firstOrNull { googleCode(it) == "jab" }
+        val left = (females + males).firstOrNull { it !in used }
+        val narrator = when {
+            jab != null -> Casting(jab, if (jab in used) NarratorPitch else 1f)
+            left != null -> Casting(left, 1f)
+            else -> Casting(females.getOrNull(1) ?: males.getOrNull(1) ?: female ?: male, NarratorPitch)
+        }
+
+        // Words and sentences are said in the first woman's voice.
+        setCast(mapOf(null to f, "F" to f, "F2" to f2, "M" to m, "M2" to m2, "N" to narrator), installed)
+    }
+
+    private fun setCast(cast: Map<String?, Casting>, installed: List<Voice>) {
+        this.cast = cast
+        voiceInUse = null
+        // Logged so the voices can be checked on a phone with logcat.
+        val line = "Japanese voices: " + cast.entries.joinToString(", ") { (speaker, casting) ->
+            "${speaker ?: "words"}=${casting.voice?.name ?: "default"}" +
+                    (casting.pitch?.let { if (it == 1f) "" else " at pitch $it" } ?: " at its pitch")
+        } + "; installed: " + installed.joinToString(", ") { it.name }
+        if (line != castLogged) {
+            castLogged = line
+            Logger.d(line)
         }
     }
 
@@ -143,7 +209,7 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
         if (engine != null && _availability.value == SpeechAvailability.Ready) checkLanguage(engine) else connect()
     }
 
-    override fun speak(text: String, rate: Float, pitch: Float, onDone: () -> Unit) {
+    override fun speak(text: String, rate: Float, pitch: Float, speaker: String?, onDone: () -> Unit) {
         val engine = tts
         if (engine == null || _availability.value != SpeechAvailability.Ready) {
             onDone()
@@ -153,8 +219,15 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
         finishAll()
         val id = "nihonjo-${utterances++}"
         pending[id] = onDone
+        val casting = cast[speaker] ?: cast[null]
+        val voice = casting?.voice
+        if (voice != null && voice != voiceInUse) {
+            // A voice removed since it was cast is turned down, and the engine keeps the one it had.
+            if (runCatching { engine.setVoice(voice) }.getOrNull() == TextToSpeech.SUCCESS) voiceInUse = voice
+        }
         engine.setSpeechRate(rate)
-        engine.setPitch(pitch)
+        // A speaker in a voice of their own is said at its own pitch; one sharing a voice at theirs.
+        engine.setPitch(casting?.pitch ?: pitch)
         if (engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) finish(id)
     }
 
@@ -180,8 +253,48 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
 
     private fun finishAll() = pending.keys.toList().forEach(::finish)
 
+    /** The voice a speaker is given, and the pitch; a null [pitch] keeps the one asked for, which tells speakers apart in a shared voice. */
+    private class Casting(val voice: Voice?, val pitch: Float?)
+
+    private enum class Gender { Female, Male }
+
+    /** The three letters Google names a voice by: htm in ja-jp-x-htm-local. Null for other engines' voices. */
+    private fun googleCode(voice: Voice): String? =
+        GoogleVoiceCode.find(voice.name.lowercase())?.groupValues?.get(1)
+
+    /** A voice's gender, by Google's name or by a "female" or "male" in the name; null when it can't be told. */
+    private fun genderOf(voice: Voice): Gender? {
+        googleCode(voice)?.let { code -> GoogleGenders[code]?.let { return it } }
+        val name = voice.name.lowercase()
+        return when {
+            "female" in name -> Gender.Female
+            "male" in name -> Gender.Male
+            else -> null
+        }
+    }
+
+    /** Where [voice] comes in [order]: the voices named there first, in that order, then any other. */
+    private fun rank(voice: Voice, order: List<String>): Int {
+        val code = googleCode(voice) ?: return order.size
+        val index = order.indexOf(code)
+        return if (index < 0) order.size else index
+    }
+
     private companion object {
         const val GoogleEngine = "com.google.android.tts"
+
+        val GoogleVoiceCode = Regex("-x-([a-z]{3})(-|$)")
+
+        // Google's Japanese voices, matching its Cloud voices Standard A to D: two women, two men.
+        val GoogleGenders = mapOf("htm" to Gender.Female, "jab" to Gender.Female, "jac" to Gender.Male, "jad" to Gender.Male)
+
+        // Hana (F) is htm and Yui (F2) jab; Ren (M) is jac and Sota (M2) jad.
+        val FemaleOrder = listOf("htm", "jab")
+        val MaleOrder = listOf("jac", "jad")
+
+        const val NarratorPitch = 0.95f
+        const val SecondWomanPitch = 1.12f
+        const val SecondManPitch = 0.88f
     }
 
 }

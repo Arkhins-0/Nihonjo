@@ -228,7 +228,7 @@ class ListeningSessionViewModel(
     override fun play(slow: Boolean) {
         val asking = asking() ?: return
         val audio = asking.question.audio ?: return
-        // The device's voice reads at the level's test speed; a recording already is.
+        // The device's voice reads at the level's test speed.
         speech.speak(audio.toSpeakText(asking.config.level), if (slow) SpeechRate.Slow else null)
     }
 

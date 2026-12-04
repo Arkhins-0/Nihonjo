@@ -36,9 +36,7 @@ class ListeningBuilder(
     private val content: CourseContentRepository,
     private val random: Random = Random.Default,
     /** Whether the device has a Japanese voice, which can say anything. */
-    private val voice: () -> Boolean = { true },
-    /** Whether the recording of a listening item is on the device. */
-    private val recorded: suspend (String) -> Boolean = { false }
+    private val voice: () -> Boolean = { true }
 ) {
 
     suspend fun build(config: ListeningConfig): List<ExamQuestion> = withContext(Dispatchers.IO) {
@@ -46,7 +44,7 @@ class ListeningBuilder(
         val count = config.questionCount
         // One chosen item (the day's dialogue): any of the level's, worked examples included.
         val single = config.itemId?.let { id ->
-            content.listeningItems(level).filter { it.id == id && (voice() || recorded(it.id)) }.flatMap { it.toQuestions() }
+            if (!voice()) emptyList() else content.listeningItems(level).filter { it.id == id }.flatMap { it.toQuestions() }
         }
         val questions = single ?: when (config.drill) {
             ListeningDrill.WhichWord -> pool(config).let { pool -> words(pool, count) { whichWord(it, pool.allWords) } }
@@ -71,14 +69,9 @@ class ListeningBuilder(
         questions.mapIndexed { index, question -> question.copy(id = "l$index") }
     }
 
-    /**
-     * The JLPT-style items that can be heard here: all of them where the device has a voice,
-     * otherwise those whose recording has been downloaded.
-     */
-    private suspend fun playable(level: JlptLevel): List<ListeningItem> {
-        val items = content.listeningItems(level).askable()
-        return if (voice()) items else items.filter { recorded(it.id) }
-    }
+    /** The JLPT-style items that can be heard here: all of them where the device has a voice, none otherwise. */
+    private suspend fun playable(level: JlptLevel): List<ListeningItem> =
+        if (voice()) content.listeningItems(level).askable() else emptyList()
 
     private suspend fun pool(config: ListeningConfig): StudyPool =
         pools.load(config.level, config.pool, withKanji = false)
@@ -92,7 +85,7 @@ class ListeningBuilder(
      * The Exam's Listening part. Where the level has JLPT-style items it is made of them, in the
      * real paper's order; a mock exam at N5 or N4 starts with two questions on course words or
      * sentences, standing in for the picture questions those papers also have. Without items
-     * it falls back to [coursePart]. A device without a voice gets only the recorded items.
+     * it falls back to [coursePart]. A device without a voice gets no Listening part.
      */
     suspend fun examPart(
         level: JlptLevel,
@@ -101,11 +94,8 @@ class ListeningBuilder(
         mock: Boolean,
         read: Set<String> = emptySet()
     ): List<ExamQuestion> {
+        if (!voice()) return emptyList()
         val items = playable(level)
-        if (!voice()) {
-            val wanted = if (mock) ListeningType.mockShape(level).sumOf { it.second } else count
-            return mix(items, level, wanted).let { if (mock) it else it.take(count) }
-        }
         if (items.isEmpty()) return coursePart(pool, count, mock, read)
         if (!mock) return mix(items, level, count).take(count)
         val standIns = when (level) {

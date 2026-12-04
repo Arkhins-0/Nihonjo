@@ -58,8 +58,6 @@ import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.course.HeavyDayMinutes
 import com.arkhins.nihonjo.core.course.dailyMinutes
 import com.arkhins.nihonjo.core.course.readingWaitsFor
-import com.arkhins.nihonjo.core.listening.ListeningRecordings
-import com.arkhins.nihonjo.core.listening.PackState
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
@@ -138,12 +136,8 @@ fun CourseDashboardUI(
             onDone = { showSentences = false; scope.launch { courseManager.markSentencesDone() } }
         )
     }
-    // Listening is spoken by the device's Japanese voice. Where there is none, it is offered
-    // only if there are recorded voices to download.
+    // Listening is spoken by the phone's own Japanese voices, so it is offered only where they are.
     val speechAvailability by koinInject<JapaneseSpeech>().availability.collectAsState()
-    val recordings = koinInject<ListeningRecordings>()
-    LaunchedEffect(recordings) { recordings.load() }
-    val recordedLevels by recordings.packs.collectAsState()
 
     if (confirmStop) {
         PullUpAlert(
@@ -276,10 +270,8 @@ fun CourseDashboardUI(
             locked = !dashboard.readingDoneToday && dashboard.readingKanjiToGo != null,
             start = { reading?.let { onOpenReading(it.second.id) } }
         ),
-        // The day's conversation, when there is a voice to say it: the device's, or a recorded pack.
-        dashboard.dialogue?.takeIf {
-            speechAvailability == SpeechAvailability.Ready || recordedLevels[it.level] is PackState.Installed
-        }?.let { dialogue ->
+        // The day's conversation, when the phone has a voice to say it.
+        dashboard.dialogue?.takeIf { speechAvailability == SpeechAvailability.Ready }?.let { dialogue ->
             StudyPart(
                 glyph = "話", title = "Dialogue",
                 detail = if (dialogue.doneToday) "Done for today" else dialogue.about,
@@ -497,32 +489,6 @@ fun CourseDashboardUI(
         )
     }
 
-    val voicesCard: @Composable () -> Unit = {
-        // The level's real voices: two-person conversations at the test's speed, offered right
-        // under today's parts, by the dialogue they're for.
-        when (val pack = recordedLevels[level]) {
-            is PackState.Offered -> PartCard(
-                glyph = "声",
-                tint = StudyTint.Dialogue,
-                title = "Real voices for ${level.label}",
-                detail = (if (pack.failed) "The download stopped: tap to try again. " else "") +
-                        "Conversations with two voices at the test's ${level.label} speed · ${(pack.bytes + 500_000) / 1_000_000} MB",
-                onClick = { recordings.download(level) }
-            )
-
-            is PackState.Downloading -> PartCard(
-                glyph = "声",
-                tint = StudyTint.Dialogue,
-                title = "Getting the ${level.label} voices",
-                detail = "${pack.percent}% · tap to stop, it goes on from here next time",
-                progress = pack.percent / 100f,
-                onClick = { recordings.cancel(level) }
-            )
-
-            else -> Unit
-        }
-    }
-
     val examBlock: @Composable () -> Unit = {
         // What keeps being answered "Again": practised on its own, the most missed first.
         val spots = troubleSpots
@@ -554,15 +520,15 @@ fun CourseDashboardUI(
             detail = "A JLPT-style mock exam or your own test, with a score and pass or fail",
             onClick = onOpenExam
         )
-        if (speechAvailability != SpeechAvailability.Unavailable || recordedLevels.isNotEmpty()) {
+        if (speechAvailability != SpeechAvailability.Unavailable) {
             PartCard(
                 glyph = "聴",
                 tint = StudyTint.Dialogue,
                 title = "Listening",
-                detail = when (speechAvailability) {
-                    SpeechAvailability.Ready -> "Hear words, sentences, numbers and passages, then answer"
-                    SpeechAvailability.NeedsInstall -> "Needs the Japanese voice: open to install it"
-                    SpeechAvailability.Unavailable -> "JLPT listening questions with recorded voices"
+                detail = if (speechAvailability == SpeechAvailability.NeedsInstall) {
+                    "Needs the Japanese voice: open to install it"
+                } else {
+                    "Hear words, sentences, numbers and passages, then answer"
                 },
                 onClick = onOpenListening
             )
@@ -601,7 +567,6 @@ fun CourseDashboardUI(
                     Column(Modifier.weight(1f)) {
                         EditorialSection(todayTitle, "今日")
                         parts.forEach { part -> partRow(part) }
-                        voicesCard()
                         EditorialSection("Levels", "級")
                         dashboard.levels.forEach { progress -> levelRow(progress) }
                         examBlock()
@@ -621,7 +586,6 @@ fun CourseDashboardUI(
                     item { startBlock() }
                     item { EditorialSection(todayTitle, "今日") }
                     parts.forEach { part -> item(key = part.title) { partRow(part) } }
-                    item { voicesCard() }
                     item { paceNote() }
                     item { EditorialSection("Levels", "級") }
                     dashboard.levels.forEach { progress ->

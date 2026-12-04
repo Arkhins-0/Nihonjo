@@ -19,11 +19,7 @@ import com.arkhins.nihonjo.core.getPrivateAppDataDirPath
 import com.arkhins.nihonjo.core.localFileUriToFilePath
 import com.arkhins.nihonjo.core.logger.LoggerConfiguration
 import com.arkhins.nihonjo.core.notification.IosReminderScheduler
-import com.arkhins.nihonjo.core.listening.ClipPlayer
-import com.arkhins.nihonjo.core.listening.RecordingsFolder
-import com.arkhins.nihonjo.core.speech.IosClipPlayer
 import com.arkhins.nihonjo.core.speech.IosSpeechEngine
-import com.arkhins.nihonjo.core.speech.recordingsFolderPath
 import com.arkhins.nihonjo.core.speech.SpeechEngine
 import com.arkhins.nihonjo.core.sync.IosSyncBackupFileProvider
 import com.arkhins.nihonjo.core.sync.SyncBackupFileProvider
@@ -50,10 +46,6 @@ actual val platformComponentsModule: Module = module {
     }
 
     single<SpeechEngine> { IosSpeechEngine() }
-
-    single<ClipPlayer> { IosClipPlayer() }
-
-    single { RecordingsFolder(recordingsFolderPath()) }
 
     single<SyncBackupFileProvider> {
         IosSyncBackupFileProvider()

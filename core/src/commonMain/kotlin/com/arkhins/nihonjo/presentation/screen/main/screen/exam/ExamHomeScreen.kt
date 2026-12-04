@@ -40,8 +40,6 @@ import com.arkhins.nihonjo.core.exam.ExamPool
 import com.arkhins.nihonjo.core.exam.ExamSection
 import com.arkhins.nihonjo.core.exam.MockShape
 import com.arkhins.nihonjo.core.exam.PassMark
-import com.arkhins.nihonjo.core.listening.ListeningRecordings
-import com.arkhins.nihonjo.core.listening.PackState
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import org.koin.compose.koinInject
@@ -117,15 +115,9 @@ fun ExamHomeScreen(
         }
     }
 
-    // The Listening part is spoken by the device's Japanese voice, or played from the level's
-    // recorded voices. Where a level has neither, the part is left out.
+    // The Listening part is spoken by the phone's own Japanese voices. Without them it is left out.
     val voice by koinInject<JapaneseSpeech>().availability.collectAsState()
-    val recordings = koinInject<ListeningRecordings>()
-    LaunchedEffect(recordings) { recordings.load() }
-    val packs by recordings.packs.collectAsState()
-    val listeningAt: (JlptLevel) -> Boolean = { level ->
-        voice == SpeechAvailability.Ready || packs[level] is PackState.Installed
-    }
+    val listeningAt: (JlptLevel) -> Boolean = { voice == SpeechAvailability.Ready }
     val listening = JlptLevel.entries.any(listeningAt)
 
     var mockLevel by remember { mutableStateOf<JlptLevel?>(null) }
@@ -140,7 +132,6 @@ fun ExamHomeScreen(
         MockSheet(
             level = level,
             listening = listeningAt(level),
-            recordingsOffered = level in packs,
             onDismiss = { mockLevel = null },
             onStart = start
         )
@@ -218,7 +209,6 @@ private fun AttemptRow(attempt: ExamAttempt) {
 private fun MockSheet(
     level: JlptLevel,
     listening: Boolean,
-    recordingsOffered: Boolean,
     onDismiss: () -> Unit,
     onStart: (ExamConfig) -> Unit
 ) {
@@ -241,9 +231,6 @@ private fun MockSheet(
             if (listening) {
                 "Listening comes last. Each recording starts by itself and plays once, as in the JLPT, " +
                         "so have the sound on."
-            } else if (recordingsOffered) {
-                "Listening is left out here: it needs a Japanese voice on the device, or this level's " +
-                        "recorded voices from the Listening page."
             } else {
                 "Listening is left out here: it needs a phone with the Japanese voice."
             },

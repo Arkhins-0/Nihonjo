@@ -258,7 +258,7 @@ class ExamSessionViewModel(
         if (taking.playsLeft(question) == 0) return
         // Counted when it starts: stopping part-way doesn't give the play back.
         updateTaking { it.copy(played = it.played + (key to (it.played[key] ?: 0) + 1)) }
-        // The device's voice reads at the level's test speed; a recording already is.
+        // The device's voice reads at the level's test speed.
         speech.speak(audio.toSpeakText(taking.exam.config.level))
     }
 

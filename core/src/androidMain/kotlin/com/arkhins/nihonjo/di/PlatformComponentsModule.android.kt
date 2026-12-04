@@ -25,9 +25,6 @@ import com.arkhins.nihonjo.core.notification.ReminderNotificationContract
 import com.arkhins.nihonjo.core.notification.ReminderNotificationHandleScheduledActionUseCase
 import com.arkhins.nihonjo.core.notification.ReminderNotificationManager
 import com.arkhins.nihonjo.core.notification.ReminderNotificationScheduler
-import com.arkhins.nihonjo.core.listening.ClipPlayer
-import com.arkhins.nihonjo.core.listening.RecordingsFolder
-import com.arkhins.nihonjo.core.speech.AndroidClipPlayer
 import com.arkhins.nihonjo.core.speech.AndroidSpeechEngine
 import com.arkhins.nihonjo.core.speech.SpeechEngine
 import com.arkhins.nihonjo.core.sync.AndroidSyncBackupFileProvider
@@ -65,11 +62,6 @@ actual val platformComponentsModule: Module = module {
     }
 
     single<SpeechEngine> { AndroidSpeechEngine(context = androidContext()) }
-
-    single<ClipPlayer> { AndroidClipPlayer() }
-
-    // Recorded listening packs can be downloaded again, so they stay out of the device's backups.
-    single { RecordingsFolder(androidContext().noBackupFilesDir.resolve("listening").path) }
 
     single<AppDataDatabaseProvider> {
         AndroidAppDataDatabaseProvider(

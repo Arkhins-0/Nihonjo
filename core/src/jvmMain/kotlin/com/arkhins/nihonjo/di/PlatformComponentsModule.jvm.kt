@@ -11,12 +11,8 @@ import com.arkhins.nihonjo.core.backup.BackupArchiveHandler
 import com.arkhins.nihonjo.core.backup.JvmBackupArchiveHandler
 import com.arkhins.nihonjo.core.file.JvmPlatformFileHandler
 import com.arkhins.nihonjo.core.file.PlatformFileHandler
-import com.arkhins.nihonjo.core.getUserDataDirectory
 import com.arkhins.nihonjo.core.getUserPreferencesFile
-import com.arkhins.nihonjo.core.listening.ClipPlayer
-import com.arkhins.nihonjo.core.listening.RecordingsFolder
 import com.arkhins.nihonjo.core.logger.LoggerConfiguration
-import com.arkhins.nihonjo.core.speech.JvmClipPlayer
 import com.arkhins.nihonjo.core.speech.NoSpeechEngine
 import com.arkhins.nihonjo.core.speech.SpeechEngine
 import com.arkhins.nihonjo.core.sync.JvmSyncBackupFileProvider
@@ -33,7 +29,6 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.account.AccountScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.account.JvmAccountScreenContent
 import com.arkhins.nihonjo.presentation.screen.main.screen.account.JvmAccountScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.account.JvmAccountScreenViewModel
-import java.io.File
 
 
 actual val platformComponentsModule: Module = module {
@@ -52,13 +47,8 @@ actual val platformComponentsModule: Module = module {
         JvmAppDataDatabaseProvider()
     }
 
-    // Desktop has no Japanese voice in this release: play buttons stay hidden, and Listening
-    // offers only the questions that have recorded voices.
+    // Desktop has no Japanese voice in this release: play buttons stay hidden, and so does Listening.
     single<SpeechEngine> { NoSpeechEngine }
-
-    single<ClipPlayer> { JvmClipPlayer() }
-
-    single { RecordingsFolder(File(getUserDataDirectory(), "listening").path) }
 
     single<SyncBackupFileProvider> {
         JvmSyncBackupFileProvider()
