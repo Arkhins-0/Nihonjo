@@ -49,6 +49,31 @@ fun VersionChangeDialog(
             LazyColumn(
                 modifier = Modifier.weight(1f).fillMaxWidth()
             ) {
+                version("1.0.0.2", LocalDate(2026, 12, 4)) {
+                    append(
+                        """
+                        A new look
+                        - A short start: a few questions, one a screen, and a quick check that finds your level
+                        - Colours for each part of the day, vibration on taps (turn it off in You)
+                        - Swipe a card with its answer showing: left for Again, right for Good
+
+                        Study
+                        - Each day is a unit: new kanji first, then the words they open, a few sentences and a conversation
+                        - New grammar comes when you can read its examples
+                        - How well you remember each kanji and word, and "I know this already" on its page
+                        - Trouble spots: practise the kanji and words you keep missing
+                        - Study more shows what it adds
+
+                        Listening
+                        - A Japanese voice for words, sentences and passages
+                        - Listening drills: which word, meanings, numbers and times, long or short sounds, casual speech, dictation
+                        - JLPT-style listening for every level, with worked examples and results by skill
+
+                        Exam
+                        - A listening part in mock exams, ★ ordering questions and the real pass rule
+                        """.trimIndent()
+                    )
+                }
                 version("1.0.0.1", LocalDate(2026, 12, 3)) {
                     append(
                         """

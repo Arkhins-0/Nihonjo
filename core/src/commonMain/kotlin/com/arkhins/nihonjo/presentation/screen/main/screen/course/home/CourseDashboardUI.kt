@@ -34,6 +34,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import com.arkhins.nihonjo.core.course.CourseManager
+import com.arkhins.nihonjo.core.srs.StudyMemory
+import com.arkhins.nihonjo.core.srs.TroubleSpots
 import com.arkhins.nihonjo.core.course.DayDialogue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -120,6 +122,10 @@ fun CourseDashboardUI(
 ) {
     var confirmStop by remember { mutableStateOf(false) }
     var showSentences by remember { mutableStateOf(false) }
+    // Trouble spots come from the review history: read again whenever the day's cards change.
+    val studyMemory = koinInject<StudyMemory>()
+    var troubleSpots by remember { mutableStateOf<TroubleSpots?>(null) }
+    LaunchedEffect(dashboard) { troubleSpots = studyMemory.troubleSpots() }
     val courseManager = koinInject<CourseManager>()
     val scope = rememberCoroutineScope()
     if (showSentences && dashboard.unitSentences.isNotEmpty()) {
@@ -475,6 +481,28 @@ fun CourseDashboardUI(
     }
 
     val examBlock: @Composable () -> Unit = {
+        // What keeps being answered "Again": practised on its own, the most missed first.
+        val spots = troubleSpots
+        if (spots != null && spots.count > 0) {
+            EditorialSection("Trouble spots", "弱")
+            val letters = spots.letters.values.flatten().distinctBy { it.key.itemKey }
+            if (letters.isNotEmpty()) PartCard(
+                glyph = letters.first().key.itemKey,
+                tint = StudyTint.Kanji,
+                title = "Kanji you keep missing",
+                detail = countOf(letters.size, "kanji", "kanji") + " · " +
+                        letters.take(6).joinToString(" ") { it.key.itemKey },
+                onClick = { onStudyKanji(TodayCards(new = emptyList(), due = letters.map { it.key.itemKey to it.deckId })) }
+            )
+            if (spots.words.isNotEmpty()) PartCard(
+                glyph = "語",
+                tint = StudyTint.Words,
+                title = "Words you keep missing",
+                detail = countOf(spots.words.size, "word") + " · " +
+                        spots.words.take(4).mapNotNull { it.word?.data?.let { d -> d.kanjiReading ?: d.kanaReading } }.joinToString("、"),
+                onClick = { onStudyVocab(TodayCards(new = emptyList(), due = spots.words.mapNotNull { s -> s.word?.let { it.cardId to it.deckId } })) }
+            )
+        }
         EditorialSection("Test yourself", "試験")
         PartCard(
             glyph = "試",
