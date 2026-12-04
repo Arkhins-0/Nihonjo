@@ -76,4 +76,24 @@ class RomajiTest {
         assertFalse(Romaji.isLatin("食べる"))
         assertFalse(Romaji.isLatin(" "))
     }
+
+    @Test
+    fun loanwordsGetTheLongVowelMark() {
+        assertEquals("コーヒー", Romaji.toKatakana(Romaji.toHiragana("koohii")!!))
+        assertEquals("コンピューター", Romaji.toKatakana(Romaji.toHiragana("konpyuutaa")!!))
+        assertEquals("ノート", Romaji.toKatakana(Romaji.toHiragana("nooto")!!))
+    }
+
+    @Test
+    fun hepburnMBeforeBPM() {
+        assertEquals("しんぶん", Romaji.toHiragana("shimbun"))
+        assertEquals("てんぷら", Romaji.toHiragana("tempura"))
+        assertEquals("せんぱい", Romaji.toHiragana("sempai"))
+    }
+
+    @Test
+    fun curlyApostropheIsAnApostrophe() {
+        assertEquals("かんい", Romaji.toHiragana("kan’i"))
+        assertEquals(true, Romaji.isLatin("don’t"))
+    }
 }

@@ -109,8 +109,8 @@ fun ListeningAudio.toSpeakText(level: JlptLevel? = null) = SpeakText(
  * What the answer review can say aloud for a question: its recording, the word it asks about,
  * or the finished sentence. Null when there is nothing to say or no reading to say it with.
  */
-fun ExamQuestion.spoken(): SpeakText? = when {
-    audio != null -> audio.toSpeakText()
+fun ExamQuestion.spoken(level: JlptLevel? = null): SpeakText? = when {
+    audio != null -> audio.toSpeakText(level)
     reading != null -> speakTextOfWord(kana = reading)
     kind == QuestionKind.GrammarOrder || kind == QuestionKind.GrammarStar ->
         speakTextOfMarkup(prefix.orEmpty() + parts.joinToString("") + suffix.orEmpty())

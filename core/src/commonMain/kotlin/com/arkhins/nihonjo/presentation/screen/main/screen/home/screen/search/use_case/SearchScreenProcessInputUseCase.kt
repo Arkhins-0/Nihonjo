@@ -76,7 +76,9 @@ class SearchScreenProcessInputUseCase(
             .distinctBy { it.id }
 
         var widePending = searchMeanings
-        if (searchMeanings && refs.size < SearchScreenContract.WideSearchThreshold) {
+        // The whole dictionary is slow to search: only for 3 letters or more, and only when
+        // the JLPT words found little.
+        if (searchMeanings && text.length >= 3 && refs.size < SearchScreenContract.WideSearchThreshold) {
             refs = appDataRepository.withWideSearch(refs, text)
             widePending = false
         }

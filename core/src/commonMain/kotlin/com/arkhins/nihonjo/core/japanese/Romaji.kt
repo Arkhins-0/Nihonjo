@@ -50,7 +50,7 @@ object Romaji {
 
     /** The hiragana for [input], or null when it isn't all romaji ("eat" is not). */
     fun toHiragana(input: String): String? {
-        val text = input.trim().lowercase()
+        val text = normalized(input).lowercase()
         if (text.isEmpty()) return null
         val out = StringBuilder()
         var i = 0
@@ -63,6 +63,10 @@ object Romaji {
             }
             if (c == '\'') {
                 i++; continue
+            }
+            // Hepburn m before b, p or m is ん: shimbun, tempura, sempai
+            if (c == 'm' && next != null && next in "bpm") {
+                out.append('ん'); i++; continue
             }
 
             if (c == 'n') {
@@ -99,18 +103,52 @@ object Romaji {
         return out.toString()
     }
 
-    /** The same kana in katakana: たべる → タベル. Anything else is left as it is. */
+    /**
+     * The same kana in katakana: たべる → タベル. A vowel that lengthens the one before it
+     * becomes ー, as loanwords are written: こおひい → コーヒー. Anything else is left as it is.
+     */
     fun toKatakana(hiragana: String): String = buildString {
-        hiragana.forEach { append(if (it in 'ぁ'..'ゖ') hiraganaToKatakana(it) else it) }
+        hiragana.forEachIndexed { index, c ->
+            val before = vowelOf(hiragana.getOrNull(index - 1))
+            val long = before != null && c in "あいうえお" &&
+                (vowelOf(c) == before || (c == 'う' && before == 'o'))
+            append(
+                when {
+                    long -> 'ー'
+                    c in 'ぁ'..'ゖ' -> hiraganaToKatakana(c)
+                    else -> c
+                }
+            )
+        }
+    }
+
+    private val vowelRows = mapOf(
+        'a' to "あかさたなはまやらわがざだばぱ",
+        'i' to "いきしちにひみりぎじぢびぴ",
+        'u' to "うくすつぬふむゆるぐずづぶぷ",
+        'e' to "えけせてねへめれげぜでべぺ",
+        'o' to "おこそとのほもよろをごぞどぼぽ"
+    )
+
+    /** The vowel a kana ends in; small ゃゅょ give theirs. */
+    private fun vowelOf(c: Char?): Char? = when (c) {
+        null -> null
+        'ゃ' -> 'a'
+        'ゅ' -> 'u'
+        'ょ' -> 'o'
+        else -> vowelRows.entries.firstOrNull { c in it.value }?.key
     }
 
     /** True when the text is typed in Latin letters, so it may be English or romaji. */
     fun isLatin(input: String): Boolean {
-        val text = input.trim()
+        val text = normalized(input)
         return text.isNotEmpty() && text.any { it in 'a'..'z' || it in 'A'..'Z' } &&
             text.all { it in 'a'..'z' || it in 'A'..'Z' || it == ' ' || it == '\'' || it == '-' }
     }
 }
+
+/** Typed text with the curly apostrophe some keyboards insert made plain: kan’i → kan'i. */
+private fun normalized(input: String): String = input.trim().replace('’', '\'').replace('‘', '\'')
 
 /** Finds [text] as whole words in English, ignoring case: "eat" in "to eat", not in "great". */
 fun englishWordPattern(text: String): Regex =

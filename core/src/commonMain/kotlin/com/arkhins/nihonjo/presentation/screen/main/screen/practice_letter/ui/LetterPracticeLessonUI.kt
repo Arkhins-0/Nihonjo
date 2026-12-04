@@ -26,6 +26,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -109,13 +111,15 @@ fun LetterPracticeLessonUI(
             snapshotFlow { pager.currentPage }.drop(1).collect { haptic(Haptic.Tick) }
         }
 
-        // The readings are said aloud as their step comes up, when practice plays words aloud.
+        // A kanji's readings are said aloud the first time their step comes up, when practice
+        // plays words aloud. A kana is already said by the practice itself as it's shown.
         val speech = koinInject<JapaneseSpeech>()
-        LaunchedEffect(pager.settledPage) {
-            if (pager.settledPage != 1) return@LaunchedEffect
-            when (data) {
-                is LetterPracticeItemData.KanjiReadingData -> speech.autoPlay(speakTextOfReadings(data.on, data.kun))
-                is LetterPracticeItemData.KanaReadingData -> speakKana(data.reading)
+        var readingsSaid by remember(data) { mutableStateOf(false) }
+        LaunchedEffect(pager.settledPage, data) {
+            if (pager.settledPage != 1 || readingsSaid) return@LaunchedEffect
+            if (data is LetterPracticeItemData.KanjiReadingData) {
+                readingsSaid = true
+                speech.autoPlay(speakTextOfReadings(data.on, data.kun))
             }
         }
 

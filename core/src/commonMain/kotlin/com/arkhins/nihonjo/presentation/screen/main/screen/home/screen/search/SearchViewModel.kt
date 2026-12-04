@@ -149,7 +149,13 @@ class SearchViewModel(
                         Logger.d("applying new state for $request")
                         state.value = it.await()
                     }
-                }.onFailure { Logger.d("search for $request was interrupted, reason[$it]") }
+                }.onFailure {
+                    Logger.d("search for $request was interrupted, reason[$it]")
+                    // A search that broke (not one replaced by a newer one) stops the spinner.
+                    if (it !is kotlinx.coroutines.CancellationException) {
+                        state.value = state.value.copy(isLoading = false)
+                    }
+                }
             }
     }
 
@@ -206,7 +212,7 @@ class SearchViewModel(
     }
 
     private companion object {
-        const val TypingPauseMillis = 250L
+        const val TypingPauseMillis = 400L
     }
 
 }

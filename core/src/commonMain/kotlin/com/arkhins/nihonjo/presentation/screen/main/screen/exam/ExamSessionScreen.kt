@@ -48,6 +48,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.exam.ExamConfig
 import com.arkhins.nihonjo.core.exam.ExamQuestion
@@ -902,7 +903,7 @@ private fun ResultsUI(
         }
         state.exam.questions.forEachIndexed { index, question ->
             val response = state.answers[question.id]
-            if (!onlyWrong || !question.isCorrect(response)) AnswerReview(index, question, response)
+            if (!onlyWrong || !question.isCorrect(response)) AnswerReview(index, question, response, state.exam.config.level)
         }
 
         Spacer(Modifier.size(12.dp))
@@ -914,7 +915,7 @@ private fun ResultsUI(
 }
 
 @Composable
-private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>?) {
+private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>?, level: JlptLevel) {
     val right = question.isCorrect(response)
     val success = MaterialTheme.extraColorScheme.success
     val error = MaterialTheme.colorScheme.error
@@ -957,7 +958,7 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
         }
 
         // What was heard, shown only now, and a way to hear the word or sentence again.
-        val spoken = remember(question) { question.spoken() }
+        val spoken = remember(question) { question.spoken(level) }
         val audio = question.audio
         if (audio != null) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
