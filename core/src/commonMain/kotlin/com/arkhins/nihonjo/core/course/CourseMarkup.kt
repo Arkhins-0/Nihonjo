@@ -12,7 +12,8 @@ private fun isDigit(c: Char): Boolean = c in '0'..'9' || c in '０'..'９'
  * Parse course text markup, where a reading in brackets follows the kanji
  * run it belongs to: `私[わたし]は学生[がくせい]です。` A number written in digits
  * right before the run goes with it, so the reading covers number and counter
- * together: `14日[じゅうよっか]`, `1,000円[せんえん]`.
+ * together: `14日[じゅうよっか]`, `1,000円[せんえん]`. A number said by itself
+ * takes a reading too: `5[ご]`.
  */
 fun parseFuriganaMarkup(text: String): FuriganaString {
     val compounds = mutableListOf<FuriganaStringCompound>()
@@ -25,12 +26,11 @@ fun parseFuriganaMarkup(text: String): FuriganaString {
             // Take the kanji run just written as the annotated base.
             var start = plain.length
             while (start > 0 && isKanji(plain[start - 1])) start--
-            if (start < plain.length) {
-                while (start > 0 && (isDigit(plain[start - 1]) ||
-                            // A separator only between digits: 1,000円 and 1.5倍, not "1．趣旨".
-                            (plain[start - 1] in ",.，．" && start > 1 && isDigit(plain[start - 2]) && isDigit(plain[start])))
-                ) start--
-            }
+            while (start > 0 && (isDigit(plain[start - 1]) ||
+                        // A separator only between digits: 1,000円 and 1.5倍, not "1．趣旨".
+                        (plain[start - 1] in ",.，．" && start > 1 && isDigit(plain[start - 2]) &&
+                                start < plain.length && isDigit(plain[start])))
+            ) start--
             if (end > i && start < plain.length) {
                 val base = plain.substring(start)
                 plain.setLength(start)

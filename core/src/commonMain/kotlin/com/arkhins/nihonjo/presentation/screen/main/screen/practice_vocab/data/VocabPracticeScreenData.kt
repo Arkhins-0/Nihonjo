@@ -69,6 +69,8 @@ sealed interface VocabReviewState {
         val isLesson: Boolean
         /** Parts of [reading] holding a kanji not met yet: their furigana shows on the question too. */
         val readingHelp: Set<Int>
+        /** Each kanji of the word and its main meaning, shown under its tile in a lesson. */
+        val kanjiMeanings: Map<String, String>
     }
 
     interface Reading : VocabReviewState {

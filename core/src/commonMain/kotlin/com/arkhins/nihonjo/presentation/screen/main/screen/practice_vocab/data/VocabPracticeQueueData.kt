@@ -106,7 +106,8 @@ sealed interface VocabPracticeItemData {
         val exampleSentence: VocabExampleSentence?,
         val showMeaningInFront: Boolean,
         val vocabReference: InfoScreenData.Vocab,
-        val readingHelp: Set<Int> = emptySet()
+        val readingHelp: Set<Int> = emptySet(),
+        val kanjiMeanings: Map<String, String> = emptyMap()
     ) : VocabPracticeItemData {
 
         override fun toReviewState(
@@ -118,7 +119,8 @@ sealed interface VocabPracticeItemData {
             exampleSentence,
             showMeaningInFront,
             vocabReference,
-            readingHelp
+            readingHelp,
+            kanjiMeanings
         )
 
     }
@@ -201,6 +203,7 @@ sealed interface MutableVocabReviewState {
         override val showMeaningInFront: Boolean,
         override val vocabReference: InfoScreenData.Vocab,
         override val readingHelp: Set<Int> = emptySet(),
+        override val kanjiMeanings: Map<String, String> = emptyMap(),
     ) : MutableVocabReviewState, VocabReviewState.Flashcard {
 
         override val showAnswer: MutableState<Boolean> = mutableStateOf(false)

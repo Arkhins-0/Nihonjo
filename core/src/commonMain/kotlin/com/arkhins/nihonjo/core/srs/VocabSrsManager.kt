@@ -58,6 +58,7 @@ class DefaultVocabSrsManager(
     override suspend fun getDeckDescriptors(): List<VocabSrsDeckDescriptor> {
         return practiceRepository.getDecks().map {
             val items = practiceRepository.getCardIdList(it.id)
+            val known = appPreferences.knownItems.get().wordCards
             val historyStats = reviewHistoryRepository
                 .getReviewHistoryStatsForKeys(keys = items.map { it.toString() })
 
@@ -71,7 +72,7 @@ class DefaultVocabSrsManager(
                     SrsCardData(
                         key = key,
                         card = card,
-                        status = getSrsStatus(card),
+                        status = getSrsStatus(card, wordId in known),
                         lapses = card?.fsrsCard?.lapses ?: 0,
                         repeats = card?.fsrsCard?.repeats ?: 0,
                         firstReview = practiceTypeStat?.firstReview,

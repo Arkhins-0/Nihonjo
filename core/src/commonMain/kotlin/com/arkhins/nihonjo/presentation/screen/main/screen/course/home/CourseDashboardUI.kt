@@ -13,6 +13,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.arkhins.nihonjo.presentation.common.editorial.SwipeUpHint
+import com.arkhins.nihonjo.presentation.common.editorial.PartCard
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.levelTint
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -20,10 +25,20 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import com.arkhins.nihonjo.core.course.CourseManager
+import com.arkhins.nihonjo.core.srs.StudyMemory
+import com.arkhins.nihonjo.core.srs.TroubleSpots
+import com.arkhins.nihonjo.core.course.DayDialogue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -32,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.datetime.Clock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
+import org.koin.compose.koinInject
 import com.arkhins.nihonjo.core.course.CourseDashboard
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.KanaPerDay
@@ -39,6 +55,11 @@ import com.arkhins.nihonjo.core.course.LevelProgress
 import com.arkhins.nihonjo.core.course.ExtraBatch
 import com.arkhins.nihonjo.core.course.TodayCards
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
+import com.arkhins.nihonjo.core.course.HeavyDayMinutes
+import com.arkhins.nihonjo.core.course.dailyMinutes
+import com.arkhins.nihonjo.core.course.readingWaitsFor
+import com.arkhins.nihonjo.core.speech.JapaneseSpeech
+import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
@@ -65,8 +86,19 @@ private data class StudyPart(
     val locked: Boolean = false,
     /** Reviews only: having none left doesn't mean anything was studied today. */
     val reviewOnly: Boolean = false,
+    /** Its colour: kanji red, words blue, grammar amber… */
+    val tint: StudyTint = tintOf(glyph),
     val start: () -> Unit
 )
+
+private fun tintOf(glyph: String): StudyTint = when (glyph) {
+    "あ", "か" -> StudyTint.Skill
+    "書", "字", "自" -> StudyTint.Kanji
+    "語", "単" -> StudyTint.Words
+    "文" -> StudyTint.Grammar
+    "読" -> StudyTint.Sentences
+    else -> StudyTint.Neutral
+}
 
 /**
  * The Study tab: where the course stands, one button that opens the next
@@ -85,9 +117,27 @@ fun CourseDashboardUI(
     onOpenReading: (passageId: String) -> Unit,
     onOpenGrammarList: (JlptLevel) -> Unit,
     onOpenReadingList: (JlptLevel) -> Unit,
-    onOpenExam: () -> Unit = {}
+    onOpenExam: () -> Unit = {},
+    onOpenListening: () -> Unit = {},
+    onOpenDialogue: (DayDialogue) -> Unit = {}
 ) {
     var confirmStop by remember { mutableStateOf(false) }
+    var showSentences by remember { mutableStateOf(false) }
+    // Trouble spots come from the review history: read again whenever the day's cards change.
+    val studyMemory = koinInject<StudyMemory>()
+    var troubleSpots by remember { mutableStateOf<TroubleSpots?>(null) }
+    LaunchedEffect(dashboard) { troubleSpots = studyMemory.troubleSpots() }
+    val courseManager = koinInject<CourseManager>()
+    val scope = rememberCoroutineScope()
+    if (showSentences && dashboard.unitSentences.isNotEmpty()) {
+        UnitSentencesDialog(
+            sentences = dashboard.unitSentences,
+            onClose = { showSentences = false },
+            onDone = { showSentences = false; scope.launch { courseManager.markSentencesDone() } }
+        )
+    }
+    // Listening is spoken by the phone's own Japanese voices, so it is offered only where they are.
+    val speechAvailability by koinInject<JapaneseSpeech>().availability.collectAsState()
 
     if (confirmStop) {
         PullUpAlert(
@@ -164,7 +214,9 @@ fun CourseDashboardUI(
         *kanjiParts.toTypedArray(),
         StudyPart(
             glyph = "語", title = "Words",
-            detail = cardsDetail(dashboard.vocab),
+            // The words the kanji open are named, so the unit reads as one thing.
+            detail = cardsDetail(dashboard.vocab) + dashboard.unlockedWords.takeIf { it.isNotEmpty() && dashboard.vocab.new.isNotEmpty() }
+                ?.let { words -> " · " + words.take(4).joinToString("、") + if (words.size > 4) "…" else "" }.orEmpty(),
             hasWork = dashboard.vocab.all.isNotEmpty(),
             start = { onStudyVocab(dashboard.vocab) }
         ),
@@ -179,20 +231,7 @@ fun CourseDashboardUI(
             hasWork = dashboard.grammarNewLeft + dashboard.grammarDue > 0,
             start = onStudyGrammar
         ),
-        StudyPart(
-            glyph = "読", title = "Reading",
-            detail = when {
-                dashboard.readingDoneToday -> "Done for today"
-                dashboard.readingOpensAtPercent != null ->
-                    "Opens when ${level.label} is ${dashboard.readingOpensAtPercent}% learned"
-                reading == null -> "All passages read"
-                else -> "${reading.first.label} · ${stripFuriganaMarkup(reading.second.title)}"
-            },
-            hasWork = !dashboard.readingDoneToday && reading != null,
-            locked = !dashboard.readingDoneToday && dashboard.readingOpensAtPercent != null,
-            start = { reading?.let { onOpenReading(it.second.id) } }
-        ),
-        // Decks you made yourself (Library > My decks) join the day after the course.
+        // Decks you made yourself (Library > My decks) come after the course's study.
         dashboard.ownKanji?.let { cards ->
             StudyPart(
                 glyph = "自", title = "Your kanji decks",
@@ -208,6 +247,38 @@ fun CourseDashboardUI(
                 hasWork = cards.all.isNotEmpty(),
                 start = { onStudyVocab(cards) }
             )
+        },
+        // Then the day's reading and listening: input last, once the new words are met.
+        // A few sentences made only of kanji already met: the unit's words in use.
+        StudyPart(
+            glyph = "句", title = "Sentences",
+            detail = if (dashboard.sentencesDoneToday) "Done for today"
+            else "${countOf(dashboard.unitSentences.size, "sentence")} with your kanji",
+            hasWork = dashboard.unitSentences.isNotEmpty(),
+            tint = StudyTint.Sentences,
+            start = { showSentences = true }
+        ).takeIf { dashboard.unitSentences.isNotEmpty() || dashboard.sentencesDoneToday },
+        StudyPart(
+            glyph = "読", title = "Reading",
+            detail = when {
+                dashboard.readingDoneToday -> "Done for today"
+                dashboard.readingKanjiToGo != null -> readingWaitsFor(dashboard.readingKanjiToGo)
+                reading == null -> "All passages read"
+                else -> "${reading.first.label} · ${stripFuriganaMarkup(reading.second.title)}"
+            },
+            hasWork = !dashboard.readingDoneToday && reading != null,
+            locked = !dashboard.readingDoneToday && dashboard.readingKanjiToGo != null,
+            start = { reading?.let { onOpenReading(it.second.id) } }
+        ),
+        // The day's conversation, when the phone has a voice to say it.
+        dashboard.dialogue?.takeIf { speechAvailability == SpeechAvailability.Ready }?.let { dialogue ->
+            StudyPart(
+                glyph = "話", title = "Dialogue",
+                detail = if (dialogue.doneToday) "Done for today" else dialogue.about,
+                hasWork = !dialogue.doneToday,
+                tint = StudyTint.Dialogue,
+                start = { scope.launch { courseManager.markDialogueDone(); onOpenDialogue(dialogue) } }
+            )
         }
     )
     val next = parts.firstOrNull { it.hasWork }
@@ -217,9 +288,57 @@ fun CourseDashboardUI(
 
     val today = remember { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
 
+    // The moments of the day: words opened once the kanji are learned, and the day done.
+    // Kept across trips to a lesson and back, so they show on coming back to Study.
+    // The day each moment was set for: one left from an earlier day doesn't show.
+    var kanjiPendingDay by rememberSaveable { mutableStateOf<String?>(null) }
+    var dayPendingDay by rememberSaveable { mutableStateOf<String?>(null) }
+    val todayKey = today.toString()
+    val moments = remember { mutableStateListOf<UnitMoment>() }
+    val kanjiLeft = dashboard.unitKanji.isNotEmpty()
+    LaunchedEffect(kanjiLeft) {
+        if (kanjiLeft) kanjiPendingDay = todayKey
+        else if (kanjiPendingDay != null) {
+            val pendingToday = kanjiPendingDay == todayKey
+            kanjiPendingDay = null
+            if (!pendingToday) return@LaunchedEffect
+            if (dashboard.unlockedWords.isNotEmpty()) moments.add(UnitMoment.Unlocked(dashboard.unlockedWords))
+        }
+    }
+    val dayDone = next == null && anyDone
+    LaunchedEffect(dayDone) {
+        if (!dayDone) dayPendingDay = todayKey
+        else if (dayPendingDay != null) {
+            val pendingToday = dayPendingDay == todayKey
+            dayPendingDay = null
+            if (!pendingToday) return@LaunchedEffect
+            moments.add(
+                UnitMoment.DayDone(
+                    streak = dashboard.streak.coerceAtLeast(1),
+                    wordsOpened = dashboard.unlockedWords.size,
+                    paceLine = plan.finishDate?.takeIf { !plan.ownPace && !plan.allStarted }
+                        ?.let { "At this pace ${dashboard.target.label} is learned by ${it.courseFormat()}." }
+                        ?: plan.takeIf { it.ownPace }?.let { "At this pace about ${countOf(it.daysLeft, "day")} to go." },
+                    canStudyMore = dashboard.nextExtraBatch != null
+                )
+            )
+        }
+    }
+    moments.firstOrNull()?.let { moment ->
+        UnitMomentDialog(moment, onDismiss = { moments.removeAt(0) }, onStudyMore = onStudyMore)
+    }
+
+    // Today's section names the unit's kanji while they are still to learn.
+    val todayTitle = dashboard.unitKanji.takeIf { it.isNotEmpty() }
+        ?.let { "Today · " + it.take(5).joinToString(" ") + if (it.size > 5) "…" else "" } ?: "Today"
+
     // The page in blocks, so a phone stacks them and a desktop window sets them in two columns.
     val header: @Composable () -> Unit = {
-        EditorialHeader(title = "Study", glyph = "学", eyebrow = today.courseFormat())
+        EditorialHeader(
+            title = "Study", glyph = "学", eyebrow = today.courseFormat(),
+            // A streak worth showing: two days or more in a row.
+            badge = dashboard.streak.takeIf { it >= 2 }?.let { "連 $it days" }
+        )
     }
 
     // Level and countdown, set like a magazine standfirst.
@@ -293,10 +412,11 @@ fun CourseDashboardUI(
     }
 
     val partRow: @Composable (StudyPart) -> Unit = { part ->
-        EditorialRow(
+        PartCard(
             glyph = part.glyph,
             title = part.title,
             detail = part.detail,
+            tint = part.tint,
             state = when {
                 part.locked -> TileState.Locked
                 part.hasWork -> TileState.Open
@@ -318,6 +438,10 @@ fun CourseDashboardUI(
             } else if (plan.examReached) {
                 "Exam day has come, so no new material is added. Reviews carry on. " +
                         "To keep learning, choose your next exam date with Change level or date below."
+            } else if (dashboard.catchUp != null) {
+                "Catch-up day: ${countOf(dashboard.catchUp.reviews, "review")} are waiting, so nothing new is added today. " +
+                        "New cards come back once fewer than ${dashboard.catchUp.resumesBelow} are left: " +
+                        "a pile of reviews only grows when new cards are added on top."
             } else if (plan.behindSchedule) {
                 "The planned finish date has passed, so new material now runs up to the exam. " +
                         "A later exam date or a lower level makes the days lighter."
@@ -327,17 +451,23 @@ fun CourseDashboardUI(
                 "You studied ${countOf(dashboard.extraBatchesToday, "extra day")} today. The pace is worked out " +
                         "again tomorrow from what is left, so the days after get lighter."
             } else {
+                // Each new card brings reviews: say what the pace costs a day once they build up.
+                val minutes = dailyMinutes(plan.kanjiPerDay * (if (writes) 2 else 1) + plan.vocabPerDay + plan.grammarPerDay)
                 "New material comes from ${level.label} only. About ${plan.kanjiPerDay} kanji, " +
                         "${countOf(plan.vocabPerDay, "word")} and ${countOf(plan.grammarPerDay, "grammar point")} " +
-                        "a day finish it in ${countOf(plan.levelDaysLeft, "day")}. Reviews cover every level you have started."
+                        "a day finish it in ${countOf(plan.levelDaysLeft, "day")}. Reviews cover every level you have started. " +
+                        "Once they build up, that is about $minutes minutes a day." +
+                        if (minutes > HeavyDayMinutes) " That is a lot to keep up every day: a later exam date or a slower pace makes the days lighter." else ""
             }
         )
     }
 
     val levelRow: @Composable (LevelProgress) -> Unit = { progress ->
         val node = progress.toNode(level)
-        EditorialRow(
+        PartCard(
             glyph = progress.level.label,
+            tint = levelTint(progress.level.label),
+            progress = if (node.state == LevelNodeState.Locked) null else node.fraction,
             title = when (node.state) {
                 LevelNodeState.Done -> "${progress.level.label} finished"
                 LevelNodeState.Current -> "${progress.level.label} in progress"
@@ -360,13 +490,49 @@ fun CourseDashboardUI(
     }
 
     val examBlock: @Composable () -> Unit = {
+        // What keeps being answered "Again": practised on its own, the most missed first.
+        val spots = troubleSpots
+        if (spots != null && spots.count > 0) {
+            EditorialSection("Trouble spots", "弱")
+            val letters = spots.letters.values.flatten().distinctBy { it.key.itemKey }
+            if (letters.isNotEmpty()) PartCard(
+                glyph = letters.first().key.itemKey,
+                tint = StudyTint.Kanji,
+                title = "Kanji you keep missing",
+                detail = countOf(letters.size, "kanji", "kanji") + " · " +
+                        letters.take(6).joinToString(" ") { it.key.itemKey },
+                onClick = { onStudyKanji(TodayCards(new = emptyList(), due = letters.map { it.key.itemKey to it.deckId })) }
+            )
+            if (spots.words.isNotEmpty()) PartCard(
+                glyph = "語",
+                tint = StudyTint.Words,
+                title = "Words you keep missing",
+                detail = countOf(spots.words.size, "word") + " · " +
+                        spots.words.take(4).mapNotNull { it.word?.data?.let { d -> d.kanjiReading ?: d.kanaReading } }.joinToString("、"),
+                onClick = { onStudyVocab(TodayCards(new = emptyList(), due = spots.words.mapNotNull { s -> s.word?.let { it.cardId to it.deckId } })) }
+            )
+        }
         EditorialSection("Test yourself", "試験")
-        EditorialRow(
+        PartCard(
             glyph = "試",
+            tint = StudyTint.Kanji,
             title = "Take a test",
             detail = "A JLPT-style mock exam or your own test, with a score and pass or fail",
             onClick = onOpenExam
         )
+        if (speechAvailability != SpeechAvailability.Unavailable) {
+            PartCard(
+                glyph = "聴",
+                tint = StudyTint.Dialogue,
+                title = "Listening",
+                detail = if (speechAvailability == SpeechAvailability.NeedsInstall) {
+                    "Needs the Japanese voice: open to install it"
+                } else {
+                    "Hear words, sentences, numbers and passages, then answer"
+                },
+                onClick = onOpenListening
+            )
+        }
     }
 
     val footer: @Composable () -> Unit = {
@@ -399,7 +565,7 @@ fun CourseDashboardUI(
                         footer()
                     }
                     Column(Modifier.weight(1f)) {
-                        EditorialSection("Today", "今日")
+                        EditorialSection(todayTitle, "今日")
                         parts.forEach { part -> partRow(part) }
                         EditorialSection("Levels", "級")
                         dashboard.levels.forEach { progress -> levelRow(progress) }
@@ -408,15 +574,17 @@ fun CourseDashboardUI(
                 }
             }
         } else {
+            val listState = rememberLazyListState()
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
                 LazyColumn(
+                    state = listState,
                     modifier = Modifier.fillMaxHeight().widthIn(max = CourseContentMaxWidth),
                     contentPadding = PaddingValues(bottom = 32.dp)
                 ) {
                     item { header() }
                     item { standfirst() }
                     item { startBlock() }
-                    item { EditorialSection("Today", "今日") }
+                    item { EditorialSection(todayTitle, "今日") }
                     parts.forEach { part -> item(key = part.title) { partRow(part) } }
                     item { paceNote() }
                     item { EditorialSection("Levels", "級") }
@@ -426,6 +594,7 @@ fun CourseDashboardUI(
                     item { examBlock() }
                     item { footer() }
                 }
+                SwipeUpHint(listState, Modifier.align(Alignment.BottomCenter))
             }
         }
     }

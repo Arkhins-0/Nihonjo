@@ -13,6 +13,8 @@ import com.arkhins.nihonjo.core.file.JvmPlatformFileHandler
 import com.arkhins.nihonjo.core.file.PlatformFileHandler
 import com.arkhins.nihonjo.core.getUserPreferencesFile
 import com.arkhins.nihonjo.core.logger.LoggerConfiguration
+import com.arkhins.nihonjo.core.speech.NoSpeechEngine
+import com.arkhins.nihonjo.core.speech.SpeechEngine
 import com.arkhins.nihonjo.core.sync.JvmSyncBackupFileProvider
 import com.arkhins.nihonjo.core.sync.SyncBackupFileProvider
 import com.arkhins.nihonjo.core.tts.JavaKanaTtsManager
@@ -44,6 +46,9 @@ actual val platformComponentsModule: Module = module {
     single<AppDataDatabaseProvider> {
         JvmAppDataDatabaseProvider()
     }
+
+    // Desktop has no Japanese voice in this release: play buttons stay hidden, and so does Listening.
+    single<SpeechEngine> { NoSpeechEngine }
 
     single<SyncBackupFileProvider> {
         JvmSyncBackupFileProvider()

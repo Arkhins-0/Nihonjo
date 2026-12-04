@@ -8,6 +8,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -19,8 +20,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.arkhins.nihonjo.core.analytics.AnalyticsManager
 import com.arkhins.nihonjo.core.logger.Logger
-import com.arkhins.nihonjo.presentation.common.PaginatableJapaneseWordList
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.SearchScreenContract.DictionaryHome
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.SearchScreenContract.ScreenState
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.SearchScreenContract.WordResults
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.data.RadicalSearchState
 
 class SearchViewModel(
@@ -30,10 +32,17 @@ class SearchViewModel(
     private val loadRadicalsUseCase: SearchScreenContract.LoadRadicalsUseCase,
     private val searchByRadicalsUseCase: SearchScreenContract.SearchByRadicalsUseCase,
     private val updateEnabledRadicalsUseCase: SearchScreenContract.UpdateEnabledRadicalsUseCase,
+    private val dictionaryHomeUseCase: SearchScreenContract.DictionaryHomeUseCase,
     private val analyticsManager: AnalyticsManager
 ) : SearchScreenContract.ViewModel {
 
-    private val searchQueriesChannel = Channel<String>(Channel.BUFFERED)
+    /** A typed search, or a JLPT level's list. */
+    private sealed interface SearchRequest {
+        data class Text(val input: String) : SearchRequest
+        data class Level(val deck: String) : SearchRequest
+    }
+
+    private val searchQueriesChannel = Channel<SearchRequest>(Channel.BUFFERED)
     private val loadMoreWordsChannel = Channel<Int>(Channel.RENDEZVOUS, BufferOverflow.DROP_LATEST)
 
     private val radicalsDataInitialLoadChannel = Channel<Unit>(Channel.BUFFERED)
@@ -44,7 +53,7 @@ class SearchViewModel(
         ScreenState(
             isLoading = false,
             characters = emptyList(),
-            words = mutableStateOf(PaginatableJapaneseWordList(0, emptyList())),
+            words = mutableStateOf(WordResults.Empty),
             query = ""
         )
     )
@@ -57,23 +66,44 @@ class SearchViewModel(
         )
     )
 
+    override val home = mutableStateOf(DictionaryHome())
 
     init {
         handleSearchQueries()
         handleRadicalsLoading(radicalsLoadedCompletable)
         handleRadicalSearchQueries(radicalsLoadedCompletable)
         handleLoadMoreWordsRequests()
+        loadHome()
     }
 
     override fun search(input: String) {
         Logger.d("sending input $input")
-        searchQueriesChannel.trySend(input)
+        searchQueriesChannel.trySend(SearchRequest.Text(input))
+    }
+
+    override fun showLevel(deck: String) {
+        searchQueriesChannel.trySend(SearchRequest.Level(deck))
     }
 
     override fun loadMoreWords() {
         Logger.d(">>")
         val currentState = state.value.words.value
         loadMoreWordsChannel.trySend(currentState.items.size)
+    }
+
+    override fun rememberSearch(query: String) {
+        if (query.isBlank()) return
+        viewModelScope.launch {
+            val recent = withContext(Dispatchers.IO) { dictionaryHomeUseCase.rememberSearch(query) }
+            home.value = home.value.copy(recentSearches = recent)
+        }
+    }
+
+    override fun clearRecentSearches() {
+        home.value = home.value.copy(recentSearches = emptyList())
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { dictionaryHomeUseCase.clearRecentSearches() }
+        }
     }
 
     override fun loadRadicalsData() {
@@ -84,6 +114,12 @@ class SearchViewModel(
         radicalsSearchQueriesChannel.trySend(radicals)
     }
 
+    private fun loadHome() = viewModelScope.launch {
+        runCatching { withContext(Dispatchers.IO) { dictionaryHomeUseCase.load() } }
+            .onSuccess { home.value = it }
+            .onFailure { Logger.e(it.message ?: it.stackTraceToString()) }
+    }
+
     private fun handleSearchQueries() = viewModelScope.launch {
         searchQueriesChannel.consumeAsFlow()
             .distinctUntilChanged()
@@ -91,24 +127,35 @@ class SearchViewModel(
                 Logger.d("loading for $it")
                 state.value = state.value.copy(isLoading = true)
             }
-            .collectLatest { input ->
+            .collectLatest { request ->
                 kotlin.runCatching {
+                    // Wait for typing to pause, so each letter doesn't start a search of its own.
+                    if (request is SearchRequest.Text && request.input.isNotBlank()) delay(TypingPauseMillis)
                     /***
                      * Async is not interrupted here, it executes completelly but result is ignored,
                      * runInterruptible doesn't work as well, TODO interrupt
                      * More details: https://github.com/Kotlin/kotlinx.coroutines/issues/3109
                      */
-                    Logger.d("start searching for $input")
+                    Logger.d("start searching for $request")
                     async(coroutineContext + Dispatchers.IO) {
-                        Logger.d("processing input $input in background")
-                        val result = processInputUseCase.process(input)
-                        Logger.d("finished searching for $input")
+                        Logger.d("processing $request in background")
+                        val result = when (request) {
+                            is SearchRequest.Text -> processInputUseCase.process(request.input)
+                            is SearchRequest.Level -> processInputUseCase.processLevel(request.deck)
+                        }
+                        Logger.d("finished searching for $request")
                         result
                     }.also {
-                        Logger.d("applying new state for $input")
+                        Logger.d("applying new state for $request")
                         state.value = it.await()
                     }
-                }.onFailure { Logger.d("search for $input was interrupted, reason[$it]") }
+                }.onFailure {
+                    Logger.d("search for $request was interrupted, reason[$it]")
+                    // A search that broke (not one replaced by a newer one) stops the spinner.
+                    if (it !is kotlinx.coroutines.CancellationException) {
+                        state.value = state.value.copy(isLoading = false)
+                    }
+                }
             }
     }
 
@@ -158,7 +205,14 @@ class SearchViewModel(
 
     private fun handleLoadMoreWordsRequests() = viewModelScope.launch {
         loadMoreWordsChannel.consumeAsFlow()
-            .collect { loadMoreWordsUseCase.loadMore(state.value) }
+            .collect {
+                runCatching { loadMoreWordsUseCase.loadMore(state.value) }
+                    .onFailure { Logger.e(it.message ?: it.stackTraceToString()) }
+            }
+    }
+
+    private companion object {
+        const val TypingPauseMillis = 400L
     }
 
 }

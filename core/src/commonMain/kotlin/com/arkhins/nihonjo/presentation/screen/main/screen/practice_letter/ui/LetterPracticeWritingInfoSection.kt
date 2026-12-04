@@ -57,6 +57,10 @@ import com.arkhins.nihonjo.core.app_data.data.formattedFurigana
 import com.arkhins.nihonjo.core.app_data.data.withEncodedText
 import com.arkhins.nihonjo.core.getUnicodeHex
 import com.arkhins.nihonjo.core.japanese.KanaReading
+import com.arkhins.nihonjo.core.speech.speakTextOfReadings
+import com.arkhins.nihonjo.presentation.common.PlayButton
+import com.arkhins.nihonjo.presentation.common.PlayPill
+import com.arkhins.nihonjo.presentation.common.speakText
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import com.arkhins.nihonjo.presentation.common.ui.FuriganaText
 import com.arkhins.nihonjo.presentation.common.ui.kanji.Kanji
@@ -309,6 +313,11 @@ private fun ColumnScope.KanjiDetails(
         modifier = Modifier.fillMaxWidth()
     )
 
+    PlayPill(
+        text = remember(details) { speakTextOfReadings(details.on, details.kun) },
+        label = "Hear the readings"
+    )
+
     if (details.variants != null) {
 
         KanjiVariantsRow(details.variants)
@@ -377,7 +386,7 @@ private fun KanjiMeanings(
 
     if (meanings.isNotEmpty()) {
         Text(
-            text = meanings.joinToString(", "),
+            text = meanings.withoutDictionaryNotes().joinToString(", "),
             fontSize = 30.sp,
             lineHeight = 36.sp,
             fontWeight = FontWeight.Bold,
@@ -464,6 +473,15 @@ private fun ExpressionsSection(
                     )
                 }
 
+            }
+
+            // The first example can be heard without opening the list.
+            examples.firstOrNull()?.takeIf { it.romaji == null }?.let { first ->
+                PlayButton(
+                    text = remember(first) { first.word.speakText() },
+                    tint = MaterialTheme.colorScheme.outline,
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
             }
 
             IconButton(

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
@@ -25,6 +26,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import com.arkhins.nihonjo.core.app_data.data.FuriganaString
+import com.arkhins.nihonjo.core.app_data.data.FuriganaStringCompound
 import com.arkhins.nihonjo.presentation.common.copyCentered
 import kotlin.math.max
 
@@ -142,7 +144,8 @@ private fun getInlineContent(
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
 
-    return furiganaString.compounds.asSequence()
+    val compounds = furiganaString.compounds
+    return compounds.asSequence()
         .mapIndexed { index, furiganaAnnotatedCharacter ->
             val annotation = furiganaAnnotatedCharacter.annotation
                 ?: return@mapIndexed index to null
@@ -155,8 +158,26 @@ private fun getInlineContent(
                 .let { textMeasurer.measure(it, annotationTextStyle, maxLines = 1) }
                 .size
 
-            // Making item a bit larger, exact size get clipped sometimes, especially on desktop
-            val itemWidthPx = max(textMeasures.width, furiganaMeasures.width) * 1.1f
+            // A reading wider than its kanji (しゅくだい over 宿題) may hang over the plain kana or
+            // punctuation beside it, as in printed Japanese; it used to push them away and leave a
+            // gap ("宿題 は"). It hangs as far as a character each side over two or more plain
+            // characters, three quarters of one over a single one (whose other side may have a reading of its
+            // own), and not at all over another reading. At the start or end of the text it takes
+            // the room of its other side, so a choice that starts with 先生 isn't pushed apart either.
+            val characterWidth = textMeasures.width.toFloat() / furiganaAnnotatedCharacter.text.length.coerceAtLeast(1)
+            fun room(neighbour: FuriganaStringCompound?): Float? = when {
+                neighbour == null -> null
+                neighbour.annotation != null -> 0f
+                neighbour.text.length >= 2 -> characterWidth
+                else -> characterWidth * 0.75f
+            }
+            val before = room(compounds.getOrNull(index - 1))
+            val after = room(compounds.getOrNull(index + 1))
+            // At most three quarters of a character past each side, so that at the start of a
+            // wrapped line it stays within the usual padding of a card.
+            val overhang = 2 * minOf(before ?: after ?: 0f, after ?: before ?: 0f, characterWidth * 0.75f)
+            // A little larger than measured: an exact size gets clipped sometimes, especially on desktop.
+            val itemWidthPx = max(textMeasures.width * 1.1f, furiganaMeasures.width * 1.05f - overhang)
             val itemHeightPx = textMeasures.height + furiganaMeasures.height * 1.1f
 
             index to InlineTextContent(
@@ -187,11 +208,14 @@ private fun DefaultInlineFurigana(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Bottom
     ) {
+        // The reading may be wider than the space kept for it (see getInlineContent): it is drawn
+        // centred, hanging over the text beside it.
         Text(
             text = annotation,
             style = annotationTextStyle,
             maxLines = 1,
-            modifier = Modifier.fillMaxWidth(),
+            softWrap = false,
+            modifier = Modifier.wrapContentWidth(unbounded = true),
             textAlign = TextAlign.Center
         )
         Text(
@@ -220,7 +244,8 @@ private fun ClickableInlineFurigana(
             text = annotation,
             style = annotationTextStyle,
             maxLines = 1,
-            modifier = Modifier.weight(1f).wrapContentSize(Alignment.BottomCenter)
+            softWrap = false,
+            modifier = Modifier.weight(1f).wrapContentSize(Alignment.BottomCenter, unbounded = true)
         )
         Text(
             text = text,

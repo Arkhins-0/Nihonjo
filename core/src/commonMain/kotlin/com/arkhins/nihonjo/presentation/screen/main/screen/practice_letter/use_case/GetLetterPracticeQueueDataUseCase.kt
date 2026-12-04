@@ -67,13 +67,10 @@ class DefaultGetLetterPracticeQueueDataUseCase(
                 configuration.unfilteredResultCardsList.value
                     .take(configuration.selectorState.selectedCountIntState.value)
                     .map { (character, deckId) ->
+                        val isNew = srsCardRepository
+                            .get(LetterPracticeType.Writing.toSrsKey(character)) == null
                         val shouldStudy: Boolean = when (configuration.hintMode.value) {
-                            WritingPracticeHintMode.OnlyNew -> {
-                                val isNew = srsCardRepository
-                                    .get(LetterPracticeType.Writing.toSrsKey(character)) == null
-                                isNew
-                            }
-
+                            WritingPracticeHintMode.OnlyNew -> isNew
                             WritingPracticeHintMode.All -> true
                             WritingPracticeHintMode.None -> false
                         }
@@ -84,7 +81,8 @@ class DefaultGetLetterPracticeQueueDataUseCase(
                             layoutConfiguration = layout,
                             inputMode = configuration.inputMode.value,
                             evaluator = evaluator,
-                            shouldStudy = shouldStudy
+                            shouldStudy = shouldStudy,
+                            isNew = isNew
                         )
                     }
             }

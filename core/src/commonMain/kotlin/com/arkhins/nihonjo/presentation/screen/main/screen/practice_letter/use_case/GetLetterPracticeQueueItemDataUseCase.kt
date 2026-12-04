@@ -89,8 +89,12 @@ class DefaultGetLetterPracticeQueueItemDataUseCase(
         wordsProvider: suspend (offset: Int) -> List<JapaneseWord>,
         mapper: (JapaneseWord) -> LetterPracticeExampleWord
     ): Paginateable<LetterPracticeExampleWord> {
-        val primaryExamples = appDataRepository
-            .getWordExamples(descriptor.character)
+        // The easiest JLPT level's words first (N5, then N4 … then words outside the lists), so a
+        // new kanji is met in the words the learner needs now; the chosen order is kept within a level.
+        val chosen = appDataRepository.getWordExamples(descriptor.character)
+        val levels = appDataRepository.getJlptLevels(chosen.map { it.id })
+        val primaryExamples = chosen
+            .sortedBy { word -> levels[word.id]?.lastOrNull()?.digitToIntOrNull()?.let { 5 - it } ?: 5 }
             .map { mapper(it) }
 
         val primaryExamplesIds = primaryExamples

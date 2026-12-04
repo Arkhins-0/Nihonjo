@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.common.editorial
 
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -73,6 +75,8 @@ fun EditorialHeader(
     eyebrow: String? = null,
     margin: Dp = EditorialMargin,
     topPadding: Dp = 40.dp,
+    /** A small pill after the eyebrow, such as the study streak. */
+    badge: String? = null,
     trailing: @Composable RowScope.() -> Unit = {}
 ) {
     Box(modifier.fillMaxWidth().clipToBounds()) {
@@ -111,12 +115,27 @@ fun EditorialHeader(
             modifier = Modifier.padding(start = margin, end = 12.dp, top = topPadding, bottom = 16.dp)
         ) {
             if (eyebrow != null) {
-                Text(
-                    text = eyebrow,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary,
-                    letterSpacing = 0.6.sp
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = eyebrow,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                        letterSpacing = 0.6.sp
+                    )
+                    if (badge != null) {
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            text = badge,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
+                        )
+                    }
+                }
                 Spacer(Modifier.height(4.dp))
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -285,9 +304,10 @@ fun EditorialRow(
     tileSize: Int = 52,
     trailing: (@Composable () -> Unit)? = null
 ) {
+    val haptic = rememberHaptic()
     Row(
         modifier = modifier.fillMaxWidth()
-            .then(if (onClick != null && state != TileState.Locked) Modifier.clickable(onClick = onClick) else Modifier)
+            .then(if (onClick != null && state != TileState.Locked) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
             .padding(horizontal = margin, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -330,12 +350,13 @@ fun EditorialStartButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true
 ) {
+    val haptic = rememberHaptic()
     val container = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh
     val content = if (enabled) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = EditorialMargin).heightIn(min = 68.dp)
             .clip(CircleShape)
-            .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier),
+            .then(if (enabled) Modifier.clickable { haptic(Haptic.Confirm); onClick() } else Modifier),
         color = container,
         contentColor = content,
         shape = CircleShape
@@ -380,6 +401,7 @@ fun <T> EditorialTabs(
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val haptic = rememberHaptic()
     Row(
         modifier = modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
             .padding(horizontal = EditorialMargin - 8.dp),
@@ -388,7 +410,7 @@ fun <T> EditorialTabs(
         options.forEach { option ->
             val isSelected = option == selected
             Column(
-                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { onSelect(option) }
+                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { haptic(Haptic.Tick); onSelect(option) }
                     .padding(horizontal = 8.dp, vertical = 8.dp),
                 horizontalAlignment = Alignment.Start
             ) {
@@ -410,14 +432,19 @@ fun <T> EditorialTabs(
 
 /** A thin rose bar on a quiet track. */
 @Composable
-fun EditorialProgressBar(fraction: Float, modifier: Modifier = Modifier, height: Int = 4) {
+fun EditorialProgressBar(
+    fraction: Float,
+    modifier: Modifier = Modifier,
+    height: Int = 4,
+    color: Color = MaterialTheme.colorScheme.primary
+) {
     Box(
         modifier = modifier.fillMaxWidth().height(height.dp).clip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
     ) {
         Box(
             Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(height.dp).clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary)
+                .background(color)
         )
     }
 }
@@ -437,13 +464,14 @@ data class LevelNode(
  */
 @Composable
 fun LevelPath(nodes: List<LevelNode>, modifier: Modifier = Modifier) {
-    val primary = MaterialTheme.colorScheme.primary
     val quiet = MaterialTheme.colorScheme.outlineVariant
     Row(
         modifier = modifier.fillMaxWidth().padding(horizontal = EditorialMargin),
         verticalAlignment = Alignment.Top
     ) {
         nodes.forEachIndexed { index, node ->
+            // Each level in its own colour.
+            val primary = levelTint(node.label).color
             if (index > 0) {
                 Box(
                     Modifier.weight(1f).padding(top = 21.dp).height(2.dp)
@@ -467,7 +495,7 @@ fun LevelPath(nodes: List<LevelNode>, modifier: Modifier = Modifier) {
                         fontWeight = FontWeight.Bold,
                         fontSize = 14.sp,
                         color = when (node.state) {
-                            LevelNodeState.Done -> MaterialTheme.colorScheme.onPrimary
+                            LevelNodeState.Done -> Color.White
                             LevelNodeState.Current -> primary
                             LevelNodeState.Locked -> MaterialTheme.colorScheme.outline
                         }

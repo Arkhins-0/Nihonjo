@@ -85,7 +85,7 @@ class DefaultGetLetterPracticeConfigurationUseCase(
                     inputMode = mutableStateOf(
                         practicePreferences.writingInputMethod.get().toScreenType()
                     ),
-                    hintMode = mutableStateOf(WritingPracticeHintMode.OnlyNew),
+                    hintMode = mutableStateOf(practicePreferences.writingHintMode.get().toScreenType()),
                     altStrokeEvaluatorEnabled = mutableStateOf(practicePreferences.altStrokeEvaluator.get())
                 )
             }

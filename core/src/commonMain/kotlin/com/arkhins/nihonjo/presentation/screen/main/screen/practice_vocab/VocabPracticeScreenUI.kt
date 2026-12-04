@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
 import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
 import com.arkhins.nihonjo.presentation.common.ScreenVocabPracticeType
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import com.arkhins.nihonjo.presentation.common.theme.snapToBiggerContainerCrossfadeTransitionSpec
 import com.arkhins.nihonjo.presentation.common.ui.FancyLoading
@@ -81,7 +82,8 @@ fun VocabPracticeScreenUI(
         topBar = {
             PracticeToolbar(
                 state = state.toPracticeToolbarState(),
-                onUpButtonClick = tryNavigateBack
+                onUpButtonClick = tryNavigateBack,
+                celebrate = state.value is ScreenState.Summary
             )
         },
         modifier = Modifier.fillMaxSize()
@@ -166,37 +168,43 @@ private fun ScreenConfiguration(
 
         PracticeConfigurationItemsSelector(
             state = screenState.cardsSelectorState
-        )
+        ) {
+            when (screenState.practiceType) {
+                ScreenVocabPracticeType.Flashcard -> {
+                    var translationInFront by screenState.flashcard.translationInFront
+                    PracticeConfigurationOption(
+                        title = resolveString { vocabPractice.translationInFrontConfigurationTitle },
+                        subtitle = resolveString { vocabPractice.translationInFrontConfigurationMessage },
+                        checked = translationInFront,
+                        onChange = { translationInFront = it },
+                        glyph = "訳",
+                        tint = StudyTint.Grammar
+                    )
+                }
 
-        when (screenState.practiceType) {
-            ScreenVocabPracticeType.Flashcard -> {
-                var translationInFront by screenState.flashcard.translationInFront
-                PracticeConfigurationOption(
-                    title = resolveString { vocabPractice.translationInFrontConfigurationTitle },
-                    subtitle = resolveString { vocabPractice.translationInFrontConfigurationMessage },
-                    checked = translationInFront,
-                    onChange = { translationInFront = it }
-                )
-            }
+                ScreenVocabPracticeType.ReadingPicker -> {
+                    var showMeaning by screenState.readingPicker.showMeaning
+                    PracticeConfigurationOption(
+                        title = resolveString { vocabPractice.readingMeaningConfigurationTitle },
+                        subtitle = resolveString { vocabPractice.readingMeaningConfigurationMessage },
+                        checked = showMeaning,
+                        onChange = { showMeaning = it },
+                        glyph = "意",
+                        tint = StudyTint.Words
+                    )
+                }
 
-            ScreenVocabPracticeType.ReadingPicker -> {
-                var showMeaning by screenState.readingPicker.showMeaning
-                PracticeConfigurationOption(
-                    title = resolveString { vocabPractice.readingMeaningConfigurationTitle },
-                    subtitle = resolveString { vocabPractice.readingMeaningConfigurationMessage },
-                    checked = showMeaning,
-                    onChange = { showMeaning = it }
-                )
-            }
-
-            ScreenVocabPracticeType.Writing -> {
-                var showKanaReading by screenState.writing.showKanaReading
-                PracticeConfigurationOption(
-                    title = resolveString { vocabPractice.writingKanaReadingConfigurationTitle },
-                    subtitle = resolveString { vocabPractice.writingKanaReadingConfigurationMessage },
-                    checked = showKanaReading,
-                    onChange = { showKanaReading = it }
-                )
+                ScreenVocabPracticeType.Writing -> {
+                    var showKanaReading by screenState.writing.showKanaReading
+                    PracticeConfigurationOption(
+                        title = resolveString { vocabPractice.writingKanaReadingConfigurationTitle },
+                        subtitle = resolveString { vocabPractice.writingKanaReadingConfigurationMessage },
+                        checked = showKanaReading,
+                        onChange = { showKanaReading = it },
+                        glyph = "か",
+                        tint = StudyTint.Sentences
+                    )
+                }
             }
         }
 
@@ -269,7 +277,10 @@ private fun ScreenSummary(
     PracticeSummaryContainer(
         practiceDuration = screenState.practiceDuration,
         summaryItemsCount = screenState.results.size,
-        onFinishClick = onFinishClick
+        onFinishClick = onFinishClick,
+        comeBack = remember(screenState) {
+            screenState.results.map { item -> item.reading.compounds.joinToString("") { it.text } to item.nextInterval }
+        }
     ) {
 
         screenState.results.takeIf { it.isNotEmpty() }

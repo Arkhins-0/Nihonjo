@@ -37,6 +37,7 @@ import com.arkhins.nihonjo.core.app_data.data.formattedVocabDefinition
 import com.arkhins.nihonjo.core.japanese.KanaReading
 import com.arkhins.nihonjo.presentation.common.FuriganaWordHeadline
 import com.arkhins.nihonjo.presentation.common.JapaneseWordUI
+import com.arkhins.nihonjo.presentation.common.speakText
 import com.arkhins.nihonjo.presentation.common.PaginateableState
 import com.arkhins.nihonjo.presentation.common.PaginationLoadLaunchedEffect
 import com.arkhins.nihonjo.presentation.common.collectAsState
@@ -46,7 +47,7 @@ import com.arkhins.nihonjo.presentation.common.ui.LocalOrientation
 import com.arkhins.nihonjo.presentation.common.ui.Orientation
 import com.arkhins.nihonjo.presentation.common.ui.TinyCircularProgressBar
 import com.arkhins.nihonjo.presentation.dialog.SaveWordDialog
-import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.FlashcardLessonButtonRow
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.swipeToAnswer
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.FlashcardPracticeAnswerButtonsRow
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeAnswer
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.LetterPracticeScreenContract
@@ -70,6 +71,20 @@ fun LetterPracticeReadingUI(
         )
     }
 
+    // A new character is taught in steps the learner swipes up through.
+    if (reviewState.isLesson) {
+        LetterPracticeLessonUI(
+            data = reviewState.itemData,
+            kanaAutoPlay = reviewState.layout.kanaAutoPlay,
+            examples = reviewState.itemData.examples.collectAsState(),
+            speakKana = speakKana,
+            onWordClick = onWordClick,
+            addWordToDeck = { wordToAddToVocabDeck = it },
+            onLessonDoneClick = onLessonDoneClick
+        )
+        return
+    }
+
     Column(
         modifier = Modifier.fillMaxSize()
     ) {
@@ -91,7 +106,13 @@ fun LetterPracticeReadingUI(
             LazyColumn(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth(),
+                    .fillMaxWidth()
+                    // Once the answer is shown: swipe left for Again, right for Good.
+                    .swipeToAnswer(
+                        enabled = reviewState.revealed.value,
+                        onAgain = { onNextClick(reviewState.answers.again) },
+                        onGood = { onNextClick(reviewState.answers.good) }
+                    ),
                 state = listState
             ) {
                 item {
@@ -138,10 +159,7 @@ fun LetterPracticeReadingUI(
 
         }
 
-        if (reviewState.isLesson) {
-            // A new character: taught first, so one button and no grades.
-            FlashcardLessonButtonRow(onGotItClick = onLessonDoneClick)
-        } else FlashcardPracticeAnswerButtonsRow(
+        FlashcardPracticeAnswerButtonsRow(
             answers = reviewState.answers,
             showAnswer = reviewState.revealed,
             onRevealAnswerClick = { reviewState.revealed.value = true },
@@ -180,7 +198,9 @@ private fun LazyListScope.addWordItems(
             index = index,
             headline = { VocabExampleHeader(word, revealed.value) },
             onClick = { onWordClick(word.word) }.takeIf { revealed.value },
-            addWordToVocabDeckClick = { addWordToDeck(word.word) }.takeIf { revealed.value }
+            addWordToVocabDeckClick = { addWordToDeck(word.word) }.takeIf { revealed.value },
+            // Hearing the word would give its reading away, so it waits for the answer.
+            speakText = remember(word) { word.word.speakText() }.takeIf { revealed.value }
         )
     }
 

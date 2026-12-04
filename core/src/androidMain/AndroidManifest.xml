@@ -7,6 +7,13 @@
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Lets the app see the phone's text-to-speech engine (Android 11+), for the Japanese voice. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <application>
 
         <!-- Home-screen widget: what is left of today's study. -->

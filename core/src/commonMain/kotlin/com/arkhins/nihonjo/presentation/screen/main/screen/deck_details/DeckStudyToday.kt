@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.CourseManager
@@ -37,7 +38,7 @@ import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
 import com.arkhins.nihonjo.presentation.common.ScreenVocabPracticeType
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
-import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.screen.main.MainDestination
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.DeckDetailsScreenContract.ScreenState
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.DeckDetailsScreenConfiguration
@@ -205,29 +206,29 @@ fun DeckStudyTodayButton(today: DeckStudyToday, onStart: (MainDestination) -> Un
 }
 
 /**
- * Where the whole deck stands: a ring split into learned, to review and new,
- * with the three counts beside it. Brings back the progress circle the old
- * deck list had.
+ * Where the whole deck stands: a ring split into done, to review and new with the
+ * share started in the middle, and the counts beside it as soft coloured tiles
+ * (blue new, red to review, green done), as on the deck cards.
  */
 @Composable
 fun DeckProgressSummary(today: DeckStudyToday) {
     val total = today.totalNew + today.totalDue + today.totalDone
     if (total == 0) return
-    val colors = MaterialTheme.extraColorScheme
     val started = today.totalDone + today.totalDue
 
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin).padding(bottom = 12.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp).padding(bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) {
             ProgressRing(
                 parts = listOf(
-                    colors.success to today.totalDone,
-                    colors.due to today.totalDue,
-                    colors.new to today.totalNew
+                    StudyTint.Sentences.color to today.totalDone,
+                    StudyTint.Kanji.color to today.totalDue,
+                    StudyTint.Words.color to today.totalNew
                 ),
+                track = MaterialTheme.colorScheme.surfaceContainerHigh,
                 modifier = Modifier.fillMaxSize()
             )
             Text(
@@ -237,37 +238,45 @@ fun DeckProgressSummary(today: DeckStudyToday) {
                 color = MaterialTheme.colorScheme.onSurface
             )
         }
-        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.SpaceBetween) {
-            Count(colors.new, "New", today.totalNew)
-            Count(colors.due, "To review", today.totalDue)
-            Count(colors.success, "Done", today.totalDone)
-            Count(MaterialTheme.colorScheme.outline, "Total", total)
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Count(StudyTint.Words, "New", today.totalNew, Modifier.weight(1f))
+            Count(StudyTint.Kanji, "To review", today.totalDue, Modifier.weight(1f))
+            Count(StudyTint.Sentences, "Done", today.totalDone, Modifier.weight(1f))
+            Count(StudyTint.Neutral, "Total", total, Modifier.weight(1f))
         }
     }
 }
 
+/** One count on a soft tile in its colour: the number big, its name small under it. */
 @Composable
-private fun Count(color: Color, label: String, value: Int) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+private fun Count(tint: StudyTint, label: String, value: Int, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier.clip(RoundedCornerShape(14.dp))
+            .background(tint.soft)
+            .padding(horizontal = 6.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(1.dp)
+    ) {
         Text(
             text = value.toString(),
-            fontSize = 20.sp,
+            fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface
+            color = tint.color,
+            maxLines = 1
         )
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-            Box(Modifier.size(8.dp).clip(CircleShape).background(color))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
 @Composable
-private fun ProgressRing(parts: List<Pair<Color, Int>>, modifier: Modifier = Modifier) {
+private fun ProgressRing(parts: List<Pair<Color, Int>>, track: Color, modifier: Modifier = Modifier) {
     val total = parts.sumOf { it.second }.coerceAtLeast(1)
     // Each share animates, so the ring moves when you come back from a practice.
     val shares = parts.map { (color, value) -> color to animateFloatAsState(value.toFloat() / total).value }
@@ -275,6 +284,8 @@ private fun ProgressRing(parts: List<Pair<Color, Int>>, modifier: Modifier = Mod
         val strokeWidth = 7.dp.toPx()
         val arcSize = Size(size.width - strokeWidth, size.height - strokeWidth)
         val topLeft = Offset(strokeWidth / 2, strokeWidth / 2)
+        // A quiet track under the parts, so a fresh deck still shows a ring.
+        drawArc(track, 0f, 360f, false, topLeft, arcSize, style = Stroke(width = strokeWidth))
         var start = 270f
         shares.forEach { (color, share) ->
             if (share > 0f) {

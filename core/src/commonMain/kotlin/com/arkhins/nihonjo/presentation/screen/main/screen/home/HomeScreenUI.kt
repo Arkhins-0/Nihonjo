@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home
 
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -35,6 +37,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.WindowInsets
@@ -96,6 +100,11 @@ fun HomeScreenUI(
     onSyncButtonClick: () -> Unit,
     screenTabContent: @Composable () -> Unit
 ) {
+    val haptic = rememberHaptic()
+    val onTabSelected: (HomeScreenTab) -> Unit = { tab ->
+        if (tab != selectedTabState.value) haptic(Haptic.Tick)
+        onTabSelected(tab)
+    }
 
     if (LocalOrientation.current == Orientation.Landscape) {
         // Ctrl+1..4 switch tabs, like the sidebar of a desktop app. The root takes focus
@@ -155,7 +164,9 @@ fun HomeScreenUI(
     } else {
         Scaffold(
             bottomBar = {
-                Column(Modifier.background(MaterialTheme.colorScheme.background)) {
+                // While typing (the dictionary search) the tabs step aside, so the results get the room.
+                val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+                if (!typing) Column(Modifier.background(MaterialTheme.colorScheme.background)) {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                     Row(
                         modifier = Modifier.fillMaxWidth()

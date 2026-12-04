@@ -23,3 +23,20 @@ fun Instant.studyDate(resetTime: LocalTime, timeZone: TimeZone = TimeZone.curren
 /** Today's study day, by the user's reset time. */
 suspend fun currentStudyDate(appPreferences: PreferencesContract.AppPreferences, timeUtils: TimeUtils): LocalDate =
     timeUtils.now().studyDate(appPreferences.dailyResetTime.get())
+
+/** How many of the other study days are kept: well over a year, for the longest streak. */
+private const val KeptStudyDays = 800
+
+/**
+ * Notes today as studied: listening, a test and reading keep the streak going as card
+ * reviews do. Once a day is enough.
+ */
+suspend fun PreferencesContract.AppPreferences.markStudiedToday() {
+    val today = kotlinx.datetime.Clock.System.now().studyDate(dailyResetTime.get()).toString()
+    val days = otherStudyDays.get()
+    if (today !in days) otherStudyDays.set((days + today).takeLast(KeptStudyDays))
+}
+
+/** The days studied without card reviews. */
+suspend fun PreferencesContract.AppPreferences.otherStudyDates(): List<LocalDate> =
+    otherStudyDays.get().mapNotNull { runCatching { LocalDate.parse(it) }.getOrNull() }

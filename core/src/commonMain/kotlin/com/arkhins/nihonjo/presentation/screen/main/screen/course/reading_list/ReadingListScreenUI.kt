@@ -13,6 +13,7 @@ import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.arkhins.nihonjo.core.course.JlptLevel
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CoursePage
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseRow
@@ -52,13 +53,16 @@ fun ReadingListScreenUI(
                     title = passage.title,
                     description = readingKindLabel(passage.kind),
                     modifier = Modifier.padding(horizontal = 16.dp),
+                    // Reading is the sentences green: a 読 tile, or 知 for a notice to search.
+                    glyph = if (passage.kind == "notice") "知" else "読",
+                    tint = StudyTint.Sentences,
                     onClick = { onPassageClick(passage) },
                     trailing = {
                         if (passage.bestScore != null) {
                             Text(
                                 text = "${passage.bestScore} / ${passage.questions}",
                                 style = MaterialTheme.typography.titleSmall,
-                                color = MaterialTheme.colorScheme.primary
+                                color = StudyTint.Sentences.color
                             )
                         } else {
                             Icon(

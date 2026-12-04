@@ -7,6 +7,10 @@ import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalTime
 import com.arkhins.nihonjo.core.course.CourseProgress
 import com.arkhins.nihonjo.core.course.CourseSettings
+import com.arkhins.nihonjo.core.listening.ListeningSeen
+import com.arkhins.nihonjo.core.listening.ListeningSetup
+import com.arkhins.nihonjo.core.speech.SpeechRate
+import com.arkhins.nihonjo.core.srs.KnownItems
 import com.arkhins.nihonjo.core.suspended_property.BooleanSuspendedPropertyType
 import com.arkhins.nihonjo.core.suspended_property.EnumSuspendedPropertyType.Companion.enumSuspendedPropertyType
 import com.arkhins.nihonjo.core.suspended_property.InstantSuspendedPropertyType
@@ -268,6 +272,66 @@ class AppPreferences(
         enableBackup = false,
         affectSync = false,
         initialValue = { null }
+    )
+
+    // The voice belongs to the device (a phone may have one, a desktop has none): not synced.
+    override val speechRate: SuspendedProperty<SpeechRate> = createProperty(
+        type = enumSuspendedPropertyType(),
+        key = "speech_rate",
+        affectSync = false,
+        initialValue = { SpeechRate.Normal }
+    )
+
+    override val speechAutoPlay: SuspendedProperty<Boolean> = createProperty(
+        type = BooleanSuspendedPropertyType,
+        key = "speech_autoplay",
+        affectSync = false,
+        initialValue = { false }
+    )
+
+    override val listeningSetup: SuspendedProperty<ListeningSetup> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "listening_setup",
+        affectSync = false,
+        initialValue = { ListeningSetup() }
+    )
+
+    override val listeningSeen: SuspendedProperty<ListeningSeen> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "listening_seen",
+        affectSync = false,
+        initialValue = { ListeningSeen() }
+    )
+
+    // A feel of this device: not synced.
+    override val hapticsEnabled: SuspendedProperty<Boolean> = createProperty(
+        type = BooleanSuspendedPropertyType,
+        key = "haptics_enabled",
+        affectSync = false,
+        initialValue = { true }
+    )
+
+    override val knownItems: SuspendedProperty<KnownItems> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "known_items",
+        affectSync = true,
+        initialValue = { KnownItems() }
+    )
+
+    // What was looked up on this device: not synced.
+    override val dictionaryRecentSearches: SuspendedProperty<List<String>> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "dictionary_recent_searches",
+        affectSync = false,
+        initialValue = { emptyList() }
+    )
+
+    // Days studied without card reviews: synced, as the streak is.
+    override val otherStudyDays: SuspendedProperty<List<String>> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "other_study_days",
+        affectSync = true,
+        initialValue = { emptyList() }
     )
 
 }

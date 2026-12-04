@@ -38,6 +38,17 @@ fun Module.applySrsDefinitions() {
         DefaultSrsCardRepository(fsrsCardRepository = get())
     }
 
+    factory {
+        StudyMemory(
+            srsCardRepository = get(),
+            letterSrsManager = get(),
+            vocabRepository = get(),
+            reviewHistory = get(),
+            appPreferences = get(),
+            timeUtils = get()
+        )
+    }
+
     factory<SrsScheduler> { DefaultSrsScheduler(fsrsScheduler = get()) }
     factory<FsrsScheduler> { DefaultFsrsScheduler(Fsrs5()) }
 

@@ -118,3 +118,6 @@ replay_pid*.log
 
 # Local tool output
 .playwright-mcp/
+
+# Plans
+docs/

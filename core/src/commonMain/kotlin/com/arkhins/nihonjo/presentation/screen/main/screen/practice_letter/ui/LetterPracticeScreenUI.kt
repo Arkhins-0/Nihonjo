@@ -61,12 +61,12 @@ import com.arkhins.nihonjo.core.japanese.CharacterClassification
 import com.arkhins.nihonjo.core.japanese.KanaReading
 import com.arkhins.nihonjo.core.toRadians
 import com.arkhins.nihonjo.practice_summary_header_accuracy
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
 import com.arkhins.nihonjo.presentation.common.resolveString
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import com.arkhins.nihonjo.presentation.common.ui.FancyLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeAnswer
-import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeConfigurationCharactersPreview
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeConfigurationContainer
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeConfigurationEnumSelector
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeConfigurationItemsSelector
@@ -128,6 +128,7 @@ fun LetterPracticeScreenUI(
         toolbar = {
             PracticeToolbar(
                 state = state.toToolbarState(),
+                celebrate = state.value is ScreenState.Summary,
                 onUpButtonClick = {
                     if (shouldShowLeaveConfirmationOnBackClick.value) {
                         showEarlyFinishDialog = true
@@ -246,76 +247,83 @@ private fun ConfiguringState(
                 var selectedInputMode by configuration.inputMode
 
                 PracticeConfigurationItemsSelector(
-                    state = configuration.selectorState
-                )
+                    state = configuration.selectorState,
+                    preview = configuration.unfilteredResultCardsList.value.map { it.letter }
+                ) {
 
-                PracticeConfigurationCharactersPreview(
-                    characters = configuration.unfilteredResultCardsList.value.map { it.letter },
-                    selectedCharactersCount = configuration.selectorState.selectedCountIntState
-                )
+                    PracticeConfigurationEnumSelector(
+                        title = resolveString { letterPractice.hintStrokesTitle },
+                        subtitle = resolveString { letterPractice.hintStrokesMessage },
+                        values = WritingPracticeHintMode.entries,
+                        selected = selectedHintMode,
+                        onSelected = { selectedHintMode = it },
+                        glyph = "筆",
+                        tint = StudyTint.Kanji
+                    )
 
-                PracticeConfigurationEnumSelector(
-                    title = resolveString { letterPractice.hintStrokesTitle },
-                    subtitle = resolveString { letterPractice.hintStrokesMessage },
-                    values = WritingPracticeHintMode.entries,
-                    selected = selectedHintMode,
-                    onSelected = { selectedHintMode = it }
-                )
+                    PracticeConfigurationEnumSelector(
+                        title = resolveString { letterPractice.inputModeTitle },
+                        subtitle = resolveString { letterPractice.inputModeMessage },
+                        values = WritingPracticeInputMode.entries,
+                        selected = selectedInputMode,
+                        onSelected = { selectedInputMode = it },
+                        glyph = "書",
+                        tint = StudyTint.Skill
+                    )
 
-                PracticeConfigurationEnumSelector(
-                    title = resolveString { letterPractice.inputModeTitle },
-                    subtitle = resolveString { letterPractice.inputModeMessage },
-                    values = WritingPracticeInputMode.entries,
-                    selected = selectedInputMode,
-                    onSelected = { selectedInputMode = it }
-                )
+                    PracticeConfigurationOption(
+                        title = strings.kanaRomajiTitle,
+                        subtitle = strings.kanaRomajiMessage,
+                        checked = kanaRomaji,
+                        onChange = { kanaRomaji = it },
+                        glyph = "ロ",
+                        tint = StudyTint.Sentences
+                    )
 
-                PracticeConfigurationOption(
-                    title = strings.kanaRomajiTitle,
-                    subtitle = strings.kanaRomajiMessage,
-                    checked = kanaRomaji,
-                    onChange = { kanaRomaji = it }
-                )
+                    PracticeConfigurationOption(
+                        title = strings.noTranslationLayoutTitle,
+                        subtitle = strings.noTranslationLayoutMessage,
+                        checked = noTranslationLayout,
+                        onChange = { noTranslationLayout = it },
+                        glyph = "訳",
+                        tint = StudyTint.Grammar
+                    )
 
-                PracticeConfigurationOption(
-                    title = strings.noTranslationLayoutTitle,
-                    subtitle = strings.noTranslationLayoutMessage,
-                    checked = noTranslationLayout,
-                    onChange = { noTranslationLayout = it }
-                )
+                    PracticeConfigurationOption(
+                        title = strings.leftHandedModeTitle,
+                        subtitle = strings.leftHandedModeMessage,
+                        checked = leftHandedMode,
+                        onChange = { leftHandedMode = it },
+                        glyph = "左",
+                        tint = StudyTint.Neutral
+                    )
 
-                PracticeConfigurationOption(
-                    title = strings.leftHandedModeTitle,
-                    subtitle = strings.leftHandedModeMessage,
-                    checked = leftHandedMode,
-                    onChange = { leftHandedMode = it }
-                )
-
-                PracticeConfigurationOption(
-                    title = strings.altStrokeEvaluatorTitle,
-                    subtitle = strings.altStrokeEvaluatorMessage,
-                    checked = altStrokeEvaluatorEnabled,
-                    onChange = { altStrokeEvaluatorEnabled = it }
-                )
+                    PracticeConfigurationOption(
+                        title = strings.altStrokeEvaluatorTitle,
+                        subtitle = strings.altStrokeEvaluatorMessage,
+                        checked = altStrokeEvaluatorEnabled,
+                        onChange = { altStrokeEvaluatorEnabled = it },
+                        glyph = "判",
+                        tint = StudyTint.Dialogue
+                    )
+                }
             }
 
             is LetterPracticeConfiguration.Reading -> {
 
                 PracticeConfigurationItemsSelector(
-                    state = configuration.selectorState
-                )
-
-                PracticeConfigurationCharactersPreview(
-                    characters = configuration.unfilteredResultCardsList.value.map { it.letter },
-                    selectedCharactersCount = configuration.selectorState.selectedCountIntState
-                )
-
-                PracticeConfigurationOption(
-                    title = resolveString { letterPractice.kanaRomajiTitle },
-                    subtitle = resolveString { letterPractice.kanaRomajiMessage },
-                    checked = configuration.useRomajiForKanaWords.value,
-                    onChange = { configuration.useRomajiForKanaWords.value = it }
-                )
+                    state = configuration.selectorState,
+                    preview = configuration.unfilteredResultCardsList.value.map { it.letter }
+                ) {
+                    PracticeConfigurationOption(
+                        title = resolveString { letterPractice.kanaRomajiTitle },
+                        subtitle = resolveString { letterPractice.kanaRomajiMessage },
+                        checked = configuration.useRomajiForKanaWords.value,
+                        onChange = { configuration.useRomajiForKanaWords.value = it },
+                        glyph = "ロ",
+                        tint = StudyTint.Sentences
+                    )
+                }
 
             }
         }
@@ -364,6 +372,7 @@ private fun SummaryState(
         practiceDuration = screenState.duration,
         summaryItemsCount = screenState.items.size,
         onFinishClick = onFinishClick,
+        comeBack = remember(screenState) { screenState.items.map { it.letter to it.nextInterval } },
         extraHeaderContent = {
             if (screenState.accuracy != null) {
                 PracticeSummaryInfoLabel(

@@ -11,6 +11,7 @@ import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
 import com.arkhins.nihonjo.core.japanese.CharacterClassification
 import com.arkhins.nihonjo.core.japanese.KanaReading
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesLetterPracticeWritingInputMode
+import com.arkhins.nihonjo.core.user_data.preferences.PreferencesWritingHintMode
 import com.arkhins.nihonjo.presentation.common.Paginateable
 import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
 import com.arkhins.nihonjo.presentation.common.resources.string.StringResolveScope
@@ -94,8 +95,11 @@ sealed interface LetterPracticeReviewState {
         override val itemData: LetterPracticeItemData.WritingData,
         val answers: PracticeAnswers,
         val studyWriterState: CharacterWriterState?,
-        val reviewWriterState: CharacterWriterState
+        val reviewWriterState: CharacterWriterState,
+        /** A new character: taught in steps (meet it, its readings, its words) before it is written. */
+        val isLesson: Boolean = false
     ) : LetterPracticeReviewState {
+        val lessonPending = mutableStateOf(isLesson)
         val isStudyMode = mutableStateOf(value = studyWriterState != null)
         val writerState: State<CharacterWriterState> = derivedStateOf {
             if (isStudyMode.value) studyWriterState!! else reviewWriterState
@@ -115,17 +119,24 @@ sealed interface LetterPracticeReviewState {
 
 enum class WritingPracticeHintMode(
     override val titleResolver: StringResolveScope<String>,
+    val repoType: PreferencesWritingHintMode
 ) : DisplayableEnum {
     OnlyNew(
-        titleResolver = { letterPractice.hintStrokeNewOnlyMode }
+        titleResolver = { letterPractice.hintStrokeNewOnlyMode },
+        repoType = PreferencesWritingHintMode.OnlyNew
     ),
     All(
-        titleResolver = { letterPractice.hintStrokeAllMode }
+        titleResolver = { letterPractice.hintStrokeAllMode },
+        repoType = PreferencesWritingHintMode.All
     ),
     None(
-        titleResolver = { letterPractice.hintStrokeNoneMode }
+        titleResolver = { letterPractice.hintStrokeNoneMode },
+        repoType = PreferencesWritingHintMode.None
     )
 }
+
+fun PreferencesWritingHintMode.toScreenType(): WritingPracticeHintMode =
+    WritingPracticeHintMode.entries.first { it.repoType == this }
 
 enum class WritingPracticeInputMode(
     override val titleResolver: StringResolveScope<String>,

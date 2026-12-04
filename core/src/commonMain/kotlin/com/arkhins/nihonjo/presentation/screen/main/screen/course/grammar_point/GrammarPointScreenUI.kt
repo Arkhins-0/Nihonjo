@@ -11,6 +11,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CoursePage
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CoursePrimaryButton
@@ -30,7 +31,7 @@ fun GrammarPointScreenUI(
         title = "Grammar",
         glyph = "文",
         onBack = navigateBack,
-        actions = { FuriganaToggle(showFurigana) { showFurigana = !showFurigana } }
+        actions = { FuriganaToggle(showFurigana, tint = StudyTint.Grammar) { showFurigana = !showFurigana } }
     ) {
         when (val current = state.value) {
             ScreenState.Loading -> item { CourseLoading(Modifier.padding(top = 48.dp)) }
@@ -50,7 +51,8 @@ fun GrammarPointScreenUI(
                     CoursePrimaryButton(
                         text = "Practise this point",
                         onClick = onPractise,
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp)
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp),
+                        color = StudyTint.Grammar.light
                     )
                 }
             }

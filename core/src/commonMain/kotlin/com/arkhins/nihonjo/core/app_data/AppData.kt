@@ -67,7 +67,51 @@ interface AppDataRepository {
 
     suspend fun getWordSenses(idList: Set<Long>): List<VocabSenseGroup>
 
+    // Dictionary search by English and romaji, and the JLPT word lists
+
+    /** JLPT words whose English meaning holds [text] as a whole word, best matches first. */
+    suspend fun searchJlptWordsByMeaning(text: String): List<DictionaryWordRef>
+
+    /** Any dictionary word whose English meaning holds [text] as a whole word. Slow: call off the main thread. */
+    suspend fun searchAllWordsByMeaning(text: String, limit: Int): List<DictionaryWordRef>
+
+    /** Words with a kana reading holding [hiragana] or [katakana], the reading itself first. */
+    suspend fun searchWordsByKana(hiragana: String, katakana: String, limit: Int): List<DictionaryWordRef>
+
+    /** One JLPT level's words; [deck] is "n5" to "n1". */
+    suspend fun getJlptDeckWords(deck: String): List<DictionaryWordRef>
+
+    /** How many words each level has, by deck ("n5" to "n1"). */
+    suspend fun getJlptDeckSizes(): Map<String, Int>
+
+    /** The easiest JLPT level ("N5" to "N1") of each word that is on a list. */
+    suspend fun getJlptLevels(ids: Collection<Long>): Map<Long, String>
+
+    /** The full words for search results; with [meaning], the sense holding it is shown. */
+    suspend fun getWordsFromRefs(refs: List<DictionaryWordRef>, meaning: String?): List<JapaneseWord>
+
+    /** One N5 or N4 word for the day: the same all day, another the next. */
+    suspend fun getWordOfTheDay(dayNumber: Long): WordOfTheDay?
+
+    suspend fun getWordCount(): Int
+
 }
+
+/** A word found by a search, before its whole entry is read. [rank] 0 is an exact match. */
+data class DictionaryWordRef(
+    val id: Long,
+    val kanji: String?,
+    val kana: String?,
+    val rank: Int = 2,
+    val level: String? = null
+)
+
+data class WordOfTheDay(
+    val word: JapaneseWord,
+    val meaning: String,
+    /** "N5" or "N4". */
+    val level: String
+)
 
 data class ImportDeckWord(
     val id: Long,

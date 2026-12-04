@@ -65,8 +65,9 @@ class DailyResetTimeSettingItem(
 
         SettingsTextButton(
             title = stringResource(Res.string.setting_daily_reset_time_item),
-            subtitle = value.format(CommonTimeFormat),
+            subtitle = "When a new study day begins",
             glyph = "時",
+            value = value.format(CommonTimeFormat),
             onClick = { showPicker = true }
         )
 

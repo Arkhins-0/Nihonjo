@@ -34,11 +34,9 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -67,12 +65,10 @@ import com.arkhins.nihonjo.Res
 import com.arkhins.nihonjo.common_dashboard_deck_details
 import com.arkhins.nihonjo.common_dashboard_deck_edit
 import com.arkhins.nihonjo.presentation.common.AppDropdownMenu
-import com.arkhins.nihonjo.presentation.common.editorial.KanjiTile
-import com.arkhins.nihonjo.presentation.common.editorial.TileState
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.AppDropdownMenuItem
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import com.arkhins.nihonjo.presentation.common.textDp
-import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
 import kotlin.time.Duration
 
 const val DeckDashboardListItemHeaderButtonTestTag = "item_header"
@@ -83,6 +79,11 @@ private val JlptTitle = Regex("""N[1-5]""")
 fun deckGlyph(title: String): String =
     JlptTitle.find(title)?.value ?: title.trim().take(1).ifEmpty { "・" }
 
+/**
+ * One deck in the kanji or word deck list, as a card: progress ring, title, when it
+ * was last studied and its new / to review counts. Tapping it opens the counts and
+ * quick practice under it; the menu opens the deck or edits it.
+ */
 @Composable
 fun <T> DeckDashboardListItem(
     itemKey: Any,
@@ -92,99 +93,65 @@ fun <T> DeckDashboardListItem(
     studyProgress: DeckStudyProgress<T>,
     onDetailsClick: () -> Unit,
     onEditClick: () -> Unit,
-    navigateToPractice: (List<T>) -> Unit
+    navigateToPractice: (List<T>) -> Unit,
+    tint: StudyTint = StudyTint.Kanji
 ) {
 
     var expanded by rememberSaveable(itemKey) { mutableStateOf(false) }
 
-    // Each deck is a flat card, set apart from the page by tone.
-    Column(
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
-            .clip(MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-    ) {
+    DeckCardSurface {
 
-        Row(
-            modifier = Modifier
-                .clickable(onClick = { expanded = !expanded })
-                .fillMaxWidth()
-                .height(IntrinsicSize.Min)
-                .testTag(DeckDashboardListItemHeaderButtonTestTag),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-
-            DeckDashboardListItemHeader(
-                title = title,
-                expanded = expanded,
-                elapsedSinceLastReview = elapsedSinceLastReview,
-                onDetailsClick = onDetailsClick,
-                onEditClick = onEditClick,
-                indicatorContent = {
-                    PendingReviewsCountIndicator(
-                        showNewIndicator = showNewIndicator,
-                        new = studyProgress.dailyNew.size,
-                        due = studyProgress.dailyDue.size
-                    )
-                },
-            )
-        }
+        DeckCardHeader(
+            title = title,
+            detail = buildString {
+                append(studyProgress.all.size)
+                append(if (tint == StudyTint.Words) " words · " else " kanji · ")
+                append(lastStudiedText(elapsedSinceLastReview))
+            },
+            fraction = studyProgress.completionPercentage() / 100f,
+            tint = tint,
+            new = if (showNewIndicator) studyProgress.dailyNew.size else 0,
+            due = studyProgress.dailyDue.size,
+            onClick = { expanded = !expanded },
+            modifier = Modifier.testTag(DeckDashboardListItemHeaderButtonTestTag),
+            trailing = {
+                DeckDashboardListItemHeader(
+                    expanded = expanded,
+                    onDetailsClick = onDetailsClick,
+                    onEditClick = onEditClick
+                )
+            }
+        )
 
         AnimatedVisibility(
             visible = expanded,
             enter = expandVertically(),
             exit = shrinkVertically()
         ) {
-            DeckDashboardListItemDetails(
-                studyProgress = studyProgress,
-                navigateToPractice = navigateToPractice
-            )
+            Box(Modifier.padding(bottom = 12.dp)) {
+                DeckDashboardListItemDetails(
+                    studyProgress = studyProgress,
+                    navigateToPractice = navigateToPractice
+                )
+            }
         }
 
     }
 
 }
 
+/** The end of a deck card's top row: the open/close arrow and the deck's menu. */
 @Composable
 fun RowScope.DeckDashboardListItemHeader(
-    title: String,
     expanded: Boolean,
-    elapsedSinceLastReview: Duration?,
     onDetailsClick: () -> Unit,
-    onEditClick: () -> Unit,
-    indicatorContent: @Composable RowScope.() -> Unit
+    onEditClick: () -> Unit
 ) {
-
-    // The deck's mark: its JLPT level for course decks, otherwise its first character.
-    Box(Modifier.padding(start = 12.dp)) {
-        KanjiTile(glyph = deckGlyph(title), state = if (expanded) TileState.Done else TileState.Open, size = 44)
-    }
-
-    Column(
-        modifier = Modifier.weight(1f)
-            .padding(vertical = 10.dp),
-    ) {
-
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium
-        )
-
-        Text(
-            text = resolveString {
-                commonDashboard.itemTimeMessage(elapsedSinceLastReview)
-            },
-            style = MaterialTheme.typography.bodySmall,
-        )
-
-    }
-
-    indicatorContent()
 
     val rotation = animateFloatAsState(if (expanded) -180f else 0f)
     Icon(
         imageVector = Icons.Default.ExpandMore,
-        contentDescription = null,
+        contentDescription = if (expanded) "Collapse" else "Expand",
         tint = MaterialTheme.colorScheme.outline,
         modifier = Modifier.graphicsLayer { rotationZ = rotation.value }
     )
@@ -195,7 +162,7 @@ fun RowScope.DeckDashboardListItemHeader(
         onClick = { showDropdown = true }
     ) {
 
-        Icon(Icons.Default.MoreVert, null)
+        Icon(Icons.Default.MoreVert, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
 
         AppDropdownMenu(
             expanded = showDropdown,
@@ -220,46 +187,6 @@ fun RowScope.DeckDashboardListItemHeader(
 
         }
 
-    }
-
-}
-
-@Composable
-private fun PendingReviewsCountIndicator(
-    showNewIndicator: Boolean,
-    new: Int,
-    due: Int
-) {
-
-    val showNew = new > 0 && showNewIndicator
-    val showDue = due > 0
-    if (!showNew && !showDue) return
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        modifier = Modifier.height(IntrinsicSize.Min)
-            .widthIn(30.dp)
-            .background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.small)
-            .padding(8.dp)
-            .wrapContentSize()
-    ) {
-
-        CompositionLocalProvider(
-            LocalTextStyle provides MaterialTheme.typography.labelSmall.copy(
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        ) {
-            if (showNew) {
-                IndicatorCircle(MaterialTheme.extraColorScheme.new)
-                Text(text = new.toString())
-            }
-            if (showDue) {
-                IndicatorCircle(MaterialTheme.extraColorScheme.due)
-                Text(text = due.toString())
-            }
-        }
     }
 
 }
@@ -297,21 +224,21 @@ fun <T> DeckDashboardListItemDetails(
                 )
 
                 IndicatorTextRow(
-                    color = MaterialTheme.extraColorScheme.success,
+                    color = StudyTint.Sentences.color,
                     label = strings.itemDone,
                     items = studyProgress.completed,
                     onClick = navigateToPractice
                 )
 
                 IndicatorTextRow(
-                    color = MaterialTheme.extraColorScheme.due,
+                    color = StudyTint.Kanji.color,
                     label = strings.itemReview,
                     items = studyProgress.due,
                     onClick = navigateToPractice
                 )
 
                 IndicatorTextRow(
-                    color = MaterialTheme.extraColorScheme.new,
+                    color = StudyTint.Words.color,
                     label = strings.itemNew,
                     items = studyProgress.new,
                     onClick = navigateToPractice
@@ -373,12 +300,14 @@ fun <T> DeckDashboardListItemDetails(
         ) {
 
             QuickPracticeButton(
+                tint = StudyTint.Words,
                 enabled = studyProgress.dailyNew.isNotEmpty(),
                 text = strings.dailyPracticeNew(studyProgress.dailyNew.size),
                 onClick = { navigateToPractice(studyProgress.dailyNew) }
             )
 
             QuickPracticeButton(
+                tint = StudyTint.Kanji,
                 enabled = studyProgress.dailyDue.isNotEmpty(),
                 text = strings.dailyPracticeDue(studyProgress.dailyDue.size),
                 onClick = { navigateToPractice(studyProgress.dailyDue) }
@@ -453,9 +382,10 @@ private fun PieIndicator(
     modifier: Modifier = Modifier,
 ) {
 
-    val knownColor = MaterialTheme.extraColorScheme.success
-    val newColor = MaterialTheme.extraColorScheme.new
-    val dueColor = MaterialTheme.extraColorScheme.due
+    // The same colours as the count pills: blue new, red to review, green done.
+    val knownColor = StudyTint.Sentences.color
+    val newColor = StudyTint.Words.color
+    val dueColor = StudyTint.Kanji.color
 
     Canvas(
         modifier = modifier
@@ -507,6 +437,7 @@ private fun PieIndicator(
 
 @Composable
 private fun RowScope.QuickPracticeButton(
+    tint: StudyTint,
     enabled: Boolean,
     text: String,
     onClick: () -> Unit
@@ -516,10 +447,10 @@ private fun RowScope.QuickPracticeButton(
         onClick = onClick,
         modifier = Modifier.weight(1f),
         colors = ButtonDefaults.filledTonalButtonColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            containerColor = tint.soft,
+            contentColor = tint.color
         ),
-        shape = MaterialTheme.shapes.medium,
+        shape = CircleShape,
         enabled = enabled
     ) {
         Text(text)

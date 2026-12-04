@@ -48,18 +48,28 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.exam.ExamConfig
 import com.arkhins.nihonjo.core.exam.ExamQuestion
+import com.arkhins.nihonjo.core.exam.ExamSection
 import com.arkhins.nihonjo.core.exam.PassMark
+import com.arkhins.nihonjo.core.exam.paperName
+import com.arkhins.nihonjo.core.exam.typeGrade
 import com.arkhins.nihonjo.presentation.common.InvertedButton
 import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
+import com.arkhins.nihonjo.presentation.common.PlayButton
+import com.arkhins.nihonjo.presentation.common.PlayPill
+import com.arkhins.nihonjo.core.listening.spoken
+import com.arkhins.nihonjo.core.listening.toSpeakText
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.PlayArrow
 import com.arkhins.nihonjo.presentation.common.PullUpAlert
 import com.arkhins.nihonjo.presentation.common.PullUpSheet
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialProgressBar
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
@@ -73,6 +83,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseJ
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseMessage
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.FuriganaToggle
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.NoticeCard
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamSessionScreenContract.MistakesState
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamSessionScreenContract.ScreenState
 
@@ -157,8 +168,14 @@ private fun TakingUI(
     var showNavigator by remember { mutableStateOf(false) }
     var showFurigana by remember { mutableStateOf(false) }
 
-    // Back asks first: leaving loses the answers.
-    MultiplatformBackHandler { confirmLeave = true }
+    val speaking by viewModel.speaking.collectAsState()
+    val isPlaying = question.audio?.toSpeakText(state.exam.config.level).let { it != null && it == speaking }
+    // Leaving the test any way ends what is being said.
+    DisposableEffect(Unit) { onDispose { viewModel.stopPlaying() } }
+
+    // Back asks first: leaving loses the answers. The recording stops while it asks.
+    val askToLeave = { viewModel.stopPlaying(); confirmLeave = true }
+    MultiplatformBackHandler { askToLeave() }
 
     if (confirmLeave) {
         PullUpSheet(onDismiss = { confirmLeave = false }, title = "Leave the test?") {
@@ -228,7 +245,7 @@ private fun TakingUI(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            IconButton(onClick = { confirmLeave = true }) { Icon(Icons.Rounded.Close, "Leave the test") }
+            IconButton(onClick = askToLeave) { Icon(Icons.Rounded.Close, "Leave the test") }
             Spacer(Modifier.weight(1f))
             FuriganaToggle(showFurigana) { showFurigana = !showFurigana }
             state.secondsLeft?.let { TimerPill(it) }
@@ -240,13 +257,16 @@ private fun TakingUI(
             )
         }
 
+        // The part in its colour: its pill and the progress bar.
+        val sectionTint = question.section.tint.color
         Column(Modifier.padding(horizontal = EditorialMargin, vertical = 8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SectionChip(question.section)
                 Text(
-                    text = "${question.section.japanese}  ${question.section.label.uppercase()}",
+                    text = question.section.label.uppercase(),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = sectionTint,
                     modifier = Modifier.weight(1f)
                 )
                 Text(
@@ -257,7 +277,7 @@ private fun TakingUI(
                 )
             }
             Spacer(Modifier.size(8.dp))
-            EditorialProgressBar(state.answeredCount.toFloat() / questions.size)
+            TintedProgressBar(state.answeredCount.toFloat() / questions.size, color = sectionTint)
         }
 
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
@@ -271,7 +291,15 @@ private fun TakingUI(
                     question = question,
                     response = state.answers[question.id],
                     showFurigana = showFurigana,
-                    onRespond = { viewModel.answer(question.id, it) }
+                    onRespond = { viewModel.answer(question.id, it) },
+                    player = {
+                        ListeningPlayer(
+                            isPlaying = isPlaying,
+                            playsLeft = state.playsLeft(question),
+                            once = state.exam.config.mock,
+                            onPlay = viewModel::play
+                        )
+                    }
                 )
             }
         }
@@ -451,9 +479,13 @@ private fun QuestionBody(
     question: ExamQuestion,
     response: List<Int>?,
     showFurigana: Boolean,
-    onRespond: (List<Int>?) -> Unit
+    onRespond: (List<Int>?) -> Unit,
+    /** Shown in place of the text for a question that is heard. */
+    player: @Composable () -> Unit
 ) {
-    question.passage?.let { passage ->
+    // A notice comes after its question, as in the real 情報検索: you search it for what is asked.
+    val notice = question.passage?.takeIf { it.kind == "notice" }
+    question.passage?.takeIf { notice == null }?.let { passage ->
         CourseCard {
             Text(
                 text = stripFuriganaMarkup(passage.title),
@@ -472,6 +504,8 @@ private fun QuestionBody(
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 
+    if (question.audio != null) player()
+
     // Short prompts (a word or a kanji) are shown large; sentences at reading size.
     val prompt = question.prompt
     when {
@@ -482,7 +516,7 @@ private fun QuestionBody(
             fontWeight = FontWeight.Bold
         )
 
-        stripFuriganaMarkup(prompt).length <= 8 && question.passage == null -> Box(
+        stripFuriganaMarkup(prompt).length <= 8 && question.passage == null && question.audio == null -> Box(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainerLow)
                 .padding(vertical = 28.dp),
@@ -504,6 +538,8 @@ private fun QuestionBody(
         )
     }
 
+    notice?.let { NoticeCard(text = it.text, showFurigana = showFurigana) }
+
     if (question.isOrdering) {
         OrderingInput(question, response.orEmpty(), showFurigana, onRespond)
     } else {
@@ -514,8 +550,16 @@ private fun QuestionBody(
                     state = if (picked) ChoiceState.Selected else ChoiceState.Idle,
                     onClick = { onRespond(if (picked) null else listOf(index)) }
                 ) {
-                    // Japanese choices may carry furigana markup; it follows the Furigana switch.
-                    if (question.choicesAreJapanese) {
+                    if (question.choicesSpoken) {
+                        // Heard, not read: only its number is shown, as on the real answer sheet.
+                        Text(
+                            text = "${index + 1}",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.ExtraBold,
+                            modifier = Modifier.weight(1f)
+                        )
+                    } else if (question.choicesAreJapanese) {
+                        // Japanese choices may carry furigana markup; it follows the Furigana switch.
                         CourseJapaneseText(
                             markup = choice,
                             showFurigana = showFurigana,
@@ -533,6 +577,63 @@ private fun QuestionBody(
                     }
                 }
             }
+        }
+    }
+}
+
+/**
+ * A listening question's recording. It starts by itself and can be played only as often as the
+ * test allows: once in a mock exam, with one replay in a custom test. What is said is shown in
+ * the answer review, never here.
+ */
+@Composable
+private fun ListeningPlayer(isPlaying: Boolean, playsLeft: Int, once: Boolean, onPlay: () -> Unit) {
+    val canPlay = !isPlaying && playsLeft > 0
+    Row(
+        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .padding(horizontal = 20.dp, vertical = 18.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Box(
+            modifier = Modifier.size(64.dp).clip(CircleShape)
+                .background(
+                    // Listening's own violet.
+                    if (canPlay || isPlaying) ExamSection.Listening.tint.color
+                    else MaterialTheme.colorScheme.surfaceContainerHighest
+                )
+                .then(if (canPlay) Modifier.clickable(onClick = onPlay) else Modifier),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = if (isPlaying) Icons.AutoMirrored.Rounded.VolumeUp else Icons.Rounded.PlayArrow,
+                contentDescription = if (canPlay) "Play" else null,
+                tint = if (canPlay || isPlaying) Color.White
+                else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(36.dp)
+            )
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = when {
+                    isPlaying -> "Listening…"
+                    playsLeft == 0 -> "Played"
+                    else -> "Play"
+                },
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = when {
+                    once -> "Each recording plays once, as in the JLPT"
+                    playsLeft == 0 -> "No replays left"
+                    playsLeft == 1 -> "One replay left"
+                    else -> "You can replay it once"
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
@@ -688,12 +789,19 @@ private fun ResultsUI(
             buildString {
                 if (state.timedOut) append("Time ran out, so the test finished on its own. ")
                 append("Estimated pass mark: ${PassMark.total(config.level, config.mock)}% overall")
-                if (config.mock) append(" and ${PassMark.sectionMinimum}% in every part")
+                if (config.mock) {
+                    append(" and ${PassMark.sectionMinimum}% in every scored part. As in the real test, ")
+                    append(
+                        if (PassMark.scoredParts(config.level).first().size == 3) "vocabulary, grammar and reading are scored together"
+                        else "vocabulary and grammar are scored together"
+                    )
+                }
                 append(". Took ${state.seconds / 60} min ${state.seconds % 60} s.")
             }
         )
 
         EditorialSection("By part", "内訳")
+        val underMinimum = remember(state.sections) { PassMark.underMinimum(config.level, state.sections) }
         state.sections.forEach { score ->
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 8.dp),
@@ -709,11 +817,52 @@ private fun ResultsUI(
                         "${score.correct}/${score.total} · ${score.percent}%",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = if (config.mock && score.percent < PassMark.sectionMinimum) error
+                        color = if (config.mock && score.section?.let { it in underMinimum } == true) error
                         else MaterialTheme.colorScheme.onSurface
                     )
                 }
-                EditorialProgressBar(score.correct.toFloat() / score.total.coerceAtLeast(1), height = 6)
+                TintedProgressBar(
+                    fraction = score.correct.toFloat() / score.total.coerceAtLeast(1),
+                    color = score.section?.tint?.color ?: MaterialTheme.colorScheme.primary,
+                    height = 6
+                )
+            }
+        }
+
+        // The real score report grades each question type A, B or C, to show where to work.
+        val byType = remember(state.exam, state.answers) {
+            state.exam.questions.groupBy { it.kind.paperName }.map { (name, questions) ->
+                Triple(name, questions.count { it.isCorrect(state.answers[it.id]) }, questions.size)
+            }
+        }
+        if (byType.size > 1) {
+            EditorialSection("By question type", "参考")
+            EditorialNote("Graded as on the real score report: A is 67% or more right, B is 34 to 66%, C is less.")
+            byType.forEach { (name, correct, total) ->
+                val grade = typeGrade(correct, total)
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    Text(
+                        "$correct/$total",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    val gradeColor = when (grade) {
+                        "A" -> success
+                        "B" -> MaterialTheme.colorScheme.onSurfaceVariant
+                        else -> error
+                    }
+                    Box(
+                        Modifier.size(32.dp).clip(CircleShape).background(gradeColor.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(grade, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.ExtraBold, color = gradeColor)
+                    }
+                }
             }
         }
 
@@ -754,7 +903,7 @@ private fun ResultsUI(
         }
         state.exam.questions.forEachIndexed { index, question ->
             val response = state.answers[question.id]
-            if (!onlyWrong || !question.isCorrect(response)) AnswerReview(index, question, response)
+            if (!onlyWrong || !question.isCorrect(response)) AnswerReview(index, question, response, state.exam.config.level)
         }
 
         Spacer(Modifier.size(12.dp))
@@ -766,7 +915,7 @@ private fun ResultsUI(
 }
 
 @Composable
-private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>?) {
+private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>?, level: JlptLevel) {
     val right = question.isCorrect(response)
     val success = MaterialTheme.extraColorScheme.success
     val error = MaterialTheme.colorScheme.error
@@ -808,6 +957,25 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
             )
         }
 
+        // What was heard, shown only now, and a way to hear the word or sentence again.
+        val spoken = remember(question) { question.spoken(level) }
+        val audio = question.audio
+        if (audio != null) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        stripFuriganaMarkup(audio.script),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontFamily = MaterialTheme.japaneseFontFamily
+                    )
+                    audio.translation?.takeIf { it.isNotBlank() }?.let {
+                        Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                spoken?.let { PlayButton(it) }
+            }
+        }
+
         if (question.isOrdering) {
             val sentence = { order: List<Int> ->
                 stripFuriganaMarkup(question.prefix.orEmpty()) +
@@ -822,13 +990,18 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
                 )
             }
             ReviewLine(label = "Right order", text = sentence(question.parts.indices.toList()), color = success)
+            if (spoken != null) PlayPill(spoken, "Listen")
         } else {
             if (question.prompt.isNotBlank()) {
-                Text(
-                    stripFuriganaMarkup(question.prompt),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontFamily = if (question.promptIsJapanese) MaterialTheme.japaneseFontFamily else null
-                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        stripFuriganaMarkup(question.prompt),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontFamily = if (question.promptIsJapanese) MaterialTheme.japaneseFontFamily else null,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (spoken != null && audio == null) PlayButton(spoken)
+                }
             }
             // Every choice: the right one green, a wrong pick red, the rest faded.
             val picked = response?.firstOrNull()
@@ -843,12 +1016,16 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(
-                            text = stripFuriganaMarkup(choice),
+                            text = (if (question.choicesSpoken) "${choiceIndex + 1}  " else "") + stripFuriganaMarkup(choice),
                             style = MaterialTheme.typography.titleMedium,
                             fontSize = if (question.choicesAreJapanese) 18.sp else 16.sp,
                             fontWeight = FontWeight.Medium,
                             fontFamily = if (question.choicesAreJapanese) MaterialTheme.japaneseFontFamily else null
                         )
+                        // Why this choice is right, or why it only sounds right.
+                        question.reasons.getOrNull(choiceIndex)?.takeIf { it.isNotBlank() }?.let {
+                            Text(it, style = MaterialTheme.typography.bodyMedium)
+                        }
                         if (choiceIndex == picked) {
                             Text(
                                 "Your answer",

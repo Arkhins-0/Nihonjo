@@ -19,6 +19,8 @@ import com.arkhins.nihonjo.core.getPrivateAppDataDirPath
 import com.arkhins.nihonjo.core.localFileUriToFilePath
 import com.arkhins.nihonjo.core.logger.LoggerConfiguration
 import com.arkhins.nihonjo.core.notification.IosReminderScheduler
+import com.arkhins.nihonjo.core.speech.IosSpeechEngine
+import com.arkhins.nihonjo.core.speech.SpeechEngine
 import com.arkhins.nihonjo.core.sync.IosSyncBackupFileProvider
 import com.arkhins.nihonjo.core.sync.SyncBackupFileProvider
 import com.arkhins.nihonjo.core.tts.KanaVoiceData
@@ -42,6 +44,8 @@ actual val platformComponentsModule: Module = module {
     single<AppDataDatabaseProvider> {
         IosAppDataDatabaseProvider()
     }
+
+    single<SpeechEngine> { IosSpeechEngine() }
 
     single<SyncBackupFileProvider> {
         IosSyncBackupFileProvider()
