@@ -74,6 +74,9 @@ interface PreferencesContract {
 
         /** Kanji and words marked as known: kept out of lessons and reviews. */
         val knownItems: SuspendedProperty<com.arkhins.nihonjo.core.srs.KnownItems>
+
+        /** The dictionary's last searches, newest first. */
+        val dictionaryRecentSearches: SuspendedProperty<List<String>>
     }
 
     interface PracticePreferences {

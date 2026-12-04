@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.exam.ExamConfig
 import com.arkhins.nihonjo.core.exam.ExamQuestion
+import com.arkhins.nihonjo.core.exam.ExamSection
 import com.arkhins.nihonjo.core.exam.PassMark
 import com.arkhins.nihonjo.core.exam.paperName
 import com.arkhins.nihonjo.core.exam.typeGrade
@@ -68,7 +69,6 @@ import com.arkhins.nihonjo.presentation.common.PullUpSheet
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialProgressBar
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
@@ -168,7 +168,7 @@ private fun TakingUI(
     var showFurigana by remember { mutableStateOf(false) }
 
     val speaking by viewModel.speaking.collectAsState()
-    val isPlaying = question.audio?.toSpeakText().let { it != null && it == speaking }
+    val isPlaying = question.audio?.toSpeakText(state.exam.config.level).let { it != null && it == speaking }
     // Leaving the test any way ends what is being said.
     DisposableEffect(Unit) { onDispose { viewModel.stopPlaying() } }
 
@@ -256,13 +256,16 @@ private fun TakingUI(
             )
         }
 
+        // The part in its colour: its pill and the progress bar.
+        val sectionTint = question.section.tint.color
         Column(Modifier.padding(horizontal = EditorialMargin, vertical = 8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                SectionChip(question.section)
                 Text(
-                    text = "${question.section.japanese}  ${question.section.label.uppercase()}",
+                    text = question.section.label.uppercase(),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = sectionTint,
                     modifier = Modifier.weight(1f)
                 )
                 Text(
@@ -273,7 +276,7 @@ private fun TakingUI(
                 )
             }
             Spacer(Modifier.size(8.dp))
-            EditorialProgressBar(state.answeredCount.toFloat() / questions.size)
+            TintedProgressBar(state.answeredCount.toFloat() / questions.size, color = sectionTint)
         }
 
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
@@ -595,7 +598,8 @@ private fun ListeningPlayer(isPlaying: Boolean, playsLeft: Int, once: Boolean, o
         Box(
             modifier = Modifier.size(64.dp).clip(CircleShape)
                 .background(
-                    if (canPlay || isPlaying) MaterialTheme.colorScheme.primary
+                    // Listening's own violet.
+                    if (canPlay || isPlaying) ExamSection.Listening.tint.color
                     else MaterialTheme.colorScheme.surfaceContainerHighest
                 )
                 .then(if (canPlay) Modifier.clickable(onClick = onPlay) else Modifier),
@@ -604,7 +608,7 @@ private fun ListeningPlayer(isPlaying: Boolean, playsLeft: Int, once: Boolean, o
             Icon(
                 imageVector = if (isPlaying) Icons.AutoMirrored.Rounded.VolumeUp else Icons.Rounded.PlayArrow,
                 contentDescription = if (canPlay) "Play" else null,
-                tint = if (canPlay || isPlaying) MaterialTheme.colorScheme.onPrimary
+                tint = if (canPlay || isPlaying) Color.White
                 else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(36.dp)
             )
@@ -816,7 +820,11 @@ private fun ResultsUI(
                         else MaterialTheme.colorScheme.onSurface
                     )
                 }
-                EditorialProgressBar(score.correct.toFloat() / score.total.coerceAtLeast(1), height = 6)
+                TintedProgressBar(
+                    fraction = score.correct.toFloat() / score.total.coerceAtLeast(1),
+                    color = score.section?.tint?.color ?: MaterialTheme.colorScheme.primary,
+                    height = 6
+                )
             }
         }
 

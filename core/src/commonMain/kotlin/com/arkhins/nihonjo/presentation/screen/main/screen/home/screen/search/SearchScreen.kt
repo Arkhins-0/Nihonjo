@@ -10,16 +10,26 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.ui
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.InfoScreenData
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.toInfoScreenData
 
+/**
+ * The dictionary. [showHeader] adds its own "Dictionary" title; leave it off where the page
+ * around it already has one (the Library tab).
+ */
 @Composable
 fun SearchScreen(
     mainNavigationState: MainNavigationState,
+    showHeader: Boolean = false,
     viewModel: SearchScreenContract.ViewModel = getMultiplatformViewModel()
 ) {
 
     SearchScreenUI(
         state = viewModel.state,
         radicalsState = viewModel.radicalsState,
+        home = viewModel.home,
+        showHeader = showHeader,
         onSubmitInput = { viewModel.search(it) },
+        onShowLevel = { viewModel.showLevel(it) },
+        onRememberSearch = { viewModel.rememberSearch(it) },
+        onClearRecentSearches = { viewModel.clearRecentSearches() },
         onRadicalsSectionExpanded = { viewModel.loadRadicalsData() },
         onRadicalsSelected = { viewModel.radicalsSearch(it) },
         onCharacterClick = {

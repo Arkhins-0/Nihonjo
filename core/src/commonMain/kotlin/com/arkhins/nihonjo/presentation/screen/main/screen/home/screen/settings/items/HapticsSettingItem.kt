@@ -21,7 +21,7 @@ class HapticsSettingItem(private val haptics: AppHaptics) : SettingsScreenContra
             message = if (enabled) "A light tap on choices, answers and buttons" else "No vibration",
             isEnabled = enabled,
             onToggled = { scope.launch { haptics.setEnabled(!enabled) } },
-            glyph = "触"
+            glyph = "振"
         )
     }
 

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -293,7 +294,12 @@ private fun CustomTestSheet(listeningAt: (JlptLevel) -> Boolean, onDismiss: () -
                     selected = on,
                     // At least one part stays on.
                     onClick = { if (on) { if (chosen.size > 1) sections.remove(section) } else sections.add(section) },
-                    label = { Text(section.label) }, colors = courseChipColors()
+                    label = { Text(section.label) },
+                    // Each part in its own colour, as in the test.
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = section.tint.soft,
+                        selectedLabelColor = section.tint.color
+                    )
                 )
             }
         }

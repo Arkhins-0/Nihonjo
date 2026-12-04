@@ -88,8 +88,16 @@ class DefaultSubscribeOnStatsDataUseCase(
             ),
             totalStats = getTotalStats(),
             streak = getStreak(today, resetTime),
-            forecast = getForecast(today, resetTime)
+            forecast = getForecast(today, resetTime),
+            lastWeek = getLastWeek(today, resetTime)
         )
+    }
+
+    /** The last seven study days, oldest first: whether each one had any reviews. */
+    private suspend fun getLastWeek(today: LocalDate, resetTime: LocalTime): List<Boolean> {
+        val first = today.minus(LastWeekDays - 1, DateTimeUnit.DAY)
+        val studied = getStatsForPeriod(first, today.plus(1, DateTimeUnit.DAY), resetTime).dateToReviewsMap
+        return (0 until LastWeekDays).map { studied[first.plus(it, DateTimeUnit.DAY)].orEmpty().isNotEmpty() }
     }
 
     private suspend fun getStreak(today: LocalDate, resetTime: LocalTime): StreakStats {
@@ -234,6 +242,7 @@ class DefaultSubscribeOnStatsDataUseCase(
     companion object {
         private val SingleReviewDurationLimit = 1.minutes
         private const val ForecastDays = 7
+        private const val LastWeekDays = 7
     }
 
 }

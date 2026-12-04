@@ -35,18 +35,20 @@ class WritingHintSettingItem(
 
     @Composable
     override fun content(mainNavigationState: MainNavigationState) {
-        val (title, detail) = when (mode.value) {
-            PreferencesWritingHintMode.OnlyNew -> "Trace new kanji only" to
+        // The choice in a word or two beside the chevron, and what it means under the title.
+        val (choice, detail) = when (mode.value) {
+            PreferencesWritingHintMode.OnlyNew -> "New only" to
                     "A new kanji is traced first, then written from memory. Reviews are from memory."
-            PreferencesWritingHintMode.All -> "Trace every kanji" to
+            PreferencesWritingHintMode.All -> "Trace all" to
                     "Every kanji is traced first, then written from memory."
-            PreferencesWritingHintMode.None -> "Write from memory" to
+            PreferencesWritingHintMode.None -> "From memory" to
                     "No strokes to trace, also for new kanji."
         }
         SettingsTextButton(
-            title = "Writing: $title",
+            title = "Writing practice",
             subtitle = "$detail Tap to change.",
             glyph = "書",
+            value = choice,
             onClick = {
                 val all = PreferencesWritingHintMode.entries
                 mode.value = all[(mode.value.ordinal + 1) % all.size]

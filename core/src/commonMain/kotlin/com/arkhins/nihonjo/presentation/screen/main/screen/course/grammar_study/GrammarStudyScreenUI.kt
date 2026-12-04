@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_study
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -10,10 +11,13 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -33,18 +37,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.GrammarQuizItem
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
 import com.arkhins.nihonjo.presentation.common.PlayButton
-import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.ChoiceState
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseBackButton
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseCard
-import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseChoice
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseContentMaxWidth
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseJapaneseText
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
@@ -53,6 +59,9 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseP
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseProgressBar
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.FuriganaToggle
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.GrammarLessonContent
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.GrammarSentence
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.WrongRed
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.courseChoiceColors
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_study.GrammarStudyScreenContract.ScreenState
 
 @Composable
@@ -78,9 +87,10 @@ fun GrammarStudyScreenUI(
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     CourseBackButton(navigateBack)
-                    if (session?.current != null) CourseProgressBar(session.progress, Modifier.weight(1f))
-                    else Box(Modifier.weight(1f))
-                    FuriganaToggle(showFurigana) { showFurigana = !showFurigana }
+                    if (session?.current != null) {
+                        CourseProgressBar(session.progress, Modifier.weight(1f), color = StudyTint.Grammar.color)
+                    } else Box(Modifier.weight(1f))
+                    FuriganaToggle(showFurigana, tint = StudyTint.Grammar) { showFurigana = !showFurigana }
                 }
 
                 when (val current = state.value) {
@@ -134,7 +144,8 @@ private fun LessonStep(step: GrammarStep.Lesson, showFurigana: Boolean, onNext: 
         CoursePrimaryButton(
             text = if (step.recap) "Continue" else "Practise it",
             onClick = onNext,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            modifier = Modifier.padding(horizontal = 16.dp),
+            color = StudyTint.Grammar.light
         )
     }
 }
@@ -149,6 +160,7 @@ private fun QuizStep(
     val quiz = step.quiz
     // Null until answered, then whether the answer was right.
     var result by remember(step) { mutableStateOf<Boolean?>(null) }
+    val haptic = rememberHaptic()
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
@@ -156,13 +168,17 @@ private fun QuizStep(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = if (quiz.isOrdering) "Put the parts in order" else "Choose what fits the blank",
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp)
+            text = (if (quiz.isOrdering) "Put the parts in order" else "Choose what fits the blank").uppercase(),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.2.sp,
+            color = StudyTint.Grammar.color,
+            modifier = Modifier.padding(horizontal = 8.dp)
         )
 
         val answered = { correct: Boolean ->
+            // Right is felt as a confirm, wrong as a firmer buzz.
+            haptic(if (correct) Haptic.Confirm else Haptic.Reject)
             result = correct
             onAnswered(correct)
         }
@@ -171,7 +187,7 @@ private fun QuizStep(
 
         result?.let { correct ->
             QuizFeedback(step, correct)
-            CoursePrimaryButton("Next", onNext)
+            CoursePrimaryButton("Next", onNext, color = StudyTint.Grammar.light)
         }
     }
 }
@@ -185,39 +201,99 @@ private fun ChoiceQuiz(
     onAnswered: (Boolean) -> Unit
 ) {
     var picked by remember(step) { mutableStateOf<Int?>(null) }
+    val amber = StudyTint.Grammar
 
-    CourseJapaneseText(
-        markup = quiz.sentence.orEmpty(),
-        showFurigana = showFurigana,
-        style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal),
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
-    )
+    // The sentence on its card, the blank underlined in amber; once answered, the pick is in it.
+    val shape = RoundedCornerShape(24.dp)
+    Box(
+        modifier = Modifier.fillMaxWidth()
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
+            .padding(horizontal = 18.dp, vertical = 22.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        GrammarSentence(
+            markup = quiz.sentence.orEmpty(),
+            showFurigana = showFurigana,
+            tint = amber,
+            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
+            blankFill = picked?.let { quiz.choices.getOrNull(it) },
+            blankColor = when (result) {
+                null -> null
+                true -> StudyTint.Sentences.color
+                false -> WrongRed
+            }
+        )
+    }
 
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        quiz.choices.forEachIndexed { index, choice ->
-            CourseChoice(
-                state = when {
-                    result == null -> ChoiceState.Idle
-                    index == quiz.answer -> ChoiceState.Right
-                    index == picked -> ChoiceState.Wrong
-                    else -> ChoiceState.Dimmed
-                },
-                onClick = {
-                    if (result == null) {
-                        picked = index
-                        onAnswered(index == quiz.answer)
+    // The choices as big tiles, two by two.
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        quiz.choices.indices.chunked(2).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { index ->
+                    val state = when {
+                        result == null -> if (picked == index) ChoiceState.Selected else ChoiceState.Idle
+                        index == quiz.answer -> ChoiceState.Right
+                        index == picked -> ChoiceState.Wrong
+                        else -> ChoiceState.Dimmed
                     }
+                    ChoiceTile(
+                        choice = quiz.choices[index],
+                        state = state,
+                        showFurigana = showFurigana,
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            if (result == null) {
+                                picked = index
+                                onAnswered(index == quiz.answer)
+                            }
+                        }
+                    )
                 }
-            ) {
-                // Choices carry readings like the sentence does, and follow the furigana switch.
-                CourseJapaneseText(
-                    markup = choice,
-                    showFurigana = showFurigana,
-                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp, fontWeight = FontWeight.Medium),
-                    modifier = Modifier.weight(1f)
-                )
+                if (row.size == 1) Spacer(Modifier.weight(1f))
             }
         }
+    }
+}
+
+/** One choice as a big tile: picked in amber, then right green or wrong red. */
+@Composable
+private fun ChoiceTile(
+    choice: String,
+    state: ChoiceState,
+    showFurigana: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val colors = courseChoiceColors(state, StudyTint.Grammar)
+    val shape = RoundedCornerShape(16.dp)
+    Box(
+        modifier = modifier
+            .heightIn(min = 64.dp)
+            .clip(shape)
+            .background(if (state == ChoiceState.Idle) MaterialTheme.colorScheme.surfaceContainerLowest else colors.container)
+            .border(
+                1.5.dp,
+                if (state == ChoiceState.Idle || state == ChoiceState.Dimmed) MaterialTheme.colorScheme.outlineVariant
+                else colors.border,
+                shape
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        // Choices carry readings like the sentence does, and follow the furigana switch.
+        CourseJapaneseText(
+            markup = choice,
+            showFurigana = showFurigana,
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontSize = 19.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            ),
+            color = colors.content
+        )
     }
 }
 
@@ -241,7 +317,7 @@ private fun OrderingQuiz(
         if (candidate == inOrder && inOrder.size > 1) inOrder.reversed() else candidate
     }
     val sentenceStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal)
-    val success = MaterialTheme.extraColorScheme.success
+    val success = StudyTint.Sentences.color
 
     CourseCard {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -258,7 +334,7 @@ private fun OrderingQuiz(
                         border = when {
                             result == null -> MaterialTheme.colorScheme.outline
                             partIndex == slot -> success
-                            else -> MaterialTheme.colorScheme.error
+                            else -> WrongRed
                         },
                         onClick = { if (result == null && partIndex != null) order.remove(partIndex) }
                     )
@@ -278,8 +354,8 @@ private fun OrderingQuiz(
                 PartChip(
                     text = quiz.parts[index],
                     showFurigana = showFurigana,
-                    border = MaterialTheme.colorScheme.primary,
-                    container = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                    border = StudyTint.Grammar.color,
+                    container = StudyTint.Grammar.soft,
                     onClick = { order.add(index) }
                 )
             }
@@ -287,7 +363,8 @@ private fun OrderingQuiz(
         CoursePrimaryButton(
             text = "Check",
             enabled = order.size == quiz.parts.size,
-            onClick = { onAnswered(order.toList() == quiz.parts.indices.toList()) }
+            onClick = { onAnswered(order.toList() == quiz.parts.indices.toList()) },
+            color = StudyTint.Grammar.light
         )
     } else {
         Text(
@@ -302,7 +379,7 @@ private fun OrderingQuiz(
 
 @Composable
 private fun QuizFeedback(step: GrammarStep.Quiz, correct: Boolean) {
-    val accent = if (correct) MaterialTheme.extraColorScheme.success else MaterialTheme.colorScheme.error
+    val accent = if (correct) StudyTint.Sentences.color else WrongRed
     CourseCard {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -312,7 +389,7 @@ private fun QuizFeedback(step: GrammarStep.Quiz, correct: Boolean) {
                     color = accent,
                     modifier = Modifier.weight(1f)
                 )
-                PlayButton(remember(step) { speakTextOfMarkup(step.quiz.completeSentence()) })
+                PlayButton(remember(step) { speakTextOfMarkup(step.quiz.completeSentence()) }, tint = StudyTint.Grammar.color)
             }
             if (step.quiz.en.isNotBlank()) Text(step.quiz.en, style = MaterialTheme.typography.bodyLarge)
             Text(

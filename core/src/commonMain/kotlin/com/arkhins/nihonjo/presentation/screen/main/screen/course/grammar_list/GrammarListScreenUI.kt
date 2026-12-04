@@ -11,9 +11,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.arkhins.nihonjo.core.course.JlptLevel
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.grammarKeys
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CoursePage
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseRow
@@ -61,13 +64,16 @@ fun GrammarListScreenUI(
                         title = point.pattern,
                         description = point.meaning,
                         modifier = Modifier.padding(horizontal = 16.dp),
+                        // The point's own words on an amber tile: は for 〜は〜です.
+                        glyph = remember(point.pattern) { grammarKeys(point.pattern).lastOrNull()?.take(2) ?: "文" },
+                        tint = StudyTint.Grammar,
                         onClick = { onPointClick(point) },
                         trailing = {
                             Icon(
                                 imageVector = if (point.started) Icons.Rounded.Check else Icons.Rounded.ChevronRight,
                                 contentDescription = if (point.started) "Started" else null,
                                 modifier = Modifier.size(24.dp),
-                                tint = if (point.started) MaterialTheme.colorScheme.primary
+                                tint = if (point.started) StudyTint.Grammar.color
                                 else MaterialTheme.colorScheme.outline
                             )
                         }

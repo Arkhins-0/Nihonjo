@@ -55,8 +55,8 @@ class ThemeSettingItem(
 
         SettingsTextButton(
             title = resolveString { settings.themeTitle },
-            subtitle = resolveString(currentTheme.titleResolver),
             glyph = "色",
+            value = resolveString(currentTheme.titleResolver),
             onClick = { showPicker = true }
         )
 

@@ -21,6 +21,7 @@ import kotlinx.datetime.daysUntil
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.RefreshableStats
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.TimePeriodStats
 import kotlin.math.ceil
@@ -29,7 +30,7 @@ private val MonthNames = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul",
 
 /**
  * A year of study, one square per day in week columns (Sunday at the top), with the month
- * names above. A studied day is rose, fuller the more reviews it had; today has an outline.
+ * names above. A studied day is green, fuller the more reviews it had; today has an outline.
  * It scrolls sideways and opens near today.
  */
 @Composable
@@ -63,7 +64,8 @@ fun StatsYearCalendar(
     val initialScrollPx = with(LocalDensity.current) { initialScrollDp.roundToPx() }
 
     val emptyColor = MaterialTheme.colorScheme.surfaceContainerHigh
-    val studiedColor = MaterialTheme.colorScheme.primary
+    // Studied days in green shades, the Sentences colour.
+    val studiedColor = StudyTint.Sentences.color
     val todayColor = MaterialTheme.colorScheme.onSurface
     val labelStyle = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
     val textMeasurer = rememberTextMeasurer()

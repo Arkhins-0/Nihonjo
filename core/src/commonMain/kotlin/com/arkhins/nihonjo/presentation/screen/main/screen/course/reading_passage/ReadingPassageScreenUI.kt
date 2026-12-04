@@ -1,30 +1,46 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_passage
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.rememberLazyListState
+import kotlinx.coroutines.launch
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import org.koin.compose.koinInject
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.ReadingQuestion
+import com.arkhins.nihonjo.core.speech.JapaneseSpeech
+import com.arkhins.nihonjo.core.speech.SpeakText
+import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
 import com.arkhins.nihonjo.core.speech.speakTextOfWord
 import com.arkhins.nihonjo.presentation.common.PlayButton
-import com.arkhins.nihonjo.presentation.common.PlayPill
-import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.ChoiceState
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseCard
@@ -40,6 +56,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseS
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.FuriganaToggle
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.readingKindLabel
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_passage.ReadingPassageScreenContract.ScreenState
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.TintedPlayButton
 
 @Composable
 fun ReadingPassageScreenUI(
@@ -50,6 +67,9 @@ fun ReadingPassageScreenUI(
 ) {
     var showFurigana by rememberSaveable { mutableStateOf(true) }
     var showTranslation by rememberSaveable { mutableStateOf(false) }
+    val green = StudyTint.Sentences
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
 
     // Readings show only over kanji not met yet; the toggle still hides them all.
     ProvideKnownKanji {
@@ -57,7 +77,8 @@ fun ReadingPassageScreenUI(
         title = "Reading",
         glyph = "読",
         onBack = navigateBack,
-        actions = { FuriganaToggle(showFurigana) { showFurigana = !showFurigana } }
+        actions = { FuriganaToggle(showFurigana, tint = green) { showFurigana = !showFurigana } },
+        listState = listState
     ) {
         when (val current = state.value) {
             ScreenState.Loading -> item { CourseLoading(Modifier.padding(top = 48.dp)) }
@@ -84,7 +105,7 @@ fun ReadingPassageScreenUI(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
-                            CourseLevelBadge(current.level)
+                            CourseLevelBadge(current.level, tinted = true)
                             Text(
                                 text = readingKindLabel(passage.kind),
                                 style = MaterialTheme.typography.labelLarge,
@@ -107,9 +128,9 @@ fun ReadingPassageScreenUI(
                             )
                             NoticeCard(text = passage.text, showFurigana = showFurigana)
                         } else {
-                            PlayPill(
+                            ReadAloudPlayer(
                                 text = remember(passage) { speakTextOfMarkup(paragraphs.joinToString("\n")) },
-                                label = "Read aloud"
+                                tint = green
                             )
                         }
                         // A little larger than body text; the line height is left to make room for furigana.
@@ -163,6 +184,18 @@ fun ReadingPassageScreenUI(
                     }
                 }
 
+                // Down to the questions, in green, once the passage is read.
+                if (!checked && passage.questions.isNotEmpty()) item {
+                    // Header, passage, the words card when there is one, this button: then the questions.
+                    val questionsIndex = 3 + (if (passage.vocab.isNotEmpty()) 1 else 0)
+                    CoursePrimaryButton(
+                        text = "Questions (${passage.questions.size})",
+                        onClick = { scope.launch { listState.animateScrollToItem(questionsIndex) } },
+                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp),
+                        color = green.light
+                    )
+                }
+
                 item { CourseSectionTitle("Questions", Modifier.padding(start = 16.dp, top = 16.dp)) }
 
                 passage.questions.forEachIndexed { index, question ->
@@ -184,7 +217,9 @@ fun ReadingPassageScreenUI(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         if (!checked) {
-                            CoursePrimaryButton("Check answers", onCheckAnswers, enabled = current.allAnswered)
+                            CoursePrimaryButton(
+                                "Check answers", onCheckAnswers, enabled = current.allAnswered, color = green.light
+                            )
                         } else {
                             val total = passage.questions.size
                             val correct = current.correctCount
@@ -192,7 +227,7 @@ fun ReadingPassageScreenUI(
                                 Text(
                                     text = "$correct of $total right",
                                     style = MaterialTheme.typography.titleLarge,
-                                    color = if (correct == total) MaterialTheme.extraColorScheme.success
+                                    color = if (correct == total) green.color
                                     else MaterialTheme.colorScheme.onSurface
                                 )
                                 TextButton(
@@ -205,7 +240,7 @@ fun ReadingPassageScreenUI(
                                     Text(passage.translation, style = MaterialTheme.typography.bodyLarge)
                                 }
                             }
-                            CoursePrimaryButton("Done", navigateBack)
+                            CoursePrimaryButton("Done", navigateBack, color = green.light)
                         }
                     }
                 }
@@ -241,7 +276,8 @@ private fun QuestionBlock(
                     picked == index -> ChoiceState.Wrong
                     else -> ChoiceState.Dimmed
                 },
-                onClick = { onPick(index) }
+                onClick = { onPick(index) },
+                tint = StudyTint.Sentences
             ) {
                 // Choices carry readings like the passage does, and follow the furigana switch.
                 CourseJapaneseText(
@@ -262,3 +298,46 @@ private fun QuestionBlock(
         }
     }
 }
+
+/**
+ * The whole passage read aloud, as a player row in the reading green: a round play button and
+ * "Read aloud", with a running bar while it speaks. Nothing where there is no Japanese voice.
+ */
+@Composable
+private fun ReadAloudPlayer(text: SpeakText, tint: StudyTint) {
+    val speech = koinInject<JapaneseSpeech>()
+    if (speech.availability.collectAsState().value != SpeechAvailability.Ready || text.isBlank) return
+    val speaking = speech.speaking.collectAsState().value == text
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        modifier = Modifier.fillMaxWidth().clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        TintedPlayButton(text = text, color = tint.color)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                text = if (speaking) "Reading aloud…" else "Read aloud",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            if (speaking) {
+                LinearProgressIndicator(
+                    modifier = Modifier.fillMaxWidth().height(5.dp).clip(CircleShape),
+                    color = tint.color,
+                    trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                )
+            } else {
+                Box(
+                    Modifier.fillMaxWidth().height(5.dp).clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                )
+            }
+        }
+    }
+}
+

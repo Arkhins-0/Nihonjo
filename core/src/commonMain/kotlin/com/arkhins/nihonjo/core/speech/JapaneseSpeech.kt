@@ -36,7 +36,9 @@ data class SpeakText(
     /** A conversation: the speaker of each line of [kana] (N, M, F, M2, F2), told apart by pitch. */
     val voices: List<String> = emptyList(),
     /** The listening item this is the text of: its recording is played where the level's pack is on the device. */
-    val clip: String? = null
+    val clip: String? = null,
+    /** How much the device's voice slows down for the JLPT level ([listeningLevelRate]); recordings are already at that speed. */
+    val levelRate: Float = 1f
 ) {
     val isBlank: Boolean get() = kana.isBlank()
 
@@ -50,7 +52,7 @@ data class SpeakText(
             val voice = voices.getOrNull(index)
             val turn = index > 0 && voice != voices.getOrNull(index - 1)
             sentencesOf(line).mapIndexed { part, sentence ->
-                Utterance(sentence, pitch = SpeakerPitch[voice] ?: 1f, afterPause = turn && part == 0)
+                Utterance(sentence, pitch = SpeakerPitch[voice] ?: 1f, afterPause = turn && part == 0, line = index)
             }
         }
     }
@@ -77,8 +79,8 @@ data class SpeakText(
     }
 }
 
-/** One thing for the voice to say. [afterPause] marks a change of speaker. */
-data class Utterance(val text: String, val pitch: Float = 1f, val afterPause: Boolean = false)
+/** One thing for the voice to say. [afterPause] marks a change of speaker; [line] is its line of a conversation. */
+data class Utterance(val text: String, val pitch: Float = 1f, val afterPause: Boolean = false, val line: Int = 0)
 
 /** A word: its kana reading, and how it is written. */
 fun speakTextOfWord(kana: String, written: String? = null) = SpeakText(kana = kana, display = written ?: kana)
@@ -170,6 +172,18 @@ fun speakTextOfReadings(on: List<String>, kun: List<String>): SpeakText {
     return SpeakText(kana = readings, display = readings)
 }
 
+/**
+ * How much slower than the chosen speed the device's voice reads a level's listening, so it
+ * comes near the real test: about 5 morae a second at N5, up to natural speed (7) at N1.
+ */
+fun listeningLevelRate(levelNumber: Int): Float = when (levelNumber) {
+    5 -> 0.72f
+    4 -> 0.80f
+    3 -> 0.88f
+    2 -> 0.96f
+    else -> 1f
+}
+
 /** How fast the voice speaks. */
 enum class SpeechRate(val factor: Float) {
     Slow(0.75f),
@@ -223,6 +237,11 @@ class JapaneseSpeech(
     /** What is being said right now, so a play button can show a stop sign for its own text only. */
     val speaking: StateFlow<SpeakText?> = _speaking
 
+    private val _speakingLine = MutableStateFlow<Int?>(null)
+
+    /** The line of a conversation the device's voice is saying; null otherwise, and while a recording plays. */
+    val speakingLine: StateFlow<Int?> = _speakingLine
+
     // Tells an utterance's own ending apart from being replaced by a newer one.
     private var current = 0
 
@@ -250,6 +269,7 @@ class JapaneseSpeech(
             val factor = (rate ?: appPreferences.speechRate.get()).factor
             val id = ++current
             _speaking.value = text
+            _speakingLine.value = null
             try {
                 if (recording != null) {
                     engine.stop()
@@ -262,21 +282,27 @@ class JapaneseSpeech(
                     return@withContext
                 }
                 clips.stop()
+                // Only the device's voice is slowed to the level: recordings are made at its speed.
+                val voiceFactor = factor * text.levelRate
                 for (utterance in text.utterances()) {
                     if (current != id) break
                     if (utterance.afterPause) {
                         delay(TurnPause)
                         if (current != id) break
                     }
+                    if (text.voices.isNotEmpty()) _speakingLine.value = utterance.line
                     suspendCancellableCoroutine { continuation ->
-                        engine.speak(utterance.text, factor, utterance.pitch) {
+                        engine.speak(utterance.text, voiceFactor, utterance.pitch) {
                             if (continuation.isActive) continuation.resume(Unit)
                         }
                         continuation.invokeOnCancellation { if (current == id) engine.stop() }
                     }
                 }
             } finally {
-                if (current == id) _speaking.value = null
+                if (current == id) {
+                    _speaking.value = null
+                    _speakingLine.value = null
+                }
             }
         }
     }
@@ -289,6 +315,7 @@ class JapaneseSpeech(
     fun stop() {
         current++
         _speaking.value = null
+        _speakingLine.value = null
         engine.stop()
         clips.stop()
     }

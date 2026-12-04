@@ -25,9 +25,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.offset
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.levelTint
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -53,6 +57,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -68,7 +73,6 @@ import com.arkhins.nihonjo.core.course.KnownKanji
 import com.arkhins.nihonjo.core.course.unmetKanjiParts
 import com.arkhins.nihonjo.core.course.parseFuriganaMarkup
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
-import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.common.ui.FuriganaText
 
@@ -88,11 +92,14 @@ fun CoursePage(
     subtitle: String? = null,
     glyph: String? = null,
     actions: @Composable RowScope.() -> Unit = {},
+    /** For a page that scrolls itself to a part, like a passage's questions. */
+    listState: LazyListState = rememberLazyListState(),
     content: LazyListScope.() -> Unit
 ) {
     Scaffold { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
             LazyColumn(
+                state = listState,
                 modifier = Modifier.fillMaxHeight().widthIn(max = CourseContentMaxWidth),
                 contentPadding = PaddingValues(bottom = 32.dp)
             ) {
@@ -203,12 +210,15 @@ fun CourseSectionTitle(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** The character that stands for a row, in the accent colour on a soft tile. */
+/**
+ * The character that stands for a row, on a soft tile: in the part's colour when given a
+ * [tint] (grammar amber, reading green), in the accent colour otherwise.
+ */
 @Composable
-fun CourseGlyphTile(glyph: String) {
+fun CourseGlyphTile(glyph: String, tint: StudyTint? = null) {
     Box(
         modifier = Modifier.size(40.dp)
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f), RoundedCornerShape(12.dp)),
+            .background(tint?.soft ?: MaterialTheme.colorScheme.primary.copy(alpha = 0.14f), RoundedCornerShape(12.dp)),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -216,7 +226,8 @@ fun CourseGlyphTile(glyph: String) {
             fontSize = 20.sp,
             fontFamily = MaterialTheme.japaneseFontFamily,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.primary
+            color = tint?.color ?: MaterialTheme.colorScheme.primary,
+            maxLines = 1
         )
     }
 }
@@ -229,6 +240,8 @@ fun CourseRow(
     modifier: Modifier = Modifier,
     glyph: String? = null,
     onClick: (() -> Unit)? = null,
+    /** The colour of the glyph tile: the part the row belongs to. */
+    tint: StudyTint? = null,
     trailing: @Composable (() -> Unit)? = null
 ) {
     Row(
@@ -238,7 +251,7 @@ fun CourseRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        if (glyph != null) CourseGlyphTile(glyph)
+        if (glyph != null) CourseGlyphTile(glyph, tint)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             if (description != null) {
@@ -255,13 +268,14 @@ fun CourseRow(
     }
 }
 
+/** The level as a small badge; [tinted] gives it the level's own colour (N5 green, N4 blue…). */
 @Composable
-fun CourseLevelBadge(level: JlptLevel, modifier: Modifier = Modifier) {
+fun CourseLevelBadge(level: JlptLevel, modifier: Modifier = Modifier, tinted: Boolean = false) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(8.dp),
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+        shape = if (tinted) CircleShape else RoundedCornerShape(8.dp),
+        color = if (tinted) levelTint(level.label).light else MaterialTheme.colorScheme.primaryContainer,
+        contentColor = if (tinted) Color.White else MaterialTheme.colorScheme.onPrimaryContainer
     ) {
         Text(
             text = level.label,
@@ -293,14 +307,14 @@ fun CourseProgressRow(label: String, done: Int, total: Int) {
 }
 
 @Composable
-fun CourseProgressBar(fraction: Float, modifier: Modifier = Modifier) {
+fun CourseProgressBar(fraction: Float, modifier: Modifier = Modifier, color: Color? = null) {
     Box(
         modifier = modifier.fillMaxWidth().height(6.dp).clip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
     ) {
         Box(
             Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f)).clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary)
+                .background(color ?: MaterialTheme.colorScheme.primary)
         )
     }
 }
@@ -309,16 +323,20 @@ fun CourseProgressBar(fraction: Float, modifier: Modifier = Modifier) {
 
 // region Controls
 
+/** The page's main action; [color] fills it in a part's colour (grammar amber, reading green). */
 @Composable
 fun CoursePrimaryButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    color: Color? = null
 ) {
     Button(
         onClick = onClick,
         enabled = enabled,
+        colors = if (color != null) ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White)
+        else ButtonDefaults.buttonColors(),
         modifier = modifier.fillMaxWidth().heightIn(min = 52.dp)
     ) {
         Text(text, style = MaterialTheme.typography.titleMedium)
@@ -347,17 +365,51 @@ fun courseChipColors(): SelectableChipColors = FilterChipDefaults.filterChipColo
     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
 )
 
+/** The furigana switch; with a [tint] it is on in the page's colour. */
 @Composable
-fun FuriganaToggle(showFurigana: Boolean, onToggle: () -> Unit) {
+fun FuriganaToggle(showFurigana: Boolean, tint: StudyTint? = null, onToggle: () -> Unit) {
     FilterChip(
         selected = showFurigana,
         onClick = onToggle,
         label = { Text("Furigana") },
-        colors = courseChipColors()
+        colors = if (tint == null) courseChipColors() else FilterChipDefaults.filterChipColors(
+            selectedContainerColor = tint.soft,
+            selectedLabelColor = tint.color
+        )
     )
 }
 
 enum class ChoiceState { Idle, Selected, Right, Wrong, Dimmed }
+
+/** The colours of an answer in each state. */
+data class CourseChoiceColors(val container: Color, val content: Color, val border: Color)
+
+/**
+ * An answer's colours: picked in the page's [tint] (the accent when none), right in the
+ * sentences green, wrong in the "Again" red, the rest faded.
+ */
+@Composable
+fun courseChoiceColors(state: ChoiceState, tint: StudyTint? = null): CourseChoiceColors {
+    val scheme = MaterialTheme.colorScheme
+    val right = StudyTint.Sentences
+    return when (state) {
+        ChoiceState.Idle -> CourseChoiceColors(scheme.surfaceContainer, scheme.onSurface, Color.Transparent)
+
+        ChoiceState.Selected -> if (tint != null) CourseChoiceColors(tint.soft, tint.color, tint.color)
+        else CourseChoiceColors(scheme.primaryContainer, scheme.onPrimaryContainer, scheme.primary)
+
+        ChoiceState.Right -> CourseChoiceColors(right.soft, scheme.onSurface, right.color)
+
+        ChoiceState.Wrong -> CourseChoiceColors(
+            WrongRed.copy(alpha = 0.13f).compositeOver(scheme.surface), WrongRed, WrongRed
+        )
+
+        ChoiceState.Dimmed -> CourseChoiceColors(scheme.surfaceContainer, scheme.onSurface.copy(alpha = 0.5f), Color.Transparent)
+    }
+}
+
+/** The red of a wrong answer, the same as the "Again" button's. */
+val WrongRed = Color(0xFFE5484D)
 
 /** One answer to pick. After checking, the right one turns green and a wrong pick red. */
 @Composable
@@ -365,47 +417,22 @@ fun CourseChoice(
     state: ChoiceState,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    /** The page's colour for a picked answer. */
+    tint: StudyTint? = null,
     content: @Composable RowScope.() -> Unit
 ) {
     val haptic = rememberHaptic()
     // A wrong pick is felt as well as seen.
     LaunchedEffect(state) { if (state == ChoiceState.Wrong) haptic(Haptic.Reject) }
-    val scheme = MaterialTheme.colorScheme
-    val success = MaterialTheme.extraColorScheme.success
-    val container: Color
-    val contentColor: Color
-    val border: Color
-    when (state) {
-        ChoiceState.Idle -> {
-            container = scheme.surfaceContainer; contentColor = scheme.onSurface; border = Color.Transparent
-        }
-
-        ChoiceState.Selected -> {
-            container = scheme.primaryContainer; contentColor = scheme.onPrimaryContainer; border = scheme.primary
-        }
-
-        ChoiceState.Right -> {
-            container = success.copy(alpha = 0.16f); contentColor = scheme.onSurface; border = success
-        }
-
-        ChoiceState.Wrong -> {
-            container = scheme.errorContainer; contentColor = scheme.onErrorContainer; border = scheme.error
-        }
-
-        ChoiceState.Dimmed -> {
-            container = scheme.surfaceContainer
-            contentColor = scheme.onSurface.copy(alpha = 0.5f)
-            border = Color.Transparent
-        }
-    }
+    val colors = courseChoiceColors(state, tint)
     Surface(
         modifier = modifier.fillMaxWidth()
             .clip(MaterialTheme.shapes.small)
-            .border(1.5.dp, border, MaterialTheme.shapes.small)
+            .border(1.5.dp, colors.border, MaterialTheme.shapes.small)
             .clickable { haptic(Haptic.Tick); onClick() },
         shape = MaterialTheme.shapes.small,
-        color = container,
-        contentColor = contentColor
+        color = colors.container,
+        contentColor = colors.content
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
@@ -414,8 +441,8 @@ fun CourseChoice(
         ) {
             content()
             when (state) {
-                ChoiceState.Right -> Icon(Icons.Rounded.Check, null, Modifier.size(20.dp), tint = success)
-                ChoiceState.Wrong -> Icon(Icons.Rounded.Close, null, Modifier.size(20.dp), tint = scheme.error)
+                ChoiceState.Right -> Icon(Icons.Rounded.Check, null, Modifier.size(20.dp), tint = StudyTint.Sentences.color)
+                ChoiceState.Wrong -> Icon(Icons.Rounded.Close, null, Modifier.size(20.dp), tint = WrongRed)
                 else -> Unit
             }
         }

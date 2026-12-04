@@ -31,6 +31,9 @@ interface ListeningSessionScreenContract {
         /** What is being said right now, so the play button can show that it is playing. */
         val speaking: StateFlow<SpeakText?>
 
+        /** The line of the conversation being said, to light up its bubble; null when unknown. */
+        val speakingLine: StateFlow<Int?>
+
         fun start(config: ListeningConfig)
 
         /** Plays the current question again, at the usual speed or slowly. */
@@ -133,6 +136,7 @@ class ListeningSessionViewModel(
     override val state: StateFlow<ListeningSessionScreenContract.ScreenState> = _state
 
     override val speaking: StateFlow<SpeakText?> get() = speech.speaking
+    override val speakingLine: StateFlow<Int?> get() = speech.speakingLine
 
     private var config: ListeningConfig? = null
     private var examples: Map<ListeningType, List<ExamQuestion>> = emptyMap()
@@ -204,8 +208,9 @@ class ListeningSessionViewModel(
     }
 
     override fun playExample(slow: Boolean) {
-        val audio = asking()?.example?.questions?.firstOrNull()?.audio ?: return
-        speech.speak(audio.toSpeakText(), if (slow) SpeechRate.Slow else null)
+        val asking = asking() ?: return
+        val audio = asking.example?.questions?.firstOrNull()?.audio ?: return
+        speech.speak(audio.toSpeakText(asking.config.level), if (slow) SpeechRate.Slow else null)
     }
 
     override fun closeExample() {
@@ -220,8 +225,10 @@ class ListeningSessionViewModel(
     private fun asking() = _state.value as? ListeningSessionScreenContract.ScreenState.Asking
 
     override fun play(slow: Boolean) {
-        val audio = asking()?.question?.audio ?: return
-        speech.speak(audio.toSpeakText(), if (slow) SpeechRate.Slow else null)
+        val asking = asking() ?: return
+        val audio = asking.question.audio ?: return
+        // The device's voice reads at the level's test speed; a recording already is.
+        speech.speak(audio.toSpeakText(asking.config.level), if (slow) SpeechRate.Slow else null)
     }
 
     override fun stopPlaying() = speech.stop()

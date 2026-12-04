@@ -46,6 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.exam.ExamQuestion
 import com.arkhins.nihonjo.core.exam.QuestionKind
@@ -64,6 +65,7 @@ import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialProgressBar
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
@@ -106,7 +108,7 @@ fun ListeningSessionScreen(
 
         is ScreenState.Asking -> {
             val example = current.example
-            if (example != null) ExampleUI(example, viewModel) else AskingUI(current, viewModel, onLeave = back)
+            if (example != null) ExampleUI(example, current.config.level, viewModel) else AskingUI(current, viewModel, onLeave = back)
         }
 
         is ScreenState.Finished -> ResultsUI(
@@ -130,7 +132,9 @@ private fun AskingUI(
     val question = state.question
     val response = state.response
     val speaking by viewModel.speaking.collectAsState()
-    val isPlaying = question.audio?.toSpeakText().let { it != null && it == speaking }
+    val speakingLine by viewModel.speakingLine.collectAsState()
+    val level = state.config.level
+    val isPlaying = question.audio?.toSpeakText(level).let { it != null && it == speaking }
 
     var confirmLeave by remember { mutableStateOf(false) }
     var showFurigana by remember { mutableStateOf(true) }
@@ -167,12 +171,30 @@ private fun AskingUI(
         }
 
         Column(Modifier.padding(horizontal = EditorialMargin, vertical = 8.dp)) {
+            // One bar per question, and the level with how fast it is spoken.
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                SegmentedProgress(
+                    segments = state.questions.mapIndexed { index, item ->
+                        val answer = state.responses[item.id]
+                        when {
+                            answer != null -> if (answer.correct) SegmentState.Right else SegmentState.Wrong
+                            index == state.current -> SegmentState.Current
+                            else -> SegmentState.Ahead
+                        }
+                    },
+                    right = MaterialTheme.extraColorScheme.success,
+                    wrong = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.weight(1f)
+                )
+                SpeedChip(level)
+            }
+            Spacer(Modifier.size(10.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = "聴解  ${state.config.name.uppercase()}",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = StudyTint.Dialogue.color,
                     modifier = Modifier.weight(1f)
                 )
                 Text(
@@ -182,8 +204,6 @@ private fun AskingUI(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Spacer(Modifier.size(8.dp))
-            EditorialProgressBar(state.responses.size.toFloat() / state.questions.size)
         }
 
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
@@ -221,7 +241,7 @@ private fun AskingUI(
                     Choices(question, response, showFurigana, onPick = viewModel::answer)
                 }
 
-                if (response != null) Feedback(question, response, showFurigana)
+                if (response != null) Feedback(question, response, showFurigana, playingLine = speakingLine.takeIf { isPlaying })
             }
         }
 
@@ -253,9 +273,10 @@ private const val NoChoice = -1
  * starts: how it goes, a recording to hear, its answer and the reason for every choice.
  */
 @Composable
-private fun ExampleUI(example: WorkedExample, viewModel: ListeningSessionScreenContract.ViewModel) {
+private fun ExampleUI(example: WorkedExample, level: JlptLevel, viewModel: ListeningSessionScreenContract.ViewModel) {
     val speaking by viewModel.speaking.collectAsState()
-    val isPlaying = example.questions.first().audio?.toSpeakText().let { it != null && it == speaking }
+    val speakingLine by viewModel.speakingLine.collectAsState()
+    val isPlaying = example.questions.first().audio?.toSpeakText(level).let { it != null && it == speaking }
     var showFurigana by remember { mutableStateOf(true) }
     MultiplatformBackHandler { viewModel.closeExample() }
 
@@ -270,6 +291,7 @@ private fun ExampleUI(example: WorkedExample, viewModel: ListeningSessionScreenC
         ) {
             IconButton(onClick = viewModel::closeExample) { Icon(Icons.Rounded.Close, "Close the example") }
             Spacer(Modifier.weight(1f))
+            SpeedChip(level)
             FuriganaToggle(showFurigana) { showFurigana = !showFurigana }
         }
 
@@ -330,7 +352,12 @@ private fun ExampleUI(example: WorkedExample, viewModel: ListeningSessionScreenC
                     }
                     Choices(question, answered, showFurigana, onPick = {})
                     // Two questions on one recording: what is said is written out once.
-                    Feedback(question, answered, showFurigana, heading = "The answer, and why", script = index == 0)
+                    Feedback(
+                        question, answered, showFurigana,
+                        heading = "The answer, and why",
+                        script = index == 0,
+                        playingLine = speakingLine.takeIf { isPlaying }
+                    )
                 }
             }
         }
@@ -448,7 +475,9 @@ private fun Feedback(
     showFurigana: Boolean,
     /** Said in place of the verdict, for a worked example. */
     heading: String? = null,
-    script: Boolean = true
+    script: Boolean = true,
+    /** The line of the conversation being said, lit up in its bubble. */
+    playingLine: Int? = null
 ) {
     val accent = when {
         heading != null -> MaterialTheme.colorScheme.primary
@@ -456,6 +485,19 @@ private fun Feedback(
         else -> MaterialTheme.colorScheme.error
     }
     val audio = question.audio
+    // A conversation is shown as its speakers' bubbles, above the verdict and the reasons.
+    val conversation = remember(audio) { audio?.conversation() }
+    if (conversation != null && script) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(
+                text = "WHAT WAS SAID",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = StudyTint.Dialogue.color
+            )
+            Conversation(conversation, showFurigana = showFurigana, playingLine = playingLine)
+        }
+    }
     CourseCard {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -463,7 +505,7 @@ private fun Feedback(
                 style = MaterialTheme.typography.titleMedium,
                 color = accent
             )
-            if (audio != null && script) {
+            if (audio != null && script && conversation == null) {
                 val japanese = audio.script.split("\n").filter { it.isNotBlank() }
                 val english = audio.translation.orEmpty().split("\n").filter { it.isNotBlank() }
                 if (japanese.size > 1 && english.size == japanese.size) {
@@ -737,7 +779,7 @@ private fun ResultsUI(
 
         EditorialSection("What you heard", "答え")
         state.questions.forEachIndexed { index, question ->
-            AnswerRow(index, question, state.responses[question.id])
+            AnswerRow(index, question, state.responses[question.id], state.config.level)
         }
 
         Spacer(Modifier.size(12.dp))
@@ -756,7 +798,7 @@ private fun ResultsUI(
 
 /** One question in the results: what was said, what it means, and the answer given when it was wrong. */
 @Composable
-private fun AnswerRow(index: Int, question: ExamQuestion, response: ListeningResponse?) {
+private fun AnswerRow(index: Int, question: ExamQuestion, response: ListeningResponse?, level: JlptLevel) {
     val right = response?.correct == true
     val verdictColor = if (right) MaterialTheme.extraColorScheme.success else MaterialTheme.colorScheme.error
     val audio = question.audio
@@ -804,7 +846,7 @@ private fun AnswerRow(index: Int, question: ExamQuestion, response: ListeningRes
                 Text(rightAnswer, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        if (audio != null) PlayButton(remember(audio) { audio.toSpeakText() }, tint = MaterialTheme.colorScheme.outline)
+        if (audio != null) PlayButton(remember(audio, level) { audio.toSpeakText(level) }, tint = MaterialTheme.colorScheme.outline)
     }
 }
 

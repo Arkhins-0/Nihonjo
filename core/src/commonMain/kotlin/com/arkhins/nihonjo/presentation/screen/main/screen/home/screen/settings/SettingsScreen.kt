@@ -31,7 +31,7 @@ fun SettingsScreen(
             mainNavigationState.navigate(MainDestination.About)
         },
         loadedContent = { screenState ->
-            screenState.items.forEach { it.content(mainNavigationState) }
+            SettingsGroup { screenState.items.forEach { it.content(mainNavigationState) } }
         }
     )
 

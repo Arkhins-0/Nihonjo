@@ -7,6 +7,7 @@ import com.arkhins.nihonjo.core.exam.ExamQuestion
 import com.arkhins.nihonjo.core.exam.ListeningAudio
 import com.arkhins.nihonjo.core.exam.QuestionKind
 import com.arkhins.nihonjo.core.speech.SpeakText
+import com.arkhins.nihonjo.core.speech.listeningLevelRate
 import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
 import com.arkhins.nihonjo.core.speech.speakTextOfWord
 
@@ -92,9 +93,17 @@ data class ListeningSetup(
     val pool: ExamPool = ExamPool.Studied
 )
 
-/** What the voice is given for a question: its lines in order, one utterance each. */
-fun ListeningAudio.toSpeakText() =
-    SpeakText(kana = lines.joinToString("\n"), display = script, voices = voices, clip = clip)
+/**
+ * What the voice is given for a question: its lines in order, one utterance each. With a [level],
+ * the device's voice reads it at that level's test speed.
+ */
+fun ListeningAudio.toSpeakText(level: JlptLevel? = null) = SpeakText(
+    kana = lines.joinToString("\n"),
+    display = script,
+    voices = voices,
+    clip = clip,
+    levelRate = level?.let { listeningLevelRate(it.number) } ?: 1f
+)
 
 /**
  * What the answer review can say aloud for a question: its recording, the word it asks about,

@@ -1,12 +1,27 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.listening
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,9 +32,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -33,6 +54,7 @@ import com.arkhins.nihonjo.core.listening.ListeningRecordings
 import com.arkhins.nihonjo.core.listening.ListeningSetup
 import com.arkhins.nihonjo.core.listening.ListeningSkill
 import com.arkhins.nihonjo.core.listening.PackState
+import com.arkhins.nihonjo.core.listening.askable
 import com.arkhins.nihonjo.core.listening.skillCounts
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
@@ -42,10 +64,13 @@ import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialProgressBar
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.TileState
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
+import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
 import com.arkhins.nihonjo.presentation.screen.main.MainDestination
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
@@ -62,6 +87,9 @@ interface ListeningHomeScreenContract {
 
         /** The 聴解 question types the level picked has items for; empty when it has none. */
         val jlptTypes: StateFlow<Set<String>>
+
+        /** How many items the level has to ask of each 聴解 question type, by its key. */
+        val jlptCounts: StateFlow<Map<String, Int>>
 
         /** The skills the level's items train, with how many items each has. */
         val skills: StateFlow<List<Pair<ListeningSkill, Int>>>
@@ -94,6 +122,9 @@ class ListeningHomeViewModel(
     private val _jlptTypes = MutableStateFlow<Set<String>>(emptySet())
     override val jlptTypes: StateFlow<Set<String>> = _jlptTypes
 
+    private val _jlptCounts = MutableStateFlow<Map<String, Int>>(emptyMap())
+    override val jlptCounts: StateFlow<Map<String, Int>> = _jlptCounts
+
     private val _skills = MutableStateFlow<List<Pair<ListeningSkill, Int>>>(emptyList())
     override val skills: StateFlow<List<Pair<ListeningSkill, Int>>> = _skills
 
@@ -122,6 +153,7 @@ class ListeningHomeViewModel(
     private suspend fun loadTypes(levelNumber: Int) {
         val items = content.listeningItems(JlptLevel.of(levelNumber))
         _jlptTypes.value = items.map { it.type }.toSet()
+        _jlptCounts.value = items.askable().groupingBy { it.type }.eachCount()
         _skills.value = items.skillCounts()
     }
 
@@ -149,6 +181,7 @@ fun ListeningHomeScreen(
     val setup by viewModel.setup.collectAsState()
     val availability by viewModel.availability.collectAsState()
     val jlptTypes by viewModel.jlptTypes.collectAsState()
+    val jlptCounts by viewModel.jlptCounts.collectAsState()
     val skills by viewModel.skills.collectAsState()
     val packs by viewModel.packs.collectAsState()
     var showSkills by rememberSaveable { mutableStateOf(false) }
@@ -183,6 +216,17 @@ fun ListeningHomeScreen(
         eyebrow = "Train your ear",
         onBack = { mainNavigationState.navigateBack() }
     ) {
+
+        // The level's real voices come first: they make the conversations sound like people.
+        pack?.let { state ->
+            VoicePackCard(
+                level = level,
+                state = state,
+                onDownload = { viewModel.downloadPack(level) },
+                onCancel = { viewModel.cancelPack(level) },
+                onRemove = { removing = level }
+            )
+        }
 
         when (availability) {
             SpeechAvailability.Ready -> EditorialNote(
@@ -282,19 +326,14 @@ fun ListeningHomeScreen(
                     else -> "They need the recorded voices, or a Japanese voice on the device."
                 }
             )
-            pack?.let { state ->
-                PackRow(
-                    level = level,
-                    state = state,
-                    onDownload = { viewModel.downloadPack(level) },
-                    onCancel = { viewModel.cancelPack(level) },
-                    onRemove = { removing = level }
-                )
-            }
             ListeningDrill.entries.filter { it.jlpt }.forEach { drill ->
                 // A type the level's paper has, but with nothing written for it yet, is left out.
                 val written = drill.type == null || drill.type.key in jlptTypes
-                if (written || !drill.opensAt(level)) DrillRow(drill, level, jlptReady, onOpen = { open(drill) })
+                // How many items it can ask: the mix asks from all of them.
+                val count = if (drill.type == null) jlptCounts.values.sum() else jlptCounts[drill.type.key]
+                if (written || !drill.opensAt(level)) {
+                    DrillRow(drill, level, jlptReady, count = count?.takeIf { it > 0 }, onOpen = { open(drill) })
+                }
             }
             if (skills.isNotEmpty()) {
                 EditorialRow(
@@ -336,67 +375,159 @@ fun ListeningHomeScreen(
     }
 }
 
-/** The level's recorded voices: to download, on their way, or on the device. */
+/** The darker end of the voice card's violet. */
+private val PackDeep = Color(0xFF5B33D6)
+
+/**
+ * The level's recorded voices as a violet card, first on the page: the three voices, what they
+ * are, and getting them, their download, or that they are on.
+ */
 @Composable
-private fun PackRow(
+private fun VoicePackCard(
     level: JlptLevel,
     state: PackState,
     onDownload: () -> Unit,
     onCancel: () -> Unit,
     onRemove: () -> Unit
 ) {
-    when (state) {
-        is PackState.Offered -> EditorialRow(
-            glyph = "録",
-            title = if (state.failed) "The download didn't finish" else "Download recorded voices",
-            detail = if (state.failed) {
-                "Check the connection and tap to go on. What has arrived is kept."
-            } else {
-                "${level.label} · ${megabytes(state.bytes)}. A different voice for each speaker, kept on this device."
-            },
-            onClick = onDownload,
-            trailing = { EditorialChip(if (state.failed) "Retry" else "Get") }
-        )
-
-        is PackState.Downloading -> {
-            EditorialRow(
-                glyph = "録",
-                title = "Downloading… ${state.percent}%",
-                detail = "${megabytes(state.received)} of ${megabytes(state.bytes)}. Keep the app open.",
-                onClick = onCancel,
-                trailing = { EditorialChip("Stop") }
-            )
-            EditorialProgressBar(
-                fraction = state.percent / 100f,
-                modifier = Modifier.padding(horizontal = EditorialMargin).padding(bottom = 8.dp)
-            )
+    val haptic = rememberHaptic()
+    val shape = RoundedCornerShape(24.dp)
+    Column(
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 8.dp)
+            .clip(shape)
+            .background(Brush.linearGradient(listOf(StudyTint.Dialogue.light, PackDeep)))
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        // Hana, Ren and the narrator, overlapping a little.
+        val faces = listOf(ListeningCharacter.Hana, ListeningCharacter.Ren, ListeningCharacter.Narrator)
+        Box(Modifier.height(44.dp).width((44 + 34 * (faces.size - 1)).dp)) {
+            faces.forEachIndexed { index, character ->
+                Box(Modifier.offset(x = (34 * index).dp)) { CharacterAvatar(character, size = 44.dp, ring = true) }
+            }
         }
 
-        is PackState.Installed -> EditorialRow(
-            glyph = "録",
-            title = "Recorded voices",
-            detail = "${level.label} · ${megabytes(state.bytes)} on this device",
-            onClick = onRemove,
-            trailing = { EditorialChip("Remove") }
+        val (title, body) = when (state) {
+            is PackState.Offered -> if (state.failed) {
+                "The download didn't finish" to "Check the connection and try again. What has arrived is kept."
+            } else {
+                "Real voices for ${level.label}" to
+                        "Two-person conversations at the test's ${level.label} speed. ${megabytes(state.bytes)}, once."
+            }
+
+            is PackState.Downloading -> "Getting the ${level.label} voices… ${state.percent}%" to
+                    "${megabytes(state.received)} of ${megabytes(state.bytes)}. Keep the app open."
+
+            is PackState.Installed -> "Real voices on" to
+                    "${level.label} conversations are played by Hana, Ren and the narrator. " +
+                    "${megabytes(state.bytes)} on this device."
+        }
+        Text(
+            text = title,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+        Text(
+            text = body,
+            style = MaterialTheme.typography.bodyMedium,
+            color = Color.White.copy(alpha = 0.9f)
+        )
+
+        if (state is PackState.Downloading) {
+            Box(
+                Modifier.padding(top = 8.dp).fillMaxWidth().height(6.dp).clip(CircleShape)
+                    .background(Color.White.copy(alpha = 0.3f))
+            ) {
+                Box(Modifier.fillMaxWidth(state.percent / 100f).height(6.dp).clip(CircleShape).background(Color.White))
+            }
+        }
+
+        val (label, action) = when (state) {
+            is PackState.Offered -> (if (state.failed) "Try again" else "↓  Get the ${level.label} voices") to onDownload
+            is PackState.Downloading -> "Stop" to onCancel
+            is PackState.Installed -> "Remove" to onRemove
+        }
+        Text(
+            text = label,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            color = PackDeep,
+            modifier = Modifier.padding(top = 10.dp)
+                .clip(CircleShape)
+                .background(Color.White)
+                .clickable { haptic(Haptic.Tick); action() }
+                .padding(horizontal = 18.dp, vertical = 10.dp)
         )
     }
 }
 
 private fun megabytes(bytes: Long): String = "${((bytes + 500_000) / 1_000_000).coerceAtLeast(1)} MB"
 
+/** A drill as a card: a violet kanji tile, its name and what it asks, and how many items it has. */
 @Composable
-private fun DrillRow(drill: ListeningDrill, level: JlptLevel, ready: Boolean, onOpen: () -> Unit) {
+private fun DrillRow(drill: ListeningDrill, level: JlptLevel, ready: Boolean, count: Int? = null, onOpen: () -> Unit) {
+    val haptic = rememberHaptic()
     val opens = drill.opensAt(level)
-    EditorialRow(
-        glyph = drill.glyph,
-        title = drill.title,
-        detail = drill.detail,
-        state = if (opens && ready) TileState.Open else TileState.Locked,
-        onClick = if (opens && ready) onOpen else null,
-        trailing = if (opens) null else {
-            { EditorialChip("From ${drill.fromLevel.label}") }
+    val open = opens && ready
+    val violet = StudyTint.Dialogue
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
+            .then(if (open) Modifier.clickable { haptic(Haptic.Tick); onOpen() } else Modifier)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(
+            modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp))
+                .background(if (open) violet.soft else MaterialTheme.colorScheme.surfaceContainer),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = drill.glyph,
+                fontFamily = MaterialTheme.japaneseFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
+                color = if (open) violet.color else MaterialTheme.colorScheme.outline
+            )
         }
-    )
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = drill.title,
+                style = MaterialTheme.typography.titleMedium,
+                color = if (open) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = drill.detail,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        when {
+            !opens -> EditorialChip("From ${drill.fromLevel.label}")
+            !ready -> Icon(Icons.Rounded.Lock, "Locked", Modifier.size(18.dp), MaterialTheme.colorScheme.outline)
+            count != null -> Text(
+                text = "$count",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                color = violet.color,
+                modifier = Modifier.clip(CircleShape).background(violet.soft).padding(horizontal = 9.dp, vertical = 4.dp)
+            )
+            else -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), MaterialTheme.colorScheme.outline)
+        }
+    }
 }
 
 @Composable

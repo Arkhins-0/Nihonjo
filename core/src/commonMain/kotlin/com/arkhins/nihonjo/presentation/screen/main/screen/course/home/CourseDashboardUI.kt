@@ -517,6 +517,29 @@ fun CourseDashboardUI(
             detail = "A JLPT-style mock exam or your own test, with a score and pass or fail",
             onClick = onOpenExam
         )
+        // The level's real voices: two-person conversations at the test's speed, offered here
+        // so they're there before the first dialogue.
+        when (val pack = recordedLevels[level]) {
+            is PackState.Offered -> PartCard(
+                glyph = "声",
+                tint = StudyTint.Dialogue,
+                title = "Real voices for ${level.label}",
+                detail = (if (pack.failed) "The download stopped: tap to try again. " else "") +
+                        "Conversations with two voices at the test's ${level.label} speed · ${(pack.bytes + 500_000) / 1_000_000} MB",
+                onClick = { recordings.download(level) }
+            )
+
+            is PackState.Downloading -> PartCard(
+                glyph = "声",
+                tint = StudyTint.Dialogue,
+                title = "Getting the ${level.label} voices",
+                detail = "${pack.percent}% · tap to stop, it goes on from here next time",
+                progress = pack.percent / 100f,
+                onClick = { recordings.cancel(level) }
+            )
+
+            else -> Unit
+        }
         if (speechAvailability != SpeechAvailability.Unavailable || recordedLevels.isNotEmpty()) {
             PartCard(
                 glyph = "聴",

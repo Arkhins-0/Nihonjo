@@ -47,7 +47,6 @@ import com.arkhins.nihonjo.presentation.common.ui.LocalOrientation
 import com.arkhins.nihonjo.presentation.common.ui.Orientation
 import com.arkhins.nihonjo.presentation.common.ui.TinyCircularProgressBar
 import com.arkhins.nihonjo.presentation.dialog.SaveWordDialog
-import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.FlashcardLessonButtonRow
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.swipeToAnswer
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.FlashcardPracticeAnswerButtonsRow
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeAnswer
@@ -70,6 +69,19 @@ fun LetterPracticeReadingUI(
             word = it,
             onDismissRequest = { wordToAddToVocabDeck = null }
         )
+    }
+
+    // A new character is taught in steps the learner swipes up through.
+    if (reviewState.isLesson) {
+        LetterPracticeLessonUI(
+            reviewState = reviewState,
+            examples = reviewState.itemData.examples.collectAsState(),
+            speakKana = speakKana,
+            onWordClick = onWordClick,
+            addWordToDeck = { wordToAddToVocabDeck = it },
+            onLessonDoneClick = onLessonDoneClick
+        )
+        return
     }
 
     Column(
@@ -96,7 +108,7 @@ fun LetterPracticeReadingUI(
                     .fillMaxWidth()
                     // Once the answer is shown: swipe left for Again, right for Good.
                     .swipeToAnswer(
-                        enabled = reviewState.revealed.value && !reviewState.isLesson,
+                        enabled = reviewState.revealed.value,
                         onAgain = { onNextClick(reviewState.answers.again) },
                         onGood = { onNextClick(reviewState.answers.good) }
                     ),
@@ -146,10 +158,7 @@ fun LetterPracticeReadingUI(
 
         }
 
-        if (reviewState.isLesson) {
-            // A new character: taught first, so one button and no grades.
-            FlashcardLessonButtonRow(onGotItClick = onLessonDoneClick)
-        } else FlashcardPracticeAnswerButtonsRow(
+        FlashcardPracticeAnswerButtonsRow(
             answers = reviewState.answers,
             showAnswer = reviewState.revealed,
             onRevealAnswerClick = { reviewState.revealed.value = true },

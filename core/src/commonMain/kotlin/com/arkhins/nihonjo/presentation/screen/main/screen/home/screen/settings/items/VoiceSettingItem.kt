@@ -57,7 +57,7 @@ class VoiceSettingItem(
             SpeechAvailability.NeedsInstall -> SettingsTextButton(
                 title = "Japanese voice",
                 subtitle = "Install the Japanese voice to listen to words and sentences",
-                glyph = "声",
+                glyph = "音",
                 onClick = { speech.installVoice() }
             )
 
@@ -65,7 +65,7 @@ class VoiceSettingItem(
                 SettingsTextButton(
                     title = "Japanese voice",
                     subtitle = "Ready. Tap to hear it",
-                    glyph = "声",
+                    glyph = "音",
                     onClick = { speech.toggle(Sample) }
                 )
                 SettingsSwitchRow(

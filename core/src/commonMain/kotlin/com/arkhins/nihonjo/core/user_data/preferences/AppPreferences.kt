@@ -318,4 +318,12 @@ class AppPreferences(
         initialValue = { KnownItems() }
     )
 
+    // What was looked up on this device: not synced.
+    override val dictionaryRecentSearches: SuspendedProperty<List<String>> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "dictionary_recent_searches",
+        affectSync = false,
+        initialValue = { emptyList() }
+    )
+
 }
