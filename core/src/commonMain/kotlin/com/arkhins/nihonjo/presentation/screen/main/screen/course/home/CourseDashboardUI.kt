@@ -31,6 +31,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import com.arkhins.nihonjo.core.course.CourseManager
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -111,6 +116,16 @@ fun CourseDashboardUI(
     onOpenListening: () -> Unit = {}
 ) {
     var confirmStop by remember { mutableStateOf(false) }
+    var showSentences by remember { mutableStateOf(false) }
+    val courseManager = koinInject<CourseManager>()
+    val scope = rememberCoroutineScope()
+    if (showSentences && dashboard.unitSentences.isNotEmpty()) {
+        UnitSentencesDialog(
+            sentences = dashboard.unitSentences,
+            onClose = { showSentences = false },
+            onDone = { showSentences = false; scope.launch { courseManager.markSentencesDone() } }
+        )
+    }
     // Listening is spoken by the device's Japanese voice. Where there is none, it is offered
     // only if there are recorded voices to download.
     val speechAvailability by koinInject<JapaneseSpeech>().availability.collectAsState()
@@ -193,10 +208,21 @@ fun CourseDashboardUI(
         *kanjiParts.toTypedArray(),
         StudyPart(
             glyph = "語", title = "Words",
-            detail = cardsDetail(dashboard.vocab),
+            // The words the kanji open are named, so the unit reads as one thing.
+            detail = cardsDetail(dashboard.vocab) + dashboard.unlockedWords.takeIf { it.isNotEmpty() && dashboard.vocab.new.isNotEmpty() }
+                ?.let { words -> " · " + words.take(4).joinToString("、") + if (words.size > 4) "…" else "" }.orEmpty(),
             hasWork = dashboard.vocab.all.isNotEmpty(),
             start = { onStudyVocab(dashboard.vocab) }
         ),
+        // A few sentences made only of kanji already met: the unit's words in use.
+        StudyPart(
+            glyph = "句", title = "Sentences",
+            detail = if (dashboard.sentencesDoneToday) "Done for today"
+            else "${countOf(dashboard.unitSentences.size, "sentence")} with your kanji",
+            hasWork = dashboard.unitSentences.isNotEmpty(),
+            tint = StudyTint.Sentences,
+            start = { showSentences = true }
+        ).takeIf { dashboard.unitSentences.isNotEmpty() || dashboard.sentencesDoneToday },
         StudyPart(
             glyph = "文", title = "Grammar",
             detail = when {
@@ -245,6 +271,44 @@ fun CourseDashboardUI(
     val anyDone = parts.any { !it.hasWork && !it.locked && !it.reviewOnly }
 
     val today = remember { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
+
+    // The moments of the day: words opened once the kanji are learned, and the day done.
+    // Kept across trips to a lesson and back, so they show on coming back to Study.
+    var kanjiPending by rememberSaveable { mutableStateOf(false) }
+    var dayPending by rememberSaveable { mutableStateOf(false) }
+    val moments = remember { mutableStateListOf<UnitMoment>() }
+    val kanjiLeft = dashboard.unitKanji.isNotEmpty()
+    LaunchedEffect(kanjiLeft) {
+        if (kanjiLeft) kanjiPending = true
+        else if (kanjiPending) {
+            kanjiPending = false
+            if (dashboard.unlockedWords.isNotEmpty()) moments.add(UnitMoment.Unlocked(dashboard.unlockedWords))
+        }
+    }
+    val dayDone = next == null && anyDone
+    LaunchedEffect(dayDone) {
+        if (!dayDone) dayPending = true
+        else if (dayPending) {
+            dayPending = false
+            moments.add(
+                UnitMoment.DayDone(
+                    streak = dashboard.streak.coerceAtLeast(1),
+                    wordsOpened = dashboard.unlockedWords.size,
+                    paceLine = plan.finishDate?.takeIf { !plan.ownPace && !plan.allStarted }
+                        ?.let { "At this pace ${dashboard.target.label} is learned by ${it.courseFormat()}." }
+                        ?: plan.takeIf { it.ownPace }?.let { "At this pace about ${countOf(it.daysLeft, "day")} to go." },
+                    canStudyMore = dashboard.nextExtraBatch != null
+                )
+            )
+        }
+    }
+    moments.firstOrNull()?.let { moment ->
+        UnitMomentDialog(moment, onDismiss = { moments.removeAt(0) }, onStudyMore = onStudyMore)
+    }
+
+    // Today's section names the unit's kanji while they are still to learn.
+    val todayTitle = dashboard.unitKanji.takeIf { it.isNotEmpty() }
+        ?.let { "Today · " + it.take(5).joinToString(" ") + if (it.size > 5) "…" else "" } ?: "Today"
 
     // The page in blocks, so a phone stacks them and a desktop window sets them in two columns.
     val header: @Composable () -> Unit = {
@@ -449,7 +513,7 @@ fun CourseDashboardUI(
                         footer()
                     }
                     Column(Modifier.weight(1f)) {
-                        EditorialSection("Today", "今日")
+                        EditorialSection(todayTitle, "今日")
                         parts.forEach { part -> partRow(part) }
                         EditorialSection("Levels", "級")
                         dashboard.levels.forEach { progress -> levelRow(progress) }
@@ -468,7 +532,7 @@ fun CourseDashboardUI(
                     item { header() }
                     item { standfirst() }
                     item { startBlock() }
-                    item { EditorialSection("Today", "今日") }
+                    item { EditorialSection(todayTitle, "今日") }
                     parts.forEach { part -> item(key = part.title) { partRow(part) } }
                     item { paceNote() }
                     item { EditorialSection("Levels", "級") }

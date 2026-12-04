@@ -2,6 +2,7 @@ package com.arkhins.nihonjo.core.course
 
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.Serializable
+import com.arkhins.nihonjo.core.app_data.Sentence
 
 /** JLPT levels from the easiest; [number] is the N in "N5". */
 enum class JlptLevel(val number: Int) {
@@ -184,7 +185,9 @@ data class CourseProgress(
     val readingCountToday: Int = 0,
     /** SRS date (ISO) [extraBatches] belongs to: extra days' worth asked for with "Study more". */
     val extraDate: String? = null,
-    val extraBatches: Int = 0
+    val extraBatches: Int = 0,
+    /** SRS date (ISO) the unit's sentences were last read. */
+    val sentencesDate: String? = null
 )
 
 /** What one press of "Study more" adds today: one more day's worth of the current level. */
@@ -303,7 +306,14 @@ data class CourseDashboard(
     /** Reading is held back until this much (percent) of the current level is learned; null when it is open. */
     val readingOpensAtPercent: Int? = null,
     /** Days in a row with reviews, counting today or up to yesterday. */
-    val streak: Int = 0
+    val streak: Int = 0,
+    /** Today's unit: its new kanji, until they are studied. */
+    val unitKanji: List<String> = emptyList(),
+    /** Today's new words that the kanji open: written with kanji, every one of them met. */
+    val unlockedWords: List<String> = emptyList(),
+    /** Today's sentences, built from kanji already met; empty once read or when there are none. */
+    val unitSentences: List<Sentence> = emptyList(),
+    val sentencesDoneToday: Boolean = false
 )
 
 /** Course decks that hold back new cards until the levels before them are done. Reviews stay open. */
