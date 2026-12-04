@@ -12,6 +12,8 @@ fun Module.addCourseDefinitions() {
 
     factory { CoursePlanner(timeUtils = get()) }
 
+    factory { PlacementCheck(appDataRepository = get()) }
+
     single {
         GrammarReviewManager(
             appPreferences = get(),

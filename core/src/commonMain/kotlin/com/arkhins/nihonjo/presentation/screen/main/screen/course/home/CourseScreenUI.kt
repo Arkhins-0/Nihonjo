@@ -38,7 +38,17 @@ fun CourseScreenUI(
     when (val current = state.value) {
         ScreenState.Loading -> CourseLoading()
 
-        is ScreenState.Setup -> CourseSetupUI(
+        // The first start is the intro, one question a screen; changing the plan later is one page.
+        is ScreenState.Setup -> if (!current.isEditing) CourseIntroUI(
+            state = current,
+            onTargetSelected = onTargetSelected,
+            onStartLevelSelected = onStartLevelSelected,
+            onExamDateSelected = onExamDateSelected,
+            onOwnPaceSelected = onOwnPaceSelected,
+            onKanjiWritingChanged = onKanjiWritingChanged,
+            onKnowsKanaSelected = onKnowsKanaSelected,
+            onSave = onSaveSetup
+        ) else CourseSetupUI(
             state = current,
             onTargetSelected = onTargetSelected,
             onStartLevelSelected = onStartLevelSelected,
