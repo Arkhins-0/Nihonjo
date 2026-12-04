@@ -305,7 +305,7 @@ fun FlashcardPracticeAnswerButtonsRow(
  * [color] fills it in the colour of the part being taught; the rose otherwise.
  */
 @Composable
-fun FlashcardLessonButtonRow(onGotItClick: () -> Unit, color: Color? = null) {
+fun FlashcardLessonButtonRow(onGotItClick: () -> Unit, color: Color? = null, text: String = "Got it") {
     val haptic = rememberHaptic()
     val gotIt = { haptic(Haptic.Confirm); onGotItClick() }
     val focusRequester = remember { FocusRequester() }
@@ -314,7 +314,7 @@ fun FlashcardLessonButtonRow(onGotItClick: () -> Unit, color: Color? = null) {
     // it grew over the whole card.
     Box(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
         SrsWholeRowButton(
-            text = "Got it",
+            text = text,
             onClick = gotIt,
             color = color,
             modifier = Modifier

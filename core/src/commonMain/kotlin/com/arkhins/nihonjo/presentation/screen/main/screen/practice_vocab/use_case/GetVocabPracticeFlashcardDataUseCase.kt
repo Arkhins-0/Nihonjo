@@ -2,6 +2,7 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.use_c
 
 import com.arkhins.nihonjo.core.VocabCardResolver
 import com.arkhins.nihonjo.core.app_data.AppDataRepository
+import com.arkhins.nihonjo.core.app_data.data.FuriganaString
 import com.arkhins.nihonjo.core.app_data.data.formattedVocabReading
 import com.arkhins.nihonjo.core.app_data.data.toFurigana
 import com.arkhins.nihonjo.core.app_data.data.withEmptyFurigana
@@ -35,10 +36,16 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
             ?: card.kanjiReading?.toFurigana()
             ?: card.kanaReading.toFurigana()
 
-        val sentence = appDataRepository.getSentencesWithText(
+        // A sentence that uses this word, read as this word: 人 (ひと) is not the 人 of 大人.
+        // A word in kanji gets no sentence rather than a wrong one.
+        val candidates = appDataRepository.getSentencesWithText(
             text = card.kanjiReading ?: card.kanaReading,
-            limit = 1
-        ).firstOrNull()
+            limit = SentenceCandidates
+        )
+        val sentence = when (val kanji = card.kanjiReading) {
+            null -> candidates.firstOrNull()
+            else -> candidates.firstOrNull { it.furigana.usesWord(kanji, card.kanaReading) }
+        }
 
         // While the course runs, kanji not met yet keep their furigana on the question side,
         // so the word and its sentence can always be read.
@@ -62,4 +69,41 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
         )
     }
 
+}
+
+private const val SentenceCandidates = 30
+
+/**
+ * Whether the sentence has [kanji] as a word of its own read [kana]: it never cuts through a part
+ * of the sentence that has a reading, and what it covers is read [kana]. 人 read ひと passes; the
+ * 人 inside 大人 (おとな) does not. Okurigana may run on into the kana after it: 食べる in 食べる。
+ */
+internal fun FuriganaString.usesWord(kanji: String, kana: String): Boolean {
+    val text = compounds.joinToString("") { it.text }
+    var from = text.indexOf(kanji)
+    while (from >= 0) {
+        if (readingOf(from, from + kanji.length) == kana) return true
+        from = text.indexOf(kanji, from + 1)
+    }
+    return false
+}
+
+/** How the text from [start] to [end] is read, or null where that cuts through a part with a reading. */
+private fun FuriganaString.readingOf(start: Int, end: Int): String? {
+    val out = StringBuilder()
+    var at = 0
+    for (part in compounds) {
+        val partEnd = at + part.text.length
+        val from = maxOf(start, at)
+        val to = minOf(end, partEnd)
+        if (from < to) {
+            when {
+                part.annotation == null -> out.append(part.text, from - at, to - at)
+                from == at && to == partEnd -> out.append(part.annotation)
+                else -> return null
+            }
+        }
+        at = partEnd
+    }
+    return out.toString()
 }

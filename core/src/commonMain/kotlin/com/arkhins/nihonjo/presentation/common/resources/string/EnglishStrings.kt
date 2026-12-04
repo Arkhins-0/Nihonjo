@@ -602,7 +602,7 @@ object EnglishLetterPracticeStrings : LetterPracticeStrings {
     override val altStrokeEvaluatorMessage: String = "Alternative algorithm for stroke evaluation"
 
     override val variantsTitle: String = "Variants: "
-    override val variantsHint: String = "Click to reveal"
+    override val variantsHint: String = "Tap to reveal"
     override val unicodeTitle: (String) -> String = { "Unicode: $it" }
     override val strokeCountTitle: (count: Int) -> String = { "Stroke count: $it" }
 }

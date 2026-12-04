@@ -731,7 +731,9 @@ private fun ResultsUI(
         EditorialProgressBar(
             fraction = state.correct.toFloat() / state.total.coerceAtLeast(1),
             modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 8.dp),
-            height = 6
+            height = 6,
+            // What was got right is filled in green, as a right answer is.
+            color = MaterialTheme.extraColorScheme.success
         )
 
         if (state.wrongSources.isNotEmpty()) {

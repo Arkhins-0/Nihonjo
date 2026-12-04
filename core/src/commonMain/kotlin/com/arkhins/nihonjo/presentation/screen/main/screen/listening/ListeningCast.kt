@@ -40,6 +40,12 @@ enum class ListeningCharacter(
 
     val gradient: Brush get() = Brush.linearGradient(listOf(top, bottom))
 
+    /** The character's own colour, for their name and the edge of a bubble being played. */
+    val accent: Color get() = bottom
+
+    /** A soft wash of [accent], for the background of what they say. */
+    val wash: Color get() = bottom.copy(alpha = 0.13f)
+
     val isNarrator: Boolean get() = this == Narrator
 
     companion object {

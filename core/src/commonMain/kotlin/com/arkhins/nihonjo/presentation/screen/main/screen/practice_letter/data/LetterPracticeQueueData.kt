@@ -49,7 +49,9 @@ sealed interface LetterPracticeQueueItemDescriptor {
         override val layoutConfiguration: LetterPracticeLayoutConfiguration.WritingLayoutConfiguration,
         val inputMode: WritingPracticeInputMode,
         val evaluator: KanjiStrokeEvaluator,
-        val shouldStudy: Boolean
+        val shouldStudy: Boolean,
+        /** Never written before: taught in steps before its strokes are traced. */
+        val isNew: Boolean = false
     ) : LetterPracticeQueueItemDescriptor {
         override val practiceType = LetterPracticeType.Writing
     }

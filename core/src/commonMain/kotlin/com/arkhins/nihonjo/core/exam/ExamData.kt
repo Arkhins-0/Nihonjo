@@ -115,6 +115,7 @@ enum class QuestionKind(val instruction: String) {
     ListenTask("Listen for what the person will do"),
     ListenPoint("Listen for the answer to the question you hear"),
     ListenGist("Listen to the talk, then to the question and the choices"),
+    ListenUtterance("Hear the scene, then pick what the person says"),
     ListenReply("Listen to the line, then pick the right reply"),
     ListenIntegrated("Listen to everyone, then pick what fits")
 }
@@ -142,6 +143,7 @@ val QuestionKind.paperName: String
         QuestionKind.ListenTask -> "Task  課題理解"
         QuestionKind.ListenPoint -> "Key point  ポイント理解"
         QuestionKind.ListenGist -> "Gist  概要理解"
+        QuestionKind.ListenUtterance -> "Utterance  発話表現"
         QuestionKind.ListenReply -> "Quick reply  即時応答"
         QuestionKind.ListenIntegrated -> "Integrated  統合理解"
     }

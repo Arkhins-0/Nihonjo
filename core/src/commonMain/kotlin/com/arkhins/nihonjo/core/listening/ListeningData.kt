@@ -40,7 +40,7 @@ enum class ListeningDrill(
     JlptMix("JLPT mix", "聴", "Every question type of this level's paper, in the paper's order", usesPool = false, jlpt = true),
     Task(
         "Task", "課", "課題理解: hear a conversation and pick what the person does next",
-        fromLevel = JlptLevel.N3, usesPool = false, type = ListeningType.Task
+        usesPool = false, type = ListeningType.Task
     ),
     Point(
         "Key point", "点", "ポイント理解: hear the question first, then listen for that one detail",
@@ -49,6 +49,11 @@ enum class ListeningDrill(
     Gist(
         "Gist", "概", "概要理解: a talk with nothing to read; the question comes after it",
         fromLevel = JlptLevel.N3, usesPool = false, type = ListeningType.Gist
+    ),
+    // On the N5 to N3 papers only: where a level has no such items, the drill isn't listed.
+    Utterance(
+        "Utterance", "発", "発話表現: hear the scene, then pick what the person says",
+        usesPool = false, type = ListeningType.Utterance
     ),
     Reply(
         "Quick reply", "応", "即時応答: hear one line and pick the right reply out of three",

@@ -62,7 +62,7 @@ class ListeningBuilder(
                 else items.filter { it.skill == config.skill }.shuffled(random).take(count).flatMap { it.toQuestions() }
             }
 
-            ListeningDrill.Task, ListeningDrill.Point, ListeningDrill.Gist, ListeningDrill.Reply,
+            ListeningDrill.Task, ListeningDrill.Point, ListeningDrill.Gist, ListeningDrill.Utterance, ListeningDrill.Reply,
             ListeningDrill.Integrated -> playable(level)
                 .filter { it.type == config.drill.type?.key }
                 .shuffled(random).take(count)

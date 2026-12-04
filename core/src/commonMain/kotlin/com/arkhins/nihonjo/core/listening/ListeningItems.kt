@@ -29,7 +29,9 @@ data class ListeningItem(
     val situation: String = "",
     val situationEn: String = "",
     val lines: List<ListeningLine> = emptyList(),
-    val asks: List<ListeningAsk> = emptyList()
+    val asks: List<ListeningAsk> = emptyList(),
+    /** Who says the heard choices of an utterance item (M or F): the person the scene is about. */
+    val voice: String = ""
 )
 
 /** [speaker] is M, F, M2 or F2. */
@@ -104,6 +106,16 @@ enum class ListeningType(
         ),
         tip = "Listen for the whole point, not for details. でも, 実は and つまり mark where the speaker's own view comes."
     ),
+    Utterance(
+        "utterance", QuestionKind.ListenUtterance, choicesHeard = true,
+        title = "Utterance  発話表現",
+        steps = listOf(
+            "You hear the scene: where you are and what you want. On the test a picture shows it, with an arrow at one person.",
+            "You hear 何と言いますか, then three things that person could say, once each. Nothing is printed.",
+            "Pick what the person with the arrow says."
+        ),
+        tip = "Who speaks, and to whom? Asking a favour (〜てください) and offering one (〜ましょうか) are easy to mix up."
+    ),
     Reply(
         "reply", QuestionKind.ListenReply, choicesHeard = true,
         title = "Quick reply  即時応答",
@@ -131,11 +143,13 @@ enum class ListeningType(
 
         /**
          * How many of each type a mock exam asks, by level: the real paper's proportions at about
-         * a third of its length. N5 and N4 papers also have picture questions, which this leaves out.
+         * a third of its length. The picture questions of N5 to N3 (task, utterance) are asked with
+         * written choices or a described scene.
          */
         fun mockShape(level: JlptLevel): List<Pair<ListeningType, Int>> = when (level) {
-            JlptLevel.N5, JlptLevel.N4 -> listOf(Point to 4, Reply to 4)
-            JlptLevel.N3 -> listOf(Task to 2, Point to 2, Gist to 1, Reply to 4)
+            JlptLevel.N5 -> listOf(Task to 2, Point to 2, Utterance to 2, Reply to 2)
+            JlptLevel.N4 -> listOf(Task to 3, Point to 2, Utterance to 2, Reply to 3)
+            JlptLevel.N3 -> listOf(Task to 2, Point to 2, Gist to 1, Utterance to 1, Reply to 3)
             JlptLevel.N2, JlptLevel.N1 -> listOf(Task to 2, Point to 2, Gist to 2, Reply to 4, Integrated to 1)
         }
     }
@@ -221,7 +235,8 @@ private fun said(markup: String): String = speakTextOfMarkup(markup).kana.replac
  */
 fun ListeningItem.toQuestions(): List<ExamQuestion> {
     val type = ListeningType.of(type) ?: return emptyList()
-    if (lines.isEmpty() || asks.isEmpty()) return emptyList()
+    // An utterance item has no conversation: the scene, then what the person could say.
+    if ((lines.isEmpty() && type != ListeningType.Utterance) || asks.isEmpty()) return emptyList()
 
     // voice, Japanese, English
     val spoken = mutableListOf<Triple<String, String, String>>()
@@ -235,8 +250,10 @@ fun ListeningItem.toQuestions(): List<ExamQuestion> {
 
     val heard = type.choicesHeard && asks.size == 1 && !asks.first().show
     if (heard) {
-        // A reply is given by the other person; other choices are read by the narrator.
+        // A reply is given by the other person, an utterance by the person in the scene; other
+        // choices are read by the narrator.
         val voice = when {
+            type == ListeningType.Utterance -> voice.ifBlank { "F" }
             type != ListeningType.Reply -> Narrator
             lines.first().speaker.startsWith("M") -> "F"
             else -> "M"
@@ -252,7 +269,7 @@ fun ListeningItem.toQuestions(): List<ExamQuestion> {
         script = spoken.joinToString("\n") { (voice, japanese, _) -> speakerLabel(voice) + japanese },
         translation = spoken.joinToString("\n") { (voice, _, english) -> speakerLabelEn(voice) + english },
         voices = voices,
-        summary = situation.ifBlank { lines.first().text },
+        summary = situation.ifBlank { lines.firstOrNull()?.text.orEmpty() },
         clip = id
     )
 

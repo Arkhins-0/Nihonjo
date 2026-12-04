@@ -93,13 +93,10 @@ private fun Bubble(
     showFurigana: Boolean,
     showTranslation: Boolean
 ) {
-    val tint = when {
-        line.character.isNarrator -> null
-        right -> StudyTint.Words
-        else -> StudyTint.Dialogue
-    }
-    val background = tint?.soft ?: MaterialTheme.colorScheme.surfaceContainerHigh
-    val nameColor = tint?.color ?: MaterialTheme.colorScheme.onSurfaceVariant
+    // Each speaker in their own colour, as their face is: Hana pink, Ren blue; the narrator grey.
+    val speaker = line.character.takeUnless { it.isNarrator }
+    val background = speaker?.wash ?: MaterialTheme.colorScheme.surfaceContainerHigh
+    val nameColor = speaker?.accent ?: MaterialTheme.colorScheme.onSurfaceVariant
     // The corner by the face is the tail of the bubble.
     val shape = if (right) RoundedCornerShape(20.dp, 20.dp, 6.dp, 20.dp) else RoundedCornerShape(20.dp, 20.dp, 20.dp, 6.dp)
 
@@ -116,7 +113,7 @@ private fun Bubble(
             modifier = Modifier.weight(1f, fill = false).widthIn(max = 320.dp)
                 .clip(shape)
                 .background(background)
-                .then(if (playing) Modifier.border(2.dp, tint?.color ?: StudyTint.Dialogue.color, shape) else Modifier)
+                .then(if (playing) Modifier.border(2.dp, speaker?.accent ?: StudyTint.Dialogue.color, shape) else Modifier)
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {

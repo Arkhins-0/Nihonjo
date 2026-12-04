@@ -95,8 +95,11 @@ sealed interface LetterPracticeReviewState {
         override val itemData: LetterPracticeItemData.WritingData,
         val answers: PracticeAnswers,
         val studyWriterState: CharacterWriterState?,
-        val reviewWriterState: CharacterWriterState
+        val reviewWriterState: CharacterWriterState,
+        /** A new character: taught in steps (meet it, its readings, its words) before it is written. */
+        val isLesson: Boolean = false
     ) : LetterPracticeReviewState {
+        val lessonPending = mutableStateOf(isLesson)
         val isStudyMode = mutableStateOf(value = studyWriterState != null)
         val writerState: State<CharacterWriterState> = derivedStateOf {
             if (isStudyMode.value) studyWriterState!! else reviewWriterState

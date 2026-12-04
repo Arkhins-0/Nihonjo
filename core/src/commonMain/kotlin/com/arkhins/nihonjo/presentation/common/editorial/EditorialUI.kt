@@ -432,14 +432,19 @@ fun <T> EditorialTabs(
 
 /** A thin rose bar on a quiet track. */
 @Composable
-fun EditorialProgressBar(fraction: Float, modifier: Modifier = Modifier, height: Int = 4) {
+fun EditorialProgressBar(
+    fraction: Float,
+    modifier: Modifier = Modifier,
+    height: Int = 4,
+    color: Color = MaterialTheme.colorScheme.primary
+) {
     Box(
         modifier = modifier.fillMaxWidth().height(height.dp).clip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceContainerHighest)
     ) {
         Box(
             Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(height.dp).clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary)
+                .background(color)
         )
     }
 }

@@ -93,6 +93,29 @@ class ListeningItemsTest {
     }
 
     @Test
+    fun anUtteranceIsTheSceneThenThreeLinesInThePersonsVoice() {
+        val item = ListeningItem(
+            id = "u", type = "utterance", skill = "who-acts",
+            situation = "友[とも]だちにペンを借[か]りたいです。何[なん]と言[い]いますか。",
+            situationEn = "You want to borrow a friend's pen. What do you say?",
+            voice = "M",
+            asks = listOf(
+                ListeningAsk(
+                    choices = listOf("ペンを貸[か]しましょうか。", "ペンを貸[か]してくれませんか。", "ペンをどうぞ。"),
+                    choicesEn = listOf("a", "b", "c"), answer = 1,
+                    why = listOf(ListeningWhy("someone-else", "a"), ListeningWhy(en = "b"), ListeningWhy("someone-else", "c"))
+                )
+            )
+        )
+        val question = item.toQuestions().single()
+        val audio = question.audio!!
+        assertTrue(question.choicesSpoken)
+        assertEquals(listOf("N", "M", "M", "M"), audio.voices)
+        assertEquals("に。ペンをかしてくれませんか。", audio.lines[2])
+        assertEquals(ListeningType.Utterance.kind, question.kind)
+    }
+
+    @Test
     fun speakersTakeTurnsWithAPause() {
         val utterances = point.toQuestions().single().audio!!.toSpeakText().utterances()
         // narrator, woman, man, narrator

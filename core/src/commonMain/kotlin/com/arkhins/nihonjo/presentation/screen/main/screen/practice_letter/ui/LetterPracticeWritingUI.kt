@@ -30,12 +30,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.arkhins.nihonjo.presentation.dialog.SaveWordDialog
+import com.arkhins.nihonjo.presentation.common.collectAsState
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -80,6 +84,25 @@ fun LetterPracticeWritingUI(
     speakKana: (KanaReading) -> Unit,
     onWordClick: (JapaneseWord) -> Unit
 ) {
+
+    // A new character is taught in steps first, as on reading cards; then it is traced.
+    if (reviewState.lessonPending.value) {
+        var wordToAddToVocabDeck by remember { mutableStateOf<JapaneseWord?>(null) }
+        wordToAddToVocabDeck?.let {
+            SaveWordDialog(word = it, onDismissRequest = { wordToAddToVocabDeck = null })
+        }
+        LetterPracticeLessonUI(
+            data = reviewState.itemData,
+            kanaAutoPlay = layoutConfiguration.kanaAutoPlay,
+            examples = reviewState.itemData.examples.collectAsState(),
+            speakKana = speakKana,
+            onWordClick = onWordClick,
+            addWordToDeck = { wordToAddToVocabDeck = it },
+            onLessonDoneClick = { reviewState.lessonPending.value = false },
+            doneLabel = "Now write it"
+        )
+        return
+    }
 
     val reviewState = rememberUpdatedState(reviewState)
 

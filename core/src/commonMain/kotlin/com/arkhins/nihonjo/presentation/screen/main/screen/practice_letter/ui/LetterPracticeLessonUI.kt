@@ -30,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -53,6 +54,7 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
+import com.arkhins.nihonjo.core.app_data.data.VocabReading
 import com.arkhins.nihonjo.core.japanese.KanaReading
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.speakTextOfReadings
@@ -83,19 +85,21 @@ private const val LessonWordsShown = 12
  */
 @Composable
 fun LetterPracticeLessonUI(
-    reviewState: LetterPracticeReviewState.Reading,
+    data: LetterPracticeItemData,
+    kanaAutoPlay: MutableState<Boolean>,
     examples: PaginateableState<LetterPracticeExampleWord>,
     speakKana: (KanaReading) -> Unit,
     onWordClick: (JapaneseWord) -> Unit,
     addWordToDeck: (JapaneseWord) -> Unit,
     onLessonDoneClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** The last step's button: "Got it", or "Now write it" where writing the character comes next. */
+    doneLabel: String = "Got it"
 ) {
     // A new card starts again at its first step.
-    key(reviewState) {
+    key(data) {
 
-        val data = reviewState.itemData
-        val isKana = data is LetterPracticeItemData.KanaReadingData
+        val isKana = data is LetterPracticeItemData.KanaData
         val tint = if (isKana) StudyTint.Skill else StudyTint.Kanji
         val steps = if (isKana) listOf("Meet it", "How it sounds", "Words with it")
         else listOf("Meet it", "How it's read", "Words it opens")
@@ -117,7 +121,7 @@ fun LetterPracticeLessonUI(
         var readingsSaid by remember(data) { mutableStateOf(false) }
         LaunchedEffect(pager.settledPage, data) {
             if (pager.settledPage != 1 || readingsSaid) return@LaunchedEffect
-            if (data is LetterPracticeItemData.KanjiReadingData) {
+            if (data is LetterPracticeItemData.KanjiData) {
                 readingsSaid = true
                 speech.autoPlay(speakTextOfReadings(data.on, data.kun))
             }
@@ -153,14 +157,12 @@ fun LetterPracticeLessonUI(
                     when (page) {
                         0 -> MeetStep(data, tint)
                         1 -> when (data) {
-                            is LetterPracticeItemData.KanjiReadingData -> KanjiReadStep(data, examples.list, tint)
-                            is LetterPracticeItemData.KanaReadingData -> KanaSoundStep(
+                            is LetterPracticeItemData.KanjiData -> KanjiReadStep(data, examples.list, tint)
+                            is LetterPracticeItemData.KanaData -> KanaSoundStep(
                                 data = data,
                                 tint = tint,
-                                autoPlay = reviewState.layout.kanaAutoPlay,
-                                toggleAutoPlay = {
-                                    reviewState.layout.run { kanaAutoPlay.value = !kanaAutoPlay.value }
-                                },
+                                autoPlay = kanaAutoPlay,
+                                toggleAutoPlay = { kanaAutoPlay.value = !kanaAutoPlay.value },
                                 speakKana = speakKana
                             )
                         }
@@ -183,7 +185,7 @@ fun LetterPracticeLessonUI(
                         .padding(vertical = 22.dp)
                 )
             } else {
-                FlashcardLessonButtonRow(onGotItClick = onLessonDoneClick, color = tint.color)
+                FlashcardLessonButtonRow(onGotItClick = onLessonDoneClick, color = tint.color, text = doneLabel)
             }
         }
     }
@@ -192,7 +194,7 @@ fun LetterPracticeLessonUI(
 /** Step 1: the character big on its soft panel, its meaning, the parts it's made of, its strokes. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ColumnScope.MeetStep(data: LetterPracticeItemData.ReadingData, tint: StudyTint) {
+private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) {
 
     Box(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(tint.soft)
@@ -210,10 +212,12 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData.ReadingData, tint:
     }
 
     when (data) {
-        is LetterPracticeItemData.KanjiReadingData -> {
-            if (data.meanings.isNotEmpty()) {
+        is LetterPracticeItemData.KanjiData -> {
+            // Dictionary notes such as "one radical (no.1)" aren't meanings to learn.
+            val meanings = remember(data) { data.meanings.filterNot { "radical (no" in it } }
+            if (meanings.isNotEmpty()) {
                 Text(
-                    text = data.meanings.joinToString(", "),
+                    text = meanings.joinToString(", "),
                     fontSize = 26.sp,
                     lineHeight = 32.sp,
                     fontWeight = FontWeight.Bold,
@@ -259,16 +263,21 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData.ReadingData, tint:
                 }
             }
 
-            if (data.variants != null) KanjiVariantsRow(variants = data.variants)
+            data.variants?.let { KanjiVariantsRow(variants = it) }
         }
 
-        is LetterPracticeItemData.KanaReadingData -> {
+        is LetterPracticeItemData.KanaData -> {
             LetterPracticeKanaInfo(kanaSystem = data.kanaSystem, reading = data.reading)
         }
     }
 
     // How it is written: plays once, and again on a tap.
-    if (data.strokes.isNotEmpty()) {
+    val strokes = when (data) {
+        is LetterPracticeItemData.WritingData -> data.strokes
+        is LetterPracticeItemData.ReadingData -> data.strokes
+        else -> emptyList()
+    }
+    if (strokes.isNotEmpty()) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -279,7 +288,7 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData.ReadingData, tint:
                     .background(MaterialTheme.colorScheme.surfaceContainerLow)
             ) {
                 AnimatedKanji(
-                    strokes = data.strokes,
+                    strokes = strokes,
                     modifier = Modifier.fillMaxSize(),
                     autoPlay = true
                 )
@@ -296,7 +305,7 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData.ReadingData, tint:
 /** Step 2 for a kanji: each reading on its own card, with a play button and words that use it. */
 @Composable
 private fun ColumnScope.KanjiReadStep(
-    data: LetterPracticeItemData.KanjiReadingData,
+    data: LetterPracticeItemData.KanjiData,
     examples: List<LetterPracticeExampleWord>,
     tint: StudyTint
 ) {
@@ -309,12 +318,15 @@ private fun ColumnScope.KanjiReadStep(
         color = tint.color
     )
 
-    if (data.on.isEmpty()) NoReadingCard("On reading")
-    data.on.forEach { reading ->
+    // The reading of the most basic words first: 日 is ニチ in 毎日 before ジツ in 同日.
+    val on = remember(data, examples) { data.on.sortedBy { firstUse(data.character, it, examples) } }
+    val kun = remember(data, examples) { data.kun.sortedBy { firstUse(data.character, it, examples) } }
+    if (on.isEmpty()) NoReadingCard("On reading")
+    on.forEach { reading ->
         ReadingCard("On reading", reading, wordsWithReading(data.character, reading, examples), tint)
     }
-    if (data.kun.isEmpty()) NoReadingCard("Kun reading")
-    data.kun.forEach { reading ->
+    if (kun.isEmpty()) NoReadingCard("Kun reading")
+    kun.forEach { reading ->
         ReadingCard("Kun reading", reading, wordsWithReading(data.character, reading, examples), tint)
     }
 }
@@ -390,7 +402,7 @@ private fun NoReadingCard(label: String) {
 /** Step 2 for a kana: how it sounds, with the voice button. */
 @Composable
 private fun ColumnScope.KanaSoundStep(
-    data: LetterPracticeItemData.KanaReadingData,
+    data: LetterPracticeItemData.KanaData,
     tint: StudyTint,
     autoPlay: State<Boolean>,
     toggleAutoPlay: () -> Unit,
@@ -497,20 +509,35 @@ private fun SmallLabel(text: String) {
 }
 
 /** Up to two loaded example words that use [reading] of [character]: "駅 えき · 駅員 えきいん". */
-private fun wordsWithReading(
+/** The example words (in their order) that seem to use [reading] of [character]. */
+private fun examplesWithReading(
     character: String,
     reading: String,
     examples: List<LetterPracticeExampleWord>
-): String? {
+): Sequence<IndexedValue<VocabReading>> {
     // The reading as it sounds in a word: kana only, katakana as hiragana, before the okurigana dot.
     val core = reading.substringBefore('.').substringBefore('．')
         .filter { it != '-' && it != '－' }
         .map { if (it in 'ァ'..'ヶ') it - 0x60 else it }
         .joinToString("")
-    if (core.isBlank()) return null
+    if (core.isBlank()) return emptySequence()
     return examples.asSequence()
         .map { it.word.reading }
-        .filter { it.kanjiReading?.contains(character) == true && it.kanaReading.contains(core) }
+        .withIndex()
+        .filter { (_, it) -> it.kanjiReading?.contains(character) == true && it.kanaReading.contains(core) }
+}
+
+/** Where the first example word with [reading] comes; readings no example uses go last. */
+private fun firstUse(character: String, reading: String, examples: List<LetterPracticeExampleWord>): Int =
+    examplesWithReading(character, reading, examples).firstOrNull()?.index ?: Int.MAX_VALUE
+
+private fun wordsWithReading(
+    character: String,
+    reading: String,
+    examples: List<LetterPracticeExampleWord>
+): String? {
+    return examplesWithReading(character, reading, examples)
+        .map { it.value }
         .take(2)
         .map { "${it.kanjiReading} ${it.kanaReading}" }
         .toList()

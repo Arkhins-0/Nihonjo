@@ -384,6 +384,8 @@ private fun SearchField(
 private fun LatinHint(text: String) {
     val isLatin = Romaji.isLatin(text)
     val kana = remember(text) { if (isLatin) Romaji.toHiragana(text) else null }
+    // A long vowel reads as a loanword, so its katakana is shown too: こおひい / コーヒー.
+    val loanword = remember(kana) { kana?.let { Romaji.toKatakana(it) }?.takeIf { 'ー' in it } }
     AnimatedVisibility(
         visible = isLatin,
         enter = fadeIn() + expandVertically(),
@@ -395,6 +397,7 @@ private fun LatinHint(text: String) {
                 append("Searching meanings in English, and the reading ")
                 pushStyle(SpanStyle(fontWeight = FontWeight.Bold, fontFamily = japaneseFont))
                 append(kana)
+                if (loanword != null) append(" / $loanword")
                 pop()
                 append(".")
             } else {

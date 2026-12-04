@@ -74,7 +74,8 @@ fun LetterPracticeReadingUI(
     // A new character is taught in steps the learner swipes up through.
     if (reviewState.isLesson) {
         LetterPracticeLessonUI(
-            reviewState = reviewState,
+            data = reviewState.itemData,
+            kanaAutoPlay = reviewState.layout.kanaAutoPlay,
             examples = reviewState.itemData.examples.collectAsState(),
             speakKana = speakKana,
             onWordClick = onWordClick,
