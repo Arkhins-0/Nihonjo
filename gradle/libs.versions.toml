@@ -24,7 +24,6 @@ startup = "1.1.1"
 datastore-preferences-core = "1.1.1"
 datastore-preferences = "1.1.1"
 media3-exoplayer = "1.4.1"
-jlayer = "1.0.1"
 
 firebase-bom = "33.7.0"
 
@@ -91,8 +90,6 @@ datastore-preferences = { module = "androidx.datastore:datastore-preferences", v
 
 # AndroidX Media3
 media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3-exoplayer" }
-# MP3 decoder for the desktop app: the recorded listening packs (LGPL 2.1).
-jlayer = { module = "javazoom:jlayer", version.ref = "jlayer" }
 
 # Wanakana
 wanakana-core = { module = "dev.esnault.wanakana:wanakana-core", version.ref = "wanakana-core" }

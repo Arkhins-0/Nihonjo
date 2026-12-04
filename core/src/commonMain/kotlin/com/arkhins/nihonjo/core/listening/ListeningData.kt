@@ -106,7 +106,6 @@ fun ListeningAudio.toSpeakText(level: JlptLevel? = null) = SpeakText(
     kana = lines.joinToString("\n"),
     display = script,
     voices = voices,
-    clip = clip,
     levelRate = level?.let { listeningLevelRate(it.number) } ?: 1f
 )
 

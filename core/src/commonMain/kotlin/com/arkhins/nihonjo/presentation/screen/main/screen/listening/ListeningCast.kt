@@ -22,8 +22,8 @@ import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 
 /**
  * The people of the listening conversations, one for each voice of a listening item:
- * a name, a kanji for a face and a colour. The recorded packs give F a girl's voice,
- * M a boy's and N a man narrating.
+ * a name, a kanji for a face and a colour. The phone says the women's lines (F, F2) in a
+ * female voice and the men's (M, M2) in a male one, where it has both.
  */
 enum class ListeningCharacter(
     val voice: String,

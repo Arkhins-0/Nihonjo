@@ -2,7 +2,6 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.listening
 
 import org.koin.dsl.module
 import com.arkhins.nihonjo.core.listening.ListeningBuilder
-import com.arkhins.nihonjo.core.listening.ListeningRecordings
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.presentation.multiplatformViewModel
@@ -12,12 +11,10 @@ val listeningModule = module {
 
     factory {
         val speech = get<JapaneseSpeech>()
-        val recordings = get<ListeningRecordings>()
         ListeningBuilder(
             pools = get(),
             content = get(),
-            voice = { speech.availability.value == SpeechAvailability.Ready },
-            recorded = { recordings.find(it) != null }
+            voice = { speech.availability.value == SpeechAvailability.Ready }
         )
     }
 
@@ -26,8 +23,7 @@ val listeningModule = module {
             viewModelScope = it.component1(),
             appPreferences = get(),
             speech = get(),
-            content = get(),
-            recordings = get()
+            content = get()
         )
     }
 

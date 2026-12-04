@@ -162,8 +162,7 @@ fun typeGrade(correct: Int, total: Int): String {
  * What a listening question plays instead of showing. [lines] are said one after another, in
  * kana so the voice can't misread a kanji; [script] is the same as written (furigana markup),
  * shown only after the answer, with its [translation]. A conversation names the speaker of
- * each line in [voices], and has a one-line [summary] for lists of answers. A JLPT-style item
- * names its recording in [clip]: it is played in place of the voice where it has been downloaded.
+ * each line in [voices], and has a one-line [summary] for lists of answers.
  */
 @Serializable
 data class ListeningAudio(
@@ -171,8 +170,7 @@ data class ListeningAudio(
     val script: String,
     val translation: String? = null,
     val voices: List<String> = emptyList(),
-    val summary: String? = null,
-    val clip: String? = null
+    val summary: String? = null
 )
 
 /** The item a question is about, so a wrong answer can be sent back to review. */

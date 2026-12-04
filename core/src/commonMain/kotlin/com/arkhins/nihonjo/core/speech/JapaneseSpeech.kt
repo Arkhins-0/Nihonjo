@@ -10,8 +10,6 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import com.arkhins.nihonjo.core.app_data.data.FuriganaString
 import com.arkhins.nihonjo.core.course.parseFuriganaMarkup
-import com.arkhins.nihonjo.core.listening.ClipPlayer
-import com.arkhins.nihonjo.core.listening.ListeningRecordings
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
 import kotlin.coroutines.resume
 
@@ -33,11 +31,12 @@ sealed interface SpeechAvailability {
 data class SpeakText(
     val kana: String,
     val display: String,
-    /** A conversation: the speaker of each line of [kana] (N, M, F, M2, F2), told apart by pitch. */
+    /**
+     * A conversation: the speaker of each line of [kana] (N, M, F, M2, F2). Each is said in a voice
+     * of their own where the phone has several, and told apart by pitch where it has one.
+     */
     val voices: List<String> = emptyList(),
-    /** The listening item this is the text of: its recording is played where the level's pack is on the device. */
-    val clip: String? = null,
-    /** How much the device's voice slows down for the JLPT level ([listeningLevelRate]); recordings are already at that speed. */
+    /** How much the device's voice slows down for the JLPT level ([listeningLevelRate]). */
     val levelRate: Float = 1f
 ) {
     val isBlank: Boolean get() = kana.isBlank()
@@ -45,14 +44,20 @@ data class SpeakText(
     /** One utterance per sentence: voices cap the length of a single one, and pause between them. */
     fun sentences(): List<String> = sentencesOf(kana)
 
-    /** What to say, piece by piece: the sentences, each in its speaker's pitch when there are [voices]. */
+    /** What to say, piece by piece: the sentences, each with its speaker and their pitch when there are [voices]. */
     fun utterances(): List<Utterance> {
         if (voices.isEmpty()) return sentences().map { Utterance(it) }
         return kana.split("\n").flatMapIndexed { index, line ->
             val voice = voices.getOrNull(index)
             val turn = index > 0 && voice != voices.getOrNull(index - 1)
             sentencesOf(line).mapIndexed { part, sentence ->
-                Utterance(sentence, pitch = SpeakerPitch[voice] ?: 1f, afterPause = turn && part == 0, line = index)
+                Utterance(
+                    sentence,
+                    pitch = SpeakerPitch[voice] ?: 1f,
+                    afterPause = turn && part == 0,
+                    line = index,
+                    speaker = voice
+                )
             }
         }
     }
@@ -74,13 +79,23 @@ data class SpeakText(
     private companion object {
         const val SentenceEnds = "。！？!?\n"
 
-        // One device voice plays everyone: men lower, women higher, the narrator as it is.
+        // Where one device voice plays everyone: men lower, women higher, the narrator as it is.
+        // An engine with a voice for each speaker leaves the pitch as it is.
         val SpeakerPitch = mapOf("M" to 0.78f, "F" to 1.12f, "M2" to 0.66f, "F2" to 1.3f)
     }
 }
 
-/** One thing for the voice to say. [afterPause] marks a change of speaker; [line] is its line of a conversation. */
-data class Utterance(val text: String, val pitch: Float = 1f, val afterPause: Boolean = false, val line: Int = 0)
+/**
+ * One thing for the voice to say. [afterPause] marks a change of speaker; [line] is its line of a
+ * conversation, and [speaker] who says it there (F, M, F2, M2, N), or null for a word or sentence.
+ */
+data class Utterance(
+    val text: String,
+    val pitch: Float = 1f,
+    val afterPause: Boolean = false,
+    val line: Int = 0,
+    val speaker: String? = null
+)
 
 /** A word: its kana reading, and how it is written. */
 fun speakTextOfWord(kana: String, written: String? = null) = SpeakText(kana = kana, display = written ?: kana)
@@ -198,10 +213,12 @@ interface SpeechEngine {
     fun refresh()
 
     /**
-     * Says [text], replacing anything being said. [pitch] is 1 for the voice as it is.
-     * [onDone] is called once, when it ends or is cut off.
+     * Says [text], replacing anything being said. [pitch] is 1 for the voice as it is: an engine
+     * with only one voice uses it to tell the speakers apart. [speaker] is who says it in a
+     * conversation (F, M, F2, M2, N), for an engine that has a voice for each; null for words and
+     * sentences. [onDone] is called once, when it ends or is cut off.
      */
-    fun speak(text: String, rate: Float, pitch: Float, onDone: () -> Unit)
+    fun speak(text: String, rate: Float, pitch: Float, speaker: String?, onDone: () -> Unit)
 
     fun stop()
 
@@ -212,24 +229,19 @@ interface SpeechEngine {
 object NoSpeechEngine : SpeechEngine {
     override val availability: StateFlow<SpeechAvailability> = MutableStateFlow(SpeechAvailability.Unavailable)
     override fun refresh() = Unit
-    override fun speak(text: String, rate: Float, pitch: Float, onDone: () -> Unit) = onDone()
+    override fun speak(text: String, rate: Float, pitch: Float, speaker: String?, onDone: () -> Unit) = onDone()
     override fun stop() = Unit
     override fun installVoice() = Unit
 }
 
-/**
- * Says Japanese aloud, at the speed chosen in settings: with the device's voice, or by playing
- * the recording of a listening item whose pack has been downloaded.
- */
+/** Says Japanese aloud with the device's own voices, at the speed chosen in settings. */
 class JapaneseSpeech(
     private val engine: SpeechEngine,
     private val appPreferences: PreferencesContract.AppPreferences,
-    private val scope: CoroutineScope,
-    private val recordings: ListeningRecordings,
-    private val clips: ClipPlayer
+    private val scope: CoroutineScope
 ) {
 
-    /** Whether the device has a Japanese voice. Recordings play without one. */
+    /** Whether the device has a Japanese voice. */
     val availability: StateFlow<SpeechAvailability> get() = engine.availability
 
     private val _speaking = MutableStateFlow<SpeakText?>(null)
@@ -239,7 +251,7 @@ class JapaneseSpeech(
 
     private val _speakingLine = MutableStateFlow<Int?>(null)
 
-    /** The line of a conversation the device's voice is saying; null otherwise, and while a recording plays. */
+    /** The line of a conversation the device's voice is saying; null otherwise. */
     val speakingLine: StateFlow<Int?> = _speakingLine
 
     // Tells an utterance's own ending apart from being replaced by a newer one.
@@ -257,32 +269,17 @@ class JapaneseSpeech(
         if (_speaking.value == text) stop() else speak(text)
     }
 
-    /**
-     * Says [text] and returns when it has ended or was cut off, or at once when there is neither
-     * a recording of it nor a voice.
-     */
+    /** Says [text] and returns when it has ended or was cut off, or at once when there is no voice. */
     suspend fun speakAndWait(text: SpeakText, rate: SpeechRate? = null) {
         if (text.isBlank) return
-        val recording = text.clip?.let { recordings.find(it) }
-        if (recording == null && availability.value != SpeechAvailability.Ready) return
+        if (availability.value != SpeechAvailability.Ready) return
         withContext(Dispatchers.Main) {
             val factor = (rate ?: appPreferences.speechRate.get()).factor
             val id = ++current
             _speaking.value = text
             _speakingLine.value = null
             try {
-                if (recording != null) {
-                    engine.stop()
-                    suspendCancellableCoroutine { continuation ->
-                        clips.play(recording, factor) {
-                            if (continuation.isActive) continuation.resume(Unit)
-                        }
-                        continuation.invokeOnCancellation { if (current == id) clips.stop() }
-                    }
-                    return@withContext
-                }
-                clips.stop()
-                // Only the device's voice is slowed to the level: recordings are made at its speed.
+                // The chosen speed, slowed further to the JLPT level's test speed.
                 val voiceFactor = factor * text.levelRate
                 for (utterance in text.utterances()) {
                     if (current != id) break
@@ -292,7 +289,7 @@ class JapaneseSpeech(
                     }
                     if (text.voices.isNotEmpty()) _speakingLine.value = utterance.line
                     suspendCancellableCoroutine { continuation ->
-                        engine.speak(utterance.text, voiceFactor, utterance.pitch) {
+                        engine.speak(utterance.text, voiceFactor, utterance.pitch, utterance.speaker) {
                             if (continuation.isActive) continuation.resume(Unit)
                         }
                         continuation.invokeOnCancellation { if (current == id) engine.stop() }
@@ -317,7 +314,6 @@ class JapaneseSpeech(
         _speaking.value = null
         _speakingLine.value = null
         engine.stop()
-        clips.stop()
     }
 
     private companion object {

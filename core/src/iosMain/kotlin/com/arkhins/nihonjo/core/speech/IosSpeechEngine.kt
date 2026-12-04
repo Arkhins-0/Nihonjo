@@ -46,7 +46,8 @@ class IosSpeechEngine : SpeechEngine {
         sessionReady = true
     }
 
-    override fun speak(text: String, rate: Float, pitch: Float, onDone: () -> Unit) {
+    // One Japanese voice says every line, so the speakers are told apart by [pitch] alone.
+    override fun speak(text: String, rate: Float, pitch: Float, speaker: String?, onDone: () -> Unit) {
         val voice = japaneseVoice()
         if (voice == null) {
             onDone()
