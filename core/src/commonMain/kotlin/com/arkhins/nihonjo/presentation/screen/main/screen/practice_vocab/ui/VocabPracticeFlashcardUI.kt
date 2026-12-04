@@ -4,6 +4,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.graphicsLayer
@@ -79,6 +81,15 @@ fun VocabPracticeFlashcardUI(
     onInfoClick: () -> Unit
 ) {
 
+    // A new word made of two or more kanji already known is guessed first: what might 電車
+    // mean? Working it out from its kanji, even wrongly, makes the answer stick better than
+    // only reading it, and it practises reading new words from their kanji.
+    val guessFirst = remember(reviewState) {
+        reviewState.isLesson && reviewState.readingHelp.isEmpty() &&
+                reviewState.reading.compounds.joinToString("") { it.text }.filter { it.isKanji() }.toSet().size >= 2
+    }
+    var guessing by remember(reviewState) { mutableStateOf(guessFirst) }
+
     AutopaddedScrollableColumn(
         // Once the answer is shown: swipe left for Again, right for Good.
         modifier = Modifier.fillMaxSize().swipeToAnswer(
@@ -87,7 +98,9 @@ fun VocabPracticeFlashcardUI(
             onGood = { onNextClick(answers.good) }
         ),
         bottomOverlayContent = {
-            if (reviewState.isLesson) {
+            if (reviewState.isLesson && guessing) {
+                FlashcardLessonButtonRow(onGotItClick = { guessing = false }, color = StudyTint.Words.color, text = "Show me")
+            } else if (reviewState.isLesson) {
                 // A new word: taught first, so one button and no grades.
                 FlashcardLessonButtonRow(onGotItClick = onLessonDoneClick, color = StudyTint.Words.color)
             } else {
@@ -210,7 +223,7 @@ fun VocabPracticeFlashcardUI(
             }
 
             if (reviewState.isLesson) {
-                WordLesson(reviewState = reviewState, wordSpeech = wordSpeech, onInfoClick = onInfoClick)
+                WordLesson(reviewState = reviewState, guessing = guessing, wordSpeech = wordSpeech, onInfoClick = onInfoClick)
             } else Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -249,6 +262,7 @@ fun VocabPracticeFlashcardUI(
 @Composable
 private fun WordLesson(
     reviewState: VocabReviewState.Flashcard,
+    guessing: Boolean,
     wordSpeech: SpeakText,
     onInfoClick: () -> Unit
 ) {
@@ -320,6 +334,24 @@ private fun WordLesson(
         }
 
         Spacer(Modifier.height(18.dp))
+
+        // While guessing, only the kanji and the word: the rest comes with Show me.
+        if (guessing) {
+            Text(
+                text = "What might it mean?",
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(
+                text = "Guess from its kanji, then tap Show me. A wrong guess still helps it stick.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            return@Column
+        }
 
         if (kana != written) {
             Text(

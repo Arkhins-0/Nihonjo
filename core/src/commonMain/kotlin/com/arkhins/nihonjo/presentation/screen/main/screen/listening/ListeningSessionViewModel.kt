@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.listening
 
+import com.arkhins.nihonjo.core.course.markStudiedToday
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -250,6 +251,8 @@ class ListeningSessionViewModel(
         val asking = asking() ?: return
         speech.stop()
         if (asking.isLast) {
+            // A finished session (the day's dialogue too) counts as a day studied.
+            viewModelScope.launch { appPreferences.markStudiedToday() }
             _state.value = ListeningSessionScreenContract.ScreenState.Finished(
                 config = asking.config,
                 questions = asking.questions,

@@ -305,8 +305,10 @@ data class CourseDashboard(
     val kanaReview: TodayCards<String>? = null,
     /** Kana are still being learned: kanji, words, grammar and reading wait until every kana is started. */
     val kanaStage: Boolean = false,
-    /** Reading is held back until this much (percent) of the current level is learned; null when it is open. */
-    val readingOpensAtPercent: Int? = null,
+    /** Reading waits until this many more kanji of its passage are met; null when it is open. */
+    val readingKanjiToGo: Int? = null,
+    /** Reviews have piled up, so no new cards today; null on a normal day. */
+    val catchUp: CatchUp? = null,
     /** Days in a row with reviews, counting today or up to yesterday. */
     val streak: Int = 0,
     /** Today's unit: its new kanji, until they are studied. */
@@ -346,3 +348,6 @@ data class GrammarSessionItem(
 )
 
 // endregion
+
+/** A catch-up day: [reviews] are waiting; new cards come back once fewer than [resumesBelow] are. */
+data class CatchUp(val reviews: Int, val resumesBelow: Int)

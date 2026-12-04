@@ -55,6 +55,9 @@ import com.arkhins.nihonjo.core.course.LevelProgress
 import com.arkhins.nihonjo.core.course.ExtraBatch
 import com.arkhins.nihonjo.core.course.TodayCards
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
+import com.arkhins.nihonjo.core.course.HeavyDayMinutes
+import com.arkhins.nihonjo.core.course.dailyMinutes
+import com.arkhins.nihonjo.core.course.readingWaitsFor
 import com.arkhins.nihonjo.core.listening.ListeningRecordings
 import com.arkhins.nihonjo.core.listening.PackState
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
@@ -223,27 +226,6 @@ fun CourseDashboardUI(
             hasWork = dashboard.vocab.all.isNotEmpty(),
             start = { onStudyVocab(dashboard.vocab) }
         ),
-        // A few sentences made only of kanji already met: the unit's words in use.
-        StudyPart(
-            glyph = "句", title = "Sentences",
-            detail = if (dashboard.sentencesDoneToday) "Done for today"
-            else "${countOf(dashboard.unitSentences.size, "sentence")} with your kanji",
-            hasWork = dashboard.unitSentences.isNotEmpty(),
-            tint = StudyTint.Sentences,
-            start = { showSentences = true }
-        ).takeIf { dashboard.unitSentences.isNotEmpty() || dashboard.sentencesDoneToday },
-        // The day's conversation, when there is a voice to say it: the device's, or a recorded pack.
-        dashboard.dialogue?.takeIf {
-            speechAvailability == SpeechAvailability.Ready || recordedLevels[it.level] is PackState.Installed
-        }?.let { dialogue ->
-            StudyPart(
-                glyph = "話", title = "Dialogue",
-                detail = if (dialogue.doneToday) "Done for today" else dialogue.about,
-                hasWork = !dialogue.doneToday,
-                tint = StudyTint.Dialogue,
-                start = { scope.launch { courseManager.markDialogueDone(); onOpenDialogue(dialogue) } }
-            )
-        },
         StudyPart(
             glyph = "文", title = "Grammar",
             detail = when {
@@ -255,20 +237,7 @@ fun CourseDashboardUI(
             hasWork = dashboard.grammarNewLeft + dashboard.grammarDue > 0,
             start = onStudyGrammar
         ),
-        StudyPart(
-            glyph = "読", title = "Reading",
-            detail = when {
-                dashboard.readingDoneToday -> "Done for today"
-                dashboard.readingOpensAtPercent != null ->
-                    "Opens when ${level.label} is ${dashboard.readingOpensAtPercent}% learned"
-                reading == null -> "All passages read"
-                else -> "${reading.first.label} · ${stripFuriganaMarkup(reading.second.title)}"
-            },
-            hasWork = !dashboard.readingDoneToday && reading != null,
-            locked = !dashboard.readingDoneToday && dashboard.readingOpensAtPercent != null,
-            start = { reading?.let { onOpenReading(it.second.id) } }
-        ),
-        // Decks you made yourself (Library > My decks) join the day after the course.
+        // Decks you made yourself (Library > My decks) come after the course's study.
         dashboard.ownKanji?.let { cards ->
             StudyPart(
                 glyph = "自", title = "Your kanji decks",
@@ -283,6 +252,40 @@ fun CourseDashboardUI(
                 detail = cardsDetail(cards),
                 hasWork = cards.all.isNotEmpty(),
                 start = { onStudyVocab(cards) }
+            )
+        },
+        // Then the day's reading and listening: input last, once the new words are met.
+        // A few sentences made only of kanji already met: the unit's words in use.
+        StudyPart(
+            glyph = "句", title = "Sentences",
+            detail = if (dashboard.sentencesDoneToday) "Done for today"
+            else "${countOf(dashboard.unitSentences.size, "sentence")} with your kanji",
+            hasWork = dashboard.unitSentences.isNotEmpty(),
+            tint = StudyTint.Sentences,
+            start = { showSentences = true }
+        ).takeIf { dashboard.unitSentences.isNotEmpty() || dashboard.sentencesDoneToday },
+        StudyPart(
+            glyph = "読", title = "Reading",
+            detail = when {
+                dashboard.readingDoneToday -> "Done for today"
+                dashboard.readingKanjiToGo != null -> readingWaitsFor(dashboard.readingKanjiToGo)
+                reading == null -> "All passages read"
+                else -> "${reading.first.label} · ${stripFuriganaMarkup(reading.second.title)}"
+            },
+            hasWork = !dashboard.readingDoneToday && reading != null,
+            locked = !dashboard.readingDoneToday && dashboard.readingKanjiToGo != null,
+            start = { reading?.let { onOpenReading(it.second.id) } }
+        ),
+        // The day's conversation, when there is a voice to say it: the device's, or a recorded pack.
+        dashboard.dialogue?.takeIf {
+            speechAvailability == SpeechAvailability.Ready || recordedLevels[it.level] is PackState.Installed
+        }?.let { dialogue ->
+            StudyPart(
+                glyph = "話", title = "Dialogue",
+                detail = if (dialogue.doneToday) "Done for today" else dialogue.about,
+                hasWork = !dialogue.doneToday,
+                tint = StudyTint.Dialogue,
+                start = { scope.launch { courseManager.markDialogueDone(); onOpenDialogue(dialogue) } }
             )
         }
     )
@@ -443,6 +446,10 @@ fun CourseDashboardUI(
             } else if (plan.examReached) {
                 "Exam day has come, so no new material is added. Reviews carry on. " +
                         "To keep learning, choose your next exam date with Change level or date below."
+            } else if (dashboard.catchUp != null) {
+                "Catch-up day: ${countOf(dashboard.catchUp.reviews, "review")} are waiting, so nothing new is added today. " +
+                        "New cards come back once fewer than ${dashboard.catchUp.resumesBelow} are left: " +
+                        "a pile of reviews only grows when new cards are added on top."
             } else if (plan.behindSchedule) {
                 "The planned finish date has passed, so new material now runs up to the exam. " +
                         "A later exam date or a lower level makes the days lighter."
@@ -452,9 +459,13 @@ fun CourseDashboardUI(
                 "You studied ${countOf(dashboard.extraBatchesToday, "extra day")} today. The pace is worked out " +
                         "again tomorrow from what is left, so the days after get lighter."
             } else {
+                // Each new card brings reviews: say what the pace costs a day once they build up.
+                val minutes = dailyMinutes(plan.kanjiPerDay * (if (writes) 2 else 1) + plan.vocabPerDay + plan.grammarPerDay)
                 "New material comes from ${level.label} only. About ${plan.kanjiPerDay} kanji, " +
                         "${countOf(plan.vocabPerDay, "word")} and ${countOf(plan.grammarPerDay, "grammar point")} " +
-                        "a day finish it in ${countOf(plan.levelDaysLeft, "day")}. Reviews cover every level you have started."
+                        "a day finish it in ${countOf(plan.levelDaysLeft, "day")}. Reviews cover every level you have started. " +
+                        "Once they build up, that is about $minutes minutes a day." +
+                        if (minutes > HeavyDayMinutes) " That is a lot to keep up every day: a later exam date or a slower pace makes the days lighter." else ""
             }
         )
     }

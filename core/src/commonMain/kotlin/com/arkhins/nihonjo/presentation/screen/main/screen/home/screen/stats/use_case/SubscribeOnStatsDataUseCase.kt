@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.use_case
 
+import com.arkhins.nihonjo.core.course.otherStudyDates
+import com.arkhins.nihonjo.core.user_data.database.withDays
+import com.arkhins.nihonjo.core.user_data.database.withRestDays
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.snapshotFlow
 import kotlinx.coroutines.CoroutineScope
@@ -97,11 +100,16 @@ class DefaultSubscribeOnStatsDataUseCase(
     private suspend fun getLastWeek(today: LocalDate, resetTime: LocalTime): List<Boolean> {
         val first = today.minus(LastWeekDays - 1, DateTimeUnit.DAY)
         val studied = getStatsForPeriod(first, today.plus(1, DateTimeUnit.DAY), resetTime).dateToReviewsMap
-        return (0 until LastWeekDays).map { studied[first.plus(it, DateTimeUnit.DAY)].orEmpty().isNotEmpty() }
+        val other = appPreferences.otherStudyDates().toSet()
+        return (0 until LastWeekDays).map { offset ->
+            val day = first.plus(offset, DateTimeUnit.DAY)
+            studied[day].orEmpty().isNotEmpty() || day in other
+        }
     }
 
     private suspend fun getStreak(today: LocalDate, resetTime: LocalTime): StreakStats {
-        val streaks = reviewHistoryRepository.getStreaks(resetTime)
+        val streaks = reviewHistoryRepository.getStreaks(resetTime).withDays(appPreferences.otherStudyDates())
+            .withRestDays(today)
         return StreakStats(
             current = streaks.currentStreak(today),
             longest = streaks.maxOfOrNull { it.length } ?: 0

@@ -77,6 +77,9 @@ interface PreferencesContract {
 
         /** The dictionary's last searches, newest first. */
         val dictionaryRecentSearches: SuspendedProperty<List<String>>
+
+        /** Study days (ISO dates) spent on listening, a test or reading: they keep the streak too. */
+        val otherStudyDays: SuspendedProperty<List<String>>
     }
 
     interface PracticePreferences {

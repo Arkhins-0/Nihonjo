@@ -147,8 +147,12 @@ private fun LoadedState(
                 )
                 if (statsData.todayStats.reviews == 0) {
                     QuietLine(
-                        if (statsData.streak.current > 0) "Nothing yet today. Study to keep your streak going."
-                        else "Nothing yet today."
+                        when {
+                            // Listening, a test or reading today: no card reviews, but studied.
+                            statsData.lastWeek.lastOrNull() == true -> "No card reviews yet, but you studied today: the streak is kept."
+                            statsData.streak.current > 0 -> "Nothing yet today. Study to keep your streak going."
+                            else -> "Nothing yet today."
+                        }
                     )
                 }
             }

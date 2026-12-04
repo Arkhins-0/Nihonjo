@@ -12,6 +12,9 @@ import com.arkhins.nihonjo.core.toInfoScreenData
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabExampleSentence
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabPracticeItemData
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabPracticeQueueItemDescriptor
+import kotlinx.datetime.Clock
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
 
 interface GetVocabPracticeFlashcardDataUseCase {
     suspend operator fun invoke(
@@ -42,10 +45,14 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
             text = card.kanjiReading ?: card.kanaReading,
             limit = SentenceCandidates
         )
-        val sentence = when (val kanji = card.kanjiReading) {
-            null -> candidates.firstOrNull()
-            else -> candidates.firstOrNull { it.furigana.usesWord(kanji, card.kanaReading) }
-        }
+        // A different sentence each day the word comes back: meeting a word in several contexts
+        // teaches it better than one sentence seen again and again, which ends up learned by heart.
+        val sentences = when (val kanji = card.kanjiReading) {
+            null -> candidates
+            else -> candidates.filter { it.furigana.usesWord(kanji, card.kanaReading) }
+        }.take(VariedSentences)
+        val day = Clock.System.todayIn(TimeZone.currentSystemDefault()).toEpochDays()
+        val sentence = sentences.takeIf { it.isNotEmpty() }?.let { it[(day % it.size).toInt().let { i -> if (i < 0) i + it.size else i }] }
 
         // While the course runs, kanji not met yet keep their furigana on the question side,
         // so the word and its sentence can always be read.
@@ -72,6 +79,9 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
 }
 
 private const val SentenceCandidates = 30
+
+/** How many sentences a word goes round, a different one each day. */
+private const val VariedSentences = 5
 
 /**
  * Whether the sentence has [kanji] as a word of its own read [kana]: it never cuts through a part

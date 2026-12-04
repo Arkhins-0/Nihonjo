@@ -326,4 +326,12 @@ class AppPreferences(
         initialValue = { emptyList() }
     )
 
+    // Days studied without card reviews: synced, as the streak is.
+    override val otherStudyDays: SuspendedProperty<List<String>> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "other_study_days",
+        affectSync = true,
+        initialValue = { emptyList() }
+    )
+
 }

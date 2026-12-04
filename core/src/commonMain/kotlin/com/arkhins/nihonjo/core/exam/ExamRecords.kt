@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.core.exam
 
+import com.arkhins.nihonjo.core.course.markStudiedToday
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
@@ -26,6 +27,7 @@ class ExamHistoryManager(
 
     suspend fun save(attempt: ExamAttempt) {
         appPreferences.examHistory.set(history().plus(attempt))
+        appPreferences.markStudiedToday()
         changes.value++
     }
 

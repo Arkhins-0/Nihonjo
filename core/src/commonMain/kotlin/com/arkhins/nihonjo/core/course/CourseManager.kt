@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.core.course
 
+import com.arkhins.nihonjo.core.user_data.database.withDays
+import com.arkhins.nihonjo.core.user_data.database.withRestDays
 import kotlin.concurrent.Volatile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -251,9 +253,6 @@ class CourseManager(
     }
 
     private companion object {
-        /** How much of a level (percent) is learned before its first reading passage opens. */
-        const val ReadingOpensAtPercent = 50
-
         /** New grammar is picked from this many next points in course order. */
         const val GrammarLookAhead = 6
 
@@ -401,6 +400,22 @@ class CourseManager(
         )
         val holdNew = plan.examReached || kanaStage
 
+        // Reviews before new cards: when reviews have piled up (back after days away, or a pace
+        // too fast to keep), new cards wait until the pile is down. Each new card brings about
+        // ten reviews a day once it is going, so adding more to a backlog only makes it grow.
+        val dueGrammar = grammarCards.count { (id, card) ->
+            grammarReviews.isDue(card, today, resetTime) && content.levelOfId(id) in levels
+        }
+        val reviewsWaiting = letterCourseDecks.sumOf { deck ->
+            deck.progressMap[LetterPracticeType.Reading]?.due.orEmpty().size +
+                    (if (settings.writes) deck.progressMap[LetterPracticeType.Writing]?.due.orEmpty().size else 0)
+        } + vocabCourseDecks.sumOf { it.progressMap[VocabPracticeType.Flashcard]?.due.orEmpty().size } + dueGrammar
+        val newPerDay = plan.kanjiPerDay * (if (settings.writes) 2 else 1) + plan.vocabPerDay + plan.grammarPerDay
+        val resumesBelow = catchUpAt(newPerDay)
+        val catchUp = !holdNew && reviewsWaiting >= resumesBelow
+        // New cards held: on exam day, in the kana stage, and on a catch-up day.
+        val holdNewCards = holdNew || catchUp
+
         // Flashcard reviews when new characters are learned by writing: the usual due cards, plus
         // the first flashcard of each one written on an earlier day (it is asked, not taught again).
         // One written today waits until tomorrow: asking for it straight after writing it tests nothing.
@@ -419,8 +434,8 @@ class CourseManager(
         }
         val kanaReview = if (settings.writes && kanaDecks.isNotEmpty()) flashcardReviews(kanaDecks) else null
 
-        val courseKanjiBudget = if (holdNew) 0 else pacedNew(plan.kanjiPerDay) * dayShare
-        val courseVocabBudget = if (holdNew) 0 else pacedNew(plan.vocabPerDay) * dayShare
+        val courseKanjiBudget = if (holdNewCards) 0 else pacedNew(plan.kanjiPerDay) * dayShare
+        val courseVocabBudget = if (holdNewCards) 0 else pacedNew(plan.vocabPerDay) * dayShare
         fun <T> budgeted(progress: SrsDeckProgress<T>?, budget: Int): List<T> =
             progress?.let { it.new.take((budget - it.newStartedToday).coerceAtLeast(0)) }.orEmpty()
 
@@ -447,7 +462,7 @@ class CourseManager(
             .mapNotNull { it.singleOrNull() }
             .toSet() + skippedLevelKanji(settings)
         // The unit: today's new kanji, studied first.
-        val unitKanji: List<String> = if (holdNew) emptyList() else kanjiToday(learnType).new.map { it.first }
+        val unitKanji: List<String> = if (holdNewCards) emptyList() else kanjiToday(learnType).new.map { it.first }
         val readableKanji = metKanji + unitKanji.mapNotNull { it.singleOrNull() }
         // Where each kanji comes in its level: a word is as new as its newest kanji.
         val kanjiOrder: Map<Char, Int> = letterCurrentDeck?.items.orEmpty()
@@ -520,7 +535,7 @@ class CourseManager(
             type = LetterPracticeType.Reading,
             lockedTitles = lockedLetterTitles,
             left = letterData.dailyProgress.leftoversByPracticeTypeMap[LetterPracticeType.Reading],
-            newPerDay = pacedNew(plan.kanjiPerDay) * dayShare,
+            newPerDay = if (catchUp) 0 else pacedNew(plan.kanjiPerDay) * dayShare,
             // Kanji the course teaches today aren't offered again from your own decks.
             course = kanjiWriting?.let { TodayCards(it.new + kanjiRecognition.new, kanjiRecognition.due) } ?: kanjiRecognition
         )
@@ -529,29 +544,25 @@ class CourseManager(
             type = VocabPracticeType.Flashcard,
             lockedTitles = lockedVocabTitles,
             left = vocabData.dailyProgress.leftoversByPracticeTypeMap[VocabPracticeType.Flashcard],
-            newPerDay = pacedNew(plan.vocabPerDay) * dayShare,
+            newPerDay = if (catchUp) 0 else pacedNew(plan.vocabPerDay) * dayShare,
             course = vocabToday
         )
 
-        val dueGrammar = grammarCards.count { (id, card) ->
-            grammarReviews.isDue(card, today, resetTime) && content.levelOfId(id) in levels
-        }
         val currentProgress = levelProgress.firstOrNull { it.level == currentLevel }
         val currentGrammarLeft = currentProgress?.let { it.grammarTotal - it.grammarLearned } ?: 0
-        // Reading waits until the level's kanji, words and grammar are far enough along to
-        // follow a passage: the first passage of a level opens when half the level is learned,
-        // and the rest open evenly over the second half. Passages of finished levels stay open.
-        val levelPercent = currentProgress?.let {
-            val total = it.kanjiTotal + it.vocabTotal + it.grammarTotal
-            if (total == 0) 100 else (it.kanjiLearned + it.vocabLearned + it.grammarLearned) * 100 / total
-        } ?: 100
+        // A passage opens as soon as it can be read: when 95% of its kanji are met (today's
+        // count), as reading with ease needs about 95% of a text known. Only the kanji of this
+        // level and the easier ones count; harder ones are read from their furigana. Short
+        // passages open early in a level, long ones later. Passages of finished levels stay open.
         val candidateReading = readingProgress.next(levelProgress, currentLevel)
-        val readingOpensAt = candidateReading?.takeIf { it.first == currentLevel }?.let { (level, passage) ->
-            val passages = content.reading(level)
-            val index = passages.indexOfFirst { it.id == passage.id }.coerceAtLeast(0)
-            ReadingOpensAtPercent + (100 - ReadingOpensAtPercent) * index / passages.size.coerceAtLeast(1)
-        }
-        val readingHeld = kanaStage || (readingOpensAt != null && levelPercent < readingOpensAt)
+        val taughtKanji: Set<Char> = levels.filter { it.number >= currentLevel.number }
+            .mapNotNull { settings.letterDeckIds[it.number]?.let(letterDecks::get) }
+            .flatMap { deck -> deck.items.mapNotNull { it.singleOrNull() } }
+            .toSet() + readableKanji
+        val readingKanjiToGo = candidateReading?.takeIf { it.first == currentLevel }?.let { (_, passage) ->
+            kanjiToGoBeforeReading(passage.text, readableKanji, taughtKanji)
+        }?.takeIf { it > 0 }
+        val readingHeld = kanaStage || readingKanjiToGo != null
         val nextReading = candidateReading.takeUnless { readingHeld }
 
         val sentencesDone = appPreferences.courseProgress.get().sentencesDate == today.toString()
@@ -567,7 +578,7 @@ class CourseManager(
             val reviewsPerCard = srsScheduler.reviewsInFirstDays(timeUtils.now())
             ExtraBatch(kanji = kanji, words = words, grammar = grammar, reviewsThisWeek = cards * reviewsPerCard)
                 .takeIf { kanji + words + grammar > 0 || nextReading != null }
-        }.takeUnless { holdNew }
+        }.takeUnless { holdNewCards }
 
         CourseDashboard(
             settings = settings,
@@ -578,7 +589,7 @@ class CourseManager(
             kanjiRecognition = kanjiRecognition,
             kanjiWriting = kanjiWriting,
             vocab = vocabToday,
-            grammarNewLeft = if (holdNew) 0 else (plan.grammarPerDay * dayShare - grammarNewToday).coerceAtLeast(0)
+            grammarNewLeft = if (holdNewCards) 0 else (plan.grammarPerDay * dayShare - grammarNewToday).coerceAtLeast(0)
                 .coerceAtMost(currentGrammarLeft),
             grammarDue = dueGrammar,
             nextReading = nextReading,
@@ -592,8 +603,10 @@ class CourseManager(
             kana = kanaToday,
             kanaReview = kanaReview,
             kanaStage = kanaStage,
-            readingOpensAtPercent = readingOpensAt.takeIf { readingHeld && !kanaStage },
-            streak = reviewHistory.getStreaks(resetTime).currentStreak(today),
+            readingKanjiToGo = readingKanjiToGo.takeUnless { kanaStage },
+            catchUp = if (catchUp) CatchUp(reviews = reviewsWaiting, resumesBelow = resumesBelow) else null,
+            streak = reviewHistory.getStreaks(resetTime).withDays(appPreferences.otherStudyDates())
+                .withRestDays(today).currentStreak(today),
             unitKanji = unitKanji,
             unlockedWords = vocabToday.new.mapNotNull { (cardId, _) -> wordWriting[cardId]?.takeIf { it.isOpened() } },
             unitSentences = if (holdNew || sentencesDone) emptyList() else unitSentences(kanjiOrder, readableKanji),

@@ -97,9 +97,11 @@ class CoursePlanner(
     }
 
     private companion object {
-        const val MaxKanjiPerDay = 20
-        const val MaxWordsPerDay = 60
-        const val MaxGrammarPerDay = 10
+        // The most new material a day, however close the exam: about 70 new items, which grow
+        // to some 700 reviews a day. More than that isn't learned, only seen.
+        const val MaxKanjiPerDay = 15
+        const val MaxWordsPerDay = 40
+        const val MaxGrammarPerDay = 6
     }
 
     /** Rough effort: a kanji takes about two words' time, a grammar point about three. */
