@@ -12,6 +12,7 @@ import com.arkhins.nihonjo.core.toInfoScreenData
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabExampleSentence
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabPracticeItemData
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabPracticeQueueItemDescriptor
+import com.arkhins.nihonjo.core.japanese.isKanji
 import kotlinx.datetime.Clock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
@@ -72,7 +73,12 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
                 )
             },
             showMeaningInFront = descriptor.translationInFont,
-            vocabReference = card.toInfoScreenData()
+            vocabReference = card.toInfoScreenData(),
+            // What each kanji means, so a new word can be worked out from them (電 + 車).
+            kanjiMeanings = card.kanjiReading.orEmpty().filter { it.isKanji() }.map { it.toString() }.distinct()
+                .associateWith { kanji ->
+                    appDataRepository.getMeanings(kanji).firstOrNull { "radical (no" !in it }.orEmpty()
+                }.filterValues { it.isNotEmpty() }
         )
     }
 

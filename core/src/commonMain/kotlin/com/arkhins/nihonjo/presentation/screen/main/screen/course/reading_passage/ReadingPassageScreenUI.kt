@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import org.koin.compose.koinInject
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -127,16 +128,25 @@ fun ReadingPassageScreenUI(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             NoticeCard(text = passage.text, showFurigana = showFurigana)
-                        } else {
-                            ReadAloudPlayer(
-                                text = remember(passage) { speakTextOfMarkup(paragraphs.joinToString("\n")) },
-                                tint = green
-                            )
                         }
+                        // Read aloud paragraph by paragraph, each as one line, so the one being said
+                        // lights up: reading along while listening.
+                        val readAloud = remember(passage) {
+                            speakTextOfMarkup(paragraphs.joinToString("\n")).copy(voices = List(paragraphs.size) { "N" })
+                        }
+                        if (!isNotice) ReadAloudPlayer(text = readAloud, tint = green)
+                        val speech = koinInject<JapaneseSpeech>()
+                        val readingAloud = speech.speaking.collectAsState().value == readAloud
+                        val lineBeingRead = speech.speakingLine.collectAsState().value.takeIf { readingAloud }
                         // A little larger than body text; the line height is left to make room for furigana.
                         val passageStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 18.sp)
-                        if (!isNotice) paragraphs.forEach { paragraph ->
-                            Row(verticalAlignment = Alignment.Top) {
+                        if (!isNotice) paragraphs.forEachIndexed { index, paragraph ->
+                            val lit = lineBeingRead == index
+                            Row(
+                                verticalAlignment = Alignment.Top,
+                                modifier = Modifier.clip(RoundedCornerShape(12.dp))
+                                    .background(if (lit) green.soft else Color.Transparent)
+                            ) {
                                 CourseJapaneseText(paragraph, showFurigana, Modifier.weight(1f), style = passageStyle)
                                 // One paragraph alone, when the passage has more than one.
                                 if (paragraphs.size > 1) {

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
@@ -142,7 +143,8 @@ private fun getInlineContent(
     val textMeasurer = rememberTextMeasurer()
     val density = LocalDensity.current
 
-    return furiganaString.compounds.asSequence()
+    val compounds = furiganaString.compounds
+    return compounds.asSequence()
         .mapIndexed { index, furiganaAnnotatedCharacter ->
             val annotation = furiganaAnnotatedCharacter.annotation
                 ?: return@mapIndexed index to null
@@ -155,8 +157,16 @@ private fun getInlineContent(
                 .let { textMeasurer.measure(it, annotationTextStyle, maxLines = 1) }
                 .size
 
-            // Making item a bit larger, exact size get clipped sometimes, especially on desktop
-            val itemWidthPx = max(textMeasures.width, furiganaMeasures.width) * 1.1f
+            // A reading wider than its kanji (せんせい over 先生) may hang over the plain kana or
+            // punctuation beside it, half a character each side, as in printed Japanese; it used
+            // to push them away and leave a gap ("先生 、"). Next to another reading it may not,
+            // so two readings never run into each other.
+            val characterWidth = textMeasures.width.toFloat() / furiganaAnnotatedCharacter.text.length.coerceAtLeast(1)
+            val besidePlainText = compounds.getOrNull(index - 1)?.annotation == null &&
+                    compounds.getOrNull(index + 1)?.annotation == null
+            val overhang = if (besidePlainText) characterWidth else 0f
+            // A little larger than measured: an exact size gets clipped sometimes, especially on desktop.
+            val itemWidthPx = max(textMeasures.width * 1.1f, furiganaMeasures.width * 1.05f - overhang)
             val itemHeightPx = textMeasures.height + furiganaMeasures.height * 1.1f
 
             index to InlineTextContent(
@@ -187,11 +197,14 @@ private fun DefaultInlineFurigana(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Bottom
     ) {
+        // The reading may be wider than the space kept for it (see getInlineContent): it is drawn
+        // centred, hanging over the text beside it.
         Text(
             text = annotation,
             style = annotationTextStyle,
             maxLines = 1,
-            modifier = Modifier.fillMaxWidth(),
+            softWrap = false,
+            modifier = Modifier.wrapContentWidth(unbounded = true),
             textAlign = TextAlign.Center
         )
         Text(
@@ -220,7 +233,8 @@ private fun ClickableInlineFurigana(
             text = annotation,
             style = annotationTextStyle,
             maxLines = 1,
-            modifier = Modifier.weight(1f).wrapContentSize(Alignment.BottomCenter)
+            softWrap = false,
+            modifier = Modifier.weight(1f).wrapContentSize(Alignment.BottomCenter, unbounded = true)
         )
         Text(
             text = text,

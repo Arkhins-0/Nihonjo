@@ -54,6 +54,7 @@ import com.arkhins.nihonjo.core.listening.ListeningConfig
 import com.arkhins.nihonjo.core.listening.ListeningResponse
 import com.arkhins.nihonjo.core.listening.ListeningSkill
 import com.arkhins.nihonjo.core.listening.toSpeakText
+import com.arkhins.nihonjo.core.speech.listeningLevelRate
 import com.arkhins.nihonjo.presentation.common.InvertedButton
 import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
 import com.arkhins.nihonjo.presentation.common.PlayButton
@@ -241,7 +242,7 @@ private fun AskingUI(
                     Choices(question, response, showFurigana, onPick = viewModel::answer)
                 }
 
-                if (response != null) Feedback(question, response, showFurigana, playingLine = speakingLine.takeIf { isPlaying })
+                if (response != null) Feedback(question, response, showFurigana, playingLine = speakingLine.takeIf { isPlaying }, level = level)
             }
         }
 
@@ -356,7 +357,8 @@ private fun ExampleUI(example: WorkedExample, level: JlptLevel, viewModel: Liste
                         question, answered, showFurigana,
                         heading = "The answer, and why",
                         script = index == 0,
-                        playingLine = speakingLine.takeIf { isPlaying }
+                        playingLine = speakingLine.takeIf { isPlaying },
+                        level = level
                     )
                 }
             }
@@ -477,7 +479,9 @@ private fun Feedback(
     heading: String? = null,
     script: Boolean = true,
     /** The line of the conversation being said, lit up in its bubble. */
-    playingLine: Int? = null
+    playingLine: Int? = null,
+    /** The level whose speed the lines are said at when shadowing. */
+    level: JlptLevel? = null
 ) {
     val accent = when {
         heading != null -> MaterialTheme.colorScheme.primary
@@ -495,7 +499,14 @@ private fun Feedback(
                 fontWeight = FontWeight.Bold,
                 color = StudyTint.Dialogue.color
             )
-            Conversation(conversation, showFurigana = showFurigana, playingLine = playingLine)
+            var shadowedLine by remember(conversation) { mutableStateOf<Int?>(null) }
+            Conversation(conversation, showFurigana = showFurigana, playingLine = shadowedLine ?: playingLine)
+            ShadowPill(
+                lines = conversation,
+                voices = audio?.voices.orEmpty(),
+                levelRate = level?.let { listeningLevelRate(it.number) } ?: 1f,
+                onLine = { shadowedLine = it }
+            )
         }
     }
     CourseCard {

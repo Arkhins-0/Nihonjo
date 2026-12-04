@@ -300,18 +300,35 @@ private fun WordLesson(
             if (kanji.isNotEmpty() && written != kanji.singleOrNull()) {
                 kanji.forEachIndexed { index, character ->
                     if (index > 0) BuildSign("+", Modifier.align(Alignment.CenterVertically))
-                    Box(
-                        modifier = Modifier.align(Alignment.CenterVertically).size(60.dp)
-                            .clip(RoundedCornerShape(18.dp)).background(StudyTint.Kanji.soft),
-                        contentAlignment = Alignment.Center
+                    // Each kanji with what it means under it: the word is worked out from them.
+                    Column(
+                        modifier = Modifier.align(Alignment.CenterVertically),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text(
-                            text = character,
-                            fontSize = 32.sp,
-                            fontFamily = MaterialTheme.japaneseFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            color = StudyTint.Kanji.color
-                        )
+                        Box(
+                            modifier = Modifier.size(60.dp)
+                                .clip(RoundedCornerShape(18.dp)).background(StudyTint.Kanji.soft),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = character,
+                                fontSize = 32.sp,
+                                fontFamily = MaterialTheme.japaneseFontFamily,
+                                fontWeight = FontWeight.Bold,
+                                color = StudyTint.Kanji.color
+                            )
+                        }
+                        reviewState.kanjiMeanings[character]?.let { meaning ->
+                            Text(
+                                text = meaning,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = StudyTint.Kanji.color,
+                                textAlign = TextAlign.Center,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.widthIn(max = 84.dp).padding(top = 4.dp)
+                            )
+                        }
                     }
                 }
                 BuildSign("=", Modifier.align(Alignment.CenterVertically))
