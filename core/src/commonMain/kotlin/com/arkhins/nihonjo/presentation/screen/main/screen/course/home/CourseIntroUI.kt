@@ -93,7 +93,7 @@ fun CourseIntroUI(
     // Which kana answer was picked: "Some" and "Not yet" both start with kana, so it is kept here.
     var kanaPick by rememberSaveable { mutableStateOf(state.knowsKana?.let { if (it) 0 else 2 }) }
 
-    var quickCheck by remember { mutableStateOf<QuickCheckState>(QuickCheckState.NotTaken) }
+    var quickCheck by rememberSaveable(stateSaver = QuickCheckSaver) { mutableStateOf<QuickCheckState>(QuickCheckState.NotTaken) }
 
     // No swiping away while a quick check question is on screen.
     VerticalPager(

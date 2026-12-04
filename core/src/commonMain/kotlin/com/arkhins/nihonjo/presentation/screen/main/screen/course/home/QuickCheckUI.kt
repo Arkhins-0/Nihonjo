@@ -3,6 +3,7 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.course.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -39,6 +40,24 @@ import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 
 /** Where the quick check is: not taken, under way, or done with the level to start at. */
+/**
+ * Keeps a finished check across rotation. A check under way starts over (its questions are
+ * random), so it is saved as not taken.
+ */
+val QuickCheckSaver: Saver<QuickCheckState, String> = Saver(
+    save = { state ->
+        when (state) {
+            is QuickCheckState.Done -> "${state.start.name}:${state.right}:${state.asked}"
+            else -> ""
+        }
+    },
+    restore = { saved ->
+        saved.split(':').takeIf { it.size == 3 }?.let { (level, right, asked) ->
+            QuickCheckState.Done(JlptLevel.valueOf(level), right.toInt(), asked.toInt())
+        } ?: QuickCheckState.NotTaken
+    }
+)
+
 sealed interface QuickCheckState {
     data object NotTaken : QuickCheckState
     data object Running : QuickCheckState
@@ -61,8 +80,25 @@ fun QuickCheck(target: JlptLevel, onDone: (QuickCheckState.Done) -> Unit) {
     val scores = remember(target) { mutableStateMapOf<JlptLevel, Int>() }
     val answers = remember(target) { mutableStateOf(listOf<Boolean>()) }
 
+    // Ends the check with what has been answered: the level being asked counts as not passed.
+    val finish = {
+        onDone(
+            QuickCheckState.Done(
+                start = PlacementCheck.startLevel(scores, target),
+                right = scores.values.sum(),
+                asked = scores.size * PlacementCheck.PerLevel
+            )
+        )
+    }
+
     LaunchedEffect(target, levelIndex) {
-        questions = check.questions(levels[levelIndex])
+        // A level with nothing to ask (or a failed load) ends the check there, never a wait.
+        val loaded = runCatching { check.questions(levels[levelIndex]) }.getOrDefault(emptyList())
+        if (loaded.isEmpty()) {
+            finish()
+            return@LaunchedEffect
+        }
+        questions = loaded
         index = 0
         picked = null
         answers.value = emptyList()
@@ -85,17 +121,7 @@ fun QuickCheck(target: JlptLevel, onDone: (QuickCheckState.Done) -> Unit) {
         }
         scores[level] = score
         val passed = score >= PlacementCheck.PassMark
-        if (passed && levelIndex < levels.lastIndex) {
-            levelIndex++
-        } else {
-            onDone(
-                QuickCheckState.Done(
-                    start = PlacementCheck.startLevel(scores, target),
-                    right = scores.values.sum(),
-                    asked = scores.size * PlacementCheck.PerLevel
-                )
-            )
-        }
+        if (passed && levelIndex < levels.lastIndex) levelIndex++ else finish()
     }
 
     val question = questions.getOrNull(index)
@@ -158,6 +184,14 @@ fun QuickCheck(target: JlptLevel, onDone: (QuickCheckState.Done) -> Unit) {
             color = MaterialTheme.colorScheme.outline,
             modifier = Modifier.align(Alignment.CenterHorizontally).clip(RoundedCornerShape(8.dp))
                 .clickable(enabled = picked == null) { picked = -1 }.padding(8.dp)
+        )
+        // A way out at any point: start from the level being asked.
+        Text(
+            text = "Stop the check here",
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.outline,
+            modifier = Modifier.align(Alignment.CenterHorizontally).clip(RoundedCornerShape(8.dp))
+                .clickable(enabled = picked == null) { finish() }.padding(8.dp)
         )
     }
 }

@@ -35,6 +35,9 @@ fun Modifier.swipeToAnswer(
     val threshold = with(LocalDensity.current) { 110.dp.toPx() }
     // Whether the drag is past the threshold, kept across recompositions.
     val crossed = remember { booleanArrayOf(false) }
+    // While a card flies off, a new drag is ignored, so it can't cancel the answer.
+    val flying = remember { booleanArrayOf(false) }
+    val tap by rememberUpdatedState(haptic)
     val again by rememberUpdatedState(onAgain)
     val good by rememberUpdatedState(onGood)
     this
@@ -47,25 +50,31 @@ fun Modifier.swipeToAnswer(
             detectHorizontalDragGestures(
                 onDragEnd = {
                     val value = offset.value
-                    scope.launch {
-                        if (abs(value) >= threshold) {
-                            offset.animateTo(if (value > 0) size.width * 1.2f else -size.width * 1.2f, tween(160))
-                            if (value > 0) good() else again()
-                            offset.snapTo(0f)
-                        } else {
-                            offset.animateTo(0f, tween(180))
-                        }
-                    }
                     crossed[0] = false
+                    when {
+                        // A drag while the last card flies off: that card's answer is already on its way.
+                        flying[0] -> Unit
+                        abs(value) >= threshold -> {
+                            flying[0] = true
+                            scope.launch {
+                                offset.animateTo(if (value > 0) size.width * 1.2f else -size.width * 1.2f, tween(160))
+                                flying[0] = false
+                                if (value > 0) good() else again()
+                                offset.snapTo(0f)
+                            }
+                        }
+                        else -> scope.launch { offset.animateTo(0f, tween(180)) }
+                    }
                 },
-                onDragCancel = { scope.launch { offset.animateTo(0f) }; crossed[0] = false }
+                onDragCancel = { if (!flying[0]) scope.launch { offset.animateTo(0f) }; crossed[0] = false }
             ) { change, amount ->
                 change.consume()
+                if (flying[0]) return@detectHorizontalDragGestures
                 scope.launch { offset.snapTo(offset.value + amount) }
                 val past = abs(offset.value + amount) >= threshold
                 if (past != crossed[0]) {
                     crossed[0] = past
-                    if (past) haptic(if (offset.value < 0) Haptic.Reject else Haptic.Tick)
+                    if (past) tap(if (offset.value < 0) Haptic.Reject else Haptic.Tick)
                 }
             }
         }

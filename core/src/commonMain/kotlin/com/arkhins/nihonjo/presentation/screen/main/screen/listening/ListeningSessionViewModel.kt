@@ -154,7 +154,7 @@ class ListeningSessionViewModel(
 
     override fun train(skill: ListeningSkill) {
         val config = config ?: return
-        this.config = config.copy(drill = ListeningDrill.JlptMix, skill = skill.key)
+        this.config = config.copy(drill = ListeningDrill.JlptMix, skill = skill.key, itemId = null)
         again()
     }
 

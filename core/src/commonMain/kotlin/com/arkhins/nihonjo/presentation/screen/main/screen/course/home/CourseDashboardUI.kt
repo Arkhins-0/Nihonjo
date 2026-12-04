@@ -241,7 +241,7 @@ fun CourseDashboardUI(
                 detail = if (dialogue.doneToday) "Done for today" else dialogue.about,
                 hasWork = !dialogue.doneToday,
                 tint = StudyTint.Dialogue,
-                start = { scope.launch { courseManager.markDialogueDone() }; onOpenDialogue(dialogue) }
+                start = { scope.launch { courseManager.markDialogueDone(); onOpenDialogue(dialogue) } }
             )
         },
         StudyPart(
@@ -295,22 +295,28 @@ fun CourseDashboardUI(
 
     // The moments of the day: words opened once the kanji are learned, and the day done.
     // Kept across trips to a lesson and back, so they show on coming back to Study.
-    var kanjiPending by rememberSaveable { mutableStateOf(false) }
-    var dayPending by rememberSaveable { mutableStateOf(false) }
+    // The day each moment was set for: one left from an earlier day doesn't show.
+    var kanjiPendingDay by rememberSaveable { mutableStateOf<String?>(null) }
+    var dayPendingDay by rememberSaveable { mutableStateOf<String?>(null) }
+    val todayKey = today.toString()
     val moments = remember { mutableStateListOf<UnitMoment>() }
     val kanjiLeft = dashboard.unitKanji.isNotEmpty()
     LaunchedEffect(kanjiLeft) {
-        if (kanjiLeft) kanjiPending = true
-        else if (kanjiPending) {
-            kanjiPending = false
+        if (kanjiLeft) kanjiPendingDay = todayKey
+        else if (kanjiPendingDay != null) {
+            val pendingToday = kanjiPendingDay == todayKey
+            kanjiPendingDay = null
+            if (!pendingToday) return@LaunchedEffect
             if (dashboard.unlockedWords.isNotEmpty()) moments.add(UnitMoment.Unlocked(dashboard.unlockedWords))
         }
     }
     val dayDone = next == null && anyDone
     LaunchedEffect(dayDone) {
-        if (!dayDone) dayPending = true
-        else if (dayPending) {
-            dayPending = false
+        if (!dayDone) dayPendingDay = todayKey
+        else if (dayPendingDay != null) {
+            val pendingToday = dayPendingDay == todayKey
+            dayPendingDay = null
+            if (!pendingToday) return@LaunchedEffect
             moments.add(
                 UnitMoment.DayDone(
                     streak = dashboard.streak.coerceAtLeast(1),
