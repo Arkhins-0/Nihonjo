@@ -608,7 +608,8 @@ class CourseManager(
             streak = reviewHistory.getStreaks(resetTime).withDays(appPreferences.otherStudyDates())
                 .withRestDays(today).currentStreak(today),
             unitKanji = unitKanji,
-            unlockedWords = vocabToday.new.mapNotNull { (cardId, _) -> wordWriting[cardId]?.takeIf { it.isOpened() } },
+            unlockedWords = vocabToday.new.mapNotNull { (cardId, _) -> wordWriting[cardId]?.takeIf { it.isOpened() } }
+                .distinct(), // 一日 is two words (いちにち, ついたち) but one to read
             unitSentences = if (holdNew || sentencesDone) emptyList() else unitSentences(kanjiOrder, readableKanji),
             sentencesDoneToday = sentencesDone,
             dialogue = if (holdNew) null else dayDialogue(currentLevel, today)

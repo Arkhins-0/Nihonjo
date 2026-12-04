@@ -146,7 +146,7 @@ private fun ColumnScope.KanjiDetails(
 
     if (data.meanings.isNotEmpty()) {
         Text(
-            text = data.meanings.joinToString(", "),
+            text = data.meanings.withoutDictionaryNotes().joinToString(", "),
             fontSize = 26.sp,
             lineHeight = 32.sp,
             fontWeight = FontWeight.Bold,

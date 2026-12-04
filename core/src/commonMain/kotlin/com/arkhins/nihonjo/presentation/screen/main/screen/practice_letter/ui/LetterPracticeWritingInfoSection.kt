@@ -386,7 +386,7 @@ private fun KanjiMeanings(
 
     if (meanings.isNotEmpty()) {
         Text(
-            text = meanings.joinToString(", "),
+            text = meanings.withoutDictionaryNotes().joinToString(", "),
             fontSize = 30.sp,
             lineHeight = 36.sp,
             fontWeight = FontWeight.Bold,

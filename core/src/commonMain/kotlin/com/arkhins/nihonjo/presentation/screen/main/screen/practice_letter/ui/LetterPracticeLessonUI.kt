@@ -213,8 +213,7 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
 
     when (data) {
         is LetterPracticeItemData.KanjiData -> {
-            // Dictionary notes such as "one radical (no.1)" aren't meanings to learn.
-            val meanings = remember(data) { data.meanings.filterNot { "radical (no" in it } }
+            val meanings = remember(data) { data.meanings.withoutDictionaryNotes() }
             if (meanings.isNotEmpty()) {
                 Text(
                     text = meanings.joinToString(", "),
@@ -544,3 +543,6 @@ private fun wordsWithReading(
         .takeIf { it.isNotEmpty() }
         ?.joinToString(" · ")
 }
+
+/** A kanji's meanings without dictionary notes such as "one radical (no.1)": those aren't meanings to learn. */
+internal fun List<String>.withoutDictionaryNotes(): List<String> = filterNot { "radical (no" in it }

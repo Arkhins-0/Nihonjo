@@ -4,6 +4,7 @@ import kotlinx.coroutines.Deferred
 import com.arkhins.nihonjo.core.app_data.data.CharacterRadical
 import com.arkhins.nihonjo.core.app_data.data.DetailedJapaneseWord
 import com.arkhins.nihonjo.core.app_data.data.DetailedVocabReading
+import com.arkhins.nihonjo.core.app_data.data.withJapanesePunctuation
 import com.arkhins.nihonjo.core.app_data.data.DetailedVocabSense
 import com.arkhins.nihonjo.core.app_data.data.FuriganaDBEntityCreator
 import com.arkhins.nihonjo.core.app_data.data.FuriganaString
@@ -264,9 +265,9 @@ class SqlDelightAppDataRepository(
 
         rows.map {
             Sentence(
-                value = it.sentence,
+                value = it.sentence.withJapanesePunctuation(),
                 translation = it.translation,
-                furigana = it.furigana.parseAsFurigana()
+                furigana = it.furigana.parseAsFurigana().withJapanesePunctuation()
             )
         }
     }
