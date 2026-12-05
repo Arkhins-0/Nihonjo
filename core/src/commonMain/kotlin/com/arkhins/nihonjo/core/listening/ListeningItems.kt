@@ -152,6 +152,15 @@ enum class ListeningType(
             JlptLevel.N3 -> listOf(Task to 2, Point to 2, Gist to 1, Utterance to 1, Reply to 3)
             JlptLevel.N2, JlptLevel.N1 -> listOf(Task to 2, Point to 2, Gist to 2, Reply to 4, Integrated to 1)
         }
+
+        /** The real paper's items per type, for exam day. */
+        fun fullShape(level: JlptLevel): List<Pair<ListeningType, Int>> = when (level) {
+            JlptLevel.N5 -> listOf(Task to 7, Point to 6, Utterance to 5, Reply to 6)
+            JlptLevel.N4 -> listOf(Task to 8, Point to 7, Utterance to 5, Reply to 8)
+            JlptLevel.N3 -> listOf(Task to 6, Point to 6, Gist to 3, Utterance to 4, Reply to 9)
+            JlptLevel.N2 -> listOf(Task to 5, Point to 6, Gist to 5, Reply to 12, Integrated to 3)
+            JlptLevel.N1 -> listOf(Task to 5, Point to 6, Gist to 5, Reply to 11, Integrated to 3)
+        }
     }
 }
 

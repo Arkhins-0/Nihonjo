@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_passage
 
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.NewWordsRow
+import com.arkhins.nihonjo.core.course.SentenceWord
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.AnswerWhy
 import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.background
@@ -121,6 +124,10 @@ fun ReadingPassageScreenUI(
                             showFurigana = showFurigana,
                             style = MaterialTheme.typography.headlineSmall
                         )
+                        // The words not studied yet, before the text: reading at your level teaches them first.
+                        NewWordsRow(remember(passage) {
+                            passage.vocab.map { SentenceWord(w = it.word, r = it.reading, en = it.meaning) }
+                        })
                         val paragraphs = remember(passage) { passage.text.split("\n").filter { it.isNotBlank() } }
                         val isNotice = passage.kind == "notice"
                         if (isNotice) {
@@ -175,7 +182,7 @@ fun ReadingPassageScreenUI(
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Column(Modifier.weight(1f)) {
                                         Text(
-                                            text = "${word.word}（${word.reading}）",
+                                            text = if (word.reading == word.word) word.word else "${word.word}（${word.reading}）",
                                             style = MaterialTheme.typography.bodyLarge,
                                             fontFamily = MaterialTheme.japaneseFontFamily,
                                             fontWeight = FontWeight.Medium
@@ -298,6 +305,13 @@ private fun QuestionBlock(
                 onClick = { onPick(index) },
                 tint = StudyTint.Sentences
             ) {
+                // Numbered as on the exam paper, so an explanation can say "choice 2".
+                Text(
+                    text = "${index + 1}",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 // Choices carry readings like the passage does, and follow the furigana switch.
                 CourseJapaneseText(
                     markup = choice,
@@ -308,10 +322,14 @@ private fun QuestionBlock(
             }
         }
         if (checked) {
-            Text(
-                text = question.explanation,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            // Why the answer is right, and why the pick isn't when it was wrong.
+            AnswerWhy(
+                choices = question.choices,
+                answer = question.answer,
+                picked = picked,
+                reasons = question.reasons,
+                why = question.explanation,
+                wrongColor = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
             )
         }

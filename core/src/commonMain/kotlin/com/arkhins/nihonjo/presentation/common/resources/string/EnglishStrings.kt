@@ -264,7 +264,7 @@ object EnglishSettingsStrings : SettingsStrings {
     override val reminderTitle: String = "Reminder Notification"
     override val reminderEnabled: String = "Enabled"
     override val reminderDisabled: String = "Disabled"
-    override val defaultTab: String = "Default Tab"
+    override val defaultTab: String = "First tab"
     override val feedbackTitle: String = "Feedback"
     override val account: String = "Account"
     override val sync: String = "Sync"

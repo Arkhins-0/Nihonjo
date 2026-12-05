@@ -1,5 +1,37 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs
 
+import com.arkhins.nihonjo.BuildConfig
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material3.OutlinedButton
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsAboutButton
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsFeedbackButton
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsSyncButton
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsAccountButton
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsBackupButton
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsContent
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.ui.FeatureLink
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.ui.FeatureGuideSheet
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.PartRow
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
+import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
 import com.arkhins.nihonjo.presentation.common.PullUpAlert
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.home.CourseRequest
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.home.CourseRequests
@@ -59,7 +91,6 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.LocalHomeSyncBut
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.ui.TutorialDialog
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsGroup
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsScreenContract
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsScreenUI
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsTextButton
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.studyAndLook
 
@@ -92,7 +123,7 @@ fun YouScreen(
     fun say(message: String) {
         if (toast != null) toast(message) else pageMessage = message
     }
-    fun checkForUpdates() {
+    fun checkForUpdates(fromButton: Boolean = false) {
         val checker = AppUpdates.checker
         if (checker == null) {
             // Desktop and iOS don't update themselves: new versions are on the downloads page.
@@ -100,7 +131,10 @@ fun YouScreen(
             uriHandler.openUri(ReleasesUrl)
             return
         }
-        say("Checking for updates…")
+        say(
+            if (fromButton) "Checking for updates… A long press on the app icon at the top checks too."
+            else "Checking for updates…"
+        )
         checker.checkNow { result ->
             when (result) {
                 UpdateCheckResult.UpdateAvailable -> Unit // the update sheet opens by itself
@@ -131,82 +165,290 @@ fun YouScreen(
         )
     }
 
-    SettingsScreenUI(
-        state = viewModel.state.collectAsState(),
-        onBackupButtonClick = { mainNavigationState.navigate(MainDestination.Backup) },
-        // Account, sync and feedback stay; they will use Nihonjo's own server once it exists.
-        onAccountButtonClick = { mainNavigationState.navigate(MainDestination.Account()) },
-        onSyncButtonClick = { mainNavigationState.navigate(MainDestination.Sync) },
-        onFeedbackButtonClick = { mainNavigationState.navigate(MainDestination.Feedback(FeedbackTopic.General)) },
-        onAboutButtonClick = { mainNavigationState.navigate(MainDestination.About) },
-        pageHeader = {
-            val syncButton = LocalHomeSyncButton.current
-            // Like Arkhime's settings page: the big title, and the app's own icon at the top right.
-            // Tap replays its strokes; a long press checks for updates.
-            EditorialHeader(
-                title = "You",
-                glyph = "",
-                eyebrow = "Settings and account",
-                margin = 4.dp,
-                trailing = {
-                    AppIconMark(
-                        size = 80.dp,
-                        onClick = { say("Long press to check for updates.") },
-                        onLongClick = { checkForUpdates() }
-                    )
+    // The You tab is a short page of groups; each opens as a page of its own inside the tab.
+    var page by remember { mutableStateOf<YouPage?>(null) }
+    var showGuide by remember { mutableStateOf(false) }
+    if (showGuide) {
+        FeatureGuideSheet(
+            onOpen = { link ->
+                showGuide = false
+                page = null
+                when (link) {
+                    is FeatureLink.Tab -> selectTab(link.tab)
+                    is FeatureLink.Screen -> mainNavigationState.navigate(link.destination)
                 }
-            )
-            YouCard(course, syncButton)
-            pageMessage?.let { message ->
-                Text(
-                    text = message,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)
-                )
-            }
-        },
-        dataSectionTitle = { EditorialSection("Data and account", "記録", margin = 4.dp) },
-        helpSectionTitle = { EditorialSection("Help and links", "案内", margin = 4.dp) },
-        loadedContent = { screenState ->
-            val (study, look) = screenState.items.studyAndLook()
-            if (course != null) {
-                EditorialSection("Course", "講座", margin = 4.dp)
-                SettingsGroup {
-                    SettingsTextButton(
-                        title = "Change level or date",
-                        subtitle = "Your JLPT goal, the exam date or your own pace"
-                    ) {
-                        CourseRequests.pending.value = CourseRequest.ChangeSetup
-                        selectTab(HomeScreenTab.Study)
+            },
+            onDismiss = { showGuide = false }
+        )
+    }
+    val settings by viewModel.state.collectAsState()
+    val items = (settings as? SettingsScreenContract.ScreenState.Loaded)?.items.orEmpty()
+
+    val open = page
+    if (open != null) {
+        MultiplatformBackHandler { page = null }
+        EditorialPage(title = open.title, glyph = open.glyph, eyebrow = open.eyebrow, onBack = { page = null }) {
+            Column(Modifier.padding(horizontal = EditorialMargin - 4.dp)) {
+                when (open) {
+                    YouPage.Course -> SettingsGroup {
+                        SettingsTextButton(
+                            title = "Change level or date",
+                            subtitle = "Your JLPT goal, the exam date or your own pace"
+                        ) {
+                            page = null
+                            CourseRequests.pending.value = CourseRequest.ChangeSetup
+                            selectTab(HomeScreenTab.Study)
+                        }
+                        SettingsTextButton(
+                            title = "Stop course",
+                            subtitle = "Your decks and progress stay"
+                        ) { confirmStop = true }
                     }
-                    SettingsTextButton(
-                        title = "Stop course",
-                        subtitle = "Your decks and progress stay"
-                    ) { confirmStop = true }
+
+                    YouPage.Study -> SettingsGroup {
+                        items.studyAndLook().first.forEach { it.content(mainNavigationState) }
+                        SettingsTextButton(
+                            title = "Daily limits",
+                            subtitle = "New cards and reviews per day for your own decks. The course keeps its own pace."
+                        ) { mainNavigationState.navigate(MainDestination.DailyLimit) }
+                    }
+
+                    YouPage.Look -> SettingsGroup {
+                        items.studyAndLook().second.forEach { it.content(mainNavigationState) }
+                    }
+
+                    YouPage.Data -> SettingsGroup {
+                        SettingsBackupButton { mainNavigationState.navigate(MainDestination.Backup) }
+                        // Account, sync and feedback stay; they will use Nihonjo's own server once it exists.
+                        SettingsAccountButton { mainNavigationState.navigate(MainDestination.Account()) }
+                        SettingsSyncButton { mainNavigationState.navigate(MainDestination.Sync) }
+                    }
+
+                    YouPage.Help -> SettingsGroup {
+                        SettingsTextButton(title = "Tutorial", subtitle = "How studying works") { showTutorial = true }
+                        SettingsTextButton(
+                            glyph = "全",
+                            title = "Everything in Nihonjo",
+                            subtitle = "Every feature, with a preview of each"
+                        ) { showGuide = true }
+                        SettingsFeedbackButton { mainNavigationState.navigate(MainDestination.Feedback(FeedbackTopic.General)) }
+                        SettingsAboutButton { mainNavigationState.navigate(MainDestination.About) }
+                        SettingsTextButton(title = "Downloads", subtitle = "Nihonjo on GitHub") { uriHandler.openUri(ReleasesUrl) }
+                        SettingsTextButton(title = "Website", subtitle = "nihonjo.arkhins.com") {
+                            uriHandler.openUri("https://nihonjo.arkhins.com/")
+                        }
+                    }
                 }
-            }
-            EditorialSection("Study", "設定", margin = 4.dp)
-            SettingsGroup {
-                study.forEach { it.content(mainNavigationState) }
-                SettingsTextButton(
-                    title = "Daily limits",
-                    subtitle = "New cards and reviews per day for your own decks. The course keeps its own pace."
-                ) { mainNavigationState.navigate(MainDestination.DailyLimit) }
-            }
-            EditorialSection("Look", "表示", margin = 4.dp)
-            SettingsGroup {
-                look.forEach { it.content(mainNavigationState) }
-            }
-        },
-        helpLinks = {
-            SettingsTextButton(title = "Tutorial", subtitle = "How studying works") { showTutorial = true }
-            SettingsTextButton(title = "Downloads", subtitle = "Nihonjo on GitHub") { uriHandler.openUri(ReleasesUrl) }
-            SettingsTextButton(title = "Website", subtitle = "nihonjo.arkhins.com") {
-                uriHandler.openUri("https://nihonjo.arkhins.com/")
             }
         }
-    )
+        return
+    }
+
+    SettingsContent {
+        val syncButton = LocalHomeSyncButton.current
+        // Like Arkhime's settings page: the big title, and the app's own icon at the top right.
+        // Tap replays its strokes; a long press checks for updates.
+        EditorialHeader(
+            title = "You",
+            glyph = "",
+            eyebrow = "Settings and account",
+            margin = 4.dp,
+            trailing = {
+                AppIconMark(
+                    size = 80.dp,
+                    onClick = { say("Long press to check for updates.") },
+                    onLongClick = { checkForUpdates() }
+                )
+            }
+        )
+        // Search, as in CTR[L]APS: each result says where it lives, and opens it.
+        var query by rememberSaveable { mutableStateOf("") }
+        YouSearchField(query) { query = it }
+        if (query.isNotBlank()) {
+            val found = searchYou(query, hasCourse = course != null)
+            if (found.isEmpty()) {
+                Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("No settings match", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(
+                        "Try another word, like voice, theme or backup.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            } else {
+                Column(
+                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    found.forEach { f ->
+                        PartRow(
+                            glyph = f.page.glyph,
+                            title = f.title,
+                            detail = "You › ${f.page.title}",
+                            tint = f.page.tint,
+                            onClick = {
+                                query = ""
+                                when (f.action) {
+                                    YouAction.Tutorial -> showTutorial = true
+                                    YouAction.Guide -> showGuide = true
+                                    YouAction.Updates -> checkForUpdates(fromButton = true)
+                                    null -> page = f.page
+                                }
+                            }
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(24.dp))
+            return@SettingsContent
+        }
+        YouCard(course, syncButton)
+        pageMessage?.let { message ->
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)
+            )
+        }
+
+        Column(
+            modifier = Modifier.padding(horizontal = 4.dp, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            YouPage.entries.forEach { entry ->
+                if (entry == YouPage.Course && course == null) return@forEach
+                PartRow(
+                    glyph = entry.glyph,
+                    title = entry.title,
+                    detail = entry.detail,
+                    tint = entry.tint,
+                    onClick = { page = entry }
+                )
+            }
+        }
+
+        // Updates: the button says the app icon's long press does the same.
+        OutlinedButton(
+            onClick = { checkForUpdates(fromButton = true) },
+            shape = RoundedCornerShape(18.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp).heightIn(min = 52.dp)
+        ) { Text("Check for updates", fontWeight = FontWeight.Bold) }
+        Text(
+            text = "Nihonjo ${BuildConfig.versionName} · nihonjo.arkhins.com",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 24.dp)
+        )
+    }
+}
+
+/** What a search result does when it isn't just opening its page. */
+private enum class YouAction { Tutorial, Guide, Updates }
+
+/** A setting a search can find: its page, other words for it, and what it does. */
+private class YouFindable(val title: String, val page: YouPage, val words: String = "", val action: YouAction? = null)
+
+private val YouFindables = listOf(
+    YouFindable("Change level or date", YouPage.Course, "jlpt goal exam date pace n5 n4 n3 n2 n1 level"),
+    YouFindable("Stop course", YouPage.Course, "end quit course"),
+    YouFindable("Voice", YouPage.Study, "speech tts read aloud female male audio sound"),
+    YouFindable("Writing hints", YouPage.Study, "strokes handwriting draw writing"),
+    YouFindable("Vibration", YouPage.Study, "haptics vibrate buzz touch feedback"),
+    YouFindable("Reminders", YouPage.Study, "notification reminder alarm daily time"),
+    YouFindable("Daily limits", YouPage.Study, "new cards reviews per day limit"),
+    YouFindable("Theme", YouPage.Look, "dark light mode colour color appearance black"),
+    YouFindable("When the day starts", YouPage.Look, "day start reset time midnight"),
+    YouFindable("Font", YouPage.Look, "system font text typeface"),
+    YouFindable("First tab", YouPage.Look, "home tab start opening"),
+    YouFindable("Backup", YouPage.Data, "backup restore export import file save"),
+    YouFindable("Account", YouPage.Data, "sign in login account"),
+    YouFindable("Sync", YouPage.Data, "sync devices cloud"),
+    YouFindable("Tutorial", YouPage.Help, "how help guide start", YouAction.Tutorial),
+    YouFindable("Everything in Nihonjo", YouPage.Help, "features guide all tour preview", YouAction.Guide),
+    YouFindable("Feedback", YouPage.Help, "bug report idea contact"),
+    YouFindable("About", YouPage.Help, "version licences libraries"),
+    YouFindable("Check for updates", YouPage.Help, "update new version download", YouAction.Updates),
+    YouFindable("Downloads", YouPage.Help, "github releases apk"),
+    YouFindable("Website", YouPage.Help, "site web link"),
+)
+
+/** Settings matching [query], best first: the title, then its page, then other words. */
+private fun searchYou(query: String, hasCourse: Boolean): List<YouFindable> {
+    val q = query.trim().lowercase()
+    if (q.isEmpty()) return emptyList()
+    val words = q.split(" ").filter { it.isNotEmpty() }
+    return YouFindables.filter { hasCourse || it.page != YouPage.Course }.mapNotNull { f ->
+        val title = f.title.lowercase()
+        val hay = "$title ${f.page.title.lowercase()} ${f.words}"
+        if (!words.all { it in hay }) return@mapNotNull null
+        val score = when {
+            title == q -> 100
+            title.startsWith(q) -> 75
+            q in title -> 50
+            else -> 0
+        } + (if (q in f.page.title.lowercase()) 15 else 0) + words.count { it in hay } * 10
+        f to score
+    }.sortedByDescending { it.second }.map { it.first }
+}
+
+/** The search box, in the dictionary's look: a rounded field with a quiet hint and a clear button. */
+@Composable
+private fun YouSearchField(query: String, onChange: (String) -> Unit) {
+    val focusManager = LocalFocusManager.current
+    val textColor = MaterialTheme.colorScheme.onSurface
+    val quiet = MaterialTheme.colorScheme.outline
+    val shape = CircleShape
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp, vertical = 8.dp)
+            .height(52.dp)
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+            .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .padding(start = 16.dp, end = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Icon(Icons.Default.Search, contentDescription = null, tint = quiet, modifier = Modifier.size(20.dp))
+        Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+            BasicTextField(
+                value = query,
+                onValueChange = onChange,
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                cursorBrush = SolidColor(textColor),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = textColor, fontWeight = FontWeight.SemiBold),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() })
+            )
+            if (query.isEmpty()) {
+                Text("Search settings", style = MaterialTheme.typography.bodyLarge, color = quiet, maxLines = 1)
+            }
+        }
+        if (query.isNotEmpty()) {
+            IconButton(onClick = { onChange("") }, modifier = Modifier.size(38.dp)) {
+                Icon(Icons.Default.Close, "Clear", tint = quiet)
+            }
+        }
+    }
+}
+
+/** The groups of the You tab, each a page of its own. */
+private enum class YouPage(
+    val glyph: String,
+    val title: String,
+    val eyebrow: String,
+    val detail: String,
+    val tint: StudyTint
+) {
+    Course("講", "Course", "Your JLPT course", "Your JLPT goal, the exam date, or stopping", StudyTint.Kanji),
+    Study("設", "Study", "How studying works for you", "Voice, writing, vibration, reminders and daily limits", StudyTint.Words),
+    Look("表", "Look", "How Nihonjo looks", "Theme, when the day starts, font and the first tab", StudyTint.Dialogue),
+    Data("記", "Data and account", "Your data", "Backup, account and sync", StudyTint.Sentences),
+    Help("案", "Help and links", "Help, feedback and links", "Tutorial, everything in Nihonjo, feedback and links", StudyTint.Grammar)
 }
 
 /**

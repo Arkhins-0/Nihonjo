@@ -1,5 +1,11 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.exam
 
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.levelChipColors
+import androidx.compose.foundation.layout.Column
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.levelTint
+import com.arkhins.nihonjo.presentation.common.editorial.PartRow
 import kotlinx.datetime.Clock
 import kotlinx.coroutines.delay
 import com.arkhins.nihonjo.core.exam.InProgressExam
@@ -35,11 +41,15 @@ import kotlinx.datetime.toLocalDateTime
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.exam.ExamAttempt
 import com.arkhins.nihonjo.core.exam.ExamConfig
+import com.arkhins.nihonjo.core.exam.ExamDayShape
 import com.arkhins.nihonjo.core.exam.ExamHistoryManager
 import com.arkhins.nihonjo.core.exam.ExamPool
 import com.arkhins.nihonjo.core.exam.ExamSection
 import com.arkhins.nihonjo.core.exam.MockShape
+import com.arkhins.nihonjo.core.exam.JlptScale
+import com.arkhins.nihonjo.core.exam.PassChance
 import com.arkhins.nihonjo.core.exam.PassMark
+import com.arkhins.nihonjo.core.exam.PassPredictor
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import org.koin.compose.koinInject
@@ -121,11 +131,22 @@ fun ExamHomeScreen(
     val listening = JlptLevel.entries.any(listeningAt)
 
     var mockLevel by remember { mutableStateOf<JlptLevel?>(null) }
+    var examDayLevel by remember { mutableStateOf<JlptLevel?>(null) }
     var showCustom by remember { mutableStateOf(false) }
     val start: (ExamConfig) -> Unit = { config ->
         mockLevel = null
+        examDayLevel = null
         showCustom = false
         mainNavigationState.navigate(MainDestination.ExamSession(config))
+    }
+
+    examDayLevel?.let { level ->
+        ExamDaySheet(
+            level = level,
+            listening = listeningAt(level),
+            onDismiss = { examDayLevel = null },
+            onStart = start
+        )
     }
 
     mockLevel?.let { level ->
@@ -147,13 +168,16 @@ fun ExamHomeScreen(
 
         unfinished?.let { saved ->
             EditorialSection("Unfinished", "続き")
-            EditorialRow(
-                glyph = "続",
-                title = "Continue ${saved.exam.config.title}",
-                detail = "${saved.answeredCount} of ${saved.exam.questions.size} answered" +
-                        unfinishedTimeText(saved.exam.config.minutes, saved.startedAt, now),
-                onClick = { mainNavigationState.navigate(MainDestination.ExamSession(saved.exam.config)) }
-            )
+            ExamRows {
+                PartRow(
+                    glyph = "続",
+                    title = "Continue ${saved.exam.config.title}",
+                    detail = "${saved.answeredCount} of ${saved.exam.questions.size} answered" +
+                            unfinishedTimeText(saved.exam.config.minutes, saved.startedAt, now),
+                    tint = levelTint(saved.exam.config.level.label),
+                    onClick = { mainNavigationState.navigate(MainDestination.ExamSession(saved.exam.config)) }
+                )
+            }
             EditorialNote("Starting another test asks before throwing this one away.")
         }
 
@@ -163,24 +187,50 @@ fun ExamHomeScreen(
             "A shorter test laid out like the JLPT: $parts, timed. " +
                     "You get a score, a percentage and an estimated pass or fail."
         )
-        JlptLevel.entries.forEach { level ->
-            val heard = listeningAt(level)
-            val levelParts = if (heard) "Vocabulary, grammar, reading and listening" else "Vocabulary, grammar and reading"
-            EditorialRow(
-                glyph = level.label,
-                title = "${level.label} mock exam",
-                detail = "$levelParts · ${ExamConfig.mock(level, heard).minutes} min",
-                onClick = { mockLevel = level }
-            )
+        ExamRows {
+            JlptLevel.entries.forEach { level ->
+                val heard = listeningAt(level)
+                val levelParts = if (heard) "Vocabulary, grammar, reading and listening" else "Vocabulary, grammar and reading"
+                PartRow(
+                    glyph = level.label,
+                    title = "${level.label} mock exam",
+                    detail = "$levelParts · ${ExamConfig.mock(level, heard).minutes} min",
+                    tint = levelTint(level.label),
+                    onClick = { mockLevel = level }
+                )
+            }
+        }
+
+        EditorialSection("Exam day", "本番")
+        EditorialNote(
+            "The whole paper as it is sat: the real test's parts and timings, a break between parts, " +
+                    "no going back to a finished part, and a mark sheet."
+        )
+        ExamRows {
+            JlptLevel.entries.forEach { level ->
+                val config = ExamConfig.examDay(level, listeningAt(level))
+                PartRow(
+                    glyph = level.label,
+                    title = "${level.label} exam day",
+                    detail = "${config.periods.size} parts · ${config.minutes} min, plus breaks",
+                    tint = levelTint(level.label),
+                    onClick = { examDayLevel = level }
+                )
+            }
         }
 
         EditorialSection("Custom test", "自作")
-        EditorialRow(
-            glyph = "選",
-            title = "Build a test",
-            detail = "Pick the level, the parts, how many questions and a timer",
-            onClick = { showCustom = true }
-        )
+        ExamRows {
+            PartRow(
+                glyph = "選",
+                title = "Build a test",
+                detail = "Pick the level, the parts, how many questions and a timer",
+                tint = StudyTint.Skill,
+                onClick = { showCustom = true }
+            )
+        }
+
+        history?.let { PassPredictorSection(it) }
 
         EditorialSection("History", "記録")
         val attempts = history
@@ -192,17 +242,67 @@ fun ExamHomeScreen(
     }
 }
 
+/**
+ * Where each level stands, from its last mock exams on the JLPT's own 180-point scale, with every
+ * scored part against its minimum: the real test fails a part under 19 of 60 whatever the total.
+ */
+@Composable
+private fun PassPredictorSection(attempts: List<ExamAttempt>) {
+    val predictions = remember(attempts) { PassPredictor.predict(attempts) }
+    if (predictions.isEmpty()) return
+    EditorialSection("Pass predictor", "合否")
+    EditorialNote(
+        "From your last ${PassPredictor.Window} mock exams at each level, the newest counting most, " +
+                "on the JLPT's scale: each part out of 60 and a minimum of ${JlptScale.partMinimum} in every part."
+    )
+    predictions.forEach { prediction ->
+        val parts = prediction.parts.joinToString(" · ") { part ->
+            val score = part.points?.let { "$it/${part.max}" } ?: "not tested"
+            val low = if (part.underMinimum) " (under ${part.minimum})" else ""
+            "${part.label} $score$low"
+        }
+        val total = if (prediction.untested.isEmpty()) {
+            "${prediction.total} of ${JlptScale.max}, pass ${prediction.passTotal}"
+        } else {
+            "${prediction.total} of ${prediction.testedMax} tested, about ${prediction.needed} needed"
+        }
+        val mocks = if (prediction.mocks == 1) "1 mock" else "${prediction.mocks} mocks"
+        val likely = prediction.chance == PassChance.Likely
+        ExamRows {
+            PartRow(
+                glyph = prediction.level.label,
+                title = "${prediction.level.label} · ${prediction.chance.label}",
+                detail = "$total · $parts · $mocks",
+                tint = levelTint(prediction.level.label),
+                state = if (likely) TileState.Done else TileState.Open
+            )
+        }
+    }
+}
+
 @Composable
 private fun AttemptRow(attempt: ExamAttempt) {
     val date = Instant.fromEpochMilliseconds(attempt.finishedAt)
         .toLocalDateTime(TimeZone.currentSystemDefault()).date.courseFormat()
-    EditorialRow(
-        glyph = JlptLevel.of(attempt.levelNumber).label,
-        title = "${attempt.title} · ${attempt.percent}%",
-        detail = "${attempt.correct}/${attempt.total} · ${if (attempt.passed) "Passed" else "Not passed"} · $date",
-        state = if (attempt.passed) TileState.Done else TileState.Open,
-        trailing = { EditorialChip(if (attempt.passed) "Pass" else "Fail", emphasis = attempt.passed) }
-    )
+    val level = JlptLevel.of(attempt.levelNumber).label
+    ExamRows {
+        PartRow(
+            glyph = level,
+            title = "${attempt.title} · ${attempt.percent}%",
+            detail = "${attempt.correct}/${attempt.total} · ${if (attempt.passed) "Passed" else "Not passed"} · $date",
+            tint = levelTint(level),
+            state = if (attempt.passed) TileState.Done else TileState.Open
+        )
+    }
+}
+
+/** Colourful rows on the page's margin, a little apart. */
+@Composable
+private fun ExamRows(content: @Composable () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 5.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) { content() }
 }
 
 @Composable
@@ -249,6 +349,53 @@ private fun MockSheet(
     }
 }
 
+@Composable
+private fun ExamDaySheet(
+    level: JlptLevel,
+    listening: Boolean,
+    onDismiss: () -> Unit,
+    onStart: (ExamConfig) -> Unit
+) {
+    val config = ExamConfig.examDay(level, listening)
+    PullUpSheet(onDismiss = onDismiss, title = "${level.label} exam day") {
+        val body = MaterialTheme.typography.bodyLarge
+        val muted = MaterialTheme.colorScheme.onSurfaceVariant
+        config.periods.forEachIndexed { index, period ->
+            Text(
+                "Part ${index + 1}: ${period.label}, ${period.minutes} minutes",
+                style = body,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+        Text(
+            buildString {
+                append("About ${ExamDayShape.vocabulary(level)} vocabulary and ${ExamDayShape.grammar(level)} grammar questions ")
+                append("and ${ExamDayShape.readingPassages(level)} reading passages")
+                if (listening) append(", then ${ExamDayShape.listening(level)} listening questions")
+                append(". ")
+                if (!listening) append("Listening is left out: it needs a phone with the Japanese voice. ")
+            },
+            style = body, color = muted
+        )
+        Text(
+            "Each part has its own clock. When it runs out, or you end it, the part closes and a " +
+                    "${ExamDayShape.BreakMinutes}-minute break starts; the next part begins when the break ends. " +
+                    "Within a part you can go back and change answers on the mark sheet. Listening goes one " +
+                    "way: each recording plays once and there's no going back.",
+            style = body, color = muted
+        )
+        Text(
+            "Set aside ${config.minutes?.plus(ExamDayShape.BreakMinutes * (config.periods.size - 1))} minutes. " +
+                    "It counts as a mock exam, so it feeds the pass predictor.",
+            style = body, color = muted
+        )
+        InvertedButton(
+            onClick = { onStart(config) },
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+        ) { Text("Start exam day") }
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CustomTestSheet(listeningAt: (JlptLevel) -> Boolean, onDismiss: () -> Unit, onStart: (ExamConfig) -> Unit) {
@@ -268,7 +415,7 @@ private fun CustomTestSheet(listeningAt: (JlptLevel) -> Boolean, onDismiss: () -
             JlptLevel.entries.forEach { option ->
                 FilterChip(
                     selected = level == option, onClick = { level = option },
-                    label = { Text(option.label) }, colors = courseChipColors()
+                    label = { Text(option.label) }, colors = levelChipColors(option)
                 )
             }
         }

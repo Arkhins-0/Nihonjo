@@ -9,10 +9,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock
+import com.arkhins.nihonjo.core.course.ConfusionNotebook
 import com.arkhins.nihonjo.core.exam.Exam
 import com.arkhins.nihonjo.core.exam.ExamAttempt
 import com.arkhins.nihonjo.core.exam.ExamBuilder
 import com.arkhins.nihonjo.core.exam.ExamConfig
+import com.arkhins.nihonjo.core.exam.ExamDayShape
 import com.arkhins.nihonjo.core.exam.ExamHistoryManager
 import com.arkhins.nihonjo.core.exam.ExamMistakes
 import com.arkhins.nihonjo.core.exam.ExamPool
@@ -45,6 +47,9 @@ interface ExamSessionScreenContract {
         fun toggleFlag(questionId: String)
         fun goTo(index: Int)
         fun dismissNotice()
+
+        /** Exam day: ends the part being sat (it can't be gone back to), or ends a break early. */
+        fun endPart()
 
         /** Another test was unfinished: throw it away and start this one. */
         fun discardAndStart()
@@ -86,9 +91,23 @@ interface ExamSessionScreenContract {
             val notice: String?,
             val resumed: Boolean,
             /** How often each recording has been played, by [Exam.audioKey]. */
-            val played: Map<String, Int> = emptyMap()
+            val played: Map<String, Int> = emptyMap(),
+            /** Exam day: the part being sat, when it started, and the end of the break before it, if on one. */
+            val period: Int = 0,
+            val periodStartedAt: Long = startedAt,
+            val breakUntil: Long? = null
         ) : ScreenState {
             val answeredCount: Int get() = exam.questions.count { answers[it.id]?.isNotEmpty() == true }
+
+            val examDay: Boolean get() = exam.config.examDay
+
+            /** The questions that can be reached now: the part being sat on exam day, otherwise all. */
+            val reachable: IntRange get() = if (examDay) exam.periodRange(period) else exam.questions.indices
+
+            /** Exam day's Listening goes one way, as on the day: no going back to an earlier question. */
+            val oneWay: Boolean get() = examDay && exam.questions[current].section == ExamSection.Listening
+
+            val isLastPart: Boolean get() = !examDay || period >= exam.periods.lastIndex
 
             fun playsLeft(question: ExamQuestion): Int =
                 (exam.config.maxPlays - (played[exam.audioKey(question)] ?: 0)).coerceAtLeast(0)
@@ -136,7 +155,8 @@ class ExamSessionViewModel(
     private val builder: ExamBuilder,
     private val history: ExamHistoryManager,
     private val mistakes: ExamMistakes,
-    private val speech: JapaneseSpeech
+    private val speech: JapaneseSpeech,
+    private val notebook: ConfusionNotebook
 ) : ExamSessionScreenContract.ViewModel {
 
     private val _state = MutableStateFlow<ExamSessionScreenContract.ScreenState>(ExamSessionScreenContract.ScreenState.Loading)
@@ -201,7 +221,12 @@ class ExamSessionViewModel(
             )
             // The questions are written once; each tap after that only writes the small answers record.
             history.startInProgress(exam, startedAt)
-            config.minutes?.let { startTimer(it * 60, startedAt) }
+            if (config.examDay) {
+                updatePart(whileAway = false)
+                startPartTimer()
+            } else {
+                config.minutes?.let { startTimer(it * 60, startedAt) }
+            }
             playWhenShown()
         }
     }
@@ -218,9 +243,17 @@ class ExamSessionViewModel(
             startedAt = saved.startedAt,
             notice = null,
             resumed = true,
-            played = saved.played
+            played = saved.played,
+            period = saved.period,
+            periodStartedAt = saved.periodStartedAt,
+            breakUntil = saved.breakUntil
         )
         when {
+            saved.exam.config.examDay -> {
+                _state.value = taking
+                // Parts and breaks that ended while away are caught up; time ran out if the last one did.
+                if (updatePart(whileAway = true)) startPartTimer()
+            }
             total == null -> _state.value = taking
             left == 0 -> timeUp(taking, whileAway = true)
             else -> {
@@ -241,7 +274,7 @@ class ExamSessionViewModel(
     private fun playWhenShown() {
         stopPlaying()
         val taking = _state.value as? ExamSessionScreenContract.ScreenState.Taking ?: return
-        if (taking.notice != null) return
+        if (taking.notice != null || taking.breakUntil != null) return
         val question = taking.exam.questions[taking.current]
         if (question.audio == null || taking.played[taking.exam.audioKey(question)] != null) return
         autoPlay = viewModelScope.launch {
@@ -303,7 +336,10 @@ class ExamSessionViewModel(
                     answers = taking.answers,
                     flagged = taking.flagged,
                     current = taking.current,
-                    played = taking.played
+                    played = taking.played,
+                    period = taking.period,
+                    periodStartedAt = taking.periodStartedAt,
+                    breakUntil = taking.breakUntil
                 )
             )
             onSaved()
@@ -370,11 +406,103 @@ class ExamSessionViewModel(
                     answers = taking.answers,
                     flagged = taking.flagged,
                     current = taking.current,
-                    played = taking.played
+                    played = taking.played,
+                    period = taking.period,
+                    periodStartedAt = taking.periodStartedAt,
+                    breakUntil = taking.breakUntil
                 )
             )
         }
     }
+
+    // region Exam day
+
+    /** Ticks the part's clock every second until time runs out on the last part. */
+    private fun startPartTimer() {
+        timer?.cancel()
+        timer = viewModelScope.launch {
+            while (isActive) {
+                delay(1000)
+                if (!updatePart(whileAway = false)) break
+            }
+        }
+    }
+
+    /**
+     * Brings exam day up to the clock: a part whose time is up goes to its break, a break that is
+     * over starts the next part, and the last part running out ends the test. Returns false once
+     * the test is no longer being taken.
+     */
+    private fun updatePart(whileAway: Boolean): Boolean {
+        while (true) {
+            val taking = _state.value as? ExamSessionScreenContract.ScreenState.Taking ?: return false
+            val periods = taking.exam.periods
+            val now = now()
+            val breakUntil = taking.breakUntil
+            if (breakUntil != null) {
+                if (now >= breakUntil) {
+                    _state.value = startPart(taking, taking.period + 1, at = breakUntil)
+                    save()
+                    playWhenShown()
+                    continue
+                }
+                _state.value = taking.copy(secondsLeft = secondsUntil(breakUntil, now))
+                return true
+            }
+            val minutes = periods.getOrNull(taking.period)?.minutes ?: return true
+            val endsAt = taking.periodStartedAt + minutes * 60_000L
+            if (now >= endsAt) {
+                if (taking.isLastPart) {
+                    timeUp(taking, whileAway)
+                    return false
+                }
+                stopPlaying()
+                _state.value = taking.copy(breakUntil = endsAt + ExamDayShape.BreakMinutes * 60_000L)
+                save()
+                continue
+            }
+            _state.value = taking.copy(secondsLeft = secondsUntil(endsAt, now))
+            return true
+        }
+    }
+
+    private fun startPart(
+        taking: ExamSessionScreenContract.ScreenState.Taking,
+        period: Int,
+        at: Long
+    ): ExamSessionScreenContract.ScreenState.Taking {
+        val minutes = taking.exam.periods.getOrNull(period)?.minutes ?: 0
+        return taking.copy(
+            period = period,
+            periodStartedAt = at,
+            breakUntil = null,
+            current = taking.exam.periodRange(period).first,
+            secondsLeft = secondsUntil(at + minutes * 60_000L, now())
+        )
+    }
+
+    private fun secondsUntil(at: Long, now: Long): Int = ((at - now + 999) / 1000).toInt().coerceAtLeast(0)
+
+    override fun endPart() {
+        val taking = _state.value as? ExamSessionScreenContract.ScreenState.Taking ?: return
+        if (!taking.examDay) return
+        val now = now()
+        when {
+            taking.breakUntil != null -> {
+                _state.value = startPart(taking, taking.period + 1, at = now)
+                playWhenShown()
+            }
+            taking.isLastPart -> return finish()
+            else -> {
+                stopPlaying()
+                _state.value = taking.copy(breakUntil = now + ExamDayShape.BreakMinutes * 60_000L)
+                    .let { it.copy(secondsLeft = secondsUntil(it.breakUntil!!, now)) }
+            }
+        }
+        save()
+    }
+
+    // endregion
 
     private fun updateTaking(block: (ExamSessionScreenContract.ScreenState.Taking) -> ExamSessionScreenContract.ScreenState.Taking) {
         var changed = false
@@ -396,7 +524,13 @@ class ExamSessionViewModel(
     }
 
     override fun goTo(index: Int) {
-        updateTaking { it.copy(current = index.coerceIn(0, it.exam.questions.lastIndex)) }
+        updateTaking {
+            val reachable = it.reachable
+            var target = index.coerceIn(0, it.exam.questions.lastIndex)
+            if (!reachable.isEmpty()) target = target.coerceIn(reachable)
+            if (it.oneWay && target < it.current) target = it.current
+            it.copy(current = target)
+        }
         playWhenShown()
     }
 
@@ -459,6 +593,21 @@ class ExamSessionViewModel(
                     seconds = seconds
                 )
             )
+            // Wrong choices on grammar questions go into the confusion notebook.
+            exam.questions.forEach { question ->
+                val source = question.source as? ExamSource.Grammar ?: return@forEach
+                val picked = taking.answers[question.id]?.singleOrNull() ?: return@forEach
+                if (question.isOrdering || question.choices.isEmpty() || picked == question.answer) return@forEach
+                notebook.record(
+                    pointId = source.pointId,
+                    level = exam.config.level,
+                    picked = question.choices.getOrNull(picked) ?: return@forEach,
+                    answer = question.choices.getOrNull(question.answer) ?: return@forEach,
+                    sentence = question.prompt,
+                    reason = question.reasons.getOrNull(picked),
+                    why = question.reasons.getOrNull(question.answer) ?: question.explanation
+                )
+            }
         }
     }
 

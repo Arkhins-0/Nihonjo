@@ -256,6 +256,14 @@ class AppPreferences(
         affectSync = true
     )
 
+    // The wrong choices picked in grammar questions, kept with backups and sync like the exam history.
+    override val confusionNotes: SuspendedProperty<com.arkhins.nihonjo.core.course.ConfusionNotes> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "confusion_notes",
+        initialValue = { com.arkhins.nihonjo.core.course.ConfusionNotes() },
+        affectSync = true
+    )
+
     // A test being taken right now, so it survives Android closing the app. It belongs to this
     // device only: never backed up or synced. The questions are written once when the test starts;
     // the small answers record is what each tap writes.

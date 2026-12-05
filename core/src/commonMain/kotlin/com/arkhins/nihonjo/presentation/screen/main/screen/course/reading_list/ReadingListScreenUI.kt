@@ -32,7 +32,7 @@ fun ReadingListScreenUI(
 
     CoursePage(
         title = "${level.label} reading",
-        subtitle = loaded?.let { "${it.readCount} of ${it.items.size} read" },
+        subtitle = loaded?.let { "${it.readCount} of ${it.items.size} read · unread first, fewest new words on top" },
         glyph = "読",
         onBack = navigateBack
     ) {
@@ -51,7 +51,12 @@ fun ReadingListScreenUI(
             else -> items(loaded.items, key = { it.id }) { passage ->
                 CourseRow(
                     title = passage.title,
-                    description = readingKindLabel(passage.kind),
+                    description = readingKindLabel(passage.kind) + when (passage.newWords) {
+                        null -> ""
+                        0 -> " · every word studied"
+                        1 -> " · 1 new word"
+                        else -> " · ${passage.newWords} new words"
+                    },
                     modifier = Modifier.padding(horizontal = 16.dp),
                     // Reading is the sentences green: a 読 tile, or 知 for a notice to search.
                     glyph = if (passage.kind == "notice") "知" else "読",
@@ -69,7 +74,7 @@ fun ReadingListScreenUI(
                                 imageVector = Icons.Rounded.ChevronRight,
                                 contentDescription = null,
                                 modifier = Modifier.size(24.dp),
-                                tint = MaterialTheme.colorScheme.outline
+                                tint = StudyTint.Sentences.color
                             )
                         }
                     }

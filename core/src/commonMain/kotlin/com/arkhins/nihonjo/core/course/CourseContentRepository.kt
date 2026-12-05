@@ -24,7 +24,13 @@ class CourseContentRepository {
             val seen = mutableSetOf<String>()
             JlptLevel.entries.forEach { jlpt ->
                 val points = loadFile<GrammarFile>("grammar_${jlpt.fileSuffix}.json")?.points ?: emptyList()
-                grammarCache[jlpt] = points.filter { seen.add(patternKey(it.pattern)) }
+                val scenes = loadFile<GrammarScenesFile>("grammar_scenes_${jlpt.fileSuffix}.json")
+                    ?.scenes?.associateBy { it.id } ?: emptyMap()
+                val lessons = loadFile<GrammarLessonsFile>("lessons_${jlpt.fileSuffix}.json")
+                    ?.lessons?.associate { it.id to it.pages } ?: emptyMap()
+                grammarCache[jlpt] = points.filter { seen.add(patternKey(it.pattern)) }.map { point ->
+                    point.copy(scene = scenes[point.id] ?: point.scene, lesson = lessons[point.id] ?: point.lesson)
+                }
             }
         }
         grammarCache[level] ?: emptyList()
@@ -34,6 +40,13 @@ class CourseContentRepository {
         readingCache.getOrPut(level) {
             loadFile<ReadingFile>("reading_${level.fileSuffix}.json")?.passages ?: emptyList()
         }
+    }
+
+    private var lookalikesCache: List<LookalikeGroup>? = null
+
+    /** Grammar look-alikes: patterns that get mixed up, each group with a which-one drill. */
+    suspend fun lookalikes(): List<LookalikeGroup> = mutex.withLock {
+        lookalikesCache ?: (loadFile<LookalikesFile>("lookalikes.json")?.groups ?: emptyList()).also { lookalikesCache = it }
     }
 
     private var soundsCache: ListeningSounds? = null

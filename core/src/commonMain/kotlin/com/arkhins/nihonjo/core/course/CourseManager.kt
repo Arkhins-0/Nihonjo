@@ -59,7 +59,8 @@ class CourseManager(
     private val timeUtils: TimeUtils,
     private val reviewHistory: ReviewHistoryRepository,
     private val srsScheduler: SrsScheduler,
-    private val knownKanji: KnownKanji
+    private val knownKanji: KnownKanji,
+    private val knownWords: KnownWords
 ) {
 
     /** Anything the dashboard shows changed: settings, grammar, reading, kanji or vocab reviews. */
@@ -755,17 +756,28 @@ class CourseManager(
             // New points only from the level being learned; due points from every level. Of the
             // next few in course order, those whose examples hold the fewest kanji not met yet
             // come first, so a grammar lesson shows words the learner can read.
+            // Words not studied yet count the same way: a lesson should use words the learner knows.
             val known = knownKanji.get().orEmpty()
-            fun unmet(point: GrammarPoint): Int =
+            fun unmetKanji(point: GrammarPoint): Int =
                 point.examples.flatMap { example -> example.ja.filter { it.isKanji() && it !in known }.toList() }.distinct().size
-            val new = all
+            val ahead = all
                 .filter { (level, point) -> level == dashboard.currentLevel && point.id !in cards }
                 .take(GrammarLookAhead.coerceAtLeast(dashboard.grammarNewLeft))
-                .sortedBy { (_, point) -> unmet(point) }
+            val unmet = ahead.associate { (_, point) ->
+                point.id to unmetKanji(point) + knownWords.countNew(point.examples.flatMap { it.words }.distinct())
+            }
+            val new = ahead
+                .sortedBy { (_, point) -> unmet[point.id] }
                 .take(dashboard.grammarNewLeft)
-                .map { (level, point) -> GrammarSessionItem(level, point, isNew = true) }
+                .map { (level, point) -> GrammarSessionItem(level, point.withEasiestQuizFirst(), isNew = true) }
             due + new
         }
+
+    /** The point with its quiz items ordered by how many words in them are new, fewest first. */
+    private suspend fun GrammarPoint.withEasiestQuizFirst(): GrammarPoint {
+        val counts = quiz.map { knownWords.countNew(it.words) }
+        return copy(quiz = quiz.indices.sortedBy { counts[it] }.map { quiz[it] })
+    }
 
     // endregion
 

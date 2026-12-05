@@ -45,7 +45,8 @@ val courseScreenModule = module {
         GrammarStudyViewModel(
             viewModelScope = it.component1(),
             courseManager = get(),
-            grammarReviews = get()
+            grammarReviews = get(),
+            notebook = get()
         )
     }
 
@@ -53,7 +54,8 @@ val courseScreenModule = module {
         ReadingListViewModel(
             viewModelScope = it.component1(),
             content = get(),
-            readingProgress = get()
+            readingProgress = get(),
+            knownWords = get()
         )
     }
 

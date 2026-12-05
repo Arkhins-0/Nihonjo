@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -47,7 +48,7 @@ import com.arkhins.nihonjo.presentation.common.ui.WideLayout
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.courseFormat
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.StatsScreen
 
-/** The streak, how far the course has come, the stamps collected, then the study history. */
+/** The streak, how far the course has come, the stamps collected, the weeks, then the study history. */
 @Composable
 fun ProgressScreen() {
     val courseManager = koinInject<CourseManager>()
@@ -84,6 +85,7 @@ fun ProgressScreen() {
                                 }
                             }
                             StampsSection(course, margin = 0.dp)
+                            WeeksSection(margin = 0.dp)
                         }
                     }
                     Box(Modifier.width(HistoryPaneWidth).fillMaxHeight()) {
@@ -117,6 +119,9 @@ fun ProgressScreen() {
                         }
                         item(span = StaggeredGridItemSpan.FullLine) {
                             StampsSection(course, margin = 4.dp)
+                        }
+                        item(span = StaggeredGridItemSpan.FullLine) {
+                            WeeksSection(margin = 4.dp)
                         }
                     }
                 }
@@ -251,17 +256,17 @@ private fun LevelRow(progress: LevelProgress, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier.fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
+            .background(tint.soft)
+            .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Box(
-            Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(tint.soft),
+            Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(tint.color),
             contentAlignment = Alignment.Center
         ) {
-            Text(progress.level.label, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = tint.color)
+            Text(progress.level.label, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = Color.White)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(

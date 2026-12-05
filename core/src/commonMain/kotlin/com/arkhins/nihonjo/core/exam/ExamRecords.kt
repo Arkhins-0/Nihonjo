@@ -43,7 +43,10 @@ class ExamHistoryManager(
             flagged = answers?.flagged.orEmpty(),
             current = answers?.current ?: 0,
             startedAt = saved.startedAt,
-            played = answers?.played.orEmpty()
+            played = answers?.played.orEmpty(),
+            period = answers?.period ?: 0,
+            periodStartedAt = answers?.periodStartedAt?.takeIf { it > 0 } ?: saved.startedAt,
+            breakUntil = answers?.breakUntil
         )
     }
 

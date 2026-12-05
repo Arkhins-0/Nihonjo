@@ -65,7 +65,7 @@ fun GrammarListScreenUI(
                         description = point.meaning,
                         modifier = Modifier.padding(horizontal = 16.dp),
                         // The point's own words on an amber tile: は for 〜は〜です.
-                        glyph = remember(point.pattern) { grammarKeys(point.pattern).lastOrNull()?.take(2) ?: "文" },
+                        glyph = remember(point.pattern) { grammarKeys(point.pattern).lastOrNull()?.let(::tileGlyph) ?: "文" },
                         tint = StudyTint.Grammar,
                         onClick = { onPointClick(point) },
                         trailing = {
@@ -73,8 +73,7 @@ fun GrammarListScreenUI(
                                 imageVector = if (point.started) Icons.Rounded.Check else Icons.Rounded.ChevronRight,
                                 contentDescription = if (point.started) "Started" else null,
                                 modifier = Modifier.size(24.dp),
-                                tint = if (point.started) StudyTint.Grammar.color
-                                else MaterialTheme.colorScheme.outline
+                                tint = StudyTint.Grammar.color
                             )
                         }
                     )
@@ -82,4 +81,14 @@ fun GrammarListScreenUI(
             }
         }
     }
+}
+
+/**
+ * What a point's tile shows: a word of up to two letters whole (は, どれ), else its first sound,
+ * with the small kana that belongs to it (じゃ of じゃありません, で of でした), never a cut word.
+ */
+private fun tileGlyph(key: String): String = when {
+    key.length <= 2 -> key
+    key[1] in "ゃゅょぁぃぅぇぉャュョァィゥェォ" -> key.take(2)
+    else -> key.take(1)
 }

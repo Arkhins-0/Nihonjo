@@ -19,7 +19,7 @@ fun GrammarStudyScreen(
         state = viewModel.state.collectAsState(),
         navigateBack = { mainNavigationState.navigateBack() },
         onQuizShown = { viewModel.onQuizShown(it) },
-        onAnswered = { step, correct -> viewModel.onAnswered(step, correct) },
+        onAnswered = { step, correct, picked -> viewModel.onAnswered(step, correct, picked) },
         onNext = { viewModel.next() }
     )
 

@@ -10,9 +10,15 @@ fun Module.addCourseDefinitions() {
 
     factory { KnownKanji(appPreferences = get(), srsCardRepository = get(), appDataRepository = get()) }
 
+    single { KnownWords(appPreferences = get(), srsCardRepository = get(), appDataRepository = get()) }
+
     factory { CoursePlanner(timeUtils = get()) }
 
     factory { PlacementCheck(appDataRepository = get()) }
+
+    single { ConfusionNotebook(appPreferences = get()) }
+
+    factory { StudyWeeksLoader(reviewHistory = get(), appPreferences = get(), timeUtils = get()) }
 
     single {
         GrammarReviewManager(
@@ -51,7 +57,8 @@ fun Module.addCourseDefinitions() {
             timeUtils = get(),
             reviewHistory = get(),
             srsScheduler = get(),
-            knownKanji = get()
+            knownKanji = get(),
+            knownWords = get()
         )
     }
 

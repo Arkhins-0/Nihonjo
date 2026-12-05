@@ -63,7 +63,32 @@ fun VersionChangeDialog(
             LazyColumn(
                 modifier = Modifier.weight(1f, fill = false).fillMaxWidth()
             ) {
-                version("1.0.1.0", LocalDate(2026, 12, 5), latest = true) {
+                version("1.0.1.1", LocalDate(2026, 12, 6), latest = true) {
+                    """
+                    Grammar
+                    - Grammar lessons in pages, with a moving scene that shows what each pattern does
+                    - Look-alikes: は or が, に or で, ば, たら, と or なら and more, side by side, then a drill
+                    - Mix-ups: the grammar you pick by mistake is kept with its reasons, ready to drill
+                    - Every answer says why it is right, and why the one you picked is wrong
+                    - New words in a sentence show as chips with their reading and meaning
+
+                    Exam
+                    - Exam day: the whole paper as on the day, with each part's own clock, breaks and a mark sheet
+                    - The pass predictor: where each level stands on the JLPT's own scale, part by part
+
+                    Reading
+                    - About 20 more passages at every level, and passages you can read with fewest new words come first
+
+                    Progress
+                    - Your weeks: reviews per week, with your personal best
+
+                    And
+                    - More colour: practice, exams, listening, the dictionary, kanji pages and lists
+                    - You is sorted into pages, with a search, Check for updates and the version
+                    - Everything in Nihonjo: every feature with a small preview, at the end of the tutorial and in You
+                    """
+                }
+                version("1.0.1.0", LocalDate(2026, 12, 5)) {
                     """
                     A colourful new look
                     - Study is a goal card with each part of the day as a coloured tile

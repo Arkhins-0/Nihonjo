@@ -11,7 +11,8 @@ interface GrammarStudyScreenContract {
         fun load(pointIds: List<String>?)
 
         fun onQuizShown(step: GrammarStep.Quiz)
-        fun onAnswered(step: GrammarStep.Quiz, correct: Boolean)
+        /** [picked] is the choice tapped, or null for an ordering question. */
+        fun onAnswered(step: GrammarStep.Quiz, correct: Boolean, picked: Int?)
         fun next()
     }
 

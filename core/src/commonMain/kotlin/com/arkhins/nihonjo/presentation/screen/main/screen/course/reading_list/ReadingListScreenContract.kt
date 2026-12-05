@@ -29,7 +29,9 @@ interface ReadingListScreenContract {
         val kind: String,
         val questions: Int,
         /** Questions answered right on the best try; null until the passage has been read. */
-        val bestScore: Int?
+        val bestScore: Int?,
+        /** Of the passage's listed words, how many aren't studied yet; null when no course runs. */
+        val newWords: Int? = null
     )
 
 }

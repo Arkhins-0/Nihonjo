@@ -481,8 +481,8 @@ private fun DictionaryHomeContent(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    home.recentSearches.forEach { search ->
-                        RecentChip(search) {
+                    home.recentSearches.forEachIndexed { index, search ->
+                        RecentChip(search, RecentTints[index % RecentTints.size]) {
                             haptic(Haptic.Tick)
                             onRecentClick(search)
                         }
@@ -612,20 +612,20 @@ private fun WordOfTheDayPlayButton(text: SpeakText, modifier: Modifier) {
 }
 
 @Composable
-private fun RecentChip(text: String, onClick: () -> Unit) {
+private fun RecentChip(text: String, tint: StudyTint, onClick: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     val isJapanese = text.any { it.code > 0x2E7F }
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Bold,
         fontFamily = if (isJapanese) MaterialTheme.japaneseFontFamily else null,
-        color = MaterialTheme.colorScheme.onSurface,
+        color = tint.color,
         maxLines = 1,
         modifier = Modifier
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(tint.soft)
+            .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 6.dp)
     )
@@ -857,13 +857,19 @@ private fun DictionaryWordRow(
     val mark = StudyTint.Grammar.soft
     val glossary = remember(word) { word.combinedGlossary() }
     val meaningText = remember(glossary, meaning, mark) { markMeaning(glossary, meaning, mark) }
+    // Each word on a soft card in its JLPT level's colour; words outside the JLPT lists in blue.
+    val tint = item.level?.let { levelTint(it) } ?: StudyTint.Words
+    val shape = RoundedCornerShape(20.dp)
 
-    Column(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 4.dp)) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .clip(shape)
+                .background(tint.soft)
+                .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
                 .clickable(onClick = onClick)
-                .padding(start = EditorialMargin, end = 8.dp, top = 10.dp, bottom = 10.dp),
+                .padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -873,7 +879,8 @@ private fun DictionaryWordRow(
                         text = kana,
                         fontFamily = MaterialTheme.japaneseFontFamily,
                         fontSize = 12.5.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.SemiBold,
+                        color = tint.color,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -903,14 +910,10 @@ private fun DictionaryWordRow(
                 Icon(
                     Icons.Default.AddCircleOutline,
                     "Add to a deck",
-                    tint = MaterialTheme.colorScheme.outline
+                    tint = tint.color
                 )
             }
         }
-        HorizontalDivider(
-            modifier = Modifier.padding(start = EditorialMargin, end = EditorialMargin),
-            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
-        )
     }
 }
 
@@ -942,6 +945,8 @@ private fun markMeaning(text: String, meaning: String?, mark: Color): AnnotatedS
         }
     }
 }
+
+private val RecentTints = listOf(StudyTint.Words, StudyTint.Sentences, StudyTint.Grammar, StudyTint.Dialogue, StudyTint.Kanji, StudyTint.Skill)
 
 /** 1800 → "1,800". */
 private fun formatCount(count: Int): String =

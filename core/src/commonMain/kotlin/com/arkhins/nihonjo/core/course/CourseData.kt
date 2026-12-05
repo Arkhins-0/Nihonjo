@@ -2,6 +2,12 @@ package com.arkhins.nihonjo.core.course
 
 import kotlinx.datetime.LocalDate
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.intOrNull
 import com.arkhins.nihonjo.core.app_data.Sentence
 
 /** JLPT levels from the easiest; [number] is the N in "N5". */
@@ -46,8 +52,104 @@ data class GrammarPoint(
     /** Who says it and where: its register and a line on its tone. */
     val usage: GrammarUsage? = null,
     val examples: List<GrammarExample>,
-    val quiz: List<GrammarQuizItem>
+    val quiz: List<GrammarQuizItem>,
+    /** Its animation, from grammar_scenes_*.json; joined in when the grammar is loaded. */
+    val scene: GrammarScene? = null,
+    /** Its lesson in pages, from lessons_*.json; empty when it has none, and the one-page lesson shows. */
+    val lesson: List<LessonPage> = emptyList()
 )
+
+/** One level's lessons in pages, from lessons_*.json. */
+@Serializable
+data class GrammarLessonsFile(
+    val level: String,
+    val lessons: List<GrammarLesson>
+)
+
+@Serializable
+data class GrammarLesson(
+    val id: String,
+    val pages: List<LessonPage>
+)
+
+/**
+ * One page of a grammar lesson. [kind] says which fields it uses: hook (text, ja), idea (title,
+ * text, with the point's scene), build (title, text, steps), example (ja, text), contrast (title,
+ * text, pairs), mistake (text, wrong, right), usage (text, maybe ja), check (question, ja with ＿＿,
+ * choices, answer, why, reasons) and recap (points). Every ja comes with en and words.
+ */
+@Serializable
+data class LessonPage(
+    val kind: String,
+    val title: String? = null,
+    val text: String? = null,
+    val ja: String? = null,
+    val en: String? = null,
+    val words: List<SentenceWord> = emptyList(),
+    val steps: List<LessonStep> = emptyList(),
+    val pairs: List<LessonPair> = emptyList(),
+    val wrong: String? = null,
+    val right: String? = null,
+    val question: String? = null,
+    val choices: List<String> = emptyList(),
+    val answer: Int = 0,
+    val why: String? = null,
+    val reasons: List<String> = emptyList(),
+    val points: List<String> = emptyList()
+)
+
+/** A step of a build page: a form and what was done to get it (食べ, "drop る"). */
+@Serializable
+data class LessonStep(val ja: String, val note: String = "")
+
+/** One side of a contrast page: the same moment said with [label]. */
+@Serializable
+data class LessonPair(
+    val label: String,
+    val ja: String,
+    val en: String,
+    val words: List<SentenceWord> = emptyList()
+)
+
+/** The scenes a grammar point can be acted out with (see GrammarScenePlayer). */
+val GrammarSceneNames = setOf(
+    "build", "particle", "distance", "timeline", "morph", "meter", "compare", "certainty", "cause",
+    "condition", "contrast", "giving", "rule", "register", "feeling", "stack", "pick", "evidence", "change",
+    "goal", "question", "lens", "voice"
+)
+
+@Serializable
+data class GrammarScenesFile(
+    val level: String,
+    val scenes: List<GrammarScene>
+)
+
+/**
+ * How a grammar point is animated: which [scene] (particle, timeline, morph...), its settings,
+ * which of the point's examples it acts out, and a [variant] where two points share a setting.
+ */
+@Serializable
+data class GrammarScene(
+    val id: String,
+    val scene: String,
+    val params: JsonObject = JsonObject(emptyMap()),
+    val example: Int = 0,
+    val variant: String? = null
+) {
+    /** A setting as text: "means", "topic"... */
+    fun param(name: String): String? = (params[name] as? JsonPrimitive)?.contentOrNull
+
+    /** A setting that may be one text or a list of them (a morph's chain of forms). */
+    fun paramList(name: String): List<String> = when (val value = params[name]) {
+        is JsonArray -> value.mapNotNull { (it as? JsonPrimitive)?.contentOrNull }
+        is JsonPrimitive -> listOfNotNull(value.contentOrNull)
+        else -> emptyList()
+    }
+
+    fun intParam(name: String): Int? = (params[name] as? JsonPrimitive)?.intOrNull
+
+    fun boolParam(name: String): Boolean? = (params[name] as? JsonPrimitive)?.booleanOrNull
+}
 
 /**
  * How a grammar point sounds: [register] is one of casual, neutral, polite, formal, written or
@@ -62,7 +164,21 @@ data class GrammarUsage(
 @Serializable
 data class GrammarExample(
     val ja: String,
-    val en: String
+    val en: String,
+    /** Its words, so those not studied yet can be shown with their meaning. */
+    val words: List<SentenceWord> = emptyList()
+)
+
+/**
+ * A word in a course sentence: as written in the dictionary ([w], [r]), its meaning, and the
+ * form the sentence uses ([s]: 食べました for 食べる).
+ */
+@Serializable
+data class SentenceWord(
+    val w: String,
+    val r: String,
+    val en: String,
+    val s: String = ""
 )
 
 @Serializable
@@ -74,7 +190,13 @@ data class GrammarQuizItem(
     val prefix: String? = null,
     val suffix: String? = null,
     val parts: List<String> = emptyList(),
-    val en: String = ""
+    val en: String = "",
+    /** Why the answer is right here. */
+    val why: String? = null,
+    /** For a choice question, why each choice is right or not, in the order of [choices]. */
+    val reasons: List<String> = emptyList(),
+    /** The words of the finished sentence. */
+    val words: List<SentenceWord> = emptyList()
 ) {
     /** The JLPT ★ question: build the sentence from its parts. */
     val isOrdering: Boolean get() = type == "order"
@@ -114,7 +236,9 @@ data class ReadingQuestion(
     val question: String,
     val choices: List<String>,
     val answer: Int,
-    val explanation: String
+    val explanation: String,
+    /** Why each choice is right or not, in the order of [choices]. */
+    val reasons: List<String> = emptyList()
 )
 
 // endregion
@@ -365,3 +489,47 @@ data class GrammarSessionItem(
 
 /** A catch-up day: [reviews] are waiting; new cards come back once fewer than [resumesBelow] are. */
 data class CatchUp(val reviews: Int, val resumesBelow: Int)
+
+/** lookalikes.json: grammar patterns that learners and the exam mix up, by level. */
+@Serializable
+data class LookalikesFile(val groups: List<LookalikeGroup> = emptyList())
+
+/**
+ * A look-alike group: two to four patterns ([members]) with one plain rule each, an example of
+ * each ([pairs], mostly one situation said each way), and a which-one [drill].
+ */
+@Serializable
+data class LookalikeGroup(
+    val id: String,
+    val level: String,
+    val title: String,
+    val members: List<LookalikeMember>,
+    val pairs: List<LookalikePair> = emptyList(),
+    val drill: List<LookalikeDrill> = emptyList()
+) {
+    val jlpt: JlptLevel get() = JlptLevel.entries.firstOrNull { it.label == level } ?: JlptLevel.N5
+}
+
+/** One pattern of a group: how it appears in a blank ([label]), its grammar point, and when to pick it. */
+@Serializable
+data class LookalikeMember(val label: String, val point: String, val rule: String)
+
+@Serializable
+data class LookalikePair(
+    val ja: String,
+    val en: String,
+    val member: Int,
+    val words: List<SentenceWord> = emptyList()
+)
+
+/** A which-one question: [ja] has ＿＿ where one of the members' labels ([choices]) goes. */
+@Serializable
+data class LookalikeDrill(
+    val ja: String,
+    val choices: List<String>,
+    val answer: Int,
+    val why: String? = null,
+    val reasons: List<String> = emptyList(),
+    val en: String = "",
+    val words: List<SentenceWord> = emptyList()
+)

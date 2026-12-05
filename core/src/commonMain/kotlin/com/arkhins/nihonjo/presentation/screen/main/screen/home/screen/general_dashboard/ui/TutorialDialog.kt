@@ -148,6 +148,10 @@ fun TutorialDialog(
                 TutorialPoints(strings.page5)
             }
 
+            // Every feature, a row each; a row opens to a small preview of the screen.
+            EditorialSection("Everything in Nihonjo", "全")
+            FeatureGuideRows(onOpen = null)
+
             Spacer(Modifier.height(24.dp))
 
             EditorialStartButton(

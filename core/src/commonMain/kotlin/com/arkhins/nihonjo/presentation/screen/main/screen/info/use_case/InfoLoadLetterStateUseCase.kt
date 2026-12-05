@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.info.use_case
 
+import com.arkhins.nihonjo.core.app_data.data.kanjiParts
 import kotlinx.coroutines.CoroutineScope
 import com.arkhins.nihonjo.core.analytics.AnalyticsManager
 import com.arkhins.nihonjo.core.app_data.AppDataRepository
@@ -98,15 +99,16 @@ class InfoLoadLetterStateUseCase(
             frequency = kanjiData?.frequency,
             radicalsSectionData = KanjiRadicalsSectionData(
                 strokes = strokes,
-                radicals = radicals.map {
+                // The kanji's own parts, as in lessons: 四 is 囗 and 儿, not 口, ノ, 儿 and 口 again.
+                radicals = radicals.kanjiParts(character).map {
                     KanjiRadicalDetails(
                         value = it.radical,
-                        strokeIndicies = it.startPosition until it.startPosition + it.strokesCount,
+                        strokeIndicies = it.strokeIndices,
                         meanings = appDataRepository.getMeanings(it.radical)
                     )
                 }
             ),
-            displayRadicals = radicals.map { it.radical }.distinct(),
+            displayRadicals = radicals.kanjiParts(character).map { it.radical },
             vocab = getPaginateableVocab(character, coroutineScope),
             sentences = getPaginateableSentences(character, coroutineScope)
         )

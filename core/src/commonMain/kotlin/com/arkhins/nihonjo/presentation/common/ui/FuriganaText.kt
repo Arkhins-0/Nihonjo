@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.common.ui
 
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.clickable
@@ -85,11 +87,14 @@ fun ClickableFuriganaText(
 
     val coloredTextStyle = textStyle.copy(color)
     val coloredAnnotationStyle = annotationTextStyle.copy(color)
+    // Readings side by side join into one (十[じゅう]四[し] is 十四[じゅうし]): each kanji's own
+    // reading is wider than it, and with a reading on both sides it had nowhere to hang.
+    val joined = remember(furiganaString) { furiganaString.joinedReadings() }
 
     BasicText(
-        text = getFuriganaAnnotatedString(furiganaString),
+        text = getFuriganaAnnotatedString(joined),
         inlineContent = getInlineContent(
-            furiganaString = furiganaString,
+            furiganaString = joined,
             contentTextStyle = coloredTextStyle,
             annotationTextStyle = coloredAnnotationStyle,
             inlineContent = { _, text, annotation ->
@@ -109,6 +114,18 @@ fun ClickableFuriganaText(
 }
 
 private const val ZeroWidthSpace = "\u200B"
+
+/** The string with each run of parts that have readings joined into one part. */
+private fun FuriganaString.joinedReadings(): FuriganaString {
+    val out = mutableListOf<FuriganaStringCompound>()
+    compounds.forEach { part ->
+        val last = out.lastOrNull()
+        if (part.annotation != null && last?.annotation != null) {
+            out[out.lastIndex] = FuriganaStringCompound(last.text + part.text, last.annotation + part.annotation)
+        } else out += part
+    }
+    return FuriganaString(out)
+}
 
 private fun getFuriganaAnnotatedString(furiganaString: FuriganaString): AnnotatedString {
     return buildAnnotatedString {
@@ -269,8 +286,9 @@ private fun ClickableInlineFurigana(
     annotationTextStyle: TextStyle,
     onCLick: (text: String) -> Unit
 ) {
+    // Each kanji opens on its own, so a joined word (十四) still opens 十 or 四.
     Column(
-        modifier = Modifier.fillMaxSize().clickable { onCLick(text) },
+        modifier = Modifier.fillMaxSize().clickable { onCLick(text.take(1)) },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -280,9 +298,14 @@ private fun ClickableInlineFurigana(
             softWrap = false,
             modifier = Modifier.weight(1f).wrapContentSize(Alignment.BottomCenter, unbounded = true)
         )
-        Text(
-            text = text,
-            style = contentTextStyle
-        )
+        Row {
+            text.forEach { letter ->
+                Text(
+                    text = letter.toString(),
+                    style = contentTextStyle,
+                    modifier = Modifier.clickable { onCLick(letter.toString()) }
+                )
+            }
+        }
     }
 }

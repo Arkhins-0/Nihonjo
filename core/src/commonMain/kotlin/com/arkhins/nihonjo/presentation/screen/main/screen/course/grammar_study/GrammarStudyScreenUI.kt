@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_study
 
+import com.arkhins.nihonjo.presentation.common.MultiplatformDialog
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.AnswerWhy
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.NewWordsRow
 import com.arkhins.nihonjo.presentation.common.editorial.BurstColors
 import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
 import androidx.compose.foundation.background
@@ -61,6 +64,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseP
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseProgressBar
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.FuriganaToggle
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.GrammarLessonContent
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.GrammarLessonPager
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.GrammarSentence
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.WrongRed
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.courseChoiceColors
@@ -71,7 +75,7 @@ fun GrammarStudyScreenUI(
     state: State<ScreenState>,
     navigateBack: () -> Unit,
     onQuizShown: (GrammarStep.Quiz) -> Unit,
-    onAnswered: (GrammarStep.Quiz, Boolean) -> Unit,
+    onAnswered: (GrammarStep.Quiz, Boolean, Int?) -> Unit,
     onNext: () -> Unit
 ) {
     var showFurigana by rememberSaveable { mutableStateOf(true) }
@@ -123,7 +127,7 @@ fun GrammarStudyScreenUI(
                             QuizStep(
                                 step = step,
                                 showFurigana = showFurigana,
-                                onAnswered = { onAnswered(step, it) },
+                                onAnswered = { correct, picked -> onAnswered(step, correct, picked) },
                                 onNext = onNext
                             )
                         }
@@ -136,6 +140,17 @@ fun GrammarStudyScreenUI(
 
 @Composable
 private fun LessonStep(step: GrammarStep.Lesson, showFurigana: Boolean, onNext: () -> Unit) {
+    // A new point is taught page by page where it has a lesson; a recap stays the one-page look.
+    if (!step.recap && step.item.point.lesson.isNotEmpty()) {
+        GrammarLessonPager(
+            level = step.item.level,
+            point = step.item.point,
+            showFurigana = showFurigana,
+            doneLabel = "Practise it",
+            onDone = onNext
+        )
+        return
+    }
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = 16.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp)
@@ -159,39 +174,71 @@ private fun LessonStep(step: GrammarStep.Lesson, showFurigana: Boolean, onNext: 
 private fun QuizStep(
     step: GrammarStep.Quiz,
     showFurigana: Boolean,
-    onAnswered: (Boolean) -> Unit,
+    onAnswered: (Boolean, Int?) -> Unit,
     onNext: () -> Unit
 ) {
     val quiz = step.quiz
     // Null until answered, then whether the answer was right.
     var result by remember(step) { mutableStateOf<Boolean?>(null) }
+    // The choice picked, for saying why it doesn't fit.
+    var picked by remember(step) { mutableStateOf<Int?>(null) }
+    var peek by remember(step) { mutableStateOf(false) }
     val haptic = rememberHaptic()
+
+    if (peek) {
+        MultiplatformDialog(onDismissRequest = { peek = false }) {
+            Column(
+                modifier = Modifier.fillMaxWidth().heightIn(max = 680.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = 16.dp)
+            ) {
+                GrammarLessonContent(step.item.level, step.item.point, showFurigana)
+            }
+        }
+    }
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState())
             .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 32.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(
-            text = (if (quiz.isOrdering) "Put the parts in order" else "Choose what fits the blank").uppercase(),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 1.2.sp,
-            color = StudyTint.Grammar.color,
-            modifier = Modifier.padding(horizontal = 8.dp)
-        )
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = (if (quiz.isOrdering) "Put the parts in order" else "Choose what fits the blank").uppercase(),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.2.sp,
+                color = StudyTint.Grammar.color,
+                modifier = Modifier.weight(1f)
+            )
+            // A look back at the point's lesson, without leaving the question.
+            Text(
+                text = "See lesson",
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = StudyTint.Grammar.color,
+                modifier = Modifier.clip(RoundedCornerShape(12.dp))
+                    .background(StudyTint.Grammar.soft)
+                    .clickable { peek = true }
+                    .padding(horizontal = 12.dp, vertical = 7.dp)
+            )
+        }
 
-        val answered = { correct: Boolean ->
+        val answered = { correct: Boolean, choice: Int? ->
             // Right is felt as a confirm, wrong as a firmer buzz.
             haptic(if (correct) Haptic.Confirm else Haptic.Reject)
+            picked = choice
             result = correct
-            onAnswered(correct)
+            onAnswered(correct, choice)
         }
         if (quiz.isOrdering) OrderingQuiz(step, quiz, showFurigana, result, answered)
         else ChoiceQuiz(step, quiz, showFurigana, result, answered)
 
         result?.let { correct ->
-            QuizFeedback(step, correct)
+            QuizFeedback(step, correct, picked)
             CoursePrimaryButton("Next", onNext, color = StudyTint.Grammar.light)
         }
     }
@@ -203,7 +250,7 @@ private fun ChoiceQuiz(
     quiz: GrammarQuizItem,
     showFurigana: Boolean,
     result: Boolean?,
-    onAnswered: (Boolean) -> Unit
+    onAnswered: (Boolean, Int?) -> Unit
 ) {
     var picked by remember(step) { mutableStateOf<Int?>(null) }
     val amber = StudyTint.Grammar
@@ -232,6 +279,9 @@ private fun ChoiceQuiz(
         )
     }
 
+    // Words in the sentence not studied yet, with their meaning, before answering.
+    NewWordsRow(quiz.words, Modifier.padding(horizontal = 8.dp))
+
     // The choices as big tiles, two by two.
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         quiz.choices.indices.chunked(2).forEach { row ->
@@ -251,7 +301,7 @@ private fun ChoiceQuiz(
                         onClick = {
                             if (result == null) {
                                 picked = index
-                                onAnswered(index == quiz.answer)
+                                onAnswered(index == quiz.answer, index)
                             }
                         }
                     )
@@ -310,7 +360,7 @@ private fun OrderingQuiz(
     quiz: GrammarQuizItem,
     showFurigana: Boolean,
     result: Boolean?,
-    onAnswered: (Boolean) -> Unit
+    onAnswered: (Boolean, Int?) -> Unit
 ) {
     val order = remember(step) { mutableStateListOf<Int>() }
     // Never offered already in the right order: that would give the answer away.
@@ -349,6 +399,8 @@ private fun OrderingQuiz(
         }
     }
 
+    NewWordsRow(quiz.words, Modifier.padding(horizontal = 8.dp))
+
     if (result == null) {
         FlowRow(
             modifier = Modifier.padding(horizontal = 16.dp),
@@ -368,7 +420,7 @@ private fun OrderingQuiz(
         CoursePrimaryButton(
             text = "Check",
             enabled = order.size == quiz.parts.size,
-            onClick = { onAnswered(order.toList() == quiz.parts.indices.toList()) },
+            onClick = { onAnswered(order.toList() == quiz.parts.indices.toList(), null) },
             color = StudyTint.Grammar.light
         )
     } else {
@@ -383,7 +435,7 @@ private fun OrderingQuiz(
 }
 
 @Composable
-private fun QuizFeedback(step: GrammarStep.Quiz, correct: Boolean) {
+private fun QuizFeedback(step: GrammarStep.Quiz, correct: Boolean, picked: Int?) {
     val accent = if (correct) StudyTint.Sentences.color else WrongRed
     CourseCard {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -402,6 +454,15 @@ private fun QuizFeedback(step: GrammarStep.Quiz, correct: Boolean) {
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            AnswerWhy(
+                choices = step.quiz.choices,
+                answer = step.quiz.answer,
+                picked = picked,
+                reasons = step.quiz.reasons,
+                why = step.quiz.why,
+                wrongColor = WrongRed,
+                modifier = Modifier.padding(top = 6.dp)
             )
         }
     }

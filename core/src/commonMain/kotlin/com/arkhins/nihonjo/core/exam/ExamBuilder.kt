@@ -25,7 +25,14 @@ class ExamBuilder(
         val level = config.level
         val pool = pools.load(level, config.pool)
 
-        val perSection: Map<ExamSection, Int> = if (config.mock) {
+        val perSection: Map<ExamSection, Int> = if (config.examDay) {
+            mapOf(
+                ExamSection.Vocabulary to ExamDayShape.vocabulary(level),
+                ExamSection.Grammar to ExamDayShape.grammar(level),
+                ExamSection.Reading to ExamDayShape.readingPassages(level),
+                ExamSection.Listening to ExamDayShape.listening(level)
+            ).filterKeys { it in config.sections }
+        } else if (config.mock) {
             mapOf(
                 ExamSection.Vocabulary to MockShape.vocabulary,
                 ExamSection.Grammar to MockShape.grammar,
@@ -48,7 +55,8 @@ class ExamBuilder(
                 // A mock exam counts passages; a custom test counts questions.
                 ExamSection.Reading -> reading(pool.passages, count, byPassages = config.mock)
                 ExamSection.Listening -> listening.examPart(
-                    level, pool, count, config.mock, read = questions.mapNotNull { it.passage?.id }.toSet()
+                    level, pool, count, config.mock, read = questions.mapNotNull { it.passage?.id }.toSet(),
+                    full = config.examDay
                 )
             }
         }
@@ -78,6 +86,7 @@ class ExamBuilder(
         val anyWords = pool.words.shuffled().toMutableList()
         val kanji = pool.kanji.filter { it.readings.isNotEmpty() }.shuffled().toMutableList()
         val usedWords = mutableSetOf<Long>()
+        val facts = ChoiceFacts(pool.allWords, pool.allKanji)
 
         fun nextWord(needKanji: Boolean): ImportDeckWord? {
             val source = if (needKanji) withKanji else anyWords
@@ -90,18 +99,18 @@ class ExamBuilder(
 
         return kinds.mapNotNull { kind ->
             when (kind) {
-                QuestionKind.WordReading -> nextWord(true)?.let { wordReading(it, pool.allWords) }
-                QuestionKind.WordWriting -> nextWord(true)?.let { wordWriting(it, pool.allWords) }
-                QuestionKind.WordMeaning -> nextWord(false)?.let { wordMeaning(it, pool.allWords) }
-                QuestionKind.MeaningToWord -> nextWord(false)?.let { meaningToWord(it, pool.allWords) }
-                QuestionKind.KanjiReading -> kanji.removeFirstOrNull()?.let { kanjiReading(it, pool.allKanji) }
-                QuestionKind.KanjiMeaning -> kanji.removeFirstOrNull()?.let { kanjiMeaning(it, pool.allKanji) }
+                QuestionKind.WordReading -> nextWord(true)?.let { wordReading(it, pool.allWords, facts) }
+                QuestionKind.WordWriting -> nextWord(true)?.let { wordWriting(it, pool.allWords, facts) }
+                QuestionKind.WordMeaning -> nextWord(false)?.let { wordMeaning(it, pool.allWords, facts) }
+                QuestionKind.MeaningToWord -> nextWord(false)?.let { meaningToWord(it, pool.allWords, facts) }
+                QuestionKind.KanjiReading -> kanji.removeFirstOrNull()?.let { kanjiReading(it, pool.allKanji, facts) }
+                QuestionKind.KanjiMeaning -> kanji.removeFirstOrNull()?.let { kanjiMeaning(it, pool.allKanji, facts) }
                 else -> null
             }
         }.shuffled()
     }
 
-    private fun wordReading(word: ImportDeckWord, all: List<ImportDeckWord>): ExamQuestion? {
+    private fun wordReading(word: ImportDeckWord, all: List<ImportDeckWord>, facts: ChoiceFacts): ExamQuestion? {
         val right = word.kana
         val wrong = pickAlike(
             candidates = all.map { it.kana },
@@ -111,20 +120,24 @@ class ExamBuilder(
         ) ?: return null
         return choice(
             ExamSection.Vocabulary, QuestionKind.WordReading, word.kanji!!, right, wrong, ExamSource.Word(word.id),
-            reading = word.kana
+            reading = word.kana,
+            rightReason = "${word.kanji} is read ${word.kana}${facts.meaningOf(word)}.",
+            wrongReason = { facts.reading(it) }
         )
     }
 
-    private fun wordWriting(word: ImportDeckWord, all: List<ImportDeckWord>): ExamQuestion? {
+    private fun wordWriting(word: ImportDeckWord, all: List<ImportDeckWord>, facts: ChoiceFacts): ExamQuestion? {
         val right = word.kanji!!
         val wrong = writingChoices(word, all) ?: return null
         return choice(
             ExamSection.Vocabulary, QuestionKind.WordWriting, word.kana, right, wrong, ExamSource.Word(word.id),
-            reading = word.kana
+            reading = word.kana,
+            rightReason = "${word.kana} is written $right${facts.meaningOf(word)}.",
+            wrongReason = { facts.spelling(it, right) }
         )
     }
 
-    private fun wordMeaning(word: ImportDeckWord, all: List<ImportDeckWord>): ExamQuestion? {
+    private fun wordMeaning(word: ImportDeckWord, all: List<ImportDeckWord>, facts: ChoiceFacts): ExamQuestion? {
         val right = shortMeaning(word.meaning) ?: return null
         val wrong = pickAlike(
             candidates = all.filter { it.id != word.id }.mapNotNull { shortMeaning(it.meaning) },
@@ -136,11 +149,13 @@ class ExamBuilder(
             ExamSection.Vocabulary, QuestionKind.WordMeaning, word.kanji ?: word.kana, right, wrong,
             ExamSource.Word(word.id), choicesAreJapanese = false,
             explanation = word.kanji?.let { "${it}（${word.kana}）" },
-            reading = word.kana
+            reading = word.kana,
+            rightReason = "${facts.name(word)} means '$right'.",
+            wrongReason = { facts.meaning(it) }
         )
     }
 
-    private fun meaningToWord(word: ImportDeckWord, all: List<ImportDeckWord>): ExamQuestion? {
+    private fun meaningToWord(word: ImportDeckWord, all: List<ImportDeckWord>, facts: ChoiceFacts): ExamQuestion? {
         val meaning = shortMeaning(word.meaning) ?: return null
         val right = word.kanji ?: word.kana
         val wrong = pickAlike(
@@ -153,11 +168,13 @@ class ExamBuilder(
             ExamSection.Vocabulary, QuestionKind.MeaningToWord, meaning, right, wrong,
             ExamSource.Word(word.id), promptIsJapanese = false,
             explanation = word.kanji?.let { "${it}（${word.kana}）" },
-            reading = word.kana
+            reading = word.kana,
+            rightReason = "${facts.name(word)} means '$meaning'.",
+            wrongReason = { facts.word(it) }
         )
     }
 
-    private fun kanjiReading(kanji: KanjiFacts, all: List<KanjiFacts>): ExamQuestion? {
+    private fun kanjiReading(kanji: KanjiFacts, all: List<KanjiFacts>, facts: ChoiceFacts): ExamQuestion? {
         val right = kanji.readings.random()
         val own = kanji.readings.toSet()
         val wrong = pickAlike(
@@ -169,11 +186,13 @@ class ExamBuilder(
         return choice(
             ExamSection.Vocabulary, QuestionKind.KanjiReading, kanji.character, right, wrong,
             ExamSource.Kanji(kanji.character),
-            explanation = "Readings: ${kanji.readings.joinToString("、")}"
+            explanation = "Readings: ${kanji.readings.joinToString("、")}",
+            rightReason = "$right is a reading of ${kanji.character}${facts.meaningOf(kanji)}.",
+            wrongReason = { facts.kanjiReading(it) }
         )
     }
 
-    private fun kanjiMeaning(kanji: KanjiFacts, all: List<KanjiFacts>): ExamQuestion? {
+    private fun kanjiMeaning(kanji: KanjiFacts, all: List<KanjiFacts>, facts: ChoiceFacts): ExamQuestion? {
         val right = kanji.meaning ?: return null
         val wrong = pickAlike(
             candidates = all.filter { it.character != kanji.character }.mapNotNull { it.meaning },
@@ -183,7 +202,9 @@ class ExamBuilder(
         ) ?: return null
         return choice(
             ExamSection.Vocabulary, QuestionKind.KanjiMeaning, kanji.character, right, wrong,
-            ExamSource.Kanji(kanji.character), choicesAreJapanese = false
+            ExamSource.Kanji(kanji.character), choicesAreJapanese = false,
+            rightReason = "${kanji.character} means '$right'.",
+            wrongReason = { facts.kanjiMeaning(it) }
         )
     }
 
@@ -207,6 +228,7 @@ class ExamBuilder(
         return (clozeItems + orderItems).map { (point, quiz) ->
             val explanation = listOfNotNull(
                 quiz.en.takeIf { it.isNotBlank() },
+                quiz.why?.takeIf { it.isNotBlank() && quiz.reasons.isEmpty() },
                 "${stripFuriganaMarkup(point.pattern)}: ${point.meaning}"
             ).joinToString("\n")
             if (quiz.isOrdering && mock && quiz.parts.size == 4 && quiz.parts.distinct().size == 4) {
@@ -233,7 +255,8 @@ class ExamBuilder(
                 ExamQuestion(
                     id = "", section = ExamSection.Grammar, kind = QuestionKind.GrammarCloze,
                     prompt = quiz.sentence.orEmpty(), choices = quiz.choices, answer = quiz.answer,
-                    explanation = explanation, source = ExamSource.Grammar(point.id)
+                    explanation = explanation, source = ExamSource.Grammar(point.id),
+                    reasons = quiz.reasons
                 )
             }
         }
@@ -258,7 +281,8 @@ class ExamBuilder(
                 questions += ExamQuestion(
                     id = "", section = ExamSection.Reading, kind = QuestionKind.ReadingQuestion,
                     prompt = q.question, choices = q.choices, answer = q.answer,
-                    passage = passage, explanation = q.explanation
+                    passage = passage, explanation = q.explanation,
+                    reasons = q.reasons
                 )
             }
         }
@@ -279,13 +303,18 @@ class ExamBuilder(
         promptIsJapanese: Boolean = true,
         choicesAreJapanese: Boolean = true,
         explanation: String? = null,
-        reading: String? = null
+        reading: String? = null,
+        rightReason: String? = null,
+        wrongReason: (String) -> String? = { null }
     ): ExamQuestion {
         val choices = (wrong + right).shuffled()
+        // Why each choice is right or not: what a wrong one really is (another word's reading...).
+        val reasons = choices.map { if (it == right) rightReason.orEmpty() else wrongReason(it).orEmpty() }
         return ExamQuestion(
             id = "", section = section, kind = kind, prompt = prompt, promptIsJapanese = promptIsJapanese,
             choices = choices, choicesAreJapanese = choicesAreJapanese, answer = choices.indexOf(right),
-            explanation = explanation, source = source, reading = reading
+            explanation = explanation, source = source, reading = reading,
+            reasons = if (reasons.any { it.isNotEmpty() }) reasons else emptyList()
         )
     }
 

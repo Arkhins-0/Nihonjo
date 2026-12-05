@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_edit.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.PartRow
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -40,7 +42,6 @@ import com.arkhins.nihonjo.presentation.common.ExtraListSpacerState
 import com.arkhins.nihonjo.presentation.common.ExtraSpacer
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_edit.DeckEditItemAction
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_edit.DeckEditItemActionIndicator
@@ -71,12 +72,12 @@ fun VocabDeckEditingUI(
     ) {
 
         item(span = { GridItemSpan(maxLineSpan) }) {
-            EditorialRow(
+            PartRow(
                 glyph = "語",
                 title = "Add a word",
                 detail = "Type its kanji, reading and meaning",
-                onClick = addWord,
-                margin = 8.dp
+                tint = StudyTint.Words,
+                onClick = addWord
             )
         }
 

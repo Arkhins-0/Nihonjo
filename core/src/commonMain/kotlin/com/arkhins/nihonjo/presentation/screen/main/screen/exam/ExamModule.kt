@@ -46,7 +46,8 @@ val examModule = module {
             builder = get(),
             history = get(),
             mistakes = get(),
-            speech = get()
+            speech = get(),
+            notebook = get()
         )
     }
 

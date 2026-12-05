@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui
 
+import com.arkhins.nihonjo.core.app_data.data.kanjiParts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -228,7 +229,7 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
 
             // The parts it's made of, as small cards.
             val parts = remember(data) {
-                data.radicals.filter { it.radical != data.character }.distinctBy { it.radical }
+                data.radicals.kanjiParts(data.character)
             }
             if (parts.isNotEmpty()) {
                 SmallLabel("Made of")
@@ -253,7 +254,7 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = if (part.strokesCount == 1) "1 stroke" else "${part.strokesCount} strokes",
+                                text = if (part.strokes == 1) "1 stroke" else "${part.strokes} strokes",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

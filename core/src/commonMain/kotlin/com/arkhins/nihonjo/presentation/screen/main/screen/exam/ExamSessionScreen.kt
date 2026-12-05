@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.exam
 
+import androidx.compose.foundation.layout.wrapContentHeight
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -52,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.exam.ExamConfig
+import com.arkhins.nihonjo.core.exam.ExamDayShape
 import com.arkhins.nihonjo.core.exam.ExamQuestion
 import com.arkhins.nihonjo.core.exam.ExamSection
 import com.arkhins.nihonjo.core.exam.PassMark
@@ -166,6 +169,7 @@ private fun TakingUI(
 
     var confirmLeave by remember { mutableStateOf(false) }
     var confirmFinish by remember { mutableStateOf(false) }
+    var confirmEndPart by remember { mutableStateOf(false) }
     var showNavigator by remember { mutableStateOf(false) }
     var showFurigana by remember { mutableStateOf(false) }
 
@@ -236,6 +240,30 @@ private fun TakingUI(
         )
     }
 
+    if (confirmEndPart) {
+        val unanswered = state.reachable.count { state.answers[questions[it].id].isNullOrEmpty() }
+        PullUpAlert(
+            title = "End part ${state.period + 1}?",
+            message = buildString {
+                append(
+                    if (unanswered == 0) "Every question in this part is answered. "
+                    else "$unanswered in this part not answered; they count as wrong. "
+                )
+                append("You can't come back to it, as on the day. A ${ExamDayShape.BreakMinutes}-minute break comes next.")
+            },
+            confirmLabel = "End the part",
+            onConfirm = { confirmEndPart = false; viewModel.endPart() },
+            dismissLabel = "Go back",
+            onDismiss = { confirmEndPart = false }
+        )
+    }
+
+    // Exam day: between two parts, a break instead of the questions.
+    if (state.breakUntil != null) {
+        BreakUI(state = state, onStart = viewModel::endPart, onLeave = askToLeave)
+        return
+    }
+
     Column(
         modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
             .statusBarsPadding().navigationBarsPadding()
@@ -254,7 +282,8 @@ private fun TakingUI(
                 answered = state.answeredCount,
                 unanswered = questions.size - state.answeredCount,
                 flagged = state.flagged.size,
-                onClick = { showNavigator = true }
+                // Listening on exam day goes one way, so its questions can't be picked from a list.
+                onClick = { if (!state.oneWay) showNavigator = true }
             )
         }
 
@@ -264,14 +293,19 @@ private fun TakingUI(
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SectionChip(question.section)
                 Text(
-                    text = question.section.label.uppercase(),
+                    text = buildString {
+                        if (state.examDay) append("Part ${state.period + 1} of ${state.exam.periods.size} · ")
+                        append(question.section.label)
+                    }.uppercase(),
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
                     color = sectionTint,
                     modifier = Modifier.weight(1f)
                 )
+                // On exam day the count is within the part, as on the paper.
+                val partRange = if (state.examDay) state.exam.periodRange(state.period) else questions.indices
                 Text(
-                    text = "Question ${state.current + 1} of ${questions.size}",
+                    text = "Question ${state.current - partRange.first + 1} of ${partRange.count()}",
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -313,7 +347,7 @@ private fun TakingUI(
         ) {
             OutlinedButton(
                 onClick = { viewModel.goTo(state.current - 1) },
-                enabled = state.current > 0,
+                enabled = state.current > state.reachable.first && !state.oneWay,
                 shape = CircleShape,
                 modifier = Modifier.heightIn(min = 52.dp)
             ) { Text("Back", fontWeight = FontWeight.Bold) }
@@ -327,11 +361,165 @@ private fun TakingUI(
                 )
             }
 
+            val endOfPart = state.examDay && !state.isLastPart && state.current == state.reachable.last
             InvertedButton(
-                onClick = { if (isLast) confirmFinish = true else viewModel.goTo(state.current + 1) },
+                onClick = {
+                    when {
+                        endOfPart -> confirmEndPart = true
+                        isLast -> confirmFinish = true
+                        else -> viewModel.goTo(state.current + 1)
+                    }
+                },
                 modifier = Modifier.weight(1f)
-            ) { Text(if (isLast) "Finish" else "Next") }
+            ) { Text(if (endOfPart) "End this part" else if (isLast) "Finish" else "Next") }
         }
+    }
+}
+
+/**
+ * Exam day's mark sheet: the part's questions in rows of numbered bubbles, the picked one filled,
+ * as on the answer sheet of the real test. A row opens its question.
+ */
+@Composable
+private fun MarkSheet(state: ScreenState.Taking, onPick: (Int) -> Unit, onDismiss: () -> Unit) {
+    val range = state.reachable
+    val questions = state.exam.questions
+    PullUpSheet(onDismiss = onDismiss, title = "Mark sheet") {
+        val answered = range.count { state.answers[questions[it].id]?.isNotEmpty() == true }
+        Text(
+            "Part ${state.period + 1}: $answered of ${range.count()} answered" +
+                    if (state.flagged.isNotEmpty()) " · ${state.flagged.size} flagged" else "",
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            range.forEach { index ->
+                val q = questions[index]
+                val response = state.answers[q.id].orEmpty()
+                val current = index == state.current
+                Row(
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                        .background(if (current) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent)
+                        .clickable { onPick(index) }
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        "${index + 1}",
+                        modifier = Modifier.widthIn(min = 32.dp),
+                        fontWeight = if (current) FontWeight.ExtraBold else FontWeight.SemiBold
+                    )
+                    // Ordering and typed answers have no bubbles: they only show as answered.
+                    if (q.isOrdering || q.choices.isEmpty()) {
+                        Text(
+                            if (response.isNotEmpty()) "Answered" else "—",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    val marked = response.singleOrNull()
+                    if (!q.isOrdering) repeat(q.choices.size) { choice ->
+                        val filled = marked == choice
+                        Box(
+                            modifier = Modifier.size(28.dp).clip(CircleShape)
+                                .background(if (filled) MaterialTheme.colorScheme.onSurface else Color.Transparent)
+                                .border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                "${choice + 1}",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (filled) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    Spacer(Modifier.weight(1f))
+                    if (q.id in state.flagged) {
+                        Icon(
+                            Icons.Rounded.Flag,
+                            contentDescription = "Flagged",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** A meaning with its first letter a capital, even after a bracket: "(My) father". */
+private fun capitalised(text: String): String {
+    val first = text.indexOfFirst { it.isLetter() }
+    return if (first < 0) text else text.substring(0, first) + text[first].uppercaseChar() + text.substring(first + 1)
+}
+
+/** Exam day's break between two parts: what is done, what comes next, and the time left. */
+@Composable
+private fun BreakUI(state: ScreenState.Taking, onStart: () -> Unit, onLeave: () -> Unit) {
+    val periods = state.exam.periods
+    val next = periods.getOrNull(state.period + 1)
+    val done = state.exam.periodRange(state.period)
+    val answered = done.count { state.answers[state.exam.questions[it].id]?.isNotEmpty() == true }
+    val tint = next?.sections?.firstOrNull()?.tint ?: StudyTint.Grammar
+    Column(
+        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)
+            .statusBarsPadding().navigationBarsPadding()
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            IconButton(onClick = onLeave) { Icon(Icons.Rounded.Close, "Leave the test") }
+            Spacer(Modifier.weight(1f))
+            TimerPill(state.secondsLeft ?: 0)
+        }
+        Column(
+            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp)
+                .wrapContentHeight()
+                .clip(RoundedCornerShape(28.dp))
+                .background(tint.soft)
+                .border(1.dp, tint.color.copy(alpha = 0.22f), RoundedCornerShape(28.dp))
+                .padding(horizontal = 20.dp, vertical = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                "休憩",
+                style = MaterialTheme.typography.displaySmall,
+                fontFamily = MaterialTheme.japaneseFontFamily,
+                fontWeight = FontWeight.Bold,
+                color = tint.color
+            )
+            Text("Break", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            Text(
+                "Part ${state.period + 1} is done: $answered of ${done.count()} answered. It's closed now, as on the day.",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            if (next != null) {
+                Text(
+                    "Next: part ${state.period + 2} of ${periods.size}, ${next.label}" +
+                            (next.minutes?.let { ", $it minutes." } ?: "."),
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    textAlign = TextAlign.Center
+                )
+            }
+            Text(
+                "The next part starts by itself when the break ends.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+        }
+        InvertedButton(
+            onClick = onStart,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 12.dp)
+        ) { Text("Start the next part now") }
     }
 }
 
@@ -433,6 +621,7 @@ private fun CountText(count: Int) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun NavigatorSheet(state: ScreenState.Taking, onPick: (Int) -> Unit, onDismiss: () -> Unit) {
+    if (state.examDay) return MarkSheet(state, onPick, onDismiss)
     PullUpSheet(onDismiss = onDismiss, title = "Questions") {
         Text(
             "${state.answeredCount} of ${state.exam.questions.size} answered" +
@@ -519,7 +708,7 @@ private fun QuestionBody(
 
         stripFuriganaMarkup(prompt).length <= 8 && question.passage == null && question.audio == null -> Box(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .background(question.section.tint.soft)
                 .padding(vertical = 28.dp),
             contentAlignment = Alignment.Center
         ) {
@@ -549,7 +738,9 @@ private fun QuestionBody(
                 val picked = response == listOf(index)
                 CourseChoice(
                     state = if (picked) ChoiceState.Selected else ChoiceState.Idle,
-                    onClick = { onRespond(if (picked) null else listOf(index)) }
+                    onClick = { onRespond(if (picked) null else listOf(index)) },
+                    tint = question.section.tint,
+                    colourful = true
                 ) {
                     if (question.choicesSpoken) {
                         // Heard, not read: only its number is shown, as on the real answer sheet.
@@ -569,7 +760,8 @@ private fun QuestionBody(
                         )
                     } else {
                         Text(
-                            text = choice,
+                            // Meanings start with a capital, whatever the dictionary gave.
+                            text = capitalised(choice),
                             style = MaterialTheme.typography.titleMedium,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Medium,
@@ -751,7 +943,7 @@ private fun ResultsUI(
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 8.dp)
                 .clip(RoundedCornerShape(24.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .background(if (state.passed) StudyTint.Sentences.soft else StudyTint.Kanji.soft)
                 .padding(24.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -1021,7 +1213,8 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
                 ) {
                     Column(Modifier.weight(1f)) {
                         Text(
-                            text = (if (question.choicesSpoken) "${choiceIndex + 1}  " else "") + stripFuriganaMarkup(choice),
+                            text = (if (question.choicesSpoken) "${choiceIndex + 1}  " else "") +
+                                    stripFuriganaMarkup(choice).let { if (question.choicesAreJapanese) it else capitalised(it) },
                             style = MaterialTheme.typography.titleMedium,
                             fontSize = if (question.choicesAreJapanese) 18.sp else 16.sp,
                             fontWeight = FontWeight.Medium,

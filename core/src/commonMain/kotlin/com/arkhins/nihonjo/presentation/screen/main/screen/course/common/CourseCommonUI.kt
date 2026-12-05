@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.common
 
+import androidx.compose.foundation.BorderStroke
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.runtime.LaunchedEffect
@@ -61,6 +62,7 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.datetime.LocalDate
@@ -189,12 +191,15 @@ fun CourseMessage(title: String, body: String, action: String, onAction: () -> U
 fun CourseCard(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(16.dp),
+    /** A soft background and edge in this colour; plain when null. */
+    tint: StudyTint? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainer
+        color = tint?.soft ?: MaterialTheme.colorScheme.surfaceContainer,
+        border = tint?.let { BorderStroke(1.dp, it.color.copy(alpha = 0.22f)) }
     ) {
         Column(Modifier.padding(contentPadding), content = content)
     }
@@ -221,13 +226,16 @@ fun CourseGlyphTile(glyph: String, tint: StudyTint? = null) {
             .background(tint?.soft ?: MaterialTheme.colorScheme.primary.copy(alpha = 0.14f), RoundedCornerShape(12.dp)),
         contentAlignment = Alignment.Center
     ) {
+        // Two kana (じゃ, どれ) at the single-glyph size overflow the tile and get cut, so they shrink.
         Text(
             text = glyph,
-            fontSize = 20.sp,
+            fontSize = if (glyph.length > 1) 15.sp else 20.sp,
             fontFamily = MaterialTheme.japaneseFontFamily,
             fontWeight = FontWeight.Bold,
             color = tint?.color ?: MaterialTheme.colorScheme.primary,
-            maxLines = 1
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            softWrap = false
         )
     }
 }
@@ -244,16 +252,39 @@ fun CourseRow(
     tint: StudyTint? = null,
     trailing: @Composable (() -> Unit)? = null
 ) {
+    val shape = RoundedCornerShape(20.dp)
     Row(
         modifier = modifier.fillMaxWidth()
+            .then(
+                if (tint != null) Modifier.padding(vertical = 4.dp).clip(shape).background(tint.soft)
+                    .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
+                else Modifier
+            )
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = if (tint != null) 12.dp else 16.dp, vertical = if (tint != null) 10.dp else 12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        if (glyph != null) CourseGlyphTile(glyph, tint)
+        if (glyph != null) {
+            if (tint != null) {
+                Box(
+                    modifier = Modifier.size(44.dp).background(tint.color, RoundedCornerShape(13.dp)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = glyph,
+                        fontSize = if (glyph.length > 1) 15.sp else 20.sp,
+                        fontFamily = MaterialTheme.japaneseFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                }
+            } else CourseGlyphTile(glyph, tint)
+        }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = if (tint != null) FontWeight.Bold else null)
             if (description != null) {
                 Text(
                     text = description,
@@ -360,9 +391,16 @@ fun CourseTonalButton(text: String, onClick: () -> Unit, modifier: Modifier = Mo
 
 /** Chips pick up the accent when selected. */
 @Composable
-fun courseChipColors(): SelectableChipColors = FilterChipDefaults.filterChipColors(
-    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+fun courseChipColors(tint: StudyTint? = null): SelectableChipColors = FilterChipDefaults.filterChipColors(
+    selectedContainerColor = tint?.soft ?: MaterialTheme.colorScheme.primaryContainer,
+    selectedLabelColor = tint?.color ?: MaterialTheme.colorScheme.onPrimaryContainer
+)
+
+/** A level's chip: picked, it is filled in the level's own colour. */
+@Composable
+fun levelChipColors(level: JlptLevel): SelectableChipColors = FilterChipDefaults.filterChipColors(
+    selectedContainerColor = levelTint(level.label).color,
+    selectedLabelColor = Color.White
 )
 
 /** The furigana switch; with a [tint] it is on in the page's colour. */
@@ -389,13 +427,17 @@ data class CourseChoiceColors(val container: Color, val content: Color, val bord
  * sentences green, wrong in the "Again" red, the rest faded.
  */
 @Composable
-fun courseChoiceColors(state: ChoiceState, tint: StudyTint? = null): CourseChoiceColors {
+fun courseChoiceColors(state: ChoiceState, tint: StudyTint? = null, colourful: Boolean = false): CourseChoiceColors {
     val scheme = MaterialTheme.colorScheme
     val right = StudyTint.Sentences
     return when (state) {
-        ChoiceState.Idle -> CourseChoiceColors(scheme.surfaceContainer, scheme.onSurface, Color.Transparent)
+        ChoiceState.Idle -> if (colourful && tint != null) {
+            CourseChoiceColors(tint.soft, scheme.onSurface, tint.color.copy(alpha = 0.3f))
+        } else CourseChoiceColors(scheme.surfaceContainer, scheme.onSurface, Color.Transparent)
 
-        ChoiceState.Selected -> if (tint != null) CourseChoiceColors(tint.soft, tint.color, tint.color)
+        ChoiceState.Selected -> if (tint != null && colourful) {
+            CourseChoiceColors(tint.color.copy(alpha = 0.3f).compositeOver(scheme.surface), scheme.onSurface, tint.color)
+        } else if (tint != null) CourseChoiceColors(tint.soft, tint.color, tint.color)
         else CourseChoiceColors(scheme.primaryContainer, scheme.onPrimaryContainer, scheme.primary)
 
         ChoiceState.Right -> CourseChoiceColors(right.soft, scheme.onSurface, right.color)
@@ -419,12 +461,14 @@ fun CourseChoice(
     modifier: Modifier = Modifier,
     /** The page's colour for a picked answer. */
     tint: StudyTint? = null,
+    /** Each answer in its [tint] before picking too, not only once picked. */
+    colourful: Boolean = false,
     content: @Composable RowScope.() -> Unit
 ) {
     val haptic = rememberHaptic()
     // A wrong pick is felt as well as seen.
     LaunchedEffect(state) { if (state == ChoiceState.Wrong) haptic(Haptic.Reject) }
-    val colors = courseChoiceColors(state, tint)
+    val colors = courseChoiceColors(state, tint, colourful)
     Surface(
         modifier = modifier.fillMaxWidth()
             .clip(MaterialTheme.shapes.small)

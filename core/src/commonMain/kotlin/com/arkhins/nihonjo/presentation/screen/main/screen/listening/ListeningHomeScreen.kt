@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.listening
 
+import com.arkhins.nihonjo.presentation.common.editorial.PartRow
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.levelChipColors
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -55,7 +58,6 @@ import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.TileState
@@ -189,8 +191,10 @@ fun ListeningHomeScreen(
                     "The drills are spoken by your device's Japanese voice, and it isn't installed yet. " +
                             "It's a free download from your device's text-to-speech settings."
                 )
-                EditorialRow(
+                PartRow(
                     glyph = "声",
+                    tint = StudyTint.Dialogue,
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
                     title = "Install the Japanese voice",
                     detail = "Opens your device's voice settings. Come back here when it's done.",
                     onClick = viewModel::installVoice
@@ -213,7 +217,7 @@ fun ListeningHomeScreen(
                     FilterChip(
                         selected = level == option,
                         onClick = { viewModel.change(current.copy(levelNumber = option.number)) },
-                        label = { Text(option.label) }, colors = courseChipColors()
+                        label = { Text(option.label) }, colors = levelChipColors(option)
                     )
                 }
             }
@@ -224,7 +228,7 @@ fun ListeningHomeScreen(
                     FilterChip(
                         selected = current.questionCount == option,
                         onClick = { viewModel.change(current.copy(questionCount = option)) },
-                        label = { Text("$option") }, colors = courseChipColors()
+                        label = { Text("$option") }, colors = courseChipColors(StudyTint.Dialogue)
                     )
                 }
             }
@@ -235,7 +239,7 @@ fun ListeningHomeScreen(
                     FilterChip(
                         selected = current.pool == option,
                         onClick = { viewModel.change(current.copy(pool = option)) },
-                        label = { Text(option.label) }, colors = courseChipColors()
+                        label = { Text(option.label) }, colors = courseChipColors(StudyTint.Dialogue)
                     )
                 }
             }
@@ -280,24 +284,26 @@ fun ListeningHomeScreen(
                 }
             }
             if (skills.isNotEmpty()) {
-                EditorialRow(
+                PartRow(
                     glyph = "技",
                     title = "Train a skill",
-                    detail = "One thing the paper tests at a time: ${skills.size} skills at ${level.label}",
+                    detail = "One thing the paper tests at a time: ${skills.size} skills at ${level.label} · " +
+                            if (showSkills) "tap to hide" else "tap to show",
+                    tint = StudyTint.Dialogue,
                     state = if (ready) TileState.Open else TileState.Locked,
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp),
                     onClick = if (ready) {
                         { showSkills = !showSkills }
-                    } else null,
-                    trailing = { EditorialChip(if (showSkills) "Hide" else "Show") }
+                    } else null
                 )
                 if (showSkills && ready) skills.forEach { (skill, count) ->
-                    EditorialRow(
+                    PartRow(
                         glyph = skill.glyph,
                         title = skill.title,
-                        detail = skill.detail,
-                        onClick = { start(ListeningDrill.JlptMix, skill) },
-                        tileSize = 44,
-                        trailing = { EditorialChip("$count") }
+                        detail = "${skill.detail} · $count",
+                        tint = StudyTint.Dialogue,
+                        modifier = Modifier.padding(start = EditorialMargin + 8.dp, end = EditorialMargin - 8.dp, top = 4.dp, bottom = 4.dp),
+                        onClick = { start(ListeningDrill.JlptMix, skill) }
                     )
                 }
             }
@@ -331,16 +337,20 @@ private fun DrillRow(drill: ListeningDrill, level: JlptLevel, ready: Boolean, co
         modifier = Modifier.fillMaxWidth()
             .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
+            .background(if (open) violet.soft else MaterialTheme.colorScheme.surfaceContainerLow)
+            .border(
+                1.dp,
+                if (open) violet.color.copy(alpha = 0.22f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
+                shape
+            )
             .then(if (open) Modifier.clickable { haptic(Haptic.Tick); onOpen() } else Modifier)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Box(
-            modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp))
-                .background(if (open) violet.soft else MaterialTheme.colorScheme.surfaceContainer),
+            modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp))
+                .background(if (open) violet.color else MaterialTheme.colorScheme.surfaceContainer),
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -348,13 +358,14 @@ private fun DrillRow(drill: ListeningDrill, level: JlptLevel, ready: Boolean, co
                 fontFamily = MaterialTheme.japaneseFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 20.sp,
-                color = if (open) violet.color else MaterialTheme.colorScheme.outline
+                color = if (open) Color.White else MaterialTheme.colorScheme.outline
             )
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = drill.title,
                 style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
                 color = if (open) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -376,9 +387,9 @@ private fun DrillRow(drill: ListeningDrill, level: JlptLevel, ready: Boolean, co
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 color = violet.color,
-                modifier = Modifier.clip(CircleShape).background(violet.soft).padding(horizontal = 9.dp, vertical = 4.dp)
+                modifier = Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.surface).padding(horizontal = 9.dp, vertical = 4.dp)
             )
-            else -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), MaterialTheme.colorScheme.outline)
+            else -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), violet.color)
         }
     }
 }

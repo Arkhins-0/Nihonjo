@@ -1,6 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.common
 
 import com.arkhins.nihonjo.presentation.common.ui.hangingAnnotation
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.scenes.GrammarScenePlayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -101,6 +102,9 @@ fun GrammarLessonContent(
             }
         }
 
+        // The point acted out, with one of its examples building underneath.
+        GrammarScenePlayer(point, showFurigana, Modifier.padding(horizontal = 16.dp))
+
         point.usage?.let { UsageRow(it) }
 
         Column(Modifier.padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -153,6 +157,7 @@ fun GrammarLessonContent(
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
+                            NewWordsRow(example.words, Modifier.padding(top = 4.dp))
                         }
                         PlayButton(remember(example) { speakTextOfMarkup(example.ja) }, tint = amber.color)
                     }
@@ -249,13 +254,13 @@ private fun FormationLine(line: String, showFurigana: Boolean, tint: StudyTint) 
     }
 }
 
-private class Formation(val blocks: List<String>, val note: String?)
+internal class Formation(val blocks: List<String>, val note: String?)
 
 /**
  * "Noun + じゃありません (more conversational)" as blocks [Noun, じゃありません] and the note.
  * Null when the line has no "+" to split on.
  */
-private fun formationBlocks(line: String): Formation? {
+internal fun formationBlocks(line: String): Formation? {
     if (!line.contains('+')) return null
     val parts = line.split('+').map { stripFuriganaMarkup(it.trim()) }.filter { it.isNotEmpty() }
     if (parts.size < 2) return null
@@ -327,8 +332,13 @@ fun GrammarSentence(
     val accent = tint.color
     val soft = tint.soft
 
+    // Plain text is cut into letters so a line can break between any two, as Japanese does;
+    // a letter that may not start a line (、。」 small kana, ー) stays with the one before it.
+    val units = remember(pieces) { sentenceUnits(pieces) }
     FlowRow(modifier = modifier) {
-        pieces.forEach { piece ->
+      units.forEach { unit ->
+       Row(verticalAlignment = Alignment.Bottom) {
+        unit.forEach { (piece, crowded) ->
             // The mark sits behind the letters only: a reading may hang over its neighbours.
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 if (showFurigana) {
@@ -338,7 +348,7 @@ fun GrammarSentence(
                         color = if (piece.showAnnotation) color else Color.Transparent,
                         maxLines = 1,
                         softWrap = false,
-                        modifier = Modifier.hangingAnnotation()
+                        modifier = Modifier.hangingAnnotation(share = if (crowded) 1f else 0.6f)
                     )
                 }
                 if (piece.isBlank) {
@@ -368,7 +378,44 @@ fun GrammarSentence(
                 }
             }
         }
+       }
+      }
     }
+}
+
+/** Letters that may not start a line. */
+private const val NoLineStart = "、。，．・！？!?」』）)〕】〉》ー…ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ々"
+
+/**
+ * The [pieces] in the groups a line may not break inside: one reading or blank, or one letter of
+ * plain text with any letters after it that may not start a line. Each piece carries whether a
+ * reading sits beside it (its reading may hang less far).
+ */
+private fun sentenceUnits(pieces: List<SentencePiece>): List<List<Pair<SentencePiece, Boolean>>> {
+    val units = mutableListOf<MutableList<Pair<SentencePiece, Boolean>>>()
+    pieces.forEachIndexed { index, piece ->
+        // A reading may hang over plain kana beside it, but not over another reading.
+        val crowded = pieces.getOrNull(index - 1)?.annotation != null ||
+                pieces.getOrNull(index + 1)?.annotation != null
+        if (piece.annotation != null || piece.isBlank) {
+            units += mutableListOf(piece to crowded)
+            return@forEachIndexed
+        }
+        var chunk = StringBuilder()
+        fun flush() {
+            if (chunk.isEmpty()) return
+            val part = SentencePiece(chunk.toString(), marked = piece.marked)
+            if (part.text.first() in NoLineStart && units.isNotEmpty()) units.last() += part to false
+            else units += mutableListOf(part to false)
+            chunk = StringBuilder()
+        }
+        piece.text.forEach { c ->
+            if (chunk.isNotEmpty() && c !in NoLineStart) flush()
+            chunk.append(c)
+        }
+        flush()
+    }
+    return units
 }
 
 /** Splits course text into pieces to draw, marking the first place of each highlight. */

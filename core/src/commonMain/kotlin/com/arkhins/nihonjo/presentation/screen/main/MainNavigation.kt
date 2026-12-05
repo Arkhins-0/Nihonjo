@@ -21,6 +21,9 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_list.G
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs.ManageDecksScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_point.GrammarPointScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_study.GrammarStudyScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.confusion.ConfusionNotebookScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.lookalikes.LookalikeGroupScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.lookalikes.LookalikesScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_list.ReadingListScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_passage.ReadingPassageScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.daily_limit.DailyLimitScreen
@@ -362,6 +365,44 @@ interface MainDestination {
     }
 
     @Serializable
+    data object Lookalikes : MainDestination {
+
+        override val analyticsName: String = "lookalikes"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            LookalikesScreen(mainNavigationState = state)
+        }
+
+    }
+
+    @Serializable
+    data class LookalikeGroup(
+        val groupId: String
+    ) : MainDestination {
+
+        override val analyticsName: String = "lookalike_group"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            LookalikeGroupScreen(groupId = groupId, mainNavigationState = state)
+        }
+
+    }
+
+    @Serializable
+    data object ConfusionNotebook : MainDestination {
+
+        override val analyticsName: String = "confusion_notebook"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            ConfusionNotebookScreen(mainNavigationState = state)
+        }
+
+    }
+
+    @Serializable
     data object Exam : MainDestination {
 
         override val analyticsName: String = "exam"
@@ -507,6 +548,9 @@ val defaultMainDestinations: List<MainDestinationConfiguration<*>> = listOf(
     MainDestination.ReadingList::class.configuration(),
     MainDestination.ReadingPassage::class.configuration(),
     MainDestination.Exam.configuration(),
+    MainDestination.ConfusionNotebook.configuration(),
+    MainDestination.Lookalikes.configuration(),
+    MainDestination.LookalikeGroup::class.configuration(),
     MainDestination.ExamSession::class.configuration(),
     MainDestination.Listening.configuration(),
     MainDestination.ListeningSession::class.configuration(),

@@ -54,7 +54,13 @@
             "注文[ちゅうもん]を500部[ごひゃくぶ]から100部[ひゃくぶ]に変[か]える"
           ],
           "answer": 1,
-          "explanation": "その場合[ばあい]は、18日[じゅうはちにち]までにご連絡[れんらく]ください. The 20th is the day the brochures are needed, not the deadline for contacting. Sending 100 copies early is in addition to the rest, not a change of the order."
+          "explanation": "その場合[ばあい]は、18日[じゅうはちにち]までにご連絡[れんらく]ください. The 20th is the day the brochures are needed, not the deadline for contacting. Sending 100 copies early is in addition to the rest, not a change of the order.",
+          "reasons": [
+            "The 20th is when the brochures are needed. Kimura asks to be contacted by the 18th, two days earlier.",
+            "その場合[ばあい]は、18日[じゅうはちにち]までにご連絡[れんらく]ください. The 20th is the day the brochures are needed, not the deadline for contacting. Sending 100 copies early is in addition to the rest, not a change of the order.",
+            "The morning of the 23rd is when the full order will be delivered; Suzuki doesn't need to collect anything.",
+            "The 100 copies would come early, ahead of the rest; the 500-copy order itself stays the same."
+          ]
         }
       ]
     },
@@ -106,7 +112,13 @@
             "手紙[てがみ]のほうがメールより気持[きも]ちが伝[つた]わる"
           ],
           "answer": 2,
-          "explanation": "The essay ends with 待[ま]っている間[あいだ]の気持[きも]ちも、大切[たいせつ]な時間[じかん]の一部[いちぶ]だった. The writer says convenience is good, so returning to the old life is too strong; letters vs. e-mail is never compared."
+          "explanation": "The essay ends with 待[ま]っている間[あいだ]の気持[きも]ちも、大切[たいせつ]な時間[じかん]の一部[いちぶ]だった. The writer says convenience is good, so returning to the old life is too strong; letters vs. e-mail is never compared.",
+          "reasons": [
+            "The writer says shorter waits have made us impatient and that waiting has value, so they don't want waits cut further.",
+            "The writer calls convenience a good thing and never says we should give it up and return to the old way of life.",
+            "The essay ends with 待[ま]っている間[あいだ]の気持[きも]ちも、大切[たいせつ]な時間[じかん]の一部[いちぶ]だった. The writer says convenience is good, so returning to the old life is too strong; letters vs. e-mail is never compared.",
+            "Grandmother's letters are a memory about waiting. The essay never compares letters with e-mail."
+          ]
         }
       ]
     },
@@ -158,7 +170,13 @@
             "当日[とうじつ]、5階[ごかい]の会議[かいぎ]室[しつ]に直接[ちょくせつ]行[い]って使[つか]う"
           ],
           "answer": 0,
-          "explanation": "The 3rd-floor room is closed for the work, so the 5th-floor room must be used, and it must be booked with Yamada by the day before (前[まえ]の日[ひ]までに…予約[よやく]をお願[ねが]いします). Just going there on the day is not allowed."
+          "explanation": "The 3rd-floor room is closed for the work, so the 5th-floor room must be used, and it must be booked with Yamada by the day before (前[まえ]の日[ひ]までに…予約[よやく]をお願[ねが]いします). Just going there on the day is not allowed.",
+          "reasons": [
+            "The 3rd-floor room is closed for the work, so the 5th-floor room must be used, and it must be booked with Yamada by the day before (前[まえ]の日[ひ]までに…予約[よやく]をお願[ねが]いします). Just going there on the day is not allowed.",
+            "The 3rd-floor room is closed for the air-conditioning work, so it can't be booked. Meetings move to the 5th floor.",
+            "The notice doesn't stop meetings; it tells staff to hold them in the 5th-floor room instead.",
+            "The 5th-floor room must be booked with Yamada by the day before, so just turning up on the day isn't allowed."
+          ]
         }
       ]
     },
@@ -215,7 +233,13 @@
             "バーベキューについて、みんなの都合[つごう]を聞[き]くこと"
           ],
           "answer": 3,
-          "explanation": "The request is みんなの都合[つごう]を聞[き]いてみてくれる？ Mayumi proposes a separate barbecue rather than moving the camping trip, and the equipment can be rented at the site; she does not ask Yuka to get it."
+          "explanation": "The request is みんなの都合[つごう]を聞[き]いてみてくれる？ Mayumi proposes a separate barbecue rather than moving the camping trip, and the equipment can be rented at the site; she does not ask Yuka to get it.",
+          "reasons": [
+            "Mayumi can't go camping because of the wedding. She suggests a separate barbecue next month; she doesn't ask to move the camping trip.",
+            "The wedding is only her reason for not going camping. She never invites Yuka to it.",
+            "Mayumi says equipment can be rented at the riverbank, so nobody needs to bring it. She asks Yuka to check everyone's plans.",
+            "The request is みんなの都合[つごう]を聞[き]いてみてくれる？ Mayumi proposes a separate barbecue rather than moving the camping trip, and the equipment can be rented at the site; she does not ask Yuka to get it."
+          ]
         }
       ]
     },
@@ -267,7 +291,13 @@
             "傘[かさ]を買[か]う人[ひと]がいなくなるだろう"
           ],
           "answer": 0,
-          "explanation": "The last sentence says borrowing only when needed ごみを減[へ]らすことにもつながるだろう. Price, the number of people handing in lost items, and people no longer buying umbrellas are not discussed."
+          "explanation": "The last sentence says borrowing only when needed ごみを減[へ]らすことにもつながるだろう. Price, the number of people handing in lost items, and people no longer buying umbrellas are not discussed.",
+          "reasons": [
+            "The last sentence says borrowing only when needed ごみを減[へ]らすことにもつながるだろう. Price, the number of people handing in lost items, and people no longer buying umbrellas are not discussed.",
+            "The text never compares the service's price with plastic umbrellas or predicts few users; it says such services are increasing.",
+            "Lost umbrellas handed in at stations are mentioned as a problem, but the writer doesn't link the service to more people handing them in.",
+            "The writer only says borrowing when needed cuts waste; nothing suggests people will stop buying umbrellas altogether."
+          ]
         }
       ]
     },
@@ -329,7 +359,13 @@
             "5,500円[ごせんごひゃくえん]"
           ],
           "answer": 2,
-          "explanation": "The only course on a weekday morning is calligraphy (Tuesdays, 10:00-11:30). At 68, Mori pays half the 4,000-yen fee, 2,000 yen, but the 1,500-yen tool fee is not halved: 2,000 + 1,500 = 3,500 yen. 2,000 yen forgets the tools, 2,750 yen halves the tools too, and 5,500 yen has no discount."
+          "explanation": "The only course on a weekday morning is calligraphy (Tuesdays, 10:00-11:30). At 68, Mori pays half the 4,000-yen fee, 2,000 yen, but the 1,500-yen tool fee is not halved: 2,000 + 1,500 = 3,500 yen. 2,000 yen forgets the tools, 2,750 yen halves the tools too, and 5,500 yen has no discount.",
+          "reasons": [
+            "2,000 yen is only the half-price course fee. The 1,500-yen tool fee for calligraphy is not discounted, so it must be added.",
+            "2,750 yen halves the tool fee too, but the 65-and-over discount covers the course fee only (道具代はのぞく).",
+            "The only course on a weekday morning is calligraphy (Tuesdays, 10:00-11:30). At 68, Mori pays half the 4,000-yen fee, 2,000 yen, but the 1,500-yen tool fee is not halved: 2,000 + 1,500 = 3,500 yen. 2,000 yen forgets the tools, 2,750 yen halves the tools too, and 5,500 yen has no discount.",
+            "5,500 yen is the full 4,000-yen fee plus tools. At 68, Mori pays half the course fee."
+          ]
         },
         {
           "question": "市内[しない]に住[す]んでいる会社員[かいしゃいん]の石田[いしだ]さんは、平日[へいじつ]は18時[じゅうはちじ]まで仕事[しごと]がある。土曜日[どようび]は、小学[しょうがく]4年生[よねんせい]の子[こ]どものサッカーの練習[れんしゅう]についていくので、一日中[いちにちじゅう]時間[じかん]がない。石田[いしだ]さんが受[う]けられる講座[こうざ]はどれか。",
@@ -340,7 +376,13 @@
             "「やさしいヨガ」と「写真[しゃしん]の撮[と]り方[かた]」"
           ],
           "answer": 3,
-          "explanation": "Yoga starts at 19:00 on Wednesdays, after work ends at 18:00, and photography is on Sundays, so Ishida can take both. Calligraphy and computers are during working hours. \"English for Parent and Child\" is on Saturday, and the child, in the fourth year, is too old for it anyway."
+          "explanation": "Yoga starts at 19:00 on Wednesdays, after work ends at 18:00, and photography is on Sundays, so Ishida can take both. Calligraphy and computers are during working hours. \"English for Parent and Child\" is on Saturday, and the child, in the fourth year, is too old for it anyway.",
+          "reasons": [
+            "Wednesday yoga at 19:00 works, but Sunday photography also fits Ishida's schedule, so yoga isn't the only one.",
+            "Sunday photography works, but Wednesday yoga at 19:00 also starts after work ends at 18:00.",
+            "English for Parent and Child is on Saturday, when Ishida is busy, and it's only for children up to second grade; his child is in fourth.",
+            "Yoga starts at 19:00 on Wednesdays, after work ends at 18:00, and photography is on Sundays, so Ishida can take both. Calligraphy and computers are during working hours. \"English for Parent and Child\" is on Saturday, and the child, in the fourth year, is too old for it anyway."
+          ]
         }
       ]
     },
@@ -402,7 +444,13 @@
             "勉強[べんきょう]が忙[いそが]しかったから"
           ],
           "answer": 2,
-          "explanation": "家[いえ]にはピアノを買[か]う余裕[よゆう]がなかった. The writer envied friends who took lessons, so lack of interest is the opposite, and there was a piano school that the friends attended."
+          "explanation": "家[いえ]にはピアノを買[か]う余裕[よゆう]がなかった. The writer envied friends who took lessons, so lack of interest is the opposite, and there was a piano school that the friends attended.",
+          "reasons": [
+            "The writer envied friends who went to piano lessons, so they were interested. The family simply couldn't afford a piano.",
+            "Neighbourhood friends went to a piano school, so there was one nearby. The problem was money for a piano.",
+            "家[いえ]にはピアノを買[か]う余裕[よゆう]がなかった. The writer envied friends who took lessons, so lack of interest is the opposite, and there was a piano school that the friends attended.",
+            "Study is never mentioned. The text says 家にはピアノを買う余裕がなかった: there was no money for a piano."
+          ]
         },
         {
           "question": "筆者[ひっしゃ]がピアノを習[なら]い始[はじ]めたきっかけは何[なに]か。",
@@ -413,7 +461,13 @@
             "仕事[しごと]でピアノが必要[ひつよう]になったこと"
           ],
           "answer": 1,
-          "explanation": "きっかけは…古[ふる]いキーボードだった, found while tidying. Seeing friends take lessons happened in childhood and explains the old wish, but it was not the trigger for starting now."
+          "explanation": "きっかけは…古[ふる]いキーボードだった, found while tidying. Seeing friends take lessons happened in childhood and explains the old wish, but it was not the trigger for starting now.",
+          "reasons": [
+            "The daughter used the keyboard as a child, but she never asked to be taught. The writer found it while tidying.",
+            "きっかけは…古[ふる]いキーボードだった, found while tidying. Seeing friends take lessons happened in childhood and explains the old wish, but it was not the trigger for starting now.",
+            "Seeing friends at lessons was a childhood memory behind the old wish, not what made the writer start at forty.",
+            "Work is mentioned only as something that kept the writer busy; the piano was never needed for the job."
+          ]
         },
         {
           "question": "練習[れんしゅう]がもっと楽[たの]しくなったのは、筆者[ひっしゃ]がどのように考[かんが]えるようになったからか。",
@@ -424,7 +478,13 @@
             "弾[ひ]ける曲[きょく]の数[かず]をほかの人[ひと]と比[くら]べたほうがいい"
           ],
           "answer": 0,
-          "explanation": "The final sentence: 去年[きょねん]の自分[じぶん]より少[すこ]しうまくなっていればいいのだと考[かんが]えるようになってから、練習[れんしゅう]がもっと楽[たの]しくなった. The writer explicitly rejects comparing with others and says there is no need to hurry."
+          "explanation": "The final sentence: 去年[きょねん]の自分[じぶん]より少[すこ]しうまくなっていればいいのだと考[かんが]えるようになってから、練習[れんしゅう]がもっと楽[たの]しくなった. The writer explicitly rejects comparing with others and says there is no need to hurry.",
+          "reasons": [
+            "The final sentence: 去年[きょねん]の自分[じぶん]より少[すこ]しうまくなっていればいいのだと考[かんが]えるようになってから、練習[れんしゅう]がもっと楽[たの]しくなった. The writer explicitly rejects comparing with others and says there is no need to hurry.",
+            "The writer says they don't improve as fast as when young, but there is no need to hurry.",
+            "Getting nervous in front of the teacher is mentioned as a difficulty, not the thought that made practice more fun.",
+            "The writer says the opposite: rather than comparing with others, it's enough to be better than last year's self."
+          ]
         }
       ]
     },
@@ -486,7 +546,13 @@
             "11,500円[いちまんせんごひゃくえん]"
           ],
           "answer": 1,
-          "explanation": "Job C pays 1,100 yen an hour. On weekends it goes up by 50 yen, and during the first 20 hours (training) it is 100 yen lower: 1,100 + 50 - 100 = 1,050 yen. Ten hours make 10,500 yen. 10,000 yen forgets the weekend rise, 11,000 yen uses the basic pay, and 11,500 yen forgets the training period."
+          "explanation": "Job C pays 1,100 yen an hour. On weekends it goes up by 50 yen, and during the first 20 hours (training) it is 100 yen lower: 1,100 + 50 - 100 = 1,050 yen. Ten hours make 10,500 yen. 10,000 yen forgets the weekend rise, 11,000 yen uses the basic pay, and 11,500 yen forgets the training period.",
+          "reasons": [
+            "10,000 yen uses 1,000 yen an hour, the training cut without the 50-yen weekend rise. Both days were weekend days, so add 50 yen.",
+            "Job C pays 1,100 yen an hour. On weekends it goes up by 50 yen, and during the first 20 hours (training) it is 100 yen lower: 1,100 + 50 - 100 = 1,050 yen. Ten hours make 10,500 yen. 10,000 yen forgets the weekend rise, 11,000 yen uses the basic pay, and 11,500 yen forgets the training period.",
+            "11,000 yen uses the basic 1,100 yen, ignoring both the weekend rise and the 100-yen cut in the first 20 hours.",
+            "11,500 yen adds the weekend 50 yen but forgets that the first 20 hours are training, paid 100 yen less."
+          ]
         },
         {
           "question": "高校生[こうこうせい]の中島[なかじま]さんは、この店[みせ]でアルバイトをしたいと考[かんが]えている。中島[なかじま]さんについて、正[ただ]しいものはどれか。",
@@ -497,7 +563,13 @@
             "平日[へいじつ]だけ働[はたら]きたいという希望[きぼう]では、応募[おうぼ]できない"
           ],
           "answer": 3,
-          "explanation": "A high school student can apply only for C, and C is limited to people who can work on Saturday or Sunday, so wanting weekdays only is not possible. Job A is not open to high school students, a phone call must come before the interview, and during training Saturday pay is 1,050 yen, not 1,150 yen."
+          "explanation": "A high school student can apply only for C, and C is limited to people who can work on Saturday or Sunday, so wanting weekdays only is not possible. Job A is not open to high school students, a phone call must come before the interview, and during training Saturday pay is 1,050 yen, not 1,150 yen.",
+          "reasons": [
+            "High school students can apply only for C, the afternoon sales job, not A, the early-morning bread making.",
+            "The notice says to phone first, then bring the CV to the interview; the call can't be skipped.",
+            "In the first 20 hours pay is 100 yen lower, so Saturday pay starts at 1,050 yen, not 1,150 yen.",
+            "A high school student can apply only for C, and C is limited to people who can work on Saturday or Sunday, so wanting weekdays only is not possible. Job A is not open to high school students, a phone call must come before the interview, and during training Saturday pay is 1,050 yen, not 1,150 yen."
+          ]
         }
       ]
     },
@@ -559,7 +631,13 @@
             "朝[あさ]早[はや]く起[お]きなければならなくなったこと"
           ],
           "answer": 1,
-          "explanation": "The second paragraph lists two problems: 仕事[しごと]と生活[せいかつ]の区別[くべつ]がつきにくいこと and 同僚[どうりょう]と話[はな]す機会[きかい]が減[へ]ったこと. Commuting time disappeared, and mornings became more relaxed, which are the opposite of choices 1 and 4."
+          "explanation": "The second paragraph lists two problems: 仕事[しごと]と生活[せいかつ]の区別[くべつ]がつきにくいこと and 同僚[どうりょう]と話[はな]す機会[きかい]が減[へ]ったこと. Commuting time disappeared, and mornings became more relaxed, which are the opposite of choices 1 and 4.",
+          "reasons": [
+            "Working from home removed the commute entirely; it didn't get longer.",
+            "The second paragraph lists two problems: 仕事[しごと]と生活[せいかつ]の区別[くべつ]がつきにくいこと and 同僚[どうりょう]と話[はな]す機会[きかい]が減[へ]ったこと. Commuting time disappeared, and mornings became more relaxed, which are the opposite of choices 1 and 4.",
+            "Using a company computer at home is never mentioned as a problem; the writer even checks work e-mail at home.",
+            "The writer says mornings became more relaxed (朝ゆっくりできる), the opposite of having to get up early."
+          ]
         },
         {
           "question": "「自分[じぶん]なりのルール」を作[つく]った結果[けっか]、どうなったか。",
@@ -570,7 +648,13 @@
             "同僚[どうりょう]とのやりとりが増[ふ]え、仕事[しごと]が進[すす]むようになった"
           ],
           "answer": 3,
-          "explanation": "After the rules, 同僚[どうりょう]からも気軽[きがる]に質問[しつもん]が来[こ]るようになり、前[まえ]より仕事[しごと]がスムーズに進[すす]むようになった. Struggling alone and checking mail at night were the problems before the rules."
+          "explanation": "After the rules, 同僚[どうりょう]からも気軽[きがる]に質問[しつもん]が来[こ]るようになり、前[まえ]より仕事[しごと]がスムーズに進[すす]むようになった. Struggling alone and checking mail at night were the problems before the rules.",
+          "reasons": [
+            "The rules were about stopping at six and asking by chat; the number of office days isn't said to change.",
+            "Struggling alone was the problem before. After the rules the writer asked colleagues by chat, so it got better.",
+            "Checking mail late at night was the problem; the new rule is to stop at six and not open the computer after.",
+            "After the rules, 同僚[どうりょう]からも気軽[きがる]に質問[しつもん]が来[こ]るようになり、前[まえ]より仕事[しごと]がスムーズに進[すす]むようになった. Struggling alone and checking mail at night were the problems before the rules."
+          ]
         }
       ]
     },
@@ -632,7 +716,13 @@
             "30,000円[さんまんえん]"
           ],
           "answer": 2,
-          "explanation": "Dinner and breakfast without the private bath is plan C, 10,000 yen per adult. Tuesday is a weekday and the room has two adults, so nothing is added: 10,000 x 2 = 20,000 yen, and the primary school child pays half, 5,000 yen. Total 25,000 yen. 20,000 yen forgets the child, and 30,000 yen charges the child the adult price."
+          "explanation": "Dinner and breakfast without the private bath is plan C, 10,000 yen per adult. Tuesday is a weekday and the room has two adults, so nothing is added: 10,000 x 2 = 20,000 yen, and the primary school child pays half, 5,000 yen. Total 25,000 yen. 20,000 yen forgets the child, and 30,000 yen charges the child the adult price.",
+          "reasons": [
+            "20,000 yen covers only the two adults. The primary school child pays half the adult price, another 5,000 yen.",
+            "22,500 yen charges the child only a quarter of the adult price; a primary school child pays half, 5,000 yen.",
+            "Dinner and breakfast without the private bath is plan C, 10,000 yen per adult. Tuesday is a weekday and the room has two adults, so nothing is added: 10,000 x 2 = 20,000 yen, and the primary school child pays half, 5,000 yen. Total 25,000 yen. 20,000 yen forgets the child, and 30,000 yen charges the child the adult price.",
+            "30,000 yen charges the child the full adult price, but primary school children pay half."
+          ]
         },
         {
           "question": "会社員[かいしゃいん]の川口[かわぐち]さんは、一人[ひとり]で金曜日[きんようび]と土曜日[どようび]に続[つづ]けて2泊[にはく]する。食事[しょくじ]は朝食[ちょうしょく]だけでいい。料金[りょうきん]は全部[ぜんぶ]でいくらになるか。",
@@ -643,7 +733,13 @@
             "22,000円[にまんにせんえん]"
           ],
           "answer": 2,
-          "explanation": "Plan B is 7,500 yen. One person in a room adds 1,500 yen, and Friday and Saturday each add 2,000 yen: 11,000 yen a night. The second night is 10 percent off, 9,900 yen. 11,000 + 9,900 = 20,900 yen. 22,000 yen forgets the discount, 19,800 yen takes 10 percent off both nights, and 19,000 yen forgets the charge for one person."
+          "explanation": "Plan B is 7,500 yen. One person in a room adds 1,500 yen, and Friday and Saturday each add 2,000 yen: 11,000 yen a night. The second night is 10 percent off, 9,900 yen. 11,000 + 9,900 = 20,900 yen. 22,000 yen forgets the discount, 19,800 yen takes 10 percent off both nights, and 19,000 yen leaves out both the charge for one person and the discount.",
+          "reasons": [
+            "19,000 yen leaves out both the 1,500-yen charge for one person in a room and the second-night discount.",
+            "19,800 yen takes 10 percent off both nights, but the discount applies only from the second night.",
+            "Plan B is 7,500 yen. One person in a room adds 1,500 yen, and Friday and Saturday each add 2,000 yen: 11,000 yen a night. The second night is 10 percent off, 9,900 yen. 11,000 + 9,900 = 20,900 yen. 22,000 yen forgets the discount, 19,800 yen takes 10 percent off both nights, and 19,000 yen leaves out both the charge for one person and the discount.",
+            "22,000 yen is 11,000 yen for each night with no discount; the second night of a two-night stay is 10 percent off."
+          ]
         }
       ]
     },
@@ -710,7 +806,13 @@
             "水[みず]をまくと、日差[ひざ]しが弱[よわ]くなるから"
           ],
           "answer": 1,
-          "explanation": "水[みず]が蒸発[じょうはつ]するときに、まわりの熱[ねつ]をうばうからだ. The text compares it to sweating; the temperature of tap water is not the reason, and it even suggests using other water."
+          "explanation": "水[みず]が蒸発[じょうはつ]するときに、まわりの熱[ねつ]をうばうからだ. The text compares it to sweating; the temperature of tap water is not the reason, and it even suggests using other water.",
+          "reasons": [
+            "The text doesn't credit cold tap water; it even suggests using leftover bath water or rainwater.",
+            "水[みず]が蒸発[じょうはつ]するときに、まわりの熱[ねつ]をうばうからだ. The text compares it to sweating; the temperature of tap water is not the reason, and it even suggests using other water.",
+            "Wind is never mentioned. The cooling comes from evaporating water taking heat away.",
+            "Sprinkling water doesn't weaken the sunlight; strong sun just makes the water evaporate too fast."
+          ]
         },
         {
           "question": "打[う]ち水[みず]について、本文[ほんぶん]の内容[ないよう]と合[あ]うものはどれか。",
@@ -721,7 +823,13 @@
             "朝[あさ]や夕方[ゆうがた]にまくのがよいと言[い]われている"
           ],
           "answer": 3,
-          "explanation": "朝[あさ]や夕方[ゆうがた]の…時間[じかん]にまくのがよいと言[い]われている. Midday sprinkling can make it feel muggier (the opposite of choice 1), bath or rain water is recommended, and it is now even held as town events."
+          "explanation": "朝[あさ]や夕方[ゆうがた]の…時間[じかん]にまくのがよいと言[い]われている. Midday sprinkling can make it feel muggier (the opposite of choice 1), bath or rain water is recommended, and it is now even held as town events.",
+          "reasons": [
+            "The text says the opposite: at midday the water evaporates at once and it can feel even more humid.",
+            "The text recommends leftover bath water or rainwater instead of tap water, so as not to waste water.",
+            "Uchimizu is still done; recently towns even hold events where many people sprinkle water together.",
+            "朝[あさ]や夕方[ゆうがた]の…時間[じかん]にまくのがよいと言[い]われている. Midday sprinkling can make it feel muggier (the opposite of choice 1), bath or rain water is recommended, and it is now even held as town events."
+          ]
         }
       ]
     },
@@ -783,7 +891,13 @@
             "1,800円[せんはっぴゃくえん]"
           ],
           "answer": 0,
-          "explanation": "Miller rides four times, which is 300 x 4 = 1,200 yen, so the 800-yen one-day pass is cheaper. With the pass the museum is 600 - 100 = 500 yen. 800 + 500 = 1,300 yen. 1,400 yen forgets the museum discount, and 1,800 yen pays for each ride and the full admission."
+          "explanation": "Miller rides four times, which is 300 x 4 = 1,200 yen, so the 800-yen one-day pass is cheaper. With the pass the museum is 600 - 100 = 500 yen. 800 + 500 = 1,300 yen. 1,400 yen forgets the museum discount, and 1,800 yen pays for each ride and the full admission.",
+          "reasons": [
+            "Miller rides four times, which is 300 x 4 = 1,200 yen, so the 800-yen one-day pass is cheaper. With the pass the museum is 600 - 100 = 500 yen. 800 + 500 = 1,300 yen. 1,400 yen forgets the museum discount, and 1,800 yen pays for each ride and the full admission.",
+            "1,400 yen is the pass plus full museum admission. Showing the one-day pass takes 100 yen off, making it 500 yen.",
+            "1,700 yen pays four single fares yet takes the pass discount at the museum. Without a pass there's no discount, and the pass is cheaper anyway.",
+            "1,800 yen pays 300 yen for each of four rides plus full admission. The 800-yen pass is cheaper and cuts the museum fee."
+          ]
         },
         {
           "question": "田中[たなか]さんは、11時[じゅういちじ]にしろやま駅[えき]に着[つ]く。いちばん早[はや]く乗[の]れるバスで歴史[れきし]博物館[はくぶつかん]へ行[い]き、1時間半[いちじかんはん]ぐらい見学[けんがく]してから、次[つぎ]に来[く]るバスで展望台[てんぼうだい]へ行[い]きたい。時刻表[じこくひょう]のとおりなら、展望台[てんぼうだい]に着[つ]くのは何時[なんじ]か。",
@@ -794,7 +908,13 @@
             "15時[じゅうごじ]50分[ごじゅっぷん]"
           ],
           "answer": 3,
-          "explanation": "At 11:00 bus 2 (10:30) has already left, so Tanaka takes bus 3 at 13:00 and reaches the museum at 13:20. An hour and a half later it is about 14:50, and the next bus, bus 4, leaves the museum at 15:20 and reaches the observation deck at 15:50. 13:50 is bus 3 without stopping at the museum, and 15:20 is when bus 4 leaves the museum."
+          "explanation": "At 11:00 bus 2 (10:30) has already left, so Tanaka takes bus 3 at 13:00 and reaches the museum at 13:20. An hour and a half later it is about 14:50, and the next bus, bus 4, leaves the museum at 15:20 and reaches the observation deck at 15:50. 13:50 is bus 3 without stopping at the museum, and 15:20 is when bus 4 leaves the museum.",
+          "reasons": [
+            "13:50 is when bus 3 reaches the deck, but Tanaka gets off at the museum at 13:20 and stays about 90 minutes.",
+            "14:50 is roughly when Tanaka finishes at the museum, not when the next bus reaches the deck.",
+            "15:20 is when bus 4 leaves the museum; it reaches the observation deck at 15:50.",
+            "At 11:00 bus 2 (10:30) has already left, so Tanaka takes bus 3 at 13:00 and reaches the museum at 13:20. An hour and a half later it is about 14:50, and the next bus, bus 4, leaves the museum at 15:20 and reaches the observation deck at 15:50. 13:50 is bus 3 without stopping at the museum, and 15:20 is when bus 4 leaves the museum."
+          ]
         }
       ]
     },
@@ -856,7 +976,13 @@
             "東京[とうきょう]より仕事[しごと]が少[すく]なくて楽[らく]だから"
           ],
           "answer": 2,
-          "explanation": "The third paragraph contrasts Tokyo (home after the kids were asleep) with now (growing vegetables, going to the sea with the children). The island has no large hospital, and the islanders were distant at first."
+          "explanation": "The third paragraph contrasts Tokyo (home after the kids were asleep) with now (growing vegetables, going to the sea with the children). The island has no large hospital, and the islanders were distant at first.",
+          "reasons": [
+            "The text says the island has no large hospital, and a specialist isn't always available.",
+            "At first the islanders watched from a distance; they became friendly only after the family helped with the festival.",
+            "The third paragraph contrasts Tokyo (home after the kids were asleep) with now (growing vegetables, going to the sea with the children). The island has no large hospital, and the islanders were distant at first.",
+            "The writer still works, doing design online. What changed is no long commute and more family time, not less work."
+          ]
         },
         {
           "question": "島[しま]の人[ひと]たちの、筆者[ひっしゃ]の家族[かぞく]への態度[たいど]は、どう変[か]わったか。",
@@ -867,7 +993,13 @@
             "最初[さいしょ]から今[いま]まで、ずっと距離[きょり]を置[お]いている"
           ],
           "answer": 0,
-          "explanation": "At first they watched from 少[すこ]し離[はな]れたところ, but after helping with the festival 声[こえ]をかけてくれるようになった, and now some even leave fish at the door."
+          "explanation": "At first they watched from 少[すこ]し離[はな]れたところ, but after helping with the festival 声[こえ]をかけてくれるようになった, and now some even leave fish at the door.",
+          "reasons": [
+            "At first they watched from 少[すこ]し離[はな]れたところ, but after helping with the festival 声[こえ]をかけてくれるようになった, and now some even leave fish at the door.",
+            "It went the other way: distant at first, then friendlier, until people even left fish at the door.",
+            "At first the islanders kept their distance (少し離れたところから見ていた), so they weren't friendly from the start.",
+            "They did change: after the festival preparations they began talking to the family, and some now leave fish at the door."
+          ]
         }
       ]
     },
@@ -929,7 +1061,13 @@
             "9,600円[きゅうせんろっぴゃくえん]"
           ],
           "answer": 2,
-          "explanation": "The first two bicycles are 1,200 yen each (2,400 yen), the third bicycle is 2,400 yen, and the motorcycle is 3,600 yen: 2,400 + 2,400 + 3,600 = 8,400 yen. 7,200 yen charges the third bicycle the ordinary 1,200 yen, and 6,000 yen leaves the third bicycle out."
+          "explanation": "The first two bicycles are 1,200 yen each (2,400 yen), the third bicycle is 2,400 yen, and the motorcycle is 3,600 yen: 2,400 + 2,400 + 3,600 = 8,400 yen. 7,200 yen charges the third bicycle the ordinary 1,200 yen, and 6,000 yen leaves the third bicycle out.",
+          "reasons": [
+            "6,000 yen leaves out the third bicycle, which costs 2,400 yen a year.",
+            "7,200 yen charges the third bicycle the normal 1,200 yen, but a third bicycle costs 2,400 yen.",
+            "The first two bicycles are 1,200 yen each (2,400 yen), the third bicycle is 2,400 yen, and the motorcycle is 3,600 yen: 2,400 + 2,400 + 3,600 = 8,400 yen. 7,200 yen charges the third bicycle the ordinary 1,200 yen, and 6,000 yen leaves the third bicycle out.",
+            "9,600 yen charges the third bicycle 1,200 yen plus 2,400 yen. Its 2,400 yen replaces the usual fee; it isn't added on top."
+          ]
         },
         {
           "question": "会社員[かいしゃいん]の林[はやし]さんは、平日[へいじつ]は毎日[まいにち]8時[はちじ]に家[いえ]を出[で]て、19時[じゅうくじ]に帰[かえ]ってくる。自転車[じてんしゃ]を1台[いちだい]、4月[しがつ]1日[ついたち]から置[お]けるように登録[とうろく]したい。林[はやし]さんはどうすればよいか。",
@@ -940,7 +1078,13 @@
             "3月[さんがつ]25日[にじゅうごにち]までの平日[へいじつ]に、仕事[しごと]から帰[かえ]ってから管理室[かんりしつ]へ行[い]く"
           ],
           "answer": 0,
-          "explanation": "The office takes applications from March 10 to 25. On weekdays it is open 9:00-17:00, when Hayashi is out, and it is closed on Sundays, so Saturday morning (9:00-12:00) is the only time. April 15 onwards is only for a third bicycle, and at 19:00 on a weekday the office is already closed."
+          "explanation": "The office takes applications from March 10 to 25. On weekdays it is open 9:00-17:00, when Hayashi is out, and it is closed on Sundays, so Saturday morning (9:00-12:00) is the only time. April 15 onwards is only for a third bicycle, and at 19:00 on a weekday the office is already closed.",
+          "reasons": [
+            "The office takes applications from March 10 to 25. On weekdays it is open 9:00-17:00, when Hayashi is out, and it is closed on Sundays, so Saturday morning (9:00-12:00) is the only time. April 15 onwards is only for a third bicycle, and at 19:00 on a weekday the office is already closed.",
+            "The office is closed on Sundays and national holidays, so Hayashi can't apply then.",
+            "Applications from April 15 are only for a third bicycle. To park from April 1, Hayashi must apply March 10-25.",
+            "On weekdays the office closes at 17:00, and Hayashi gets home at 19:00, so it's already shut."
+          ]
         }
       ]
     },
@@ -1002,7 +1146,13 @@
             "小[ちい]さい子[こ]どもは一階[いっかい]にしか入[い]れない"
           ],
           "answer": 1,
-          "explanation": "The first floor allows conversation, while 二階[にかい]と三階[さんがい]は今[いま]まで通[どお]り、静[しず]かに過[す]ごすためのフロア. You can read with a drink in the first-floor café, and nothing restricts children to the first floor."
+          "explanation": "The first floor allows conversation, while 二階[にかい]と三階[さんがい]は今[いま]まで通[どお]り、静[しず]かに過[す]ごすためのフロア. You can read with a drink in the first-floor café, and nothing restricts children to the first floor.",
+          "reasons": [
+            "Only the first floor allows talking; the second and third floors stay quiet as before.",
+            "The first floor allows conversation, while 二階[にかい]と三階[さんがい]は今[いま]まで通[どお]り、静[しず]かに過[す]ごすためのフロア. You can read with a drink in the first-floor café, and nothing restricts children to the first floor.",
+            "The text says you can buy a drink at the café and read there, so reading isn't limited to the second floor.",
+            "Parents read to small children on the first floor, but nothing says children can't go upstairs."
+          ]
         },
         {
           "question": "図書[としょ]館[かん]が新[あたら]しくなってから、どんな変化[へんか]があったか。",
@@ -1013,7 +1163,13 @@
             "利用[りよう]者[しゃ]が増[ふ]え、特[とく]に若[わか]い人[ひと]がよく来[こ]るようになった"
           ],
           "answer": 3,
-          "explanation": "利用[りよう]者[しゃ]が以前[いぜん]の二倍[にばい]近[ちか]くに増[ふ]え、特[とく]に若[わか]い人[ひと]が多[おお]く来[こ]るようになった. Opposition existed only at first, and quiet floors are still used for concentrating."
+          "explanation": "利用[りよう]者[しゃ]が以前[いぜん]の二倍[にばい]近[ちか]くに増[ふ]え、特[とく]に若[わか]い人[ひと]が多[おお]く来[こ]るようになった. Opposition existed only at first, and quiet floors are still used for concentrating.",
+          "reasons": [
+            "Some people opposed the change at first, but users have nearly doubled since.",
+            "The second and third floors are still for quiet study, and people who want to concentrate go there.",
+            "High school students now come and do homework in groups on the first floor.",
+            "利用[りよう]者[しゃ]が以前[いぜん]の二倍[にばい]近[ちか]くに増[ふ]え、特[とく]に若[わか]い人[ひと]が多[おお]く来[こ]るようになった. Opposition existed only at first, and quiet floors are still used for concentrating."
+          ]
         }
       ]
     },
@@ -1075,7 +1231,13 @@
             "3,200円[さんぜんにひゃくえん]"
           ],
           "answer": 0,
-          "explanation": "For 20 GB the cheapest plan is Plenty (30 GB, 3,200 yen); Standard would need 10 extra gigabytes at 500 yen each. The family discount takes off 300 yen and the student discount (a student of 25 or under, on Plenty) takes off 500 yen: 3,200 - 300 - 500 = 2,400 yen. 2,700 yen uses only the student discount and 2,900 yen only the family discount."
+          "explanation": "For 20 GB the cheapest plan is Plenty (30 GB, 3,200 yen); Standard would need 10 extra gigabytes at 500 yen each. The family discount takes off 300 yen and the student discount (a student of 25 or under, on Plenty) takes off 500 yen: 3,200 - 300 - 500 = 2,400 yen. 2,700 yen uses only the student discount and 2,900 yen only the family discount.",
+          "reasons": [
+            "For 20 GB the cheapest plan is Plenty (30 GB, 3,200 yen); Standard would need 10 extra gigabytes at 500 yen each. The family discount takes off 300 yen and the student discount (a student of 25 or under, on Plenty) takes off 500 yen: 3,200 - 300 - 500 = 2,400 yen. 2,700 yen uses only the student discount and 2,900 yen only the family discount.",
+            "2,700 yen applies only the student discount. Signing up with two parents also gives 300 yen off.",
+            "2,900 yen applies only the family discount. A 20-year-old student on Plenty also gets 500 yen off.",
+            "3,200 yen is Plenty's full price, before the family and student discounts."
+          ]
         },
         {
           "question": "会社員[かいしゃいん]の山口[やまぐち]さんは、一人[ひとり]で申[もう]し込[こ]む。データは毎月[まいつき]2[に]ギガぐらいしか使[つか]わないが、仕事[しごと]で、1回[いっかい]3分[さんぷん]ぐらいの電話[でんわ]を月[つき]に50回[ごじゅっかい]ほどかける。いちばん安[やす]い方法[ほうほう]を選[えら]ぶと、1[いっ]か月[げつ]の料金[りょうきん]はいくらになるか。",
@@ -1086,7 +1248,13 @@
             "7,200円[ななせんにひゃくえん]"
           ],
           "answer": 1,
-          "explanation": "Light (3 GB, 1,200 yen) is enough for 2 GB. Every call is about 3 minutes, so \"5-minute unlimited calls\" (600 yen) makes them all free: 1,200 + 600 = 1,800 yen. Without it, a 3-minute call costs 120 yen and 50 calls cost 6,000 yen (7,200 yen in all); \"fully unlimited calls\" would make it 2,700 yen. 1,200 yen forgets the calls."
+          "explanation": "Light (3 GB, 1,200 yen) is enough for 2 GB. Every call is about 3 minutes, so \"5-minute unlimited calls\" (600 yen) makes them all free: 1,200 + 600 = 1,800 yen. Without it, a 3-minute call costs 120 yen and 50 calls cost 6,000 yen (7,200 yen in all); \"fully unlimited calls\" would make it 2,700 yen. 1,200 yen forgets the calls.",
+          "reasons": [
+            "1,200 yen covers Light's data only. Fifty work calls a month cost extra, so a call option is needed.",
+            "Light (3 GB, 1,200 yen) is enough for 2 GB. Every call is about 3 minutes, so \"5-minute unlimited calls\" (600 yen) makes them all free: 1,200 + 600 = 1,800 yen. Without it, a 3-minute call costs 120 yen and 50 calls cost 6,000 yen (7,200 yen in all); \"fully unlimited calls\" would make it 2,700 yen. 1,200 yen forgets the calls.",
+            "2,700 yen uses fully unlimited calls (1,500 yen), but every call is under five minutes, so the 600-yen option is enough.",
+            "7,200 yen pays 120 yen for each of 50 three-minute calls; the 600-yen five-minute option makes them all free."
+          ]
         }
       ]
     },
@@ -1158,7 +1326,13 @@
             "部長[ぶちょう]の言葉[ことば]の意味[いみ]がわからなかったから"
           ],
           "answer": 1,
-          "explanation": "The senior's comment and the next paragraph explain it: the writer thought only about the product and not about what the client needed. The writer spent a week on the materials and practiced many times, and the problem was not understanding the manager's words but having no answer."
+          "explanation": "The senior's comment and the next paragraph explain it: the writer thought only about the product and not about what the client needed. The writer spent a week on the materials and practiced many times, and the problem was not understanding the manager's words but having no answer.",
+          "reasons": [
+            "The writer spent a whole week making the materials, so lack of time wasn't the problem.",
+            "The senior's comment and the next paragraph explain it: the writer thought only about the product and not about what the client needed. The writer spent a week on the materials and practiced many times, and the problem was not understanding the manager's words but having no answer.",
+            "The writer practised what to say again and again (何度も練習した).",
+            "The writer understood the manager's question but had no answer, because the materials ignored what the client needed."
+          ]
         },
         {
           "question": "「はっとした」とあるが、筆者[ひっしゃ]はどんなことに気[き]づいたのか。",
@@ -1169,7 +1343,13 @@
             "相手[あいて]の会社[かいしゃ]が何[なに]に困[こま]っているかを考[かんが]えていなかったこと"
           ],
           "answer": 3,
-          "explanation": "Right after はっとした: 相手[あいて]の会社[かいしゃ]が何[なに]に困[こま]っているのか、まったく考[かんが]えていなかったのだ. The page count did go down later, but that was a result, not what the writer realized."
+          "explanation": "Right after はっとした: 相手[あいて]の会社[かいしゃ]が何[なに]に困[こま]っているのか、まったく考[かんが]えていなかったのだ. The page count did go down later, but that was a result, not what the writer realized.",
+          "reasons": [
+            "The materials did get shorter later, but that was a result of the lesson, not what the writer realized then.",
+            "The senior did look at the materials, but the realization was about not thinking of the client's problems.",
+            "The writer had practised a lot; the realization was that the content ignored what the client wanted to know.",
+            "Right after はっとした: 相手[あいて]の会社[かいしゃ]が何[なに]に困[こま]っているのか、まったく考[かんが]えていなかったのだ. The page count did go down later, but that was a result, not what the writer realized."
+          ]
         },
         {
           "question": "筆者[ひっしゃ]は、後輩[こうはい]が失敗[しっぱい]したとき、どうしているか。",
@@ -1180,7 +1360,13 @@
             "何[なに]も言[い]わずに、見守[みまも]っている"
           ],
           "answer": 0,
-          "explanation": "The writer avoids giving the answer immediately and instead wants to say 何[なに]がいけなかったのかを自分[じぶん]で気[き]づけるような一言[ひとこと]. So the writer does say something, rather than staying silent."
+          "explanation": "The writer avoids giving the answer immediately and instead wants to say 何[なに]がいけなかったのかを自分[じぶん]で気[き]づけるような一言[ひとこと]. So the writer does say something, rather than staying silent.",
+          "reasons": [
+            "The writer avoids giving the answer immediately and instead wants to say 何[なに]がいけなかったのかを自分[じぶん]で気[き]づけるような一言[ひとこと]. So the writer does say something, rather than staying silent.",
+            "The writer says they try not to give the answer right away (すぐに答えを教えないようにしている).",
+            "Fixing juniors' materials in advance is never mentioned; the writer helps them see their own mistake afterwards.",
+            "The writer doesn't stay silent; they offer a word (一言) that helps the junior notice the problem."
+          ]
         },
         {
           "question": "筆者[ひっしゃ]がこの文章[ぶんしょう]でいちばん言[い]いたいことは何[なに]か。",
@@ -1191,7 +1377,13 @@
             "失敗[しっぱい]しないためには、しっかり練習[れんしゅう]することが大切[たいせつ]だ"
           ],
           "answer": 1,
-          "explanation": "The conclusion: その意味[いみ]に気[き]づいたとき、失敗[しっぱい]は一番[いちばん]の先生[せんせい]になる. Shorter materials were one outcome of the lesson, not the main message."
+          "explanation": "The conclusion: その意味[いみ]に気[き]づいたとき、失敗[しっぱい]は一番[いちばん]の先生[せんせい]になる. Shorter materials were one outcome of the lesson, not the main message.",
+          "reasons": [
+            "Shorter materials were one result of the writer's lesson, not the main point of the essay.",
+            "The conclusion: その意味[いみ]に気[き]づいたとき、失敗[しっぱい]は一番[いちばん]の先生[せんせい]になる. Shorter materials were one outcome of the lesson, not the main message.",
+            "The senior's advice helped, but the essay never claims seniors are always right.",
+            "The writer practised a lot and still failed. The message is about learning from failure, not avoiding it by practice."
+          ]
         }
       ]
     },
@@ -1253,7 +1445,13 @@
             "11日[じゅういちにち]までに学生課[がくせいか]に連絡[れんらく]して、14日[じゅうよっか]の午前[ごぜん]に受[う]ける"
           ],
           "answer": 3,
-          "explanation": "People who cannot come on their set day use the reserve day, April 14, which has a morning session only, and they must contact the Student Office by April 11. The notice does not allow joining another year's session, and there is no afternoon session on the 14th."
+          "explanation": "People who cannot come on their set day use the reserve day, April 14, which has a morning session only, and they must contact the Student Office by April 11. The notice does not allow joining another year's session, and there is no afternoon session on the 14th.",
+          "reasons": [
+            "Missed sessions go to the reserve day; the notice doesn't let students join another year's session.",
+            "Students using the reserve day must contact the Student Office by April 11 first.",
+            "The reserve day, April 14, has a morning session only; the afternoon says なし (none).",
+            "People who cannot come on their set day use the reserve day, April 14, which has a morning session only, and they must contact the Student Office by April 11. The notice does not allow joining another year's session, and there is no afternoon session on the 14th."
+          ]
         },
         {
           "question": "3年生[さんねんせい]の女子[じょし]学生[がくせい]で留学生[りゅうがくせい]のチャンさんは、いつまでに受付[うけつけ]をしなければならないか。",
@@ -1264,7 +1462,13 @@
             "4月[しがつ]11日[じゅういちにち]の16時[じゅうろくじ]"
           ],
           "answer": 2,
-          "explanation": "International students come on the afternoon of April 11 whatever their year, so the third-year women's session on the 10th does not apply to Chan. The afternoon session ends at 16:00 and reception closes 30 minutes before: 15:30."
+          "explanation": "International students come on the afternoon of April 11 whatever their year, so the third-year women's session on the 10th does not apply to Chan. The afternoon session ends at 16:00 and reception closes 30 minutes before: 15:30.",
+          "reasons": [
+            "April 10 afternoon is for third-year women, but international students go on the afternoon of April 11, whatever their year.",
+            "April 10 is the wrong day for an international student, and reception closes 30 minutes before a session ends.",
+            "International students come on the afternoon of April 11 whatever their year, so the third-year women's session on the 10th does not apply to Chan. The afternoon session ends at 16:00 and reception closes 30 minutes before: 15:30.",
+            "16:00 is when the afternoon session ends; reception closes 30 minutes earlier, at 15:30."
+          ]
         }
       ]
     },
@@ -1336,7 +1540,13 @@
             "期限[きげん]の意味[いみ]を誤解[ごかい]していること"
           ],
           "answer": 2,
-          "explanation": "The text gives three reasons: buying too much, cooking too much, and misunderstanding date labels. Eating out more is never mentioned."
+          "explanation": "The text gives three reasons: buying too much, cooking too much, and misunderstanding date labels. Eating out more is never mentioned.",
+          "reasons": [
+            "Buying too much is the first reason given: bulk buying on sale days and not using it all.",
+            "Cooking too much is the second reason: leftovers forgotten at the back of the fridge.",
+            "The text gives three reasons: buying too much, cooking too much, and misunderstanding date labels. Eating out more is never mentioned.",
+            "Misunderstanding date labels is named as another big reason."
+          ]
         },
         {
           "question": "賞味[しょうみ]期限[きげん]について、本文[ほんぶん]の内容[ないよう]と合[あ]うものはどれか。",
@@ -1347,7 +1557,13 @@
             "正[ただ]しく保存[ほぞん]していれば、少[すこ]し過[す]ぎてもすぐに食[た]べられなくなるわけではない"
           ],
           "answer": 3,
-          "explanation": "The text says unopened food stored as directed does not become inedible right after the best-before date. Choices 1 and 2 describe the consume-by date (消費[しょうひ]期限[きげん]), a classic mix-up trap, and choice 3 is the misunderstanding the writer criticizes."
+          "explanation": "The text says unopened food stored as directed does not become inedible right after the best-before date. Choices 1 and 2 describe the consume-by date (消費[しょうひ]期限[きげん]), a classic mix-up trap, and choice 3 is the misunderstanding the writer criticizes.",
+          "reasons": [
+            "'Safe to eat' describes the consume-by date (消費期限). The best-before date means the food still tastes good.",
+            "Boxed lunches and other quickly spoiling foods carry a consume-by date; best-before is for snacks and canned food.",
+            "The text says the opposite: throwing food out just because the best-before date passed is the mistake it criticizes.",
+            "The text says unopened food stored as directed does not become inedible right after the best-before date. Choices 1 and 2 describe the consume-by date (消費[しょうひ]期限[きげん]), a classic mix-up trap, and choice 3 is the misunderstanding the writer criticizes."
+          ]
         },
         {
           "question": "筆者[ひっしゃ]がこの文章[ぶんしょう]でいちばん言[い]いたいことは何[なに]か。",
@@ -1358,7 +1574,13 @@
             "賞味[しょうみ]期限[きげん]の表示[ひょうじ]は、やめたほうがいい"
           ],
           "answer": 0,
-          "explanation": "The fourth and fifth paragraphs stress small everyday actions: どれも小[ちい]さなことだが、一人一人[ひとりひとり]が続[つづ]ければ、大[おお]きな違[ちが]いになるはずだ. The text says about half of food loss comes from households, so it is not only a shop problem."
+          "explanation": "The fourth and fifth paragraphs stress small everyday actions: どれも小[ちい]さなことだが、一人一人[ひとりひとり]が続[つづ]ければ、大[おお]きな違[ちが]いになるはずだ. The text says about half of food loss comes from households, so it is not only a shop problem.",
+          "reasons": [
+            "The fourth and fifth paragraphs stress small everyday actions: どれも小[ちい]さなことだが、一人一人[ひとりひとり]が続[つづ]ければ、大[おお]きな違[ちが]いになるはずだ. The text says about half of food loss comes from households, so it is not only a shop problem.",
+            "Cheap near-date products are mentioned as one growing trend, not the main message.",
+            "The text says about half of food loss comes from households, so homes are a big part of the problem.",
+            "The writer explains the labels so people understand them; there's no call to remove best-before dates."
+          ]
         }
       ]
     },
@@ -1420,7 +1642,13 @@
             "一度[いちど]に5点[ごてん]まで応募[おうぼ]することができる"
           ],
           "answer": 1,
-          "explanation": "A second-year junior high school student is in the Junior section, and e-mail entries are accepted for that section. Smartphone photos are allowed, the Junior prizes are book tokens rather than prize money, and each person can enter up to three photos."
+          "explanation": "A second-year junior high school student is in the Junior section, and e-mail entries are accepted for that section. Smartphone photos are allowed, the Junior prizes are book tokens rather than prize money, and each person can enter up to three photos.",
+          "reasons": [
+            "The rules say smartphone photos are fine, unless colours or brightness were changed a lot.",
+            "A second-year junior high school student is in the Junior section, and e-mail entries are accepted for that section. Smartphone photos are allowed, the Junior prizes are book tokens rather than prize money, and each person can enter up to three photos.",
+            "Junior section prizes are book tokens; prize money is only for the General section.",
+            "Each person can enter up to three photos, not five."
+          ]
         },
         {
           "question": "大学生[だいがくせい]の北村[きたむら]さんは、一般[いっぱん]の部[ぶ]に応募[おうぼ]しようと思[おも]っている。次[つぎ]の写真[しゃしん]のうち、応募[おうぼ]できるものはどれか。",
@@ -1431,7 +1659,13 @@
             "今年[ことし]の7月[しちがつ]にかわべ市内[しない]の川[かわ]で撮[と]り、まだどこにも出[だ]していない写真[しゃしん]"
           ],
           "answer": 3,
-          "explanation": "A photo must be taken within Kawabe City on or after April 1 of last year and must not have been entered in another contest. March of last year is too early, the sea in the next city is outside Kawabe, and the autumn photo has already been in another contest. Only the photo taken this July fits every rule."
+          "explanation": "A photo must be taken within Kawabe City on or after April 1 of last year and must not have been entered in another contest. March of last year is too early, the sea in the next city is outside Kawabe, and the autumn photo has already been in another contest. Only the photo taken this July fits every rule.",
+          "reasons": [
+            "Last March is before April 1 of last year, so the photo is too old.",
+            "Photos must be taken within Kawabe City; the sea in the next city doesn't count.",
+            "This photo already won a prize in another contest, and photos entered elsewhere can't be entered.",
+            "A photo must be taken within Kawabe City on or after April 1 of last year and must not have been entered in another contest. March of last year is too early, the sea in the next city is outside Kawabe, and the autumn photo has already been in another contest. Only the photo taken this July fits every rule."
+          ]
         }
       ]
     },
@@ -1498,7 +1732,13 @@
             "会社[かいしゃ]で外国[がいこく]人[じん]と話[はな]す必要[ひつよう]があったから"
           ],
           "answer": 1,
-          "explanation": "時間[じかん]ができたので、何[なに]か人[ひと]の役[やく]に立[た]つことがしたいと思[おも]ったのだ. It is volunteer work started after retirement, not a paid job or company requirement."
+          "explanation": "時間[じかん]ができたので、何[なに]か人[ひと]の役[やく]に立[た]つことがしたいと思[おも]ったのだ. It is volunteer work started after retirement, not a paid job or company requirement.",
+          "reasons": [
+            "It is unpaid volunteer work, started after retiring; the writer wasn't looking for a teaching job.",
+            "時間[じかん]ができたので、何[なに]か人[ひと]の役[やく]に立[た]つことがしたいと思[おも]ったのだ. It is volunteer work started after retirement, not a paid job or company requirement.",
+            "The writer teaches Japanese and never mentions wanting to learn a foreign language.",
+            "The writer had already retired from the company; work never required talking with foreigners."
+          ]
         },
         {
           "question": "「その考[かんが]えが間違[まちが]っていた」とあるが、どんな考[かんが]えか。",
@@ -1509,7 +1749,13 @@
             "学生[がくせい]は文法[ぶんぽう]の本[ほん]で勉強[べんきょう]するべきだという考[かんが]え"
           ],
           "answer": 0,
-          "explanation": "The sentence just before is 日本[にほん]語[ご]は自分[じぶん]の国[くに]の言葉[ことば]なのだから、教[おし]えるのは簡単[かんたん]だろうと思[おも]っていた. その考[かんが]え refers back to that."
+          "explanation": "The sentence just before is 日本[にほん]語[ご]は自分[じぶん]の国[くに]の言葉[ことば]なのだから、教[おし]えるのは簡単[かんたん]だろうと思[おも]っていた. その考[かんが]え refers back to that.",
+          "reasons": [
+            "The sentence just before is 日本[にほん]語[ご]は自分[じぶん]の国[くに]の言葉[ことば]なのだから、教[おし]えるのは簡単[かんたん]だろうと思[おも]っていた. その考[かんが]え refers back to that.",
+            "The writer thought teaching would be easy, not impossible; その考え refers to 教えるのは簡単だろう.",
+            "The writer started volunteering to be useful to others; doubting that volunteering helps is never mentioned.",
+            "Grammar books are what the writer read to answer the は/が question, not an idea about how students should study."
+          ]
         },
         {
           "question": "筆者[ひっしゃ]は、学生[がくせい]たちの話[はなし]を聞[き]いて、どう感[かん]じたか。",
@@ -1520,7 +1766,13 @@
             "自分[じぶん]は狭[せま]い世界[せかい]で生[い]きてきた"
           ],
           "answer": 3,
-          "explanation": "彼[かれ]らの話[はなし]を聞[き]くたびに、自分[じぶん]がどれほど狭[せま]い世界[せかい]で生[い]きてきたかを知[し]らされた. The doctor could not use the qualification in Japan, so choice 2 is the opposite."
+          "explanation": "彼[かれ]らの話[はなし]を聞[き]くたびに、自分[じぶん]がどれほど狭[せま]い世界[せかい]で生[い]きてきたかを知[し]らされた. The doctor could not use the qualification in Japan, so choice 2 is the opposite.",
+          "reasons": [
+            "The writer doesn't judge the students' study; their stories showed the writer how narrow their own world was.",
+            "The doctor couldn't use their qualification in Japan and works in a factory, so it's clearly not easy.",
+            "Introducing jobs is never mentioned; the stories made the writer reflect on their own narrow world.",
+            "彼[かれ]らの話[はなし]を聞[き]くたびに、自分[じぶん]がどれほど狭[せま]い世界[せかい]で生[い]きてきたかを知[し]らされた. The doctor could not use the qualification in Japan, so choice 2 is the opposite."
+          ]
         },
         {
           "question": "筆者[ひっしゃ]の今[いま]の気持[きも]ちに最[もっと]も近[ちか]いものはどれか。",
@@ -1531,7 +1783,13 @@
             "そろそろボランティアをやめて、ほかのことがしたい"
           ],
           "answer": 1,
-          "explanation": "The last paragraph: 学生[がくせい]と私[わたし]は、お互[たが]いに教[おし]え合[あ]う仲間[なかま] and お礼[れい]を言[い]いたいのは、むしろ私[わたし]のほうである. The 'teaching as a favor' attitude is exactly what the writer has given up."
+          "explanation": "The last paragraph: 学生[がくせい]と私[わたし]は、お互[たが]いに教[おし]え合[あ]う仲間[なかま] and お礼[れい]を言[い]いたいのは、むしろ私[わたし]のほうである. The 'teaching as a favor' attitude is exactly what the writer has given up.",
+          "reasons": [
+            "The student thanked the writer, but the writer says they are the one who should give thanks, not that they gained confidence.",
+            "The last paragraph: 学生[がくせい]と私[わたし]は、お互[たが]いに教[おし]え合[あ]う仲間[なかま] and お礼[れい]を言[い]いたいのは、むしろ私[わたし]のほうである. The 'teaching as a favor' attitude is exactly what the writer has given up.",
+            "The writer has dropped the 'teaching as a favour' (教えてあげる) feeling and sees the students as equals.",
+            "Nothing suggests quitting; the writer now values the volunteering as learning from each other."
+          ]
         }
       ]
     },
@@ -1593,7 +1851,13 @@
             "12,000円[いちまんにせんえん]"
           ],
           "answer": 0,
-          "explanation": "Cut 4,000 + colour 5,500 = 9,500 yen, less the 1,000-yen set discount: 8,500 yen. Nishikawa came in at 11:00 on a weekday, so the treatment is half price, 1,250 yen. 8,500 + 1,250 = 9,750 yen. 10,750 yen forgets the set discount, 11,000 yen forgets the half-price treatment, and 12,000 yen has no discounts. The first-time discount does not apply to a second visit."
+          "explanation": "Cut 4,000 + colour 5,500 = 9,500 yen, less the 1,000-yen set discount: 8,500 yen. Nishikawa came in at 11:00 on a weekday, so the treatment is half price, 1,250 yen. 8,500 + 1,250 = 9,750 yen. 10,750 yen forgets the set discount, 11,000 yen forgets the half-price treatment, and 12,000 yen has no discounts. The first-time discount does not apply to a second visit.",
+          "reasons": [
+            "Cut 4,000 + colour 5,500 = 9,500 yen, less the 1,000-yen set discount: 8,500 yen. Nishikawa came in at 11:00 on a weekday, so the treatment is half price, 1,250 yen. 8,500 + 1,250 = 9,750 yen. 10,750 yen forgets the set discount, 11,000 yen forgets the half-price treatment, and 12,000 yen has no discounts. The first-time discount does not apply to a second visit.",
+            "10,750 yen leaves out the 1,000-yen set discount for having a cut and colour together.",
+            "11,000 yen charges the full 2,500 yen for the treatment, but a weekday visit between 10 and 13 makes it half price.",
+            "12,000 yen uses no discounts. Nishikawa gets the set discount and the half-price weekday-morning treatment."
+          ]
         },
         {
           "question": "高校生[こうこうせい]の山本[やまもと]さんは、土曜日[どようび]に学校[がっこう]のクラブが終[お]わってから、この店[みせ]でカットとパーマをしてもらいたい。この店[みせ]には何度[なんど]も来[き]たことがある。山本[やまもと]さんは、何時[なんじ]までに受付[うけつけ]をして、いくら払[はら]うか。",
@@ -1604,7 +1868,13 @@
             "17時[じゅうしちじ]までに受付[うけつけ]をして、10,000円[いちまんえん]払[はら]う"
           ],
           "answer": 0,
-          "explanation": "On Saturday the salon closes at 18:00, and reception for a perm closes 3 hours before: 15:00 (17:00 is for a cut only). A high school student gets 1,000 yen off the cut (3,000 yen), the perm is 7,000 yen, and the set discount takes off another 1,000 yen: 9,000 yen. 10,000 yen uses only one of the two discounts."
+          "explanation": "On Saturday the salon closes at 18:00, and reception for a perm closes 3 hours before: 15:00 (17:00 is for a cut only). A high school student gets 1,000 yen off the cut (3,000 yen), the perm is 7,000 yen, and the set discount takes off another 1,000 yen: 9,000 yen. 10,000 yen uses only one of the two discounts.",
+          "reasons": [
+            "On Saturday the salon closes at 18:00, and reception for a perm closes 3 hours before: 15:00 (17:00 is for a cut only). A high school student gets 1,000 yen off the cut (3,000 yen), the perm is 7,000 yen, and the set discount takes off another 1,000 yen: 9,000 yen. 10,000 yen uses only one of the two discounts.",
+            "15:00 is right, but 10,000 yen uses only one discount. A high school student gets both the student and the set discount.",
+            "17:00 is the cut-only cutoff on Saturday. For a perm, reception closes three hours before 18:00, at 15:00.",
+            "17:00 is the cut-only cutoff; perm reception closes at 15:00. And 10,000 yen misses one of the two discounts."
+          ]
         }
       ]
     },
@@ -1666,7 +1936,13 @@
             "②と③"
           ],
           "answer": 1,
-          "explanation": "Only (2) Reception (6:30-9:00 a.m.) ends before 10 a.m. Water station (until 1 p.m.) and Guide (until 11 a.m.) overlap with the part-time job."
+          "explanation": "Only (2) Reception (6:30-9:00 a.m.) ends before 10 a.m. Water station (until 1 p.m.) and Guide (until 11 a.m.) overlap with the part-time job.",
+          "reasons": [
+            "The water station runs until 1 p.m., overlapping Kim's job from 10 a.m.",
+            "Only (2) Reception (6:30-9:00 a.m.) ends before 10 a.m. Water station (until 1 p.m.) and Guide (until 11 a.m.) overlap with the part-time job.",
+            "Water station (until 1 p.m.) and Guide (until 11 a.m.) both run past 10 a.m., when Kim's job starts.",
+            "Reception fits, but Guide runs until 11 a.m., an hour into Kim's job."
+          ]
         },
         {
           "question": "高校[こうこう]生[せい]の山田[やまだ]さんがボランティアに参加[さんか]したい場合[ばあい]、どうしなければならないか。",
@@ -1677,7 +1953,13 @@
             "第[だい]1希望[いちきぼう]の仕事[しごと]だけを書[か]いて、スポーツ課[か]に申[もう]し込[こ]む"
           ],
           "answer": 2,
-          "explanation": "High school students need a guardian's consent form, and applications are made through the website form by September 30. The phone number is for the organizer, the T-shirt is given to participants, and applicants should list up to a second choice."
+          "explanation": "High school students need a guardian's consent form, and applications are made through the website form by September 30. The phone number is for the organizer, the T-shirt is given to participants, and applicants should list up to a second choice.",
+          "reasons": [
+            "Applications go through the website form, not by phone, and the T-shirt is given to volunteers, not brought.",
+            "Applications must be made online by September 30; there's no signing up at the venue on race day.",
+            "High school students need a guardian's consent form, and applications are made through the website form by September 30. The phone number is for the organizer, the T-shirt is given to participants, and applicants should list up to a second choice.",
+            "Applicants should write up to a second choice, and the form is on the city website, not with the Sports Section."
+          ]
         }
       ]
     },
@@ -1739,7 +2021,13 @@
             "体験[たいけん]授業[じゅぎょう]は1[ひと]つしか受[う]けられないので、心理学[しんりがく]か英語[えいご]のどちらかを選[えら]んで予約[よやく]する"
           ],
           "answer": 1,
-          "explanation": "Trial classes must be booked on the website by July 25, and the tour needs no booking but does need a numbered ticket from reception on the day. Psychology is in the morning and English in the afternoon, so Okada can take both."
+          "explanation": "Trial classes must be booked on the website by July 25, and the tour needs no booking but does need a numbered ticket from reception on the day. Psychology is in the morning and English in the afternoon, so Okada can take both.",
+          "reasons": [
+            "Only trial classes need a website booking. The tour needs no booking, just a numbered ticket from reception on the day.",
+            "Trial classes must be booked on the website by July 25, and the tour needs no booking but does need a numbered ticket from reception on the day. Psychology is in the morning and English in the afternoon, so Okada can take both.",
+            "Trial classes must be booked on the website by July 25; they can't be signed up for on the day.",
+            "You can take one class in the morning and one in the afternoon. Psychology is at 11:00 and English at 13:00."
+          ]
         },
         {
           "question": "高校[こうこう]2年生[にねんせい]の上田[うえだ]さんは、母親[ははおや]と二人[ふたり]で参加[さんか]する。予約[よやく]は何[なに]もしていない。午前[ごぜん]は大学[だいがく]の説明会[せつめいかい]に出[で]て、食堂[しょくどう]で昼食[ちゅうしょく]体験[たいけん]をし、午後[ごご]は留学[りゅうがく]説明会[せつめいかい]に出[で]るつもりだ。二人[ふたり]について、正[ただ]しいものはどれか。",
@@ -1750,7 +2038,13 @@
             "留学[りゅうがく]説明会[せつめいかい]のあとで、キャンパスツアーにも参加[さんか]できる"
           ],
           "answer": 1,
-          "explanation": "The high school student eats with the free meal ticket from reception, and the parent buys a 500-yen meal ticket, so they pay 500 yen in all. The information sessions need no booking, and the campus tour is at the same time as the study-abroad session (14:00-15:00), so they cannot join it afterwards."
+          "explanation": "The high school student eats with the free meal ticket from reception, and the parent buys a 500-yen meal ticket, so they pay 500 yen in all. The information sessions need no booking, and the campus tour is at the same time as the study-abroad session (14:00-15:00), so they cannot join it afterwards.",
+          "reasons": [
+            "The information session needs no booking; only the trial classes do.",
+            "The high school student eats with the free meal ticket from reception, and the parent buys a 500-yen meal ticket, so they pay 500 yen in all. The information sessions need no booking, and the campus tour is at the same time as the study-abroad session (14:00-15:00), so they cannot join it afterwards.",
+            "The high school student eats free with a meal ticket from reception, so only the mother pays 500 yen.",
+            "The campus tour runs 14:00-15:00, the same time as the study-abroad session, so they can't do both."
+          ]
         }
       ]
     },
@@ -1812,7 +2106,13 @@
             "8,000円[はっせんえん]"
           ],
           "answer": 1,
-          "explanation": "Weekday evenings at 6 p.m. are covered by Night (6,000 yen) or Full (8,000 yen); Day ends at 17:00 and Holiday is weekends only. Night: 6,000 - 1,000 (student discount) + 1,000 (pool) = 6,000 yen."
+          "explanation": "Weekday evenings at 6 p.m. are covered by Night (6,000 yen) or Full (8,000 yen); Day ends at 17:00 and Holiday is weekends only. Night: 6,000 - 1,000 (student discount) + 1,000 (pool) = 6,000 yen.",
+          "reasons": [
+            "5,000 yen is the Day membership, which ends at 17:00, too early for training at 6 p.m.",
+            "Weekday evenings at 6 p.m. are covered by Night (6,000 yen) or Full (8,000 yen); Day ends at 17:00 and Holiday is weekends only. Night: 6,000 - 1,000 (student discount) + 1,000 (pool) = 6,000 yen.",
+            "7,000 yen forgets the student discount: Night is 6,000 yen plus 1,000 yen for the pool, minus 1,000 yen for students.",
+            "8,000 yen is Full membership after the discount and pool; Night membership covers weekday evenings more cheaply."
+          ]
         },
         {
           "question": "このスポーツクラブについて、正[ただ]しいものはどれか。",
@@ -1823,7 +2123,13 @@
             "プールは、フル会員[かいいん]しか使[つか]えない"
           ],
           "answer": 2,
-          "explanation": "入会[にゅうかい]金[きん]：3,000円[さんぜんえん]（今月[こんげつ]中[ちゅう]にご入会[にゅうかい]の方[かた]は無料[むりょう]）. The student discount excludes Day members, the club is closed all day Thursday, and any member can use the pool for an extra 1,000 yen."
+          "explanation": "入会[にゅうかい]金[きん]：3,000円[さんぜんえん]（今月[こんげつ]中[ちゅう]にご入会[にゅうかい]の方[かた]は無料[むりょう]）. The student discount excludes Day members, the club is closed all day Thursday, and any member can use the pool for an extra 1,000 yen.",
+          "reasons": [
+            "The student discount doesn't apply to Day members (デイ会員はのぞく), so they still pay 5,000 yen.",
+            "The club is closed all day every Thursday (休館日).",
+            "入会[にゅうかい]金[きん]：3,000円[さんぜんえん]（今月[こんげつ]中[ちゅう]にご入会[にゅうかい]の方[かた]は無料[むりょう]）. The student discount excludes Day members, the club is closed all day Thursday, and any member can use the pool for an extra 1,000 yen.",
+            "Any member can use the pool by paying 1,000 yen on top of the monthly fee."
+          ]
         }
       ]
     },
@@ -1885,7 +2191,13 @@
             "9時[くじ]に中学校[ちゅうがっこう]の体育館[たいいくかん]へ行[い]き、11時[じゅういちじ]に小学校[しょうがっこう]へ移動[いどう]する"
           ],
           "answer": 0,
-          "explanation": "People in 3-chome meet at Chuo Park, and the emergency food activity is held only at the primary school, so they must move there by 10:30. The school grounds are the meeting place for 1-chome and 2-chome, the park has no emergency food activity, and the junior high school gym is for 5-chome."
+          "explanation": "People in 3-chome meet at Chuo Park, and the emergency food activity is held only at the primary school, so they must move there by 10:30. The school grounds are the meeting place for 1-chome and 2-chome, the park has no emergency food activity, and the junior high school gym is for 5-chome.",
+          "reasons": [
+            "People in 3-chome meet at Chuo Park, and the emergency food activity is held only at the primary school, so they must move there by 10:30. The school grounds are the meeting place for 1-chome and 2-chome, the park has no emergency food activity, and the junior high school gym is for 5-chome.",
+            "The primary school grounds are the meeting place for 1-chome and 2-chome. 3-chome residents meet at Chuo Park first.",
+            "The emergency food activity is held only at the primary school grounds, not in the park.",
+            "The junior high gym is for 5-chome, and the food activity starts at 10:30, so arriving at 11:00 is too late."
+          ]
         },
         {
           "question": "9月[くがつ]7日[なのか]の朝[あさ]、弱[よわ]い雨[あめ]が降[ふ]っているが、7時[しちじ]の放送[ほうそう]では何[なに]も知[し]らせがなかった。5丁目[ごちょうめ]に住[す]んでいる大学生[だいがくせい]の森[もり]さんは、どうすればよいか。",
@@ -1896,7 +2208,13 @@
             "サイレンが鳴[な]ったら、歩[ある]いて中学校[ちゅうがっこう]の体育館[たいいくかん]へ行[い]く"
           ],
           "answer": 3,
-          "explanation": "The drill goes ahead in light rain, and a cancellation would have been announced at 7:00, so it is on. People in 5-chome meet at the junior high school gym, and everyone must walk there. Bicycles are not allowed, and the primary school grounds are for 1-chome and 2-chome."
+          "explanation": "The drill goes ahead in light rain, and a cancellation would have been announced at 7:00, so it is on. People in 5-chome meet at the junior high school gym, and everyone must walk there. Bicycles are not allowed, and the primary school grounds are for 1-chome and 2-chome.",
+          "reasons": [
+            "The drill goes ahead in light rain, and no cancellation was announced at 7:00, so it's on.",
+            "The notice asks people not to come by car or bicycle; everyone walks.",
+            "The primary school grounds are for 1-chome and 2-chome; 5-chome meets at the junior high gym.",
+            "The drill goes ahead in light rain, and a cancellation would have been announced at 7:00, so it is on. People in 5-chome meet at the junior high school gym, and everyone must walk there. Bicycles are not allowed, and the primary school grounds are for 1-chome and 2-chome."
+          ]
         }
       ]
     },
@@ -1958,7 +2276,13 @@
             "どちらの試験[しけん]も受[う]けられないので、18日[じゅうはちにち]に追試験[ついしけん]を受[う]ける"
           ],
           "answer": 1,
-          "explanation": "The kanji and vocabulary examination starts at 9:00, and Kim is 15 minutes late, which is less than 20 minutes, so Kim can still take it. Listening starts at 10:20, and by then Kim is already at school, so the rule about not entering after the start does not stop Kim."
+          "explanation": "The kanji and vocabulary examination starts at 9:00, and Kim is 15 minutes late, which is less than 20 minutes, so Kim can still take it. Listening starts at 10:20, and by then Kim is already at school, so the rule about not entering after the start does not stop Kim.",
+          "reasons": [
+            "Kim is 15 minutes late, under the 20-minute limit, so the kanji and vocabulary exam can still be taken.",
+            "The kanji and vocabulary examination starts at 9:00, and Kim is 15 minutes late, which is less than 20 minutes, so Kim can still take it. Listening starts at 10:20, and by then Kim is already at school, so the rule about not entering after the start does not stop Kim.",
+            "Listening starts at 10:20 and Kim is already there, so the no-entry-after-start rule doesn't stop Kim.",
+            "Kim can take both exams, so no make-up is needed; make-ups are for people absent through illness."
+          ]
         },
         {
           "question": "リーさんの試験[しけん]の結果[けっか]は、文法[ぶんぽう]70点[ななじゅってん]、読解[どっかい]62点[ろくじゅうにてん]、漢字[かんじ]・語彙[ごい]38点[さんじゅうはってん]、聴解[ちょうかい]75点[ななじゅうごてん]、作文[さくぶん]60点[ろくじゅってん]、会話[かいわ]80点[はちじゅってん]だった。リーさんについて、正[ただ]しいものはどれか。",
@@ -1969,7 +2293,1637 @@
             "18日[じゅうはちにち]に追試験[ついしけん]を受[う]ければ、次[つぎ]のレベルに進[すす]める"
           ],
           "answer": 2,
-          "explanation": "The six scores add up to 385, an average of about 64, which is over 60. But kanji and vocabulary is 38, under 40, and every subject must be 40 or more, so Lee cannot move up. The make-up examination is only for people who were absent through illness and hand in a certificate."
+          "explanation": "The six scores add up to 385, an average of about 64, which is over 60. But kanji and vocabulary is 38, under 40, and every subject must be 40 or more, so Lee cannot move up. The make-up examination is only for people who were absent through illness and hand in a certificate.",
+          "reasons": [
+            "The average is about 64, but every subject must also be 40 or more, and kanji and vocabulary is 38.",
+            "The six scores average about 64, which is over 60. The problem is the 38 in kanji and vocabulary.",
+            "The six scores add up to 385, an average of about 64, which is over 60. But kanji and vocabulary is 38, under 40, and every subject must be 40 or more, so Lee cannot move up. The make-up examination is only for people who were absent through illness and hand in a certificate.",
+            "Make-up exams are only for people who missed an exam through illness and bring a certificate, not for low scores."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r28",
+      "title": "エレベーター点検[てんけん]のお知[し]らせ",
+      "kind": "notice",
+      "text": "さくらマンション　住民[じゅうみん]の皆様[みなさま]へ\n\nエレベーター点検[てんけん]のお知[し]らせ\n\n下記[かき]の日程[にってい]で、エレベーターの点検[てんけん]を行[おこな]います。点検[てんけん]中[ちゅう]はエレベーターが使[つか]えませんので、階段[かいだん]をご利用[りよう]ください。\n\n日時[にちじ]：11月[じゅういちがつ]12日[じゅうににち]（水[すい]）\n　Ａ棟[とう]　午前[ごぜん]9時[くじ]～正午[しょうご]\n　Ｂ棟[とう]　午後[ごご]1時[いちじ]～午後[ごご]4時[よじ]\n\n・作業[さぎょう]の状況[じょうきょう]によって、点検[てんけん]の時間[じかん]が30分[さんじゅっぷん]ほど長[なが]くなる場合[ばあい]があります。\n・Ａ棟[とう]とＢ棟[とう]は、2階[にかい]の通路[つうろ]でだけつながっています。\n・車[くるま]いすをお使[つか]いの方[かた]や、点検[てんけん]の時間[じかん]に重[おも]い荷物[にもつ]を運[はこ]ぶ予定[よてい]がある方[かた]は、11月[じゅういちがつ]7日[なのか]（金[きん]）までに管理[かんり]事務所[じむしょ]にご相談[そうだん]ください。\n\n管理[かんり]事務所[じむしょ]　電話[でんわ]：03-1234-5678（平日[へいじつ]9時[くじ]～17時[じゅうしちじ]）",
+      "translation": "To all residents of Sakura Mansion\n\nNotice of Elevator Inspection\n\nWe will inspect the elevators on the schedule below. The elevators cannot be used during the inspection, so please use the stairs.\n\nDate: Wednesday, November 12\n  Building A: 9 a.m. - noon\n  Building B: 1 p.m. - 4 p.m.\n\n- Depending on how the work goes, the inspection may run about 30 minutes longer.\n- Buildings A and B are connected only by the 2nd-floor passage.\n- If you use a wheelchair, or plan to move heavy items during the inspection, please consult the management office by Friday, November 7.\n\nManagement office  Tel: 03-1234-5678 (weekdays 9:00-17:00)",
+      "vocab": [
+        {
+          "word": "住民",
+          "reading": "じゅうみん",
+          "meaning": "residents"
+        },
+        {
+          "word": "点検",
+          "reading": "てんけん",
+          "meaning": "inspection, check"
+        },
+        {
+          "word": "階段",
+          "reading": "かいだん",
+          "meaning": "stairs"
+        },
+        {
+          "word": "正午",
+          "reading": "しょうご",
+          "meaning": "noon"
+        },
+        {
+          "word": "状況",
+          "reading": "じょうきょう",
+          "meaning": "situation, circumstances"
+        },
+        {
+          "word": "通路",
+          "reading": "つうろ",
+          "meaning": "passage, corridor"
+        },
+        {
+          "word": "管理事務所",
+          "reading": "かんりじむしょ",
+          "meaning": "management office"
+        },
+        {
+          "word": "平日",
+          "reading": "へいじつ",
+          "meaning": "weekday"
+        }
+      ],
+      "questions": [
+        {
+          "question": "Ａ棟[とう]の8階[はちかい]に住[す]んでいるリーさんは、11月[じゅういちがつ]12日[じゅうににち]の午前[ごぜん]10時[じゅうじ]に、大[おお]きい家具[かぐ]を部屋[へや]まで運[はこ]んでもらう予定[よてい]だ。リーさんはどうしなければならないか。",
+          "choices": [
+            "11月[じゅういちがつ]12日[じゅうににち]の朝[あさ]、管理[かんり]事務所[じむしょ]に電話[でんわ]する",
+            "2階[にかい]の通路[つうろ]を通[とお]って、Ｂ棟[とう]のエレベーターで8階[はちかい]まで運[はこ]んでもらう",
+            "11月[じゅういちがつ]7日[なのか]までに、管理[かんり]事務所[じむしょ]に相談[そうだん]する",
+            "点検[てんけん]の時間[じかん]を午後[ごご]に変[か]えてもらうよう、管理[かんり]事務所[じむしょ]に頼[たの]む"
+          ],
+          "answer": 2,
+          "explanation": "Heavy items during the inspection: 11月[じゅういちがつ]7日[なのか]（金[きん]）までに管理[かんり]事務所[じむしょ]にご相談[そうだん]ください. The morning of the 12th is too late, Building B's elevator doesn't reach Building A's 8th floor, and the notice never offers to move the inspection time.",
+          "reasons": [
+            "The deadline for consulting is November 7, so calling on the morning of the 12th is too late.",
+            "The buildings are joined only by the 2nd-floor passage (2階[にかい]の通路[つうろ]でだけつながっています), so Building B's elevator can't take the furniture up to Building A's 8th floor.",
+            "Heavy items during the inspection: 11月[じゅういちがつ]7日[なのか]（金[きん]）までに管理[かんり]事務所[じむしょ]にご相談[そうだん]ください. The morning of the 12th is too late, Building B's elevator doesn't reach Building A's 8th floor, and the notice never offers to move the inspection time.",
+            "The notice asks residents to consult the office, but it never says the inspection time can be changed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r29",
+      "title": "ごみの出[だ]し方[かた]が変[か]わります",
+      "kind": "notice",
+      "text": "みなみ町[ちょう]にお住[す]まいの皆様[みなさま]へ\n\n4月[しがつ]から、ごみの出[だ]し方[かた]が変[か]わります\n\n4月[しがつ]1日[ついたち]から、プラスチックごみを「燃[も]えるごみ」と分[わ]けて出[だ]していただくことになりました。\n\n■ ごみの種類[しゅるい]と収集[しゅうしゅう]日[び]\n・燃[も]えるごみ（生[なま]ごみ、紙[かみ]くずなど）：毎週[まいしゅう]月曜日[げつようび]と木曜日[もくようび]\n・プラスチックごみ（お菓子[かし]の袋[ふくろ]、卵[たまご]のパックなど）：毎週[まいしゅう]水曜日[すいようび]\n・びん・缶[かん]：第一[だいいち]・第三[だいさん]金曜日[きんようび]\n・ペットボトル：第二[だいに]・第四[だいよん]金曜日[きんようび]\n\n■ 注意[ちゅうい]\n・ごみは収集[しゅうしゅう]日[び]の朝[あさ]8時[はちじ]までに出[だ]してください。前[まえ]の日[ひ]の夜[よる]に出[だ]すことはできません。\n・プラスチックごみは、軽[かる]く洗[あら]ってから出[だ]してください。汚[よご]れが取[と]れないものは、燃[も]えるごみに出[だ]してください。\n・ペットボトルは、キャップとラベルを外[はず]してください。外[はず]したキャップとラベルは、プラスチックごみです。\n\nみなみ町[ちょう]役場[やくば]　環境[かんきょう]課[か]",
+      "translation": "To everyone living in Minami Town\n\nFrom April, the way to put out rubbish is changing\n\nFrom April 1, please put out plastic rubbish separately from 'burnable rubbish.'\n\n■ Types of rubbish and collection days\n- Burnable rubbish (food waste, scrap paper, etc.): every Monday and Thursday\n- Plastic rubbish (snack bags, egg cartons, etc.): every Wednesday\n- Bottles and cans: 1st and 3rd Fridays\n- PET bottles: 2nd and 4th Fridays\n\n■ Please note\n- Put rubbish out by 8 a.m. on the collection day. You may not put it out the night before.\n- Rinse plastic rubbish lightly before putting it out. Items whose dirt won't come off go out as burnable rubbish.\n- Remove the caps and labels from PET bottles. The removed caps and labels are plastic rubbish.\n\nMinami Town Office, Environment Section",
+      "vocab": [
+        {
+          "word": "燃える",
+          "reading": "もえる",
+          "meaning": "to burn"
+        },
+        {
+          "word": "種類",
+          "reading": "しゅるい",
+          "meaning": "kind, type"
+        },
+        {
+          "word": "収集日",
+          "reading": "しゅうしゅうび",
+          "meaning": "collection day"
+        },
+        {
+          "word": "袋",
+          "reading": "ふくろ",
+          "meaning": "bag"
+        },
+        {
+          "word": "汚れ",
+          "reading": "よごれ",
+          "meaning": "dirt, stain"
+        },
+        {
+          "word": "外す",
+          "reading": "はずす",
+          "meaning": "to take off, to remove"
+        },
+        {
+          "word": "役場",
+          "reading": "やくば",
+          "meaning": "town office"
+        },
+        {
+          "word": "環境",
+          "reading": "かんきょう",
+          "meaning": "environment"
+        }
+      ],
+      "questions": [
+        {
+          "question": "ペットボトルを捨[す]てるとき、どうしなければならないか。",
+          "choices": [
+            "ボトルもキャップもラベルも、いっしょに第二[だいに]・第四[だいよん]金曜日[きんようび]に出[だ]す",
+            "キャップとラベルを外[はず]して、全部[ぜんぶ]燃[も]えるごみの日[ひ]に出[だ]す",
+            "第二[だいに]・第四[だいよん]金曜日[きんようび]の前[まえ]の日[ひ]の夜[よる]に、キャップを外[はず]して出[だ]す",
+            "キャップとラベルを外[はず]して、ボトルは第二[だいに]・第四[だいよん]金曜日[きんようび]に、キャップとラベルは水曜日[すいようび]に出[だ]す"
+          ],
+          "answer": 3,
+          "explanation": "ペットボトルは、キャップとラベルを外[はず]してください。外[はず]したキャップとラベルは、プラスチックごみです. So the bottle goes out on the 2nd/4th Friday and the cap and label with plastic rubbish on Wednesday. Putting rubbish out the night before is not allowed.",
+          "reasons": [
+            "The cap and label must come off (キャップとラベルを外[はず]してください) and go out as plastic rubbish, not with the bottle.",
+            "Only the cap and label are plastic rubbish; the bottle itself goes out on the 2nd and 4th Fridays, not as burnable rubbish.",
+            "前[まえ]の日[ひ]の夜[よる]に出[だ]すことはできません: rubbish must go out by 8 a.m. on the day itself.",
+            "ペットボトルは、キャップとラベルを外[はず]してください。外[はず]したキャップとラベルは、プラスチックごみです. So the bottle goes out on the 2nd/4th Friday and the cap and label with plastic rubbish on Wednesday. Putting rubbish out the night before is not allowed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r30",
+      "title": "課長[かちょう]からのメモ",
+      "kind": "notice",
+      "text": "田中[たなか]さんへ\n\n今日[きょう]は午後[ごご]から大阪[おおさか]に出張[しゅっちょう]で、会社[かいしゃ]に戻[もど]るのは明日[あした]の昼[ひる]になります。お願[ねが]いしたいことがあるので、メモを残[のこ]します。\n\n1. 明日[あした]の10時[じゅうじ]からの会議[かいぎ]の資料[しりょう]を、10部[じゅうぶ]コピーしておいてください。資料[しりょう]は私[わたし]の机[つくえ]の上[うえ]の青[あお]いファイルに入[はい]っています。\n2. 会議[かいぎ]には私[わたし]は出[で]られないので、代[か]わりに出席[しゅっせき]して、内容[ないよう]をメモしておいてください。\n3. 3時[さんじ]ごろ、ABC社[しゃ]の佐藤[さとう]さんから電話[でんわ]があると思[おも]います。来週[らいしゅう]の打[う]ち合[あ]わせの日[ひ]にちについてなので、私[わたし]の予定[よてい]表[ひょう]を見[み]て、水曜日[すいようび]か木曜日[もくようび]の午後[ごご]で決[き]めてください。\n\n何[なに]かあったら、携帯[けいたい]にメールをください。移動[いどう]中[ちゅう]は電話[でんわ]に出[で]られません。\n\n山本[やまもと]",
+      "translation": "To Tanaka\n\nI'm going on a business trip to Osaka this afternoon and will be back at the office around noon tomorrow. There are a few things I'd like you to do, so I'm leaving this memo.\n\n1. Please make 10 copies of the materials for tomorrow's 10 o'clock meeting. The materials are in the blue file on my desk.\n2. I can't attend the meeting, so please attend in my place and take notes on what is discussed.\n3. Around 3 o'clock, I think Mr. Sato from ABC Company will call. It's about the date for next week's meeting with them, so please look at my schedule and settle on Wednesday or Thursday afternoon.\n\nIf anything comes up, please email my mobile. I can't take calls while I'm travelling.\n\nYamamoto",
+      "vocab": [
+        {
+          "word": "出張",
+          "reading": "しゅっちょう",
+          "meaning": "business trip"
+        },
+        {
+          "word": "残す",
+          "reading": "のこす",
+          "meaning": "to leave (behind)"
+        },
+        {
+          "word": "資料",
+          "reading": "しりょう",
+          "meaning": "materials, documents"
+        },
+        {
+          "word": "代わりに",
+          "reading": "かわりに",
+          "meaning": "instead, in place of"
+        },
+        {
+          "word": "出席",
+          "reading": "しゅっせき",
+          "meaning": "attendance"
+        },
+        {
+          "word": "打ち合わせ",
+          "reading": "うちあわせ",
+          "meaning": "(business) meeting, arrangements"
+        },
+        {
+          "word": "予定表",
+          "reading": "よていひょう",
+          "meaning": "schedule"
+        },
+        {
+          "word": "移動中",
+          "reading": "いどうちゅう",
+          "meaning": "while travelling, on the move"
+        }
+      ],
+      "questions": [
+        {
+          "question": "佐藤[さとう]さんから電話[でんわ]があったら、田中[たなか]さんはどうするか。",
+          "choices": [
+            "山本[やまもと]さんの携帯[けいたい]の番号[ばんごう]を教[おし]えて、直接[ちょくせつ]話[はな]してもらう",
+            "山本[やまもと]さんの予定[よてい]表[ひょう]を見[み]て、来週[らいしゅう]の水曜日[すいようび]か木曜日[もくようび]の午後[ごご]に打[う]ち合[あ]わせの日[ひ]を決[き]める",
+            "山本[やまもと]さんが会社[かいしゃ]に戻[もど]る明日[あした]の昼[ひる]に、もう一度[いちど]電話[でんわ]してもらうように頼[たの]む",
+            "山本[やまもと]さんにメールで連絡[れんらく]して、打[う]ち合[あ]わせの日[ひ]を決[き]めてもらう"
+          ],
+          "answer": 1,
+          "explanation": "Item 3: 私[わたし]の予定[よてい]表[ひょう]を見[み]て、水曜日[すいようび]か木曜日[もくようび]の午後[ごご]で決[き]めてください. Tanaka decides the date himself; the email address is only for when something comes up.",
+          "reasons": [
+            "The memo never mentions giving out Yamamoto's number, and he can't take calls while travelling (移動[いどう]中[ちゅう]は電話[でんわ]に出[で]られません).",
+            "Item 3: 私[わたし]の予定[よてい]表[ひょう]を見[み]て、水曜日[すいようび]か木曜日[もくようび]の午後[ごご]で決[き]めてください. Tanaka decides the date himself; the email address is only for when something comes up.",
+            "Yamamoto returns tomorrow at noon, but he asks Tanaka to settle the date himself, not to have Sato call back.",
+            "Email is for when something goes wrong (何[なに]かあったら); for the meeting date, Tanaka is asked to decide it (決[き]めてください)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r31",
+      "title": "市立[しりつ]美術館[びじゅつかん]のご利用[りよう]案内[あんない]",
+      "kind": "notice",
+      "text": "市立[しりつ]美術館[びじゅつかん]　ご利用[りよう]案内[あんない]\n\n開館[かいかん]時間[じかん]：午前[ごぜん]9時[くじ]30分[さんじゅっぷん]～午後[ごご]5時[ごじ]（入館[にゅうかん]は午後[ごご]4時[よじ]30分[さんじゅっぷん]まで）\n休館[きゅうかん]日[び]：毎週[まいしゅう]月曜日[げつようび]（月曜日[げつようび]が祝日[しゅくじつ]の場合[ばあい]は、次[つぎ]の日[ひ]）\n\n入館[にゅうかん]料[りょう]\n・一般[いっぱん]　800円[はっぴゃくえん]\n・大学[だいがく]生[せい]・高校[こうこう]生[せい]　500円[ごひゃくえん]（学生[がくせい]証[しょう]を見[み]せてください）\n・中学[ちゅうがく]生[せい]以下[いか]　無料[むりょう]\n・65歳[ろくじゅうごさい]以上[いじょう]　400円[よんひゃくえん]\n\n※10人[じゅうにん]以上[いじょう]の団体[だんたい]は、一人[ひとり]100円[ひゃくえん]引[び]きになります。\n※毎月[まいつき]第三[だいさん]日曜日[にちようび]は「家族[かぞく]の日[ひ]」です。中学[ちゅうがく]生[せい]以下[いか]の子[こ]どもといっしょに来[き]た一般[いっぱん]の方[かた]は、半額[はんがく]になります。\n※館内[かんない]での写真[しゃしん]撮影[さつえい]はできません。",
+      "translation": "City Art Museum - Visitor Information\n\nOpening hours: 9:30 a.m. - 5 p.m. (last admission 4:30 p.m.)\nClosed: every Monday (if Monday is a public holiday, the following day)\n\nAdmission\n- General: 800 yen\n- University and high school students: 500 yen (please show your student ID)\n- Junior high school students and younger: free\n- Aged 65 and over: 400 yen\n\n* Groups of 10 or more get 100 yen off per person.\n* The third Sunday of every month is 'Family Day.' General visitors who come with children of junior high school age or younger pay half price.\n* Photography is not allowed inside the museum.",
+      "vocab": [
+        {
+          "word": "開館",
+          "reading": "かいかん",
+          "meaning": "opening (of a museum, library, etc.)"
+        },
+        {
+          "word": "休館日",
+          "reading": "きゅうかんび",
+          "meaning": "closing day"
+        },
+        {
+          "word": "祝日",
+          "reading": "しゅくじつ",
+          "meaning": "public holiday"
+        },
+        {
+          "word": "一般",
+          "reading": "いっぱん",
+          "meaning": "general (admission)"
+        },
+        {
+          "word": "無料",
+          "reading": "むりょう",
+          "meaning": "free of charge"
+        },
+        {
+          "word": "団体",
+          "reading": "だんたい",
+          "meaning": "group"
+        },
+        {
+          "word": "半額",
+          "reading": "はんがく",
+          "meaning": "half price"
+        },
+        {
+          "word": "撮影",
+          "reading": "さつえい",
+          "meaning": "photography, filming"
+        }
+      ],
+      "questions": [
+        {
+          "question": "第三[だいさん]日曜日[にちようび]に、40歳[よんじゅっさい]の父[ちち]と母[はは]が、小学[しょうがく]生[せい]の子[こ]ども二人[ふたり]を連[つ]れて美術館[びじゅつかん]に行[い]く。入館[にゅうかん]料[りょう]は全部[ぜんぶ]でいくらか。",
+          "choices": [
+            "800円[はっぴゃくえん]",
+            "400円[よんひゃくえん]",
+            "1,400円[せんよんひゃくえん]",
+            "1,600円[せんろっぴゃくえん]"
+          ],
+          "answer": 0,
+          "explanation": "On Family Day, 中学[ちゅうがく]生[せい]以下[いか]の子[こ]どもといっしょに来[き]た一般[いっぱん]の方[かた]は、半額[はんがく]: each parent pays 400 yen, and the two elementary school children are free (無料[むりょう]). 400 + 400 = 800 yen.",
+          "reasons": [
+            "On Family Day, 中学[ちゅうがく]生[せい]以下[いか]の子[こ]どもといっしょに来[き]た一般[いっぱん]の方[かた]は、半額[はんがく]: each parent pays 400 yen, and the two elementary school children are free (無料[むりょう]). 400 + 400 = 800 yen.",
+            "400 yen is only one parent's half price; both parents pay 400 yen each.",
+            "1,400 yen takes 100 yen off each adult, but that discount is for groups of 10 or more (10人[じゅうにん]以上[いじょう]の団体[だんたい]), and it forgets Family Day.",
+            "1,600 yen is two full adult tickets, but on the third Sunday adults with young children pay half (半額[はんがく])."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r32",
+      "title": "ご不在[ふざい]連絡[れんらく]票[ひょう]",
+      "kind": "notice",
+      "text": "ご不在[ふざい]連絡[れんらく]票[ひょう]\n\n山下[やました]様[さま]\n\nお荷物[にもつ]をお届[とど]けに参[まい]りましたが、ご不在[ふざい]でしたので持[も]ち帰[かえ]りました。\n\nお届[とど]けに来[き]た日時[にちじ]：6月[ろくがつ]3日[みっか]　午後[ごご]2時[にじ]10分[じゅっぷん]\nお荷物[にもつ]：冷蔵[れいぞう]品[ひん]（食品[しょくひん]）1個[いっこ]\n送[おく]り主[ぬし]：山下[やました]はるこ様[さま]\n\n■ 再配達[さいはいたつ]のお申[もう]し込[こ]み\n下[した]の番号[ばんごう]にお電話[でんわ]いただくか、ホームページからお申[もう]し込[こ]みください。\n・午前[ごぜん]8時[はちじ]から午後[ごご]7時[しちじ]までにお申[もう]し込[こ]みいただければ、その日[ひ]のうちにお届[とど]けできます。\n・お届[とど]けの時間[じかん]は、「午前[ごぜん]中[ちゅう]」「14時[じゅうよじ]～16時[じゅうろくじ]」「16時[じゅうろくじ]～18時[じゅうはちじ]」「18時[じゅうはちじ]～21時[にじゅういちじ]」から選[えら]べます。\n・営業[えいぎょう]所[しょ]に取[と]りに来[き]ていただくこともできます（午前[ごぜん]8時[はちじ]～午後[ごご]8時[はちじ]）。その場合[ばあい]は、この紙[かみ]と、お名前[なまえ]とご住所[じゅうしょ]がわかるものをお持[も]ちください。\n\n※冷蔵[れいぞう]品[ひん]のため、お預[あず]かりできるのは6月[ろくがつ]6日[むいか]までです。それまでにお受[う]け取[と]りがない場合[ばあい]は、送[おく]り主[ぬし]にお返[かえ]しします。\n\nみどり運輸[うんゆ]　東[ひがし]営業[えいぎょう]所[しょ]　電話[でんわ]：0120-111-222",
+      "translation": "Delivery Attempt Notice\n\nTo Mr./Ms. Yamashita\n\nWe came to deliver a parcel, but you were not at home, so we took it back with us.\n\nDelivery attempted: June 3, 2:10 p.m.\nParcel: 1 refrigerated item (food)\nSender: Haruko Yamashita\n\n■ Requesting redelivery\nPlease call the number below or apply on our website.\n- If you apply between 8 a.m. and 7 p.m., we can deliver the same day.\n- You can choose the delivery time from 'morning,' '14:00-16:00,' '16:00-18:00' and '18:00-21:00.'\n- You can also collect the parcel at our branch office (8 a.m. - 8 p.m.). In that case, please bring this slip and something that shows your name and address.\n\n* Because this is a refrigerated item, we can only keep it until June 6. If it is not collected by then, it will be returned to the sender.\n\nMidori Transport, East Branch  Tel: 0120-111-222",
+      "vocab": [
+        {
+          "word": "不在",
+          "reading": "ふざい",
+          "meaning": "absence, not being at home"
+        },
+        {
+          "word": "参る",
+          "reading": "まいる",
+          "meaning": "to come, to go (humble)"
+        },
+        {
+          "word": "冷蔵品",
+          "reading": "れいぞうひん",
+          "meaning": "refrigerated item"
+        },
+        {
+          "word": "送り主",
+          "reading": "おくりぬし",
+          "meaning": "sender"
+        },
+        {
+          "word": "再配達",
+          "reading": "さいはいたつ",
+          "meaning": "redelivery"
+        },
+        {
+          "word": "営業所",
+          "reading": "えいぎょうしょ",
+          "meaning": "branch office"
+        },
+        {
+          "word": "預かる",
+          "reading": "あずかる",
+          "meaning": "to keep, to look after"
+        }
+      ],
+      "questions": [
+        {
+          "question": "山下[やました]さんは、6月[ろくがつ]3日[みっか]の夜[よる]8時[はちじ]にこの紙[かみ]を見[み]た。次[つぎ]の日[ひ]は朝[あさ]から夕方[ゆうがた]6時[ろくじ]まで仕事[しごと]で、家[いえ]にいない。荷物[にもつ]を受[う]け取[と]るには、どうすればいいか。",
+          "choices": [
+            "すぐに電話[でんわ]して、その日[ひ]の夜[よる]のうちに届[とど]けてもらう",
+            "6月[ろくがつ]7日[なのか]の朝[あさ]、営業[えいぎょう]所[しょ]に取[と]りに行[い]く",
+            "次[つぎ]の日[ひ]の仕事[しごと]の後[あと]、この紙[かみ]だけを持[も]って営業[えいぎょう]所[しょ]に取[と]りに行[い]く",
+            "次[つぎ]の日[ひ]の午後[ごご]7時[しちじ]までに申[もう]し込[こ]んで、18時[じゅうはちじ]～21時[にじゅういちじ]に届[とど]けてもらう"
+          ],
+          "answer": 3,
+          "explanation": "Same-day delivery needs an application between 8 a.m. and 7 p.m., and the 18:00-21:00 slot fits a person who is out until 6 p.m. Applying at 8 p.m. is too late for that night, the parcel is kept only until June 6, and collecting it needs ID as well as the slip.",
+          "reasons": [
+            "It is already 8 p.m.; same-day delivery needs an application by 7 p.m. (午後[ごご]7時[しちじ]までにお申[もう]し込[こ]みいただければ、その日[ひ]のうちに).",
+            "The parcel is kept only until June 6 (6月[ろくがつ]6日[むいか]までです); after that it goes back to the sender.",
+            "The office is open until 8 p.m., but Yamashita must bring something showing name and address too (お名前[なまえ]とご住所[じゅうしょ]がわかるもの), not the slip alone.",
+            "Same-day delivery needs an application between 8 a.m. and 7 p.m., and the 18:00-21:00 slot fits a person who is out until 6 p.m. Applying at 8 p.m. is too late for that night, the parcel is kept only until June 6, and collecting it needs ID as well as the slip."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r33",
+      "title": "年末[ねんまつ]年始[ねんし]の寮[りょう]の利用[りよう]について",
+      "kind": "notice",
+      "text": "留学[りゅうがく]生[せい]寮[りょう]の皆[みな]さんへ\n\n年末[ねんまつ]年始[ねんし]の寮[りょう]の利用[りよう]について\n\n12月[じゅうにがつ]28日[にじゅうはちにち]から1月[いちがつ]4日[よっか]まで、寮[りょう]の事務室[じむしつ]は休[やす]みになります。この間[あいだ]、次[つぎ]のことに注意[ちゅうい]してください。\n\n1. 食堂[しょくどう]は12月[じゅうにがつ]27日[にじゅうしちにち]の夕食[ゆうしょく]が最後[さいご]です。1月[いちがつ]5日[いつか]の朝食[ちょうしょく]から再開[さいかい]します。\n2. この期間[きかん]に国[くに]へ帰[かえ]る人[ひと]や旅行[りょこう]に行[い]く人[ひと]は、12月[じゅうにがつ]20日[はつか]までに、事務室[じむしつ]に「外泊[がいはく]届[とどけ]」を出[だ]してください。\n3. この期間[きかん]もずっと寮[りょう]にいる人[ひと]は、12月[じゅうにがつ]20日[はつか]までに、事務室[じむしつ]に名前[なまえ]と部屋[へや]番号[ばんごう]を伝[つた]えてください。\n4. 部屋[へや]を出[で]るときは、窓[まど]の鍵[かぎ]をかけ、暖房[だんぼう]を必[かなら]ず消[け]してください。\n5. 休[やす]みの間[あいだ]に困[こま]ったことがあった場合[ばあい]は、1階[いっかい]の掲示[けいじ]板[ばん]に書[か]いてある緊急[きんきゅう]連絡[れんらく]先[さき]に電話[でんわ]してください。\n\n寮[りょう]事務室[じむしつ]",
+      "translation": "To all residents of the international student dormitory\n\nUsing the dormitory over the New Year holidays\n\nFrom December 28 to January 4, the dormitory office will be closed. During this time, please note the following.\n\n1. The last meal in the dining hall is dinner on December 27. Meals start again with breakfast on January 5.\n2. If you are going back to your country or travelling during this period, submit an 'overnight absence form' to the office by December 20.\n3. If you will stay in the dormitory the whole time, tell the office your name and room number by December 20.\n4. When you leave your room, lock the windows and be sure to turn off the heating.\n5. If you have a problem during the holidays, call the emergency contact written on the noticeboard on the 1st floor.\n\nDormitory Office",
+      "vocab": [
+        {
+          "word": "寮",
+          "reading": "りょう",
+          "meaning": "dormitory"
+        },
+        {
+          "word": "年末年始",
+          "reading": "ねんまつねんし",
+          "meaning": "the year-end and New Year period"
+        },
+        {
+          "word": "再開",
+          "reading": "さいかい",
+          "meaning": "reopening, resumption"
+        },
+        {
+          "word": "期間",
+          "reading": "きかん",
+          "meaning": "period (of time)"
+        },
+        {
+          "word": "外泊届",
+          "reading": "がいはくとどけ",
+          "meaning": "form to report a night spent away"
+        },
+        {
+          "word": "暖房",
+          "reading": "だんぼう",
+          "meaning": "heating"
+        },
+        {
+          "word": "掲示板",
+          "reading": "けいじばん",
+          "meaning": "noticeboard"
+        },
+        {
+          "word": "緊急",
+          "reading": "きんきゅう",
+          "meaning": "emergency"
+        }
+      ],
+      "questions": [
+        {
+          "question": "ワンさんは、12月[じゅうにがつ]30日[さんじゅうにち]から1月[いちがつ]3日[みっか]まで、友[とも]だちと旅行[りょこう]に行[い]く。ワンさんがしなければならないことはどれか。",
+          "choices": [
+            "12月[じゅうにがつ]28日[にじゅうはちにち]に、事務室[じむしつ]に名前[なまえ]と部屋[へや]番号[ばんごう]を伝[つた]える",
+            "12月[じゅうにがつ]20日[はつか]までに、事務室[じむしつ]に外泊[がいはく]届[とどけ]を出[だ]す",
+            "旅行[りょこう]から帰[かえ]ったら、すぐに事務室[じむしつ]に外泊[がいはく]届[とどけ]を出[だ]す",
+            "旅行[りょこう]の前[まえ]に、掲示[けいじ]板[ばん]の緊急[きんきゅう]連絡[れんらく]先[さき]に電話[でんわ]する"
+          ],
+          "answer": 1,
+          "explanation": "Item 2: 旅行[りょこう]に行[い]く人[ひと]は、12月[じゅうにがつ]20日[はつか]までに、事務室[じむしつ]に「外泊[がいはく]届[とどけ]」を出[だ]してください. Giving name and room number is for people staying in the dorm, and the office is closed from the 28th.",
+          "reasons": [
+            "Name and room number are for people who stay in the dorm (ずっと寮[りょう]にいる人[ひと]), and the office is closed from December 28.",
+            "Item 2: 旅行[りょこう]に行[い]く人[ひと]は、12月[じゅうにがつ]20日[はつか]までに、事務室[じむしつ]に「外泊[がいはく]届[とどけ]」を出[だ]してください. Giving name and room number is for people staying in the dorm, and the office is closed from the 28th.",
+            "The form must be in before the holidays, by December 20, not after coming back.",
+            "The emergency contact is only for when there is a problem during the holidays (困[こま]ったことがあった場合[ばあい]), not something to call before leaving."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r34",
+      "title": "料理[りょうり]の写真[しゃしん]",
+      "kind": "short",
+      "text": "レストランで料理[りょうり]が運[はこ]ばれてくると、まずスマートフォンで写真[しゃしん]を撮[と]る人[ひと]が多[おお]い。以前[いぜん]の私[わたし]は、温[あたた]かいうちに食[た]べればいいのにと思[おも]っていた。作[つく]った人[ひと]にも失礼[しつれい]ではないかと感[かん]じていたのだ。\n\nところが、ある店[みせ]の料理人[りょうりにん]に話[はなし]を聞[き]いて、考[かんが]えが変[か]わった。その人[ひと]は、お客[きゃく]さんが写真[しゃしん]を撮[と]ってくれるとうれしいと言[い]う。きれいに見[み]せようと工夫[くふう]したことに、気[き]づいてもらえた気[き]がするからだそうだ。もちろん、長[なが]い時間[じかん]をかけて撮[と]るのはよくないが、一枚[いちまい]撮[と]るぐらいなら、作[つく]った人[ひと]への「おいしそう」というメッセージにもなるのかもしれない。",
+      "translation": "When food is brought to the table at a restaurant, many people first take a photo of it with their smartphone. I used to think they should just eat it while it was hot. I felt it might even be rude to the person who made it.\n\nHowever, my view changed after I talked with a cook at a certain restaurant. He said he is happy when customers take photos. Apparently it feels as if they have noticed the effort he put into making the food look beautiful. Of course, spending a long time taking photos is not good, but just taking one picture might even be a message of 'this looks delicious' to the person who made it.",
+      "vocab": [
+        {
+          "word": "運ぶ",
+          "reading": "はこぶ",
+          "meaning": "to carry, to bring"
+        },
+        {
+          "word": "以前",
+          "reading": "いぜん",
+          "meaning": "before, formerly"
+        },
+        {
+          "word": "失礼",
+          "reading": "しつれい",
+          "meaning": "rude, impolite"
+        },
+        {
+          "word": "料理人",
+          "reading": "りょうりにん",
+          "meaning": "cook, chef"
+        },
+        {
+          "word": "工夫",
+          "reading": "くふう",
+          "meaning": "effort, ingenuity, a clever idea"
+        },
+        {
+          "word": "〜うちに",
+          "reading": "うちに",
+          "meaning": "while (something is still the case)"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]の考[かんが]えが変[か]わったのは、なぜか。",
+          "choices": [
+            "料理人[りょうりにん]が、客[きゃく]に料理[りょうり]の写真[しゃしん]を撮[と]ってもらうとうれしいと言[い]ったから",
+            "写真[しゃしん]を撮[と]った後[あと]でも、料理[りょうり]が温[あたた]かいままだとわかったから",
+            "写真[しゃしん]を撮[と]らない客[きゃく]は失礼[しつれい]だと、料理人[りょうりにん]に言[い]われたから",
+            "自分[じぶん]でも料理[りょうり]の写真[しゃしん]を撮[と]ってみたら、楽[たの]しかったから"
+          ],
+          "answer": 0,
+          "explanation": "ある店[みせ]の料理人[りょうりにん]に話[はなし]を聞[き]いて、考[かんが]えが変[か]わった。その人[ひと]は、お客[きゃく]さんが写真[しゃしん]を撮[と]ってくれるとうれしいと言[い]う. Nothing is said about the food staying warm, about customers who don't take photos, or about the writer trying it.",
+          "reasons": [
+            "ある店[みせ]の料理人[りょうりにん]に話[はなし]を聞[き]いて、考[かんが]えが変[か]わった。その人[ひと]は、お客[きゃく]さんが写真[しゃしん]を撮[と]ってくれるとうれしいと言[い]う. Nothing is said about the food staying warm, about customers who don't take photos, or about the writer trying it.",
+            "The text never says the food stays warm; the writer even warns that taking a long time over photos is not good.",
+            "The cook says he is happy when customers take photos; he never calls customers who don't take them rude.",
+            "The writer never says they tried taking photos; the change came from talking to the cook."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r35",
+      "title": "先生[せんせい]へのお願[ねが]い",
+      "kind": "short",
+      "text": "山田[やまだ]先生[せんせい]\n\n経済[けいざい]学部[がくぶ]2年[にねん]のグエン・ミンです。\n金曜日[きんようび]が締[し]め切[き]りのレポートのことで、お願[ねが]いがあってメールしました。\n\n先週[せんしゅう]、高[たか]い熱[ねつ]が出[で]て、5日間[いつかかん]入院[にゅういん]していました。昨日[きのう]退院[たいいん]したのですが、まだレポートの資料[しりょう]を集[あつ]めることができていません。申[もう]し訳[わけ]ありませんが、締[し]め切[き]りを来週[らいしゅう]の水曜日[すいようび]まで延[の]ばしていただけないでしょうか。病院[びょういん]の証明[しょうめい]書[しょ]は、次[つぎ]の授業[じゅぎょう]のときにお持[も]ちします。\n\nお忙[いそが]しいところすみませんが、よろしくお願[ねが]いいたします。\n\nグエン・ミン",
+      "translation": "Professor Yamada,\n\nThis is Nguyen Minh, a second-year student in the Faculty of Economics.\nI am writing to ask a favour about the report that is due on Friday.\n\nLast week I had a high fever and was in hospital for five days. I was discharged yesterday, but I have not yet been able to collect the materials for the report. I am very sorry, but could you possibly extend the deadline to next Wednesday? I will bring the certificate from the hospital to the next class.\n\nI am sorry to trouble you when you are busy, and thank you for considering this.\n\nNguyen Minh",
+      "vocab": [
+        {
+          "word": "学部",
+          "reading": "がくぶ",
+          "meaning": "faculty, department (of a university)"
+        },
+        {
+          "word": "締め切り",
+          "reading": "しめきり",
+          "meaning": "deadline"
+        },
+        {
+          "word": "入院",
+          "reading": "にゅういん",
+          "meaning": "being admitted to hospital"
+        },
+        {
+          "word": "退院",
+          "reading": "たいいん",
+          "meaning": "leaving hospital"
+        },
+        {
+          "word": "延ばす",
+          "reading": "のばす",
+          "meaning": "to extend, to postpone"
+        },
+        {
+          "word": "証明書",
+          "reading": "しょうめいしょ",
+          "meaning": "certificate"
+        }
+      ],
+      "questions": [
+        {
+          "question": "グエンさんがこのメールで一番[いちばん]伝[つた]えたいことは何[なに]か。",
+          "choices": [
+            "入院[にゅういん]していたので、授業[じゅぎょう]を休[やす]んだことを謝[あやま]りたい",
+            "病院[びょういん]の証明[しょうめい]書[しょ]を、メールで送[おく]りたい",
+            "レポートを出[だ]す日[ひ]を、遅[おそ]くしてもらいたい",
+            "レポートの資料[しりょう]の集[あつ]め方[かた]を教[おし]えてもらいたい"
+          ],
+          "answer": 2,
+          "explanation": "締[し]め切[き]りを来週[らいしゅう]の水曜日[すいようび]まで延[の]ばしていただけないでしょうか is the request the whole email is built around; the hospital stay is the reason for it.",
+          "reasons": [
+            "The hospital stay is given as the reason for the request; the email never apologises for missing classes.",
+            "The certificate will be brought to the next class (次[つぎ]の授業[じゅぎょう]のときにお持[も]ちします), not sent by email.",
+            "締[し]め切[き]りを来週[らいしゅう]の水曜日[すいようび]まで延[の]ばしていただけないでしょうか is the request the whole email is built around; the hospital stay is the reason for it.",
+            "Nguyen says the materials aren't collected yet, but doesn't ask how to collect them; only more time is asked for."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r36",
+      "title": "生[う]まれた町[まち]の言葉[ことば]",
+      "kind": "short",
+      "text": "大阪[おおさか]で生[う]まれ育[そだ]った私[わたし]は、大学[だいがく]に入[はい]って東京[とうきょう]に引[ひ]っ越[こ]したとき、大阪[おおさか]の言葉[ことば]を使[つか]わないようにしていた。周[まわ]りの人[ひと]に笑[わら]われるのではないかと心配[しんぱい]だったからだ。\n\nところが、ある日[ひ]、つい「ほんまに？」と言[い]ってしまったら、友[とも]だちが「その言[い]い方[かた]、温[あたた]かい感[かん]じがしていいね」と言[い]ってくれた。それからは、無理[むり]に話[はな]し方[かた]を変[か]えるのをやめた。\n\n言葉[ことば]は、その人[ひと]が育[そだ]ってきた場所[ばしょ]を伝[つた]えるものでもある。隠[かく]す必要[ひつよう]はないのだと、今[いま]は思[おも]っている。",
+      "translation": "I was born and raised in Osaka, and when I entered university and moved to Tokyo, I tried not to use Osaka speech. I was worried that the people around me might laugh at me.\n\nBut one day, when I let slip 'Honma ni?' ('Really?'), a friend said, 'That way of saying it sounds warm. I like it.' After that, I stopped forcing myself to change the way I speak.\n\nThe way we speak also tells others about the place where we grew up. Now I think there is no need to hide it.",
+      "vocab": [
+        {
+          "word": "生まれ育つ",
+          "reading": "うまれそだつ",
+          "meaning": "to be born and raised"
+        },
+        {
+          "word": "引っ越す",
+          "reading": "ひっこす",
+          "meaning": "to move (house)"
+        },
+        {
+          "word": "つい",
+          "reading": "つい",
+          "meaning": "without meaning to"
+        },
+        {
+          "word": "無理に",
+          "reading": "むりに",
+          "meaning": "forcibly, by forcing oneself"
+        },
+        {
+          "word": "隠す",
+          "reading": "かくす",
+          "meaning": "to hide"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]が一番[いちばん]言[い]いたいことは何[なに]か。",
+          "choices": [
+            "東京[とうきょう]では、大阪[おおさか]の言葉[ことば]を使[つか]わないほうがいい",
+            "育[そだ]った場所[ばしょ]の言葉[ことば]を、無理[むり]に隠[かく]さなくてもいい",
+            "友[とも]だちと話[はな]すときは、相手[あいて]の話[はな]し方[かた]に合[あ]わせたほうがいい",
+            "大阪[おおさか]の言葉[ことば]は、東京[とうきょう]の言葉[ことば]より温[あたた]かい"
+          ],
+          "answer": 1,
+          "explanation": "The last lines: 言葉[ことば]は、その人[ひと]が育[そだ]ってきた場所[ばしょ]を伝[つた]えるものでもある。隠[かく]す必要[ひつよう]はない. Avoiding Osaka speech was what the writer used to do and then stopped.",
+          "reasons": [
+            "This was the writer's old habit, which they stopped (無理[むり]に話[はな]し方[かた]を変[か]えるのをやめた).",
+            "The last lines: 言葉[ことば]は、その人[ひと]が育[そだ]ってきた場所[ばしょ]を伝[つた]えるものでもある。隠[かく]す必要[ひつよう]はない. Avoiding Osaka speech was what the writer used to do and then stopped.",
+            "The writer says the opposite: they stopped changing their way of speaking to fit others.",
+            "The friend said one expression felt warm; the writer never compares Osaka speech with Tokyo speech."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r37",
+      "title": "寝[ね]る前[まえ]のスマートフォン",
+      "kind": "short",
+      "text": "夜[よる]、布団[ふとん]に入[はい]ってからスマートフォンを見[み]る習慣[しゅうかん]があった。ニュースや友[とも]だちの投稿[とうこう]を見[み]ているうちに、気[き]がつくと一時間[いちじかん]以上[いじょう]たっていることも多[おお]かった。朝[あさ]起[お]きるのがつらく、昼間[ひるま]も眠[ねむ]い日[ひ]が続[つづ]いていた。\n\nそこで先月[せんげつ]から、スマートフォンを寝室[しんしつ]に持[も]ち込[こ]まないことにした。充電[じゅうでん]は台所[だいどころ]でして、目覚[めざ]まし時計[どけい]を買[か]った。最初[さいしょ]の数日[すうじつ]は落[お]ち着[つ]かなかったが、今[いま]では寝[ね]る前[まえ]に本[ほん]を少[すこ]し読[よ]むようになり、前[まえ]よりずっと早[はや]く眠[ねむ]れるようになった。",
+      "translation": "I had a habit of looking at my smartphone after getting into bed at night. While looking at the news and my friends' posts, I often realised that more than an hour had passed. Getting up in the morning was hard, and day after day I was sleepy even in the daytime.\n\nSo from last month, I decided not to take my smartphone into the bedroom. I charge it in the kitchen, and I bought an alarm clock. For the first few days I felt restless, but now I read a little before going to sleep, and I can fall asleep much sooner than before.",
+      "vocab": [
+        {
+          "word": "布団",
+          "reading": "ふとん",
+          "meaning": "futon, bedding"
+        },
+        {
+          "word": "習慣",
+          "reading": "しゅうかん",
+          "meaning": "habit"
+        },
+        {
+          "word": "投稿",
+          "reading": "とうこう",
+          "meaning": "post (on social media)"
+        },
+        {
+          "word": "寝室",
+          "reading": "しんしつ",
+          "meaning": "bedroom"
+        },
+        {
+          "word": "持ち込む",
+          "reading": "もちこむ",
+          "meaning": "to bring in, to take in"
+        },
+        {
+          "word": "充電",
+          "reading": "じゅうでん",
+          "meaning": "charging (a battery)"
+        },
+        {
+          "word": "落ち着く",
+          "reading": "おちつく",
+          "meaning": "to calm down, to feel settled"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]が先月[せんげつ]から始[はじ]めたことは何[なに]か。",
+          "choices": [
+            "寝[ね]る前[まえ]に、スマートフォンでニュースを読[よ]むこと",
+            "寝室[しんしつ]で、スマートフォンを充電[じゅうでん]すること",
+            "毎朝[まいあさ]早[はや]く起[お]きて、本[ほん]を読[よ]むこと",
+            "スマートフォンを寝室[しんしつ]に持[も]って入[はい]らないこと"
+          ],
+          "answer": 3,
+          "explanation": "先月[せんげつ]から、スマートフォンを寝室[しんしつ]に持[も]ち込[こ]まないことにした. Reading the news in bed was the old habit, charging now happens in the kitchen, and the reading is done before sleep, not in the morning.",
+          "reasons": [
+            "Looking at the news in bed was the old habit that caused the problem, not the new one.",
+            "The phone is now charged in the kitchen (充電[じゅうでん]は台所[だいどころ]でして), not in the bedroom.",
+            "The writer reads a little before going to sleep (寝[ね]る前[まえ]に), not early in the morning.",
+            "先月[せんげつ]から、スマートフォンを寝室[しんしつ]に持[も]ち込[こ]まないことにした. Reading the news in bed was the old habit, charging now happens in the kitchen, and the reading is done before sleep, not in the morning."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r38",
+      "title": "ホームステイのお礼[れい]",
+      "kind": "short",
+      "text": "佐藤[さとう]さんご家族[かぞく]の皆様[みなさま]\n\n先週[せんしゅう]、無事[ぶじ]に国[くに]に帰[かえ]りました。二週間[にしゅうかん]、本当[ほんとう]にありがとうございました。\n\nお母[かあ]さんが作[つく]ってくださった料理[りょうり]の中[なか]で、特[とく]に肉[にく]じゃがが忘[わす]れられません。家族[かぞく]にも食[た]べさせたいので、もしよろしければ、作[つく]り方[かた]を教[おし]えていただけませんか。\n\nそれから、健太[けんた]くんと約束[やくそく]したサッカーのユニフォームは、昨日[きのう]郵便[ゆうびん]で送[おく]りました。来週[らいしゅう]には届[とど]くと思[おも]います。\n\n来年[らいねん]の夏[なつ]、また日本[にほん]に行[い]く予定[よてい]です。そのときは、ぜひ皆様[みなさま]にお会[あ]いしたいです。\n\nマリア",
+      "translation": "To the Sato family\n\nI got back home safely last week. Thank you so much for those two weeks.\n\nOf all the dishes your mother made for me, I especially can't forget the nikujaga. I'd like my family to taste it too, so if you don't mind, could you teach me how to make it?\n\nAlso, I sent the football uniform I promised Kenta by post yesterday. I think it will arrive next week.\n\nI'm planning to go to Japan again next summer. When I do, I'd really like to see you all.\n\nMaria",
+      "vocab": [
+        {
+          "word": "無事に",
+          "reading": "ぶじに",
+          "meaning": "safely, without trouble"
+        },
+        {
+          "word": "特に",
+          "reading": "とくに",
+          "meaning": "especially"
+        },
+        {
+          "word": "作り方",
+          "reading": "つくりかた",
+          "meaning": "how to make"
+        },
+        {
+          "word": "約束",
+          "reading": "やくそく",
+          "meaning": "promise"
+        },
+        {
+          "word": "郵便",
+          "reading": "ゆうびん",
+          "meaning": "post, mail"
+        },
+        {
+          "word": "届く",
+          "reading": "とどく",
+          "meaning": "to arrive, to be delivered"
+        }
+      ],
+      "questions": [
+        {
+          "question": "マリアさんが佐藤[さとう]さんの家族[かぞく]にお願[ねが]いしていることは何[なに]か。",
+          "choices": [
+            "肉[にく]じゃがの作[つく]り方[かた]を教[おし]えてほしい",
+            "健太[けんた]くんのサッカーのユニフォームを送[おく]ってほしい",
+            "来年[らいねん]の夏[なつ]、また家[いえ]に泊[と]めてほしい",
+            "肉[にく]じゃがを作[つく]って、自分[じぶん]の家族[かぞく]に送[おく]ってほしい"
+          ],
+          "answer": 0,
+          "explanation": "もしよろしければ、作[つく]り方[かた]を教[おし]えていただけませんか is the only request. Maria has already sent the uniform herself, and for next summer she only says she wants to meet them.",
+          "reasons": [
+            "もしよろしければ、作[つく]り方[かた]を教[おし]えていただけませんか is the only request. Maria has already sent the uniform herself, and for next summer she only says she wants to meet them.",
+            "It's the other way round: Maria sent the uniform she promised Kenta (郵便[ゆうびん]で送[おく]りました).",
+            "Maria only says she wants to meet them next summer (お会[あ]いしたいです); she doesn't ask to stay with them.",
+            "Maria wants the recipe so she can cook it for her family, not the dish itself sent to them."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r39",
+      "title": "一人[ひとり]で食[た]べる昼[ひる]ご飯[はん]",
+      "kind": "medium",
+      "text": "最近[さいきん]、一人[ひとり]で食事[しょくじ]をする人[ひと]が増[ふ]えている。一人[ひとり]で暮[く]らす人[ひと]が多[おお]くなったことや、家族[かぞく]がいても仕事[しごと]や塾[じゅく]で帰[かえ]る時間[じかん]がばらばらなことが理由[りゆう]だと言[い]われている。\n\n一人[ひとり]で食[た]べるのは寂[さび]しいことだと考[かんが]える人[ひと]は多[おお]い。私[わたし]も以前[いぜん]はそう思[おも]っていた。会社[かいしゃ]の昼休[ひるやす]みに一人[ひとり]で食堂[しょくどう]に行[い]くと、周[まわ]りから友[とも]だちがいない人[ひと]だと思[おも]われるのではないかと気[き]になって、無理[むり]に同僚[どうりょう]を誘[さそ]っていた。\n\nしかし、ある日[ひ]、忙[いそが]しくて一人[ひとり]で食[た]べたとき、意外[いがい]なことに気[き]づいた。料理[りょうり]の味[あじ]がよくわかるのだ。だれかと話[はな]しながら食[た]べていると、何[なに]を食[た]べたか覚[おぼ]えていないことも多[おお]い。一人[ひとり]なら、自分[じぶん]の好[す]きな速[はや]さで、ゆっくり味[あじ]わうことができる。\n\nもちろん、家族[かぞく]や友[とも]だちと楽[たの]しく食[た]べる時間[じかん]も大切[たいせつ]だ。大切[たいせつ]なのは、どちらがいいかを決[き]めることではなく、その日[ひ]の気分[きぶん]や体調[たいちょう]に合[あ]わせて選[えら]べることだと思[おも]う。今[いま]の私[わたし]は、週[しゅう]に二回[にかい]は一人[ひとり]で昼[ひる]ご飯[はん]を食[た]べることにしている。",
+      "translation": "Recently, more and more people eat their meals alone. The reasons given are that more people live alone, and that even people with families come home at different times because of work or cram school.\n\nMany people think eating alone is lonely. I used to think so too. When I went to the cafeteria alone during my lunch break at work, I worried that people around me might think I had no friends, so I forced myself to invite colleagues.\n\nBut one day, when I was busy and ate alone, I noticed something unexpected. I could really taste the food. When I eat while talking with someone, I often don't remember what I ate. Alone, I can eat at my own pace and savour it slowly.\n\nOf course, time spent eating happily with family and friends is important too. I think what matters is not deciding which is better, but being able to choose according to how you feel and how your body is that day. These days I make a point of eating lunch alone at least twice a week.",
+      "vocab": [
+        {
+          "word": "塾",
+          "reading": "じゅく",
+          "meaning": "cram school"
+        },
+        {
+          "word": "ばらばら",
+          "reading": "ばらばら",
+          "meaning": "scattered, all different"
+        },
+        {
+          "word": "寂しい",
+          "reading": "さびしい",
+          "meaning": "lonely"
+        },
+        {
+          "word": "同僚",
+          "reading": "どうりょう",
+          "meaning": "colleague"
+        },
+        {
+          "word": "誘う",
+          "reading": "さそう",
+          "meaning": "to invite"
+        },
+        {
+          "word": "意外",
+          "reading": "いがい",
+          "meaning": "unexpected, surprising"
+        },
+        {
+          "word": "味わう",
+          "reading": "あじわう",
+          "meaning": "to taste, to savour"
+        },
+        {
+          "word": "体調",
+          "reading": "たいちょう",
+          "meaning": "physical condition"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]が以前[いぜん]、無理[むり]に同僚[どうりょう]を誘[さそ]っていたのはなぜか。",
+          "choices": [
+            "一人[ひとり]で食堂[しょくどう]に行[い]くと、座[すわ]る席[せき]が見[み]つからなかったから",
+            "一人[ひとり]で食[た]べていると、友[とも]だちがいない人[ひと]だと思[おも]われる気[き]がしたから",
+            "同僚[どうりょう]と話[はな]しながら食[た]べるほうが、料理[りょうり]がおいしかったから",
+            "同僚[どうりょう]に、昼[ひる]ご飯[はん]はいっしょに食[た]べようと言[い]われていたから"
+          ],
+          "answer": 1,
+          "explanation": "周[まわ]りから友[とも]だちがいない人[ひと]だと思[おも]われるのではないかと気[き]になって、無理[むり]に同僚[どうりょう]を誘[さそ]っていた. The writer later finds that food tastes better alone, the opposite of choice 3.",
+          "reasons": [
+            "Finding a seat is never mentioned; the worry was about what people around would think.",
+            "周[まわ]りから友[とも]だちがいない人[ひと]だと思[おも]われるのではないかと気[き]になって、無理[むり]に同僚[どうりょう]を誘[さそ]っていた. The writer later finds that food tastes better alone, the opposite of choice 3.",
+            "The writer says the opposite: when eating while talking, they often don't remember what they ate.",
+            "The colleagues never asked; the writer invited them (無理[むり]に同僚[どうりょう]を誘[さそ]っていた)."
+          ]
+        },
+        {
+          "question": "「意外[いがい]なこと」とは何[なに]か。",
+          "choices": [
+            "一人[ひとり]で食[た]べても、周[まわ]りの人[ひと]は気[き]にしていないこと",
+            "忙[いそが]しいときは、一人[ひとり]で食[た]べるほうが早[はや]く終[お]わること",
+            "一人[ひとり]で食[た]べると、料理[りょうり]の味[あじ]がよくわかること",
+            "だれかと食[た]べると、何[なに]を食[た]べたか忘[わす]れないこと"
+          ],
+          "answer": 2,
+          "explanation": "The very next sentence explains it: 料理[りょうり]の味[あじ]がよくわかるのだ. The text says nothing about other people not caring, and eating alone means eating slowly at one's own pace.",
+          "reasons": [
+            "This may be true, but the text never says it; what the writer noticed was about taste.",
+            "The writer eats alone at their own pace and slowly (ゆっくり味[あじ]わう), not to finish faster.",
+            "The very next sentence explains it: 料理[りょうり]の味[あじ]がよくわかるのだ. The text says nothing about other people not caring, and eating alone means eating slowly at one's own pace.",
+            "It's the reverse: eating with someone, the writer often doesn't remember what they ate (覚[おぼ]えていないことも多[おお]い)."
+          ]
+        },
+        {
+          "question": "筆者[ひっしゃ]の考[かんが]えに合[あ]うのはどれか。",
+          "choices": [
+            "その日[ひ]の気分[きぶん]や体調[たいちょう]によって、一人[ひとり]で食[た]べるかだれかと食[た]べるかを選[えら]べるのがいい",
+            "一人[ひとり]で食[た]べるほうが、だれかと食[た]べるよりいい",
+            "家族[かぞく]とは、できるだけいっしょに食[た]べるようにしたほうがいい",
+            "昼[ひる]ご飯[はん]は、毎日[まいにち]一人[ひとり]で食[た]べるべきだ"
+          ],
+          "answer": 0,
+          "explanation": "大切[たいせつ]なのは、どちらがいいかを決[き]めることではなく、その日[ひ]の気分[きぶん]や体調[たいちょう]に合[あ]わせて選[えら]べること. The writer refuses to rank one way above the other and eats alone only twice a week.",
+          "reasons": [
+            "大切[たいせつ]なのは、どちらがいいかを決[き]めることではなく、その日[ひ]の気分[きぶん]や体調[たいちょう]に合[あ]わせて選[えら]べること. The writer refuses to rank one way above the other and eats alone only twice a week.",
+            "The writer says deciding which is better is not the point (どちらがいいかを決[き]めることではなく).",
+            "Eating with family is called important (大切[たいせつ]), but the writer never says to do it as much as possible.",
+            "The writer eats alone twice a week (週[しゅう]に二回[にかい]), not every day, and doesn't tell others what they should do."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r40",
+      "title": "中古品[ちゅうこひん]を買[か]う",
+      "kind": "medium",
+      "text": "最近[さいきん]、使[つか]わなくなった物[もの]をインターネットで売[う]ったり、ほかの人[ひと]が使[つか]った物[もの]を買[か]ったりする人[ひと]が増[ふ]えている。私[わたし]も去年[きょねん]、初[はじ]めて中古[ちゅうこ]の自転車[じてんしゃ]を買[か]った。新品[しんぴん]の半分[はんぶん]ぐらいの値段[ねだん]だったが、ほとんど傷[きず]もなく、今[いま]でも毎日[まいにち]問題[もんだい]なく使[つか]えている。\n\n以前[いぜん]の私[わたし]は、他人[たにん]が使[つか]った物[もの]にあまりいいイメージを持[も]っていなかった。古[ふる]くて汚[きたな]いのではないか、すぐに壊[こわ]れるのではないかと思[おも]っていたのだ。しかし、実際[じっさい]に買[か]ってみると、売[う]る人[ひと]が丁寧[ていねい]な説明[せつめい]や写真[しゃしん]を載[の]せていて、思[おも]っていたより安心[あんしん]して選[えら]ぶことができた。\n\nもちろん、気[き]をつけなければならないこともある。写真[しゃしん]ではわからない汚[よご]れがあったり、説明[せつめい]と違[ちが]う物[もの]が届[とど]いたりすることもあるそうだ。それを防[ふせ]ぐためには、売[う]る人[ひと]の評価[ひょうか]を確認[かくにん]したり、わからないことは買[か]う前[まえ]に質問[しつもん]したりすることが大切[たいせつ]だ。\n\n物[もの]を捨[す]てずに、必要[ひつよう]な人[ひと]に使[つか]ってもらう。中古[ちゅうこ]品[ひん]を買[か]うことは、お金[かね]の節約[せつやく]になるだけでなく、ごみを減[へ]らすことにもつながるのだと思[おも]う。",
+      "translation": "Recently, more and more people sell things they no longer use on the internet, or buy things other people have used. Last year I bought a second-hand bicycle for the first time. It cost about half the price of a new one, but it had hardly any scratches, and I still use it every day without any problems.\n\nI used to have a rather poor image of things other people had used. I thought they might be old and dirty, or break straight away. But when I actually bought something, the sellers had posted careful descriptions and photos, and I could choose with more peace of mind than I had expected.\n\nOf course, there are things to be careful about. Apparently there can be dirt you can't see in the photos, or an item different from the description may arrive. To prevent that, it is important to check the seller's ratings and to ask about anything you're unsure of before buying.\n\nNot throwing things away, but having people who need them use them. I think buying second-hand goods not only saves money but also leads to less rubbish.",
+      "vocab": [
+        {
+          "word": "中古",
+          "reading": "ちゅうこ",
+          "meaning": "second-hand, used"
+        },
+        {
+          "word": "新品",
+          "reading": "しんぴん",
+          "meaning": "new item"
+        },
+        {
+          "word": "傷",
+          "reading": "きず",
+          "meaning": "scratch, flaw"
+        },
+        {
+          "word": "他人",
+          "reading": "たにん",
+          "meaning": "other people"
+        },
+        {
+          "word": "丁寧",
+          "reading": "ていねい",
+          "meaning": "careful, polite"
+        },
+        {
+          "word": "載せる",
+          "reading": "のせる",
+          "meaning": "to post, to put (in a listing)"
+        },
+        {
+          "word": "防ぐ",
+          "reading": "ふせぐ",
+          "meaning": "to prevent"
+        },
+        {
+          "word": "評価",
+          "reading": "ひょうか",
+          "meaning": "rating, evaluation"
+        },
+        {
+          "word": "節約",
+          "reading": "せつやく",
+          "meaning": "saving, economising"
+        }
+      ],
+      "questions": [
+        {
+          "question": "「それ」は何[なに]を指[さ]しているか。",
+          "choices": [
+            "売[う]る人[ひと]が、丁寧[ていねい]な説明[せつめい]や写真[しゃしん]を載[の]せること",
+            "他人[たにん]が使[つか]った物[もの]に、悪[わる]いイメージを持[も]つこと",
+            "中古[ちゅうこ]の自転車[じてんしゃ]が、すぐに壊[こわ]れてしまうこと",
+            "写真[しゃしん]ではわからない汚[よご]れがあったり、説明[せつめい]と違[ちが]う物[もの]が届[とど]いたりすること"
+          ],
+          "answer": 3,
+          "explanation": "それ comes right after 写真[しゃしん]ではわからない汚[よご]れがあったり、説明[せつめい]と違[ちが]う物[もの]が届[とど]いたりすることもある, and checking ratings and asking questions are ways to prevent those problems.",
+          "reasons": [
+            "Careful descriptions are a good point the writer found, not something to prevent (防[ふせ]ぐ).",
+            "The poor image was the writer's old feeling; checking ratings is not a way to prevent a feeling.",
+            "Breaking quickly was only the writer's old fear; their bicycle still works every day (問題[もんだい]なく使[つか]えている).",
+            "それ comes right after 写真[しゃしん]ではわからない汚[よご]れがあったり、説明[せつめい]と違[ちが]う物[もの]が届[とど]いたりすることもある, and checking ratings and asking questions are ways to prevent those problems."
+          ]
+        },
+        {
+          "question": "筆者[ひっしゃ]が一番[いちばん]言[い]いたいことは何[なに]か。",
+          "choices": [
+            "中古[ちゅうこ]品[ひん]は新品[しんぴん]より安[やす]いので、できるだけ中古[ちゅうこ]品[ひん]を買[か]ったほうがいい",
+            "中古[ちゅうこ]品[ひん]を買[か]うことは、節約[せつやく]になるだけでなく、ごみを減[へ]らすことにもなる",
+            "中古[ちゅうこ]品[ひん]は問題[もんだい]が多[おお]いので、買[か]う前[まえ]によく考[かんが]えたほうがいい",
+            "インターネットで物[もの]を売[う]るときは、丁寧[ていねい]な説明[せつめい]が必要[ひつよう]だ"
+          ],
+          "answer": 1,
+          "explanation": "The closing sentence: 中古[ちゅうこ]品[ひん]を買[か]うことは、お金[かね]の節約[せつやく]になるだけでなく、ごみを減[へ]らすことにもつながる. The cautions in paragraph 3 are advice, not the main point, and the writer never says to buy second-hand as much as possible.",
+          "reasons": [
+            "Saving money is only half of the point, and the writer never says to buy second-hand whenever possible (できるだけ).",
+            "The closing sentence: 中古[ちゅうこ]品[ひん]を買[か]うことは、お金[かね]の節約[せつやく]になるだけでなく、ごみを減[へ]らすことにもつながる. The cautions in paragraph 3 are advice, not the main point, and the writer never says to buy second-hand as much as possible.",
+            "The writer mentions some things to watch out for, but their own experience was good, and they don't say there are many problems.",
+            "Careful descriptions helped the writer as a buyer; advice for sellers is not the point of the essay."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r41",
+      "title": "祖父[そふ]の畑[はたけ]",
+      "kind": "medium",
+      "text": "子[こ]どものころ、夏休[なつやす]みになると、いつも田舎[いなか]の祖父[そふ]の家[いえ]で過[す]ごした。祖父[そふ]は家[いえ]の裏[うら]に小[ちい]さな畑[はたけ]を持[も]っていて、トマトやきゅうりを育[そだ]てていた。\n\nある年[とし]、私[わたし]も自分[じぶん]で野菜[やさい]を育[そだ]ててみたいと言[い]うと、祖父[そふ]はトマトの苗[なえ]を一本[いっぽん]くれた。私[わたし]はうれしくて、毎日[まいにち]何回[なんかい]も水[みず]をやった。ところが、数日[すうじつ]後[ご]、苗[なえ]は元気[げんき]がなくなってしまった。水[みず]のやりすぎだったのだ。\n\n落[お]ち込[こ]んでいる私[わたし]に、祖父[そふ]は「野菜[やさい]は、こっちが何[なに]かしてやりたいときに育[そだ]つんじゃない。野菜[やさい]が何[なに]を必要[ひつよう]としているか、よく見[み]ることが大事[だいじ]なんだ」と言[い]った。それから私[わたし]は、毎朝[まいあさ]土[つち]を触[さわ]って、乾[かわ]いているときだけ水[みず]をやるようにした。夏休[なつやす]みの終[お]わりには、小[ちい]さいけれど赤[あか]いトマトが三[みっ]つできた。\n\n今[いま]、私[わたし]は小学校[しょうがっこう]の教師[きょうし]をしている。子[こ]どもたちに何[なに]かを教[おし]えたくなったとき、あのときの祖父[そふ]の言葉[ことば]を思[おも]い出[だ]す。教[おし]えたいことを一方的[いっぽうてき]に伝[つた]えるのではなく、まず一人一人[ひとりひとり]の様子[ようす]をよく見[み]るようにしている。",
+      "translation": "When I was a child, I always spent the summer holidays at my grandfather's house in the countryside. My grandfather had a small field behind the house, where he grew tomatoes and cucumbers.\n\nOne year, when I said I wanted to try growing vegetables myself, my grandfather gave me one tomato seedling. I was so happy that I watered it many times a day. But a few days later, the seedling started to wilt. I had given it too much water.\n\nWhen I was feeling down, my grandfather said, 'Vegetables don't grow when we feel like doing something for them. What matters is looking carefully at what the vegetable needs.' After that, I touched the soil every morning and watered only when it was dry. By the end of the summer holidays, three small but red tomatoes had grown.\n\nNow I am an elementary school teacher. When I want to teach the children something, I remember my grandfather's words from that time. Rather than passing on what I want to teach in one direction, I try first to look carefully at how each child is doing.",
+      "vocab": [
+        {
+          "word": "田舎",
+          "reading": "いなか",
+          "meaning": "the countryside"
+        },
+        {
+          "word": "裏",
+          "reading": "うら",
+          "meaning": "back, rear"
+        },
+        {
+          "word": "畑",
+          "reading": "はたけ",
+          "meaning": "field (for vegetables)"
+        },
+        {
+          "word": "苗",
+          "reading": "なえ",
+          "meaning": "seedling"
+        },
+        {
+          "word": "落ち込む",
+          "reading": "おちこむ",
+          "meaning": "to feel down"
+        },
+        {
+          "word": "乾く",
+          "reading": "かわく",
+          "meaning": "to dry"
+        },
+        {
+          "word": "教師",
+          "reading": "きょうし",
+          "meaning": "teacher"
+        },
+        {
+          "word": "一方的",
+          "reading": "いっぽうてき",
+          "meaning": "one-sided, in one direction only"
+        },
+        {
+          "word": "様子",
+          "reading": "ようす",
+          "meaning": "state, how someone is doing"
+        }
+      ],
+      "questions": [
+        {
+          "question": "トマトの苗[なえ]が元気[げんき]がなくなったのは、なぜか。",
+          "choices": [
+            "筆者[ひっしゃ]が水[みず]をやりすぎたから",
+            "筆者[ひっしゃ]が水[みず]をやるのを忘[わす]れたから",
+            "畑[はたけ]に日[ひ]が当[あ]たらなかったから",
+            "祖父[そふ]が苗[なえ]の世話[せわ]をしなかったから"
+          ],
+          "answer": 0,
+          "explanation": "水[みず]のやりすぎだったのだ: the writer watered it many times a day. Too little water and sunlight are never the problem in the text.",
+          "reasons": [
+            "水[みず]のやりすぎだったのだ: the writer watered it many times a day. Too little water and sunlight are never the problem in the text.",
+            "The writer watered it many times every day (毎日[まいにち]何回[なんかい]も水[みず]をやった), so it was never forgotten.",
+            "Sunlight is never mentioned; the text says the cause was too much water.",
+            "The seedling was the writer's own to look after; the problem was the writer's watering, not the grandfather."
+          ]
+        },
+        {
+          "question": "祖父[そふ]が言[い]いたかったことは何[なに]か。",
+          "choices": [
+            "野菜[やさい]は、手[て]をかければかけるほどよく育[そだ]つ",
+            "野菜[やさい]を育[そだ]てるのは、子[こ]どもには難[むずか]しい",
+            "野菜[やさい]が何[なに]を必要[ひつよう]としているか、よく見[み]ることが大切[たいせつ]だ",
+            "野菜[やさい]には、毎日[まいにち]決[き]まった時間[じかん]に水[みず]をやることが大切[たいせつ]だ"
+          ],
+          "answer": 2,
+          "explanation": "野菜[やさい]が何[なに]を必要[ひつよう]としているか、よく見[み]ることが大事[だいじ]なんだ. The writer's mistake was doing too much, and afterwards waters only when the soil is dry, not on a fixed schedule.",
+          "reasons": [
+            "This is the writer's mistake that the grandfather corrects: doing more is not what makes vegetables grow.",
+            "The grandfather never says this, and the writer did grow three tomatoes by the end of summer.",
+            "野菜[やさい]が何[なに]を必要[ひつよう]としているか、よく見[み]ることが大事[だいじ]なんだ. The writer's mistake was doing too much, and afterwards waters only when the soil is dry, not on a fixed schedule.",
+            "Afterwards the writer waters only when the soil is dry (乾[かわ]いているときだけ), not at a set time every day."
+          ]
+        },
+        {
+          "question": "筆者[ひっしゃ]は今[いま]、仕事[しごと]でどんなことに気[き]をつけているか。",
+          "choices": [
+            "子[こ]どもたちに、野菜[やさい]の育[そだ]て方[かた]を教[おし]えること",
+            "教[おし]えたいことを、はっきりと伝[つた]えること",
+            "子[こ]どもが失敗[しっぱい]したら、すぐに手伝[てつだ]うこと",
+            "教[おし]える前[まえ]に、一人一人[ひとりひとり]の子[こ]どもの様子[ようす]をよく見[み]ること"
+          ],
+          "answer": 3,
+          "explanation": "まず一人一人[ひとりひとり]の様子[ようす]をよく見[み]るようにしている, applying the grandfather's lesson to teaching. The writer says they avoid passing things on one-sidedly.",
+          "reasons": [
+            "The writer remembers the grandfather's words when teaching, but never says they teach vegetable growing.",
+            "The writer avoids passing on what they want to teach one-sidedly (一方的[いっぽうてき]に伝[つた]えるのではなく).",
+            "Helping straight away after a failure is never mentioned; the writer first watches how each child is doing.",
+            "まず一人一人[ひとりひとり]の様子[ようす]をよく見[み]るようにしている, applying the grandfather's lesson to teaching. The writer says they avoid passing things on one-sidedly."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r42",
+      "title": "エスカレーターの立[た]ち方[かた]",
+      "kind": "medium",
+      "text": "日本[にほん]の駅[えき]では、エスカレーターに乗[の]るとき、急[いそ]ぐ人[ひと]のために片側[かたがわ]を空[あ]けて立[た]つ習慣[しゅうかん]がある。東京[とうきょう]では左側[ひだりがわ]に立[た]ち、大阪[おおさか]では右側[みぎがわ]に立[た]つ人[ひと]が多[おお]い。\n\nしかし最近[さいきん]、鉄道[てつどう]会社[がいしゃ]は「エスカレーターでは歩[ある]かずに、二列[にれつ]で立[た]ち止[ど]まってください」と呼[よ]びかけている。エスカレーターの上[うえ]を歩[ある]くと、ほかの人[ひと]にぶつかったり、つまずいて転[ころ]んだりする危険[きけん]があるからだ。また、けがや病気[びょうき]のために、片方[かたほう]の手[て]でしか手[て]すりをつかめない人[ひと]もいる。そういう人[ひと]にとって、決[き]まった側[がわ]に立[た]たなければならないのは大変[たいへん]なことだ。\n\nとはいえ、長[なが]い間[あいだ]続[つづ]いてきた習慣[しゅうかん]を変[か]えるのは簡単[かんたん]ではない。片側[かたがわ]を空[あ]けずに立[た]っていると、後[うし]ろから来[き]た人[ひと]に嫌[いや]な顔[かお]をされることもある。そのため、自分[じぶん]だけ片側[かたがわ]を空[あ]けずに立[た]つのは勇気[ゆうき]がいるという人[ひと]も多[おお]い。\n\n一人一人[ひとりひとり]が気[き]をつけるだけでは、習慣[しゅうかん]はなかなか変[か]わらないだろう。みんなが当[あ]たり前[まえ]に二列[にれつ]で立[た]つようになるまで、駅[えき]での案内[あんない]を続[つづ]けていくことが必要[ひつよう]だと思[おも]う。",
+      "translation": "At stations in Japan, there is a custom of leaving one side of the escalator open for people in a hurry. In Tokyo most people stand on the left, and in Osaka on the right.\n\nRecently, however, railway companies have been asking people, 'Please don't walk on the escalator; stand still in two lines.' This is because walking on an escalator carries the danger of bumping into others or tripping and falling. Also, because of an injury or illness, some people can hold the handrail with only one hand. For such people, having to stand on a set side is very hard.\n\nThat said, changing a custom that has continued for so long is not easy. If you stand without leaving one side open, people coming from behind may give you an annoyed look. For that reason, many people say it takes courage to be the only one who doesn't leave a side open.\n\nThe custom will probably not change easily if it is left only to each individual to be careful. I think the stations need to keep making announcements until everyone stands in two lines as a matter of course.",
+      "vocab": [
+        {
+          "word": "片側",
+          "reading": "かたがわ",
+          "meaning": "one side"
+        },
+        {
+          "word": "空ける",
+          "reading": "あける",
+          "meaning": "to leave empty, to make room"
+        },
+        {
+          "word": "鉄道",
+          "reading": "てつどう",
+          "meaning": "railway"
+        },
+        {
+          "word": "呼びかける",
+          "reading": "よびかける",
+          "meaning": "to call on, to appeal to"
+        },
+        {
+          "word": "つまずく",
+          "reading": "つまずく",
+          "meaning": "to trip"
+        },
+        {
+          "word": "危険",
+          "reading": "きけん",
+          "meaning": "danger"
+        },
+        {
+          "word": "手すり",
+          "reading": "てすり",
+          "meaning": "handrail"
+        },
+        {
+          "word": "とはいえ",
+          "reading": "とはいえ",
+          "meaning": "that said, even so"
+        },
+        {
+          "word": "勇気",
+          "reading": "ゆうき",
+          "meaning": "courage"
+        }
+      ],
+      "questions": [
+        {
+          "question": "鉄道[てつどう]会社[がいしゃ]が、二列[にれつ]で立[た]ち止[ど]まるように呼[よ]びかけているのは、なぜか。",
+          "choices": [
+            "二列[にれつ]で立[た]つほうが、たくさんの人[ひと]を早[はや]く運[はこ]べるから",
+            "エスカレーターを歩[ある]くと、人[ひと]にぶつかったり転[ころ]んだりする危険[きけん]があるから",
+            "東京[とうきょう]と大阪[おおさか]で立[た]つ側[がわ]が違[ちが]うので、旅行[りょこう]する人[ひと]が困[こま]るから",
+            "片側[かたがわ]だけに人[ひと]が立[た]つと、エスカレーターが壊[こわ]れやすいから"
+          ],
+          "answer": 1,
+          "explanation": "エスカレーターの上[うえ]を歩[ある]くと、ほかの人[ひと]にぶつかったり、つまずいて転[ころ]んだりする危険[きけん]があるからだ. Speed, travellers and damage to the escalator are not reasons the text gives.",
+          "reasons": [
+            "Moving more people faster is not given as a reason anywhere in the text.",
+            "エスカレーターの上[うえ]を歩[ある]くと、ほかの人[ひと]にぶつかったり、つまずいて転[ころ]んだりする危険[きけん]があるからだ. Speed, travellers and damage to the escalator are not reasons the text gives.",
+            "The Tokyo/Osaka difference is described, but the text never says it causes trouble for travellers.",
+            "Damage to the escalator is never mentioned; the reasons are danger to people and those who can use only one hand."
+          ]
+        },
+        {
+          "question": "筆者[ひっしゃ]の考[かんが]えに合[あ]うのはどれか。",
+          "choices": [
+            "急[いそ]いでいる人[ひと]のために、これからも片側[かたがわ]を空[あ]けて立[た]つべきだ",
+            "一人一人[ひとりひとり]が気[き]をつければ、習慣[しゅうかん]はすぐに変[か]わる",
+            "二列[にれつ]で立[た]つのが当[あ]たり前[まえ]になるまで、駅[えき]で案内[あんない]を続[つづ]けることが必要[ひつよう]だ",
+            "習慣[しゅうかん]を変[か]えるのは難[むずか]しいので、今[いま]のままでいい"
+          ],
+          "answer": 2,
+          "explanation": "The last sentence: みんなが当[あ]たり前[まえ]に二列[にれつ]で立[た]つようになるまで、駅[えき]での案内[あんない]を続[つづ]けていくことが必要[ひつよう]だと思[おも]う. The writer admits change is hard but does not accept leaving things as they are.",
+          "reasons": [
+            "The writer supports the call to stand in two lines, not the old custom of leaving one side open.",
+            "The writer says the opposite: 一人一人[ひとりひとり]が気[き]をつけるだけでは、習慣[しゅうかん]はなかなか変[か]わらない.",
+            "The last sentence: みんなが当[あ]たり前[まえ]に二列[にれつ]で立[た]つようになるまで、駅[えき]での案内[あんない]を続[つづ]けていくことが必要[ひつよう]だと思[おも]う. The writer admits change is hard but does not accept leaving things as they are.",
+            "The writer says change is not easy (簡単[かんたん]ではない) but still wants it, through continued announcements."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r43",
+      "title": "年賀状[ねんがじょう]を減[へ]らしてみて",
+      "kind": "medium",
+      "text": "お正月[しょうがつ]に年賀状[ねんがじょう]を出[だ]す人[ひと]が、年々[ねんねん]減[へ]っているそうだ。メールやSNSで簡単[かんたん]に新年[しんねん]のあいさつができるようになったことや、はがきの値段[ねだん]が上[あ]がったことが理由[りゆう]らしい。\n\n私[わたし]も数年[すうねん]前[まえ]から、年賀状[ねんがじょう]を出[だ]すのをやめようかと考[かんが]えていた。毎年[まいとし]百枚[ひゃくまい]近[ちか]く書[か]くのは、年末[ねんまつ]の忙[いそが]しい時期[じき]にはかなり大変[たいへん]だったからだ。\n\nそこで去年[きょねん]、思[おも]い切[き]って枚数[まいすう]を減[へ]らすことにした。会社[かいしゃ]の関係[かんけい]の人[ひと]には出[だ]すのをやめて、ふだんなかなか会[あ]えない友人[ゆうじん]や、お世話[せわ]になった先生[せんせい]だけに書[か]くことにしたのだ。枚数[まいすう]は三十枚[さんじゅうまい]ほどになった。\n\nすると、不思議[ふしぎ]なことに、年賀状[ねんがじょう]を書[か]く時間[じかん]が楽[たの]しくなった。一枚一枚[いちまいいちまい]、相手[あいて]の顔[かお]を思[おも]い浮[う]かべながら、印刷[いんさつ]した文[ぶん]の横[よこ]に短[みじか]い言葉[ことば]を手[て]で書[か]き加[くわ]えた。返事[へんじ]の年賀状[ねんがじょう]にも、「元気[げんき]そうでよかった」「今度[こんど]会[あ]おう」などと書[か]いてあって、うれしかった。\n\n数[かず]を減[へ]らしたことで、かえって一枚[いちまい]の重[おも]さに気[き]づくことができた。年賀状[ねんがじょう]は、ただの習慣[しゅうかん]ではなく、人[ひと]との関係[かんけい]を大切[たいせつ]にするためのものなのだと思[おも]う。",
+      "translation": "The number of people who send New Year's cards is apparently falling year by year. The reasons seem to be that people can now easily send New Year greetings by email or social media, and that the price of postcards has gone up.\n\nFor several years I had also been thinking of giving up New Year's cards. Writing nearly a hundred every year was quite hard during the busy end of the year.\n\nSo last year I made up my mind to cut down the number. I stopped sending them to people I know through work and decided to write only to friends I rarely get to see and teachers who had looked after me. The number came to about thirty.\n\nThen, strangely, the time spent writing the cards became enjoyable. Picturing each person's face as I went, card by card, I added a few words by hand next to the printed message. The cards I got back said things like 'Glad you seem well' and 'Let's meet up soon,' and I was happy.\n\nBy writing fewer, I actually came to realise how much each single card means. I think New Year's cards are not just a custom but something for valuing our relationships with people.",
+      "vocab": [
+        {
+          "word": "年賀状",
+          "reading": "ねんがじょう",
+          "meaning": "New Year's greeting card"
+        },
+        {
+          "word": "年々",
+          "reading": "ねんねん",
+          "meaning": "year by year"
+        },
+        {
+          "word": "思い切って",
+          "reading": "おもいきって",
+          "meaning": "making up one's mind, boldly"
+        },
+        {
+          "word": "枚数",
+          "reading": "まいすう",
+          "meaning": "number of sheets/cards"
+        },
+        {
+          "word": "思い浮かべる",
+          "reading": "おもいうかべる",
+          "meaning": "to picture, to call to mind"
+        },
+        {
+          "word": "書き加える",
+          "reading": "かきくわえる",
+          "meaning": "to add (in writing)"
+        },
+        {
+          "word": "かえって",
+          "reading": "かえって",
+          "meaning": "on the contrary, rather"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]が、年賀状[ねんがじょう]を出[だ]すのをやめようかと考[かんが]えていたのは、なぜか。",
+          "choices": [
+            "はがきの値段[ねだん]が上[あ]がったから",
+            "メールのほうが、簡単[かんたん]にあいさつができるから",
+            "会社[かいしゃ]の人[ひと]から、年賀状[ねんがじょう]が来[こ]なくなったから",
+            "年末[ねんまつ]の忙[いそが]しい時期[じき]に、百枚[ひゃくまい]近[ちか]く書[か]くのが大変[たいへん]だったから"
+          ],
+          "answer": 3,
+          "explanation": "毎年[まいとし]百枚[ひゃくまい]近[ちか]く書[か]くのは、年末[ねんまつ]の忙[いそが]しい時期[じき]にはかなり大変[たいへん]だったからだ. Postcard prices and email are the reasons given for people in general, not the writer's own reason.",
+          "reasons": [
+            "Higher postcard prices are given as a reason why people in general send fewer cards, not the writer's own reason.",
+            "Email and social media are also a general reason (理由[りゆう]らしい); the writer's reason was the work of writing so many.",
+            "Nothing is said about cards from work stopping; it was the writer who stopped sending to work contacts.",
+            "毎年[まいとし]百枚[ひゃくまい]近[ちか]く書[か]くのは、年末[ねんまつ]の忙[いそが]しい時期[じき]にはかなり大変[たいへん]だったからだ. Postcard prices and email are the reasons given for people in general, not the writer's own reason."
+          ]
+        },
+        {
+          "question": "去年[きょねん]、筆者[ひっしゃ]はどうしたか。",
+          "choices": [
+            "なかなか会[あ]えない友人[ゆうじん]や、世話[せわ]になった先生[せんせい]にだけ年賀状[ねんがじょう]を出[だ]した",
+            "会社[かいしゃ]の関係[かんけい]の人[ひと]にだけ年賀状[ねんがじょう]を出[だ]した",
+            "年賀状[ねんがじょう]をやめて、メールで新年[しんねん]のあいさつをした",
+            "印刷[いんさつ]をやめて、全部[ぜんぶ]の文[ぶん]を手[て]で書[か]いた"
+          ],
+          "answer": 0,
+          "explanation": "ふだんなかなか会[あ]えない友人[ゆうじん]や、お世話[せわ]になった先生[せんせい]だけに書[か]くことにした. Work contacts were the ones dropped, and the writer still printed the cards, adding a few words by hand.",
+          "reasons": [
+            "ふだんなかなか会[あ]えない友人[ゆうじん]や、お世話[せわ]になった先生[せんせい]だけに書[か]くことにした. Work contacts were the ones dropped, and the writer still printed the cards, adding a few words by hand.",
+            "It's the reverse: the writer stopped sending cards to work contacts (会社[かいしゃ]の関係[かんけい]の人[ひと]には出[だ]すのをやめて).",
+            "The writer didn't give up the cards; they cut the number to about thirty.",
+            "The cards were still printed; the writer only added short words by hand next to the printed text (印刷[いんさつ]した文[ぶん]の横[よこ]に)."
+          ]
+        },
+        {
+          "question": "筆者[ひっしゃ]が一番[いちばん]言[い]いたいことは何[なに]か。",
+          "choices": [
+            "年賀状[ねんがじょう]は時間[じかん]がかかるので、出[だ]さなくてもいい",
+            "年賀状[ねんがじょう]は印刷[いんさつ]しないで、手[て]で書[か]いたほうがいい",
+            "年賀状[ねんがじょう]は、人[ひと]との関係[かんけい]を大切[たいせつ]にするためのものだ",
+            "年賀状[ねんがじょう]は、たくさん出[だ]せば出[だ]すほどいい"
+          ],
+          "answer": 2,
+          "explanation": "The conclusion: 年賀状[ねんがじょう]は、ただの習慣[しゅうかん]ではなく、人[ひと]との関係[かんけい]を大切[たいせつ]にするためのもの. The writer kept sending cards, still printed them, and found that fewer cards meant more to each person.",
+          "reasons": [
+            "The writer kept sending cards and found writing them enjoyable; they never say people needn't send them.",
+            "The writer still printed the cards and only added a few words by hand; they don't argue against printing.",
+            "The conclusion: 年賀状[ねんがじょう]は、ただの習慣[しゅうかん]ではなく、人[ひと]との関係[かんけい]を大切[たいせつ]にするためのもの. The writer kept sending cards, still printed them, and found that fewer cards meant more to each person.",
+            "The writer found the opposite: sending fewer made them notice the weight of each card (一枚[いちまい]の重[おも]さ)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r44",
+      "title": "手[て]で書[か]くメモ",
+      "kind": "medium",
+      "text": "会議[かいぎ]や授業[じゅぎょう]で、パソコンを使[つか]ってメモを取[と]る人[ひと]が増[ふ]えた。速[はや]く打[う]てるし、後[あと]で探[さが]すのも簡単[かんたん]だ。私[わたし]も数年[すうねん]前[まえ]までは、すべてのメモをパソコンで取[と]っていた。\n\nところが、ある時[とき]、会議[かいぎ]の後[あと]に上司[じょうし]から「さっきの話[はなし]、どう思[おも]った？」と聞[き]かれて、うまく答[こた]えられなかった。メモを見[み]ると、話[はな]された内容[ないよう]はほとんど全部[ぜんぶ]書[か]いてある。それなのに、自分[じぶん]の意見[いけん]が出[で]てこないのだ。聞[き]いたことをそのまま打[う]つのに一生懸命[いっしょうけんめい]で、内容[ないよう]について考[かんが]えていなかったのだと思[おも]う。\n\nそれ以来[いらい]、会議[かいぎ]ではノートとペンを使[つか]うようにしている。手[て]で書[か]くのは時間[じかん]がかかるので、全部[ぜんぶ]は書[か]けない。そのため、何[なに]が大切[たいせつ]かを考[かんが]えながら、短[みじか]い言葉[ことば]で書[か]くようになった。メモの量[りょう]は前[まえ]より減[へ]ったが、会議[かいぎ]の内容[ないよう]は前[まえ]よりよく覚[おぼ]えている。\n\nもちろん、パソコンが便利[べんり]な場面[ばめん]もある。たくさんの数字[すうじ]を記録[きろく]するときなどは、今[いま]でもパソコンを使[つか]っている。目的[もくてき]によって使[つか]い分[わ]けることが大切[たいせつ]なのだろう。",
+      "translation": "More people now take notes on a computer in meetings and classes. You can type fast, and finding things later is easy. Until a few years ago, I also took all my notes on a computer.\n\nBut one time after a meeting, my boss asked me, 'What did you think of that discussion?' and I couldn't answer well. When I looked at my notes, almost everything that had been said was written there. Even so, no opinion of my own came out. I think I was so busy typing what I heard word for word that I hadn't been thinking about the content.\n\nSince then, I have been using a notebook and pen in meetings. Writing by hand takes time, so I can't write everything down. Because of that, I have started writing in short words while thinking about what is important. I take fewer notes than before, but I remember the content of meetings better than before.\n\nOf course, there are situations where a computer is handy. When recording a lot of figures, for example, I still use a computer. What matters, I suppose, is using each one according to the purpose.",
+      "vocab": [
+        {
+          "word": "上司",
+          "reading": "じょうし",
+          "meaning": "boss, superior"
+        },
+        {
+          "word": "内容",
+          "reading": "ないよう",
+          "meaning": "content"
+        },
+        {
+          "word": "一生懸命",
+          "reading": "いっしょうけんめい",
+          "meaning": "with all one's effort"
+        },
+        {
+          "word": "〜以来",
+          "reading": "いらい",
+          "meaning": "since ~"
+        },
+        {
+          "word": "量",
+          "reading": "りょう",
+          "meaning": "amount, quantity"
+        },
+        {
+          "word": "場面",
+          "reading": "ばめん",
+          "meaning": "situation, scene"
+        },
+        {
+          "word": "記録",
+          "reading": "きろく",
+          "meaning": "record, recording"
+        },
+        {
+          "word": "使い分ける",
+          "reading": "つかいわける",
+          "meaning": "to use different things for different purposes"
+        }
+      ],
+      "questions": [
+        {
+          "question": "上司[じょうし]に聞[き]かれて、筆者[ひっしゃ]がうまく答[こた]えられなかったのは、なぜか。",
+          "choices": [
+            "メモに、会議[かいぎ]の内容[ないよう]があまり書[か]いてなかったから",
+            "聞[き]いたことをそのまま打[う]つのに一生懸命[いっしょうけんめい]で、内容[ないよう]について考[かんが]えていなかったから",
+            "パソコンの調子[ちょうし]が悪[わる]くて、メモが見[み]られなかったから",
+            "上司[じょうし]の質問[しつもん]の意味[いみ]が、よくわからなかったから"
+          ],
+          "answer": 1,
+          "explanation": "聞[き]いたことをそのまま打[う]つのに一生懸命[いっしょうけんめい]で、内容[ないよう]について考[かんが]えていなかった. The notes actually contained almost everything that was said.",
+          "reasons": [
+            "The notes had almost everything in them (ほとんど全部[ぜんぶ]書[か]いてある); the problem was the writer's own opinion.",
+            "聞[き]いたことをそのまま打[う]つのに一生懸命[いっしょうけんめい]で、内容[ないよう]について考[かんが]えていなかった. The notes actually contained almost everything that was said.",
+            "The writer did look at the notes (メモを見[み]ると), so there was no problem with the computer.",
+            "Nothing suggests the question was unclear; the writer simply had no opinion of their own ready."
+          ]
+        },
+        {
+          "question": "筆者[ひっしゃ]は今[いま]、どのようにメモを取[と]っているか。",
+          "choices": [
+            "会議[かいぎ]では手[て]で書[か]き、たくさんの数字[すうじ]を記録[きろく]するときはパソコンを使[つか]う",
+            "どんなときも、ノートとペンだけを使[つか]っている",
+            "会議[かいぎ]で話[はな]されたことを、全部[ぜんぶ]手[て]で書[か]くようにしている",
+            "パソコンで、大切[たいせつ]なことだけを短[みじか]く打[う]つようにしている"
+          ],
+          "answer": 0,
+          "explanation": "会議[かいぎ]ではノートとペンを使[つか]う, but たくさんの数字[すうじ]を記録[きろく]するときなどは、今[いま]でもパソコンを使[つか]っている. Writing by hand means the writer can't take everything down.",
+          "reasons": [
+            "会議[かいぎ]ではノートとペンを使[つか]う, but たくさんの数字[すうじ]を記録[きろく]するときなどは、今[いま]でもパソコンを使[つか]っている. Writing by hand means the writer can't take everything down.",
+            "The writer still uses a computer for recording lots of figures (今[いま]でもパソコンを使[つか]っている).",
+            "Writing by hand is slow, so the writer can't write everything (全部[ぜんぶ]は書[か]けない) and picks out what is important.",
+            "The short, selective notes are written by hand in a notebook (ノートとペン), not typed on a computer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r45",
+      "title": "駅前[えきまえ]の小[ちい]さな本屋[ほんや]",
+      "kind": "long",
+      "text": "私[わたし]の住[す]んでいる町[まち]の駅前[えきまえ]に、小[ちい]さな本屋[ほんや]がある。店[みせ]の広[ひろ]さはコンビニの半分[はんぶん]ほどで、並[なら]んでいる本[ほん]の数[かず]も多[おお]くない。インターネットで何[なん]でもすぐに買[か]える時代[じだい]に、こんな小[ちい]さな店[みせ]がなぜ続[つづ]いているのか、私[わたし]はずっと不思議[ふしぎ]に思[おも]っていた。\n\nある雨[あめ]の日[ひ]、バスを待[ま]つ間[あいだ]に、初[はじ]めてその店[みせ]に入[はい]ってみた。まず驚[おどろ]いたのは、本[ほん]の並[なら]べ方[かた]だ。大[おお]きな本屋[ほんや]のように「小説[しょうせつ]」「料理[りょうり]」などと分[わ]けるのではなく、「眠[ねむ]れない夜[よる]に読[よ]む本[ほん]」「旅[たび]に出[で]たくなる本[ほん]」というように、店主[てんしゅ]が考[かんが]えたテーマごとに並[なら]べてあった。それぞれの本[ほん]には、店主[てんしゅ]が手[て]で書[か]いた短[みじか]い紹介[しょうかい]の文[ぶん]がついている。読[よ]んでいるうちに、ふだんは手[て]に取[と]らないような本[ほん]まで読[よ]みたくなり、結局[けっきょく]二冊[にさつ]も買[か]ってしまった。\n\nレジで店主[てんしゅ]に話[はなし]を聞[き]くと、この店[みせ]は父親[ちちおや]から受[う]け継[つ]いだもので、十年[じゅうねん]前[まえ]に一度[いちど]、閉[し]めようと思[おも]ったことがあるという。客[きゃく]が減[へ]り、売[う]り上[あ]げが毎年[まいとし]下[さ]がっていたからだ。しかし、そのとき店主[てんしゅ]は考[かんが]えた。本[ほん]の数[かず]では、大[おお]きな店[みせ]やインターネットには勝[か]てない。それなら、ここでしかできない本[ほん]との出会[であ]いを作[つく]ろう、と。それから、自分[じぶん]が本当[ほんとう]にすすめたい本[ほん]だけを選[えら]んで置[お]くようにしたそうだ。\n\nインターネットで本[ほん]を買[か]うとき、私[わたし]たちは多[おお]くの場合[ばあい]、自分[じぶん]が読[よ]みたい本[ほん]を自分[じぶん]で探[さが]す。とても便利[べんり]だが、自分[じぶん]の興味[きょうみ]の外[そと]にある本[ほん]に出会[であ]うことは少[すく]ない。あの店[みせ]が大切[たいせつ]にしているのは、まさにその「思[おも]いがけない出会[であ]い」なのだと思[おも]う。\n\nそれ以来[いらい]、私[わたし]は月[つき]に一度[いちど]はその店[みせ]に寄[よ]るようになった。行[い]くたびにテーマが少[すこ]しずつ変[か]わっているのも、楽[たの]しみの一[ひと]つだ。便利[べんり]さだけを考[かんが]えれば、インターネットで十分[じゅうぶん]かもしれない。けれども、人[ひと]が選[えら]んだ本[ほん]との出会[であ]いには、それとは違[ちが]う価値[かち]があるのではないだろうか。",
+      "translation": "In front of the station in the town where I live, there is a small bookshop. The shop is about half the size of a convenience store, and it doesn't have many books on its shelves. In an age when you can buy anything instantly on the internet, I had always wondered why such a small shop kept going.\n\nOne rainy day, while waiting for a bus, I went into the shop for the first time. The first thing that surprised me was how the books were arranged. Instead of dividing them into 'novels,' 'cooking' and so on, like a big bookshop, they were arranged by themes the owner had thought up, such as 'Books to read on sleepless nights' and 'Books that make you want to travel.' Each book had a short handwritten introduction by the owner. As I read them, I wanted to read even books I would not usually pick up, and in the end I bought two.\n\nWhen I talked with the owner at the till, he told me that he had taken the shop over from his father, and that ten years earlier he had once thought of closing it. Customers had decreased and sales were falling every year. But then the owner thought: in the number of books, I can't beat big shops or the internet. In that case, let's create encounters with books that can only happen here. Since then, he says, he has chosen and stocked only books he truly wants to recommend.\n\nWhen we buy books on the internet, in most cases we look for the books we want to read ourselves. It is very convenient, but we rarely come across books outside our own interests. I think what that shop values is exactly those 'unexpected encounters.'\n\nSince then I have stopped by the shop at least once a month. One of the pleasures is that the themes have changed a little each time I go. If you think only of convenience, the internet may be enough. But don't encounters with books chosen by a person have a value different from that?",
+      "vocab": [
+        {
+          "word": "時代",
+          "reading": "じだい",
+          "meaning": "age, era"
+        },
+        {
+          "word": "店主",
+          "reading": "てんしゅ",
+          "meaning": "shop owner"
+        },
+        {
+          "word": "紹介",
+          "reading": "しょうかい",
+          "meaning": "introduction"
+        },
+        {
+          "word": "結局",
+          "reading": "けっきょく",
+          "meaning": "in the end"
+        },
+        {
+          "word": "受け継ぐ",
+          "reading": "うけつぐ",
+          "meaning": "to take over, to inherit"
+        },
+        {
+          "word": "売り上げ",
+          "reading": "うりあげ",
+          "meaning": "sales"
+        },
+        {
+          "word": "出会い",
+          "reading": "であい",
+          "meaning": "encounter, meeting"
+        },
+        {
+          "word": "思いがけない",
+          "reading": "おもいがけない",
+          "meaning": "unexpected"
+        },
+        {
+          "word": "価値",
+          "reading": "かち",
+          "meaning": "value"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]が初[はじ]めてその店[みせ]に入[はい]ったとき、まず驚[おどろ]いたことは何[なに]か。",
+          "choices": [
+            "店[みせ]の広[ひろ]さが、コンビニの半分[はんぶん]ほどしかなかったこと",
+            "店主[てんしゅ]が、客[きゃく]一人一人[ひとりひとり]に合[あ]う本[ほん]をすすめてくれたこと",
+            "本[ほん]が店主[てんしゅ]の考[かんが]えたテーマごとに並[なら]べてあり、手[て]書[が]きの紹介[しょうかい]がついていたこと",
+            "小説[しょうせつ]や料理[りょうり]など、本[ほん]の種類[しゅるい]がとても多[おお]かったこと"
+          ],
+          "answer": 2,
+          "explanation": "まず驚[おどろ]いたのは、本[ほん]の並[なら]べ方[かた]だ: books were arranged by the owner's themes, each with a handwritten introduction. The shop's size was known before going in, and it does not sort by genre.",
+          "reasons": [
+            "The writer knew the shop was small from the start (first paragraph); the surprise came from how the books were arranged.",
+            "The owner recommends books through handwritten introductions on each book, not by advising each customer in person.",
+            "まず驚[おどろ]いたのは、本[ほん]の並[なら]べ方[かた]だ: books were arranged by the owner's themes, each with a handwritten introduction. The shop's size was known before going in, and it does not sort by genre.",
+            "The shop does not sort books into 小説[しょうせつ] or 料理[りょうり] like a big bookshop, and it has few books."
+          ]
+        },
+        {
+          "question": "十年[じゅうねん]前[まえ]、店主[てんしゅ]はどう考[かんが]えたか。",
+          "choices": [
+            "本[ほん]の数[かず]を増[ふ]やして、大[おお]きな店[みせ]に負[ま]けないようにしよう",
+            "この店[みせ]でしかできない、本[ほん]との出会[であ]いを作[つく]ろう",
+            "父親[ちちおや]から受[う]け継[つ]いだ店[みせ]なので、閉[し]めるわけにはいかない",
+            "インターネットでも本[ほん]を売[う]るようにしよう"
+          ],
+          "answer": 1,
+          "explanation": "本[ほん]の数[かず]では…勝[か]てない。それなら、ここでしかできない本[ほん]との出会[であ]いを作[つく]ろう. The owner gave up competing on numbers and never mentions the father as a reason to stay open.",
+          "reasons": [
+            "The owner thought the opposite: in numbers he could not beat big shops (本[ほん]の数[かず]では…勝[か]てない).",
+            "本[ほん]の数[かず]では…勝[か]てない。それなら、ここでしかできない本[ほん]との出会[であ]いを作[つく]ろう. The owner gave up competing on numbers and never mentions the father as a reason to stay open.",
+            "The shop did come from his father, but the text gives a different idea as what made him keep going.",
+            "Selling online is never mentioned; the owner decided he could not win against the internet on numbers."
+          ]
+        },
+        {
+          "question": "「それとは違[ちが]う価値[かち]」の「それ」は何[なに]を指[さ]しているか。",
+          "choices": [
+            "店主[てんしゅ]が選[えら]んだ本[ほん]との出会[であ]い",
+            "行[い]くたびにテーマが変[か]わる楽[たの]しみ",
+            "小[ちい]さな本屋[ほんや]の売[う]り上[あ]げ",
+            "インターネットで本[ほん]を買[か]う便利[べんり]さ"
+          ],
+          "answer": 3,
+          "explanation": "The sentence before says 便利[べんり]さだけを考[かんが]えれば、インターネットで十分[じゅうぶん]かもしれない; それ is the convenience of buying online, which the writer contrasts with books chosen by a person.",
+          "reasons": [
+            "Encounters with books chosen by a person are the thing that has the different value, so they can't be what it differs from.",
+            "The changing themes are a pleasure the writer mentions earlier, but the sentence before それ is about the internet.",
+            "Sales are mentioned only in the owner's story; they aren't what 'a different value' is compared with.",
+            "The sentence before says 便利[べんり]さだけを考[かんが]えれば、インターネットで十分[じゅうぶん]かもしれない; それ is the convenience of buying online, which the writer contrasts with books chosen by a person."
+          ]
+        },
+        {
+          "question": "筆者[ひっしゃ]が一番[いちばん]言[い]いたいことは何[なに]か。",
+          "choices": [
+            "人[ひと]が選[えら]んだ本[ほん]との出会[であ]いには、便利[べんり]さとは違[ちが]う価値[かち]がある",
+            "小[ちい]さな本屋[ほんや]も、大[おお]きな店[みせ]のように本[ほん]の数[かず]を増[ふ]やすべきだ",
+            "本[ほん]は、インターネットより本屋[ほんや]で買[か]うほうが安[やす]い",
+            "本[ほん]は、自分[じぶん]が読[よ]みたいものを自分[じぶん]で探[さが]して買[か]うのがいちばんいい"
+          ],
+          "answer": 0,
+          "explanation": "The final sentence: 人[ひと]が選[えら]んだ本[ほん]との出会[であ]いには、それとは違[ちが]う価値[かち]がある. The essay praises the owner's chosen themes, not more stock, and says searching for books yourself rarely leads beyond your own interests.",
+          "reasons": [
+            "The final sentence: 人[ひと]が選[えら]んだ本[ほん]との出会[であ]いには、それとは違[ちが]う価値[かち]がある. The essay praises the owner's chosen themes, not more stock, and says searching for books yourself rarely leads beyond your own interests.",
+            "The owner deliberately chose not to compete on numbers; the writer praises that choice.",
+            "Prices are never compared in the text.",
+            "The writer says searching for yourself rarely brings books outside your interests (興味[きょうみ]の外[そと]にある本[ほん]に出会[であ]うことは少[すく]ない)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r46",
+      "title": "「わからない」と言[い]えること",
+      "kind": "long",
+      "text": "二十歳[はたち]のとき、一年間[いちねんかん]カナダの大学[だいがく]に留学[りゅうがく]した。英語[えいご]には少[すこ]し自信[じしん]があったが、授業[じゅぎょう]が始[はじ]まると、すぐにその自信[じしん]はなくなった。先生[せんせい]の話[はなし]が速[はや]くて、半分[はんぶん]ぐらいしかわからないのだ。\n\nそれでも私[わたし]は、わからないと言[い]うことができなかった。日本[にほん]の学校[がっこう]では、授業[じゅぎょう]中[ちゅう]に質問[しつもん]する学生[がくせい]はあまりいなかった。みんなの前[まえ]で「わかりません」と言[い]うのは恥[は]ずかしいことだと、ずっと思[おも]っていたのだ。だから、わかったふりをしてうなずき、授業[じゅぎょう]の後[あと]で一人[ひとり]で教科書[きょうかしょ]を読[よ]んで、何[なん]とかついていこうとした。\n\nところが、最初[さいしょ]のテストの結果[けっか]はひどいものだった。授業[じゅぎょう]で先生[せんせい]が大切[たいせつ]だと言[い]っていたところを、私[わたし]はまったく理解[りかい]していなかったのだ。落[お]ち込[こ]んで先生[せんせい]の研究[けんきゅう]室[しつ]に行[い]くと、先生[せんせい]は少[すこ]し驚[おどろ]いた顔[かお]をして、「どうしてもっと早[はや]く聞[き]きに来[こ]なかったの？」と言[い]った。そして、わからないことを質問[しつもん]するのは恥[は]ずかしいことではなく、真剣[しんけん]に学[まな]ぼうとしている証拠[しょうこ]だと教[おし]えてくれた。\n\nそれから、私[わたし]は少[すこ]しずつ授業[じゅぎょう]中[ちゅう]に手[て]を挙[あ]げるようになった。最初[さいしょ]は声[こえ]が震[ふる]えたが、私[わたし]が質問[しつもん]すると、ほかの学生[がくせい]から「実[じつ]は私[わたし]もそこがわからなかった」と言[い]われることがよくあった。わからないのは自分[じぶん]だけではなかったのだ。質問[しつもん]をきっかけにクラスメートと話[はな]すことも増[ふ]え、留学[りゅうがく]生活[せいかつ]はずっと楽[たの]しくなった。\n\n日本[にほん]に帰[かえ]って会社[かいしゃ]で働[はたら]くようになった今[いま]も、この経験[けいけん]は役[やく]に立[た]っている。仕事[しごと]でわからないことがあったら、その場[ば]で聞[き]くようにしている。わかったふりをして、後[あと]で大[おお]きな失敗[しっぱい]をするより、そのほうがずっといい。「わからない」と言[い]えることは、弱[よわ]さではなく、成長[せいちょう]するための力[ちから]なのだと思[おも]う。",
+      "translation": "When I was twenty, I studied abroad at a university in Canada for a year. I was a little confident in my English, but once classes began, that confidence soon disappeared. The teachers spoke quickly, and I understood only about half.\n\nEven so, I couldn't say that I didn't understand. At school in Japan, few students asked questions in class. I had always thought that saying 'I don't understand' in front of everyone was embarrassing. So I pretended to understand and nodded, then read the textbook alone after class and tried somehow to keep up.\n\nBut the results of the first test were terrible. I had completely failed to understand the parts the teacher had said in class were important. When I went, feeling down, to the teacher's office, she looked a little surprised and said, 'Why didn't you come and ask sooner?' Then she told me that asking about what you don't understand is not embarrassing but proof that you are trying to learn seriously.\n\nAfter that, little by little, I began raising my hand in class. At first my voice shook, but when I asked questions, other students often told me, 'Actually, I didn't understand that part either.' I wasn't the only one who didn't understand. Questions became a way into conversations with classmates, and my life as an exchange student became much more enjoyable.\n\nNow that I am back in Japan and working for a company, this experience still helps me. When there is something I don't understand at work, I make a point of asking on the spot. That is much better than pretending to understand and then making a big mistake later. I think being able to say 'I don't understand' is not a weakness but a strength for growing.",
+      "vocab": [
+        {
+          "word": "留学",
+          "reading": "りゅうがく",
+          "meaning": "studying abroad"
+        },
+        {
+          "word": "自信",
+          "reading": "じしん",
+          "meaning": "confidence"
+        },
+        {
+          "word": "〜ふりをする",
+          "reading": "ふりをする",
+          "meaning": "to pretend to ~"
+        },
+        {
+          "word": "うなずく",
+          "reading": "うなずく",
+          "meaning": "to nod"
+        },
+        {
+          "word": "理解",
+          "reading": "りかい",
+          "meaning": "understanding"
+        },
+        {
+          "word": "真剣",
+          "reading": "しんけん",
+          "meaning": "serious, earnest"
+        },
+        {
+          "word": "証拠",
+          "reading": "しょうこ",
+          "meaning": "proof, evidence"
+        },
+        {
+          "word": "震える",
+          "reading": "ふるえる",
+          "meaning": "to shake, to tremble"
+        },
+        {
+          "word": "成長",
+          "reading": "せいちょう",
+          "meaning": "growth"
+        }
+      ],
+      "questions": [
+        {
+          "question": "筆者[ひっしゃ]が、授業[じゅぎょう]中[ちゅう]に「わからない」と言[い]えなかったのは、なぜか。",
+          "choices": [
+            "英語[えいご]で質問[しつもん]する方法[ほうほう]が、わからなかったから",
+            "先生[せんせい]に、授業[じゅぎょう]中[ちゅう]は質問[しつもん]しないように言[い]われていたから",
+            "教科書[きょうかしょ]を読[よ]めば、全部[ぜんぶ]わかると思[おも]っていたから",
+            "みんなの前[まえ]で「わかりません」と言[い]うのは、恥[は]ずかしいことだと思[おも]っていたから"
+          ],
+          "answer": 3,
+          "explanation": "みんなの前[まえ]で「わかりません」と言[い]うのは恥[は]ずかしいことだと、ずっと思[おも]っていた. Reading the textbook alone was what the writer did instead of asking, not the reason for not asking.",
+          "reasons": [
+            "The writer's English problem was understanding fast speech; not knowing how to ask a question is never mentioned.",
+            "The teacher said the opposite, asking why the writer hadn't come to ask sooner.",
+            "Reading the textbook was the writer's way of trying to keep up after keeping quiet (だから…読[よ]んで), not the reason for keeping quiet.",
+            "みんなの前[まえ]で「わかりません」と言[い]うのは恥[は]ずかしいことだと、ずっと思[おも]っていた. Reading the textbook alone was what the writer did instead of asking, not the reason for not asking."
+          ]
+        },
+        {
+          "question": "先生[せんせい]は、質問[しつもん]することについて、どう言[い]ったか。",
+          "choices": [
+            "真剣[しんけん]に学[まな]ぼうとしている証拠[しょうこ]だ",
+            "授業[じゅぎょう]中[ちゅう]ではなく、授業[じゅぎょう]の後[あと]に研究[けんきゅう]室[しつ]で聞[き]くほうがいい",
+            "ほかの学生[がくせい]の迷惑[めいわく]になるので、少[すく]なくしたほうがいい",
+            "恥[は]ずかしいことだが、留学[りゅうがく]生[せい]にはしかたがない"
+          ],
+          "answer": 0,
+          "explanation": "質問[しつもん]するのは恥[は]ずかしいことではなく、真剣[しんけん]に学[まな]ぼうとしている証拠[しょうこ]だ. The teacher only asked why the writer hadn't come sooner; she didn't say questions belong in her office rather than in class.",
+          "reasons": [
+            "質問[しつもん]するのは恥[は]ずかしいことではなく、真剣[しんけん]に学[まな]ぼうとしている証拠[しょうこ]だ. The teacher only asked why the writer hadn't come sooner; she didn't say questions belong in her office rather than in class.",
+            "The teacher asked why the writer hadn't come sooner, but never said office questions are better than asking in class.",
+            "Other students actually welcomed the questions (実[じつ]は私[わたし]もそこがわからなかった); the teacher never calls them a nuisance.",
+            "The teacher says asking is not embarrassing at all (恥[は]ずかしいことではなく)."
+          ]
+        },
+        {
+          "question": "「そのほうがずっといい」の「そのほう」とは、どうすることか。",
+          "choices": [
+            "わかったふりをして、後[あと]で一人[ひとり]で調[しら]べること",
+            "わからないことがあっても、仕事[しごと]を続[つづ]けること",
+            "仕事[しごと]でわからないことを、その場[ば]で聞[き]くこと",
+            "大[おお]きな失敗[しっぱい]をしてから、上司[じょうし]に相談[そうだん]すること"
+          ],
+          "answer": 2,
+          "explanation": "The sentence before: 仕事[しごと]でわからないことがあったら、その場[ば]で聞[き]くようにしている. Asking on the spot is better than pretending to understand and failing later.",
+          "reasons": [
+            "Pretending to understand is exactly what そのほう is compared against (わかったふりをして…より).",
+            "Carrying on without asking is the risky option the writer warns against, not what そのほう means.",
+            "The sentence before: 仕事[しごと]でわからないことがあったら、その場[ば]で聞[き]くようにしている. Asking on the spot is better than pretending to understand and failing later.",
+            "A big mistake later is the bad result the writer wants to avoid; asking a boss afterwards is not mentioned."
+          ]
+        },
+        {
+          "question": "筆者[ひっしゃ]が一番[いちばん]言[い]いたいことは何[なに]か。",
+          "choices": [
+            "日本[にほん]の学校[がっこう]でも、授業[じゅぎょう]中[ちゅう]に質問[しつもん]する時間[じかん]を作[つく]るべきだ",
+            "「わからない」と言[い]えることは、成長[せいちょう]するための力[ちから]だ",
+            "留学[りゅうがく]すれば、英語[えいご]が上手[じょうず]になって自信[じしん]がつく",
+            "仕事[しごと]でわからないことは、自分[じぶん]で調[しら]べたほうがいい"
+          ],
+          "answer": 1,
+          "explanation": "The closing sentence: 「わからない」と言[い]えることは、弱[よわ]さではなく、成長[せいちょう]するための力[ちから]なのだと思[おも]う. The essay doesn't propose changes to Japanese schools, and it says to ask at work, not to look things up alone.",
+          "reasons": [
+            "Japanese schools are mentioned only to explain the writer's old belief; no change to them is proposed.",
+            "The closing sentence: 「わからない」と言[い]えることは、弱[よわ]さではなく、成長[せいちょう]するための力[ちから]なのだと思[おも]う. The essay doesn't propose changes to Japanese schools, and it says to ask at work, not to look things up alone.",
+            "Studying abroad actually made the writer lose confidence at first (自信[じしん]はなくなった); English is not the point.",
+            "The writer asks on the spot at work (その場[ば]で聞[き]く) instead of working things out alone."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-r47",
+      "title": "褒[ほ]めることの難[むずか]しさ",
+      "kind": "long",
+      "text": "部下[ぶか]や子[こ]どもを育[そだ]てるときは、叱[しか]るより褒[ほ]めるほうがいいとよく言[い]われる。褒[ほ]められると人[ひと]はやる気[き]が出[で]て、自信[じしん]もつくからだ。私[わたし]も会社[かいしゃ]で初[はじ]めて後輩[こうはい]の指導[しどう]を任[まか]されたとき、できるだけ褒[ほ]めるようにしようと決[き]めた。\n\nところが、しばらくすると、後輩[こうはい]の様子[ようす]が少[すこ]しおかしいことに気[き]がついた。私[わたし]が「すごいね」「よくできたね」と言[い]っても、あまりうれしそうではないのだ。ある日[ひ]、思[おも]い切[き]って理由[りゆう]を聞[き]いてみると、後輩[こうはい]は少[すこ]し困[こま]った顔[かお]で、「何[なに]がよかったのか、よくわからないんです」と答[こた]えた。\n\nその言葉[ことば]を聞[き]いて、私[わたし]ははっとした。私[わたし]は褒[ほ]めることばかり考[かんが]えて、相手[あいて]の仕事[しごと]をきちんと見[み]ていなかったのだ。何[なん]でも同[おな]じように「すごい」と言[い]われたら、どこがよかったのかわからないし、本当[ほんとう]にそう思[おも]っているのかも疑[うたが]わしくなるだろう。\n\nそれからは、褒[ほ]めるときは具体的[ぐたいてき]に言[い]うようにした。たとえば、「資料[しりょう]の最初[さいしょ]にまとめがあったから、会議[かいぎ]で説明[せつめい]しやすかったよ」というように、どこがよかったのか、それがどう役[やく]に立[た]ったのかを伝[つた]えるのだ。そのためには、相手[あいて]の仕事[しごと]を前[まえ]よりずっとよく見[み]なければならない。正直[しょうじき]に言[い]って、手間[てま]はかかる。\n\nしかし、そうするようになってから、後輩[こうはい]は変[か]わった。自分[じぶん]から「ここはどうしたらもっとよくなりますか」と聞[き]いてくるようになったのだ。褒[ほ]められた点[てん]がわかると、次[つぎ]に何[なに]をすればいいかも見[み]えてくるのだろう。\n\n褒[ほ]めることは、ただ相手[あいて]を気持[きも]ちよくさせることではない。相手[あいて]をよく見[み]ていることを伝[つた]え、次[つぎ]に進[すす]む道[みち]を示[しめ]すことなのだと、今[いま]は思[おも]っている。",
+      "translation": "It is often said that when raising staff or children, praising is better than scolding. When people are praised, they feel motivated and gain confidence. When I was first put in charge of training a junior colleague at work, I too decided to praise as much as possible.\n\nAfter a while, however, I noticed that my junior seemed a little off. Even when I said 'Great!' or 'Well done!', he didn't look very happy. One day I worked up the nerve to ask why, and with a slightly troubled look he answered, 'I don't really know what was good.'\n\nHearing that, it hit me. I had been thinking only about praising and hadn't been looking properly at his work. If you are told 'great' in the same way about everything, you can't tell what was good, and you might even start to doubt whether the other person really means it.\n\nAfter that, I made a point of being specific when I praised. For example, like 'Because there was a summary at the start of the materials, it was easy to explain at the meeting,' I tell him what was good and how it helped. To do that, I have to look at his work much more closely than before. To be honest, it takes effort.\n\nBut after I started doing that, my junior changed. He began coming to me on his own to ask, 'How could I make this part better?' Perhaps once you know what you were praised for, you can also see what to do next.\n\nPraising is not simply making the other person feel good. I now think it is showing that you are really looking at them, and pointing out the way forward.",
+      "vocab": [
+        {
+          "word": "部下",
+          "reading": "ぶか",
+          "meaning": "subordinate, staff"
+        },
+        {
+          "word": "叱る",
+          "reading": "しかる",
+          "meaning": "to scold"
+        },
+        {
+          "word": "褒める",
+          "reading": "ほめる",
+          "meaning": "to praise"
+        },
+        {
+          "word": "後輩",
+          "reading": "こうはい",
+          "meaning": "junior (colleague)"
+        },
+        {
+          "word": "指導",
+          "reading": "しどう",
+          "meaning": "guidance, training"
+        },
+        {
+          "word": "任せる",
+          "reading": "まかせる",
+          "meaning": "to entrust, to leave (a task) to"
+        },
+        {
+          "word": "疑わしい",
+          "reading": "うたがわしい",
+          "meaning": "doubtful"
+        },
+        {
+          "word": "具体的",
+          "reading": "ぐたいてき",
+          "meaning": "specific, concrete"
+        },
+        {
+          "word": "手間",
+          "reading": "てま",
+          "meaning": "time and effort, trouble"
+        },
+        {
+          "word": "示す",
+          "reading": "しめす",
+          "meaning": "to show, to point out"
+        }
+      ],
+      "questions": [
+        {
+          "question": "後輩[こうはい]があまりうれしそうではなかったのは、なぜか。",
+          "choices": [
+            "筆者[ひっしゃ]に叱[しか]られることが多[おお]かったから",
+            "褒[ほ]められるのが恥[は]ずかしかったから",
+            "何[なに]がよかったのか、よくわからなかったから",
+            "自分[じぶん]の仕事[しごと]に、自信[じしん]がなかったから"
+          ],
+          "answer": 2,
+          "explanation": "The junior says it himself: 何[なに]がよかったのか、よくわからないんです. The writer was praising, not scolding, and embarrassment or lack of confidence is never given as the reason.",
+          "reasons": [
+            "The writer had decided to praise as much as possible; scolding is never described.",
+            "Embarrassment is never mentioned; the junior explains it was not knowing what was good.",
+            "The junior says it himself: 何[なに]がよかったのか、よくわからないんです. The writer was praising, not scolding, and embarrassment or lack of confidence is never given as the reason.",
+            "Confidence is mentioned only as an effect of praise in general, not as the junior's problem."
+          ]
+        },
+        {
+          "question": "「そうするようになってから」の「そうする」とは、どうすることか。",
+          "choices": [
+            "できるだけたくさん「すごい」と言[い]うこと",
+            "後輩[こうはい]に、どうしたらもっとよくなるかを聞[き]くこと",
+            "後輩[こうはい]の仕事[しごと]を、ほかの人[ひと]と比[くら]べること",
+            "どこがよかったか、それがどう役[やく]に立[た]ったかを具体的[ぐたいてき]に伝[つた]えること"
+          ],
+          "answer": 3,
+          "explanation": "そうする points back to the previous paragraph: 褒[ほ]めるときは具体的[ぐたいてき]に言[い]う, telling どこがよかったのか、それがどう役[やく]に立[た]ったのか. Saying 'great' about everything was the old way that failed.",
+          "reasons": [
+            "Saying 'great' about everything was the old way that left the junior confused.",
+            "It's the junior who later asks how to make things better; that is the result, not what そうする means.",
+            "Comparing the junior with others is never mentioned.",
+            "そうする points back to the previous paragraph: 褒[ほ]めるときは具体的[ぐたいてき]に言[い]う, telling どこがよかったのか、それがどう役[やく]に立[た]ったのか. Saying 'great' about everything was the old way that failed."
+          ]
+        },
+        {
+          "question": "筆者[ひっしゃ]の考[かんが]えに合[あ]うのはどれか。",
+          "choices": [
+            "褒[ほ]めることは、相手[あいて]をよく見[み]ていることを伝[つた]え、次[つぎ]に進[すす]む道[みち]を示[しめ]すことだ",
+            "褒[ほ]めるより叱[しか]るほうが、人[ひと]は成長[せいちょう]する",
+            "褒[ほ]めるときは、相手[あいて]を気持[きも]ちよくさせることがいちばん大切[たいせつ]だ",
+            "具体的[ぐたいてき]に褒[ほ]めるのは手間[てま]がかかるので、たまにでいい"
+          ],
+          "answer": 0,
+          "explanation": "The last paragraph: 褒[ほ]めることは、ただ相手[あいて]を気持[きも]ちよくさせることではない。相手[あいて]をよく見[み]ていることを伝[つた]え、次[つぎ]に進[すす]む道[みち]を示[しめ]すこと. The writer admits specific praise takes effort but keeps doing it.",
+          "reasons": [
+            "The last paragraph: 褒[ほ]めることは、ただ相手[あいて]を気持[きも]ちよくさせることではない。相手[あいて]をよく見[み]ていることを伝[つた]え、次[つぎ]に進[すす]む道[みち]を示[しめ]すこと. The writer admits specific praise takes effort but keeps doing it.",
+            "The writer never argues for scolding; the essay is about how to praise well.",
+            "The writer says praising is not just making someone feel good (ただ相手[あいて]を気持[きも]ちよくさせることではない).",
+            "The writer admits it takes effort (手間[てま]はかかる) but says it changed the junior for the better; they never say to do it only sometimes."
+          ]
         }
       ]
     }

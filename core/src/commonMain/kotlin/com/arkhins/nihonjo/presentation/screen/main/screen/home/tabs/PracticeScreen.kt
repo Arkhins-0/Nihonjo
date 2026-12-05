@@ -1,5 +1,13 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs
 
+import com.arkhins.nihonjo.presentation.common.editorial.PartRow
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.LaunchedEffect
+import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
+import com.arkhins.nihonjo.core.course.ConfusionNotebook
+import com.arkhins.nihonjo.core.course.Confusion
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -207,6 +215,36 @@ fun PracticeScreen(mainNavigationState: MainNavigationState) {
                         modifier = Modifier.weight(1f).fillMaxHeight()
                     )
                 }
+            }
+
+            item {
+                PartRow(
+                    glyph = "似",
+                    title = "Grammar look-alikes",
+                    detail = "は or が, ば, たら, と or なら and more: the rules side by side, then which one fits",
+                    tint = StudyTint.Grammar,
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
+                    onClick = { mainNavigationState.navigate(MainDestination.Lookalikes) }
+                )
+            }
+
+            item {
+                // The grammar choices picked where another belonged, kept with their reasons.
+                val notebook = koinInject<ConfusionNotebook>()
+                var mixUps by remember { mutableStateOf<List<Confusion>>(emptyList()) }
+                LaunchedEffect(Unit) { notebook.changesFlow.collect { mixUps = notebook.entries() } }
+                PartRow(
+                    glyph = "迷",
+                    title = "Grammar mix-ups",
+                    tint = StudyTint.Dialogue,
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
+                    detail = if (mixUps.isEmpty()) "None yet: wrong grammar choices are kept here with their reasons"
+                    else countOf(mixUps.size, "mix-up") + " · " + mixUps.take(3).joinToString("、") {
+                        stripFuriganaMarkup(it.picked) + "→" + stripFuriganaMarkup(it.answer)
+                    },
+                    state = if (mixUps.isEmpty()) TileState.Done else TileState.Open,
+                    onClick = { mainNavigationState.navigate(MainDestination.ConfusionNotebook) }
+                )
             }
 
             item {

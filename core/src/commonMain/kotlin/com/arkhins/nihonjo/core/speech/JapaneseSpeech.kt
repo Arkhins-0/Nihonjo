@@ -98,8 +98,17 @@ data class Utterance(
     val speaker: String? = null
 )
 
-/** A word: its kana reading, and how it is written. */
-fun speakTextOfWord(kana: String, written: String? = null) = SpeakText(kana = kana, display = written ?: kana)
+/**
+ * A word: its kana reading, and how it is written. The voice is given the reading in katakana: a
+ * lone hiragana word is run through the voice's own word guessing and can come out wrong (むいか
+ * as "muka"), while katakana is read sound by sound (ムイカ, "mu-i-ka").
+ */
+fun speakTextOfWord(kana: String, written: String? = null) =
+    SpeakText(kana = kana.toSpokenKatakana(), display = written ?: kana)
+
+/** Hiragana turned to katakana; everything else is kept. */
+internal fun String.toSpokenKatakana(): String =
+    map { c -> if (c in 'ぁ'..'ゖ') c + ('ァ' - 'ぁ') else c }.joinToString("")
 
 /**
  * Text with furigana: every annotated part is said by its reading. In all-kana text a voice

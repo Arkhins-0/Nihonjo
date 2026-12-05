@@ -142,6 +142,86 @@ fun PartTile(
     }
 }
 
+/**
+ * [PartTile] as a full-width row, for lists: the soft tinted card with its solid colour tile,
+ * the title and a line under it, then a tick, lock or arrow in the tint.
+ */
+@Composable
+fun PartRow(
+    glyph: String,
+    title: String,
+    detail: String?,
+    tint: StudyTint,
+    modifier: Modifier = Modifier,
+    state: TileState = TileState.Open,
+    onClick: (() -> Unit)? = null
+) {
+    val haptic = rememberHaptic()
+    val shape = RoundedCornerShape(22.dp)
+    val color = tint.color
+    val locked = state == TileState.Locked
+    Row(
+        modifier = modifier.fillMaxWidth()
+            .alpha(if (state == TileState.Done) 0.6f else 1f)
+            .clip(shape)
+            .background(if (locked) MaterialTheme.colorScheme.surfaceContainerLow else tint.soft)
+            .border(
+                1.dp,
+                if (locked) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f) else color.copy(alpha = 0.22f),
+                shape
+            )
+            .then(if (onClick != null && !locked) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
+            .padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Box(
+            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
+                .background(if (locked) MaterialTheme.colorScheme.surfaceContainer else color),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = glyph,
+                fontFamily = MaterialTheme.japaneseFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 24.sp,
+                maxLines = 1,
+                softWrap = false,
+                color = if (locked) MaterialTheme.colorScheme.outline else Color.White
+            )
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = if (locked) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            if (detail != null) {
+                Text(
+                    text = detail,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+        when {
+            state == TileState.Done -> Box(
+                Modifier.size(24.dp).clip(CircleShape).background(color),
+                contentAlignment = Alignment.Center
+            ) { Icon(Icons.Rounded.Check, "Done", Modifier.size(15.dp), Color.White) }
+
+            locked -> Icon(Icons.Rounded.Lock, "Locked", Modifier.size(18.dp), MaterialTheme.colorScheme.outline)
+            onClick != null -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), color)
+        }
+    }
+}
+
 /** Each JLPT level has its own colour, on the level path and the level choice. */
 fun levelTint(label: String): StudyTint = when (label) {
     "N5" -> StudyTint.Sentences

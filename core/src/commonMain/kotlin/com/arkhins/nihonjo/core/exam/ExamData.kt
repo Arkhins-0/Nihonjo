@@ -34,12 +34,29 @@ data class ExamConfig(
     val sections: List<ExamSection>,
     val questionCount: Int,
     val minutes: Int?,
-    val pool: ExamPool
+    val pool: ExamPool,
+    /** A full-length paper in the real test's timed parts, with breaks between them. */
+    val examDay: Boolean = false
 ) {
     val level: JlptLevel get() = JlptLevel.of(levelNumber)
 
     val title: String
-        get() = if (mock) "${level.label} mock exam" else "${level.label} custom test"
+        get() = when {
+            examDay -> "${level.label} exam day"
+            mock -> "${level.label} mock exam"
+            else -> "${level.label} custom test"
+        }
+
+    /**
+     * The timed parts, in order. Exam day has the real test's parts; any other test is one part
+     * with the whole time.
+     */
+    val periods: List<ExamPeriod>
+        get() = if (examDay) {
+            ExamDayShape.periods(level).mapNotNull { period ->
+                period.copy(sections = period.sections.filter { it in sections }).takeIf { it.sections.isNotEmpty() }
+            }
+        } else listOf(ExamPeriod(sections, minutes))
 
     /** How often a recording may be played: once in a mock exam, as in the JLPT; once more in a custom test. */
     val maxPlays: Int get() = if (mock) 1 else 2
@@ -54,6 +71,87 @@ data class ExamConfig(
             minutes = MockShape.minutes(level) + if (listening) MockShape.listeningMinutes(level) else 0,
             pool = ExamPool.Syllabus
         )
+
+        /** The full paper with the real test's timings; [listening] as in [mock]. */
+        fun examDay(level: JlptLevel, listening: Boolean = false): ExamConfig {
+            val sections = if (listening) ExamSection.entries else ExamSection.written
+            val periods = ExamDayShape.periods(level).filter { period -> period.sections.any { it in sections } }
+            return ExamConfig(
+                mock = true,
+                levelNumber = level.number,
+                sections = sections,
+                questionCount = ExamDayShape.vocabulary(level) + ExamDayShape.grammar(level) +
+                        ExamDayShape.readingPassages(level) + if (listening) ExamDayShape.listening(level) else 0,
+                minutes = periods.sumOf { it.minutes ?: 0 },
+                pool = ExamPool.Syllabus,
+                examDay = true
+            )
+        }
+    }
+}
+
+/** One timed part of a test: its sections and minutes (none for an untimed test). */
+@Serializable
+data class ExamPeriod(val sections: List<ExamSection>, val minutes: Int?) {
+    val label: String
+        get() = when (sections) {
+            listOf(ExamSection.Grammar, ExamSection.Reading) -> "Grammar and Reading"
+            listOf(ExamSection.Vocabulary, ExamSection.Grammar, ExamSection.Reading) -> "Vocabulary, Grammar and Reading"
+            else -> sections.joinToString(" and ") { it.label }
+        }
+}
+
+/**
+ * Exam day: the JLPT as it is sat since 2020, in its timed parts and close to its number of
+ * questions. Reading counts passages.
+ */
+object ExamDayShape {
+
+    /** The break between two parts. The next part starts by itself when it ends, as on the day. */
+    const val BreakMinutes = 10
+
+    fun periods(level: JlptLevel): List<ExamPeriod> {
+        val vocabulary = listOf(ExamSection.Vocabulary)
+        val grammarReading = listOf(ExamSection.Grammar, ExamSection.Reading)
+        val language = listOf(ExamSection.Vocabulary, ExamSection.Grammar, ExamSection.Reading)
+        val listening = listOf(ExamSection.Listening)
+        return when (level) {
+            JlptLevel.N5 -> listOf(ExamPeriod(vocabulary, 20), ExamPeriod(grammarReading, 40), ExamPeriod(listening, 30))
+            JlptLevel.N4 -> listOf(ExamPeriod(vocabulary, 25), ExamPeriod(grammarReading, 55), ExamPeriod(listening, 35))
+            JlptLevel.N3 -> listOf(ExamPeriod(vocabulary, 30), ExamPeriod(grammarReading, 70), ExamPeriod(listening, 40))
+            JlptLevel.N2 -> listOf(ExamPeriod(language, 105), ExamPeriod(listening, 50))
+            JlptLevel.N1 -> listOf(ExamPeriod(language, 110), ExamPeriod(listening, 55))
+        }
+    }
+
+    fun vocabulary(level: JlptLevel): Int = when (level) {
+        JlptLevel.N5 -> 21
+        JlptLevel.N4 -> 28
+        JlptLevel.N3 -> 35
+        JlptLevel.N2 -> 30
+        JlptLevel.N1 -> 25
+    }
+
+    fun grammar(level: JlptLevel): Int = when (level) {
+        JlptLevel.N5 -> 17
+        JlptLevel.N4 -> 21
+        JlptLevel.N3 -> 23
+        JlptLevel.N2 -> 22
+        JlptLevel.N1 -> 20
+    }
+
+    fun readingPassages(level: JlptLevel): Int = when (level) {
+        JlptLevel.N5 -> 4
+        JlptLevel.N4 -> 5
+        JlptLevel.N3 -> 8
+        JlptLevel.N2, JlptLevel.N1 -> 11
+    }
+
+    fun listening(level: JlptLevel): Int = when (level) {
+        JlptLevel.N5 -> 24
+        JlptLevel.N4, JlptLevel.N3 -> 28
+        JlptLevel.N2 -> 32
+        JlptLevel.N1 -> 30
     }
 }
 
@@ -242,6 +340,17 @@ data class Exam(
         val audio = question.audio ?: return null
         return questions.firstOrNull { it.audio == audio }?.id
     }
+
+    /** The timed parts that have questions: a part left empty (say Listening without a voice) is skipped. */
+    val periods: List<ExamPeriod>
+        get() = config.periods.filter { period -> questions.any { it.section in period.sections } }
+
+    /** Where part [index]'s questions are; they sit together, in the order of the parts. */
+    fun periodRange(index: Int): IntRange {
+        val sections = periods.getOrNull(index)?.sections ?: return IntRange.EMPTY
+        val inPart = questions.indices.filter { questions[it].section in sections }
+        return if (inPart.isEmpty()) IntRange.EMPTY else inPart.first()..inPart.last()
+    }
 }
 
 /**
@@ -266,7 +375,11 @@ data class SavedAnswers(
     val answers: Map<String, List<Int>>,
     val flagged: Set<String>,
     val current: Int,
-    val played: Map<String, Int> = emptyMap()
+    val played: Map<String, Int> = emptyMap(),
+    /** Exam day: the part being sat, when it started, and the end of the break before it, if on one. */
+    val period: Int = 0,
+    val periodStartedAt: Long = 0,
+    val breakUntil: Long? = null
 )
 
 data class InProgressExam(
@@ -275,7 +388,10 @@ data class InProgressExam(
     val flagged: Set<String>,
     val current: Int,
     val startedAt: Long,
-    val played: Map<String, Int> = emptyMap()
+    val played: Map<String, Int> = emptyMap(),
+    val period: Int = 0,
+    val periodStartedAt: Long = startedAt,
+    val breakUntil: Long? = null
 ) {
     val answeredCount: Int get() = exam.questions.count { answers[it.id]?.isNotEmpty() == true }
 }

@@ -92,11 +92,14 @@ class ListeningBuilder(
         pool: StudyPool,
         count: Int,
         mock: Boolean,
-        read: Set<String> = emptySet()
+        read: Set<String> = emptySet(),
+        full: Boolean = false
     ): List<ExamQuestion> {
         if (!voice()) return emptyList()
         val items = playable(level)
         if (items.isEmpty()) return coursePart(pool, count, mock, read)
+        // Exam day: the real paper's question types in its numbers.
+        if (full) return mix(items, level, ListeningType.fullShape(level).sumOf { it.second }, ListeningType.fullShape(level))
         if (!mock) return mix(items, level, count).take(count)
         val standIns = when (level) {
             JlptLevel.N5 -> words(pool, 2) { whichWord(it, pool.allWords) }
@@ -110,8 +113,12 @@ class ListeningBuilder(
      * About [count] questions in the proportions and order of the level's real paper: tasks,
      * key points, gist, quick replies, integrated talks.
      */
-    private fun mix(items: List<ListeningItem>, level: JlptLevel, count: Int): List<ExamQuestion> {
-        val shape = ListeningType.mockShape(level)
+    private fun mix(
+        items: List<ListeningItem>,
+        level: JlptLevel,
+        count: Int,
+        shape: List<Pair<ListeningType, Int>> = ListeningType.mockShape(level)
+    ): List<ExamQuestion> {
         val total = shape.sumOf { it.second }
         val byType = items.groupBy { it.type }
         return shape.flatMap { (type, share) ->

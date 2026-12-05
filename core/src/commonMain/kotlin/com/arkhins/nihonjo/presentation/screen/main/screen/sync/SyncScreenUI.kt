@@ -1,12 +1,13 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.sync
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.PartRow
 import com.arkhins.nihonjo.presentation.common.PullUpAlert
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.editorial.TileState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.ui.text.font.FontWeight
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialBackBar
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
@@ -241,13 +242,14 @@ private fun GuideListItem(
     supportText: String,
     onClick: () -> Unit,
 ) {
-    EditorialRow(
+    PartRow(
         glyph = if (position == 1) "一" else "二",
         title = headerText,
         detail = supportText.takeIf { it != headerText },
+        tint = StudyTint.Skill,
+        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
         state = if (isCompleted) TileState.Done else TileState.Open,
-        onClick = onClick,
-        trailing = { Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), MaterialTheme.colorScheme.outline) }
+        onClick = onClick
     )
 }
 
@@ -426,15 +428,19 @@ private fun DeleteDataSection(
     EditorialSection("Delete data", "削除")
 
     if (cloudAvailable) {
-        EditorialRow(
+        PartRow(
             glyph = "雲",
+            tint = StudyTint.Kanji,
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
             title = "Delete cloud backup",
             detail = "Removes the backup stored with your account. This device keeps its data.",
             onClick = if (working) null else ({ confirm = "cloud" })
         )
     }
-    EditorialRow(
+    PartRow(
         glyph = "消",
+        tint = StudyTint.Kanji,
+        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
         title = "Delete data on this device",
         detail = if (cloudAvailable) "Starts this device fresh. Your cloud backup and sign-in stay."
         else "Starts this device fresh: progress, decks and course settings.",

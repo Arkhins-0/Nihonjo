@@ -35,8 +35,10 @@ class SpeakTextTest {
     @Test
     fun aWordIsSaidInKana() {
         val word = speakTextOfWord(kana = "きょう", written = "今日")
-        assertEquals("きょう", word.kana)
+        // Said in katakana so the voice reads it sound by sound; shown as written.
+        assertEquals("キョウ", word.kana)
         assertEquals("今日", word.display)
+        assertEquals("ムイカ", speakTextOfWord("むいか", "六日").kana)
         assertEquals("ねこ", speakTextOfWord("ねこ").display)
     }
 

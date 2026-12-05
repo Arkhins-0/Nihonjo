@@ -22,12 +22,12 @@ object CourseKanjiOrder {
     val levels: List<List<KanjiTheme>> = with(CourseKanjiOrderData) { listOf(N5, N4, N3, N2, N1) }
 
     private val themes: Map<String, KanjiTheme> = buildMap {
-        levels.flatten().forEach { theme -> theme.kanji.forEach { putIfAbsent(it.toString(), theme) } }
+        levels.flatten().forEach { theme -> theme.kanji.forEach { getOrPut(it.toString()) { theme } } }
     }
 
     private val rank: Map<String, Int> = buildMap {
         levels.flatten().flatMap { theme -> theme.kanji.map(Char::toString) }
-            .forEach { putIfAbsent(it, size) }
+            .forEach { if (it !in this) put(it, size) }
     }
 
     /** The theme [kanji] is taught in, if any. */

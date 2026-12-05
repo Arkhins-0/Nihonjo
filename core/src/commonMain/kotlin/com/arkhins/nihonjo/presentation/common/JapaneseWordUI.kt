@@ -1,5 +1,10 @@
 package com.arkhins.nihonjo.presentation.common
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.width
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
@@ -51,29 +56,35 @@ fun JapaneseWordUI(
     if (addWordToVocabDeckClick != null) {
         trailingContent = {
             IconButton(onClick = addWordToVocabDeckClick) {
-                Icon(Icons.Default.AddCircleOutline, "Add to a deck", tint = MaterialTheme.colorScheme.outline)
+                Icon(Icons.Default.AddCircleOutline, "Add to a deck", tint = StudyTint.Words.color)
             }
         }
     } else {
         trailingContent = null
     }
 
+    val shape = RoundedCornerShape(18.dp)
     Row(
         modifier = modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
+            .clip(shape)
+            .background(StudyTint.Words.soft)
+            .border(1.dp, StudyTint.Words.color.copy(alpha = 0.2f), shape)
             .clickable(onClick)
-            .padding(start = EditorialMargin, end = if (trailingContent != null) 8.dp else EditorialMargin)
-            .padding(vertical = 8.dp),
+            .padding(start = 14.dp, end = if (trailingContent != null) 4.dp else 14.dp)
+            .padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Text(
             text = (index + 1).toString(),
             style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.outline,
+            fontWeight = FontWeight.Bold,
+            color = StudyTint.Words.color,
             modifier = Modifier.width(22.dp)
         )
         Box(Modifier.weight(1f)) { headline() }
-        if (speakText != null) PlayButton(speakText, tint = MaterialTheme.colorScheme.outline)
+        if (speakText != null) PlayButton(speakText, tint = StudyTint.Words.color)
         trailingContent?.invoke()
     }
 
