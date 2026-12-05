@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.common
 
+import com.arkhins.nihonjo.presentation.common.ui.hangingAnnotation
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -28,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.GrammarPoint
+import com.arkhins.nihonjo.core.course.GrammarUsage
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.parseFuriganaMarkup
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
@@ -99,6 +101,8 @@ fun GrammarLessonContent(
             }
         }
 
+        point.usage?.let { UsageRow(it) }
+
         Column(Modifier.padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             CourseJapaneseText(
                 markup = point.explanation,
@@ -156,6 +160,45 @@ fun GrammarLessonContent(
             }
         }
 
+    }
+}
+
+/**
+ * Who says it: the register as a small coloured label (Casual, Polite, Written...) and a line on
+ * where it's used, so a learner doesn't write a casual ending in an email or say a written one.
+ */
+@Composable
+private fun UsageRow(usage: GrammarUsage) {
+    val tint = when (usage.register) {
+        "casual" -> StudyTint.Sentences
+        "polite" -> StudyTint.Words
+        "formal" -> StudyTint.Dialogue
+        "written" -> StudyTint.Kanji
+        "literary" -> StudyTint.Skill
+        else -> StudyTint.Neutral
+    }
+    Row(
+        modifier = Modifier.padding(horizontal = 24.dp).fillMaxWidth(),
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text(
+            text = usage.register.replaceFirstChar { it.uppercase() },
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold,
+            color = tint.color,
+            modifier = Modifier.clip(RoundedCornerShape(8.dp))
+                .background(tint.soft)
+                .border(1.dp, tint.color.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
+                .padding(horizontal = 8.dp, vertical = 3.dp)
+        )
+        Text(
+            text = usage.line,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f).padding(top = 1.dp)
+        )
     }
 }
 
@@ -286,16 +329,16 @@ fun GrammarSentence(
 
     FlowRow(modifier = modifier) {
         pieces.forEach { piece ->
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = if (piece.marked) Modifier.background(soft) else Modifier
-            ) {
+            // The mark sits behind the letters only: a reading may hang over its neighbours.
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 if (showFurigana) {
                     Text(
                         text = piece.annotation.orEmpty(),
                         style = annotationStyle,
                         color = if (piece.showAnnotation) color else Color.Transparent,
-                        maxLines = 1
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.hangingAnnotation()
                     )
                 }
                 if (piece.isBlank) {
@@ -319,7 +362,8 @@ fun GrammarSentence(
                     Text(
                         text = piece.text,
                         style = textStyle,
-                        color = if (piece.marked) accent else color
+                        color = if (piece.marked) accent else color,
+                        modifier = if (piece.marked) Modifier.background(soft) else Modifier
                     )
                 }
             }

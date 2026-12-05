@@ -1,5 +1,12 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_edit.ui
 
+import com.arkhins.nihonjo.presentation.screen.main.screen.deck_edit.DeckEditItemAction
+import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -76,7 +83,7 @@ fun LetterDeckEditingUI(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 20.dp)
+            .padding(horizontal = EditorialMargin - 8.dp)
     ) {
 
         val collapsibleContainerState = rememberCollapsibleContainerState()
@@ -182,14 +189,16 @@ private fun CharacterInputField(
         softwareKeyboardController?.hide()
     }
 
-    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    val color = MaterialTheme.colorScheme.onSurface
+    // Rounded and outlined like the dictionary's search field.
+    val shape = RoundedCornerShape(22.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = MaterialTheme.shapes.small
-            ),
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .padding(horizontal = 4.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
 
@@ -249,22 +258,32 @@ private fun LazyGridItemScope.ListItem(
     onClick: () -> Unit
 ) {
 
+    // A soft rounded tile: red-tinted and faded once set to be removed, green-tinted when new.
+    val tint = when (item.action.value) {
+        DeckEditItemAction.Add -> StudyTint.Sentences.soft
+        DeckEditItemAction.Remove -> StudyTint.Kanji.soft
+        DeckEditItemAction.Nothing -> MaterialTheme.colorScheme.surfaceContainerLow
+    }
     Box(
         modifier = Modifier.animateItem()
-            .clip(MaterialTheme.shapes.medium)
+            .padding(3.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(tint)
             .aspectRatio(1f)
             .clickable(onClick = onClick)
     ) {
 
         Text(
             text = item.character,
-            modifier = Modifier.align(Alignment.Center),
-            fontSize = 32.sp
+            modifier = Modifier.align(Alignment.Center)
+                .alpha(if (item.action.value == DeckEditItemAction.Remove) 0.4f else 1f),
+            fontFamily = MaterialTheme.japaneseFontFamily,
+            fontSize = 28.sp
         )
 
         DeckEditItemActionIndicator(
             action = item.action,
-            modifier = Modifier.align(Alignment.BottomEnd)
+            modifier = Modifier.align(Alignment.BottomEnd).padding(3.dp)
         )
 
     }

@@ -55,7 +55,7 @@ class DefaultVocabPracticeQueue(
         return VocabPracticeQueueItem(
             descriptor = this,
             srsCardKey = srsCardKey,
-            srsCard = srsCardRepository.get(srsCardKey) ?: srsScheduler.newCard(),
+            srsCard = srsCardRepository.get(srsCardKey) ?: firstCard(),
             deckId = deckId,
             repeats = 0,
             totalMistakes = 0,
@@ -76,6 +76,12 @@ class DefaultVocabPracticeQueue(
             }
         )
     }
+
+    /** A word already met on flashcards starts its reading or writing card past the one-minute step. */
+    private suspend fun VocabPracticeQueueItemDescriptor.firstCard() =
+        if (this !is VocabPracticeQueueItemDescriptor.Flashcard &&
+            srsCardRepository.get(VocabPracticeType.Flashcard.toSrsKey(cardId))?.lastReview != null
+        ) srsScheduler.startedCard() else srsScheduler.newCard()
 
     override fun createSummaryItem(queueItem: VocabPracticeQueueItem, totalReviews: Deferred<Int>): VocabSummaryItem {
         return getSummaryItemUseCase(queueItem, totalReviews)

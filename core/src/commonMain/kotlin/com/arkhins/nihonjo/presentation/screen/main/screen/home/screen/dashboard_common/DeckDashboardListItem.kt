@@ -98,14 +98,16 @@ fun <T> DeckDashboardListItem(
 ) {
 
     var expanded by rememberSaveable(itemKey) { mutableStateOf(false) }
+    val kind = tint
+    val tint = deckTint(title, kind)
 
-    DeckCardSurface {
+    DeckCardSurface(tint = tint) {
 
         DeckCardHeader(
             title = title,
             detail = buildString {
                 append(studyProgress.all.size)
-                append(if (tint == StudyTint.Words) " words · " else " kanji · ")
+                append(if (kind == StudyTint.Words) " words · " else " kanji · ")
                 append(lastStudiedText(elapsedSinceLastReview))
             },
             fraction = studyProgress.completionPercentage() / 100f,

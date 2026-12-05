@@ -220,6 +220,34 @@ class SqlDelightAppDataRepository(
             }
     }
 
+    override suspend fun findWordForms(forms: Collection<String>): Map<String, List<WordForm>> = vocabQuery {
+        if (forms.isEmpty()) return@vocabQuery emptyMap()
+        // Batches stay well under SQLite's limit on bound values.
+        val unique = forms.distinct()
+        val kanjiRows = unique.chunked(400).flatMap { findKanjiFormsIn(it).executeAsList() }
+        val kanaRows = unique.chunked(400).flatMap { findKanaFormsIn(it).executeAsList() }
+
+        // A kanji form is read with the first kana reading of its word that isn't kept to other spellings.
+        val entries = kanjiRows.map { it.entry_id }.distinct()
+        val kanaOfEntries = entries.chunked(400).flatMap { getKanaElementsOfEntries(it).executeAsList() }
+            .groupBy { it.entry_id }
+        val restrictions = entries.chunked(400).flatMap { getKanaRestrictionsOfEntries(it).executeAsList() }
+            .groupBy({ it.element_id }, { it.restricted_kanji })
+
+        fun rank(priority: Long?) = priority ?: Long.MAX_VALUE
+        val kanji = kanjiRows.mapNotNull { row ->
+            val kana = kanaOfEntries[row.entry_id]?.firstOrNull { element ->
+                restrictions[element.element_id]?.contains(row.reading) ?: true
+            } ?: return@mapNotNull null
+            Triple(row.reading, rank(row.priority), WordForm(row.entry_id, row.reading, kana.reading, isKana = false))
+        }
+        val kana = kanaRows.map { row ->
+            Triple(row.reading, rank(row.priority), WordForm(row.entry_id, row.reading, row.reading, isKana = true))
+        }
+        (kanji + kana).groupBy({ it.first }) { it }
+            .mapValues { (_, found) -> found.sortedBy { it.second }.map { it.third }.distinctBy { it.entryId } }
+    }
+
     override suspend fun getKanaWordsWithTextCount(text: String): Int = vocabQuery {
         getCountOfVocabReadingsWithText(text = text, includeKanjiReadings = false).executeAsOne()
             .toInt()

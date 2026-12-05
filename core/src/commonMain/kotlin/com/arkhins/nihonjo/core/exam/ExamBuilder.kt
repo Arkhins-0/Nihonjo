@@ -117,12 +117,7 @@ class ExamBuilder(
 
     private fun wordWriting(word: ImportDeckWord, all: List<ImportDeckWord>): ExamQuestion? {
         val right = word.kanji!!
-        val wrong = pickAlike(
-            candidates = all.mapNotNull { it.kanji }.filter { it != right },
-            right = right,
-            alike = { it.length == right.length && it.any { c -> c in right } },
-            close = { it.length == right.length }
-        ) ?: return null
+        val wrong = writingChoices(word, all) ?: return null
         return choice(
             ExamSection.Vocabulary, QuestionKind.WordWriting, word.kana, right, wrong, ExamSource.Word(word.id),
             reading = word.kana

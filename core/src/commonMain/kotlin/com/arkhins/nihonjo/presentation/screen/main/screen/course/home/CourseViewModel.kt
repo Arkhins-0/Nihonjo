@@ -54,6 +54,9 @@ class CourseViewModel(
         if (current is ScreenState.Setup && (current.isEditing || current.isSaving)) return
 
         val dashboard = courseManager.dashboard()
+        // A setup opened while the dashboard loaded (Change level or date, from You) stays.
+        val now = _state.value
+        if (now is ScreenState.Setup && (now.isEditing || now.isSaving)) return
         if (dashboard == null) {
             if (_state.value !is ScreenState.Setup) showSetup(existing = null)
             return

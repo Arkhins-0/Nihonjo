@@ -1,5 +1,10 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details
 
+import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.FilterConfiguration
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -208,10 +213,15 @@ fun DeckStudyTodayButton(today: DeckStudyToday, onStart: (MainDestination) -> Un
 /**
  * Where the whole deck stands: a ring split into done, to review and new with the
  * share started in the middle, and the counts beside it as soft coloured tiles
- * (blue new, red to review, green done), as on the deck cards.
+ * (blue new, red to review, green done), as on the deck cards. A tile tapped shows
+ * only those cards in the list; Total shows them all again.
  */
 @Composable
-fun DeckProgressSummary(today: DeckStudyToday) {
+fun DeckProgressSummary(
+    today: DeckStudyToday,
+    filter: FilterConfiguration? = null,
+    onFilter: (FilterConfiguration) -> Unit = {}
+) {
     val total = today.totalNew + today.totalDue + today.totalDone
     if (total == 0) return
     val started = today.totalDone + today.totalDue
@@ -239,20 +249,37 @@ fun DeckProgressSummary(today: DeckStudyToday) {
             )
         }
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Count(StudyTint.Words, "New", today.totalNew, Modifier.weight(1f))
-            Count(StudyTint.Kanji, "To review", today.totalDue, Modifier.weight(1f))
-            Count(StudyTint.Sentences, "Done", today.totalDone, Modifier.weight(1f))
-            Count(StudyTint.Neutral, "Total", total, Modifier.weight(1f))
+            val all = FilterConfiguration(showNew = true, showDue = true, showDone = true)
+            val onlyNew = FilterConfiguration(showNew = true, showDue = false, showDone = false)
+            val onlyDue = FilterConfiguration(showNew = false, showDue = true, showDone = false)
+            val onlyDone = FilterConfiguration(showNew = false, showDue = false, showDone = true)
+            // A filter left from the old chips that matches no tile counts as everything shown.
+            val current = filter?.takeIf { it in listOf(onlyNew, onlyDue, onlyDone) } ?: all
+            Count(StudyTint.Words, "New", today.totalNew, current == onlyNew, { onFilter(onlyNew) }, Modifier.weight(1f))
+            Count(StudyTint.Kanji, "To review", today.totalDue, current == onlyDue, { onFilter(onlyDue) }, Modifier.weight(1f))
+            Count(StudyTint.Sentences, "Done", today.totalDone, current == onlyDone, { onFilter(onlyDone) }, Modifier.weight(1f))
+            Count(StudyTint.Neutral, "Total", total, filter != null && current == all, { onFilter(all) }, Modifier.weight(1f))
         }
     }
 }
 
-/** One count on a soft tile in its colour: the number big, its name small under it. */
+/** One count on a soft tile in its colour: the number big, its name small under it. Outlined when picked. */
 @Composable
-private fun Count(tint: StudyTint, label: String, value: Int, modifier: Modifier = Modifier) {
+private fun Count(
+    tint: StudyTint,
+    label: String,
+    value: Int,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val haptic = rememberHaptic()
+    val shape = RoundedCornerShape(14.dp)
     Column(
-        modifier = modifier.clip(RoundedCornerShape(14.dp))
+        modifier = modifier.clip(shape)
             .background(tint.soft)
+            .border(2.dp, if (selected) tint.color else Color.Transparent, shape)
+            .clickable { haptic(Haptic.Tick); onClick() }
             .padding(horizontal = 6.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(1.dp)

@@ -48,7 +48,7 @@ class DefaultLetterPracticeQueue(
         return LetterPracticeQueueItem(
             descriptor = this,
             srsCardKey = srsCardKey,
-            srsCard = srsCardRepository.get(srsCardKey) ?: srsScheduler.newCard(),
+            srsCard = srsCardRepository.get(srsCardKey) ?: firstCard(),
             deckId = deckId,
             repeats = 0,
             totalMistakes = 0,
@@ -88,6 +88,15 @@ class DefaultLetterPracticeQueue(
             else -> error("Unsupported")
         }
     }
+
+    /**
+     * The first recognition card of a kanji or kana already written in its lesson is a review,
+     * not a new card: it starts past the one-minute step (Again 5m, Hard 10m, Good days).
+     */
+    private suspend fun LetterPracticeQueueItemDescriptor.firstCard() =
+        if (this is LetterPracticeQueueItemDescriptor.Reading &&
+            srsCardRepository.get(LetterPracticeType.Writing.toSrsKey(character))?.lastReview != null
+        ) srsScheduler.startedCard() else srsScheduler.newCard()
 
     override fun getLoadingState(): LetterPracticeQueueState {
         return LetterPracticeQueueState.Loading

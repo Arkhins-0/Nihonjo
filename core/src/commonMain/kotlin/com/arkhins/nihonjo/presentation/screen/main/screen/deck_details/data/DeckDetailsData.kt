@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data
 
+import com.arkhins.nihonjo.core.course.KanjiTheme
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.datetime.LocalDate
@@ -114,7 +115,9 @@ sealed interface DeckDetailsListItem {
         val items: List<DeckDetailsItemData.LetterData>,
         val summary: PracticeGroupSummary,
         val reviewState: SrsItemStatus,
-        val initialSelectionState: Boolean
+        val initialSelectionState: Boolean,
+        /** The course theme the group's kanji belong to, when grouped by theme. */
+        val theme: KanjiTheme? = null,
     ) : DeckDetailsListItem {
         override val selected: MutableState<Boolean> = mutableStateOf(initialSelectionState)
     }

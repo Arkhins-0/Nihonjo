@@ -66,6 +66,7 @@ interface PreferencesContract {
 
         val speechRate: SuspendedProperty<com.arkhins.nihonjo.core.speech.SpeechRate>
         val speechAutoPlay: SuspendedProperty<Boolean>
+        val speechVoices: SuspendedProperty<com.arkhins.nihonjo.core.speech.SpeechVoices>
         val listeningSetup: SuspendedProperty<com.arkhins.nihonjo.core.listening.ListeningSetup>
         val listeningSeen: SuspendedProperty<com.arkhins.nihonjo.core.listening.ListeningSeen>
 
@@ -80,6 +81,8 @@ interface PreferencesContract {
 
         /** Study days (ISO dates) spent on listening, a test or reading: they keep the streak too. */
         val otherStudyDays: SuspendedProperty<List<String>>
+        /** The stamps on Progress already shown as new, by name, so each is celebrated once. */
+        val seenStamps: SuspendedProperty<List<String>>
     }
 
     interface PracticePreferences {

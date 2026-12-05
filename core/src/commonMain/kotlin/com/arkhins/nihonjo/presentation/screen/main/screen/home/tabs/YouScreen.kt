@@ -1,5 +1,10 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs
 
+import com.arkhins.nihonjo.presentation.common.PullUpAlert
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.home.CourseRequest
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.home.CourseRequests
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.HomeScreenTab
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.LocalHomeTabSelect
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -107,6 +112,25 @@ fun YouScreen(
     }
     if (showTutorial) TutorialDialog { showTutorial = false }
 
+    // The course's level, date and stop live here; the Study tab carries them out.
+    val selectTab = LocalHomeTabSelect.current
+    var confirmStop by remember { mutableStateOf(false) }
+    if (confirmStop) {
+        PullUpAlert(
+            title = "Stop the course?",
+            message = "Your decks and progress stay. You can start again any time.",
+            confirmLabel = "Stop the course",
+            onConfirm = {
+                confirmStop = false
+                CourseRequests.pending.value = CourseRequest.Stop
+                selectTab(HomeScreenTab.Study)
+            },
+            dismissLabel = "Keep going",
+            onDismiss = { confirmStop = false },
+            destructive = true
+        )
+    }
+
     SettingsScreenUI(
         state = viewModel.state.collectAsState(),
         onBackupButtonClick = { mainNavigationState.navigate(MainDestination.Backup) },
@@ -146,6 +170,22 @@ fun YouScreen(
         helpSectionTitle = { EditorialSection("Help and links", "案内", margin = 4.dp) },
         loadedContent = { screenState ->
             val (study, look) = screenState.items.studyAndLook()
+            if (course != null) {
+                EditorialSection("Course", "講座", margin = 4.dp)
+                SettingsGroup {
+                    SettingsTextButton(
+                        title = "Change level or date",
+                        subtitle = "Your JLPT goal, the exam date or your own pace"
+                    ) {
+                        CourseRequests.pending.value = CourseRequest.ChangeSetup
+                        selectTab(HomeScreenTab.Study)
+                    }
+                    SettingsTextButton(
+                        title = "Stop course",
+                        subtitle = "Your decks and progress stay"
+                    ) { confirmStop = true }
+                }
+            }
             EditorialSection("Study", "設定", margin = 4.dp)
             SettingsGroup {
                 study.forEach { it.content(mainNavigationState) }

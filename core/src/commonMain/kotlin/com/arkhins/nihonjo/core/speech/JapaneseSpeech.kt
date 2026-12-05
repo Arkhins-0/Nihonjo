@@ -1,6 +1,7 @@
 package com.arkhins.nihonjo.core.speech
 
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.serialization.Serializable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -205,9 +206,35 @@ enum class SpeechRate(val factor: Float) {
     Normal(1f)
 }
 
+/**
+ * The voices the learner picked in settings: the women's and the men's, by [VoiceChoice.id]
+ * (null for the app's own pick), and whether Google's online voices are used when there is
+ * internet.
+ */
+@Serializable
+data class SpeechVoices(
+    val woman: String? = null,
+    val man: String? = null,
+    val online: Boolean = false
+)
+
+/** A Japanese voice on the device the learner can pick, for the women or for the men. */
+data class VoiceChoice(
+    val id: String,
+    val woman: Boolean,
+    /** Google also has an online version of it, clearer, used with internet when chosen. */
+    val hasOnline: Boolean
+)
+
 /** The device's own voice. One per platform; desktop has none. */
 interface SpeechEngine {
     val availability: StateFlow<SpeechAvailability>
+
+    /** The women's and men's voices to pick from, the app's own pick first; empty where there is no choice. */
+    val voiceChoices: StateFlow<List<VoiceChoice>> get() = NoVoiceChoices
+
+    /** Uses the voices the learner picked. */
+    fun useVoices(voices: SpeechVoices) = Unit
 
     /** Check again, for example after coming back from installing the voice. */
     fun refresh()
@@ -225,6 +252,8 @@ interface SpeechEngine {
     /** Opens the system screen that installs the Japanese voice. */
     fun installVoice()
 }
+
+private val NoVoiceChoices: StateFlow<List<VoiceChoice>> = MutableStateFlow(emptyList())
 
 object NoSpeechEngine : SpeechEngine {
     override val availability: StateFlow<SpeechAvailability> = MutableStateFlow(SpeechAvailability.Unavailable)
@@ -257,8 +286,21 @@ class JapaneseSpeech(
     // Tells an utterance's own ending apart from being replaced by a newer one.
     private var current = 0
 
+    /** See [SpeechEngine.voiceChoices]. */
+    val voiceChoices: StateFlow<List<VoiceChoice>> get() = engine.voiceChoices
+
+    init {
+        scope.launch { engine.useVoices(appPreferences.speechVoices.get()) }
+    }
+
     fun refresh() = engine.refresh()
     fun installVoice() = engine.installVoice()
+
+    /** Keeps the learner's pick of voices and uses it from now on. */
+    suspend fun chooseVoices(voices: SpeechVoices) {
+        appPreferences.speechVoices.set(voices)
+        withContext(Dispatchers.Main) { engine.useVoices(voices) }
+    }
 
     fun speak(text: SpeakText, rate: SpeechRate? = null) {
         scope.launch { speakAndWait(text, rate) }

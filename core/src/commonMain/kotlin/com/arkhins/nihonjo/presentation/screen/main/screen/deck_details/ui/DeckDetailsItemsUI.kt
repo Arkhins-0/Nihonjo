@@ -1,5 +1,9 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.ui
 
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -106,21 +110,31 @@ fun DeckDetailsItemsUI(
 
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun LetterListItem(
     item: DeckDetailsListItem.Letter,
-    isSelectionModeEnabled: State<Boolean>,
+    isSelectionModeEnabled: MutableState<Boolean>,
     configuration: DeckDetailsConfiguration.LetterDeckConfiguration,
     onCharacterClick: (String) -> Unit,
     onSelectionToggled: (DeckDetailsListItem.Letter) -> Unit
 ) {
 
+    val haptic = rememberHaptic()
     Row(
         modifier = Modifier.fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
-            .clickable(isSelectionModeEnabled.value) {
-                onSelectionToggled(item)
-            }
+            .combinedClickable(
+                onClick = { if (isSelectionModeEnabled.value) onSelectionToggled(item) },
+                // A long press starts picking, with this one picked.
+                onLongClick = {
+                    haptic(Haptic.Tick)
+                    if (!isSelectionModeEnabled.value) {
+                        isSelectionModeEnabled.value = true
+                        item.selected.value = true
+                    } else onSelectionToggled(item)
+                }
+            )
             .padding(horizontal = 10.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.Top
@@ -160,13 +174,7 @@ private fun LetterListItem(
         }
 
         if (isSelectionModeEnabled.value) {
-            RadioButton(
-                selected = item.selected.value,
-                onClick = { onSelectionToggled(item) },
-                colors = RadioButtonDefaults.colors(
-                    selectedColor = MaterialTheme.colorScheme.onSurface
-                )
-            )
+            SelectionMark(item.selected.value, Modifier.padding(top = 4.dp))
         }
 
     }

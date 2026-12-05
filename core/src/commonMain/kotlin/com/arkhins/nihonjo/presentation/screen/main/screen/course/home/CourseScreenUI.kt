@@ -7,6 +7,7 @@ import com.arkhins.nihonjo.core.course.CoursePace
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.TodayCards
 import com.arkhins.nihonjo.core.course.DayDialogue
+import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.home.CourseScreenContract.ScreenState
 
@@ -50,18 +51,22 @@ fun CourseScreenUI(
             onKanjiWritingChanged = onKanjiWritingChanged,
             onKnowsKanaSelected = onKnowsKanaSelected,
             onSave = onSaveSetup
-        ) else CourseSetupUI(
-            state = current,
-            onTargetSelected = onTargetSelected,
-            onStartLevelSelected = onStartLevelSelected,
-            onExamDateSelected = onExamDateSelected,
-            onOwnPaceSelected = onOwnPaceSelected,
-            onKanjiWritingChanged = onKanjiWritingChanged,
-            onReviewDaysSelected = onReviewDaysSelected,
-            onKnowsKanaSelected = onKnowsKanaSelected,
-            onSave = onSaveSetup,
-            onCancel = onCancelEdit
-        )
+        ) else {
+            // Back leaves the plan as it was, like Cancel.
+            MultiplatformBackHandler(onCancelEdit)
+            CourseSetupUI(
+                state = current,
+                onTargetSelected = onTargetSelected,
+                onStartLevelSelected = onStartLevelSelected,
+                onExamDateSelected = onExamDateSelected,
+                onOwnPaceSelected = onOwnPaceSelected,
+                onKanjiWritingChanged = onKanjiWritingChanged,
+                onReviewDaysSelected = onReviewDaysSelected,
+                onKnowsKanaSelected = onKnowsKanaSelected,
+                onSave = onSaveSetup,
+                onCancel = onCancelEdit
+            )
+        }
 
         is ScreenState.Started -> CourseDashboardUI(
             dashboard = current.dashboard,

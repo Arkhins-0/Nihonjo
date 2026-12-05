@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.listening
 
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -732,6 +733,7 @@ private fun ResultsUI(
 ) {
     val wrong = state.total - state.correct
 
+    Box(Modifier.fillMaxSize()) {
     EditorialPage(
         title = "${state.correct} of ${state.total} right",
         glyph = "聴",
@@ -806,6 +808,9 @@ private fun ResultsUI(
             modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 4.dp).heightIn(min = 52.dp)
         ) { Text("Done", fontWeight = FontWeight.Bold) }
         Spacer(Modifier.size(12.dp))
+    }
+    // Most right gets a burst.
+    if (state.correct * 10 >= state.total * 6) ColorBurst(originY = 0.18f, waves = 2)
     }
 }
 

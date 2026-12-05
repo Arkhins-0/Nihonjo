@@ -312,7 +312,7 @@ class CourseManager(
 
         fun SrsDeckData<LetterPracticeType, String>.learnNew(): List<String> {
             val learned = flashcardLearned()
-            return progressMap[learnType]?.new.orEmpty().filterNot { it in learned }
+            return CourseKanjiOrder.sorted(progressMap[learnType]?.new.orEmpty().filterNot { it in learned })
         }
 
         fun SrsDeckData<LetterPracticeType, String>.learnedCount(): Int =
@@ -465,7 +465,7 @@ class CourseManager(
         val unitKanji: List<String> = if (holdNewCards) emptyList() else kanjiToday(learnType).new.map { it.first }
         val readableKanji = metKanji + unitKanji.mapNotNull { it.singleOrNull() }
         // Where each kanji comes in its level: a word is as new as its newest kanji.
-        val kanjiOrder: Map<Char, Int> = letterCurrentDeck?.items.orEmpty()
+        val kanjiOrder: Map<Char, Int> = CourseKanjiOrder.sorted(letterCurrentDeck?.items.orEmpty())
             .mapIndexedNotNull { index, letter -> letter.singleOrNull()?.let { it to index } }.toMap()
         val wordWriting = vocabCurrentDeck?.let { wordWritings(it.id, it.items.size) }.orEmpty()
         fun String.isOpened(): Boolean = hasKanji() && !hasUnmetKanji(readableKanji)
@@ -580,6 +580,9 @@ class CourseManager(
                 .takeIf { kanji + words + grammar > 0 || nextReading != null }
         }.takeUnless { holdNewCards }
 
+        val streaks = reviewHistory.getStreaks(resetTime).withDays(appPreferences.otherStudyDates())
+            .withRestDays(today)
+
         CourseDashboard(
             settings = settings,
             target = target,
@@ -605,8 +608,8 @@ class CourseManager(
             kanaStage = kanaStage,
             readingKanjiToGo = readingKanjiToGo.takeUnless { kanaStage },
             catchUp = if (catchUp) CatchUp(reviews = reviewsWaiting, resumesBelow = resumesBelow) else null,
-            streak = reviewHistory.getStreaks(resetTime).withDays(appPreferences.otherStudyDates())
-                .withRestDays(today).currentStreak(today),
+            streak = streaks.currentStreak(today),
+            longestStreak = streaks.maxOfOrNull { it.length } ?: 0,
             unitKanji = unitKanji,
             unlockedWords = vocabToday.new.mapNotNull { (cardId, _) -> wordWriting[cardId]?.takeIf { it.isOpened() } }
                 .distinct(), // 一日 is two words (いちにち, ついたち) but one to read

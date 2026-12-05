@@ -1,7 +1,9 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.home
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import com.arkhins.nihonjo.core.course.TodayCards
 import com.arkhins.nihonjo.core.exam.ExamPool
 import com.arkhins.nihonjo.core.listening.ListeningConfig
@@ -21,8 +23,29 @@ fun CourseScreen(
     viewModel: CourseScreenContract.ViewModel = getMultiplatformViewModel()
 ) {
 
+    val state = viewModel.state.collectAsState()
+
+    // "Change level or date" and "Stop course" live on the You tab, which sends them here.
+    val request by CourseRequests.pending.collectAsState()
+    val started = state.value is CourseScreenContract.ScreenState.Started
+    LaunchedEffect(request, started) {
+        when (request) {
+            CourseRequest.ChangeSetup -> if (started) {
+                CourseRequests.pending.value = null
+                viewModel.editSetup()
+            }
+
+            CourseRequest.Stop -> {
+                CourseRequests.pending.value = null
+                viewModel.stopCourse()
+            }
+
+            null -> Unit
+        }
+    }
+
     CourseScreenUI(
-        state = viewModel.state.collectAsState(),
+        state = state,
         onTargetSelected = { viewModel.selectTarget(it) },
         onStartLevelSelected = { viewModel.selectStartLevel(it) },
         onExamDateSelected = { viewModel.selectExamDate(it) },

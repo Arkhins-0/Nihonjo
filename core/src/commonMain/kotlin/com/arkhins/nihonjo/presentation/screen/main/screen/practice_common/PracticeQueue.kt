@@ -50,6 +50,9 @@ interface PracticeQueueItem<T : PracticeQueueItem<T>> {
 
     fun copyForRepeat(answer: PracticeAnswer): T
 
+    /** The same item with [card] as its SRS card. */
+    fun copyWithCard(card: SrsCard): T
+
 }
 
 data class PracticeQueueProgress(
@@ -166,9 +169,12 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
     private suspend fun handleLessonDone() {
         val item = queue.firstOrNull() ?: return
         if (!lessonsPending.remove(item.srsCardKey)) return
+        // Met in the lesson, its first question skips the one-minute step: Again 5m, Hard 10m,
+        // Good in days, as a kanji already written does.
+        val taught = if (item.srsCard.lastReview == null) item.copyWithCard(srsScheduler.startedCard()) else item
         // A few cards later, so the answer has to be recalled rather than read off the lesson.
         queue.removeAt(0)
-        queue.add(min(LESSON_TO_QUESTION_DISTANCE, queue.size), item)
+        queue.add(min(LESSON_TO_QUESTION_DISTANCE, queue.size), taught)
         updateState()
     }
 

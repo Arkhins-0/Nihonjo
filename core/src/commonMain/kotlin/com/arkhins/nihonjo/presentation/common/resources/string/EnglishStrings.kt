@@ -287,7 +287,7 @@ object EnglishReminderDialogStrings : ReminderDialogStrings {
 object EnglishAboutStrings : AboutStrings {
     override val title: String = "About"
     override val version: (versionName: String) -> String = { "Version: $it" }
-    override val versionChangesTitle: String = "Version Changes"
+    override val versionChangesTitle: String = "What's new"
     override val versionChangesDescription: String = "App changes history"
     override val versionChangesButton: String = "Close"
     override val githubTitle: String = "GitHub"
@@ -571,7 +571,7 @@ object EnglishCommonPracticeStrings : CommonPracticeStrings {
 }
 
 object EnglishLetterPracticeStrings : LetterPracticeStrings {
-    override val configurationTitle: (practiceType: String) -> String = { "Letter Practice・$it" }
+    override val configurationTitle: (practiceType: String) -> String = { "Kanji practice · $it" }
     override val hintStrokesTitle: String = "Hint Strokes"
     override val hintStrokesMessage: String = "Controls when to show hint strokes for letters"
     override val hintStrokeNewOnlyMode: String = "New only"
@@ -609,7 +609,7 @@ object EnglishLetterPracticeStrings : LetterPracticeStrings {
 
 object EnglishVocabPracticeStrings : VocabPracticeStrings {
     override val configurationTitle: (practiceType: String) -> String = {
-        "Vocab Practice・$it"
+        "Word practice · $it"
     }
     override val readingMeaningConfigurationTitle: String = "Always Show Meanings"
     override val readingMeaningConfigurationMessage: String =

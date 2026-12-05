@@ -36,6 +36,29 @@ fun String.withJapanesePunctuation(): String {
     return out.toString()
 }
 
-/** The same, part by part: readings are left alone. */
-fun FuriganaString.withJapanesePunctuation(): FuriganaString =
-    FuriganaString(compounds.map { it.copy(text = it.text.withJapanesePunctuation()) })
+/**
+ * The same, part by part: readings are left alone. Straight quotes typed around speech
+ * ("今日…だ" "いいですよ") become 「」 as in the original, with the spaces beside them gone.
+ */
+fun FuriganaString.withJapanesePunctuation(): FuriganaString {
+    val parts = compounds.map { it.copy(text = it.text.withJapanesePunctuation()) }
+    val whole = parts.joinToString("") { it.text }
+    val quotes = whole.count { it == '"' }
+    if (quotes == 0 || quotes % 2 != 0 || whole.any { it in 'A'..'Z' || it in 'a'..'z' }) return FuriganaString(parts)
+    var open = true
+    val quoted = parts.map { part ->
+        if ('"' !in part.text) return@map part
+        val out = StringBuilder()
+        part.text.forEach { c ->
+            when {
+                c == '"' -> { out.append(if (open) '「' else '」'); open = !open }
+                else -> out.append(c)
+            }
+        }
+        // Spaces next to a 「 or 」 were only there to set the straight quotes apart.
+        val text = out.toString()
+            .replace(Regex(" *([「」]) *"), "$1")
+        part.copy(text = text)
+    }.filter { it.text.isNotEmpty() || it.annotation != null }
+    return FuriganaString(quoted)
+}

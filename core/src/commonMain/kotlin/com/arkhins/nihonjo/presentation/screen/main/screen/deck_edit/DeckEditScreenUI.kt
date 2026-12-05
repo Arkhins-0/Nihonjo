@@ -1,5 +1,27 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_edit
 
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseBackButton
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialTabs
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
+import kotlinx.coroutines.launch
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material.icons.rounded.Remove
+import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.border
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.updateTransition
@@ -135,9 +157,27 @@ fun DeckEditScreenUI(
                         navigateBack()
                     }
                 },
-                onDeleteClick = { showDeleteConfirmationDialog = true },
-                addNewVocabCardClick = addNewVocabCardClick
+                onDeleteClick = { showDeleteConfirmationDialog = true }
             )
+        },
+        bottomBar = {
+            val loaded = state.value as? ScreenState.Loaded
+            val searching = (loaded as? ScreenState.LetterDeckEditing)?.searching?.value == true
+            if (loaded != null && !searching) {
+                val coroutineScope = rememberCoroutineScope()
+                val count = loaded.getCurrentList().count { it.action.value != DeckEditItemAction.Remove }
+                val noun = if (loaded is ScreenState.VocabDeckEditing) "word" else "kanji"
+                EditorialStartButton(
+                    title = "Save deck",
+                    detail = "$count ${if (count == 1 || noun == "kanji") noun else noun + "s"}",
+                    onClick = {
+                        if (loaded.title.value.isBlank()) {
+                            coroutineScope.launch { snackbarHostState.showSnackbar("Give the deck a name first.") }
+                        } else saveChanges()
+                    },
+                    modifier = Modifier.navigationBarsPadding().padding(top = 8.dp, bottom = 12.dp)
+                )
+            }
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { paddingValues ->
@@ -168,7 +208,7 @@ fun DeckEditScreenUI(
                         onItemClick = onItemClick,
                         toggleRemoval = toggleRemoval,
                         editItem = editItem,
-                        onSaveConfirmed = saveChanges
+                        addNewVocabCardClick = addNewVocabCardClick
                     )
                 }
 
@@ -203,70 +243,73 @@ fun DeckEditScreenUI(
 
 }
 
-private data class ToolbarButtonsState(
-    val showVocabReadingSwapButton: Boolean,
-    val showDeckDeleteButton: Boolean,
-    val showNewVocabCardButton: Boolean
-)
-
-@OptIn(ExperimentalMaterial3Api::class)
+/**
+ * Back and, for a deck that exists, Delete on one line; then the page title large and the deck's
+ * name as a field right on the page.
+ */
 @Composable
 private fun Toolbar(
     state: State<ScreenState>,
     configuration: DeckEditScreenConfiguration,
     navigateUp: () -> Unit,
-    onDeleteClick: () -> Unit,
-    addNewVocabCardClick: () -> Unit
+    onDeleteClick: () -> Unit
 ) {
-
-    TopAppBar(
-        title = {
-            Text(
-                text = resolveString {
-                    when (configuration) {
-                        is DeckEditScreenConfiguration.LetterDeck.Edit,
-                        is DeckEditScreenConfiguration.VocabDeck.Edit -> deckEdit.ediTitle
-
-                        is DeckEditScreenConfiguration.LetterDeck,
-                        is DeckEditScreenConfiguration.VocabDeck -> deckEdit.createTitle
-                    }
-                }
-            )
-        },
-        navigationIcon = {
-            IconButton(onClick = navigateUp) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = null
-                )
-            }
-        },
-        actions = {
-            val toolbarButtonsState by remember {
-                derivedStateOf {
-                    val isLoaded = state.value is ScreenState.Loaded
-                    ToolbarButtonsState(
-                        showVocabReadingSwapButton = isLoaded &&
-                                configuration is DeckEditScreenConfiguration.VocabDeck,
-                        showDeckDeleteButton = isLoaded &&
-                                configuration is DeckEditScreenConfiguration.EditExisting,
-                        showNewVocabCardButton = isLoaded &&
-                                configuration is DeckEditScreenConfiguration.VocabDeck
-                    )
-                }
-            }
-            if (toolbarButtonsState.showNewVocabCardButton) {
-                IconButton(addNewVocabCardClick) {
-                    Icon(Icons.Default.Add, null)
-                }
-            }
-            if (toolbarButtonsState.showDeckDeleteButton) {
+    val isEditing = configuration is DeckEditScreenConfiguration.EditExisting
+    val isVocab = configuration is DeckEditScreenConfiguration.VocabDeck
+    Column(Modifier.fillMaxWidth().statusBarsPadding()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 8.dp, top = 8.dp, end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            CourseBackButton(navigateUp)
+            Spacer(Modifier.weight(1f))
+            if (isEditing && state.value is ScreenState.Loaded) {
                 IconButton(onDeleteClick) {
-                    Icon(Icons.Default.Delete, null)
+                    Icon(Icons.Rounded.DeleteOutline, null)
                 }
             }
         }
-    )
+        EditorialHeader(
+            title = if (isEditing) "Edit deck" else "New deck",
+            glyph = if (isEditing) "編" else "新",
+            eyebrow = if (isVocab) "Word deck" else "Kanji deck",
+            topPadding = 0.dp
+        )
+        val loaded = state.value as? ScreenState.Loaded
+        if (loaded != null) DeckNameField(loaded.title)
+    }
+}
+
+/** The deck's name, in a rounded field like the dictionary's search. */
+@Composable
+private fun DeckNameField(title: MutableState<String>) {
+    val shape = RoundedCornerShape(22.dp)
+    val color = MaterialTheme.colorScheme.onSurface
+    Box(
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 8.dp)
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .padding(horizontal = 18.dp, vertical = 14.dp)
+    ) {
+        BasicTextField(
+            value = title.value,
+            onValueChange = { title.value = it },
+            singleLine = true,
+            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+            textStyle = MaterialTheme.typography.titleMedium.copy(color = color),
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+            modifier = Modifier.fillMaxWidth()
+        )
+        if (title.value.isEmpty()) {
+            Text(
+                text = "Deck name",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+            )
+        }
+    }
 }
 
 @Composable
@@ -278,17 +321,8 @@ private fun LoadedState(
     onItemClick: (DeckEditListItem) -> Unit,
     toggleRemoval: (DeckEditListItem) -> Unit,
     editItem: (VocabDeckEditListItem) -> Unit,
-    onSaveConfirmed: () -> Unit
+    addNewVocabCardClick: () -> Unit
 ) {
-
-    var showTitleInputDialog by remember { mutableStateOf(false) }
-    if (showTitleInputDialog) {
-        SaveDeckDialog(
-            title = screenState.title,
-            onConfirm = onSaveConfirmed,
-            onDismissRequest = { showTitleInputDialog = false }
-        )
-    }
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -320,30 +354,10 @@ private fun LoadedState(
                     extraListSpacerState = extraListSpacerState,
                     onItemClick = onItemClick,
                     toggleRemoval = toggleRemoval,
-                    editItem = editItem
+                    editItem = editItem,
+                    addWord = addNewVocabCardClick
                 )
             }
-        }
-
-        val shouldShow = remember {
-            derivedStateOf {
-                val letterEditingState = screenState as? ScreenState.LetterDeckEditing
-                letterEditingState?.searching?.value?.not() ?: true
-            }
-        }
-
-        AnimatedVisibility(
-            visible = shouldShow.value,
-            enter = scaleIn(),
-            exit = scaleOut(),
-            modifier = Modifier.align(Alignment.BottomEnd)
-        ) {
-            FloatingActionButton(
-                modifier = Modifier.padding(20.dp)
-                    .onGloballyPositioned { extraListSpacerState.updateOverlay(it) },
-                onClick = { showTitleInputDialog = true },
-                content = { Icon(ExtraIcons.Save, null) }
-            )
         }
 
     }
@@ -360,61 +374,31 @@ fun <T : DeckEditingMode> DeckEditingModeSelector(
     selectedMode: MutableState<T>,
     availableOptions: List<T>
 ) {
-
-    Row(
-        modifier = Modifier.fillMaxWidth()
-            .wrapContentWidth(align = Alignment.Start)
-            .height(IntrinsicSize.Min)
-            .width(IntrinsicSize.Min)
-            .clip(MaterialTheme.shapes.large)
-            .padding(2.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        availableOptions.forEach {
-            Row(
-                modifier = Modifier.weight(1f)
-                    .fillMaxHeight()
-                    .clip(MaterialTheme.shapes.large)
-                    .background(
-                        color = when {
-                            selectedMode.value != it -> MaterialTheme.colorScheme.surface
-                            else -> MaterialTheme.colorScheme.surfaceVariant
-                        }
-                    )
-                    .clickable { selectedMode.value = it }
-                    .padding(12.dp)
-                    .wrapContentSize(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(it.icon, null)
-                Text(text = resolveString(it.titleResolver))
-            }
-        }
-    }
-
+    val titles = availableOptions.associateWith { resolveString(it.titleResolver) }
+    EditorialTabs(
+        options = availableOptions,
+        selected = selectedMode.value,
+        label = { titles.getValue(it) },
+        onSelect = { selectedMode.value = it },
+        modifier = Modifier.padding(start = 0.dp)
+    )
 }
 
+/** What saving will do to a card: a small green plus for added, a red minus for removed. */
 @Composable
 fun DeckEditItemActionIndicator(
     action: State<DeckEditItemAction>,
     modifier: Modifier = Modifier
 ) {
-    when (action.value) {
-        DeckEditItemAction.Nothing -> {}
-        DeckEditItemAction.Add -> Icon(
-            imageVector = Icons.Default.AddCircle,
-            contentDescription = null,
-            modifier = modifier.background(MaterialTheme.colorScheme.onError, CircleShape),
-            tint = MaterialTheme.extraColorScheme.success
-        )
-
-        DeckEditItemAction.Remove -> Icon(
-            imageVector = Icons.Default.Cancel,
-            contentDescription = null,
-            modifier = modifier.background(MaterialTheme.colorScheme.onError, CircleShape),
-            tint = MaterialTheme.colorScheme.error
-        )
+    val (tint, icon) = when (action.value) {
+        DeckEditItemAction.Nothing -> return
+        DeckEditItemAction.Add -> StudyTint.Sentences to Icons.Rounded.Add
+        DeckEditItemAction.Remove -> StudyTint.Kanji to Icons.Rounded.Remove
+    }
+    Box(
+        modifier = modifier.size(20.dp).clip(RoundedCornerShape(6.dp)).background(tint.color),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(icon, null, Modifier.size(16.dp), MaterialTheme.colorScheme.surface)
     }
 }

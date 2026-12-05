@@ -20,6 +20,8 @@ class DefaultKanjiStrokeEvaluator : KanjiStrokeEvaluator {
     companion object {
         private const val SIMILARITY_ERROR_THRESHOLD = 100f
         private const val INTERPOLATION_POINTS = 22
+        // In the 109-unit kanji box: a straight line is about a unit thick however it's drawn.
+        // Higher lets a long stroke through with the wrong shape (a V for 一).
         private const val MIN_SCALE_DIMENSION = 1f
     }
 
@@ -58,7 +60,11 @@ class DefaultKanjiStrokeEvaluator : KanjiStrokeEvaluator {
         val centeredFirstPoints = firstApproximation.points.decreaseAll(firstCenter)
         val centeredSecondPoints = secondApproximation.points.decreaseAll(secondCenter)
 
-        val (firstScale, secondScale) = relativeScale(centeredFirstPoints, centeredSecondPoints)
+        val (rawFirstScale, rawSecondScale) = relativeScale(centeredFirstPoints, centeredSecondPoints)
+        // The same floor for the scaling below: a stroke drawn perfectly straight has no width (or
+        // height), and dividing by it gave an infinite error, so a dot written as a tick never passed.
+        val firstScale = rawFirstScale.withMinSide(MIN_SCALE_DIMENSION)
+        val secondScale = rawSecondScale.withMinSide(MIN_SCALE_DIMENSION)
         val relativeScaleError = getScaleError(firstScale, secondScale)
 
         val firstScaledToSecond = centeredFirstPoints.scaled(
@@ -77,12 +83,8 @@ class DefaultKanjiStrokeEvaluator : KanjiStrokeEvaluator {
     }
 
     private fun getScaleError(firstScale: Size, secondScale: Size): Float {
-        // Limiting min scale to avoid big scale difference when kanji has straight lines
-        val safe1Scale = firstScale.withMinSide(MIN_SCALE_DIMENSION)
-        val safe2Scale = secondScale.withMinSide(MIN_SCALE_DIMENSION)
-
-        val widthScaleDiff = bigSideToShortSideRatio(safe1Scale.width, safe2Scale.width)
-        val heightScaleDiff = bigSideToShortSideRatio(safe1Scale.height, safe2Scale.height)
+        val widthScaleDiff = bigSideToShortSideRatio(firstScale.width, secondScale.width)
+        val heightScaleDiff = bigSideToShortSideRatio(firstScale.height, secondScale.height)
 
         return 5f * (widthScaleDiff + heightScaleDiff)
     }

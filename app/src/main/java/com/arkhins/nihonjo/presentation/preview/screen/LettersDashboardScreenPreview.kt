@@ -66,11 +66,7 @@ private fun ScreenPreview(
         Surface {
             LettersDashboardScreenUI(
                 state = rememberUpdatedState(newValue = state),
-                mergeDecks = { },
-                sortDecks = { },
                 navigateToDeckDetails = {},
-                navigateToDeckEdit = {},
-                startQuickPractice = { _, _, _ -> },
                 navigateToDeckPicker = {}
             )
         }

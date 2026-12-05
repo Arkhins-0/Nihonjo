@@ -5,6 +5,7 @@ import com.arkhins.nihonjo.presentation.common.resources.string.StringResolveSco
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.home.CourseScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs.LibraryScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs.PracticeScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs.ProgressScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs.YouScreen
 
@@ -21,6 +22,12 @@ enum class HomeScreenTab(
         glyph = "学",
         titleResolver = { "Study" },
         content = { CourseScreen(mainNavigationState = it) }
+    ),
+    Practice(
+        analyticsName = "practice",
+        glyph = "練",
+        titleResolver = { "Practice" },
+        content = { PracticeScreen(mainNavigationState = it) }
     ),
     Library(
         analyticsName = "library",

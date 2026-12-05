@@ -77,6 +77,8 @@ data class LetterPracticeQueueItem(
     override val data: Deferred<LetterPracticeItemData>
 ) : PracticeQueueItem<LetterPracticeQueueItem> {
 
+    override fun copyWithCard(card: SrsCard) = copy(srsCard = card)
+
     override fun copyForRepeat(answer: PracticeAnswer): LetterPracticeQueueItem {
         return copy(
             srsCard = answer.srsAnswer.card,

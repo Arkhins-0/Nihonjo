@@ -188,7 +188,8 @@ fun HomeScreenUI(
             ) {
                 // The You page shows the sync button in its header.
                 CompositionLocalProvider(
-                    LocalHomeSyncButton provides { SyncButton(state = syncIconState, onClick = onSyncButtonClick) }
+                    LocalHomeSyncButton provides { SyncButton(state = syncIconState, onClick = onSyncButtonClick) },
+                    LocalHomeTabSelect provides onTabSelected
                 ) {
                     screenTabContent.invoke()
                 }
@@ -385,6 +386,9 @@ private fun TabButton(
 
 /** The sync button, for a tab page that wants it in its header. */
 val LocalHomeSyncButton = compositionLocalOf<@Composable () -> Unit> { {} }
+
+/** Switches the home tab, for a page that sends you to another tab (You to Study). */
+val LocalHomeTabSelect = compositionLocalOf<(HomeScreenTab) -> Unit> { {} }
 
 @Composable
 private fun SyncButton(

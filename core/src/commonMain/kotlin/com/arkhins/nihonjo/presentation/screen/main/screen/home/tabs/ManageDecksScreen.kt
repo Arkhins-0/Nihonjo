@@ -21,7 +21,7 @@ fun ManageDecksScreen(kanji: Boolean, mainNavigationState: MainNavigationState) 
         Column(Modifier.fillMaxSize().padding(padding)) {
             CoursePageHeader(
                 title = if (kanji) "Kanji decks" else "Word decks",
-                subtitle = "Sort, merge and add decks",
+                subtitle = if (kanji) "Your kanji decks and the course's" else "Your word decks and the course's",
                 glyph = if (kanji) "字" else "語",
                 onBack = { mainNavigationState.navigateBack() }
             )

@@ -10,6 +10,7 @@ import com.arkhins.nihonjo.core.course.CourseSettings
 import com.arkhins.nihonjo.core.listening.ListeningSeen
 import com.arkhins.nihonjo.core.listening.ListeningSetup
 import com.arkhins.nihonjo.core.speech.SpeechRate
+import com.arkhins.nihonjo.core.speech.SpeechVoices
 import com.arkhins.nihonjo.core.srs.KnownItems
 import com.arkhins.nihonjo.core.suspended_property.BooleanSuspendedPropertyType
 import com.arkhins.nihonjo.core.suspended_property.EnumSuspendedPropertyType.Companion.enumSuspendedPropertyType
@@ -289,6 +290,13 @@ class AppPreferences(
         initialValue = { false }
     )
 
+    override val speechVoices: SuspendedProperty<SpeechVoices> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "speech_voices",
+        affectSync = false,
+        initialValue = { SpeechVoices() }
+    )
+
     override val listeningSetup: SuspendedProperty<ListeningSetup> = createProperty(
         type = jsonPojoSuspendedPropertyType(),
         key = "listening_setup",
@@ -331,6 +339,14 @@ class AppPreferences(
         type = jsonPojoSuspendedPropertyType(),
         key = "other_study_days",
         affectSync = true,
+        initialValue = { emptyList() }
+    )
+
+    // Stamps already celebrated on this device.
+    override val seenStamps: SuspendedProperty<List<String>> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "seen_stamps",
+        affectSync = false,
         initialValue = { emptyList() }
     )
 

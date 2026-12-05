@@ -7,6 +7,9 @@
 
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Taps are felt through the vibrator (You > Vibration on touch). -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
     <!-- Lets the app see the phone's text-to-speech engine (Android 11+), for the Japanese voice. -->
     <queries>
         <intent>

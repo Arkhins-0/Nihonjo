@@ -43,6 +43,7 @@ import kotlinx.datetime.Clock
 import kotlinx.datetime.Instant
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.levelTint
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import kotlin.math.roundToInt
@@ -62,9 +63,9 @@ fun DeckProgressRing(
     modifier: Modifier = Modifier,
     size: Dp = 52.dp,
     strokeWidth: Dp = 6.dp,
-    labelSize: TextUnit = 12.sp
+    labelSize: TextUnit = 12.sp,
+    track: Color = MaterialTheme.colorScheme.surfaceContainerHigh
 ) {
-    val track = MaterialTheme.colorScheme.surfaceContainerHigh
     val shown = animateFloatAsState(fraction.coerceIn(0f, 1f)).value
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
@@ -108,10 +109,11 @@ fun CountPill(text: String, tint: StudyTint, modifier: Modifier = Modifier) {
     )
 }
 
-/** The white card every deck sits on. */
+/** The card every deck sits on: white, or in the soft colour of its level or part when given [tint]. */
 @Composable
 fun DeckCardSurface(
     modifier: Modifier = Modifier,
+    tint: StudyTint? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val shape = RoundedCornerShape(22.dp)
@@ -119,8 +121,12 @@ fun DeckCardSurface(
         modifier = modifier.fillMaxWidth()
             .padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape),
+            .background(tint?.soft ?: MaterialTheme.colorScheme.surfaceContainerLowest)
+            .border(
+                1.dp,
+                tint?.color?.copy(alpha = 0.22f) ?: MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
+                shape
+            ),
         content = content
     )
 }
@@ -141,7 +147,7 @@ fun DeckCardHeader(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     trailing: @Composable RowScope.() -> Unit = {
-        Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), MaterialTheme.colorScheme.outline)
+        Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), tint.color)
     }
 ) {
     val haptic = rememberHaptic()
@@ -152,7 +158,7 @@ fun DeckCardHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        DeckProgressRing(fraction = fraction, color = tint.color)
+        DeckProgressRing(fraction = fraction, color = tint.color, track = MaterialTheme.colorScheme.surfaceContainerLowest)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = title,
@@ -186,6 +192,10 @@ fun DeckCardHeader(
         trailing()
     }
 }
+
+/** A JLPT deck ("JLPT N4 Kanji") in its level's colour, any other in [fallback]. */
+fun deckTint(title: String, fallback: StudyTint): StudyTint =
+    Regex("""\bN[1-5]\b""").find(title)?.value?.let(::levelTint) ?: fallback
 
 /** "last today", "last yesterday", "last 3 days ago", or "not studied yet". */
 fun lastStudiedText(elapsed: Duration?): String = when {

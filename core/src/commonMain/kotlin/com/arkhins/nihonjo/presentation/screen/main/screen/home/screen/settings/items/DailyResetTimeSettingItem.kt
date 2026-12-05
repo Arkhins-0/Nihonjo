@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items
 
+import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -111,10 +112,10 @@ class DailyResetTimeSettingItem(
                 )
             },
             buttons = {
-                TextButton(onClick = onDismissRequest) {
+                SheetButton(false, onClick = onDismissRequest) {
                     Text(resolveString { settings.pickerDialogCancel })
                 }
-                TextButton(onClick = onConfirm) {
+                SheetButton(true, onClick = onConfirm) {
                     Text(resolveString { settings.pickerDialogApply })
                 }
             }

@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.ui
 
+import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -290,10 +291,10 @@ private fun BaseDialog(
         title = { Text(title) },
         content = content,
         buttons = {
-            TextButton(onClick = onDismissRequest) {
+            SheetButton(false, onClick = onDismissRequest) {
                 Text(text = resolveString { deckDetails.dialogCommon.buttonCancel })
             }
-            TextButton(onClick = onApplyClick) {
+            SheetButton(true, onClick = onApplyClick) {
                 Text(text = resolveString { deckDetails.dialogCommon.buttonApply })
             }
         }
