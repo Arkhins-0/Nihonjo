@@ -3,21 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nihonjo · Learn Japanese by writing it</title>
-  <meta name="description" content="Nihonjo is a free, open-source app for learning Japanese by writing it: kana and more than 6,000 kanji stroke by stroke, spaced repetition, JLPT courses, vocabulary and a dictionary. Works offline on Android, Windows, macOS and Linux.">
-  <meta name="theme-color" content="#000000">
+  <title>Nihonjo · A little Japanese a day</title>
+  <meta name="description" content="Nihonjo is a free, open-source app for learning Japanese a little each day, from N5 to N1: write kana and more than 6,000 kanji stroke by stroke, learn words and grammar, listen, and take a mock JLPT. Works offline on Android, Windows, macOS and Linux.">
+  <meta name="theme-color" content="#9e0f28">
   <link rel="canonical" href="https://nihonjo.arkhins.com/">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Nihonjo · Learn Japanese by writing it">
-  <meta property="og:description" content="Kana and kanji, stroke by stroke. Free, open source and offline.">
+  <meta property="og:site_name" content="Nihonjo">
+  <meta property="og:title" content="Nihonjo · A little Japanese a day">
+  <meta property="og:description" content="From N5 to N1: write a few kanji, learn a few words, and Nihonjo tells you when to come back. Free.">
   <meta property="og:url" content="https://nihonjo.arkhins.com/">
-  <meta property="og:image" content="https://nihonjo.arkhins.com/assets/img/icon-512.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://nihonjo.arkhins.com/assets/img/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nihonjo: A little Japanese a day. From N5 to N1.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nihonjo · A little Japanese a day">
+  <meta name="twitter:description" content="From N5 to N1: write a few kanji, learn a few words, and Nihonjo tells you when to come back. Free.">
+  <meta name="twitter:image" content="https://nihonjo.arkhins.com/assets/img/og.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@600;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="/assets/js/site.js" defer></script>
 </head>
@@ -26,13 +34,14 @@
 
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
-      <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nihonjo</a>
+      <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="36" height="36">Nihonjo</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <ul class="nav-links" id="nav-links">
         <li><a href="/#write">How it works</a></li>
         <li><a href="/#inside">What's inside</a></li>
+        <li><a href="/#levels">N5 to N1</a></li>
         <li><a href="/#faq">FAQ</a></li>
         <li><a href="/account/">Account</a></li>
         <li><a class="nav-cta" href="/downloads/">Download</a></li>
@@ -42,70 +51,59 @@
 
   <main id="main">
 
-    <!-- Opening: a tagline on the left, the headline set large on the right, then the practice sheet. -->
-    <section class="opening">
-      <div class="container">
-        <div class="opening-top">
-          <p class="opening-tag">
-            <span class="jp">日本語</span>
-            A writing app for people learning Japanese
-          </p>
-          <div class="opening-copy">
-            <h1>Learn Japanese<br>by <em>writing</em> it.</h1>
-            <p class="lead">You draw every stroke of every kana and kanji. Nihonjo checks the order, then brings each character back just before you would forget it.</p>
-            <div class="actions">
-              <a class="btn btn-primary" href="/downloads/">Download, it's free</a>
-              <a class="btn btn-quiet" href="https://github.com/Arkhins-0/Nihonjo" rel="noopener">Source on GitHub
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-              </a>
-            </div>
+    <!-- The share card's red, set large: the tagline on the left, 日本語 written on the right. -->
+    <section class="band hero">
+      <svg class="band-glyph band-svg" viewBox="0 0 109 109" aria-hidden="true"><path d="M26,15.25c2.82,1.41,7.29,5.8,8,8"/><path d="M12.37,32.97c1.25,0.28,2.88,0.66,4.36,0.53c7.02-0.59,17.78-1.75,25.95-3c1.52-0.23,3.57-0.38,5.16,0.03"/><path d="M18.73,45.76c0.38,0.18,2.71,0.2,3.1,0.18c3.97-0.21,9.79-1.19,14.46-2.31c1.67-0.4,2.71-0.38,3.86-0.08"/><path d="M18.73,58.89c0.89,0.23,1.89,0.36,3.35,0.15c3.89-0.54,10.71-1.51,14.85-2.29c0.7-0.13,1.82-0.26,2.61-0.1"/><path d="M17.14,71.9c0.63,0.62,1.12,1.65,1.23,2.57c0.63,5.03,1.51,10.28,2.23,15.59c0.14,1.03,0.27,2.02,0.41,2.93"/><path d="M19.37,73.6c5.67-0.94,15.47-2.73,20.36-3.48c1.49-0.22,2.39,1.05,2.18,2.08c-0.71,3.44-2.27,9.75-3.23,13.89"/><path d="M21.47,89.02c3.95-0.45,10.71-1.19,16.28-1.61c1.21-0.09,2.36-0.17,3.41-0.22"/><path d="M51.79,17.49c1.38,0.26,3.91,0.28,5.27,0.15C63.88,17,72.62,15.62,80,15.32c2.3-0.1,3.67,0.04,4.81,0.15"/><path d="M67.75,20.25c0.37,1.25,0.5,2.38,0.23,3.75c-0.75,3.78-6.03,23.83-7.96,31.58"/><path d="M52.18,36.96c1.82,0.66,4.17,0.95,5.84,0.66c8.48-1.5,16.13-3.06,22.74-4.1c2.49-0.39,4.05,1.27,3.71,2.93c-0.6,2.93-2.48,11.43-3.74,17.86"/><path d="M46.33,58.46c1.13,0.24,3.94,0.2,5.07,0.08c12.34-1.29,19.11-2.39,40.88-4.02c1.88-0.14,3.75-0.02,4.69,0.09"/><path d="M52.5,69.88c0.93,0.93,1.42,2.28,1.54,3.31c0.71,6.06,1.42,12.65,2.06,19.3c0.15,1.5,0.28,2.44,0.4,3.75"/><path d="M54.99,71.67c9.47-1.45,23.75-3.41,28.85-3.9c2.14-0.21,3.28,0.98,2.86,2.93c-0.84,3.88-3.08,12.57-4.39,17.58"/><path d="M57.2,91.49c5.94-0.55,14.67-1.24,23.54-1.76c1.3-0.08,2.63-0.13,3.97-0.2"/></svg>
+      <div class="container hero-grid">
+        <div>
+          <p class="band-jp" lang="ja">毎日、少しずつ</p>
+          <h1>A little<br> <span class="nowrap"><span class="marker">Japanese</span> a day.</span></h1>
+          <p class="lead">From N5 to N1: write a few kanji, learn a few words, and Nihonjo tells you when to come back.</p>
+          <div class="actions">
+            <a class="btn btn-light" href="/downloads/">Download, it's free</a>
+            <a class="btn btn-glass" href="https://github.com/Arkhins-0/Nihonjo" rel="noopener">Source on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          </div>
+          <div class="hero-tags">
+            <span class="tag tag-light">Free</span>
+            <span class="tag tag-dark">No ads</span>
+            <span class="tag tag-dark">Works offline</span>
           </div>
         </div>
 
-        <div class="sheet">
-          <figure class="board" aria-label="Animation of 日本語 being written stroke by stroke">
-            <div class="board-tiles" id="board">
+        <figure class="board" aria-label="Animation of 日本語 being written stroke by stroke">
+          <div class="board-tiles" id="board">
                   <div class="tile"><svg viewBox="0 0 109 109" role="img" aria-label="日"><path class="guide" d="M54.5 4v101M4 54.5h101"/><path class="ghost" d="M31.5,24.5c1.12,1.12,1.74,2.75,1.74,4.75c0,1.6-0.16,38.11-0.09,53.5c0.02,3.82,0.05,6.35,0.09,6.75"/><path class="ghost" d="M33.48,26c0.8-0.05,37.67-3.01,40.77-3.25c3.19-0.25,5,1.75,5,4.25c0,4-0.22,40.84-0.23,56c0,3.48,0,5.72,0,6"/><path class="ghost" d="M34.22,55.25c7.78-0.5,35.9-2.5,44.06-2.75"/><path class="ghost" d="M34.23,86.5c10.52-0.75,34.15-2.12,43.81-2.25"/><path class="stroke" pathLength="1" style="--i:0" d="M31.5,24.5c1.12,1.12,1.74,2.75,1.74,4.75c0,1.6-0.16,38.11-0.09,53.5c0.02,3.82,0.05,6.35,0.09,6.75"/><path class="stroke" pathLength="1" style="--i:1" d="M33.48,26c0.8-0.05,37.67-3.01,40.77-3.25c3.19-0.25,5,1.75,5,4.25c0,4-0.22,40.84-0.23,56c0,3.48,0,5.72,0,6"/><path class="stroke" pathLength="1" style="--i:2" d="M34.22,55.25c7.78-0.5,35.9-2.5,44.06-2.75"/><path class="stroke" pathLength="1" style="--i:3" d="M34.23,86.5c10.52-0.75,34.15-2.12,43.81-2.25"/></svg></div>
                   <div class="tile"><svg viewBox="0 0 109 109" role="img" aria-label="本"><path class="guide" d="M54.5 4v101M4 54.5h101"/><path class="ghost" d="M20.5,33.5c1.93,0.62,4.91,1.07,8.1,0.75C42.43,32.88,66,30.75,79.64,30c3.2-0.18,7.22,0.25,9.23,0.5"/><path class="ghost" d="M52.1,11.12c1.25,1.25,2.05,3.23,2.05,4.99c0,0.84,0,57.16-0.02,76.76c-0.01,3.96-0.01,6.42-0.02,6.62"/><path class="ghost" d="M51.75,33.5c0,1-0.41,2.22-1.29,3.88C43.62,50.25,30.12,65.5,13.25,75.5"/><path class="ghost" d="M54.75,35.5c4.92,5.74,23.48,23.33,32.85,31.27c2.58,2.18,5.16,4.41,8.52,5.23"/><path class="ghost" d="M33.88,73.92c1.5,0.46,2.74,0.75,5.3,0.59c9.95-0.63,21.2-2.13,27.96-2.95c1.93-0.23,3.62-0.31,6-0.02"/><path class="stroke" pathLength="1" style="--i:4" d="M20.5,33.5c1.93,0.62,4.91,1.07,8.1,0.75C42.43,32.88,66,30.75,79.64,30c3.2-0.18,7.22,0.25,9.23,0.5"/><path class="stroke" pathLength="1" style="--i:5" d="M52.1,11.12c1.25,1.25,2.05,3.23,2.05,4.99c0,0.84,0,57.16-0.02,76.76c-0.01,3.96-0.01,6.42-0.02,6.62"/><path class="stroke" pathLength="1" style="--i:6" d="M51.75,33.5c0,1-0.41,2.22-1.29,3.88C43.62,50.25,30.12,65.5,13.25,75.5"/><path class="stroke" pathLength="1" style="--i:7" d="M54.75,35.5c4.92,5.74,23.48,23.33,32.85,31.27c2.58,2.18,5.16,4.41,8.52,5.23"/><path class="stroke" pathLength="1" style="--i:8" d="M33.88,73.92c1.5,0.46,2.74,0.75,5.3,0.59c9.95-0.63,21.2-2.13,27.96-2.95c1.93-0.23,3.62-0.31,6-0.02"/></svg></div>
                   <div class="tile"><svg viewBox="0 0 109 109" role="img" aria-label="語"><path class="guide" d="M54.5 4v101M4 54.5h101"/><path class="ghost" d="M26,15.25c2.82,1.41,7.29,5.8,8,8"/><path class="ghost" d="M12.37,32.97c1.25,0.28,2.88,0.66,4.36,0.53c7.02-0.59,17.78-1.75,25.95-3c1.52-0.23,3.57-0.38,5.16,0.03"/><path class="ghost" d="M18.73,45.76c0.38,0.18,2.71,0.2,3.1,0.18c3.97-0.21,9.79-1.19,14.46-2.31c1.67-0.4,2.71-0.38,3.86-0.08"/><path class="ghost" d="M18.73,58.89c0.89,0.23,1.89,0.36,3.35,0.15c3.89-0.54,10.71-1.51,14.85-2.29c0.7-0.13,1.82-0.26,2.61-0.1"/><path class="ghost" d="M17.14,71.9c0.63,0.62,1.12,1.65,1.23,2.57c0.63,5.03,1.51,10.28,2.23,15.59c0.14,1.03,0.27,2.02,0.41,2.93"/><path class="ghost" d="M19.37,73.6c5.67-0.94,15.47-2.73,20.36-3.48c1.49-0.22,2.39,1.05,2.18,2.08c-0.71,3.44-2.27,9.75-3.23,13.89"/><path class="ghost" d="M21.47,89.02c3.95-0.45,10.71-1.19,16.28-1.61c1.21-0.09,2.36-0.17,3.41-0.22"/><path class="ghost" d="M51.79,17.49c1.38,0.26,3.91,0.28,5.27,0.15C63.88,17,72.62,15.62,80,15.32c2.3-0.1,3.67,0.04,4.81,0.15"/><path class="ghost" d="M67.75,20.25c0.37,1.25,0.5,2.38,0.23,3.75c-0.75,3.78-6.03,23.83-7.96,31.58"/><path class="ghost" d="M52.18,36.96c1.82,0.66,4.17,0.95,5.84,0.66c8.48-1.5,16.13-3.06,22.74-4.1c2.49-0.39,4.05,1.27,3.71,2.93c-0.6,2.93-2.48,11.43-3.74,17.86"/><path class="ghost" d="M46.33,58.46c1.13,0.24,3.94,0.2,5.07,0.08c12.34-1.29,19.11-2.39,40.88-4.02c1.88-0.14,3.75-0.02,4.69,0.09"/><path class="ghost" d="M52.5,69.88c0.93,0.93,1.42,2.28,1.54,3.31c0.71,6.06,1.42,12.65,2.06,19.3c0.15,1.5,0.28,2.44,0.4,3.75"/><path class="ghost" d="M54.99,71.67c9.47-1.45,23.75-3.41,28.85-3.9c2.14-0.21,3.28,0.98,2.86,2.93c-0.84,3.88-3.08,12.57-4.39,17.58"/><path class="ghost" d="M57.2,91.49c5.94-0.55,14.67-1.24,23.54-1.76c1.3-0.08,2.63-0.13,3.97-0.2"/><path class="stroke" pathLength="1" style="--i:9" d="M26,15.25c2.82,1.41,7.29,5.8,8,8"/><path class="stroke" pathLength="1" style="--i:10" d="M12.37,32.97c1.25,0.28,2.88,0.66,4.36,0.53c7.02-0.59,17.78-1.75,25.95-3c1.52-0.23,3.57-0.38,5.16,0.03"/><path class="stroke" pathLength="1" style="--i:11" d="M18.73,45.76c0.38,0.18,2.71,0.2,3.1,0.18c3.97-0.21,9.79-1.19,14.46-2.31c1.67-0.4,2.71-0.38,3.86-0.08"/><path class="stroke" pathLength="1" style="--i:12" d="M18.73,58.89c0.89,0.23,1.89,0.36,3.35,0.15c3.89-0.54,10.71-1.51,14.85-2.29c0.7-0.13,1.82-0.26,2.61-0.1"/><path class="stroke" pathLength="1" style="--i:13" d="M17.14,71.9c0.63,0.62,1.12,1.65,1.23,2.57c0.63,5.03,1.51,10.28,2.23,15.59c0.14,1.03,0.27,2.02,0.41,2.93"/><path class="stroke" pathLength="1" style="--i:14" d="M19.37,73.6c5.67-0.94,15.47-2.73,20.36-3.48c1.49-0.22,2.39,1.05,2.18,2.08c-0.71,3.44-2.27,9.75-3.23,13.89"/><path class="stroke" pathLength="1" style="--i:15" d="M21.47,89.02c3.95-0.45,10.71-1.19,16.28-1.61c1.21-0.09,2.36-0.17,3.41-0.22"/><path class="stroke" pathLength="1" style="--i:16" d="M51.79,17.49c1.38,0.26,3.91,0.28,5.27,0.15C63.88,17,72.62,15.62,80,15.32c2.3-0.1,3.67,0.04,4.81,0.15"/><path class="stroke" pathLength="1" style="--i:17" d="M67.75,20.25c0.37,1.25,0.5,2.38,0.23,3.75c-0.75,3.78-6.03,23.83-7.96,31.58"/><path class="stroke" pathLength="1" style="--i:18" d="M52.18,36.96c1.82,0.66,4.17,0.95,5.84,0.66c8.48-1.5,16.13-3.06,22.74-4.1c2.49-0.39,4.05,1.27,3.71,2.93c-0.6,2.93-2.48,11.43-3.74,17.86"/><path class="stroke" pathLength="1" style="--i:19" d="M46.33,58.46c1.13,0.24,3.94,0.2,5.07,0.08c12.34-1.29,19.11-2.39,40.88-4.02c1.88-0.14,3.75-0.02,4.69,0.09"/><path class="stroke" pathLength="1" style="--i:20" d="M52.5,69.88c0.93,0.93,1.42,2.28,1.54,3.31c0.71,6.06,1.42,12.65,2.06,19.3c0.15,1.5,0.28,2.44,0.4,3.75"/><path class="stroke" pathLength="1" style="--i:21" d="M54.99,71.67c9.47-1.45,23.75-3.41,28.85-3.9c2.14-0.21,3.28,0.98,2.86,2.93c-0.84,3.88-3.08,12.57-4.39,17.58"/><path class="stroke" pathLength="1" style="--i:22" d="M57.2,91.49c5.94-0.55,14.67-1.24,23.54-1.76c1.3-0.08,2.63-0.13,3.97-0.2"/></svg></div>
             </div>
-            <figcaption class="board-caption">
-              <span class="reading"><strong class="jp">にほんご</strong> nihongo, “Japanese”</span>
-              <button class="replay" type="button" id="replay">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>
-                Write it again
-              </button>
-            </figcaption>
-          </figure>
-
-          <aside class="glance" aria-label="Nihonjo at a glance">
-            <p class="glance-head"><span>At a glance</span><span class="jp">一覧</span></p>
-            <dl>
-              <div><dt>Kanji</dt><dd>6,000+</dd></div>
-              <div><dt>Courses</dt><dd>JLPT N5 to N1</dd></div>
-              <div><dt>Runs on</dt><dd>Android, Windows, macOS, Linux</dd></div>
-              <div><dt>Internet</dt><dd>Not needed</dd></div>
-              <div><dt>Account</dt><dd>Optional</dd></div>
-              <div><dt>Price</dt><dd><mark>Free, no ads</mark></dd></div>
-            </dl>
-          </aside>
-        </div>
+          <figcaption class="board-caption">
+            <span><strong class="jp">にほんご</strong>nihongo, “Japanese”</span>
+            <button class="replay" type="button" id="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg> Write it again</button>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 一: how a study session works, each point shown with a small piece of the real app. -->
-    <section class="chapter" id="write">
-      <div class="container">
-        <header class="chapter-head">
-          <span class="chapter-no jp" aria-hidden="true">一</span>
-          <div>
-            <h2>A few minutes a day, and it stays.</h2>
-            <p>Pick a deck or a JLPT course. Nihonjo plans each day for you: a handful of new characters, and the ones that are due again.</p>
-          </div>
-        </header>
+    <section class="stats" aria-label="Nihonjo at a glance">
+      <div class="container stats-grid">
+        <div class="stat k"><b>6,000+</b><span>kanji to write</span></div>
+        <div class="stat g"><b>N5 → N1</b><span>JLPT courses</span></div>
+        <div class="stat w"><b>4</b><span>Android, Windows, macOS, Linux</span></div>
+        <div class="stat l"><b>Offline</b><span>no internet needed</span></div>
+        <div class="stat a"><b>Free</b><span>no ads, nothing to unlock</span></div>
+      </div>
+    </section>
 
+    <!-- 一: a study day, each point with a small piece of the real app. -->
+    <section class="section" id="write">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow"><span class="glyph-tile jp k" aria-hidden="true">一</span>How a day goes</span>
+          <h2>A few minutes a day, and it stays.</h2>
+          <p>Pick a JLPT course or a deck. Nihonjo plans each day for you: a handful of new kanji and words, and the ones that are due again.</p>
+        </header>
         <div class="vignettes">
-          <article class="vignette">
+          <article class="vignette k">
             <div class="vignette-ui" aria-hidden="true">
               <div class="ui-write">
                 <svg viewBox="0 0 109 109" class="ui-tile">
@@ -125,24 +123,22 @@
             <h3>It checks every stroke</h3>
             <p>Write with your finger, a pen or a mouse. Get the order or direction wrong and you'll see where the stroke should start.</p>
           </article>
-
-          <article class="vignette">
+          <article class="vignette l">
             <div class="vignette-ui" aria-hidden="true">
               <div class="ui-answers">
                 <p class="ui-q"><span class="jp">語</span><span>How well did you remember it?</span></p>
                 <div class="ui-pills">
-                  <span class="pill again">Again<small>today</small></span>
-                  <span class="pill hard">Hard<small>1d</small></span>
+                  <span class="pill again">Again<small>5m</small></span>
+                  <span class="pill hard">Hard<small>10m</small></span>
                   <span class="pill good is-picked">Good<small>3d</small></span>
-                  <span class="pill easy">Easy<small>12d</small></span>
+                  <span class="pill easy">Easy<small>16d</small></span>
                 </div>
               </div>
             </div>
             <h3>You say how well you knew it</h3>
-            <p>Your answer sets when the character comes back: later today if you blanked, in twelve days if it was easy.</p>
+            <p>Your answer sets when it comes back: in five minutes if you blanked, in a couple of weeks if it was easy.</p>
           </article>
-
-          <article class="vignette">
+          <article class="vignette w">
             <div class="vignette-ui" aria-hidden="true">
               <ol class="ui-path">
                 <li class="is-done"><span class="lvl">N5</span><span class="what">Done</span></li>
@@ -155,8 +151,7 @@
             <h3>A course with an end date</h3>
             <p>Choose your JLPT level and exam day. Nihonjo spreads the kanji, words, grammar and reading over the days you have.</p>
           </article>
-
-          <article class="vignette">
+          <article class="vignette a">
             <div class="vignette-ui" aria-hidden="true">
               <div class="ui-more">
                 <p class="ui-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Today's study is done</p>
@@ -170,60 +165,71 @@
       </div>
     </section>
 
-    <!-- 二: what's in the app, set as a typeset list rather than cards. -->
-    <section class="chapter" id="inside">
+    <!-- 二: the parts of the app, in the colours the app gives them. -->
+    <section class="section" id="inside">
       <div class="container">
-        <header class="chapter-head">
-          <span class="chapter-no jp" aria-hidden="true">二</span>
-          <div>
-            <h2>What's inside</h2>
-            <p>From your first hiragana to N1 kanji, in one app.</p>
-          </div>
+        <header class="section-head">
+          <span class="eyebrow"><span class="glyph-tile jp w" aria-hidden="true">二</span>What's inside</span>
+          <h2>Everything for the JLPT, in one app.</h2>
+          <p>From your first hiragana to N1 kanji, with the words, grammar and listening around them.</p>
         </header>
-
-        <dl class="contents">
-          <div><dt><span class="jp" aria-hidden="true">仮名</span>Kana</dt><dd>Hiragana and katakana, written stroke by stroke.</dd></div>
-          <div><dt><span class="jp" aria-hidden="true">漢字</span>Kanji</dt><dd>More than 6,000, each with readings, meanings, radicals and example words.</dd></div>
-          <div><dt><span class="jp" aria-hidden="true">語彙</span>Vocabulary</dt><dd>Word decks with readings and example sentences, as flashcards or by writing.</dd></div>
-          <div><dt><span class="jp" aria-hidden="true">文法</span>Grammar</dt><dd>A grammar course for every JLPT level, N5 to N1.</dd></div>
-          <div><dt><span class="jp" aria-hidden="true">読解</span>Reading</dt><dd>Reading practice for every level, alongside the grammar.</dd></div>
-          <div><dt><span class="jp" aria-hidden="true">辞書</span>Dictionary</dt><dd>Look up any kanji or word, or find a kanji by its radicals when you can't read it.</dd></div>
-          <div><dt><span class="jp" aria-hidden="true">圏外</span>Offline</dt><dd>The dictionary and courses live on your device. Study on a plane or the train.</dd></div>
-          <div><dt><span class="jp" aria-hidden="true">同期</span>Sync</dt><dd>Optional and free: sign in to keep your progress on your phone and your computer.</dd></div>
-        </dl>
+        <div class="parts">
+          <article class="part a"><span class="glyph-tile jp" aria-hidden="true">あ</span><h3>Kana</h3><p>Hiragana and katakana, written stroke by stroke.</p></article>
+          <article class="part k"><span class="glyph-tile jp" aria-hidden="true">字</span><h3>Kanji</h3><p>More than 6,000, taught in themes, with readings, meanings and example words.</p></article>
+          <article class="part w"><span class="glyph-tile jp" aria-hidden="true">語</span><h3>Words</h3><p>Word decks with readings and example sentences, as flashcards or by writing.</p></article>
+          <article class="part g"><span class="glyph-tile jp" aria-hidden="true">文</span><h3>Grammar</h3><p>A grammar course for every JLPT level, N5 to N1.</p></article>
+          <article class="part t"><span class="glyph-tile jp" aria-hidden="true">読</span><h3>Reading</h3><p>Reading practice for every level, alongside the grammar.</p></article>
+          <article class="part l"><span class="glyph-tile jp" aria-hidden="true">聴</span><h3>Listening</h3><p>Words, numbers, sentences and conversations, spoken, then a question.</p></article>
+          <article class="part k"><span class="glyph-tile jp" aria-hidden="true">試</span><h3>Mock exam</h3><p>A JLPT-style test with a score and pass or fail.</p></article>
+          <article class="part w"><span class="glyph-tile jp" aria-hidden="true">辞</span><h3>Dictionary</h3><p>Look up any kanji or word, or find a kanji by its radicals.</p></article>
+        </div>
       </div>
     </section>
 
-    <!-- 三: platforms, each line goes to its download. -->
-    <section class="chapter" id="platforms">
+    <!-- 三: the five levels. -->
+    <section class="section" id="levels">
       <div class="container">
-        <header class="chapter-head">
-          <span class="chapter-no jp" aria-hidden="true">三</span>
-          <div>
-            <h2>On your phone and your computer</h2>
-            <p>Every version is free and built from the same open-source code.</p>
-          </div>
+        <header class="section-head">
+          <span class="eyebrow"><span class="glyph-tile jp g" aria-hidden="true">三</span>N5 to N1</span>
+          <h2>From your first kana to N1.</h2>
+          <p>Pick the level you're aiming for and your exam day. The course paces itself to the date, and kanji come in themes: numbers, time, people, places.</p>
         </header>
+        <div class="levels">
+          <div class="level" style="--c:var(--n5)" data-glyph="五"><b>N5</b><span>Beginner<small>84 new kanji</small></span></div>
+          <div class="level" style="--c:var(--n4)" data-glyph="四"><b>N4</b><span>Elementary<small>169 new kanji</small></span></div>
+          <div class="level" style="--c:var(--n3)" data-glyph="三"><b>N3</b><span>Intermediate<small>387 new kanji</small></span></div>
+          <div class="level" style="--c:var(--n2)" data-glyph="二"><b>N2</b><span>Upper intermediate<small>398 new kanji</small></span></div>
+          <div class="level" style="--c:var(--n1)" data-glyph="一"><b>N1</b><span>Advanced<small>1,344 new kanji</small></span></div>
+        </div>
+        <p class="levels-note">The JLPT has no official lists, so the levels follow the community lists on the <a href="/credits/">credits page</a>.</p>
+      </div>
+    </section>
 
-        <ul class="os-list">
-          <li><a href="/downloads/#android"><strong>Android</strong><span>Android 8.0 and newer. Updates itself.</span><em>APK</em></a></li>
-          <li><a href="/downloads/#windows"><strong>Windows</strong><span>Windows 10 and 11, 64-bit.</span><em>.msi</em></a></li>
-          <li><a href="/downloads/#macos"><strong>macOS</strong><span>Apple silicon and Intel.</span><em>.dmg</em></a></li>
-          <li><a href="/downloads/#linux"><strong>Linux</strong><span>64-bit, no install needed.</span><em>AppImage</em></a></li>
-        </ul>
+    <!-- 四: platforms, each card goes to its download. -->
+    <section class="section" id="platforms">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow"><span class="glyph-tile jp l" aria-hidden="true">四</span>Platforms</span>
+          <h2>On your phone and your computer.</h2>
+          <p>Every version is free and built from the same open-source code.</p>
+        </header>
+        <div class="platforms">
+          <a class="platform l" href="/downloads/#android"><span class="os-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><strong>Android</strong><span>Android 8.0 and newer. Updates itself.</span><em>APK</em></a>
+          <a class="platform w" href="/downloads/#windows"><span class="os-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><strong>Windows</strong><span>Windows 10 and 11, 64-bit.</span><em>.msi</em></a>
+          <a class="platform g" href="/downloads/#macos"><span class="os-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><strong>macOS</strong><span>Apple silicon and Intel.</span><em>.dmg</em></a>
+          <a class="platform a" href="/downloads/#linux"><span class="os-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m7 10 3 2.5L7 15m5 0h5"/></svg></span><strong>Linux</strong><span>64-bit, no install needed.</span><em>AppImage</em></a>
+        </div>
         <p class="os-note">No iPhone or iPad version yet.</p>
       </div>
     </section>
 
-    <!-- 四: questions. -->
-    <section class="chapter" id="faq">
+    <!-- 五: questions. -->
+    <section class="section" id="faq">
       <div class="container faq-layout">
-        <header class="chapter-head">
-          <span class="chapter-no jp" aria-hidden="true">四</span>
-          <div>
-            <h2>Questions</h2>
-            <p>Something else? Ask on <a href="https://github.com/Arkhins-0/Nihonjo/issues" rel="noopener">GitHub</a> or <a href="https://t.me/arkhins" rel="noopener">Telegram</a>.</p>
-          </div>
+        <header class="section-head">
+          <span class="eyebrow"><span class="glyph-tile jp t" aria-hidden="true">五</span>FAQ</span>
+          <h2>Questions</h2>
+          <p>Something else? Ask on <a href="https://github.com/Arkhins-0/Nihonjo/issues" rel="noopener">GitHub</a> or <a href="https://t.me/arkhins" rel="noopener">Telegram</a>.</p>
         </header>
 
         <div class="faq">
@@ -261,14 +267,14 @@
       </div>
     </section>
 
-    <!-- Closing line. -->
-    <section class="closing">
-      <div class="container closing-inner">
-        <p class="closing-jp jp" lang="ja">始めよう</p>
-        <div>
+    <section class="band closing">
+      <span class="band-glyph" aria-hidden="true">あ</span>
+      <div class="container">
+        <div class="closing-inner">
+          <p class="band-jp" lang="ja">始めよう</p>
           <h2>Your first kana is three strokes away.</h2>
           <p>あ takes three. Download Nihonjo and write it in the next minute.</p>
-          <a class="btn btn-primary" href="/downloads/">Download Nihonjo</a>
+          <div class="actions"><a class="btn btn-light" href="/downloads/">Download Nihonjo</a></div>
         </div>
       </div>
     </section>
@@ -278,20 +284,21 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nihonjo</a>
-          <p>Learn Japanese by writing it. Free, open source and offline.</p>
+          <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="36" height="36">Nihonjo</a>
+          <p>A little Japanese a day, from N5 to N1. Free, open source and offline.</p>
         </div>
         <ul class="footer-links">
           <li><a href="/downloads/">Downloads</a></li>
           <li><a href="/account/">Account</a></li>
           <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/credits/">Credits</a></li>
           <li><a href="https://github.com/Arkhins-0/Nihonjo" rel="noopener">GitHub</a></li>
           <li><a href="https://t.me/arkhins" rel="noopener">Telegram</a></li>
           <li><a href="https://www.instagram.com/arkhins/" rel="noopener">Instagram</a></li>
         </ul>
       </div>
       <div class="footer-legal">
-        <a class="footer-maker" href="https://arkhins.com" rel="noopener"><img src="/assets/img/arkhins.svg" alt="" width="22" height="22">Arkhins</a>
+        <a class="footer-maker" href="https://arkhins.com" rel="noopener"><img src="/assets/img/arkhins.svg" alt="" width="30" height="30">Arkhins Studio</a>
         <p>© 2026 Arkhins. All rights reserved.</p>
       </div>
     </div>

@@ -5,13 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Credits · Nihonjo</title>
   <meta name="description" content="The people behind Nihonjo and the open projects its dictionary data comes from, with their licences.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#9e0f28">
   <link rel="canonical" href="https://nihonjo.arkhins.com/credits/">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nihonjo">
+  <meta property="og:title" content="Credits · Nihonjo">
+  <meta property="og:description" content="The people behind Nihonjo and the open projects its dictionary data comes from, with their licences.">
+  <meta property="og:url" content="https://nihonjo.arkhins.com/credits/">
+  <meta property="og:image" content="https://nihonjo.arkhins.com/assets/img/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nihonjo: A little Japanese a day. From N5 to N1.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Credits · Nihonjo">
+  <meta name="twitter:description" content="The people behind Nihonjo and the open projects its dictionary data comes from, with their licences.">
+  <meta name="twitter:image" content="https://nihonjo.arkhins.com/assets/img/og.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="/assets/js/site.js" defer></script>
 </head>
@@ -20,13 +34,14 @@
 
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
-      <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nihonjo</a>
+      <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="36" height="36">Nihonjo</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <ul class="nav-links" id="nav-links">
         <li><a href="/#write">How it works</a></li>
         <li><a href="/#inside">What's inside</a></li>
+        <li><a href="/#levels">N5 to N1</a></li>
         <li><a href="/#faq">FAQ</a></li>
         <li><a href="/account/">Account</a></li>
         <li><a class="nav-cta" href="/downloads/">Download</a></li>
@@ -34,18 +49,19 @@
     </nav>
   </header>
 
-  <main id="main" class="page">
-    <div class="container">
-      <div class="page-header">
-        <div>
-          <h1>Credits</h1>
-          <p>The people behind Nihonjo, and the open projects its dictionary and software come from.</p>
-        </div>
-        <div class="page-icon jp" aria-hidden="true">謝</div>
+  <main id="main">
+    <section class="band page-hero">
+      <span class="band-glyph" aria-hidden="true">謝</span>
+      <div class="container">
+        <p class="band-jp" lang="ja">ありがとう</p>
+        <h1 class="band-title">Credits</h1>
+        <p>The people behind Nihonjo, and the open projects its dictionary and software come from.</p>
       </div>
+    </section>
 
-      <section class="credits-block" aria-labelledby="people">
-        <h2 id="people">People</h2>
+    <div class="container page-body">
+      <section class="credits-block card" aria-labelledby="people">
+        <h2 id="people"><span class="glyph-tile jp k" aria-hidden="true">人</span>People</h2>
         <a class="maker" href="https://arkhins.com" rel="noopener">
           <img class="maker-logo" src="/assets/img/arkhins.svg" alt="Arkhins Studio logo" width="112" height="112">
           <span class="maker-text">
@@ -59,9 +75,8 @@
         </a>
 
       </section>
-
-      <section class="credits-block" aria-labelledby="data">
-        <h2 id="data">Dictionary data</h2>
+      <section class="credits-block card" aria-labelledby="data">
+        <h2 id="data"><span class="glyph-tile jp w" aria-hidden="true">辞</span>Dictionary data</h2>
         <dl class="contents credits-list">
           <div><dt><a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" rel="noopener">JMdict</a><span class="lic">CC BY-SA 4.0</span></dt><dd>The Japanese-English dictionary: words, readings, meanings and their tags. By the Electronic Dictionary Research and Development Group (EDRDG).</dd></div>
           <div><dt><a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" rel="noopener">KANJIDIC2</a><span class="lic">CC BY-SA 4.0</span></dt><dd>Kanji meanings, readings, school grades and frequency. By EDRDG.</dd></div>
@@ -78,9 +93,8 @@
         <p class="credits-note">JMdict, KANJIDIC2 and RADKFILE are the property of the <a href="https://www.edrdg.org/" rel="noopener">Electronic Dictionary Research and Development Group</a>, and are used in conformance with the Group&#x27;s <a href="https://www.edrdg.org/edrdg/licence.html" rel="noopener">licence</a>.</p>
         <p class="credits-note">Nihonjo&#x27;s dictionary database is put together from the projects above and changed for the app. The database is shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; the app&#x27;s code is under GPL-3.0.</p>
       </section>
-
-      <section class="credits-block" aria-labelledby="voices">
-        <h2 id="voices">Voices</h2>
+      <section class="credits-block card" aria-labelledby="voices">
+        <h2 id="voices"><span class="glyph-tile jp l" aria-hidden="true">声</span>Voices</h2>
         <dl class="contents credits-list">
           <div><dt><a href="https://voicevox.hiroshiba.jp/" rel="noopener">VOICEVOX</a><span class="lic">VOICEVOX terms</span></dt><dd>The recorded voices of the listening packs offered in the 1.0.0.2 test builds are made with VOICEVOX, by Hiroshiba. The app now uses the phone&#x27;s own voices.</dd></div>
           <div><dt><a href="https://tsumugi-official.studio.site/rule" rel="noopener">VOICEVOX:春日部つむぎ</a><span class="lic">character terms</span></dt><dd>The main voice: the girl in conversations.</dd></div>
@@ -98,20 +112,22 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nihonjo</a>
-          <p>Learn Japanese by writing it. Free, open source and offline.</p>
+          <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="36" height="36">Nihonjo</a>
+          <p>A little Japanese a day, from N5 to N1. Free, open source and offline.</p>
         </div>
         <ul class="footer-links">
           <li><a href="/downloads/">Downloads</a></li>
           <li><a href="/account/">Account</a></li>
           <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/credits/">Credits</a></li>
           <li><a href="https://github.com/Arkhins-0/Nihonjo" rel="noopener">GitHub</a></li>
           <li><a href="https://t.me/arkhins" rel="noopener">Telegram</a></li>
           <li><a href="https://www.instagram.com/arkhins/" rel="noopener">Instagram</a></li>
         </ul>
       </div>
       <div class="footer-legal">
-        <p>© 2026 Arkhins.</p>
+        <a class="footer-maker" href="https://arkhins.com" rel="noopener"><img src="/assets/img/arkhins.svg" alt="" width="30" height="30">Arkhins Studio</a>
+        <p>© 2026 Arkhins. All rights reserved.</p>
       </div>
     </div>
   </footer>
