@@ -5,13 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download Nihonjo</title>
   <meta name="description" content="Download Nihonjo for Android, Windows, macOS and Linux. Free and open source.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#9e0f28">
   <link rel="canonical" href="https://nihonjo.arkhins.com/downloads/">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Nihonjo">
+  <meta property="og:title" content="Download Nihonjo">
+  <meta property="og:description" content="Download Nihonjo for Android, Windows, macOS and Linux. Free and open source.">
+  <meta property="og:url" content="https://nihonjo.arkhins.com/downloads/">
+  <meta property="og:image" content="https://nihonjo.arkhins.com/assets/img/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nihonjo: A little Japanese a day. From N5 to N1.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Download Nihonjo">
+  <meta name="twitter:description" content="Download Nihonjo for Android, Windows, macOS and Linux. Free and open source.">
+  <meta name="twitter:image" content="https://nihonjo.arkhins.com/assets/img/og.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/downloads.js" defer></script>
@@ -21,38 +35,40 @@
 
   <header class="site-header">
     <nav class="container nav" aria-label="Main">
-      <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nihonjo</a>
+      <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="36" height="36">Nihonjo</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <ul class="nav-links" id="nav-links">
         <li><a href="/#write">How it works</a></li>
         <li><a href="/#inside">What's inside</a></li>
+        <li><a href="/#levels">N5 to N1</a></li>
         <li><a href="/#faq">FAQ</a></li>
         <li><a href="/account/">Account</a></li>
-        <li><a class="nav-cta" href="/downloads/" aria-current="page">Download</a></li>
+        <li><a class="nav-cta" href="/downloads/">Download</a></li>
       </ul>
     </nav>
   </header>
 
-  <main id="main" class="page">
-    <div class="container">
-      <div class="page-header">
-        <div>
-          <h1>Downloads</h1>
-          <p>Nihonjo is free on every platform. Pick yours below.</p>
-        </div>
-        <div class="page-icon jp" aria-hidden="true">落</div>
+  <main id="main">
+    <section class="band page-hero">
+      <span class="band-glyph" aria-hidden="true">落</span>
+      <div class="container">
+        <p class="band-jp" lang="ja">ダウンロード</p>
+        <h1 class="band-title">Downloads</h1>
+        <p>Nihonjo is free on every platform. Pick yours below.</p>
       </div>
+    </section>
 
+    <div class="container page-body">
       <p class="dl-version" id="dl-version">
-        <span class="chip"><span class="dot" style="background:var(--accent)"></span><span id="dl-version-text">Latest release</span></span>
+        <span class="chip"><span class="dot"></span><span id="dl-version-text">Latest release</span></span>
       </p>
 
       <p class="message info" id="dl-soon" role="status" hidden>That file isn't out yet. The first release of Nihonjo is on its way; check back soon.</p>
 
       <div class="dl-list">
-        <section class="dl-row" id="android">
+        <section class="dl-row featured" id="android">
           <div class="os-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></div>
           <div>
             <h2>Android</h2>
@@ -60,8 +76,7 @@
           </div>
           <a class="btn btn-primary" data-asset="apk" href="/download/apk">Download APK</a>
         </section>
-
-        <section class="dl-row" id="windows">
+        <section class="dl-row w" id="windows">
           <div class="os-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
           <div>
             <h2>Windows</h2>
@@ -69,26 +84,7 @@
           </div>
           <a class="btn btn-secondary" data-asset="msi" href="/download/msi">Download .msi</a>
         </section>
-
-        <section class="dl-row" id="macos">
-          <div class="os-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></div>
-          <div>
-            <h2>macOS · Apple silicon</h2>
-            <p>For Macs with M-series chips.</p>
-          </div>
-          <a class="btn btn-secondary" data-asset="dmg-arm" href="/download/dmg-arm">Download .dmg</a>
-        </section>
-
-        <section class="dl-row">
-          <div class="os-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></div>
-          <div>
-            <h2>macOS · Intel</h2>
-            <p>For older Macs with Intel processors.</p>
-          </div>
-          <a class="btn btn-secondary" data-asset="dmg-intel" href="/download/dmg-intel">Download .dmg</a>
-        </section>
-
-        <section class="dl-row" id="linux">
+        <section class="dl-row a" id="linux">
           <div class="os-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="m7 10 3 2.5L7 15m5 0h5"/></svg></div>
           <div>
             <h2>Linux</h2>
@@ -96,31 +92,47 @@
           </div>
           <a class="btn btn-secondary" data-asset="appimage" href="/download/appimage">Download AppImage</a>
         </section>
+        <section class="dl-row g" id="macos">
+          <div class="os-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></div>
+          <div>
+            <h2>macOS · Apple silicon</h2>
+            <p>For Macs with M-series chips.</p>
+          </div>
+          <a class="btn btn-secondary" data-asset="dmg-arm" href="/download/dmg-arm">Download .dmg</a>
+        </section>
+        <section class="dl-row g">
+          <div class="os-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></div>
+          <div>
+            <h2>macOS · Intel</h2>
+            <p>For older Macs with Intel processors.</p>
+          </div>
+          <a class="btn btn-secondary" data-asset="dmg-intel" href="/download/dmg-intel">Download .dmg</a>
+        </section>
       </div>
 
       <div class="notes">
-        <div class="note">
-          <h3>Installing on Android</h3>
+        <div class="note l">
+          <h3><span class="glyph-tile jp" aria-hidden="true">安</span>Installing on Android</h3>
           <ol>
             <li>Open the downloaded APK.</li>
             <li>If asked, allow your browser to install unknown apps.</li>
             <li>Tap Install. Nihonjo will tell you when a new version is out.</li>
           </ol>
         </div>
-        <div class="note">
-          <h3>Opening on macOS</h3>
+        <div class="note g">
+          <h3><span class="glyph-tile jp" aria-hidden="true">林</span>Opening on macOS</h3>
           <ol>
             <li>Drag Nihonjo to Applications and open it.</li>
             <li>If macOS blocks it, open System Settings, then Privacy &amp; Security.</li>
             <li>Scroll to Security and click Open Anyway.</li>
           </ol>
         </div>
-        <div class="note">
-          <h3>Running on Linux</h3>
+        <div class="note a">
+          <h3><span class="glyph-tile jp" aria-hidden="true">走</span>Running on Linux</h3>
           <p>Make the file executable, then run it: <code>chmod +x Nihonjo-x86_64.AppImage</code> and <code>./Nihonjo-x86_64.AppImage</code></p>
         </div>
-        <div class="note">
-          <h3>Checking your download</h3>
+        <div class="note w">
+          <h3><span class="glyph-tile jp" aria-hidden="true">確</span>Checking your download</h3>
           <p>Each release includes a <code>SHA256SUMS</code> file. Compare it with your file's checksum to be sure it wasn't changed. All releases and source code are on <a href="https://github.com/Arkhins-0/Nihonjo/releases" rel="noopener">GitHub</a>.</p>
         </div>
       </div>
@@ -131,20 +143,21 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nihonjo</a>
-          <p>Learn Japanese by writing it. Free, open source and offline.</p>
+          <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="36" height="36">Nihonjo</a>
+          <p>A little Japanese a day, from N5 to N1. Free, open source and offline.</p>
         </div>
         <ul class="footer-links">
           <li><a href="/downloads/">Downloads</a></li>
           <li><a href="/account/">Account</a></li>
           <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/credits/">Credits</a></li>
           <li><a href="https://github.com/Arkhins-0/Nihonjo" rel="noopener">GitHub</a></li>
           <li><a href="https://t.me/arkhins" rel="noopener">Telegram</a></li>
           <li><a href="https://www.instagram.com/arkhins/" rel="noopener">Instagram</a></li>
         </ul>
       </div>
       <div class="footer-legal">
-        <a class="footer-maker" href="https://arkhins.com" rel="noopener"><img src="/assets/img/arkhins.svg" alt="" width="22" height="22">Arkhins</a>
+        <a class="footer-maker" href="https://arkhins.com" rel="noopener"><img src="/assets/img/arkhins.svg" alt="" width="30" height="30">Arkhins Studio</a>
         <p>© 2026 Arkhins. All rights reserved.</p>
       </div>
     </div>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nihonjo · OG image options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,700;0,800;1,800&family=Noto+Sans+JP:wght@700;900&family=Noto+Serif+JP:wght@700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root { --red: #ff2d55; --pink: #ff4f6d; --icon-a: #D7263D; --icon-b: #FF6B5B; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { margin:0 !important; padding:0 !important; background:#000; color: #d6d6db; font-family: "Plus Jakarta Sans", system-ui, sans-serif; padding: 40px 24px 80px; }
+  header.page { max-width: 1200px; margin: 0 auto 28px; }
+  header.page h1 { color: #fff; font-size: 26px; }
+  header.page p { color: #a1a1a9; margin-top: 6px; font-size: 15px; }
+  .option { max-width: 1200px; margin: 0 auto 44px; }
+  .label { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .label b { color: #fff; font-size: 20px; }
+  .label span { color: #a1a1a9; font-size: 14px; }
+  /* Each card is a true 1200×630 canvas, scaled down to fit the window. */
+  .frame { width: 100%; aspect-ratio: 1200 / 630; position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .og { width: 1200px; height: 630px; position: absolute; top: 0; left: 0; transform-origin: 0 0; overflow: hidden; }
+  .jp { font-family: "Noto Sans JP", sans-serif; }
+  .serif { font-family: "Noto Serif JP", serif; }
+  svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .icon { width: 64px; height: 64px; flex: none; }
+  .icon path { stroke-linecap: round; }
+  .icon .star { fill: #FFF2EF; }
+  .brand { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 30px; letter-spacing: -.01em; }
+  .chips { display: flex; gap: 10px; }
+  .chip { padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 19px; }
+
+  /* A · Dark, like the website */
+  .a { background: radial-gradient(900px 500px at 85% 50%, rgba(255,45,85,.16), transparent 70%), #000; color: #fff; padding: 64px 72px; }
+  .a .brand { color: #fff; }
+  .a h2 { font-size: 76px; line-height: 1.02; font-weight: 800; letter-spacing: -.035em; margin-top: 92px; width: 600px; }
+  .a h2 em { color: var(--pink); font-style: italic; }
+  .a .sub { color: #a1a1a9; font-size: 24px; margin-top: 22px; width: 560px; line-height: 1.4; }
+  .a .tiles { position: absolute; right: 64px; top: 124px; display: flex; flex-direction: column; gap: 14px; }
+  .a .tile { width: 118px; height: 118px; border-radius: 22px; background: #0f0f11; border: 2px solid #26262b; padding: 10px; }
+  .a .tiles { flex-direction: row; top: 178px; right: 60px; }
+  .a .tile { width: 150px; height: 150px; }
+  .a .tile .guide { stroke: #26262b; stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .a .tile .strokes path { stroke: #fff; stroke-width: 5; }
+  .a .tile .strokes path.red { stroke: var(--red); }
+  .a .reading { position: absolute; right: 64px; top: 352px; width: 478px; text-align: center; color: #a1a1a9; font-size: 22px; }
+  .a .reading b { color: #fff; font-family: "Noto Sans JP"; margin-right: 8px; }
+  .a .chips { position: absolute; left: 72px; bottom: 60px; }
+  .a .chip { background: #0f0f11; border: 2px solid #26262b; color: #d6d6db; }
+  .a .url { position: absolute; right: 72px; bottom: 70px; color: #6b6b73; font-size: 20px; font-weight: 700; }
+
+  /* B · The icon's red, full bleed */
+  .b { background: radial-gradient(700px 520px at 88% 30%, rgba(255,107,91,.55), transparent 70%), linear-gradient(135deg, #B3132E, #8E0B24); color: #fff; padding: 64px 72px; }
+  .b .ghostglyph { position: absolute; right: -10px; top: -30px; width: 560px; height: 560px; }
+  .b .ghostglyph path { stroke: rgba(255,255,255,.24); stroke-width: 6; }
+  .b .brand { color: #fff; }
+  .b .brand .icon { border-radius: 14.4px; box-shadow: 0 0 0 3px #fff, 0 8px 22px rgba(0,0,0,.3); }
+  .b h2 { font-size: 80px; line-height: 1; font-weight: 800; letter-spacing: -.04em; margin-top: 54px; color: #fff; }
+  .b h2 .jp { font-size: 46px; display: block; margin-bottom: 16px; letter-spacing: .08em; color: #FFD7D0; }
+  .b h2 em { font-style: normal; font-family: "Permanent Marker", cursive; font-weight: 400; font-size: .9em; letter-spacing: 0; color: #14070A; background: #fff; padding: 0 .14em .04em; margin-right: .1em; border-radius: .12em; transform: rotate(-1.5deg); display: inline-block; }
+  .b .sub { font-size: 25px; margin-top: 20px; width: 640px; line-height: 1.4; color: #fff; font-weight: 600; }
+  .b .chips { position: absolute; left: 72px; bottom: 60px; }
+  .b .chip { background: rgba(0,0,0,.28); color: #fff; border-radius: 12px; }
+  .b .maker { position: absolute; right: 72px; bottom: 62px; display: flex; align-items: center; gap: 12px; color: #fff; font-weight: 700; font-size: 20px; }
+  .b .maker-logo path { fill: #ede8de; }
+  .b .maker-logo { width: 40px; height: 40px; border-radius: 10px; }
+  .b .chip.solid { background: #fff; color: #9E0F28; }
+
+  /* C · Colourful, like the new Study tab */
+  .c { background: #FFF7F2; color: #1E1A1C; padding: 60px 72px; }
+  .c .brand { color: #1E1A1C; }
+  .c h2 { font-size: 70px; line-height: 1.04; font-weight: 800; letter-spacing: -.035em; margin-top: 70px; width: 560px; }
+  .c h2 em { font-style: normal; background: linear-gradient(90deg, #22A06B, #2F7BF6, #8A5CF6, #F2A516, #E8304F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .c .sub { color: #5d5459; font-size: 24px; margin-top: 20px; width: 540px; line-height: 1.4; font-weight: 500; }
+  .c .levels { position: absolute; left: 72px; bottom: 60px; display: flex; gap: 10px; }
+  .c .lv { width: 74px; height: 56px; border-radius: 16px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 22px; }
+  .c .grid { position: absolute; right: 64px; top: 128px; display: grid; grid-template-columns: 238px 238px; gap: 14px; }
+  .c .part { height: 160px; border-radius: 28px; padding: 18px; position: relative; border: 2px solid; }
+  .c .part .gl { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; color: #fff; font-family: "Noto Sans JP"; font-weight: 900; font-size: 30px; }
+  .c .part b { display: block; font-size: 24px; margin-top: 14px; }
+  .c .part span { font-size: 17px; color: #5d5459; font-weight: 500; }
+  .c .ctile { display: none; }
+
+  /* D · The practice sheet: 語 with its stroke numbers */
+  .d { background: #FBF6EE; color: #1E1A1C; padding: 64px 72px; }
+  .d::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#efe4d3 1.5px, transparent 1.5px), linear-gradient(90deg, #efe4d3 1.5px, transparent 1.5px); background-size: 45px 45px; opacity: .8; }
+  .d > * { position: relative; }
+  .d .brand { color: #1E1A1C; }
+  .d h2 { font-size: 74px; line-height: 1.03; font-weight: 800; letter-spacing: -.035em; margin-top: 88px; width: 600px; }
+  .d h2 em { color: #D7263D; font-style: italic; }
+  .d .sub { color: #5d5459; font-size: 24px; margin-top: 20px; width: 560px; line-height: 1.4; font-weight: 500; }
+  .d .bigtile { position: absolute; right: 72px; top: 70px; width: 440px; height: 440px; background: #fff; border: 3px solid #1E1A1C; border-radius: 30px; padding: 22px; box-shadow: 10px 10px 0 #D7263D; }
+  .d .bigtile .guide { stroke: #e3d5c0; stroke-width: .8; stroke-dasharray: 2.5 2.5; }
+  .d .bigtile .strokes path { stroke: #1E1A1C; stroke-width: 4.2; }
+  .d .bigtile text { font-size: 5.2px; font-weight: 800; fill: #D7263D; font-family: "Plus Jakarta Sans"; }
+  .d .caption { position: absolute; right: 72px; top: 532px; width: 440px; text-align: center; font-size: 21px; color: #5d5459; font-weight: 700; }
+  .d .caption b { color: #1E1A1C; font-family: "Noto Sans JP"; margin-right: 8px; }
+  .d .chips { position: absolute; left: 72px; bottom: 60px; }
+  .d .chip { background: #1E1A1C; color: #fff; }
+  .d .chip.red { background: #D7263D; }
+</style>
+</head>
+<body style="margin:0;padding:0;width:1200px;height:630px;overflow:hidden;position:relative"><div class="og b">
+    <svg class="ghostglyph" viewBox="0 0 109 109"><path d="M26,15.25c2.82,1.41,7.29,5.8,8,8"/><path d="M12.37,32.97c1.25,0.28,2.88,0.66,4.36,0.53c7.02-0.59,17.78-1.75,25.95-3c1.52-0.23,3.57-0.38,5.16,0.03"/><path d="M18.73,45.76c0.38,0.18,2.71,0.2,3.1,0.18c3.97-0.21,9.79-1.19,14.46-2.31c1.67-0.4,2.71-0.38,3.86-0.08"/><path d="M18.73,58.89c0.89,0.23,1.89,0.36,3.35,0.15c3.89-0.54,10.71-1.51,14.85-2.29c0.7-0.13,1.82-0.26,2.61-0.1"/><path d="M17.14,71.9c0.63,0.62,1.12,1.65,1.23,2.57c0.63,5.03,1.51,10.28,2.23,15.59c0.14,1.03,0.27,2.02,0.41,2.93"/><path d="M19.37,73.6c5.67-0.94,15.47-2.73,20.36-3.48c1.49-0.22,2.39,1.05,2.18,2.08c-0.71,3.44-2.27,9.75-3.23,13.89"/><path d="M21.47,89.02c3.95-0.45,10.71-1.19,16.28-1.61c1.21-0.09,2.36-0.17,3.41-0.22"/><path d="M51.79,17.49c1.38,0.26,3.91,0.28,5.27,0.15C63.88,17,72.62,15.62,80,15.32c2.3-0.1,3.67,0.04,4.81,0.15"/><path d="M67.75,20.25c0.37,1.25,0.5,2.38,0.23,3.75c-0.75,3.78-6.03,23.83-7.96,31.58"/><path d="M52.18,36.96c1.82,0.66,4.17,0.95,5.84,0.66c8.48-1.5,16.13-3.06,22.74-4.1c2.49-0.39,4.05,1.27,3.71,2.93c-0.6,2.93-2.48,11.43-3.74,17.86"/><path d="M46.33,58.46c1.13,0.24,3.94,0.2,5.07,0.08c12.34-1.29,19.11-2.39,40.88-4.02c1.88-0.14,3.75-0.02,4.69,0.09"/><path d="M52.5,69.88c0.93,0.93,1.42,2.28,1.54,3.31c0.71,6.06,1.42,12.65,2.06,19.3c0.15,1.5,0.28,2.44,0.4,3.75"/><path d="M54.99,71.67c9.47-1.45,23.75-3.41,28.85-3.9c2.14-0.21,3.28,0.98,2.86,2.93c-0.84,3.88-3.08,12.57-4.39,17.58"/><path d="M57.2,91.49c5.94-0.55,14.67-1.24,23.54-1.76c1.3-0.08,2.63-0.13,3.97-0.2"/></svg>
+    <div class="brand"><svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  
+  <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="150" y1="150" x2="874" y2="874"><stop offset="0" stop-color="#D7263D"/><stop offset="1" stop-color="#FF6B5B"/></linearGradient></defs>
+  <rect width="1024" height="1024" rx="230" fill="url(#g)"/><g transform="translate(512 524) scale(6.4220) translate(-54.5 -54.5)" fill="none" stroke="#FFF2EF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M31.01,33c0.88,0.88,2.75,1.82,5.25,1.75c8.62-0.25,20-2.12,29.5-4.25c1.51-0.34,4.62-0.88,6.62-0.5"/><path d="M49.76,17.62c0.88,1,1.82,3.26,1.38,5.25c-3.75,16.75-6.25,38.13-5.13,53.63c0.41,5.7,1.88,10.88,3.38,13.62"/><path d="M65.63,44.12c0.75,1.12,1.16,4.39,0.5,6.12c-4.62,12.26-11.24,23.76-25.37,35.76c-6.86,5.83-15.88,3.75-16.25-8.38c-0.34-10.87,13.38-23.12,32.38-26.74c12.42-2.37,27,1.38,30.5,12.75c4.05,13.18-3.76,26.37-20.88,30.49"/></g><path class="star" fill="#FFF2EF" d="M786.00,170.00 Q796.56,225.44 852.00,236.00 Q796.56,246.56 786.00,302.00 Q775.44,246.56 720.00,236.00 Q775.44,225.44 786.00,170.00 Z"/>
+</svg> Nihonjo</div>
+    <h2><span class="jp">毎日、少しずつ</span>A little<br><em>Japanese</em> a day.</h2>
+    <p class="sub">From N5 to N1: write a few kanji, learn a few words, and Nihonjo tells you when to come back.</p>
+    <div class="chips"><span class="chip solid">Free</span><span class="chip">nihonjo.arkhins.com</span></div>
+    <div class="maker"><svg class="maker-logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0a0a09"/><path d="M27.5 10h7.3L19.6 54h-7.3z" fill="#ede8de"/><path d="M29.2 10h7.3l15.2 44h-7.3z" fill="#ede8de"/><rect x="27.5" y="35" width="9" height="9" fill="#ff4d1a"/></svg><span>Arkhins Studio</span></div>
+  </div></body></html>
