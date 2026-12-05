@@ -39,9 +39,10 @@ fun CenteredBoxWithSide(
             )
         )
 
+        val height = max(sideContentPlaceable.height, centerContentPlaceable.height)
         layout(
             width = constraints.maxWidth,
-            height = max(sideContentPlaceable.height, centerContentPlaceable.height)
+            height = height
         ) {
 
             val centerContentX = constraints.maxWidth / 2 - centerContentPlaceable.width / 2
@@ -51,14 +52,15 @@ fun CenteredBoxWithSide(
                 else -> centerContentX + centerContentPlaceable.width
             }
 
+            // Both centred on the same line: an icon button beside one line of text sits level with it.
             sideContentPlaceable.place(
                 x = sideContentX,
-                y = 0
+                y = (height - sideContentPlaceable.height) / 2
             )
 
             centerContentPlaceable.place(
                 x = centerContentX,
-                y = 0
+                y = (height - centerContentPlaceable.height) / 2
             )
 
         }

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -61,6 +62,86 @@ enum class StudyTint(val light: Color, val dark: Color) {
 @Composable
 private fun isDarkPage(): Boolean = MaterialTheme.colorScheme.background.luminance() < 0.5f
 
+/**
+ * A part of the day as a square tile, two to a row: a solid colour tile with the kanji, a tick,
+ * lock or arrow in the corner, then the title and a line under it. Done parts are dimmed.
+ */
+@Composable
+fun PartTile(
+    glyph: String,
+    title: String,
+    detail: String?,
+    tint: StudyTint,
+    modifier: Modifier = Modifier,
+    state: TileState = TileState.Open,
+    onClick: (() -> Unit)? = null
+) {
+    val haptic = rememberHaptic()
+    val shape = RoundedCornerShape(24.dp)
+    val color = tint.color
+    val locked = state == TileState.Locked
+    Column(
+        modifier = modifier
+            .alpha(if (state == TileState.Done) 0.6f else 1f)
+            .clip(shape)
+            .background(if (locked) MaterialTheme.colorScheme.surfaceContainerLow else tint.soft)
+            .border(
+                1.dp,
+                if (locked) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f) else color.copy(alpha = 0.22f),
+                shape
+            )
+            .then(if (onClick != null && !locked) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
+            .heightIn(min = 138.dp)
+            .padding(14.dp)
+    ) {
+        Row(verticalAlignment = Alignment.Top) {
+            Box(
+                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
+                    .background(if (locked) MaterialTheme.colorScheme.surfaceContainer else color),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = glyph,
+                    fontFamily = MaterialTheme.japaneseFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 24.sp,
+                    color = if (locked) MaterialTheme.colorScheme.outline else Color.White
+                )
+            }
+            Box(Modifier.weight(1f), contentAlignment = Alignment.TopEnd) {
+                when {
+                    state == TileState.Done -> Box(
+                        Modifier.size(24.dp).clip(CircleShape).background(color),
+                        contentAlignment = Alignment.Center
+                    ) { Icon(Icons.Rounded.Check, "Done", Modifier.size(15.dp), Color.White) }
+
+                    locked -> Icon(Icons.Rounded.Lock, "Locked", Modifier.size(18.dp), MaterialTheme.colorScheme.outline)
+                    onClick != null -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), color)
+                }
+            }
+        }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = if (locked) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 12.dp)
+        )
+        if (detail != null) {
+            Text(
+                text = detail,
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
 /** Each JLPT level has its own colour, on the level path and the level choice. */
 fun levelTint(label: String): StudyTint = when (label) {
     "N5" -> StudyTint.Sentences
@@ -85,7 +166,9 @@ fun PartCard(
     state: TileState = TileState.Open,
     /** 0f to 1f when the part shows how far it has come; null for no bar. */
     progress: Float? = null,
-    onClick: (() -> Unit)? = null
+    onClick: (() -> Unit)? = null,
+    /** In place of the chevron, such as an arrow that opens and closes a list. */
+    trailing: (@Composable () -> Unit)? = null
 ) {
     val haptic = rememberHaptic()
     val shape = RoundedCornerShape(22.dp)
@@ -96,8 +179,12 @@ fun PartCard(
             .padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp)
             .alpha(if (state == TileState.Done) 0.6f else 1f)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
+            .background(if (locked) MaterialTheme.colorScheme.surfaceContainerLow else tint.soft)
+            .border(
+                1.dp,
+                if (locked) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f) else color.copy(alpha = 0.22f),
+                shape
+            )
             .then(if (onClick != null && !locked) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -105,7 +192,7 @@ fun PartCard(
     ) {
         Box(
             modifier = Modifier.size(52.dp).clip(RoundedCornerShape(15.dp))
-                .background(if (locked) MaterialTheme.colorScheme.surfaceContainer else tint.soft),
+                .background(if (locked) MaterialTheme.colorScheme.surfaceContainer else color),
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -113,7 +200,7 @@ fun PartCard(
                 fontFamily = MaterialTheme.japaneseFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 26.sp,
-                color = if (locked) MaterialTheme.colorScheme.outline else color
+                color = if (locked) MaterialTheme.colorScheme.outline else Color.White
             )
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -137,20 +224,21 @@ fun PartCard(
             if (progress != null) {
                 Box(
                     Modifier.padding(top = 6.dp).fillMaxWidth().height(5.dp).clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                        .background(MaterialTheme.colorScheme.surfaceContainerLowest)
                 ) {
                     Box(Modifier.fillMaxWidth(progress.coerceIn(0f, 1f)).height(5.dp).clip(CircleShape).background(color))
                 }
             }
         }
         when {
+            trailing != null -> trailing()
             state == TileState.Done -> Box(
                 Modifier.size(26.dp).clip(CircleShape).background(color),
                 contentAlignment = Alignment.Center
             ) { Icon(Icons.Rounded.Check, "Done", Modifier.size(16.dp), Color.White) }
 
             locked -> Icon(Icons.Rounded.Lock, "Locked", Modifier.size(18.dp), MaterialTheme.colorScheme.outline)
-            onClick != null -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), MaterialTheme.colorScheme.outline)
+            onClick != null -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), color)
         }
     }
 }

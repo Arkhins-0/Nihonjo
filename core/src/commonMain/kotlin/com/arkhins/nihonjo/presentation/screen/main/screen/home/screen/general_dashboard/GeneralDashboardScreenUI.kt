@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard
 
+import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -231,10 +232,10 @@ private fun StudyTargetsEditDialog(
             }
         },
         buttons = {
-            TextButton(onDismissRequest) {
+            SheetButton(false, onDismissRequest) {
                 Text(stringResource(Res.string.dialog_cancel))
             }
-            TextButton(
+            SheetButton(true, 
                 onClick = {
                     state.studyTargets.value = states
                     onDismissRequest()

@@ -57,6 +57,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -88,7 +89,7 @@ fun DeckDashboardLoadedStateContainer(
         modifier = Modifier
             .fillMaxSize()
             .wrapContentWidth()
-            .widthIn(max = 400.dp)
+            .widthIn(max = 600.dp)
             .onGloballyPositioned { extraListSpacerState.updateList(it) }
     ) {
 
@@ -312,7 +313,7 @@ fun LazyListScope.deckDashboardListModeButtons(
 
     Row(
         modifier = Modifier.fillMaxWidth()
-            .padding(horizontal = 20.dp)
+            .padding(horizontal = 16.dp)
             .clip(MaterialTheme.shapes.large)
     ) {
         AnimatedContent(
@@ -410,7 +411,7 @@ fun LazyListScope.deckDashboardListModeButtons(
     }
 }
 
-private val modeButtonCornerRadius = 12.dp
+private val modeButtonCornerRadius = 18.dp
 
 @Composable
 private fun RowScope.OptionButton(
@@ -437,10 +438,10 @@ private fun RowScope.OptionButton(
         onClick = onClick,
         modifier = Modifier.weight(1f),
         shape = buttonShape,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
-        ),
+        // The left button violet, the right teal, so the pair reads as two choices.
+        colors = (if (alignment == Alignment.Start) StudyTint.Dialogue else StudyTint.Skill).let { tint ->
+            ButtonDefaults.buttonColors(containerColor = tint.soft, contentColor = tint.color)
+        },
         enabled = enabled
     ) {
         Icon(

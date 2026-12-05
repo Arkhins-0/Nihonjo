@@ -8,6 +8,9 @@ import com.arkhins.nihonjo.core.srs.fsrs.FsrsScheduler
 
 interface SrsScheduler {
     fun newCard(): SrsCard
+
+    /** See [FsrsScheduler.startedCard]. */
+    fun startedCard(): SrsCard
     fun answers(data: SrsCard, reviewTime: Instant): SrsAnswers
 }
 
@@ -36,6 +39,8 @@ class DefaultSrsScheduler(
 ) : SrsScheduler {
 
     override fun newCard(): SrsCard = SrsCard(fsrsScheduler.newCard())
+
+    override fun startedCard(): SrsCard = SrsCard(fsrsScheduler.startedCard())
 
     override fun answers(
         data: SrsCard,

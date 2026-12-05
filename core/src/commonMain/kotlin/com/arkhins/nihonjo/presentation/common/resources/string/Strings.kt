@@ -444,6 +444,10 @@ interface DeckDetailsStrings {
 
     val emptyListMessage: String
     fun listGroupTitle(index: Int, characters: String): String = "$index. $characters"
+    /** A kanji theme's name on the deck page (Numbers and money, Time…). */
+    fun themeName(english: String, japanese: String): String = english
+    fun themeDetail(total: Int, learned: Int): String =
+        if (learned == 0) "$total kanji" else "$learned of $total kanji learned"
 
     val detailsGroupTitle: (index: Int) -> String
 

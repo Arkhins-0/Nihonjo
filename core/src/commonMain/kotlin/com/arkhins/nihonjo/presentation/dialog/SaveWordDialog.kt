@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.dialog
 
+import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -105,7 +106,7 @@ fun SaveWordDialog(
             }
         },
         buttons = {
-            TextButton(onDismissRequest) {
+            SheetButton(false, onDismissRequest) {
                 Text(
                     text = stringResource(Res.string.save_word_dialog_button_cancel)
                 )
@@ -118,7 +119,7 @@ fun SaveWordDialog(
                     }
                 }
             }
-            TextButton(
+            SheetButton(true, 
                 onClick = { dialogState.save() },
                 enabled = isAddButtonEnabled.value
             ) {

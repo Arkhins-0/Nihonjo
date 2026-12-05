@@ -1,28 +1,38 @@
 package com.arkhins.nihonjo.presentation.dialog
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import kotlinx.datetime.LocalDate
+import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.presentation.common.MultiplatformDialog
+import com.arkhins.nihonjo.presentation.common.SheetButton
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
-import com.arkhins.nihonjo.presentation.common.theme.Dimens
+import kotlinx.datetime.LocalDate
 
+/**
+ * What changed in each version, newest first: the version as a coloured tag with its date, then
+ * each part (Study, Listening...) in its own colour with its changes as dotted lines.
+ */
 @Composable
 fun VersionChangeDialog(
     onDismissRequest: () -> Unit
@@ -30,91 +40,119 @@ fun VersionChangeDialog(
 
     MultiplatformDialog(onDismissRequest) {
         Column(
-            modifier = Modifier
-                .padding(
-                    start = Dimens.ContentPadding,
-                    top = Dimens.ContentPadding,
-                    end = Dimens.ContentPadding,
-                    bottom = Dimens.ContentPadding / 2
-                )
-                .heightIn(max = 500.dp),
-            verticalArrangement = Arrangement.spacedBy(Dimens.SpacingMid)
+            modifier = Modifier.padding(top = 4.dp, bottom = 16.dp).heightIn(max = 600.dp)
         ) {
 
-            Text(
-                resolveString { about.versionChangesTitle },
-                style = MaterialTheme.typography.titleLarge
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = resolveString { about.versionChangesTitle },
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = "新",
+                    fontSize = 44.sp,
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+                )
+            }
 
             LazyColumn(
-                modifier = Modifier.weight(1f).fillMaxWidth()
+                modifier = Modifier.weight(1f, fill = false).fillMaxWidth()
             ) {
+                version("1.0.1.0", LocalDate(2026, 12, 5), latest = true) {
+                    """
+                    A colourful new look
+                    - Study is a goal card with each part of the day as a coloured tile
+                    - Deck pages, the deck editor, word cards and every pull-up redone, with big rounded buttons
+                    - Colour bursts when you finish: a practice, a passed exam, a day, new words, a new level
+                    - A new flashcard layout
+
+                    Practice
+                    - A new Practice tab: mock exams, listening, reading and your weak spots in one place
+                    - Read anything: paste Japanese, get readings over the words, tap any word for its meaning
+
+                    Grammar
+                    - Every grammar point says when to use it: casual, polite, formal, written or literary
+                    - Furigana sits neatly over grammar examples and sentences, without gaps
+
+                    Kanji and words
+                    - N5 to N1 kanji are taught by theme (numbers, time, people, places...) with look-alikes kept apart
+                    - A kanji or kana you already wrote skips the one-minute step
+                    - Look-alike kanji in spelling questions, like the exam (体む for 休む)
+                    - A 丶 written as a tick counts as right
+
+                    Progress
+                    - Stamps to collect for streaks, kanji, words, grammar, reading and levels
+                    - Your longest streak
+
+                    Listening
+                    - Choose the voices: a woman's and a man's, with a sample on each tap
+                    - The voice pauses at 、 and 。
+                    """
+                }
                 version("1.0.0.2", LocalDate(2026, 12, 4)) {
-                    append(
-                        """
-                        A new look
-                        - A short start: a few questions, one a screen, and a quick check that finds your level
-                        - Colours for each part of the day, vibration on taps (turn it off in You)
-                        - Swipe a card with its answer showing: left for Again, right for Good
+                    """
+                    A new look
+                    - A short start: a few questions, one a screen, and a quick check that finds your level
+                    - Colours for each part of the day, vibration on taps (turn it off in You)
+                    - Swipe a card with its answer showing: left for Again, right for Good
 
-                        Study
-                        - Each day is a unit: new kanji first, then the words they open, a few sentences and a conversation
-                        - New grammar comes when you can read its examples
-                        - How well you remember each kanji and word, and "I know this already" on its page
-                        - Trouble spots: practise the kanji and words you keep missing
-                        - Study more shows what it adds
-                        - Reviews come before new cards, with a catch-up day when they pile up, and the minutes a day on your pace
-                        - Reading opens once you know nearly all of a passage's kanji
-                        - Guess a new word from its kanji before it's shown, with a different example sentence each day
-                        - One rest day a week keeps your streak, and listening, tests and reading count as study
+                    Study
+                    - Each day is a unit: new kanji first, then the words they open, a few sentences and a conversation
+                    - New grammar comes when you can read its examples
+                    - How well you remember each kanji and word, and "I know this already" on its page
+                    - Trouble spots: practise the kanji and words you keep missing
+                    - Study more shows what it adds
+                    - Reviews come before new cards, with a catch-up day when they pile up, and the minutes a day on your pace
+                    - Reading opens once you know nearly all of a passage's kanji
+                    - Guess a new word from its kanji before it's shown, with a different example sentence each day
+                    - One rest day a week keeps your streak, and listening, tests and reading count as study
 
-                        Listening
-                        - Your phone's Japanese voices: a woman's voice for the women and a man's for the men
-                        - Read aloud lights up each paragraph of a passage as it is read
-                        - Shadow it: say each line of a conversation after the speaker
-                        - Listening drills: which word, meanings, numbers and times, long or short sounds, casual speech, dictation
-                        - JLPT-style listening for every level, with worked examples and results by skill
+                    Listening
+                    - Your phone's Japanese voices: a woman's voice for the women and a man's for the men
+                    - Read aloud lights up each paragraph of a passage as it is read
+                    - Shadow it: say each line of a conversation after the speaker
+                    - Listening drills: which word, meanings, numbers and times, long or short sounds, casual speech, dictation
+                    - JLPT-style listening for every level, with worked examples and results by skill
 
-                        Exam
-                        - A listening part in mock exams, ★ ordering questions and the real pass rule
-                        """.trimIndent()
-                    )
+                    Exam
+                    - A listening part in mock exams, ★ ordering questions and the real pass rule
+                    """
                 }
                 version("1.0.0.1", LocalDate(2026, 12, 3)) {
-                    append(
-                        """
-                        Course
-                        - New kanji and kana are learned by writing them, then reviewed on flashcards (you can turn writing off at setup)
-                        - Start from a later level, or study without an exam date at your own pace
-                        - Readings over kanji you haven't learned yet, in every passage and grammar quiz
-                        - The course no longer overwrites your Daily limits
+                    """
+                    Course
+                    - New kanji and kana are learned by writing them, then reviewed on flashcards (you can turn writing off at setup)
+                    - Start from a later level, or study without an exam date at your own pace
+                    - Readings over kanji you haven't learned yet, in every passage and grammar quiz
+                    - The course no longer overwrites your Daily limits
 
-                        Progress
-                        - A new Progress page with your streak and a review forecast
-                        - A new day starts at 4 AM
+                    Progress
+                    - A new Progress page with your streak and a review forecast
+                    - A new day starts at 4 AM
 
-                        Exam
-                        - See how many questions are answered, unanswered and flagged while you take a test
-                        - Results show your answer and the right one for every question
-                        - Save a test and continue it later
-                        - When time runs out, you choose whether the result is saved
-                        """.trimIndent()
-                    )
+                    Exam
+                    - See how many questions are answered, unanswered and flagged while you take a test
+                    - Results show your answer and the right one for every question
+                    - Save a test and continue it later
+                    - When time runs out, you choose whether the result is saved
+                    """
                 }
                 version("1.0.0.0", LocalDate(2026, 12, 2)) {
-                    append(
-                        """
-                        - First release of Nihonjo
-                        """.trimIndent()
-                    )
+                    """
+                    - First release of Nihonjo
+                    """
                 }
             }
 
-            TextButton(
-                onClick = onDismissRequest,
-                modifier = Modifier.align(Alignment.End)
-            ) {
-                Text(resolveString { about.versionChangesButton })
+            Row(modifier = Modifier.padding(start = EditorialMargin, end = EditorialMargin, top = 12.dp)) {
+                SheetButton(primary = true, onClick = onDismissRequest) {
+                    Text(resolveString { about.versionChangesButton })
+                }
             }
 
         }
@@ -122,39 +160,100 @@ fun VersionChangeDialog(
 
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+/** One part of a version: its name (none for a short list) and its changes. */
+private class ChangeGroup(val title: String?, val lines: List<String>)
+
+private fun parseChanges(text: String): List<ChangeGroup> {
+    val groups = mutableListOf<ChangeGroup>()
+    var title: String? = null
+    var lines = mutableListOf<String>()
+    fun flush() {
+        if (title != null || lines.isNotEmpty()) groups += ChangeGroup(title, lines)
+        title = null
+        lines = mutableListOf()
+    }
+    text.trimIndent().lines().map { it.trim() }.filter { it.isNotEmpty() }.forEach { line ->
+        if (line.startsWith("- ")) lines += line.removePrefix("- ")
+        else {
+            flush()
+            title = line
+        }
+    }
+    flush()
+    return groups
+}
+
+private val GroupTints = listOf(
+    StudyTint.Kanji, StudyTint.Words, StudyTint.Grammar, StudyTint.Sentences, StudyTint.Dialogue, StudyTint.Skill
+)
+
+private val Months = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
 private fun LazyListScope.version(
     versionNumber: String,
     releaseDate: LocalDate,
-    changes: AnnotatedString.Builder.() -> Unit
+    latest: Boolean = false,
+    changes: () -> String
 ) {
-    stickyHeader {
+    val groups = parseChanges(changes())
+    item(key = "v$versionNumber") {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surface)
-                .padding(
-                    vertical = Dimens.SpacingMid
-                ),
+            modifier = Modifier.fillMaxWidth()
+                .padding(start = EditorialMargin, end = EditorialMargin, top = 20.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            val titleStyle = MaterialTheme.typography.labelLarge
+            val tagColor = if (latest) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh
+            val tagText = if (latest) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
             Text(
-                text = "Version: $versionNumber",
-                modifier = Modifier.weight(1f),
-                style = titleStyle
+                text = versionNumber,
+                color = tagText,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.background(tagColor, RoundedCornerShape(10.dp))
+                    .padding(horizontal = 12.dp, vertical = 6.dp)
             )
+            Box(Modifier.weight(1f))
             Text(
-                text = releaseDate.toString(),
-                style = titleStyle
+                text = "${releaseDate.dayOfMonth} ${Months[releaseDate.monthNumber - 1]} ${releaseDate.year}",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
-    item {
-        Text(
-            text = AnnotatedString.Builder().apply(changes).toAnnotatedString(),
-            modifier = Modifier.padding(vertical = Dimens.SpacingSmall),
-            style = MaterialTheme.typography.bodySmall
-        )
+    groups.forEachIndexed { index, group ->
+        item(key = "v$versionNumber-$index") {
+            val tint = GroupTints[index % GroupTints.size]
+            ChangeGroupBlock(group, if (latest) tint.color else MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun ChangeGroupBlock(group: ChangeGroup, color: Color) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        group.title?.let {
+            Text(
+                text = it,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = color,
+                modifier = Modifier.padding(top = 6.dp)
+            )
+        }
+        group.lines.forEach { line ->
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(
+                    modifier = Modifier.padding(top = 8.dp).size(6.dp).background(color, CircleShape)
+                )
+                Text(
+                    text = line,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+        }
     }
 }

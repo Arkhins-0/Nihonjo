@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.ui
 
+import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -136,7 +137,7 @@ private fun ToolbarTitle(state: State<ScreenState>) {
             EditorialHeader(
                 title = resolveString { deckDetails.multiselectTitle(data.count) },
                 glyph = "選",
-                eyebrow = "Pick groups to practise",
+                eyebrow = "Pick what to practise",
                 topPadding = 0.dp
             )
         }
@@ -160,6 +161,10 @@ private fun ToolbarActions(
     onVisibilityButtonClick: () -> Unit,
     editButtonClick: () -> Unit,
 ) {
+
+    val startSelection = {
+        (state.value as? ScreenState.Loaded)?.isSelectionModeEnabled?.value = true
+    }
 
     val selectableDataState: DisplayingToolbarActions by remember {
         derivedStateOf {
@@ -208,6 +213,10 @@ private fun ToolbarActions(
                         ) {
                             Icon(Icons.Default.Visibility, null)
                         }
+                    }
+                    // Picking cards to practise; a long press on a card starts it too.
+                    IconButton(onClick = startSelection) {
+                        Icon(Icons.Rounded.Checklist, null)
                     }
                     IconButton(
                         onClick = editButtonClick

@@ -24,6 +24,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.DurationUnit
 
 /***
@@ -42,6 +43,25 @@ class FsrsSchedulerTest {
         scheduler = DefaultFsrsScheduler(fsrsAlgorithm)
         now = LocalDateTime(2022, 11, 29, 12, 30)
             .toInstant(TimeZone.UTC)
+    }
+
+    @Test
+    fun startedCardSkipsTheFirstStep() {
+        val answers = scheduler.schedule(scheduler.startedCard(), now)
+        assertEquals(5.minutes, answers.again.interval)
+        assertEquals(10.minutes, answers.hard.interval)
+        assertEquals(Review, answers.good.status)
+        assert(answers.good.interval >= 1.days) { "Good on a started card waits days: ${answers.good.interval}" }
+    }
+
+    @Test
+    fun onlyAgainCountsAsALapse() {
+        val card = scheduler.schedule(scheduler.newCard(), now).easy
+        val answers = scheduler.schedule(card, now + card.interval)
+        assertEquals(0, answers.hard.lapses)
+        assertEquals(0, answers.good.lapses)
+        assertEquals(0, answers.easy.lapses)
+        assertEquals(1, answers.again.lapses)
     }
 
     @Test

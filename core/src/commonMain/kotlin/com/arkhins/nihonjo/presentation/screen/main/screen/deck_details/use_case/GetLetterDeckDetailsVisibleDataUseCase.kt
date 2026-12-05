@@ -7,6 +7,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.Dec
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.DeckDetailsListItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.DeckDetailsListItemKey
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.DeckDetailsVisibleData
+import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.LettersSortOption
 
 interface GetDeckDetailsVisibleDataUseCase {
 
@@ -74,7 +75,8 @@ class DefaultGetDeckDetailsVisibleDataUseCase(
                     visibleItems = visibleItems,
                     type = configuration.practiceType,
                     probeKanaGroups = configuration.kanaGroups,
-                    previousSelectionStates = selectionStates
+                    previousSelectionStates = selectionStates,
+                    byTheme = configuration.sortOption == LettersSortOption.ADD_ORDER && !configuration.isDescending
                 )
 
                 val currentSelectedGroup = currentVisibleData

@@ -1,5 +1,12 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.home
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import com.arkhins.nihonjo.presentation.common.editorial.PartTile
 import com.arkhins.nihonjo.presentation.common.PullUpAlert
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import com.arkhins.nihonjo.presentation.common.editorial.SwipeUpHint
 import com.arkhins.nihonjo.presentation.common.editorial.PartCard
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.levelTint
@@ -121,12 +127,7 @@ fun CourseDashboardUI(
     onOpenListening: () -> Unit = {},
     onOpenDialogue: (DayDialogue) -> Unit = {}
 ) {
-    var confirmStop by remember { mutableStateOf(false) }
     var showSentences by remember { mutableStateOf(false) }
-    // Trouble spots come from the review history: read again whenever the day's cards change.
-    val studyMemory = koinInject<StudyMemory>()
-    var troubleSpots by remember { mutableStateOf<TroubleSpots?>(null) }
-    LaunchedEffect(dashboard) { troubleSpots = studyMemory.troubleSpots() }
     val courseManager = koinInject<CourseManager>()
     val scope = rememberCoroutineScope()
     if (showSentences && dashboard.unitSentences.isNotEmpty()) {
@@ -139,17 +140,6 @@ fun CourseDashboardUI(
     // Listening is spoken by the phone's own Japanese voices, so it is offered only where they are.
     val speechAvailability by koinInject<JapaneseSpeech>().availability.collectAsState()
 
-    if (confirmStop) {
-        PullUpAlert(
-            title = "Stop the course?",
-            message = "Your decks and progress stay. You can start again any time.",
-            confirmLabel = "Stop the course",
-            onConfirm = { confirmStop = false; onStop() },
-            dismissLabel = "Keep going",
-            onDismiss = { confirmStop = false },
-            destructive = true
-        )
-    }
 
     val plan = dashboard.plan
     val level = dashboard.currentLevel
@@ -324,6 +314,24 @@ fun CourseDashboardUI(
             )
         }
     }
+    // The level being learned moved on: the one before it is done.
+    var lastLevel by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(dashboard.currentLevel) {
+        val previous = lastLevel?.let { name -> JlptLevel.entries.firstOrNull { it.name == name } }
+        lastLevel = dashboard.currentLevel.name
+        if (previous != null && dashboard.currentLevel.number < previous.number) {
+            val done = dashboard.levels.firstOrNull { it.level == previous }
+            moments.add(
+                0,
+                UnitMoment.LevelDone(
+                    level = previous.label,
+                    next = dashboard.currentLevel.label,
+                    kanji = done?.kanjiTotal ?: 0,
+                    words = done?.vocabLearned ?: 0
+                )
+            )
+        }
+    }
     moments.firstOrNull()?.let { moment ->
         UnitMomentDialog(moment, onDismiss = { moments.removeAt(0) }, onStudyMore = onStudyMore)
     }
@@ -341,12 +349,19 @@ fun CourseDashboardUI(
         )
     }
 
-    // Level and countdown, set like a magazine standfirst.
+    // The goal in one card in the target level's colour: level, countdown and the path of levels.
     val standfirst: @Composable () -> Unit = {
-        Row(
-            modifier = Modifier.padding(horizontal = EditorialMargin),
-            verticalAlignment = Alignment.Bottom
+        val goalTint = levelTint(dashboard.target.label)
+        val cardShape = RoundedCornerShape(24.dp)
+        Column(
+            Modifier.fillMaxWidth()
+                .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
+                .clip(cardShape)
+                .background(goalTint.soft)
+                .border(1.dp, goalTint.color.copy(alpha = 0.22f), cardShape)
+                .padding(horizontal = 18.dp, vertical = 16.dp)
         ) {
+        Row(verticalAlignment = Alignment.Bottom) {
             Text(
                 text = "JLPT ${dashboard.target.label}",
                 fontSize = 22.sp,
@@ -357,7 +372,7 @@ fun CourseDashboardUI(
                 text = "${plan.daysLeft}",
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
+                color = goalTint.color
             )
             Text(
                 text = when {
@@ -371,9 +386,15 @@ fun CourseDashboardUI(
                 modifier = Modifier.padding(bottom = 2.dp)
             )
         }
+        Spacer(Modifier.height(16.dp))
+        // A level opens its kanji, words and grammar.
+        LevelPath(
+            nodes = dashboard.levels.map { it.toNode(level) },
+            margins = false,
+            onClick = { index -> onOpenGrammarList(dashboard.levels[index].level) }
+        )
+        }
         Spacer(Modifier.height(20.dp))
-        LevelPath(dashboard.levels.map { it.toNode(level) })
-        Spacer(Modifier.height(28.dp))
     }
 
     val startBlock: @Composable () -> Unit = {
@@ -428,6 +449,26 @@ fun CourseDashboardUI(
         )
     }
 
+    // Parts with nothing to do today ("Nothing to review now") are left out.
+    val shownParts = parts.filterNot { it.reviewOnly && !it.hasWork && !it.locked }
+
+    val partTile: @Composable (StudyPart, Modifier) -> Unit = { part, modifier ->
+        PartTile(
+            glyph = part.glyph,
+            title = part.title,
+            detail = part.detail,
+            tint = part.tint,
+            modifier = modifier,
+            state = when {
+                part.locked -> TileState.Locked
+                part.hasWork -> TileState.Open
+                part.reviewOnly -> TileState.Open
+                else -> TileState.Done
+            },
+            onClick = if (part.hasWork) part.start else null
+        )
+    }
+
     val paceNote: @Composable () -> Unit = {
         Spacer(Modifier.height(4.dp))
         EditorialNote(
@@ -453,11 +494,10 @@ fun CourseDashboardUI(
             } else {
                 // Each new card brings reviews: say what the pace costs a day once they build up.
                 val minutes = dailyMinutes(plan.kanjiPerDay * (if (writes) 2 else 1) + plan.vocabPerDay + plan.grammarPerDay)
-                "New material comes from ${level.label} only. About ${plan.kanjiPerDay} kanji, " +
-                        "${countOf(plan.vocabPerDay, "word")} and ${countOf(plan.grammarPerDay, "grammar point")} " +
-                        "a day finish it in ${countOf(plan.levelDaysLeft, "day")}. Reviews cover every level you have started. " +
-                        "Once they build up, that is about $minutes minutes a day." +
-                        if (minutes > HeavyDayMinutes) " That is a lot to keep up every day: a later exam date or a slower pace makes the days lighter." else ""
+                "${level.label} in ${countOf(plan.levelDaysLeft, "day")}: about ${plan.kanjiPerDay} kanji, " +
+                        "${countOf(plan.vocabPerDay, "word")} and ${countOf(plan.grammarPerDay, "grammar point")} a day, " +
+                        "about $minutes minutes once reviews build up." +
+                        if (minutes > HeavyDayMinutes) " A later exam date or a slower pace makes the days lighter." else ""
             }
         )
     }
@@ -489,67 +529,6 @@ fun CourseDashboardUI(
         )
     }
 
-    val examBlock: @Composable () -> Unit = {
-        // What keeps being answered "Again": practised on its own, the most missed first.
-        val spots = troubleSpots
-        if (spots != null && spots.count > 0) {
-            EditorialSection("Trouble spots", "弱")
-            val letters = spots.letters.values.flatten().distinctBy { it.key.itemKey }
-            if (letters.isNotEmpty()) PartCard(
-                glyph = letters.first().key.itemKey,
-                tint = StudyTint.Kanji,
-                title = "Kanji you keep missing",
-                detail = countOf(letters.size, "kanji", "kanji") + " · " +
-                        letters.take(6).joinToString(" ") { it.key.itemKey },
-                onClick = { onStudyKanji(TodayCards(new = emptyList(), due = letters.map { it.key.itemKey to it.deckId })) }
-            )
-            if (spots.words.isNotEmpty()) PartCard(
-                glyph = "語",
-                tint = StudyTint.Words,
-                title = "Words you keep missing",
-                detail = countOf(spots.words.size, "word") + " · " +
-                        spots.words.take(4).mapNotNull { it.word?.data?.let { d -> d.kanjiReading ?: d.kanaReading } }.joinToString("、"),
-                onClick = { onStudyVocab(TodayCards(new = emptyList(), due = spots.words.mapNotNull { s -> s.word?.let { it.cardId to it.deckId } })) }
-            )
-        }
-        EditorialSection("Test yourself", "試験")
-        PartCard(
-            glyph = "試",
-            tint = StudyTint.Kanji,
-            title = "Take a test",
-            detail = "A JLPT-style mock exam or your own test, with a score and pass or fail",
-            onClick = onOpenExam
-        )
-        if (speechAvailability != SpeechAvailability.Unavailable) {
-            PartCard(
-                glyph = "聴",
-                tint = StudyTint.Dialogue,
-                title = "Listening",
-                detail = if (speechAvailability == SpeechAvailability.NeedsInstall) {
-                    "Needs the Japanese voice: open to install it"
-                } else {
-                    "Hear words, sentences, numbers and passages, then answer"
-                },
-                onClick = onOpenListening
-            )
-        }
-    }
-
-    val footer: @Composable () -> Unit = {
-        Row(
-            modifier = Modifier.padding(horizontal = EditorialMargin - 12.dp, vertical = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            TextButton(onClick = onEdit) { Text("Change level or date") }
-            TextButton(onClick = { confirmStop = true }) { Text("Stop course") }
-        }
-        EditorialNote(
-            (dashboard.settings.pace?.let { "No exam date: ${it.label.lowercase()} pace. " }
-                ?: "Exam on ${dashboard.examDate.courseFormat()}. ") +
-                    "Grammar and reading are original material written for Nihonjo."
-        )
-    }
-
     WideLayout { wide ->
         if (wide) {
             // Desktop: where the course stands and the Start button on the left,
@@ -562,14 +541,12 @@ fun CourseDashboardUI(
                         standfirst()
                         startBlock()
                         paceNote()
-                        footer()
                     }
                     Column(Modifier.weight(1f)) {
                         EditorialSection(todayTitle, "今日")
                         parts.forEach { part -> partRow(part) }
                         EditorialSection("Levels", "級")
                         dashboard.levels.forEach { progress -> levelRow(progress) }
-                        examBlock()
                     }
                 }
             }
@@ -585,16 +562,21 @@ fun CourseDashboardUI(
                     item { standfirst() }
                     item { startBlock() }
                     item { EditorialSection(todayTitle, "今日") }
-                    parts.forEach { part -> item(key = part.title) { partRow(part) } }
-                    item { paceNote() }
-                    item { EditorialSection("Levels", "級") }
-                    dashboard.levels.forEach { progress ->
-                        item(key = "level-${progress.level.number}") { levelRow(progress) }
+                    // Today's parts as colour tiles, two to a row.
+                    shownParts.chunked(2).forEachIndexed { row, pair ->
+                        item(key = "parts-$row") {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)
+                                    .padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                pair.forEach { part -> partTile(part, Modifier.weight(1f).fillMaxHeight()) }
+                                if (pair.size == 1) Spacer(Modifier.weight(1f))
+                            }
+                        }
                     }
-                    item { examBlock() }
-                    item { footer() }
+                    item { paceNote() }
                 }
-                SwipeUpHint(listState, Modifier.align(Alignment.BottomCenter))
             }
         }
     }

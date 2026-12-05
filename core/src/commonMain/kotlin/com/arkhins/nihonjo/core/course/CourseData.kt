@@ -43,8 +43,20 @@ data class GrammarPoint(
     val formation: List<String>,
     val explanation: String,
     val notes: String? = null,
+    /** Who says it and where: its register and a line on its tone. */
+    val usage: GrammarUsage? = null,
     val examples: List<GrammarExample>,
     val quiz: List<GrammarQuizItem>
+)
+
+/**
+ * How a grammar point sounds: [register] is one of casual, neutral, polite, formal, written or
+ * literary, and [line] says who uses it and where ("Mostly in writing and news").
+ */
+@Serializable
+data class GrammarUsage(
+    val register: String,
+    val line: String
 )
 
 @Serializable
@@ -311,6 +323,8 @@ data class CourseDashboard(
     val catchUp: CatchUp? = null,
     /** Days in a row with reviews, counting today or up to yesterday. */
     val streak: Int = 0,
+    /** The longest run of study days so far, rest days kept as in [streak]. */
+    val longestStreak: Int = 0,
     /** Today's unit: its new kanji, until they are studied. */
     val unitKanji: List<String> = emptyList(),
     /** Today's new words that the kanji open: written with kanji, every one of them met. */

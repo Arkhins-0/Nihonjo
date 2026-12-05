@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_common
 
+import com.arkhins.nihonjo.presentation.common.SheetButton
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
+import androidx.compose.ui.zIndex
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -688,6 +691,9 @@ fun PracticeSummaryContainer(
         contentAlignment = Alignment.TopCenter
     ) {
 
+        // A burst over the 完 as the page opens, drawn above the cards.
+        if (summaryItemsCount > 0) ColorBurst(Modifier.zIndex(1f), originX = 0.2f, originY = 0.14f, waves = 2)
+
         Column(
             modifier = Modifier.fillMaxHeight()
                 .widthIn(max = PracticeContentMaxWidth)
@@ -928,10 +934,10 @@ fun PracticeEarlyFinishDialog(
             )
         },
         buttons = {
-            TextButton(onClick = onDismissRequest) {
+            SheetButton(false, onClick = onDismissRequest) {
                 Text(text = strings.earlyFinishDialogCancelButton)
             }
-            TextButton(onClick = onConfirmClick) {
+            SheetButton(true, onClick = onConfirmClick) {
                 Text(text = strings.earlyFinishDialogAcceptButton)
             }
         }

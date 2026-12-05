@@ -6,6 +6,7 @@ import com.arkhins.nihonjo.core.exam.ExamConfig
 import com.arkhins.nihonjo.core.listening.ListeningConfig
 import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningHomeScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningSessionScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.reader.ReaderScreen
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import kotlinx.serialization.Serializable
@@ -398,6 +399,19 @@ interface MainDestination {
 
     }
 
+    /** Read anything: pasted text with furigana and tap-to-look-up. */
+    @Serializable
+    data object Reader : MainDestination {
+
+        override val analyticsName: String = "reader"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            ReaderScreen(mainNavigationState = state)
+        }
+
+    }
+
     @Serializable
     data class ListeningSession(
         val config: ListeningConfig
@@ -496,4 +510,5 @@ val defaultMainDestinations: List<MainDestinationConfiguration<*>> = listOf(
     MainDestination.ExamSession::class.configuration(),
     MainDestination.Listening.configuration(),
     MainDestination.ListeningSession::class.configuration(),
+    MainDestination.Reader.configuration(),
 )

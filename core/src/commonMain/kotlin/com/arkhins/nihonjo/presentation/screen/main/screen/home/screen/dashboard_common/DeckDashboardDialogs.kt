@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common
 
+import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -36,10 +37,10 @@ fun MergeConfirmationDialog(
             )
         },
         buttons = {
-            TextButton(onClick = onDismissRequest) {
+            SheetButton(false, onClick = onDismissRequest) {
                 Text(strings.mergeDialogCancelButton)
             }
-            TextButton(
+            SheetButton(true, 
                 onClick = {
                     onConfirmed(
                         DecksMergeRequestData(

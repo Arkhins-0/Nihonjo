@@ -41,7 +41,8 @@ import com.arkhins.nihonjo.presentation.common.detectUrlClick
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
+import com.arkhins.nihonjo.presentation.common.editorial.PartCard
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.jsonSaver
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
@@ -99,6 +100,8 @@ private fun LoadedState(
     onLinkClick: (String) -> Unit
 ) {
     var expanded by rememberSaveable(stateSaver = jsonSaver()) { mutableStateOf(mapOf<Int, Boolean>()) }
+    // Kanji lists (kana, JLPT, school grades, WaniKani) or word lists (JLPT and themed ones).
+    val kanji = screenState.categories.any { category -> category.items.any { it is LetterDeckPickerDeck } }
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
@@ -108,17 +111,18 @@ private fun LoadedState(
             item {
                 EditorialHeader(
                     title = resolveString { deckPicker.title },
-                    glyph = "新",
-                    eyebrow = "New deck",
+                    glyph = if (kanji) "字" else "語",
+                    eyebrow = if (kanji) "New kanji deck" else "New word deck",
                     topPadding = 0.dp
                 )
             }
 
             item {
-                EditorialRow(
+                PartCard(
                     glyph = "空",
                     title = "Empty deck",
-                    detail = "Pick your own kanji or words, one by one",
+                    detail = if (kanji) "Pick your own kanji, one by one" else "Pick your own words, one by one",
+                    tint = if (kanji) StudyTint.Kanji else StudyTint.Words,
                     onClick = createEmpty
                 )
             }
@@ -130,6 +134,7 @@ private fun LoadedState(
                 item(key = "$index header") {
                     CategoryRow(
                         category = category,
+                        tint = categoryTint(index),
                         isExpanded = isExpanded,
                         onToggle = { expanded = expanded + (index to !isExpanded) },
                         modifier = Modifier.animateItem()
@@ -145,17 +150,28 @@ private fun LoadedState(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             ),
                             modifier = Modifier.animateItem()
-                                .padding(start = EditorialMargin + 68.dp, end = EditorialMargin, bottom = 6.dp)
+                                .padding(start = EditorialMargin + 8.dp, end = EditorialMargin, top = 4.dp, bottom = 6.dp)
                         )
                     }
                     itemsIndexed(category.items, key = { i, _ -> "$index $i" }) { _, deck ->
                         DeckRow(
                             deck = deck,
+                            tint = categoryTint(index),
                             onLetterDeckClick = onLetterDeckClick,
                             onVocabDeckClick = onVocabDeckClick,
-                            modifier = Modifier.animateItem().padding(start = 20.dp)
+                            modifier = Modifier.animateItem().padding(start = 16.dp)
                         )
                     }
+                }
+            }
+
+            if (!kanji) {
+                item {
+                    EditorialNote(
+                        "Kana, school grade and WaniKani lists are kanji decks: " +
+                                "Library → My decks → Kanji decks → New kanji deck.",
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
                 }
             }
 
@@ -172,15 +188,17 @@ private fun LoadedState(
 @Composable
 private fun CategoryRow(
     category: DeckPickerCategory,
+    tint: StudyTint,
     isExpanded: Boolean,
     onToggle: () -> Unit,
     modifier: Modifier
 ) {
     val title = resolveString(category.title)
-    EditorialRow(
+    PartCard(
         glyph = categoryGlyph(title),
         title = title,
         detail = if (category.items.size == 1) "1 list" else "${category.items.size} lists",
+        tint = tint,
         onClick = onToggle,
         modifier = modifier,
         trailing = {
@@ -188,7 +206,7 @@ private fun CategoryRow(
                 imageVector = if (isExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
                 contentDescription = if (isExpanded) "Collapse" else "Expand",
                 modifier = Modifier.size(24.dp),
-                tint = MaterialTheme.colorScheme.outline
+                tint = tint.color
             )
         }
     )
@@ -197,12 +215,14 @@ private fun CategoryRow(
 @Composable
 private fun DeckRow(
     deck: DeckPickerDeck,
+    tint: StudyTint,
     onLetterDeckClick: (classification: CharacterClassification, title: String) -> Unit,
     onVocabDeckClick: (classification: WordClassification, title: String) -> Unit,
     modifier: Modifier
 ) {
     val title = resolveString(deck.title)
-    EditorialRow(
+    PartCard(
+        tint = tint,
         glyph = when (deck) {
             is LetterDeckPickerDeck -> deck.previewText
             is VocabDeckPickerDeck -> "語"
@@ -220,6 +240,12 @@ private fun DeckRow(
         },
         modifier = modifier
     )
+}
+
+/** Each category in its own study colour, its lists in the same one. */
+private fun categoryTint(index: Int): StudyTint {
+    val tints = listOf(StudyTint.Words, StudyTint.Sentences, StudyTint.Grammar, StudyTint.Dialogue, StudyTint.Skill, StudyTint.Kanji)
+    return tints[index % tints.size]
 }
 
 /** A kanji standing in for each category, like the rest of the app's icons. */

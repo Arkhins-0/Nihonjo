@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.home
 
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -48,6 +49,9 @@ sealed interface UnitMoment {
     /** The kanji are learned: these words can now be read. */
     data class Unlocked(val words: List<String>) : UnitMoment
 
+    /** A whole level is learned and the next one opens. */
+    data class LevelDone(val level: String, val next: String?, val kanji: Int, val words: Int) : UnitMoment
+
     /** Everything planned for today is done. */
     data class DayDone(
         val streak: Int,
@@ -70,6 +74,7 @@ fun UnitMomentDialog(moment: UnitMoment, onDismiss: () -> Unit, onStudyMore: () 
         when (moment) {
             is UnitMoment.Unlocked -> UnlockedMoment(moment, onDismiss)
             is UnitMoment.DayDone -> DayDoneMoment(moment, onDismiss, onStudyMore)
+            is UnitMoment.LevelDone -> LevelDoneMoment(moment, onDismiss)
         }
     }
 }
@@ -86,13 +91,13 @@ private fun popScale(): Float {
 @Composable
 private fun UnlockedMoment(moment: UnitMoment.Unlocked, onDismiss: () -> Unit) {
     val blue = StudyTint.Words.color
+    Box(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier.fillMaxSize()
             .background(Brush.verticalGradient(listOf(StudyTint.Words.soft, MaterialTheme.colorScheme.background)))
             .padding(horizontal = 28.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Confetti()
         Text(
             "UNLOCKED", style = MaterialTheme.typography.labelLarge, letterSpacing = 1.4.sp,
             fontWeight = FontWeight.Bold, color = blue
@@ -143,11 +148,14 @@ private fun UnlockedMoment(moment: UnitMoment.Unlocked, onDismiss: () -> Unit) {
         Spacer(Modifier.weight(1f))
         MomentButton("Learn them", blue, Color.White, onDismiss)
     }
+    ColorBurst(originY = 0.3f, waves = 2)
+    }
 }
 
 @Composable
 private fun DayDoneMoment(moment: UnitMoment.DayDone, onDismiss: () -> Unit, onStudyMore: () -> Unit) {
     val green = StudyTint.Sentences.light
+    Box(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier.fillMaxSize()
             .background(Brush.linearGradient(listOf(green, Color(0xFF138A45))))
@@ -188,6 +196,60 @@ private fun DayDoneMoment(moment: UnitMoment.DayDone, onDismiss: () -> Unit, onS
             )
         }
     }
+    ColorBurst(originX = 0.3f, originY = 0.2f, waves = 3)
+    }
+}
+
+/**
+ * A level learned: the level's mark popping in on a rose page, what was learned in it, the next
+ * level, and the biggest burst of all.
+ */
+@Composable
+private fun LevelDoneMoment(moment: UnitMoment.LevelDone, onDismiss: () -> Unit) {
+    val rose = StudyTint.Kanji.light
+    val deep = Color(0xFFB3132E)
+    Box(Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier.fillMaxSize()
+                .background(Brush.linearGradient(listOf(rose, deep)))
+                .padding(horizontal = 28.dp, vertical = 40.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                "LEVEL DONE", style = MaterialTheme.typography.labelLarge, letterSpacing = 1.4.sp,
+                fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.9f)
+            )
+            Spacer(Modifier.height(28.dp))
+            Box(
+                modifier = Modifier.scale(popScale()).size(170.dp).clip(RoundedCornerShape(44.dp))
+                    .background(Color.White),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(moment.level, fontSize = 72.sp, fontWeight = FontWeight.Bold, color = deep)
+            }
+            Spacer(Modifier.height(32.dp))
+            Text(
+                "${moment.level} learned!", fontSize = 32.sp, letterSpacing = (-1).sp,
+                fontWeight = FontWeight.Bold, color = Color.White, textAlign = TextAlign.Center
+            )
+            Text(
+                text = moment.next?.let { "$it opens now: new kanji, words and grammar from today." }
+                    ?: "That was the last level of your course.",
+                style = MaterialTheme.typography.bodyLarge,
+                color = Color.White.copy(alpha = 0.92f),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+            Spacer(Modifier.height(24.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                DoneStat("${moment.kanji}", "kanji", Modifier.weight(1f))
+                DoneStat("${moment.words}", "words", Modifier.weight(1f))
+            }
+            Spacer(Modifier.weight(1f))
+            MomentButton(moment.next?.let { "On to $it" } ?: "Done", Color.White, deep, onDismiss)
+        }
+        ColorBurst(originY = 0.28f, waves = 4, pieces = 80)
+    }
 }
 
 @Composable
@@ -209,20 +271,5 @@ private fun MomentButton(text: String, background: Color, content: Color, onClic
         contentAlignment = Alignment.Center
     ) {
         Text(text, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = content)
-    }
-}
-
-/** A few coloured bits scattered over the top. */
-@Composable
-private fun Confetti() {
-    val colors = listOf(StudyTint.Kanji, StudyTint.Grammar, StudyTint.Sentences, StudyTint.Dialogue, StudyTint.Words)
-    Box(Modifier.fillMaxWidth().height(0.dp)) {
-        val spots = listOf(20 to 40, 260 to 70, 60 to 210, 250 to 230, 150 to 10, 300 to 160, 10 to 140)
-        spots.forEachIndexed { i, (x, y) ->
-            Box(
-                Modifier.padding(start = x.dp, top = y.dp).size(9.dp, 14.dp).clip(RoundedCornerShape(3.dp))
-                    .background(colors[i % colors.size].color)
-            )
-        }
     }
 }

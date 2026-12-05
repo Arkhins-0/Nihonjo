@@ -85,6 +85,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.Dec
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_picker.data.DeckPickerScreenConfiguration
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.DeckCardHeader
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.DeckCardSurface
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.deckTint
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.lastStudiedSince
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.SearchScreen
 import kotlin.math.roundToInt
@@ -485,14 +486,6 @@ private fun MyDecksSection(navigation: MainNavigationState, wide: Boolean) {
         val kanjiDecks = list.filter { it.isKanji }
         val wordDecks = list.filterNot { it.isKanji }
 
-        if (list.isEmpty()) {
-            fullLine {
-                EditorialNote(
-                    "You have no decks of your own yet. Make one from a ready list (school grades, frequency, " +
-                            "topics) or from your own choice of kanji and words."
-                )
-            }
-        }
         if (kanjiDecks.isNotEmpty()) {
             fullLine { EditorialSection("Kanji decks", "字") }
             kanjiDecks.forEach { deck -> item(key = "l${deck.id}") { OwnDeckCard(deck, navigation) } }
@@ -538,26 +531,29 @@ private fun MyDecksSection(navigation: MainNavigationState, wide: Boolean) {
             }
         }
 
-        if (list.isNotEmpty()) {
-            fullLine {
-                EditorialNote(
-                    "To learn a deck, open it and tap Study today. While the course is running, " +
-                            "your decks' new cards and reviews also join Today on the Study tab.",
-                    Modifier.padding(top = 8.dp)
-                )
-            }
-        }
-        fullLine {
-            Row(
-                modifier = Modifier.padding(horizontal = EditorialMargin - 12.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+        // Every kanji or word deck, the course's included, where they can be sorted and merged.
+        fullLine(key = "all-decks") {
+            Column(
+                modifier = Modifier
+                    .then(if (wide) Modifier.widthIn(max = CourseContentMaxWidth) else Modifier)
+                    .fillMaxWidth()
+                    .padding(top = 18.dp)
             ) {
-                TextButton(onClick = { navigation.navigate(MainDestination.ManageDecks(kanji = true)) }) {
-                    Text("Sort and merge kanji decks")
-                }
-                TextButton(onClick = { navigation.navigate(MainDestination.ManageDecks(kanji = false)) }) {
-                    Text("Word decks")
-                }
+                EditorialSection("All decks", "全")
+                PartCard(
+                    glyph = "字",
+                    title = "Kanji decks",
+                    detail = "Every kanji deck: sort, merge, add",
+                    tint = StudyTint.Kanji,
+                    onClick = { navigation.navigate(MainDestination.ManageDecks(kanji = true)) }
+                )
+                PartCard(
+                    glyph = "語",
+                    title = "Word decks",
+                    detail = "Every word deck: sort, merge, add",
+                    tint = StudyTint.Words,
+                    onClick = { navigation.navigate(MainDestination.ManageDecks(kanji = false)) }
+                )
             }
         }
     }
@@ -604,12 +600,13 @@ private fun NewDeckPill(open: Boolean, onClick: () -> Unit) {
 
 @Composable
 private fun OwnDeckCard(deck: OwnDeck, navigation: MainNavigationState) {
-    DeckCardSurface {
+    val tint = deckTint(deck.title, if (deck.isKanji) StudyTint.Kanji else StudyTint.Words)
+    DeckCardSurface(tint = tint) {
         DeckCardHeader(
             title = deck.title,
             detail = "${deck.size} ${if (deck.isKanji) "kanji" else "words"} · ${lastStudiedSince(deck.lastReview)}",
             fraction = deck.fraction,
-            tint = if (deck.isKanji) StudyTint.Kanji else StudyTint.Words,
+            tint = tint,
             new = deck.new,
             due = deck.due,
             onClick = {

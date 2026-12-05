@@ -51,6 +51,12 @@ interface AppDataRepository {
         kanaReading: String?
     ): List<JapaneseWord>
 
+    /**
+     * Which of [forms] are how words are written, each with its matches most common first: the
+     * word, the form found and, for a kanji form, the kana it is read with.
+     */
+    suspend fun findWordForms(forms: Collection<String>): Map<String, List<WordForm>>
+
     suspend fun getKanaWordsWithTextCount(text: String): Int
     suspend fun getKanaWords(char: String, limit: Int, offset: Int): List<JapaneseWord>
     suspend fun getDetailedWord(id: Long): DetailedJapaneseWord?
@@ -98,6 +104,14 @@ interface AppDataRepository {
 }
 
 /** A word found by a search, before its whole entry is read. [rank] 0 is an exact match. */
+/** A written form of a word: [form] as found, read [kana]. */
+data class WordForm(
+    val entryId: Long,
+    val form: String,
+    val kana: String,
+    val isKana: Boolean
+)
+
 data class DictionaryWordRef(
     val id: Long,
     val kanji: String?,

@@ -172,7 +172,7 @@ fun DailyLimitScreenUI(
                 onClick = saveChanges,
                 text = { Text(text = strings.button, fontWeight = FontWeight.Bold) },
                 icon = { Icon(Icons.Default.Save, null) },
-                shape = CircleShape,
+                shape = RoundedCornerShape(18.dp),
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             )

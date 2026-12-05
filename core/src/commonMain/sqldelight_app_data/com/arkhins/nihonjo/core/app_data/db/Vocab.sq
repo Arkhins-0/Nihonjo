@@ -259,6 +259,31 @@ FROM grouped
 ORDER BY priority IS NULL, priority
 LIMIT :offset, :limit;
 
+-- Reading mode: which of these texts are written forms of words, in one pass each.
+findKanjiFormsIn:
+SELECT entry_id, reading, priority
+FROM vocab_kanji_element
+WHERE reading IN ?;
+
+findKanaFormsIn:
+SELECT entry_id, reading, priority
+FROM vocab_kana_element
+WHERE reading IN ?;
+
+-- Reading mode: the kana readings of these words, in the dictionary's order, and the kanji
+-- spellings each is kept to.
+getKanaElementsOfEntries:
+SELECT entry_id, element_id, reading
+FROM vocab_kana_element
+WHERE entry_id IN ?
+ORDER BY element_id;
+
+getKanaRestrictionsOfEntries:
+SELECT vocab_kana_restriction.element_id, vocab_kana_restriction.restricted_kanji
+FROM vocab_kana_restriction
+JOIN vocab_kana_element ON vocab_kana_element.element_id = vocab_kana_restriction.element_id
+WHERE vocab_kana_element.entry_id IN ?;
+
 findVocabElementsByIdOrReading:
 WITH
     kanji AS (SELECT entry_id, element_id, reading, 0 AS isKana

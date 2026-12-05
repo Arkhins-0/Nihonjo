@@ -448,6 +448,9 @@ object JapaneseDeckEditStrings : DeckEditStrings {
 }
 
 object JapaneseDeckDetailsStrings : DeckDetailsStrings {
+    override fun themeName(english: String, japanese: String): String = japanese
+    override fun themeDetail(total: Int, learned: Int): String =
+        if (learned == 0) "漢字${total}字" else "${total}字中${learned}字習得"
     override val emptyListMessage: String = "何もありません"
     override val detailsGroupTitle: (index: Int) -> String = { "グループ $it" }
     override val firstTimeReviewMessage: (LocalDateTime?) -> String = {

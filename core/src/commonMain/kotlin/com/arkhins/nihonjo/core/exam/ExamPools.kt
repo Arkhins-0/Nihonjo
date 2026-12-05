@@ -92,6 +92,26 @@ internal fun pickAlike(
     return picked.takeIf { it.size == 3 }
 }
 
+/**
+ * Three wrong spellings for a 表記 question: the word with a kanji swapped for one that looks
+ * like it (休む, 体む), the way the JLPT asks it. A swap that spells another word read the same way
+ * (会う for 合う) is a right answer too, so it's left out. Other words of the same length fill in
+ * when the word has too few look-alikes.
+ */
+internal fun writingChoices(word: ImportDeckWord, all: List<ImportDeckWord>): List<String>? {
+    val right = word.kanji ?: return null
+    val sameReading = all.filter { it.kana == word.kana }.mapNotNull { it.kanji }.toSet()
+    val swapped = KanjiLookalikes.misspellings(right).filter { it !in sameReading }.take(3)
+    if (swapped.size == 3) return swapped
+    val others = pickAlike(
+        candidates = all.mapNotNull { it.kanji }.filter { it != right && it !in sameReading && it !in swapped },
+        right = right,
+        alike = { it.length == right.length && it.any { c -> c in right } },
+        close = { it.length == right.length }
+    ) ?: return null
+    return (swapped + others).distinct().take(3).takeIf { it.size == 3 }
+}
+
 /** The first sense of a dictionary meaning, short enough for an answer button. */
 internal fun shortMeaning(meaning: String?): String? = meaning
     ?.split(";")?.firstOrNull()

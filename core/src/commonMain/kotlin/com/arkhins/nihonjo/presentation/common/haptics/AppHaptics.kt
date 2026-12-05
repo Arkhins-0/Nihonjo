@@ -42,15 +42,21 @@ enum class Haptic {
     Reject
 }
 
+/** The phone's own vibrator where the platform has one (Android), else null. */
+@Composable
+internal expect fun rememberDeviceHaptic(): ((Haptic) -> Unit)?
+
 /** A function that plays a [Haptic], or does nothing when vibration is off. */
 @Composable
 fun rememberHaptic(): (Haptic) -> Unit {
     val feedback = LocalHapticFeedback.current
+    val device = rememberDeviceHaptic()
     val haptics = koinInject<AppHaptics>()
     val enabled by haptics.enabled.collectAsState()
-    return remember(feedback, enabled) {
+    return remember(feedback, device, enabled) {
         { haptic ->
-            if (enabled) feedback.performHapticFeedback(
+            if (enabled && device != null) device(haptic)
+            else if (enabled) feedback.performHapticFeedback(
                 when (haptic) {
                     Haptic.Tick -> HapticFeedbackType.SegmentTick
                     Haptic.Confirm -> HapticFeedbackType.Confirm

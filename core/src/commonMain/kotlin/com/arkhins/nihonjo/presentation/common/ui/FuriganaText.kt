@@ -1,10 +1,11 @@
 package com.arkhins.nihonjo.presentation.common.ui
 
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.text.BasicText
@@ -145,6 +146,11 @@ private fun getInlineContent(
     val density = LocalDensity.current
 
     val compounds = furiganaString.compounds
+    // Each part's width, and its reading's width where it has one.
+    val textWidths = compounds.map { textMeasurer.measure(AnnotatedString(it.text), contentTextStyle).size.width.toFloat() }
+    val readingWidths = compounds.map { compound ->
+        compound.annotation?.let { textMeasurer.measure(AnnotatedString(it), annotationTextStyle, maxLines = 1).size.width.toFloat() }
+    }
     return compounds.asSequence()
         .mapIndexed { index, furiganaAnnotatedCharacter ->
             val annotation = furiganaAnnotatedCharacter.annotation
@@ -162,22 +168,37 @@ private fun getInlineContent(
             // punctuation beside it, as in printed Japanese; it used to push them away and leave a
             // gap ("宿題 は"). It hangs as far as a character each side over two or more plain
             // characters, three quarters of one over a single one (whose other side may have a reading of its
-            // own), and not at all over another reading. At the start or end of the text it takes
-            // the room of its other side, so a choice that starts with 先生 isn't pushed apart either.
+            // own). Over a word with a reading of its own it hangs only into the room that reading
+            // leaves free (ろくじはん is narrower than 六時半), so 毎朝 六時半 don't stand apart. At the
+            // start or end of the text it takes the room of its other side, so a choice that starts
+            // with 先生 isn't pushed apart either.
             val characterWidth = textMeasures.width.toFloat() / furiganaAnnotatedCharacter.text.length.coerceAtLeast(1)
-            fun room(neighbour: FuriganaStringCompound?): Float? = when {
-                neighbour == null -> null
-                neighbour.annotation != null -> 0f
-                neighbour.text.length >= 2 -> characterWidth
-                else -> characterWidth * 0.75f
+            // How far the reading of a part reaches past its own text on each side.
+            fun reach(part: Int): Float {
+                val reading = readingWidths.getOrNull(part) ?: return 0f
+                return ((reading - textWidths[part]) / 2).coerceAtLeast(0f)
             }
-            val before = room(compounds.getOrNull(index - 1))
-            val after = room(compounds.getOrNull(index + 1))
+            fun room(neighbour: Int, beyond: Int): Float? {
+                val compound = compounds.getOrNull(neighbour) ?: return null
+                val reading = readingWidths[neighbour]
+                return when {
+                    reading != null -> ((textWidths[neighbour] - reading) / 2).coerceAtLeast(0f)
+                    // Plain kana or punctuation: a reading may hang over what the reading beyond
+                    // it doesn't need (わたし and えんぴつ share the は of 私は鉛筆; を in 果物を食べる
+                    // is all くだもの's), less a sliver, and at most a character's width.
+                    else -> (minOf(textWidths[neighbour] - reach(beyond), characterWidth) - characterWidth * 0.12f)
+                        .coerceAtLeast(0f)
+                }
+            }
+            val before = room(index - 1, index - 2)
+            val after = room(index + 1, index + 2)
             // At most three quarters of a character past each side, so that at the start of a
             // wrapped line it stays within the usual padding of a card.
             val overhang = 2 * minOf(before ?: after ?: 0f, after ?: before ?: 0f, characterWidth * 0.75f)
-            // A little larger than measured: an exact size gets clipped sometimes, especially on desktop.
-            val itemWidthPx = max(textMeasures.width * 1.1f, furiganaMeasures.width * 1.05f - overhang)
+            // The kanji take their own width exactly; they are drawn unclipped (see
+            // DefaultInlineFurigana), so the extra tenth that once kept them from being cut off
+            // isn't needed, and it was a gap between every two words with readings.
+            val itemWidthPx = max(textMeasures.width.toFloat() * 1.01f, furiganaMeasures.width * 1.02f - overhang)
             val itemHeightPx = textMeasures.height + furiganaMeasures.height * 1.1f
 
             index to InlineTextContent(
@@ -194,6 +215,17 @@ private fun getInlineContent(
         .filter { it.second != null }
         .map { it.first.toString() to it.second!! }
         .toMap()
+}
+
+/**
+ * For a reading drawn over its text in a column: it takes only [share] of its width in the
+ * layout, centred, so a reading wider than its kanji (あたら over 新) hangs over the kana beside
+ * it instead of pushing them away.
+ */
+fun Modifier.hangingAnnotation(share: Float = 0.6f): Modifier = layout { measurable, constraints ->
+    val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = Constraints.Infinity))
+    val width = (placeable.width * share).toInt()
+    layout(width, placeable.height) { placeable.place((width - placeable.width) / 2, 0) }
 }
 
 @Composable
@@ -222,7 +254,8 @@ private fun DefaultInlineFurigana(
             text = text,
             style = contentTextStyle,
             maxLines = 1,
-            modifier = Modifier.fillMaxWidth(),
+            softWrap = false,
+            modifier = Modifier.wrapContentWidth(unbounded = true),
             textAlign = TextAlign.Center
         )
     }

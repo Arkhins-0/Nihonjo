@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.common
 
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.SheetValue
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -180,4 +181,34 @@ fun ExperimentalMultiplatformDialog(
 
     }
 
+}
+/**
+ * A pull-up sheet's button, rounded and full height: the main action filled red, the other
+ * (Cancel) a soft grey. Side by side they share the row.
+ */
+@Composable
+fun RowScope.SheetButton(
+    primary: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    content: @Composable RowScope.() -> Unit
+) {
+    val haptic = com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic()
+    androidx.compose.material3.Button(
+        onClick = { haptic(com.arkhins.nihonjo.presentation.common.haptics.Haptic.Tick); onClick() },
+        enabled = enabled,
+        modifier = modifier.weight(1f).heightIn(min = 52.dp),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+        colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+            containerColor = if (primary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
+            contentColor = if (primary) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+        )
+    ) {
+        CompositionLocalProvider(
+            LocalTextStyle provides MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+        ) {
+            content()
+        }
+    }
 }

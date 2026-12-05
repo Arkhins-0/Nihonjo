@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_passage
 
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -74,6 +76,7 @@ fun ReadingPassageScreenUI(
 
     // Readings show only over kanji not met yet; the toggle still hides them all.
     ProvideKnownKanji {
+    Box(Modifier.fillMaxSize()) {
     CoursePage(
         title = "Reading",
         glyph = "読",
@@ -256,6 +259,12 @@ fun ReadingPassageScreenUI(
                 }
             }
         }
+    }
+    // Answers checked with most of them right: a burst.
+    val loaded = state.value as? ScreenState.Loaded
+    if (loaded != null && loaded.checked.value &&
+        loaded.correctCount * 10 >= loaded.passage.questions.size * 6
+    ) ColorBurst(originY = 0.6f, waves = 2)
     }
     }
 }

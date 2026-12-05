@@ -3,6 +3,9 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.ui
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -131,29 +134,42 @@ fun VocabPracticeFlashcardUI(
                 }
                 .then(if (shown) Modifier else Modifier.clearAndSetSemantics { })
 
+            val wordTint = StudyTint.Words
+
+            // The meaning in full (up to four lines), then a Details pill once the answer shows.
             val meaningUI = @Composable { isAnswer: Boolean ->
-                CenteredBoxWithSide(
-                    modifier = Modifier.widthIn(max = 400.dp).then(if (isAnswer) Modifier.answerPart() else Modifier),
-                    placeSideContentAtStart = false,
-                    centerContent = {
-                        Text(
-                            text = reviewState.meaning,
-                            style = MaterialTheme.typography.displaySmall,
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    },
-                    sideContent = {
-                        IconButton(
-                            enabled = shown,
-                            onClick = onInfoClick,
-                            modifier = Modifier.graphicsLayer { alpha = reveal }
-                        ) {
-                            Icon(Icons.Default.ArrowOutward, null)
-                        }
+                Column(
+                    modifier = Modifier.widthIn(max = 420.dp).then(if (isAnswer) Modifier.answerPart() else Modifier),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = reviewState.meaning,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                        maxLines = 4,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Row(
+                        modifier = Modifier.padding(top = 12.dp)
+                            .graphicsLayer { alpha = reveal }
+                            .clip(CircleShape)
+                            .background(wordTint.color.copy(alpha = 0.14f))
+                            .clickable(enabled = shown, onClick = onInfoClick)
+                            .padding(start = 14.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("Details", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = wordTint.color)
+                        Icon(Icons.Default.ArrowOutward, null, Modifier.padding(start = 4.dp).size(16.dp), wordTint.color)
                     }
+                }
+            }
+
+            // A thin line between the question and the answer on the card.
+            val dividerUI = @Composable {
+                Box(
+                    Modifier.padding(vertical = 18.dp).fillMaxWidth(0.35f).height(2.dp)
+                        .answerPart().clip(CircleShape).background(wordTint.color.copy(alpha = 0.3f))
                 )
             }
 
@@ -184,15 +200,33 @@ fun VocabPracticeFlashcardUI(
             val sentenceUI = @Composable { isAnswer: Boolean ->
                 reviewState.exampleSentence?.let {
                     Spacer(Modifier.height(Dimens.SpacingBig))
+                    val sentenceShape = RoundedCornerShape(24.dp)
                     Column(
-                        modifier = Modifier.width(Dimens.ScreenWidth)
+                        modifier = Modifier.fillMaxWidth().widthIn(max = 480.dp)
                             .then(if (isAnswer) Modifier.answerPart() else Modifier)
-                            .clip(RoundedCornerShape(20.dp))
-                            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                            .clip(sentenceShape)
+                            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), sentenceShape)
                             .padding(16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
+                        // 例 Example, as a small label over the sentence.
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "例",
+                                fontFamily = MaterialTheme.japaneseFontFamily,
+                                fontWeight = FontWeight.Bold,
+                                color = StudyTint.Sentences.color,
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                            Text(
+                                text = "  EXAMPLE",
+                                style = MaterialTheme.typography.labelMedium,
+                                letterSpacing = 1.5.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                         SelectionContainer {
                             FuriganaText(
                                 furiganaString = it.furigana,
@@ -225,27 +259,37 @@ fun VocabPracticeFlashcardUI(
             if (reviewState.isLesson) {
                 WordLesson(reviewState = reviewState, guessing = guessing, wordSpeech = wordSpeech, onInfoClick = onInfoClick)
             } else Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
-                if (reviewState.showMeaningInFront) {
-                    // Question: the meaning. Answer: the word and its sentence.
-                    meaningUI(false)
-                    Spacer(Modifier.height(8.dp))
-                    wordUI(true)
-                    listenUI()
-                    sentenceUI(true)
-
-                } else {
-                    // Question: the word and its sentence, as written. Answer: how they are
-                    // read and what they mean.
-                    wordUI(false)
-                    listenUI()
-                    Spacer(Modifier.height(Dimens.SpacingMid))
-                    meaningUI(true)
-                    sentenceUI(false)
+                // The card: question above the line, answer below, in the word blue.
+                val cardShape = RoundedCornerShape(28.dp)
+                Column(
+                    modifier = Modifier.fillMaxWidth().widthIn(max = 480.dp)
+                        .clip(cardShape)
+                        .background(wordTint.soft)
+                        .border(1.dp, wordTint.color.copy(alpha = 0.22f), cardShape)
+                        .padding(horizontal = 20.dp, vertical = 24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    if (reviewState.showMeaningInFront) {
+                        // Question: the meaning. Answer: the word.
+                        meaningUI(false)
+                        dividerUI()
+                        wordUI(true)
+                        listenUI()
+                    } else {
+                        // Question: the word as written. Answer: how it is read and what it means.
+                        wordUI(false)
+                        listenUI()
+                        dividerUI()
+                        meaningUI(true)
+                    }
                 }
+
+                // Its sentence on a card of its own: as written in the question, read and translated in the answer.
+                sentenceUI(reviewState.showMeaningInFront)
 
             }
 
@@ -293,30 +337,34 @@ private fun WordLesson(
         Spacer(Modifier.height(20.dp))
 
         // The kanji adding up to the word. A word that is one kanji alone is just its tile.
+        // Everything sits on one 64dp line at the top, so the meanings under the kanji tiles
+        // don't push those tiles above the signs and the word.
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             if (kanji.isNotEmpty() && written != kanji.singleOrNull()) {
                 kanji.forEachIndexed { index, character ->
-                    if (index > 0) BuildSign("+", Modifier.align(Alignment.CenterVertically))
+                    if (index > 0) BuildSign("+", Modifier.align(Alignment.Top))
                     // Each kanji with what it means under it: the word is worked out from them.
                     Column(
-                        modifier = Modifier.align(Alignment.CenterVertically),
+                        modifier = Modifier.align(Alignment.Top),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Box(
-                            modifier = Modifier.size(60.dp)
-                                .clip(RoundedCornerShape(18.dp)).background(StudyTint.Kanji.soft),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = character,
-                                fontSize = 32.sp,
-                                fontFamily = MaterialTheme.japaneseFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                color = StudyTint.Kanji.color
-                            )
+                        Box(Modifier.height(64.dp), contentAlignment = Alignment.Center) {
+                            Box(
+                                modifier = Modifier.size(60.dp)
+                                    .clip(RoundedCornerShape(18.dp)).background(StudyTint.Kanji.soft),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = character,
+                                    fontSize = 32.sp,
+                                    fontFamily = MaterialTheme.japaneseFontFamily,
+                                    fontWeight = FontWeight.Bold,
+                                    color = StudyTint.Kanji.color
+                                )
+                            }
                         }
                         reviewState.kanjiMeanings[character]?.let { meaning ->
                             Text(
@@ -331,10 +379,10 @@ private fun WordLesson(
                         }
                     }
                 }
-                BuildSign("=", Modifier.align(Alignment.CenterVertically))
+                BuildSign("=", Modifier.align(Alignment.Top))
             }
             Box(
-                modifier = Modifier.align(Alignment.CenterVertically).height(64.dp)
+                modifier = Modifier.align(Alignment.Top).height(64.dp)
                     .clip(RoundedCornerShape(18.dp)).background(wordTint.color)
                     .padding(horizontal = 16.dp),
                 contentAlignment = Alignment.Center
@@ -438,12 +486,14 @@ private fun WordLesson(
 
 @Composable
 private fun BuildSign(sign: String, modifier: Modifier = Modifier) {
-    Text(
-        text = sign,
-        fontSize = 22.sp,
-        fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.outline,
-        modifier = modifier
-    )
+    // As tall as the tiles, so the sign sits level with their middle.
+    Box(modifier.height(64.dp), contentAlignment = Alignment.Center) {
+        Text(
+            text = sign,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.outline
+        )
+    }
 }
 

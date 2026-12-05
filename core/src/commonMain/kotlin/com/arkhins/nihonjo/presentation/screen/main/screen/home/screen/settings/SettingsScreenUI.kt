@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings
 
+import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -496,10 +497,10 @@ fun <T> SettingsPreferencePickerDialog(
             }
         },
         buttons = {
-            TextButton(onDismissRequest) {
+            SheetButton(false, onDismissRequest) {
                 Text(resolveString { settings.pickerDialogCancel })
             }
-            TextButton(
+            SheetButton(true, 
                 onClick = {
                     onSelected(selected)
                     onDismissRequest()

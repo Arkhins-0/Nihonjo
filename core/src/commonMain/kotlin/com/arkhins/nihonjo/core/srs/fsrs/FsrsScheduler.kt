@@ -15,6 +15,12 @@ import kotlin.time.Duration.Companion.minutes
 
 interface FsrsScheduler {
     fun newCard(): FsrsCard
+
+    /**
+     * A card never answered, for something already learned another way (a kanji written in
+     * its lesson): it skips the first step a minute away, so Good sends it to another day.
+     */
+    fun startedCard(): FsrsCard
     fun schedule(card: FsrsCard, reviewTime: Instant): FsrsAnswers
 }
 
@@ -29,6 +35,8 @@ class DefaultFsrsScheduler(
         lapses = 0,
         repeats = 0
     )
+
+    override fun startedCard() = newCard().copy(status = Learning)
 
     override fun schedule(card: FsrsCard, reviewTime: Instant): FsrsAnswers {
 
@@ -76,9 +84,10 @@ class DefaultFsrsScheduler(
             Review -> {
                 again = card.nextCard(Relearning, Again, 5.minutes, true)
 
-                val tmpHard = card.nextCard(Review, Hard, incrementLapses = true)
-                val tmpGood = card.nextCard(Review, Good, incrementLapses = true)
-                val tmpEasy = card.nextCard(Review, Easy, incrementLapses = true)
+                // A lapse is a review forgotten: only Again counts as one.
+                val tmpHard = card.nextCard(Review, Hard)
+                val tmpGood = card.nextCard(Review, Good)
+                val tmpEasy = card.nextCard(Review, Easy)
 
                 val hardInterval = minOf(tmpHard.interval, tmpGood.interval)
                 val goodInterval = maxOf(tmpGood.interval, hardInterval + 1.days)

@@ -348,7 +348,9 @@ fun EditorialStartButton(
     detail: String?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    /** Off and done (a tick) or off until something is filled in (nothing at the end). */
+    doneWhenDisabled: Boolean = true
 ) {
     val haptic = rememberHaptic()
     val container = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh
@@ -385,7 +387,7 @@ fun EditorialStartButton(
                 ) {
                     Icon(Icons.Rounded.ArrowForward, null, Modifier.size(24.dp), content)
                 }
-            } else {
+            } else if (doneWhenDisabled) {
                 Icon(Icons.Rounded.Check, null, Modifier.padding(end = 14.dp).size(24.dp), MaterialTheme.colorScheme.primary)
             }
         }
@@ -463,10 +465,16 @@ data class LevelNode(
  * its percentage, later ones locked until the one before is finished.
  */
 @Composable
-fun LevelPath(nodes: List<LevelNode>, modifier: Modifier = Modifier) {
-    val quiet = MaterialTheme.colorScheme.outlineVariant
+fun LevelPath(
+    nodes: List<LevelNode>,
+    modifier: Modifier = Modifier,
+    /** Off when the path sits in a card that has its own padding. */
+    margins: Boolean = true,
+    /** Opens a level when its circle is tapped. */
+    onClick: ((Int) -> Unit)? = null
+) {
     Row(
-        modifier = modifier.fillMaxWidth().padding(horizontal = EditorialMargin),
+        modifier = modifier.fillMaxWidth().padding(horizontal = if (margins) EditorialMargin else 0.dp),
         verticalAlignment = Alignment.Top
     ) {
         nodes.forEachIndexed { index, node ->
@@ -474,19 +482,24 @@ fun LevelPath(nodes: List<LevelNode>, modifier: Modifier = Modifier) {
             val primary = levelTint(node.label).color
             if (index > 0) {
                 Box(
-                    Modifier.weight(1f).padding(top = 21.dp).height(2.dp)
-                        .background(if (node.state == LevelNodeState.Locked) quiet else primary)
+                    Modifier.weight(1f).padding(top = 20.dp).height(4.dp).clip(CircleShape)
+                        .background(if (node.state == LevelNodeState.Locked) primary.copy(alpha = 0.25f) else primary)
                 )
             }
-            Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(52.dp)) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.width(52.dp)
+                    .then(if (onClick != null) Modifier.clip(RoundedCornerShape(12.dp)).clickable { onClick(index) } else Modifier)
+            ) {
                 val circle = Modifier.size(44.dp).clip(CircleShape)
                 Box(
                     modifier = when (node.state) {
                         LevelNodeState.Done -> circle.background(primary)
-                        LevelNodeState.Current -> circle.border(2.5.dp, primary, CircleShape)
-                            .background(primary.copy(alpha = 0.12f))
+                        LevelNodeState.Current -> circle.background(primary)
+                            .border(3.dp, primary.copy(alpha = 0.35f), CircleShape)
 
-                        LevelNodeState.Locked -> circle.border(1.5.dp, quiet, CircleShape)
+                        LevelNodeState.Locked -> circle.background(primary.copy(alpha = 0.14f))
+                            .border(1.5.dp, primary.copy(alpha = 0.35f), CircleShape)
                     },
                     contentAlignment = Alignment.Center
                 ) {
@@ -496,8 +509,8 @@ fun LevelPath(nodes: List<LevelNode>, modifier: Modifier = Modifier) {
                         fontSize = 14.sp,
                         color = when (node.state) {
                             LevelNodeState.Done -> Color.White
-                            LevelNodeState.Current -> primary
-                            LevelNodeState.Locked -> MaterialTheme.colorScheme.outline
+                            LevelNodeState.Current -> Color.White
+                            LevelNodeState.Locked -> primary.copy(alpha = 0.75f)
                         }
                     )
                 }
@@ -509,7 +522,8 @@ fun LevelPath(nodes: List<LevelNode>, modifier: Modifier = Modifier) {
                         LevelNodeState.Locked -> "Locked"
                     },
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (node.state == LevelNodeState.Current) primary else MaterialTheme.colorScheme.onSurfaceVariant
+                    fontWeight = if (node.state == LevelNodeState.Current) FontWeight.Bold else null,
+                    color = if (node.state == LevelNodeState.Locked) primary.copy(alpha = 0.7f) else primary
                 )
             }
         }

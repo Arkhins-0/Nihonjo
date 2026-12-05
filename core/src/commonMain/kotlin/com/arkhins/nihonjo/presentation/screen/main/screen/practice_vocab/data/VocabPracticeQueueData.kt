@@ -46,6 +46,8 @@ data class VocabPracticeQueueItem(
     override val data: Deferred<VocabPracticeItemData>,
 ) : PracticeQueueItem<VocabPracticeQueueItem> {
 
+    override fun copyWithCard(card: SrsCard) = copy(srsCard = card)
+
     override fun copyForRepeat(answer: PracticeAnswer): VocabPracticeQueueItem {
         return copy(
             srsCard = answer.srsAnswer.card,

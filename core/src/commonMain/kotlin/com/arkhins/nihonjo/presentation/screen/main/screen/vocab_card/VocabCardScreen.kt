@@ -1,5 +1,17 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.vocab_card
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.unit.dp
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialBackBar
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material3.Switch
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.border
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -102,35 +114,37 @@ private fun ScreenUI(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(Res.string.vocab_card_title),
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = navigateBack) {
-                        Icon(Icons.AutoMirrored.Default.ArrowBack, null)
-                    }
-                }
-            )
+            Column(Modifier.fillMaxWidth().statusBarsPadding()) {
+                EditorialBackBar(navigateBack)
+                val mode = (screenState.value as? ScreenState.Loaded)?.mode
+                EditorialHeader(
+                    title = when (mode) {
+                        is VocabCardScreenMode.Edit -> "Edit word"
+                        VocabCardScreenMode.Save -> "Save word"
+                        else -> "New word"
+                    },
+                    glyph = "語",
+                    eyebrow = stringResource(Res.string.vocab_card_title),
+                    topPadding = 0.dp
+                )
+            }
         }
     ) {
 
         ScreenContent(it, screenState) { screenState ->
 
-            val labelStyle = MaterialTheme.typography.labelMedium
             val textFieldModifier = Modifier
                 .fillMaxWidth()
-                .clip(MaterialTheme.shapes.medium)
-                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .clip(RoundedCornerShape(16.dp))
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
 
             CompactCheckBoxRow(
                 text = stringResource(Res.string.vocab_card_kanji),
                 checked = screenState.kanjiEnabled
             )
 
-            AppListItem {
+            Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)) {
                 AppTextField(
                     value = screenState.kanji.value,
                     onValueChange = { screenState.kanji.value = it },
@@ -146,14 +160,9 @@ private fun ScreenUI(
                 )
             }
 
-            AppListItem {
-                Text(
-                    text = stringResource(Res.string.vocab_card_kana),
-                    style = labelStyle
-                )
-            }
+            FieldLabel(stringResource(Res.string.vocab_card_kana))
 
-            AppListItem {
+            Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)) {
                 AppTextField(
                     value = screenState.kana.value,
                     onValueChange = { screenState.kana.value = it },
@@ -168,14 +177,9 @@ private fun ScreenUI(
                 )
             }
 
-            AppListItem {
-                Text(
-                    text = stringResource(Res.string.vocab_card_meaning),
-                    style = labelStyle
-                )
-            }
+            FieldLabel(stringResource(Res.string.vocab_card_meaning))
 
-            AppListItem {
+            Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)) {
                 val meaning = screenState.meaningData.selectedMeaning
                 val readOnly = screenState.meaningData.useDictionaryMeaning.value
                 AppTextField(
@@ -215,23 +219,24 @@ private fun ScreenUI(
 
             val cardState = screenState.cardState.value
 
-            if (cardState is VocabCardEditState.Invalid) {
-                Text(
-                    text = stringResource(cardState.message),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.error,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier
-                        .padding(
-                            horizontal = Dimens.ContentPadding,
-                            vertical = Dimens.SpacingTiny
-                        )
-                        .fillMaxWidth()
-                        .wrapContentWidth()
-                )
+            val actionText = when (screenState.mode) {
+                VocabCardScreenMode.Save -> stringResource(Res.string.vocab_card_action_save)
+                is VocabCardScreenMode.Edit -> stringResource(Res.string.vocab_card_action_edit)
+                VocabCardScreenMode.New -> stringResource(Res.string.vocab_card_action_add)
             }
 
-            Button(
+            EditorialStartButton(
+                title = actionText,
+                // What's missing, or the word as it will be saved.
+                detail = when (cardState) {
+                    is VocabCardEditState.Invalid -> stringResource(cardState.message)
+                    is VocabCardEditState.Valid -> listOfNotNull(
+                        cardState.cardData.kanjiReading, cardState.cardData.kanaReading
+                    ).distinct().joinToString(" · ")
+                },
+                enabled = cardState is VocabCardEditState.Valid,
+                doneWhenDisabled = false,
+                modifier = Modifier.padding(top = 16.dp),
                 onClick = {
                     cardState as VocabCardEditState.Valid
                     when (val mode = screenState.mode) {
@@ -257,30 +262,8 @@ private fun ScreenUI(
                         }
                     }
 
-                },
-                enabled = cardState is VocabCardEditState.Valid,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = Dimens.ContentPaddingSmall + Dimens.SpacingBig),
-                colors = ButtonDefaults.neutralButtonColors(),
-                shape = MaterialTheme.shapes.medium
-            ) {
-                val text = when (screenState.mode) {
-                    VocabCardScreenMode.Save -> stringResource(
-                        Res.string.vocab_card_action_save
-                    )
-
-                    is VocabCardScreenMode.Edit -> stringResource(
-                        Res.string.vocab_card_action_edit
-                    )
-
-                    VocabCardScreenMode.New -> stringResource(
-                        Res.string.vocab_card_action_add
-                    )
                 }
-                Text(text)
-
-            }
+            )
 
         }
 
@@ -288,31 +271,40 @@ private fun ScreenUI(
 
 }
 
+/** A yes-or-no about the word, with a switch at the end. */
 @Composable
 private fun CompactCheckBoxRow(
     text: String,
     checked: MutableState<Boolean>
 ) {
-
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = Dimens.ContentPaddingSmall)
-            .clip(MaterialTheme.shapes.medium)
+            .padding(horizontal = EditorialMargin - 12.dp)
+            .clip(RoundedCornerShape(12.dp))
             .clickable { checked.value = checked.value.not() }
-            .padding(horizontal = Dimens.SpacingBig, vertical = Dimens.SpacingMid)
+            .padding(horizontal = 12.dp, vertical = 4.dp)
     ) {
-
         Text(
             text = text,
-            style = MaterialTheme.typography.labelMedium,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
             modifier = Modifier.weight(1f)
         )
-
-        AppCheckBox(checked = checked.value)
-
+        Switch(checked = checked.value, onCheckedChange = { checked.value = it })
     }
+}
+
+/** The name over a field. */
+@Composable
+private fun FieldLabel(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleSmall,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier.padding(start = EditorialMargin, end = EditorialMargin, top = 14.dp, bottom = 2.dp)
+    )
 }
 
 @Composable
@@ -407,7 +399,7 @@ private fun ScreenContent(
                 modifier = Modifier
                     .fillMaxSize()
                     .wrapContentWidth()
-                    .width(Dimens.ScreenWidth)
+                    .widthIn(max = 520.dp)
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = Dimens.ContentPadding)
             ) {

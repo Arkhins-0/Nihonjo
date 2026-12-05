@@ -806,7 +806,10 @@ private fun ListContent(
                 onClick = {
                     coroutineScope.launch { listState.scrollToItem(0) }
                     coroutineScope.launch { searchContainerState.expand() }
-                }
+                },
+                shape = RoundedCornerShape(18.dp),
+                containerColor = MaterialTheme.colorScheme.onBackground,
+                contentColor = MaterialTheme.colorScheme.background
             ) {
                 Icon(Icons.Default.KeyboardArrowUp, null)
             }

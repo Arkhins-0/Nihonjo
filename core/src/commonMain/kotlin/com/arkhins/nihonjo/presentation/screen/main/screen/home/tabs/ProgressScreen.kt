@@ -47,7 +47,7 @@ import com.arkhins.nihonjo.presentation.common.ui.WideLayout
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.courseFormat
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.StatsScreen
 
-/** The streak, how far the course has come, then the study history. */
+/** The streak, how far the course has come, the stamps collected, then the study history. */
 @Composable
 fun ProgressScreen() {
     val courseManager = koinInject<CourseManager>()
@@ -83,6 +83,7 @@ fun ProgressScreen() {
                                     }
                                 }
                             }
+                            StampsSection(course, margin = 0.dp)
                         }
                     }
                     Box(Modifier.width(HistoryPaneWidth).fillMaxHeight()) {
@@ -113,6 +114,9 @@ fun ProgressScreen() {
                                     LevelRow(level, Modifier.padding(start = 4.dp, end = 4.dp, bottom = 10.dp))
                                 }
                             }
+                        }
+                        item(span = StaggeredGridItemSpan.FullLine) {
+                            StampsSection(course, margin = 4.dp)
                         }
                     }
                 }

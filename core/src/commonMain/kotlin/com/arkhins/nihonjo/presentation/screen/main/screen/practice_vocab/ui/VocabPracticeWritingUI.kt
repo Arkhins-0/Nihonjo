@@ -1,5 +1,10 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.ui
 
+import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
@@ -205,37 +210,56 @@ private fun Progress(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
 
-        CenteredBoxWithSide(
-            modifier = Modifier,
-            placeSideContentAtStart = false,
-            centerContent = {
+        // What to write, on the blue word card the other word practices use: the meaning, its
+        // reading when shown, the word said aloud, and Details once it's written.
+        val wordTint = StudyTint.Words
+        val cardShape = RoundedCornerShape(28.dp)
+        Column(
+            modifier = Modifier.fillMaxWidth().widthIn(max = 480.dp)
+                .clip(cardShape)
+                .background(wordTint.soft)
+                .border(1.dp, wordTint.color.copy(alpha = 0.22f), cardShape)
+                .padding(horizontal = 20.dp, vertical = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Text(
+                text = reviewState.meaning,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                maxLines = 4,
+                overflow = TextOverflow.Ellipsis
+            )
+
+            if (reviewState.showKanaReading) {
                 Text(
-                    text = reviewState.meaning,
-                    style = MaterialTheme.typography.displaySmall,
+                    text = reviewState.kanaReading,
+                    fontFamily = MaterialTheme.japaneseFontFamily,
+                    fontSize = 20.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
-            },
-            sideContent = {
-                IconButton(
-                    enabled = revealAnswer.value,
-                    onClick = onInfoClick
+            }
+
+            // Hearing the word names it, so it is offered with the reading or once the word is written.
+            if (reviewState.showKanaReading || revealAnswer.value) {
+                PlayButton(remember(reviewState) { speakTextOfWord(reviewState.kanaReading, reviewState.vocabReference.kanjiReading) })
+            }
+
+            if (revealAnswer.value) {
+                Row(
+                    modifier = Modifier.padding(top = 4.dp)
+                        .clip(CircleShape)
+                        .background(wordTint.color.copy(alpha = 0.14f))
+                        .clickable(onClick = onInfoClick)
+                        .padding(start = 14.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Default.ArrowOutward, null)
+                    Text("Details", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = wordTint.color)
+                    Icon(Icons.Default.ArrowOutward, null, Modifier.padding(start = 4.dp).size(16.dp), wordTint.color)
                 }
-            },
-        )
-
-        if (reviewState.showKanaReading) {
-            Text(
-                text = reviewState.kanaReading,
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Center
-            )
-        }
-
-        // Hearing the word names it, so it is offered with the reading or once the word is written.
-        if (reviewState.showKanaReading || revealAnswer.value) {
-            PlayButton(remember(reviewState) { speakTextOfWord(reviewState.kanaReading, reviewState.vocabReference.kanjiReading) })
+            }
         }
 
         val lazyListState = rememberLazyListState()

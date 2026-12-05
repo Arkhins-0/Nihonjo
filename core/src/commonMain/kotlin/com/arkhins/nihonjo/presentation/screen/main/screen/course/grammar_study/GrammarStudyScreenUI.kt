@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_study
 
+import com.arkhins.nihonjo.presentation.common.editorial.BurstColors
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -104,12 +106,15 @@ fun GrammarStudyScreenUI(
                     )
 
                     is ScreenState.Studying -> when (val step = current.session.current) {
-                        null -> CourseMessage(
-                            title = "Session done",
-                            body = "${current.session.pointsRight} of ${current.session.pointsDone} reviews right first time.",
-                            action = "Back",
-                            onAction = navigateBack
-                        )
+                        null -> Box(Modifier.fillMaxSize()) {
+                            CourseMessage(
+                                title = "Session done",
+                                body = "${current.session.pointsRight} of ${current.session.pointsDone} reviews right first time.",
+                                action = "Back",
+                                onAction = navigateBack
+                            )
+                            ColorBurst(originY = 0.25f, colors = BurstColors)
+                        }
 
                         is GrammarStep.Lesson -> LessonStep(step, showFurigana, onNext)
 

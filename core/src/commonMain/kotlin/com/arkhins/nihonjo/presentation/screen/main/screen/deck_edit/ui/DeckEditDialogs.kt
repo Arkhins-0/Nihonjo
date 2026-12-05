@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_edit.ui
 
+import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
@@ -34,7 +35,7 @@ fun DeleteDeckDialog(
         title = { Text(text = strings.deleteTitle) },
         content = { Text(text = strings.deleteMessage(configuration.title)) },
         buttons = {
-            TextButton(
+            SheetButton(true, 
                 onClick = onDeleteConfirmed
             ) {
                 Text(text = strings.deleteButtonDefault)
@@ -88,7 +89,7 @@ fun SaveDeckDialog(
             )
         },
         buttons = {
-            TextButton(
+            SheetButton(true, 
                 enabled = title.value.isNotEmpty(),
                 onClick = onConfirm,
                 modifier = Modifier.animateContentSize()
@@ -113,10 +114,10 @@ fun DeckEditLeaveConfirmationDialog(
         title = { Text(strings.leaveConfirmationTitle) },
         content = { Text(strings.leaveConfirmationMessage) },
         buttons = {
-            TextButton(onDismissRequest) {
+            SheetButton(false, onDismissRequest) {
                 Text(strings.leaveConfirmationCancel)
             }
-            TextButton(onConfirmation) {
+            SheetButton(true, onConfirmation) {
                 Text(strings.leaveConfirmationAccept)
             }
         }
@@ -140,7 +141,7 @@ fun DeckEditUnknownCharactersDialog(
             Text(text = resolveString { deckEdit.unknownMessage(characters.toList()) })
         },
         buttons = {
-            TextButton(
+            SheetButton(true, 
                 onClick = onDismissRequest
             ) {
                 Text(text = resolveString { deckEdit.unknownButton })

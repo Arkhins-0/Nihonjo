@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.exam
 
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -738,6 +739,7 @@ private fun ResultsUI(
     val error = MaterialTheme.colorScheme.error
     var onlyWrong by remember { mutableStateOf(false) }
 
+    Box(Modifier.fillMaxSize()) {
     EditorialPage(
         title = if (state.passed) "Passed" else "Not passed yet",
         glyph = "結",
@@ -911,6 +913,9 @@ private fun ResultsUI(
             onClick = onDone,
             modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 8.dp)
         ) { Text("Done") }
+    }
+    // A pass gets a burst.
+    if (state.passed) ColorBurst(originY = 0.18f, waves = 3)
     }
 }
 

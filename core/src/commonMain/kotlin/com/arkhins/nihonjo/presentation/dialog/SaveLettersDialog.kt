@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.dialog
 
+import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -80,7 +81,7 @@ fun SaveLettersDialog(
             }
         },
         buttons = {
-            TextButton(onDismissRequest) {
+            SheetButton(false, onDismissRequest) {
                 Text(stringResource(Res.string.save_word_dialog_button_cancel))
             }
             val isAddButtonEnabled = remember {
@@ -91,7 +92,7 @@ fun SaveLettersDialog(
                     }
                 }
             }
-            TextButton(
+            SheetButton(true, 
                 onClick = { dialogState.save() },
                 enabled = isAddButtonEnabled.value
             ) {

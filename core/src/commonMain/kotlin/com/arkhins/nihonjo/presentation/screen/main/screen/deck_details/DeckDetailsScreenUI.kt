@@ -49,6 +49,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialTabs
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.draw.clip
+import androidx.compose.material.icons.rounded.ArrowUpward
+import androidx.compose.material.icons.rounded.ArrowDownward
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
@@ -155,15 +169,19 @@ fun DeckDetailsScreenUI(
                         DeckStudyTodayButton(studyToday, startStudyToday)
                         // Sideways there is too little height to keep the summary above the list.
                         if (LocalOrientation.current == ScreenOrientation.Portrait) {
-                            DeckProgressSummary(studyToday)
+                            val loaded = state.value as? ScreenState.Loaded
+                            DeckProgressSummary(
+                                today = studyToday,
+                                filter = loaded?.filterConfiguration(),
+                                onFilter = { filter -> loaded?.updateFilter(filter) }
+                            )
                         }
                     }
                 }
             },
+            bottomBar = { PickedBar(state, startMultiselectReview) },
             snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
         ) { paddingValues ->
-
-            val noGroupsSelectedMessage = resolveString { deckDetails.multiselectNoSelected }
 
             ScreenContent(
                 state = state,
@@ -171,15 +189,6 @@ fun DeckDetailsScreenUI(
                 onCardClick = navigateToCardDetails,
                 showGroupSheet = {
                     coroutineScope.launch { bottomSheetState.show() }
-                },
-                startMultiselectReview = startMultiselectReview,
-                showNoSelectionMessage = {
-                    coroutineScope.launch {
-                        snackbarHostState.showSnackbar(
-                            message = noGroupsSelectedMessage,
-                            withDismissAction = true
-                        )
-                    }
                 },
                 modifier = Modifier.fillMaxSize().padding(paddingValues),
             )
@@ -196,8 +205,6 @@ private fun ScreenContent(
     navigateToCharacterDetails: (String) -> Unit,
     onCardClick: (DeckDetailsListItem.Vocab) -> Unit,
     showGroupSheet: () -> Unit,
-    startMultiselectReview: () -> Unit,
-    showNoSelectionMessage: () -> Unit,
     modifier: Modifier,
 ) {
 
@@ -233,33 +240,6 @@ private fun ScreenContent(
             }
         }
 
-    }
-
-    transition.AnimatedContent(
-        transitionSpec = { scaleIn() togetherWith scaleOut() },
-        modifier = Modifier.fillMaxSize().wrapContentSize(Alignment.BottomEnd),
-        contentAlignment = Alignment.BottomEnd
-    ) { screenState ->
-        if (screenState !is ScreenState.Loaded) {
-            Box(Modifier)
-            return@AnimatedContent
-        }
-
-
-        FAB(
-            screenState = screenState,
-            extraListSpacerState = extraListSpacerState,
-            startPractice = {
-                val anyItemSelected = screenState.visibleDataState.value
-                    .items.any { it.selected.value }
-                if (anyItemSelected) {
-                    startMultiselectReview()
-                } else {
-                    showNoSelectionMessage()
-                }
-            },
-            startSelectionMode = { screenState.isSelectionModeEnabled.apply { value = !value } }
-        )
     }
 
 }
@@ -343,49 +323,6 @@ fun SrsItemStatus.toColor(
 }
 
 @Composable
-private fun FAB(
-    screenState: ScreenState.Loaded,
-    extraListSpacerState: ExtraListSpacerState,
-    startPractice: () -> Unit,
-    startSelectionMode: () -> Unit,
-) {
-
-    FloatingActionButton(
-        onClick = {
-            if (screenState.isSelectionModeEnabled.value) {
-                startPractice()
-            } else {
-                startSelectionMode()
-            }
-        },
-        modifier = Modifier.padding(16.dp)
-            .onGloballyPositioned { extraListSpacerState.updateOverlay(it) },
-        containerColor = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-    ) {
-
-        AnimatedContent(
-            targetState = screenState.isSelectionModeEnabled.value,
-            transitionSpec = {
-                fadeIn(tween(150, 150)) togetherWith fadeOut(tween(150))
-            }
-        ) {
-            if (it) {
-                Icon(
-                    imageVector = Icons.Default.PlayArrow,
-                    contentDescription = null
-                )
-            } else {
-                Icon(
-                    ExtraIcons.RadioButtonChecked,
-                    contentDescription = null
-                )
-            }
-        }
-    }
-}
-
-@Composable
 fun DeckDetailsConfigurationRow(
     configuration: DeckDetailsConfiguration.LetterDeckConfiguration,
     kanaGroupsMode: Boolean,
@@ -418,64 +355,58 @@ fun DeckDetailsConfigurationRow(
     }
 
     Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier.fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp)
+        modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        FilterChip(
-            selected = true,
-            onClick = {
-                val newPracticeType = when (configuration.practiceType) {
-                    ScreenLetterPracticeType.Writing -> ScreenLetterPracticeType.Reading
-                    ScreenLetterPracticeType.Reading -> ScreenLetterPracticeType.Writing
-                }
-                onConfigurationUpdate(configuration.copy(practiceType = newPracticeType))
-            },
-            modifier = Modifier.wrapContentSize(Alignment.CenterStart),
-            label = { Text(resolveString(configuration.practiceType.titleResolver)) },
-            trailingIcon = {
-                Icon(
-                    imageVector = when (configuration.practiceType) {
-                        ScreenLetterPracticeType.Writing -> Icons.Default.Draw
-                        ScreenLetterPracticeType.Reading -> Icons.Default.LocalLibrary
-                    },
-                    contentDescription = null
-                )
-            }
+        val titles = ScreenLetterPracticeType.entries.associateWith { resolveString(it.titleResolver) }
+        EditorialTabs(
+            options = ScreenLetterPracticeType.entries.toList(),
+            selected = configuration.practiceType,
+            label = { titles.getValue(it) },
+            onSelect = { onConfigurationUpdate(configuration.copy(practiceType = it)) },
+            modifier = Modifier.weight(1f)
         )
         if (kanaGroupsMode) {
-            FilterChip(
-                selected = true,
-                enabled = false,
-                onClick = {},
-                modifier = Modifier.wrapContentSize(Alignment.CenterStart),
-                label = { Text(resolveString { deckDetails.kanaGroupsModeActivatedLabel }) },
-            )
+            EditorialChip(resolveString { deckDetails.kanaGroupsModeActivatedLabel })
         } else {
-
-            SrsFilterChip(
-                filterConfiguration = configuration.filterConfiguration,
-                onClick = { showFilterOptionDialog = true }
-            )
-
-            FilterChip(
-                selected = true,
-                onClick = { showSortDialog = true },
-                modifier = Modifier.wrapContentSize(Alignment.CenterStart),
-                label = { Text(resolveString(configuration.sortOption.titleResolver)) },
-                trailingIcon = {
-                    Icon(
-                        imageVector = configuration.sortOption.imageVector,
-                        contentDescription = null,
-                        modifier = Modifier.graphicsLayer {
-                            rotationZ = if (configuration.isDescending) 90f else 270f
-                        }
-                    )
-                }
+            // Sideways the count tiles aren't shown, so the filter stays here.
+            if (LocalOrientation.current != ScreenOrientation.Portrait) {
+                SrsFilterChip(
+                    filterConfiguration = configuration.filterConfiguration,
+                    onClick = { showFilterOptionDialog = true }
+                )
+            }
+            SortButton(
+                title = resolveString(configuration.sortOption.titleResolver),
+                isDescending = configuration.isDescending,
+                onClick = { showSortDialog = true }
             )
         }
+    }
+}
 
+/** The list's order as a quiet rounded button: its name and an arrow that points the way it runs. */
+@Composable
+private fun SortButton(title: String, isDescending: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier.clip(RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable(onClick = onClick)
+            .padding(start = 10.dp, end = 6.dp, top = 5.dp, bottom = 5.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Icon(
+            imageVector = if (isDescending) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 4.dp).size(16.dp)
+        )
     }
 }
 
@@ -530,35 +461,73 @@ fun DeckDetailsConfigurationRow(
     }
 
     Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp)
+        modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-
-        FilterChip(
-            selected = true,
-            onClick = {
-                val practiceTypes = ScreenVocabPracticeType.entries
-                val newPracticeTypeOrdinal =
-                    (configuration.practiceType.ordinal + 1) % practiceTypes.size
-                val newPracticeType = practiceTypes[newPracticeTypeOrdinal]
-                onConfigurationUpdate(configuration.copy(practiceType = newPracticeType))
-            },
-            modifier = Modifier.wrapContentSize(Alignment.CenterStart),
-            label = { Text(resolveString(configuration.practiceType.titleResolver)) },
+        val titles = ScreenVocabPracticeType.entries.associateWith { resolveString(it.titleResolver) }
+        EditorialTabs(
+            options = ScreenVocabPracticeType.entries.toList(),
+            selected = configuration.practiceType,
+            label = { titles.getValue(it) },
+            onSelect = { onConfigurationUpdate(configuration.copy(practiceType = it)) },
+            modifier = Modifier.weight(1f)
         )
-
-        SrsFilterChip(
-            filterConfiguration = configuration.filterConfiguration,
-            onClick = { showFilterOptionDialog = true }
-        )
-
+        if (LocalOrientation.current != ScreenOrientation.Portrait) {
+            SrsFilterChip(
+                filterConfiguration = configuration.filterConfiguration,
+                onClick = { showFilterOptionDialog = true }
+            )
+        }
     }
 
 }
 
+/** The list's filter as it's kept for a letter deck or a word deck. */
+fun ScreenState.Loaded.filterConfiguration(): FilterConfiguration = when (this) {
+    is ScreenState.Loaded.Letters -> configuration.value.filterConfiguration
+    is ScreenState.Loaded.Vocab -> configuration.value.filterConfiguration
+}
+
+fun ScreenState.Loaded.updateFilter(filter: FilterConfiguration) {
+    when (this) {
+        is ScreenState.Loaded.Letters -> configuration.value = configuration.value.copy(filterConfiguration = filter)
+        is ScreenState.Loaded.Vocab -> configuration.value = configuration.value.copy(filterConfiguration = filter)
+    }
+}
+
+/**
+ * While picking: how many are picked and the button to practise them, or a line saying how to pick.
+ * Nothing otherwise.
+ */
+@Composable
+private fun PickedBar(state: State<ScreenState>, startPractice: () -> Unit) {
+    val loaded = state.value as? ScreenState.Loaded ?: return
+    if (!loaded.isSelectionModeEnabled.value) return
+    val items = loaded.visibleDataState.value.items
+    val picked = items.count { it.selected.value }
+    val noun = if (loaded is ScreenState.Loaded.Vocab) "word" else "kanji"
+    Column(
+        modifier = Modifier.fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background)
+            .navigationBarsPadding()
+            .padding(top = 8.dp, bottom = 12.dp)
+    ) {
+        if (picked == 0) {
+            EditorialNote(
+                text = if (loaded is ScreenState.Loaded.Vocab) "Tap the words you want to practise."
+                else "Tap the groups or kanji you want to practise.",
+                modifier = Modifier.padding(horizontal = EditorialMargin)
+            )
+        } else {
+            EditorialStartButton(
+                title = "Practise these",
+                detail = if (loaded is ScreenState.Loaded.Vocab) "$picked ${if (picked == 1) noun else noun + "s"} picked"
+                else "$picked picked",
+                onClick = startPractice
+            )
+        }
+    }
+}
 
 @Composable
 fun DeckDetailsCharacterBox(
