@@ -35,22 +35,19 @@ class AppUpdater(private val context: Context) {
 
     private val prefs = context.getSharedPreferences("app_updates", Context.MODE_PRIVATE)
 
-    /** The version the user chose to skip: its dialog doesn't come back by itself. */
-    var skipped: String?
-        get() = prefs.getString("skipped", null)
-        set(value) = prefs.edit().putString("skipped", value).apply()
-
     val currentVersion: String
         get() = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
 
     /**
-     * Only the stable app updates itself. Alpha (debug, .dev) and beta
-     * (.beta) builds are separate packages, so a release APK could never
-     * update them; they don't check at all.
+     * The stable and beta apps update themselves; alpha (debug) builds don't check.
+     * Each is its own package, so each follows its own releases (see [isBeta]).
      */
     val isEnabled: Boolean
-        get() = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0 &&
-                !context.packageName.endsWith(".beta")
+        get() = context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE == 0
+
+    /** The beta app (.beta) follows the beta pre-releases, not the stable releases. */
+    val isBeta: Boolean
+        get() = context.packageName.endsWith(".beta")
 
     /** One file, replaced by each download. The path is mirrored in res/xml/update_file_paths.xml. */
     private fun target(): File = File(File(context.cacheDir, "updates").apply { mkdirs() }, "update.apk")

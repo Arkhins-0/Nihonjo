@@ -28,7 +28,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowOutward
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.PhotoCamera
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -49,6 +53,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -57,17 +62,22 @@ import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.app_data.AppDataRepository
 import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
 import com.arkhins.nihonjo.core.reader.ReaderPiece
+import com.arkhins.nihonjo.core.reader.ReaderSentences
 import com.arkhins.nihonjo.core.reader.TextReader
+import com.arkhins.nihonjo.core.user_data.database.VocabCardData
+import com.arkhins.nihonjo.core.user_data.database.VocabPracticeRepository
 import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
+import com.arkhins.nihonjo.presentation.common.editorial.SoftNote
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.speakText
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
+import com.arkhins.nihonjo.presentation.dialog.SaveWordDialog
 import com.arkhins.nihonjo.presentation.screen.main.MainDestination
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseBackButton
@@ -84,7 +94,8 @@ private class Picked(val start: Int, val length: Int, val word: JapaneseWord?, v
 /**
  * Read anything: paste Japanese text, then read it with furigana over its kanji words and tap any
  * word, kana words and particles too, to see what it means. Readings come from the dictionary,
- * so a word with several readings shows its most common one.
+ * so a word with several readings shows its most common one. A tapped word can be saved as a card,
+ * with the sentence it was in as its example, and on Android the text can come from a photo.
  */
 @Composable
 fun ReaderScreen(mainNavigationState: MainNavigationState) {
@@ -110,6 +121,34 @@ private fun ReaderContent(
     var loading by remember { mutableStateOf(false) }
     var showFurigana by rememberSaveable { mutableStateOf(true) }
     var picked by remember { mutableStateOf<Picked?>(null) }
+
+    // Saving a tapped word as a card, with the sentence it was in.
+    val sentences = koinInject<ReaderSentences>()
+    val vocabRepository = koinInject<VocabPracticeRepository>()
+    var saving by remember { mutableStateOf<Pair<JapaneseWord, String>?>(null) }
+    var savedCount by remember { mutableStateOf(0) }
+    var inDeck by remember { mutableStateOf(false) }
+    val pickedWord = picked?.word
+    LaunchedEffect(pickedWord, savedCount) {
+        inDeck = pickedWord != null && runCatching {
+            vocabRepository.getDecksContainingWord(pickedWord.reading.kanjiReading, pickedWord.reading.kanaReading).isNotEmpty()
+        }.getOrDefault(false)
+    }
+
+    // Photo text: the text read off a photo fills the box.
+    var photoBusy by remember { mutableStateOf(false) }
+    var photoNote by remember { mutableStateOf<String?>(null) }
+    val photoReader = rememberPhotoTextReader(
+        onStart = { photoBusy = true; photoNote = null },
+        onDone = { text ->
+            photoBusy = false
+            photoNote = when {
+                text == null -> "Couldn't read that photo. Try another one."
+                text.isBlank() -> "No Japanese found in that photo."
+                else -> { input = text; null }
+            }
+        }
+    )
 
     fun startReading() {
         val text = input.trim()
@@ -181,8 +220,11 @@ private fun ReaderContent(
                     } else {
                         InputArea(
                             text = input,
-                            onTextChange = { input = it },
-                            onExample = { input = Example }
+                            onTextChange = { input = it; photoNote = null },
+                            onExample = { input = Example; photoNote = null },
+                            photoReader = photoReader,
+                            photoBusy = photoBusy,
+                            photoNote = photoNote
                         )
                     }
                 }
@@ -216,17 +258,48 @@ private fun ReaderContent(
             picked?.let { current ->
                 WordCard(
                     picked = current,
+                    inDeck = inDeck,
                     onDetails = onDetails,
+                    onSave = { word ->
+                        saving = word to ReaderSentences.around(input.trim(), current.start, current.length)
+                    },
                     onClose = { picked = null }
                 )
             }
         }
     }
+
+    saving?.let { (word, sentence) ->
+        SaveWordDialog(
+            cardData = remember(word) {
+                VocabCardData(
+                    kanjiReading = word.reading.kanjiReading,
+                    kanaReading = word.reading.kanaReading,
+                    meaning = word.combinedGlossary(),
+                    dictionaryId = word.id
+                )
+            },
+            onDismissRequest = { saving = null },
+            onSaved = {
+                scope.launch {
+                    sentences.save(word.reading.kanjiReading, word.reading.kanaReading, sentence)
+                    savedCount++
+                }
+            }
+        )
+    }
 }
 
-/** The box to paste or type into, with Paste and an example to try. */
+/** The box to paste or type into, with Paste, an example to try and, where there is one, Photo text. */
 @Composable
-private fun InputArea(text: String, onTextChange: (String) -> Unit, onExample: () -> Unit) {
+private fun InputArea(
+    text: String,
+    onTextChange: (String) -> Unit,
+    onExample: () -> Unit,
+    photoReader: PhotoTextReader?,
+    photoBusy: Boolean,
+    photoNote: String?
+) {
     val clipboard = LocalClipboardManager.current
     Column {
         Column(Modifier.padding(horizontal = EditorialMargin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -244,8 +317,24 @@ private fun InputArea(text: String, onTextChange: (String) -> Unit, onExample: (
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 SmallAction("Paste", StudyTint.Words) { clipboard.getText()?.text?.let(onTextChange) }
-                SmallAction("Try an example", StudyTint.Sentences, onExample)
+                SmallAction("Try an example", StudyTint.Sentences, onClick = onExample)
                 if (text.isNotEmpty()) SmallAction("Clear", StudyTint.Neutral) { onTextChange("") }
+            }
+            if (photoReader != null) {
+                // Text off a photo: one from the gallery or one taken now.
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    SmallAction("Photo", StudyTint.Skill, Icons.Rounded.PhotoLibrary, enabled = !photoBusy) { photoReader.pickPhoto() }
+                    SmallAction("Camera", StudyTint.Skill, Icons.Rounded.PhotoCamera, enabled = !photoBusy) { photoReader.takePhoto() }
+                    if (photoBusy) {
+                        CircularProgressIndicator(Modifier.padding(start = 4.dp).size(18.dp), color = StudyTint.Skill.color, strokeWidth = 2.dp)
+                        Text(
+                            text = "Reading the photo…",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+                if (photoNote != null) SoftNote(photoNote, StudyTint.Kanji)
             }
         }
         EditorialNote(
@@ -257,18 +346,29 @@ private fun InputArea(text: String, onTextChange: (String) -> Unit, onExample: (
 }
 
 @Composable
-private fun SmallAction(label: String, tint: StudyTint, onClick: () -> Unit) {
+private fun SmallAction(
+    label: String,
+    tint: StudyTint,
+    icon: ImageVector? = null,
+    enabled: Boolean = true,
+    onClick: () -> Unit
+) {
     val haptic = rememberHaptic()
-    Text(
-        text = label,
-        style = MaterialTheme.typography.labelLarge,
-        fontWeight = FontWeight.Bold,
-        color = tint.color,
+    Row(
         modifier = Modifier.clip(RoundedCornerShape(12.dp))
             .background(tint.soft)
-            .clickable { haptic(Haptic.Tick); onClick() }
-            .padding(horizontal = 14.dp, vertical = 8.dp)
-    )
+            .clickable(enabled = enabled) { haptic(Haptic.Tick); onClick() }
+            .padding(start = if (icon != null) 10.dp else 14.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (icon != null) Icon(icon, null, Modifier.padding(end = 6.dp).size(18.dp), tint.color)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = tint.color
+        )
+    }
 }
 
 /**
@@ -361,9 +461,18 @@ private fun ReadingText(
 
 private class Cell(val text: String, val start: Int, val piece: ReaderPiece?)
 
-/** The tapped word on a card at the bottom: the word with its reading, its meanings, Listen and Details. */
+/**
+ * The tapped word on a card at the bottom: the word with its reading, its meanings, Listen, Details
+ * and Save (as a card, with the sentence it was in as its example).
+ */
 @Composable
-private fun WordCard(picked: Picked, onDetails: (JapaneseWord) -> Unit, onClose: () -> Unit) {
+private fun WordCard(
+    picked: Picked,
+    inDeck: Boolean,
+    onDetails: (JapaneseWord) -> Unit,
+    onSave: (JapaneseWord) -> Unit,
+    onClose: () -> Unit
+) {
     val tint = StudyTint.Words
     val shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
     Column(
@@ -415,16 +524,23 @@ private fun WordCard(picked: Picked, onDetails: (JapaneseWord) -> Unit, onClose:
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 6.dp, end = 12.dp)
             )
-            Row(
-                modifier = Modifier.padding(top = 12.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(tint.soft)
-                    .clickable { onDetails(word) }
-                    .padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("Details", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = tint.color)
-                Icon(Icons.Default.ArrowOutward, null, Modifier.padding(start = 4.dp).size(16.dp), tint.color)
+            Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.clip(RoundedCornerShape(12.dp))
+                        .background(tint.soft)
+                        .clickable { onDetails(word) }
+                        .padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Details", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = tint.color)
+                    Icon(Icons.Default.ArrowOutward, null, Modifier.padding(start = 4.dp).size(16.dp), tint.color)
+                }
+                // Save as a card; a word already in a deck can still go into another.
+                SmallAction(
+                    label = if (inDeck) "In a deck" else "Save",
+                    tint = StudyTint.Sentences,
+                    icon = if (inDeck) Icons.Rounded.Check else Icons.Rounded.Add
+                ) { onSave(word) }
             }
         }
     }

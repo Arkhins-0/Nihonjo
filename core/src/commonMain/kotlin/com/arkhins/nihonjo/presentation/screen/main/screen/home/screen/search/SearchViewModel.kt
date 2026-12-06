@@ -1,6 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.Path
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,9 +19,13 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.arkhins.nihonjo.core.PathApproximation
+import com.arkhins.nihonjo.core.PointF
 import com.arkhins.nihonjo.core.analytics.AnalyticsManager
+import com.arkhins.nihonjo.core.approximateEvenly
 import com.arkhins.nihonjo.core.logger.Logger
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.SearchScreenContract.DictionaryHome
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.SearchScreenContract.DrawSearchState
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.SearchScreenContract.ScreenState
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.SearchScreenContract.WordResults
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.data.RadicalSearchState
@@ -33,6 +38,7 @@ class SearchViewModel(
     private val searchByRadicalsUseCase: SearchScreenContract.SearchByRadicalsUseCase,
     private val updateEnabledRadicalsUseCase: SearchScreenContract.UpdateEnabledRadicalsUseCase,
     private val dictionaryHomeUseCase: SearchScreenContract.DictionaryHomeUseCase,
+    private val drawSearchUseCase: SearchScreenContract.DrawSearchUseCase,
     private val analyticsManager: AnalyticsManager
 ) : SearchScreenContract.ViewModel {
 
@@ -48,6 +54,7 @@ class SearchViewModel(
     private val radicalsDataInitialLoadChannel = Channel<Unit>(Channel.BUFFERED)
     private val radicalsLoadedCompletable = CompletableDeferred<Unit>()
     private val radicalsSearchQueriesChannel = Channel<Set<String>>(Channel.BUFFERED)
+    private val drawSearchChannel = Channel<List<List<PointF>>>(Channel.CONFLATED)
 
     override val state = mutableStateOf(
         ScreenState(
@@ -68,11 +75,14 @@ class SearchViewModel(
 
     override val home = mutableStateOf(DictionaryHome())
 
+    override val drawState = mutableStateOf(DrawSearchState())
+
     init {
         handleSearchQueries()
         handleRadicalsLoading(radicalsLoadedCompletable)
         handleRadicalSearchQueries(radicalsLoadedCompletable)
         handleLoadMoreWordsRequests()
+        handleDrawSearches()
         loadHome()
     }
 
@@ -112,6 +122,37 @@ class SearchViewModel(
 
     override fun radicalsSearch(radicals: Set<String>) {
         radicalsSearchQueriesChannel.trySend(radicals)
+    }
+
+    override fun drawSearch(strokes: List<Path>) {
+        // Read the points here: the drawn paths belong to the pad.
+        val points = strokes.map { it.toPoints() }
+        if (points.isEmpty()) drawState.value = DrawSearchState()
+        drawSearchChannel.trySend(points)
+    }
+
+    private fun Path.toPoints(): List<PointF> {
+        val approximation = approximateEvenly(DrawnStrokePoints) as? PathApproximation.Success
+        // A tap with no length is a dot where it was.
+        return approximation?.points ?: listOf(getBounds().center.let { PointF(it.x, it.y) })
+    }
+
+    private fun handleDrawSearches() = viewModelScope.launch {
+        drawSearchChannel.consumeAsFlow()
+            .collectLatest { strokes ->
+                if (strokes.isEmpty()) {
+                    drawState.value = DrawSearchState()
+                    return@collectLatest
+                }
+                drawState.value = drawState.value.copy(isLoading = true)
+                runCatching { withContext(Dispatchers.IO) { drawSearchUseCase.search(strokes) } }
+                    .onSuccess { drawState.value = DrawSearchState(candidates = it) }
+                    .onFailure {
+                        if (it is kotlinx.coroutines.CancellationException) throw it
+                        Logger.e(it.message ?: it.stackTraceToString())
+                        drawState.value = drawState.value.copy(isLoading = false)
+                    }
+            }
     }
 
     private fun loadHome() = viewModelScope.launch {
@@ -213,6 +254,7 @@ class SearchViewModel(
 
     private companion object {
         const val TypingPauseMillis = 400L
+        const val DrawnStrokePoints = 32
     }
 
 }

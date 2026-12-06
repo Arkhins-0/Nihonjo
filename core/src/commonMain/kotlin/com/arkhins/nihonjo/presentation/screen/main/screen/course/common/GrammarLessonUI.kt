@@ -1,6 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.common
 
-import com.arkhins.nihonjo.presentation.common.ui.hangingAnnotation
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.layout.Layout
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.scenes.GrammarScenePlayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -338,17 +340,18 @@ fun GrammarSentence(
     FlowRow(modifier = modifier) {
       units.forEach { unit ->
        Row(verticalAlignment = Alignment.Bottom) {
-        unit.forEach { (piece, crowded) ->
-            // The mark sits behind the letters only: a reading may hang over its neighbours.
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        unit.forEach { (piece, room) ->
+            // The mark sits behind the letters only: a reading may hang over its neighbours, each
+            // side as far as the kana there allow (room, in letters).
+            val letter = with(LocalDensity.current) { textStyle.fontSize.toPx() }
+            HangingReading(roomLeft = room.first * letter, roomRight = room.second * letter) {
                 if (showFurigana) {
                     Text(
                         text = piece.annotation.orEmpty(),
                         style = annotationStyle,
                         color = if (piece.showAnnotation) color else Color.Transparent,
                         maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier.hangingAnnotation(share = if (crowded) 1f else 0.6f)
+                        softWrap = false
                     )
                 }
                 if (piece.isBlank) {
@@ -387,26 +390,66 @@ fun GrammarSentence(
 private const val NoLineStart = "、。，．・！？!?」』）)〕】〉》ー…ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ々"
 
 /**
- * The [pieces] in the groups a line may not break inside: one reading or blank, or one letter of
- * plain text with any letters after it that may not start a line. Each piece carries whether a
- * reading sits beside it (its reading may hang less far).
+ * A reading over its text ([content]: the reading, then the text) where the reading may be wider
+ * than the text: it hangs over the letters beside it, each side at most its room in px, and moves
+ * toward the side with more room, as printed Japanese does (その湖は: みずうみ hangs mostly over
+ * その). The text stays centred in the space it takes.
  */
-private fun sentenceUnits(pieces: List<SentencePiece>): List<List<Pair<SentencePiece, Boolean>>> {
-    val units = mutableListOf<MutableList<Pair<SentencePiece, Boolean>>>()
+@Composable
+private fun HangingReading(roomLeft: Float, roomRight: Float, content: @Composable () -> Unit) {
+    Layout(content = content) { measurables, constraints ->
+        val loose = constraints.copy(minWidth = 0, maxWidth = Constraints.Infinity)
+        val placeables = measurables.map { it.measure(loose) }
+        val reading = placeables.takeIf { it.size > 1 }?.first()
+        val body = placeables.last()
+        val readingWidth = reading?.width ?: 0
+        val excess = (readingWidth - body.width).coerceAtLeast(0).toFloat()
+        val total = minOf(excess, roomLeft + roomRight)
+        var left = minOf(roomLeft, total / 2)
+        val right = minOf(roomRight, total - left)
+        left = minOf(roomLeft, total - right)
+        val width = maxOf(body.width, (readingWidth - left - right).toInt())
+        val height = placeables.sumOf { it.height }
+        layout(width, height) {
+            var y = 0
+            reading?.let {
+                // Centred, then moved toward the side it hangs over more.
+                it.place(((width - it.width) / 2f + (right - left) / 2f).toInt(), y)
+                y += it.height
+            }
+            body.place((width - body.width) / 2, y)
+        }
+    }
+}
+
+/**
+ * The [pieces] in the groups a line may not break inside: one reading or blank, or one letter of
+ * plain text with any letters after it that may not start a line. Each piece carries how far, in
+ * letters, a reading may hang over each side: none over another reading, less over a single kana
+ * with a reading beyond it (that one may hang over it too).
+ */
+private fun sentenceUnits(pieces: List<SentencePiece>): List<List<Pair<SentencePiece, Pair<Float, Float>>>> {
+    val units = mutableListOf<MutableList<Pair<SentencePiece, Pair<Float, Float>>>>()
+    fun room(neighbour: Int, beyond: Int): Float {
+        val piece = pieces.getOrNull(neighbour) ?: return 0.75f
+        return when {
+            piece.annotation != null || piece.isBlank -> 0f
+            piece.text.length == 1 && pieces.getOrNull(beyond)?.annotation != null -> 0.4f
+            else -> 0.75f
+        }
+    }
+    val none = 0f to 0f
     pieces.forEachIndexed { index, piece ->
-        // A reading may hang over plain kana beside it, but not over another reading.
-        val crowded = pieces.getOrNull(index - 1)?.annotation != null ||
-                pieces.getOrNull(index + 1)?.annotation != null
         if (piece.annotation != null || piece.isBlank) {
-            units += mutableListOf(piece to crowded)
+            units += mutableListOf(piece to (room(index - 1, index - 2) to room(index + 1, index + 2)))
             return@forEachIndexed
         }
         var chunk = StringBuilder()
         fun flush() {
             if (chunk.isEmpty()) return
             val part = SentencePiece(chunk.toString(), marked = piece.marked)
-            if (part.text.first() in NoLineStart && units.isNotEmpty()) units.last() += part to false
-            else units += mutableListOf(part to false)
+            if (part.text.first() in NoLineStart && units.isNotEmpty()) units.last() += part to none
+            else units += mutableListOf(part to none)
             chunk = StringBuilder()
         }
         piece.text.forEach { c ->

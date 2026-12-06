@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.core
 
+import io.ktor.client.request.delete
 import io.ktor.client.request.forms.ChannelProvider
 import io.ktor.client.request.forms.MultiPartFormDataContent
 import io.ktor.client.request.forms.formData
@@ -27,6 +28,11 @@ import com.arkhins.nihonjo.core.user_data.preferences.PreferencesSyncDataInfo
 interface NetworkApi {
 
     suspend fun getUserInfo(): Result<ApiUserInfo>
+    /** Any account; an empty name goes back to the Google name, or none. */
+    suspend fun setUserName(name: String): Result<ApiUserInfo>
+    /** A small JPEG (the app sends 256 px). */
+    suspend fun uploadUserPhoto(jpeg: ByteArray): Result<ApiUserInfo>
+    suspend fun deleteUserPhoto(): Result<ApiUserInfo>
     suspend fun getUserId(): Result<String>
 
     suspend fun getSyncDataInfo(): Result<ApiSyncDataInfo>
@@ -41,6 +47,12 @@ interface NetworkApi {
     suspend fun postFeedback(data: FeedbackApiData): Result<Unit>
     suspend fun postDonationPurchase(data: DonationPurchaseApiData): Result<Unit>
     suspend fun getDonations(): Result<List<ApiDonation>>
+
+    /** Weekly league: opt in, opt out (the server deletes the league data), send this week's points, the table. */
+    suspend fun joinLeague(): Result<ApiLeague>
+    suspend fun leaveLeague(): Result<Unit>
+    suspend fun sendLeaguePoints(week: String, points: Int): Result<ApiLeague>
+    suspend fun getLeague(): Result<ApiLeague>
 
 }
 
@@ -77,7 +89,14 @@ sealed interface ApiRequestIssue {
 // The server may send more fields (it still reports "subscription" for old builds); they are ignored.
 @Serializable
 data class ApiUserInfo(
-    val email: String
+    val email: String,
+    /** The chosen name, else the Google name, else empty. */
+    val name: String = "",
+    /** The chosen photo, else the Google photo (https), else null. */
+    val photo: String? = null,
+    /** How the account signs in: "google.com", "password" or both. */
+    val providers: List<String> = emptyList(),
+    val emailVerified: Boolean = true
 )
 
 @Serializable
@@ -110,6 +129,25 @@ data class ApiDonation(
     val amountJpy: Float
 )
 
+/** This week's league as the server sends it; [members] is empty until this week's first points. */
+@Serializable
+data class ApiLeague(
+    val joined: Boolean,
+    val week: String,
+    /** When the week ends, in epoch milliseconds (Monday 00:00 UTC). */
+    val endsAt: Long,
+    val members: List<ApiLeagueMember> = emptyList()
+)
+
+@Serializable
+data class ApiLeagueMember(
+    val rank: Int,
+    val name: String,
+    val photo: String? = null,
+    val points: Int,
+    val me: Boolean = false
+)
+
 class DefaultNetworkApi(
     private val networkClients: NetworkClients,
     private val json: Json
@@ -117,6 +155,30 @@ class DefaultNetworkApi(
 
     override suspend fun getUserInfo(): Result<ApiUserInfo> {
         return safeRequest { networkClients.authenticatedClient.get(GET_USER_INFO_URL) }
+            .mapCatching { json.decodeFromString(it.bodyAsText()) }
+    }
+
+    override suspend fun setUserName(name: String): Result<ApiUserInfo> {
+        return safeRequest {
+            val body = JsonObject(mapOf("name" to JsonPrimitive(name)))
+            networkClients.authenticatedClient.post(USER_NAME_URL) {
+                contentType(ContentType.Application.Json)
+                setBody(body.toString())
+            }
+        }.mapCatching { json.decodeFromString(it.bodyAsText()) }
+    }
+
+    override suspend fun uploadUserPhoto(jpeg: ByteArray): Result<ApiUserInfo> {
+        return safeRequest {
+            networkClients.authenticatedClient.post(USER_PHOTO_URL) {
+                contentType(ContentType.Image.JPEG)
+                setBody(jpeg)
+            }
+        }.mapCatching { json.decodeFromString(it.bodyAsText()) }
+    }
+
+    override suspend fun deleteUserPhoto(): Result<ApiUserInfo> {
+        return safeRequest { networkClients.authenticatedClient.delete(USER_PHOTO_URL) }
             .mapCatching { json.decodeFromString(it.bodyAsText()) }
     }
 
@@ -193,6 +255,30 @@ class DefaultNetworkApi(
             .mapCatching { json.decodeFromString(it.bodyAsText()) }
     }
 
+    override suspend fun joinLeague(): Result<ApiLeague> {
+        return safeRequest { networkClients.authenticatedClient.post(LEAGUE_JOIN_URL) }
+            .mapCatching { json.decodeFromString(it.bodyAsText()) }
+    }
+
+    override suspend fun leaveLeague(): Result<Unit> = safeRequestUnit {
+        networkClients.authenticatedClient.post(LEAGUE_LEAVE_URL)
+    }
+
+    override suspend fun sendLeaguePoints(week: String, points: Int): Result<ApiLeague> {
+        return safeRequest {
+            val body = JsonObject(mapOf("week" to JsonPrimitive(week), "points" to JsonPrimitive(points)))
+            networkClients.authenticatedClient.post(LEAGUE_POINTS_URL) {
+                contentType(ContentType.Application.Json)
+                setBody(body.toString())
+            }
+        }.mapCatching { json.decodeFromString(it.bodyAsText()) }
+    }
+
+    override suspend fun getLeague(): Result<ApiLeague> {
+        return safeRequest { networkClients.authenticatedClient.get(LEAGUE_GET_URL) }
+            .mapCatching { json.decodeFromString(it.bodyAsText()) }
+    }
+
     private suspend fun safeRequest(
         block: suspend () -> HttpResponse
     ): Result<HttpResponse> {
@@ -223,6 +309,8 @@ class DefaultNetworkApi(
         const val BASE = "https://nihonjo.arkhins.com/api/v2"
 
         const val GET_USER_INFO_URL = "$BASE/user/info"
+        const val USER_NAME_URL = "$BASE/user/name"
+        const val USER_PHOTO_URL = "$BASE/user/photo"
         const val GET_USER_ID_URL = "$BASE/user/id"
         const val GET_SYNC_INFO_URL = "$BASE/sync/info"
         const val GET_SYNC_URL = "$BASE/sync/get"
@@ -231,6 +319,10 @@ class DefaultNetworkApi(
         const val FEEDBACK_URL = "$BASE/feedback"
         const val SPONSOR_URL = "$BASE/sponsor"
         const val DONATIONS_URL = "$BASE/donations"
+        const val LEAGUE_JOIN_URL = "$BASE/league/join"
+        const val LEAGUE_LEAVE_URL = "$BASE/league/leave"
+        const val LEAGUE_POINTS_URL = "$BASE/league/points"
+        const val LEAGUE_GET_URL = "$BASE/league/get"
 
     }
 

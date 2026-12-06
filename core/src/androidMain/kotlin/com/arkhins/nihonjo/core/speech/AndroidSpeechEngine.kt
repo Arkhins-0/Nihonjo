@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.core.speech
 
+import android.os.Bundle
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -288,6 +289,26 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
     override fun stop() {
         tts?.stop()
         finishAll()
+    }
+
+    override fun synthesizeToFile(text: String, rate: Float, path: String, onDone: (Boolean) -> Unit) {
+        val engine = tts
+        if (engine == null || _availability.value != SpeechAvailability.Ready) {
+            onDone(false)
+            return
+        }
+        finishAll()
+        val id = "nihonjo-file-${utterances++}"
+        val file = java.io.File(path)
+        // A finished file has more than its 44-byte header.
+        pending[id] = { onDone(file.length() > 44) }
+        val voice = withOnline(cast[null]?.voice)
+        if (voice != null && voice != voiceInUse) {
+            if (runCatching { engine.setVoice(voice) }.getOrNull() == TextToSpeech.SUCCESS) voiceInUse = voice
+        }
+        engine.setSpeechRate(rate)
+        engine.setPitch(cast[null]?.pitch ?: 1f)
+        if (engine.synthesizeToFile(text, Bundle(), file, id) != TextToSpeech.SUCCESS) finish(id)
     }
 
     override fun installVoice() {

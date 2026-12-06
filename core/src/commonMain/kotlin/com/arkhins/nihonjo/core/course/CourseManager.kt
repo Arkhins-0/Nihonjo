@@ -267,6 +267,7 @@ class CourseManager(
 
     /** Today's plan and progress, or null when no course is running. */
     suspend fun dashboard(): CourseDashboard? = withContext(Dispatchers.IO) {
+        content.kanjiOrder()
         val settings = appPreferences.courseSettings.get() ?: return@withContext null
         val target = JlptLevel.of(settings.targetLevel)
         val examDate = LocalDate.parse(settings.examDate)

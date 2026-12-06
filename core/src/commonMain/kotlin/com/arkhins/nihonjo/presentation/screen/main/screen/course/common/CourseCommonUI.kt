@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.common
 
+import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
 import androidx.compose.foundation.BorderStroke
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
@@ -550,12 +551,30 @@ fun CourseJapaneseText(
  */
 val LocalKnownKanji = compositionLocalOf<Set<Char>?> { null }
 
-/** Course text inside [content] shows furigana only over kanji the learner hasn't met yet. */
+/**
+ * Course text inside [content] shows furigana as You › Look › Readings over kanji says: over every
+ * kanji, only over kanji the learner hasn't met yet, or over none (the room for them is kept, so
+ * the per-page furigana switch still lines up).
+ */
 @Composable
 fun ProvideKnownKanji(content: @Composable () -> Unit) {
     val source = koinInject<KnownKanji>()
-    val known by produceState<Set<Char>?>(null) { value = source.get() }
+    val preferences = koinInject<PreferencesContract.AppPreferences>()
+    val known by produceState<Set<Char>?>(null) {
+        value = when (preferences.furiganaMode.get()) {
+            "always" -> null
+            "never" -> EveryKanji
+            else -> source.get()
+        }
+    }
     CompositionLocalProvider(LocalKnownKanji provides known, content = content)
+}
+
+/** "Known" for every kanji: no reading is shown. Only asked whether it holds a kanji. */
+private object EveryKanji : AbstractSet<Char>() {
+    override val size: Int get() = 0
+    override fun contains(element: Char): Boolean = true
+    override fun iterator(): Iterator<Char> = emptyList<Char>().iterator()
 }
 
 fun LocalDate.courseFormat(): String {
@@ -574,6 +593,7 @@ fun readingKindLabel(kind: String) = when (kind) {
     "notice" -> "Information retrieval"
     "opinion" -> "Author's argument"
     "compare" -> "Comparing two texts"
+    "text-grammar" -> "Text grammar"
     else -> kind
 }
 

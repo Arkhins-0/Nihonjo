@@ -1,5 +1,11 @@
 package com.arkhins.nihonjo.di
 
+import com.arkhins.nihonjo.core.speech.NoPitchRecorder
+import com.arkhins.nihonjo.core.speech.NoSpeechListener
+import com.arkhins.nihonjo.core.speech.PitchRecorder
+import com.arkhins.nihonjo.core.speech.SpeechListener
+import com.arkhins.nihonjo.core.content.NoContentFileStore
+import com.arkhins.nihonjo.core.content.ContentFileStore
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import io.ktor.client.engine.HttpClientEngineFactory
@@ -46,6 +52,11 @@ actual val platformComponentsModule: Module = module {
     }
 
     single<SpeechEngine> { IosSpeechEngine() }
+    single<SpeechListener> { NoSpeechListener }
+    single<PitchRecorder> { NoPitchRecorder }
+
+    // iOS keeps the course files built into the app for now.
+    single<ContentFileStore> { NoContentFileStore }
 
     single<SyncBackupFileProvider> {
         IosSyncBackupFileProvider()

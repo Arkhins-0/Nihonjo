@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats
 
+import com.arkhins.nihonjo.presentation.common.editorial.softCard
+import com.arkhins.nihonjo.core.srs.SrsPracticeType
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -113,7 +115,8 @@ private fun LoadedState(
         columns = StaggeredGridCells.Fixed(1),
         modifier = Modifier.fillMaxSize()
             .wrapContentWidth()
-            .widthIn(max = 440.dp)
+            // Wide enough for any phone, so the page lines up with the other tabs; a tablet keeps a column.
+            .widthIn(max = 600.dp)
             .padding(horizontal = 20.dp)
     ) {
 
@@ -206,6 +209,7 @@ private fun LoadedState(
                     },
                     margin = 0.dp
                 )
+                if (day != null) DayParts(days[day].orEmpty())
             }
         }
 
@@ -272,6 +276,37 @@ private fun LoadedState(
             Spacer(Modifier.height(24.dp))
         }
 
+    }
+}
+
+/** What a tapped day was spent on: kanji, words and grammar, each in its own colour. */
+@Composable
+private fun DayParts(reviews: List<ReviewHistoryItem>) {
+    if (reviews.isEmpty()) return
+    val parts = listOf(
+        Triple("Kanji", StudyTint.Kanji, listOf(SrsPracticeType.LetterWriting, SrsPracticeType.LetterReading)),
+        Triple("Words", StudyTint.Words, listOf(SrsPracticeType.VocabFlashcard, SrsPracticeType.VocabReadingPicker, SrsPracticeType.VocabWriting)),
+        Triple("Grammar", StudyTint.Grammar, listOf(SrsPracticeType.Grammar))
+    ).mapNotNull { (name, tint, types) ->
+        val values = types.map { it.value }
+        val count = reviews.count { it.practiceType in values }
+        if (count == 0) null else Triple(name, tint, count)
+    }
+    if (parts.isEmpty()) return
+    Row(
+        modifier = Modifier.padding(top = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        parts.forEach { (name, tint, count) ->
+            Row(
+                modifier = Modifier.softCard(tint, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(count.grouped(), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = tint.color)
+                Text(name, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
+            }
+        }
     }
 }
 

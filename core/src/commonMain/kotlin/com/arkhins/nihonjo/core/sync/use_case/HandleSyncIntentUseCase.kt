@@ -58,6 +58,16 @@ class DefaultHandleSyncIntentUseCase(
 
                 val shouldUpload = isNoRemoteData || isRemoteDataNewer
 
+                // A device with no data of its own (fresh install, or cleared at sign-out)
+                // takes the account's backup without asking.
+                if (refreshResult is SyncStateRefreshResult.WithRemoteData &&
+                    refreshResult.localDataInfo.dataTimestamp == null &&
+                    refreshResult.diffType != SyncDataDiffType.RemoteUnsupported
+                ) {
+                    handleDownload(coroutineScope)
+                    return@flow
+                }
+
                 if (shouldUpload) {
                     handleUpload(coroutineScope)
                     return@flow

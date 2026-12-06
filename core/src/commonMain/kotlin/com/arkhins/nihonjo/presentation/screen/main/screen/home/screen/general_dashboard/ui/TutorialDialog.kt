@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.PartRow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +33,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.editorial.LevelNode
 import com.arkhins.nihonjo.presentation.common.editorial.LevelNodeState
 import com.arkhins.nihonjo.presentation.common.editorial.LevelPath
@@ -216,10 +217,13 @@ private fun StudyTabSample() {
             )
         )
         EditorialStartButton(title = "Start", detail = "Kanji next · 4 parts left", onClick = { })
-        EditorialRow(glyph = "書", title = "Kanji", detail = "3 new")
-        EditorialRow(glyph = "字", title = "Kanji review", detail = "19 to review")
-        EditorialRow(glyph = "語", title = "Words", detail = "8 new · 25 to review")
-        EditorialRow(glyph = "文", title = "Grammar", detail = "Done for today", state = TileState.Done)
+        // The parts in their colours, as on the Study tab.
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            PartRow(glyph = "書", title = "Kanji", detail = "3 new", tint = StudyTint.Kanji, onClick = { })
+            PartRow(glyph = "字", title = "Kanji review", detail = "19 to review", tint = StudyTint.Kanji, onClick = { })
+            PartRow(glyph = "語", title = "Words", detail = "8 new · 25 to review", tint = StudyTint.Words, onClick = { })
+            PartRow(glyph = "文", title = "Grammar", detail = "Done for today", tint = StudyTint.Grammar, state = TileState.Done)
+        }
     }
 }
 

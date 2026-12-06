@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.ui
 
+import androidx.compose.foundation.border
+import androidx.compose.ui.text.font.FontWeight
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalAnimationApi
@@ -118,6 +121,7 @@ fun RadicalSearch(
 
                 CharactersGrid(
                     items = radicalsSectionDataState,
+                    selected = selectedRadicals.value,
                     onClick = {
                         selectedRadicals.value = selectedRadicals.value.run {
                             if (contains(it)) minus(it) else plus(it)
@@ -155,6 +159,7 @@ fun RadicalSearch(
                         CharactersGrid(
                             items = charactersSectionDataState,
                             onClick = onCharacterClick,
+                            foundKanji = true,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .wrapContentSize()
@@ -181,6 +186,7 @@ fun RadicalSearch(
 
                     CharactersGrid(
                         items = radicalsSectionDataState,
+                        selected = selectedRadicals.value,
                         onClick = {
                             selectedRadicals.value = selectedRadicals.value.run {
                                 if (contains(it)) minus(it) else plus(it)
@@ -227,7 +233,8 @@ private fun Header(selectedRadicalsState: MutableState<Set<String>>) {
                     modifier = Modifier
                         .height(ItemHeight)
                         .weight(1f)
-                        .padding(start = 20.dp)
+                        .padding(start = 20.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     items(
                         items = radicals.toList(),
@@ -236,11 +243,15 @@ private fun Header(selectedRadicalsState: MutableState<Set<String>>) {
                         Text(
                             text = it,
                             fontSize = TextSize,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White,
                             modifier = Modifier
                                 .height(ItemHeight)
                                 .widthIn(min = ItemHeight)
                                 .clip(MaterialTheme.shapes.small)
                                 .then(MultipleWidthModifier(ItemHeight))
+                                // A picked radical: solid kanji red, tap to take it away.
+                                .background(StudyTint.Kanji.color)
                                 .clickable { selectedRadicalsState.value = radicals.minus(it) }
                                 .wrapContentSize()
                                 .padding(horizontal = ItemHeight / 5)
@@ -323,10 +334,12 @@ private fun CharactersLine(
                         Text(
                             text = it.count.toString(),
                             fontSize = TextSize,
+                            fontWeight = FontWeight.Bold,
+                            color = StudyTint.Kanji.color,
                             modifier = Modifier
                                 .aspectRatio(1f)
                                 .clip(MaterialTheme.shapes.small)
-                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                                .background(StudyTint.Kanji.soft)
                                 .wrapContentSize()
                         )
                     }
@@ -336,9 +349,12 @@ private fun CharactersLine(
                             text = it.character,
                             fontSize = TextSize,
                             modifier = Modifier
+                                .padding(horizontal = 2.dp)
                                 .aspectRatio(1f)
                                 .clip(MaterialTheme.shapes.small)
                                 .then(MultipleWidthModifier(ItemHeight))
+                                .background(StudyTint.Kanji.soft)
+                                .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), MaterialTheme.shapes.small)
                                 .clickable { onClick(it.character) }
                                 .wrapContentSize()
                                 .padding(horizontal = ItemHeight / 5)
@@ -355,13 +371,18 @@ private fun CharactersLine(
 private fun CharactersGrid(
     items: State<List<RadicalSearchListItem>>,
     onClick: (String) -> Unit,
-    modifier: Modifier
+    modifier: Modifier,
+    /** Picked radicals, drawn solid red. */
+    selected: Set<String> = emptySet(),
+    /** Kanji found from the radicals: soft red tiles. */
+    foundKanji: Boolean = false
 ) {
 
     LazyVerticalGrid(
         columns = GridCells.Adaptive(ItemHeight),
         modifier = modifier.padding(horizontal = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         items(
             items = items.value,
@@ -372,27 +393,41 @@ private fun CharactersGrid(
                     Text(
                         text = it.count.toString(),
                         fontSize = TextSize,
+                        fontWeight = FontWeight.Bold,
+                        color = StudyTint.Kanji.color,
                         modifier = Modifier
                             .aspectRatio(1f)
                             .clip(MaterialTheme.shapes.small)
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .background(StudyTint.Kanji.soft)
                             .wrapContentSize()
                     )
                 }
 
                 is RadicalSearchListItem.Character -> {
-                    val textColor = if (it.isEnabled) {
-                        Color.Unspecified
-                    } else {
-                        MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f)
+                    val picked = it.character in selected
+                    val textColor = when {
+                        picked -> Color.White
+                        it.isEnabled -> Color.Unspecified
+                        else -> MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f)
                     }
+                    val shape = MaterialTheme.shapes.small
                     Text(
                         text = it.character,
                         fontSize = TextSize,
+                        fontWeight = if (picked) FontWeight.Bold else null,
                         color = textColor,
                         modifier = Modifier
                             .aspectRatio(1f)
-                            .clip(MaterialTheme.shapes.small)
+                            .clip(shape)
+                            .then(
+                                when {
+                                    picked -> Modifier.background(StudyTint.Kanji.color)
+                                    foundKanji -> Modifier.background(StudyTint.Kanji.soft)
+                                        .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), shape)
+                                    it.isEnabled -> Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+                                    else -> Modifier
+                                }
+                            )
                             .clickable(enabled = it.isEnabled) { onClick(it.character) }
                             .wrapContentSize()
                             .padding(horizontal = ItemHeight / 5)

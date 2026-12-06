@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.account
 
+import org.jetbrains.compose.resources.decodeToImageBitmap
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.PartCard
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Alignment
@@ -12,7 +15,6 @@ import kotlinx.coroutines.launch
 import androidx.compose.material.icons.rounded.ChevronRight
 import com.arkhins.nihonjo.presentation.common.editorial.KanjiTile
 import com.arkhins.nihonjo.presentation.common.editorial.TileState
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialBackBar
@@ -45,8 +47,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -154,7 +154,12 @@ fun AccountScreenSignedIn(
     signIn: () -> Unit,
     openAccountWeb: (uriHandler: UriHandler) -> Unit = { it.openUri(ACCOUNT_WEB_PAGE_URL) },
     deleteAccount: (uriHandler: UriHandler) -> Unit = { it.openUri(ACCOUNT_DELETE_URL) },
-    extraContent: @Composable (ColumnScope.() -> Unit)? = null
+    extraContent: @Composable (ColumnScope.() -> Unit)? = null,
+    profile: AccountProfile? = null,
+    setName: ((String) -> Unit)? = null,
+    setPhoto: ((ByteArray) -> Unit)? = null,
+    removePhoto: (() -> Unit)? = null,
+    message: String? = null
 ) {
 
     ScrollableScreenContainer(
@@ -171,29 +176,48 @@ fun AccountScreenSignedIn(
 
         val uriHandler = LocalUriHandler.current
 
-        EditorialRow(
-            glyph = "郵",
-            title = resolveString { account.emailTitle },
-            detail = email,
-            trailing = {
-                var showOptions by remember { mutableStateOf(false) }
-                if (showOptions) {
-                    AccountOptionsSheet(
-                        email = email,
-                        onDismiss = { showOptions = false },
-                        openWeb = { openAccountWeb(uriHandler) },
-                        signOut = signOut,
-                        deleteAccount = { deleteAccount(uriHandler) }
-                    )
-                }
+        var showOptions by remember { mutableStateOf(false) }
+        var editName by remember { mutableStateOf(false) }
+        val pickPhoto = setPhoto?.let { upload ->
+            rememberProfilePhotoPicker { jpeg -> if (jpeg != null) upload(jpeg) }
+        }
+        val current = profile ?: AccountProfile()
 
-                IconButton(
-                    onClick = { showOptions = true }
-                ) {
-                    Icon(Icons.Outlined.MoreVert, "Account options", tint = MaterialTheme.colorScheme.outline)
-                }
-            }
+        ProfileCard(
+            email = email,
+            profile = current,
+            onOptions = { showOptions = true }
         )
+        val shownMessage = message
+            ?: if (!current.canEdit) "Confirm your email to change your name and photo: open the link we sent you, then tap Refresh." else null
+        if (shownMessage != null) {
+            Text(
+                text = shownMessage,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 6.dp)
+            )
+        }
+
+        if (showOptions) {
+            AccountOptionsSheet(
+                email = email,
+                onDismiss = { showOptions = false },
+                openWeb = { openAccountWeb(uriHandler) },
+                signOut = signOut,
+                deleteAccount = { deleteAccount(uriHandler) },
+                changeName = if (setName != null && current.canEdit) ({ editName = true }) else null,
+                changePhoto = pickPhoto?.takeIf { current.canEdit },
+                removePhoto = if (current.ownPhoto && current.canEdit) removePhoto else null
+            )
+        }
+        if (editName && setName != null) {
+            NameSheet(
+                current = current.name,
+                onDismiss = { editName = false },
+                onSave = { editName = false; setName(it) }
+            )
+        }
 
         extraContent?.invoke(this)
 
@@ -219,7 +243,10 @@ private fun AccountOptionsSheet(
     onDismiss: () -> Unit,
     openWeb: () -> Unit,
     signOut: () -> Unit,
-    deleteAccount: () -> Unit
+    deleteAccount: () -> Unit,
+    changeName: (() -> Unit)? = null,
+    changePhoto: (() -> Unit)? = null,
+    removePhoto: (() -> Unit)? = null
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val coroutineScope = rememberCoroutineScope()
@@ -244,6 +271,24 @@ private fun AccountOptionsSheet(
                 eyebrow = email,
                 topPadding = 0.dp
             )
+            if (changeName != null) AccountOptionRow(
+                glyph = "名",
+                title = "Change name",
+                detail = "The name shown on your account and in the league",
+                onClick = { closeThen(changeName) }
+            )
+            if (changePhoto != null) AccountOptionRow(
+                glyph = "顔",
+                title = "Change photo",
+                detail = "Pick a photo from this phone",
+                onClick = { closeThen(changePhoto) }
+            )
+            if (removePhoto != null) AccountOptionRow(
+                glyph = "消",
+                title = "Remove photo",
+                detail = "Go back to no photo, or your Google photo",
+                onClick = { closeThen(removePhoto) }
+            )
             AccountOptionRow(
                 glyph = "網",
                 title = stringResource(Res.string.account_visit_website),
@@ -263,6 +308,127 @@ private fun AccountOptionsSheet(
                 danger = true,
                 onClick = { closeThen(deleteAccount) }
             )
+        }
+    }
+}
+
+/** What the account page shows about the person: from the website's user/info. */
+data class AccountProfile(
+    val name: String = "",
+    val photo: String? = null,
+    val providers: List<String> = emptyList(),
+    val emailVerified: Boolean = true
+) {
+    /** An email-only account opens its name and photo once the email is confirmed (the website checks too). */
+    val canEdit: Boolean get() = hasGoogle || !hasPassword || emailVerified
+    val hasPassword: Boolean get() = "password" in providers
+    val hasGoogle: Boolean get() = "google.com" in providers
+    /** A photo uploaded here or on the website (not the Google one), so it can be removed. */
+    val ownPhoto: Boolean get() = photo?.startsWith("https://nihonjo.arkhins.com/api/") == true
+}
+
+/** The photo or first letter, the name, the email and how the account signs in. */
+@OptIn(org.jetbrains.compose.resources.ExperimentalResourceApi::class)
+@Composable
+private fun ProfileCard(email: String, profile: AccountProfile, onOptions: () -> Unit) {
+    val tint = StudyTint.Words
+    val shown = profile.name.ifBlank { email.substringBefore("@") }
+    val league = org.koin.compose.koinInject<com.arkhins.nihonjo.core.league.LeagueManager>()
+    val photo by androidx.compose.runtime.produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, profile.photo) {
+        value = profile.photo?.let { url ->
+            league.loadPhoto(url)?.let { bytes ->
+                runCatching { bytes.decodeToImageBitmap() }.getOrNull()
+            }
+        }
+    }
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 8.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .background(tint.soft)
+            .padding(start = 18.dp, top = 16.dp, bottom = 16.dp, end = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        val avatar = Modifier.size(60.dp).clip(androidx.compose.foundation.shape.CircleShape)
+        val image = photo
+        if (image != null) {
+            androidx.compose.foundation.Image(
+                bitmap = image,
+                contentDescription = "Your photo",
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                modifier = avatar
+            )
+        } else {
+            androidx.compose.foundation.layout.Box(avatar.background(tint.color), contentAlignment = Alignment.Center) {
+                Text(
+                    text = shown.take(1).uppercase(),
+                    color = androidx.compose.ui.graphics.Color.White,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            }
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(shown, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold,
+                color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
+            Text(email, style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            val how = when {
+                profile.hasGoogle && profile.hasPassword -> "Google + Email"
+                profile.hasGoogle -> "Google"
+                profile.hasPassword -> "Email"
+                else -> null
+            }
+            if (how != null) Text(
+                text = how,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = tint.color,
+                modifier = Modifier.padding(top = 4.dp).clip(RoundedCornerShape(8.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(horizontal = 8.dp, vertical = 2.dp)
+            )
+        }
+        IconButton(onClick = onOptions) {
+            Icon(Icons.Outlined.MoreVert, "Account options", tint = MaterialTheme.colorScheme.outline)
+        }
+    }
+}
+
+/** A pull-up with the name field: 2 to 24 letters, numbers, spaces, _ - or . (the website checks too). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun NameSheet(current: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
+    var text by remember { mutableStateOf(current) }
+    val trimmed = text.trim()
+    val valid = trimmed.isEmpty() || (trimmed.length in 2..24 && trimmed.all { it.isLetterOrDigit() || it in " _-." })
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = MaterialTheme.colorScheme.background,
+        dragHandle = { BottomSheetDefaults.DragHandle() }
+    ) {
+        Column(
+            Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = EditorialMargin).padding(bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            Text("Change name", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold)
+            androidx.compose.material3.OutlinedTextField(
+                value = text,
+                onValueChange = { text = it.take(24) },
+                singleLine = true,
+                label = { Text("Name") },
+                supportingText = {
+                    Text(if (valid) "Shown on your account and in the league. Leave empty to use your Google name, if any."
+                    else "2 to 24 letters or numbers; spaces, _ - and . are fine too")
+                },
+                isError = !valid,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth()
+            )
+            InvertedButton(
+                onClick = { if (valid) onSave(trimmed) },
+                modifier = Modifier.fillMaxWidth()
+            ) { Text("Save") }
         }
     }
 }
@@ -362,16 +528,14 @@ private fun IssueListItem(
         }
     }
 
-    ListItem(
-        headlineContent = { Text(title) },
-        supportingContent = { Text(message) },
-        leadingContent = { Icon(Icons.Default.Error, null) },
-        trailingContent = trailingIcon?.let { { Icon(it, null) } },
-        colors = ListItemDefaults.errorColors(),
-        modifier = Modifier
-            .padding(horizontal = EditorialMargin, vertical = 6.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .clickable(action)
+    // A problem with the account: a red card, its glyph 注, and the sign-in arrow when that fixes it.
+    PartCard(
+        glyph = "注",
+        title = title,
+        detail = message,
+        tint = StudyTint.Kanji,
+        onClick = action,
+        trailing = { trailingIcon?.let { Icon(it, null, tint = StudyTint.Kanji.color) } }
     )
 
 }

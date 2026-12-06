@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.foundation.layout.padding
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticePrompt
 import androidx.compose.ui.unit.sp
@@ -52,13 +53,15 @@ fun LetterPracticeReadingInfoSection(
     val alpha = animateFloatAsState(if (state.revealed.value) 1f else 0f, tween(220))
     val clickable = state.revealed.value
     val cardShape = RoundedCornerShape(28.dp)
+    // Kanji in the kanji red, kana in teal, as on the word page.
+    val tint = if (state.itemData is LetterPracticeItemData.KanaReadingData) StudyTint.Skill else StudyTint.Kanji
 
     Column(
         modifier = modifier
             .padding(top = 8.dp, bottom = 12.dp)
             .clip(cardShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), cardShape)
+            .background(tint.soft)
+            .border(1.dp, tint.color.copy(alpha = 0.22f), cardShape)
             .padding(horizontal = 16.dp, vertical = 18.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -175,7 +178,8 @@ private fun ColumnScope.KanjiDetails(
     if (data.variants != null) {
         KanjiVariantsRow(
             variants = data.variants,
-            modifier = Modifier.alpha(alpha.value)
+            modifier = Modifier.alpha(alpha.value),
+            chipColor = StudyTint.Kanji.color.copy(alpha = 0.22f)
         )
     }
 

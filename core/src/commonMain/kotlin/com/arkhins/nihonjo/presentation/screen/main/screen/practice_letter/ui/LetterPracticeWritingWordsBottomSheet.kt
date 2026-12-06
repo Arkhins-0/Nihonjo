@@ -1,5 +1,11 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -157,7 +163,15 @@ fun LetterPracticeWritingWordsBottomSheet(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Spacer(Modifier.weight(1f))
+            // The sheet's heading in the words blue, like "Words with it" on the kanji page.
+            Text(
+                text = "WORDS WITH IT",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.sp,
+                color = StudyTint.Words.color,
+                modifier = Modifier.weight(1f).padding(start = EditorialMargin)
+            )
             BottomSheetDefaults.DragHandle()
             IconButton(
                 onClick = hideSheet,

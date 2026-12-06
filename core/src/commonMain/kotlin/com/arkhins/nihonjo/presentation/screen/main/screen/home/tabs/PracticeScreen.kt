@@ -229,6 +229,17 @@ fun PracticeScreen(mainNavigationState: MainNavigationState) {
             }
 
             item {
+                PartRow(
+                    glyph = "数",
+                    title = "Counters, dates and times",
+                    detail = "いっぽん, みっか, よじ: the numbers that change their sound, read and heard",
+                    tint = StudyTint.Skill,
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
+                    onClick = { mainNavigationState.navigate(MainDestination.Numbers) }
+                )
+            }
+
+            item {
                 // The grammar choices picked where another belonged, kept with their reasons.
                 val notebook = koinInject<ConfusionNotebook>()
                 var mixUps by remember { mutableStateOf<List<Confusion>>(emptyList()) }

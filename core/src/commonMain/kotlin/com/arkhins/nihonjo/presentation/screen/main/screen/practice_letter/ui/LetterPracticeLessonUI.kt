@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui
 
+import androidx.compose.foundation.pager.PagerDefaults
 import com.arkhins.nihonjo.core.app_data.data.kanjiParts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -146,6 +147,8 @@ fun LetterPracticeLessonUI(
 
             VerticalPager(
                 state = pager,
+                // A short swipe turns the page; the default needed a pull past halfway.
+                flingBehavior = PagerDefaults.flingBehavior(state = pager, snapPositionalThreshold = 0.2f),
                 modifier = Modifier.weight(1f).fillMaxWidth()
             ) { page ->
                 Column(

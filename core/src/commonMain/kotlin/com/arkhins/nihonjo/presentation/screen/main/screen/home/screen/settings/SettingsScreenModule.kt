@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings
 
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.FuriganaSettingItem
 import org.koin.core.qualifier.qualifier
 import org.koin.dsl.module
 import com.arkhins.nihonjo.presentation.multiplatformViewModel
@@ -9,6 +10,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.VoiceSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.WritingHintSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.HapticsSettingItem
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.PitchLineSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.DailyResetTimeSettingItem
 
 val defaultSettingItemsQualifier = qualifier("default_setting_items")
@@ -29,10 +31,12 @@ val settingsScreenModule = module {
             ThemeSettingItem(themeManager = get()),
             SystemFontSettingItem(themeManager = get()),
             DefaultHomeTabSettingItem(appPreferences = get()),
+            FuriganaSettingItem(appPreferences = get()),
             DailyResetTimeSettingItem(appPreferences = get()),
             VoiceSettingItem(speech = get(), appPreferences = get()),
             WritingHintSettingItem(practicePreferences = get()),
-            HapticsSettingItem(haptics = get())
+            HapticsSettingItem(haptics = get()),
+            PitchLineSettingItem(pitchLine = get())
         )
     }
 

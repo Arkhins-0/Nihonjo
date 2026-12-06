@@ -61,6 +61,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
@@ -70,6 +71,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalFocusManager
@@ -137,7 +139,9 @@ fun SearchScreenUI(
     onCharacterClick: (String) -> Unit,
     onWordClick: (JapaneseWord) -> Unit,
     onScrolledToEnd: () -> Unit,
-    onWordFeedback: (JapaneseWord) -> Unit
+    onWordFeedback: (JapaneseWord) -> Unit,
+    drawState: State<SearchScreenContract.DrawSearchState> = rememberUpdatedState(SearchScreenContract.DrawSearchState()),
+    onDrawStrokes: (List<Path>) -> Unit = {}
 ) {
 
     val coroutineScope = rememberCoroutineScope()
@@ -148,6 +152,14 @@ fun SearchScreenUI(
     }
     val selectedRadicalsState = rememberSaveable() {
         mutableStateOf(emptySet<String>())
+    }
+
+    // Draw to search: the pad under the field, and what is drawn on it.
+    val isDrawOpen = rememberSaveable { mutableStateOf(false) }
+    val drawnStrokes = remember { mutableStateOf(emptyList<Path>()) }
+    val clearDrawing = {
+        drawnStrokes.value = emptyList()
+        onDrawStrokes(emptyList())
     }
 
     LaunchedEffect(Unit) {
@@ -217,10 +229,39 @@ fun SearchScreenUI(
                                 onRadicalsSectionExpanded()
                             }
                         },
-                        onSearchAction = rememberCurrentSearch
+                        onSearchAction = rememberCurrentSearch,
+                        isDrawOpen = isDrawOpen.value,
+                        onToggleDraw = {
+                            if (isDrawOpen.value) clearDrawing()
+                            isDrawOpen.value = !isDrawOpen.value
+                        }
                     )
                     LatinHint(searchText)
                 }
+            }
+
+            // Outside the part that folds away on scrolling, so the pad stays while the words are read.
+            AnimatedVisibility(
+                visible = isDrawOpen.value,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                DrawSearchPad(
+                    strokes = drawnStrokes,
+                    state = drawState,
+                    onStrokesChanged = onDrawStrokes,
+                    onCandidateClick = { character ->
+                        // Like a kanji found by its radicals: it goes into the search.
+                        inputState.value = inputState.value.run {
+                            TextFieldValue(
+                                text = text + character,
+                                selection = TextRange(text.length + character.length)
+                            )
+                        }
+                        clearDrawing()
+                    },
+                    modifier = Modifier.padding(bottom = 6.dp)
+                )
             }
 
             Box(
@@ -280,12 +321,14 @@ fun SearchScreenUI(
 
 // region Search field
 
-/** The pill field: "English, romaji or 日本語", a clear button while typing, and 部 for radicals. */
+/** The pill field: "English, romaji or 日本語", a clear button while typing, 部 for radicals and 書 to draw a kanji. */
 @Composable
 private fun SearchField(
     inputState: MutableState<TextFieldValue>,
     onOpenRadicalSearch: () -> Unit,
-    onSearchAction: () -> Unit
+    onSearchAction: () -> Unit,
+    isDrawOpen: Boolean,
+    onToggleDraw: () -> Unit
 ) {
 
     var enteredText by inputState
@@ -373,6 +416,29 @@ private fun SearchField(
                 fontWeight = FontWeight.Bold,
                 fontSize = 16.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        // Draw to search: opens the pad to write a kanji with a finger; solid red while it is open.
+        Box(
+            modifier = Modifier
+                .size(38.dp)
+                .clip(CircleShape)
+                .background(if (isDrawOpen) StudyTint.Kanji.color else StudyTint.Kanji.soft)
+                .clickable {
+                    haptic(Haptic.Tick)
+                    // The keyboard would cover the pad.
+                    if (!isDrawOpen) focusManager.clearFocus()
+                    onToggleDraw()
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "書",
+                fontFamily = MaterialTheme.japaneseFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp,
+                color = if (isDrawOpen) Color.White else StudyTint.Kanji.color
             )
         }
     }
@@ -740,11 +806,14 @@ private fun ListContent(
                 }
             }
 
+            val isSearchDone = !screenState.isLoading && screenState.query == searchText
+            // No count until the search has finished, so it never flashes "· 0" first.
+            val wordCount = if (isSearchDone) " · ${formatCount(currentWordsState.totalCount)}" else ""
             stickyHeader {
                 Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)) {
                     if (level != null) {
                         EditorialSection(
-                            english = "$level words · ${formatCount(currentWordsState.totalCount)}",
+                            english = "$level words$wordCount",
                             japanese = "級"
                         ) {
                             Text(
@@ -763,14 +832,13 @@ private fun ListContent(
                         }
                     } else {
                         EditorialSection(
-                            english = "Words · ${formatCount(currentWordsState.totalCount)}",
+                            english = "Words$wordCount",
                             japanese = "語"
                         )
                     }
                 }
             }
 
-            val isSearchDone = !screenState.isLoading && screenState.query == searchText
             if (currentWordsState.items.isEmpty() && level == null && isSearchDone && searchText.isNotBlank()) {
                 item {
                     EditorialNote("No words found for “${searchText.trim()}”.")

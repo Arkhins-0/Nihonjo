@@ -10,14 +10,32 @@
     <!-- Taps are felt through the vibrator (You > Vibration on touch). -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- Lets the app see the phone's text-to-speech engine (Android 11+), for the Japanese voice. -->
+    <!-- Saying sentences back: the speech recognition hears them, and the pitch line records them. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Lets the app see the phone's text-to-speech engine and speech recognition (Android 11+),
+         for the Japanese voice and the speaking check. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
     </queries>
 
     <application>
+
+        <!-- Read anything: lends the camera app a file to save its photo into, for Photo text. -->
+        <provider
+            android:name="com.arkhins.nihonjo.presentation.screen.main.screen.reader.PhotoTextFileProvider"
+            android:authorities="${applicationId}.phototext"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/photo_text_paths" />
+        </provider>
 
         <!-- Home-screen widget: what is left of today's study. -->
         <receiver
@@ -32,7 +50,72 @@
                 android:resource="@xml/today_widget_info" />
         </receiver>
 
-        <!-- Refreshes the widget whenever the app goes to the background. -->
+        <!-- Home-screen widget: a kanji of the day. -->
+        <receiver
+            android:name="com.arkhins.nihonjo.widget.KanjiOfTheDayWidgetReceiver"
+            android:exported="true"
+            android:label="@string/kanji_of_the_day_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kanji_of_the_day_widget_info" />
+        </receiver>
+
+        <!-- Home-screen widget: the word of the day. -->
+        <receiver
+            android:name="com.arkhins.nihonjo.widget.WordOfTheDayWidgetReceiver"
+            android:exported="true"
+            android:label="@string/word_of_the_day_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/word_of_the_day_widget_info" />
+        </receiver>
+
+        <!-- Home-screen widget: the reviews left. -->
+        <receiver
+            android:name="com.arkhins.nihonjo.widget.ReviewsWidgetReceiver"
+            android:exported="true"
+            android:label="@string/reviews_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/reviews_widget_info" />
+        </receiver>
+
+        <!-- Home-screen widget: the streak and the last seven days. -->
+        <receiver
+            android:name="com.arkhins.nihonjo.widget.StreakWidgetReceiver"
+            android:exported="true"
+            android:label="@string/streak_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/streak_widget_info" />
+        </receiver>
+
+        <!-- Home-screen widget, 4x2: all of the above in one. -->
+        <receiver
+            android:name="com.arkhins.nihonjo.widget.StudyWidgetReceiver"
+            android:exported="true"
+            android:label="@string/study_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/study_widget_info" />
+        </receiver>
+
+        <!-- Refreshes the widgets whenever the app goes to the background. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"

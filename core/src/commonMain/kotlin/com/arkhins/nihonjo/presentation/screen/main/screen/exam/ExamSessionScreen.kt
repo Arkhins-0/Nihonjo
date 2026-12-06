@@ -59,6 +59,7 @@ import com.arkhins.nihonjo.core.exam.ExamQuestion
 import com.arkhins.nihonjo.core.exam.ExamSection
 import com.arkhins.nihonjo.core.exam.PassMark
 import com.arkhins.nihonjo.core.exam.paperName
+import com.arkhins.nihonjo.core.exam.ExamPace
 import com.arkhins.nihonjo.core.exam.typeGrade
 import com.arkhins.nihonjo.presentation.common.InvertedButton
 import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
@@ -90,6 +91,9 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.Furigan
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.NoticeCard
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamSessionScreenContract.MistakesState
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamSessionScreenContract.ScreenState
+import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningSceneCard
+import com.arkhins.nihonjo.presentation.screen.main.screen.listening.PictureChoices
+import com.arkhins.nihonjo.presentation.screen.main.screen.listening.PictureThumbnail
 
 @Composable
 fun ExamSessionScreen(
@@ -696,6 +700,9 @@ private fun QuestionBody(
 
     if (question.audio != null) player()
 
+    // A scene question: the picture with the arrow at the person who speaks.
+    question.scene?.let { ListeningSceneCard(it) }
+
     // Short prompts (a word or a kanji) are shown large; sentences at reading size.
     val prompt = question.prompt
     when {
@@ -732,6 +739,15 @@ private fun QuestionBody(
 
     if (question.isOrdering) {
         OrderingInput(question, response.orEmpty(), showFurigana, onRespond)
+    } else if (question.choicePictures.isNotEmpty()) {
+        // A task asked with pictures: four numbered tiles, picked like any choice.
+        PictureChoices(
+            question = question,
+            stateOf = { index -> if (response == listOf(index)) ChoiceState.Selected else ChoiceState.Idle },
+            showFurigana = showFurigana,
+            onPick = { index -> onRespond(if (response == listOf(index)) null else listOf(index)) },
+            tint = question.section.tint
+        )
     } else {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             question.choices.forEachIndexed { index, choice ->
@@ -933,7 +949,11 @@ private fun ResultsUI(
 
     Box(Modifier.fillMaxSize()) {
     EditorialPage(
-        title = if (state.passed) "Passed" else "Not passed yet",
+        title = when {
+            config.redo -> "Mistakes redone"
+            state.passed -> "Passed"
+            else -> "Not passed yet"
+        },
         glyph = "結",
         eyebrow = config.title,
         onBack = onDone
@@ -967,7 +987,7 @@ private fun ResultsUI(
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.primary
                 )
-                Text(
+                if (!config.redo) Text(
                     text = if (state.passed) "PASS" else "FAIL",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.ExtraBold,
@@ -979,7 +999,11 @@ private fun ResultsUI(
             }
         }
 
-        EditorialNote(
+        if (config.redo) EditorialNote(
+            "Each question you got right counts towards leaving your mistakes; it leaves at " +
+                    "${com.arkhins.nihonjo.core.exam.MistakeBank.RightToClear} right. One you got wrong starts its count again. " +
+                    "Took ${ExamPace.duration(state.seconds)}."
+        ) else EditorialNote(
             buildString {
                 if (state.timedOut) append("Time ran out, so the test finished on its own. ")
                 append("Estimated pass mark: ${PassMark.total(config.level, config.mock)}% overall")
@@ -1060,6 +1084,8 @@ private fun ResultsUI(
             }
         }
 
+        PaceSection(state)
+
         EditorialSection("Mistakes", "復習")
         val wrong = state.total - state.correct
         if (wrong == 0) EditorialNote("No mistakes to review. Well done.") else when (val mistakes = state.mistakes) {
@@ -1097,7 +1123,7 @@ private fun ResultsUI(
         }
         state.exam.questions.forEachIndexed { index, question ->
             val response = state.answers[question.id]
-            if (!onlyWrong || !question.isCorrect(response)) AnswerReview(index, question, response, state.exam.config.level)
+            if (!onlyWrong || !question.isCorrect(response)) AnswerReview(index, question, response, state.exam.config.level, state.spent[question.id])
         }
 
         Spacer(Modifier.size(12.dp))
@@ -1111,8 +1137,69 @@ private fun ResultsUI(
     }
 }
 
+/**
+ * Time per part: how long each part took and, in a timed test, against its share of the time
+ * ("Reading · 14 min · 3 min over"). The slowest questions are named, to show where time went.
+ */
 @Composable
-private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>?, level: JlptLevel) {
+private fun PaceSection(state: ScreenState.Finished) {
+    if (state.spent.isEmpty()) return
+    val budget = remember(state.exam) { ExamPace.budget(state.exam) }
+    val spent = remember(state.exam, state.spent) { ExamPace.spent(state.exam, state.spent) }
+    val error = MaterialTheme.colorScheme.error
+    val success = MaterialTheme.extraColorScheme.success
+    EditorialSection("Time", "時間")
+    val over = budget.mapNotNull { (section, seconds) ->
+        val used = spent[section] ?: return@mapNotNull null
+        (section to used - seconds).takeIf { it.second >= 60 }
+    }.maxByOrNull { it.second }
+    EditorialNote(
+        when {
+            budget.isEmpty() -> "How long each part took. The test had no timer."
+            over != null -> "${over.first.label} took ${ExamPace.duration(over.second / 30 * 30)} more than its share of the time. " +
+                    "On the day, move on from a question that holds you up and come back to it."
+            else -> "Every part kept to its share of the time."
+        }
+    )
+    ExamSection.entries.forEach { section ->
+        val used = spent[section] ?: return@forEach
+        val count = state.exam.questions.count { it.section == section }
+        val share = budget[section]
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("${section.label}  ${section.japanese}", style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    "${ExamPace.duration(used)} · about ${ExamPace.duration(used / count.coerceAtLeast(1))} a question",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            if (share != null && share > 0) {
+                val verdict = ExamPace.against(used, share)
+                val color = when {
+                    verdict.endsWith("over") -> error
+                    else -> success
+                }
+                Text(
+                    verdict,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = color,
+                    modifier = Modifier.clip(RoundedCornerShape(10.dp))
+                        .background(color.copy(alpha = 0.12f))
+                        .padding(horizontal = 10.dp, vertical = 5.dp)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>?, level: JlptLevel, spentMs: Long? = null) {
     val right = question.isCorrect(response)
     val success = MaterialTheme.extraColorScheme.success
     val error = MaterialTheme.colorScheme.error
@@ -1133,8 +1220,10 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
                 Text("${index + 1}", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.ExtraBold, color = verdictColor)
             }
             Text(
-                question.passage?.let { "${question.kind.instruction} · ${stripFuriganaMarkup(it.title)}" }
-                    ?: question.kind.instruction,
+                (question.passage?.let { "${question.kind.instruction} · ${stripFuriganaMarkup(it.title)}" }
+                    ?: question.kind.instruction) +
+                        // How long the question took, where it was timed.
+                        (spentMs?.takeIf { it >= 1000 }?.let { " · ${ExamPace.duration(it / 1000)}" } ?: ""),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f)
@@ -1171,6 +1260,7 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
                 }
                 spoken?.let { PlayButton(it) }
             }
+            question.scene?.let { ListeningSceneCard(it) }
         }
 
         if (question.isOrdering) {
@@ -1211,6 +1301,9 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
                     },
                     onClick = { }
                 ) {
+                    question.choicePictures.getOrNull(choiceIndex)?.let {
+                        PictureThumbnail(it, Modifier.padding(end = 12.dp))
+                    }
                     Column(Modifier.weight(1f)) {
                         Text(
                             text = (if (question.choicesSpoken) "${choiceIndex + 1}  " else "") +

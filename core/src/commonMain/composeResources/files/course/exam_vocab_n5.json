@@ -1,0 +1,998 @@
+{
+ "level": "N5",
+ "context": [
+  {
+   "id": "n5-ctx-001",
+   "sentence": "寒[さむ]いですから、まどを（　）ください。",
+   "choices": [
+    "つけて",
+    "しめて",
+    "あけて",
+    "けして"
+   ],
+   "answer": 1,
+   "en": "It's cold, so please close the window.",
+   "reasons": [
+    "つける is to turn on (a light, the TV), not for windows.",
+    "しめる is to close: you close the window when it is cold.",
+    "あける is to open: opening it would make the room colder.",
+    "けす is to turn off or put out, not for windows."
+   ]
+  },
+  {
+   "id": "n5-ctx-002",
+   "sentence": "この へやは 暗[くら]いですね。電気[でんき]を（　）ください。",
+   "choices": [
+    "けして",
+    "しめて",
+    "はいて",
+    "つけて"
+   ],
+   "answer": 3,
+   "en": "This room is dark, isn't it? Please turn on the light.",
+   "reasons": [
+    "けす is to turn off: that would make it darker.",
+    "しめる is to close a door or window, not a light.",
+    "はく is to put on shoes or trousers.",
+    "つける is to turn on: a dark room needs the light on."
+   ]
+  },
+  {
+   "id": "n5-ctx-003",
+   "sentence": "毎朝[まいあさ]、シャワーを（　）。",
+   "choices": [
+    "いれます",
+    "あびます",
+    "あらいます",
+    "はいります"
+   ],
+   "answer": 1,
+   "en": "I take a shower every morning.",
+   "reasons": [
+    "いれる is to put in or make (tea); it is not used for showers.",
+    "シャワーを あびる is the set phrase for taking a shower.",
+    "あらう is to wash something; you wash your body, not the shower.",
+    "はいる goes with おふろに (get in the bath), not シャワーを."
+   ]
+  },
+  {
+   "id": "n5-ctx-004",
+   "sentence": "わたしは 毎日[まいにち] めがねを（　）います。",
+   "choices": [
+    "かけて",
+    "きて",
+    "かぶって",
+    "はいて"
+   ],
+   "answer": 0,
+   "en": "I wear glasses every day.",
+   "reasons": [
+    "Glasses take かける: めがねを かける.",
+    "きる is for shirts, coats and clothes on the upper body.",
+    "かぶる is for hats and caps on the head.",
+    "はく is for shoes, socks and trousers."
+   ]
+  },
+  {
+   "id": "n5-ctx-005",
+   "sentence": "さむいので、ぼうしを（　）出[で]かけます。",
+   "choices": [
+    "かけて",
+    "しめて",
+    "はいて",
+    "かぶって"
+   ],
+   "answer": 3,
+   "en": "It's cold, so I'll put on a hat and go out.",
+   "reasons": [
+    "かける is for glasses and phones, not for hats.",
+    "しめる is to close, or to fasten a tie or belt.",
+    "はく is for shoes and trousers.",
+    "A hat takes かぶる: ぼうしを かぶる."
+   ]
+  },
+  {
+   "id": "n5-ctx-006",
+   "sentence": "雨[あめ]が ふって いますから、（　）を もって いきましょう。",
+   "choices": [
+    "きって",
+    "かさ",
+    "はがき",
+    "とけい"
+   ],
+   "answer": 1,
+   "en": "It's raining, so let's take an umbrella.",
+   "reasons": [
+    "きって is a stamp.",
+    "かさ (umbrella) is what you take because it is raining.",
+    "はがき is a postcard.",
+    "とけい is a watch or clock; it has nothing to do with rain."
+   ]
+  },
+  {
+   "id": "n5-ctx-007",
+   "sentence": "わからない ことばは（　）で しらべます。",
+   "choices": [
+    "ざっし",
+    "しんぶん",
+    "てがみ",
+    "じしょ"
+   ],
+   "answer": 3,
+   "en": "I look up words I don't know in the dictionary.",
+   "reasons": [
+    "ざっし is a magazine; you read it, you don't look up words in it.",
+    "しんぶん is a newspaper; it does not explain words.",
+    "てがみ is a letter.",
+    "じしょ (dictionary) is where you look up words."
+   ]
+  },
+  {
+   "id": "n5-ctx-008",
+   "sentence": "この にもつは とても（　）ですから、ひとりでは もてません。",
+   "choices": [
+    "みじかい",
+    "かるい",
+    "ひくい",
+    "おもい"
+   ],
+   "answer": 3,
+   "en": "This bag is very heavy, so I can't carry it alone.",
+   "reasons": [
+    "みじかい means short in length.",
+    "かるい means light; a light bag is easy to carry.",
+    "ひくい means low or short (height), not weight.",
+    "おもい means heavy: that is why one person can't carry it."
+   ]
+  },
+  {
+   "id": "n5-ctx-009",
+   "sentence": "きのうは 頭[あたま]が（　）、学校[がっこう]を 休[やす]みました。",
+   "choices": [
+    "ひろくて",
+    "おおきくて",
+    "いたくて",
+    "たかくて"
+   ],
+   "answer": 2,
+   "en": "Yesterday I had a headache, so I stayed home from school.",
+   "reasons": [
+    "ひろい means wide or spacious.",
+    "おおきい means big; a big head is not a reason to stay home.",
+    "あたまが いたい is a headache: a good reason to miss school.",
+    "たかい means tall or expensive; it doesn't describe a head."
+   ]
+  },
+  {
+   "id": "n5-ctx-010",
+   "sentence": "駅[えき]まで タクシーに（　）。",
+   "choices": [
+    "のりました",
+    "おりました",
+    "わたりました",
+    "はいりました"
+   ],
+   "answer": 0,
+   "en": "I took a taxi to the station.",
+   "reasons": [
+    "タクシーに のる is to ride a taxi; まで shows where it took you.",
+    "おりる is to get off; you can't get off 'to' the station.",
+    "わたる is to cross a road or bridge.",
+    "はいる is to enter a room or building, not a vehicle you ride."
+   ]
+  },
+  {
+   "id": "n5-ctx-011",
+   "sentence": "「すみません、この りんごは（　）ですか。」「一[ひと]つ 百円[ひゃくえん]です。」",
+   "choices": [
+    "いくら",
+    "いくつ",
+    "どこ",
+    "どれ"
+   ],
+   "answer": 0,
+   "en": "\"Excuse me, how much are these apples?\" \"They're 100 yen each.\"",
+   "reasons": [
+    "いくら asks the price: the answer gives a price.",
+    "いくつ asks how many; the answer is a price, not a number of apples.",
+    "どこ asks where.",
+    "どれ asks which one."
+   ]
+  },
+  {
+   "id": "n5-ctx-012",
+   "sentence": "わたしの へやは この ビルの 三[さん]（　）に あります。",
+   "choices": [
+    "本[ほん]",
+    "階[がい]",
+    "台[だい]",
+    "枚[まい]"
+   ],
+   "answer": 1,
+   "en": "My room is on the third floor of this building.",
+   "reasons": [
+    "本 counts long thin things like pens and bottles.",
+    "階 counts floors of a building: 三階 (third floor).",
+    "台 counts machines and vehicles.",
+    "枚 counts flat things like paper and shirts."
+   ]
+  },
+  {
+   "id": "n5-ctx-013",
+   "sentence": "テーブルの 上[うえ]に おさらが 五[ご]（　）あります。",
+   "choices": [
+    "さつ",
+    "ひき",
+    "ほん",
+    "まい"
+   ],
+   "answer": 3,
+   "en": "There are five plates on the table.",
+   "reasons": [
+    "さつ counts books and notebooks.",
+    "ひき counts small animals like dogs and cats.",
+    "ほん counts long thin things like pencils.",
+    "まい counts flat things, and plates are flat."
+   ]
+  },
+  {
+   "id": "n5-ctx-014",
+   "sentence": "田中[たなか]さんは 歌[うた]が とても（　）です。",
+   "choices": [
+    "じょうず",
+    "べんり",
+    "しずか",
+    "げんき"
+   ],
+   "answer": 0,
+   "en": "Tanaka is very good at singing.",
+   "reasons": [
+    "〜が じょうず means good at something: good at singing.",
+    "べんり means convenient; songs are not convenient.",
+    "しずか means quiet; a quiet song is not 'うたが しずか' about a person.",
+    "げんき means healthy or lively; うたが げんき is not said."
+   ]
+  },
+  {
+   "id": "n5-ctx-015",
+   "sentence": "この 店[みせ]の ケーキは（　）ですね。毎日[まいにち] 食[た]べたいです。",
+   "choices": [
+    "せまい",
+    "おいしい",
+    "いたい",
+    "まずい"
+   ],
+   "answer": 1,
+   "en": "The cake at this shop is delicious, isn't it? I want to eat it every day.",
+   "reasons": [
+    "せまい means narrow or small (a room), not taste.",
+    "おいしい (tasty) explains why you want it every day.",
+    "いたい means painful.",
+    "まずい means it tastes bad; you wouldn't want it daily."
+   ]
+  },
+  {
+   "id": "n5-ctx-016",
+   "sentence": "きのう 友[とも]だちに 手紙[てがみ]を（　）。",
+   "choices": [
+    "出[だ]しました",
+    "聞[き]きました",
+    "歌[うた]いました",
+    "答[こた]えました"
+   ],
+   "answer": 0,
+   "en": "Yesterday I sent a letter to a friend.",
+   "reasons": [
+    "てがみを だす is to send (post) a letter.",
+    "きく is to listen or ask; you don't listen to a letter.",
+    "うたう is to sing a song.",
+    "こたえる is to answer; you answer a question, not a letter here."
+   ]
+  },
+  {
+   "id": "n5-ctx-017",
+   "sentence": "毎朝[まいあさ]、ごはんの あとで 歯[は]を（　）。",
+   "choices": [
+    "ひきます",
+    "みがきます",
+    "あびます",
+    "さします"
+   ],
+   "answer": 1,
+   "en": "Every morning I brush my teeth after breakfast.",
+   "reasons": [
+    "ひく is to pull, or to play the piano or guitar.",
+    "はを みがく is to brush your teeth.",
+    "あびる is for showers.",
+    "さす is to put up an umbrella."
+   ]
+  },
+  {
+   "id": "n5-ctx-018",
+   "sentence": "「（　）は 何曜日[なんようび]ですか。」「水曜日[すいようび]です。」",
+   "choices": [
+    "きょう",
+    "ことし",
+    "せんげつ",
+    "けさ"
+   ],
+   "answer": 0,
+   "en": "\"What day of the week is it today?\" \"It's Wednesday.\"",
+   "reasons": [
+    "きょう (today) has a day of the week.",
+    "ことし is this year; a year has no day of the week.",
+    "せんげつ is last month; a month has no day of the week.",
+    "けさ is this morning; you ask the day with きょう, not けさ."
+   ]
+  },
+  {
+   "id": "n5-ctx-019",
+   "sentence": "この 川[かわ]は とても（　）ですから、およがないで ください。",
+   "choices": [
+    "あまい",
+    "ふかい",
+    "うすい",
+    "わかい"
+   ],
+   "answer": 1,
+   "en": "This river is very deep, so please don't swim in it.",
+   "reasons": [
+    "あまい means sweet (taste).",
+    "ふかい means deep: deep water is a reason not to swim.",
+    "うすい means thin, or weak (taste, colour).",
+    "わかい means young, for people."
+   ]
+  },
+  {
+   "id": "n5-ctx-020",
+   "sentence": "先生[せんせい]に わからない ことを（　）。",
+   "choices": [
+    "こたえました",
+    "れんしゅうしました",
+    "べんきょうしました",
+    "しつもんしました"
+   ],
+   "answer": 3,
+   "en": "I asked the teacher about things I didn't understand.",
+   "reasons": [
+    "こたえる is to answer; the teacher answers, not you.",
+    "れんしゅうする is to practise; you don't practise 'to the teacher'.",
+    "べんきょうする takes を directly; 'to the teacher' doesn't fit.",
+    "しつもんする is to ask a question: you ask the teacher what you don't know."
+   ]
+  },
+  {
+   "id": "n5-ctx-021",
+   "sentence": "えいがは 七時[しちじ]に（　）、九時[くじ]に おわります。",
+   "choices": [
+    "きえて",
+    "しまって",
+    "はじまって",
+    "あいて"
+   ],
+   "answer": 2,
+   "en": "The film starts at seven and ends at nine.",
+   "reasons": [
+    "きえる is to go out (lights) or disappear.",
+    "しまる is to close, for doors and shops, not films.",
+    "はじまる (to start) pairs with おわる (to end).",
+    "あく is to open, for doors and shops."
+   ]
+  },
+  {
+   "id": "n5-ctx-022",
+   "sentence": "ここは 図書館[としょかん]ですから、（　）して ください。",
+   "choices": [
+    "じょうぶに",
+    "ゆうめいに",
+    "しずかに",
+    "にぎやかに"
+   ],
+   "answer": 2,
+   "en": "This is a library, so please be quiet.",
+   "reasons": [
+    "じょうぶ means strong or sturdy, for things.",
+    "ゆうめい means famous; you can't be asked to 'become famous' here.",
+    "しずかに する is to be quiet, as you should in a library.",
+    "にぎやか means lively and noisy, the opposite."
+   ]
+  },
+  {
+   "id": "n5-ctx-023",
+   "sentence": "きのうは あつかったので、つめたい ジュースを たくさん（　）。",
+   "choices": [
+    "たべました",
+    "かぶりました",
+    "すいました",
+    "のみました"
+   ],
+   "answer": 3,
+   "en": "It was hot yesterday, so I drank a lot of cold juice.",
+   "reasons": [
+    "たべる is for food, not drinks.",
+    "かぶる is to put on a hat.",
+    "すう is to breathe in or smoke.",
+    "Juice is drunk: のむ."
+   ]
+  },
+  {
+   "id": "n5-ctx-024",
+   "sentence": "わたしの うちは 駅[えき]から（　）ですから、べんりです。",
+   "choices": [
+    "ちかい",
+    "ふるい",
+    "とおい",
+    "おそい"
+   ],
+   "answer": 0,
+   "en": "My house is close to the station, so it's convenient.",
+   "reasons": [
+    "ちかい (near) makes it convenient.",
+    "ふるい means old; it doesn't go with から.",
+    "とおい means far; far from the station is not convenient.",
+    "おそい means slow or late."
+   ]
+  },
+  {
+   "id": "n5-ctx-025",
+   "sentence": "あには せが とても（　）です。",
+   "choices": [
+    "ふとい",
+    "おおい",
+    "たかい",
+    "ながい"
+   ],
+   "answer": 2,
+   "en": "My older brother is very tall.",
+   "reasons": [
+    "ふとい means thick or fat, not tall.",
+    "おおい means many.",
+    "せが たかい is the phrase for being tall.",
+    "ながい means long; height uses たかい."
+   ]
+  },
+  {
+   "id": "n5-ctx-026",
+   "sentence": "たんじょうびに 母[はは]から とけいを（　）。",
+   "choices": [
+    "かしました",
+    "うりました",
+    "もらいました",
+    "あげました"
+   ],
+   "answer": 2,
+   "en": "I got a watch from my mother for my birthday.",
+   "reasons": [
+    "かす is to lend.",
+    "うる is to sell.",
+    "から + もらう: I received it from my mother.",
+    "あげる is to give; with はは から it doesn't work."
+   ]
+  },
+  {
+   "id": "n5-ctx-027",
+   "sentence": "「この ペン、（　）いいですか。」「はい、どうぞ。」",
+   "choices": [
+    "こわしても",
+    "つかっても",
+    "わすれても",
+    "なくしても"
+   ],
+   "answer": 1,
+   "en": "\"May I use this pen?\" \"Yes, go ahead.\"",
+   "reasons": [
+    "こわす is to break; nobody asks to break it.",
+    "つかっても いいですか asks to use it; どうぞ fits.",
+    "わすれる is to forget; it doesn't make a request.",
+    "なくす is to lose; nobody asks if they may lose a pen."
+   ]
+  },
+  {
+   "id": "n5-ctx-028",
+   "sentence": "部屋[へや]が きたないですから、（　）を しましょう。",
+   "choices": [
+    "そうじ",
+    "せんたく",
+    "かいもの",
+    "りょうり"
+   ],
+   "answer": 0,
+   "en": "The room is dirty, so let's clean it.",
+   "reasons": [
+    "そうじ is cleaning a room.",
+    "せんたく is doing the laundry, for clothes.",
+    "かいもの is shopping.",
+    "りょうり is cooking."
+   ]
+  },
+  {
+   "id": "n5-ctx-029",
+   "sentence": "おなかが（　）から、なにか 食[た]べましょう。",
+   "choices": [
+    "こみました",
+    "あきました",
+    "すきました",
+    "ひきました"
+   ],
+   "answer": 2,
+   "en": "I'm hungry, so let's eat something.",
+   "reasons": [
+    "こむ is to be crowded, for trains and shops.",
+    "あく is to open or become empty (a seat).",
+    "おなかが すく is to get hungry.",
+    "ひく goes with かぜ (catch a cold)."
+   ]
+  },
+  {
+   "id": "n5-ctx-030",
+   "sentence": "かぜを（　）、学校[がっこう]を 休[やす]みました。",
+   "choices": [
+    "とって",
+    "して",
+    "ひいて",
+    "もって"
+   ],
+   "answer": 2,
+   "en": "I caught a cold, so I stayed home from school.",
+   "reasons": [
+    "とる is to take; かぜを とる is not said.",
+    "かぜを する is not said.",
+    "かぜを ひく is to catch a cold.",
+    "もつ is to hold or carry."
+   ]
+  }
+ ],
+ "paraphrase": [
+  {
+   "id": "n5-par-001",
+   "sentence": "【おととい】 デパートへ 行[い]きました。",
+   "choices": [
+    "みっか まえに デパートへ 行[い]きました。",
+    "ふつか まえに デパートへ 行[い]きました。",
+    "きのう デパートへ 行[い]きました。",
+    "あさって デパートへ 行[い]きました。"
+   ],
+   "answer": 1,
+   "en": "I went to the department store the day before yesterday.",
+   "reasons": [
+    "みっか まえ is three days ago.",
+    "おととい is two days ago: ふつか まえ.",
+    "きのう is yesterday, one day ago.",
+    "あさって is the day after tomorrow."
+   ]
+  },
+  {
+   "id": "n5-par-002",
+   "sentence": "この へやは 【くらい】です。",
+   "choices": [
+    "この へやは あかるいです。",
+    "この へやは しずかでは ありません。",
+    "この へやは あかるくないです。",
+    "この へやは ひろくないです。"
+   ],
+   "answer": 2,
+   "en": "This room is dark.",
+   "reasons": [
+    "あかるい is bright, the opposite.",
+    "しずかでは ありません is not quiet.",
+    "くらい (dark) means not bright: あかるくない.",
+    "ひろくない is not spacious."
+   ]
+  },
+  {
+   "id": "n5-par-003",
+   "sentence": "田中[たなか]さんは 【りょうしん】と すんで います。",
+   "choices": [
+    "田中[たなか]さんは お父[とう]さんと お母[かあ]さんと すんで います。",
+    "田中[たなか]さんは お兄[にい]さんと お姉[ねえ]さんと すんで います。",
+    "田中[たなか]さんは おじいさんと おばあさんと すんで います。",
+    "田中[たなか]さんは 子[こ]どもたちと すんで います。"
+   ],
+   "answer": 0,
+   "en": "Tanaka lives with his parents.",
+   "reasons": [
+    "りょうしん means parents: father and mother.",
+    "Older brother and sister are きょうだい, not parents.",
+    "Grandfather and grandmother are そふ and そぼ.",
+    "Children are not parents."
+   ]
+  },
+  {
+   "id": "n5-par-004",
+   "sentence": "きょうは 【ひま】です。",
+   "choices": [
+    "きょうは いそがしくないです。",
+    "きょうは 休[やす]みでは ありません。",
+    "きょうは いそがしいです。",
+    "きょうは げんきです。"
+   ],
+   "answer": 0,
+   "en": "I'm free today.",
+   "reasons": [
+    "ひま means free, with nothing to do: not busy.",
+    "Not a day off is closer to busy, not free.",
+    "いそがしい is busy, the opposite.",
+    "げんき means well or lively, not free."
+   ]
+  },
+  {
+   "id": "n5-par-005",
+   "sentence": "わたしは 【まいばん】 にっきを 書[か]きます。",
+   "choices": [
+    "わたしは よるは あまり にっきを 書[か]きません。",
+    "わたしは ときどき よる にっきを 書[か]きます。",
+    "わたしは よるは いつも にっきを 書[か]きます。",
+    "わたしは あさは いつも にっきを 書[か]きます。"
+   ],
+   "answer": 2,
+   "en": "I write in my diary every night.",
+   "reasons": [
+    "あまり 〜ません is not often, the opposite.",
+    "ときどき is sometimes, not every night.",
+    "まいばん is every night: よるは いつも.",
+    "あさ is morning, not night."
+   ]
+  },
+  {
+   "id": "n5-par-006",
+   "sentence": "【だいどころ】で ちゃわんを あらいました。",
+   "choices": [
+    "りょうりを する ところで ちゃわんを あらいました。",
+    "ねる ところで ちゃわんを あらいました。",
+    "おふろに はいる ところで ちゃわんを あらいました。",
+    "せんたくを する ところで ちゃわんを あらいました。"
+   ],
+   "answer": 0,
+   "en": "I washed the rice bowls in the kitchen.",
+   "reasons": [
+    "だいどころ is the kitchen, the place where you cook.",
+    "The place to sleep is the bedroom.",
+    "The place for a bath is the ふろば.",
+    "The place to do laundry is not the kitchen."
+   ]
+  },
+  {
+   "id": "n5-par-007",
+   "sentence": "この みせは 【やすい】です。",
+   "choices": [
+    "この みせは ちかくないです。",
+    "この みせは おいしくないです。",
+    "この みせは たかいです。",
+    "この みせは たかくないです。"
+   ],
+   "answer": 3,
+   "en": "This shop is cheap.",
+   "reasons": [
+    "ちかくない is about distance.",
+    "おいしくない is about taste, not price.",
+    "たかい is expensive, the opposite.",
+    "やすい means cheap: not expensive."
+   ]
+  },
+  {
+   "id": "n5-par-008",
+   "sentence": "山田[やまだ]さんは わたしの 【おじ】です。",
+   "choices": [
+    "山田[やまだ]さんは わたしの 母[はは]の 姉[あね]です。",
+    "山田[やまだ]さんは わたしの 兄[あに]の 子[こ]どもです。",
+    "山田[やまだ]さんは わたしの 父[ちち]の 兄[あに]です。",
+    "山田[やまだ]さんは わたしの 父[ちち]の 父[ちち]です。"
+   ],
+   "answer": 2,
+   "en": "Mr. Yamada is my uncle.",
+   "reasons": [
+    "A mother's older sister is an aunt (おば).",
+    "A brother's child is a nephew or niece.",
+    "A father's older brother is an uncle (おじ).",
+    "A father's father is a grandfather."
+   ]
+  },
+  {
+   "id": "n5-par-009",
+   "sentence": "この えいがは 【つまらなかった】です。",
+   "choices": [
+    "この えいがは ながくなかったです。",
+    "この えいがは おもしろくなかったです。",
+    "この えいがは こわかったです。",
+    "この えいがは おもしろかったです。"
+   ],
+   "answer": 1,
+   "en": "This film was boring.",
+   "reasons": [
+    "ながくなかった is about length.",
+    "つまらない means boring: not interesting.",
+    "こわかった means scary.",
+    "おもしろかった is interesting, the opposite."
+   ]
+  },
+  {
+   "id": "n5-par-010",
+   "sentence": "【けさ】 コーヒーを のみました。",
+   "choices": [
+    "きょうの あさ コーヒーを のみました。",
+    "きのうの あさ コーヒーを のみました。",
+    "きょうの よる コーヒーを のみました。",
+    "きのうの よる コーヒーを のみました。"
+   ],
+   "answer": 0,
+   "en": "I drank coffee this morning.",
+   "reasons": [
+    "けさ is this morning: きょうの あさ.",
+    "きのうの あさ is yesterday morning.",
+    "きょうの よる is tonight.",
+    "きのうの よる is last night."
+   ]
+  },
+  {
+   "id": "n5-par-011",
+   "sentence": "きのう 【せんたく】を しました。",
+   "choices": [
+    "きのう かいものに 行[い]きました。",
+    "きのう へやを きれいに しました。",
+    "きのう ふくを あらいました。",
+    "きのう りょうりを つくりました。"
+   ],
+   "answer": 2,
+   "en": "I did the laundry yesterday.",
+   "reasons": [
+    "Going shopping is かいもの.",
+    "Making a room clean is そうじ.",
+    "せんたく is washing clothes.",
+    "Cooking is りょうり."
+   ]
+  },
+  {
+   "id": "n5-par-012",
+   "sentence": "この みちは 【せまい】です。",
+   "choices": [
+    "この みちは あかるいです。",
+    "この みちは ながくないです。",
+    "この みちは ひろいです。",
+    "この みちは ひろくないです。"
+   ],
+   "answer": 3,
+   "en": "This road is narrow.",
+   "reasons": [
+    "あかるい means bright.",
+    "ながくない is about length.",
+    "ひろい is wide, the opposite.",
+    "せまい means narrow: not wide."
+   ]
+  },
+  {
+   "id": "n5-par-013",
+   "sentence": "わたしは 【がいこく】に 行[い]きたいです。",
+   "choices": [
+    "わたしは 大[おお]きい まちに 行[い]きたいです。",
+    "わたしは 山[やま]の 上[うえ]に 行[い]きたいです。",
+    "わたしは ほかの くにに 行[い]きたいです。",
+    "わたしは あたらしい 学校[がっこう]に 行[い]きたいです。"
+   ],
+   "answer": 2,
+   "en": "I want to go abroad.",
+   "reasons": [
+    "A big town can be in your own country.",
+    "The top of a mountain is not a foreign country.",
+    "がいこく means a foreign country: another country.",
+    "A new school is not a foreign country."
+   ]
+  },
+  {
+   "id": "n5-par-014",
+   "sentence": "あには 【ゆうびんきょく】で はたらいて います。",
+   "choices": [
+    "あには えいがを 見[み]る ところで はたらいて います。",
+    "あには くすりを うって いる ところで はたらいて います。",
+    "あには きってや はがきを うって いる ところで はたらいて います。",
+    "あには 本[ほん]を かりる ところで はたらいて います。"
+   ],
+   "answer": 2,
+   "en": "My older brother works at the post office.",
+   "reasons": [
+    "Watching films is the cinema (えいがかん).",
+    "A shop selling medicine is a pharmacy.",
+    "The post office sells stamps and postcards.",
+    "Borrowing books is the library (としょかん)."
+   ]
+  },
+  {
+   "id": "n5-par-015",
+   "sentence": "【しょくどう】で ひるごはんを 食[た]べました。",
+   "choices": [
+    "およぐ ところで ひるごはんを 食[た]べました。",
+    "ごはんを 食[た]べる ところで ひるごはんを 食[た]べました。",
+    "本[ほん]を よむ ところで ひるごはんを 食[た]べました。",
+    "ねる ところで ひるごはんを 食[た]べました。"
+   ],
+   "answer": 1,
+   "en": "I ate lunch in the dining hall.",
+   "reasons": [
+    "A place for swimming is a pool.",
+    "しょくどう is a dining hall, a place for eating.",
+    "A place for reading is a library.",
+    "A place for sleeping is a bedroom."
+   ]
+  },
+  {
+   "id": "n5-par-016",
+   "sentence": "この もんだいは 【やさしい】です。",
+   "choices": [
+    "この もんだいは たいへんです。",
+    "この もんだいは むずかしいです。",
+    "この もんだいは ながいです。",
+    "この もんだいは かんたんです。"
+   ],
+   "answer": 3,
+   "en": "This question is easy.",
+   "reasons": [
+    "たいへん means hard work or terrible.",
+    "むずかしい is difficult, the opposite.",
+    "ながい means long.",
+    "やさしい here means easy: かんたん."
+   ]
+  },
+  {
+   "id": "n5-par-017",
+   "sentence": "きのうの 【ゆうがた】 雨[あめ]が ふりました。",
+   "choices": [
+    "きのうの ごぜん 十一時[じゅういちじ]ごろ 雨[あめ]が ふりました。",
+    "きのうの ごご 六時[ろくじ]ごろ 雨[あめ]が ふりました。",
+    "きのうの よる 十二時[じゅうにじ]ごろ 雨[あめ]が ふりました。",
+    "きのうの ごぜん 六時[ろくじ]ごろ 雨[あめ]が ふりました。"
+   ],
+   "answer": 1,
+   "en": "It rained yesterday evening.",
+   "reasons": [
+    "ごぜん 11 is late morning.",
+    "ゆうがた is early evening, around 6 p.m.",
+    "よる 12 is midnight, not evening.",
+    "ごぜん 6 is early morning."
+   ]
+  },
+  {
+   "id": "n5-par-018",
+   "sentence": "【おととし】 日本[にほん]に 来[き]ました。",
+   "choices": [
+    "二年[にねん] まえに 日本[にほん]に 来[き]ました。",
+    "きょねん 日本[にほん]に 来[き]ました。",
+    "三年[さんねん] まえに 日本[にほん]に 来[き]ました。",
+    "ことし 日本[にほん]に 来[き]ました。"
+   ],
+   "answer": 0,
+   "en": "I came to Japan the year before last.",
+   "reasons": [
+    "おととし is two years ago.",
+    "きょねん is last year, one year ago.",
+    "Three years ago is one year too many.",
+    "ことし is this year."
+   ]
+  },
+  {
+   "id": "n5-par-019",
+   "sentence": "あの 人[ひと]は 【せびろ】を きて います。",
+   "choices": [
+    "あの 人[ひと]は コートを きて います。",
+    "あの 人[ひと]は シャツを きて います。",
+    "あの 人[ひと]は セーターを きて います。",
+    "あの 人[ひと]は スーツを きて います。"
+   ],
+   "answer": 3,
+   "en": "That person is wearing a suit.",
+   "reasons": [
+    "A coat is worn over a suit.",
+    "A shirt is only one part of the outfit.",
+    "A sweater is not a suit.",
+    "せびろ is a man's suit: スーツ."
+   ]
+  },
+  {
+   "id": "n5-par-020",
+   "sentence": "この くつは 【あたらしくない】です。",
+   "choices": [
+    "この くつは やすいです。",
+    "この くつは ふるいです。",
+    "この くつは きれいです。",
+    "この くつは 大[おお]きいです。"
+   ],
+   "answer": 1,
+   "en": "These shoes are not new.",
+   "reasons": [
+    "やすい means cheap.",
+    "Not new means old: ふるい.",
+    "きれい means pretty or clean.",
+    "大きい means big."
+   ]
+  },
+  {
+   "id": "n5-par-021",
+   "sentence": "【あさって】 テストが あります。",
+   "choices": [
+    "きのうの まえの 日[ひ]に テストが あります。",
+    "きょうの つぎの 日[ひ]に テストが あります。",
+    "あしたの まえの 日[ひ]に テストが あります。",
+    "あしたの つぎの 日[ひ]に テストが あります。"
+   ],
+   "answer": 3,
+   "en": "I have a test the day after tomorrow.",
+   "reasons": [
+    "The day before yesterday is おととい.",
+    "The day after today is あした.",
+    "The day before tomorrow is today.",
+    "The day after tomorrow is the day after あした."
+   ]
+  },
+  {
+   "id": "n5-par-022",
+   "sentence": "この かばんは 【じょうぶ】です。",
+   "choices": [
+    "この かばんは すぐ こわれます。",
+    "この かばんは とても かるいです。",
+    "この かばんは とても たかいです。",
+    "この かばんは なかなか こわれません。"
+   ],
+   "answer": 3,
+   "en": "This bag is strong.",
+   "reasons": [
+    "Breaking easily is the opposite.",
+    "かるい means light, not strong.",
+    "たかい means expensive.",
+    "じょうぶ means strong: it doesn't break easily."
+   ]
+  },
+  {
+   "id": "n5-par-023",
+   "sentence": "わたしは うたを うたうのが 【へた】です。",
+   "choices": [
+    "わたしは うたを うたうのが じょうずでは ありません。",
+    "わたしは うたを うたうのが じょうずです。",
+    "わたしは うたを うたうのが きらいでは ありません。",
+    "わたしは うたを うたうのが すきです。"
+   ],
+   "answer": 0,
+   "en": "I'm bad at singing.",
+   "reasons": [
+    "へた means bad at: not good at.",
+    "じょうず is good at, the opposite.",
+    "きらいでは ありません is about liking, not skill.",
+    "すき is about liking, not skill."
+   ]
+  },
+  {
+   "id": "n5-par-024",
+   "sentence": "この へやは 【うるさい】です。",
+   "choices": [
+    "この へやは きれいでは ありません。",
+    "この へやは しずかでは ありません。",
+    "この へやは せまいです。",
+    "この へやは しずかです。"
+   ],
+   "answer": 1,
+   "en": "This room is noisy.",
+   "reasons": [
+    "きれいでは ない is not clean.",
+    "うるさい means noisy: not quiet.",
+    "せまい means small or cramped.",
+    "しずか is quiet, the opposite."
+   ]
+  },
+  {
+   "id": "n5-par-025",
+   "sentence": "あには 【いしゃ】です。",
+   "choices": [
+    "あには びょういんで びょうきの 人[ひと]を みて います。",
+    "あには ぎんこうで はたらいて います。",
+    "あには みせで くだものを うって います。",
+    "あには 学校[がっこう]で おしえて います。"
+   ],
+   "answer": 0,
+   "en": "My older brother is a doctor.",
+   "reasons": [
+    "いしゃ is a doctor, who sees sick people at a hospital.",
+    "Working at a bank is not a doctor.",
+    "Selling fruit in a shop is a shop worker.",
+    "Teaching at a school is a teacher."
+   ]
+  }
+ ],
+ "usage": []
+}

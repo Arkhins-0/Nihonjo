@@ -43,6 +43,20 @@ class SqlDelightAppDataRepository(
         getStrokes(character).executeAsList()
     }
 
+    override suspend fun getCharactersWithStrokeCount(
+        strokeCount: Int
+    ): List<CharacterStrokes> = lettersQuery {
+        getStrokesOfCharactersWithStrokeCount(strokeCount.toLong()).executeAsList()
+            .groupBy { it.character }
+            .map { (character, rows) ->
+                CharacterStrokes(
+                    character = character,
+                    strokes = rows.map { it.stroke_path },
+                    frequency = rows.first().frequency?.toInt()
+                )
+            }
+    }
+
     override suspend fun getRadicalsInCharacter(
         character: String
     ): List<CharacterRadical> = lettersQuery {

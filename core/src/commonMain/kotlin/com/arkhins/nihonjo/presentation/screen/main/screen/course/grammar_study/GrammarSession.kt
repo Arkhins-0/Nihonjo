@@ -36,7 +36,11 @@ data class GrammarReviewResult(
  * item, and one more quiz at the end of the session. Due points: one quiz
  * item; a miss shows the lesson again and asks once more at the end.
  */
-class GrammarSession(items: List<GrammarSessionItem>) {
+class GrammarSession(
+    items: List<GrammarSessionItem>,
+    /** The lesson was just read elsewhere: new points start at their quiz (a miss still shows it). */
+    skipLessons: Boolean = false
+) {
 
     val steps = mutableStateListOf<GrammarStep>()
 
@@ -61,7 +65,7 @@ class GrammarSession(items: List<GrammarSessionItem>) {
             steps.addAll(groupOf(item, listOf(item.point.quiz.random())))
         }
         new.forEach { item ->
-            steps.add(GrammarStep.Lesson(item, recap = false))
+            if (!skipLessons) steps.add(GrammarStep.Lesson(item, recap = false))
             steps.addAll(groupOf(item, item.point.quiz))
             recaps.addAll(groupOf(item, listOf(item.point.quiz.random())))
         }

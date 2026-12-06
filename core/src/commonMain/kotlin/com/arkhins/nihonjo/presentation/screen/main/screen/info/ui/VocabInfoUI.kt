@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.info.ui
 
+import com.arkhins.nihonjo.presentation.common.ui.rememberPitchAccent
+import com.arkhins.nihonjo.presentation.common.ui.PitchKana
+import com.arkhins.nihonjo.core.course.PitchAccent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -206,6 +209,8 @@ private fun VocabHero(vocabData: VocabInfoData, onBack: () -> Unit) {
         else -> 36.sp
     }
 
+    val accent = rememberPitchAccent(reading.kanjiReading, reading.kanaReading)
+
     InfoHero(
         tint = tint,
         onBack = onBack,
@@ -215,7 +220,10 @@ private fun VocabHero(vocabData: VocabInfoData, onBack: () -> Unit) {
     ) {
         SelectionContainer {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                if (reading.kanjiReading != null) {
+                if (accent != null) {
+                    // The reading with its pitch: a line over the high part.
+                    PitchKana(kana = reading.kanaReading, accent = accent, color = tint.color)
+                } else if (reading.kanjiReading != null) {
                     Text(
                         text = reading.kanaReading,
                         fontFamily = MaterialTheme.japaneseFontFamily,
@@ -254,7 +262,8 @@ private fun VocabHero(vocabData: VocabInfoData, onBack: () -> Unit) {
 
         val facts = listOfNotNull(
             word.partOfSpeechList.firstOrNull()?.takeIf { it.isNotBlank() },
-            vocabData.senseList.size.takeIf { it > 1 }?.let { "$it meanings" }
+            vocabData.senseList.size.takeIf { it > 1 }?.let { "$it meanings" },
+            accent?.let { "Pitch: " + PitchAccent.name(PitchAccent.morae(reading.kanaReading).size, it) }
         )
         if (facts.isNotEmpty()) {
             FlowRow(

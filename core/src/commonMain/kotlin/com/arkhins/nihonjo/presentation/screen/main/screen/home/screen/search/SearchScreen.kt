@@ -45,7 +45,9 @@ fun SearchScreen(
             val feedbackTopic = FeedbackTopic.Expression(it.id, FeedbackScreen.Search)
             val destination = MainDestination.Feedback(feedbackTopic)
             mainNavigationState.navigate(destination)
-        }
+        },
+        drawState = viewModel.drawState,
+        onDrawStrokes = { viewModel.drawSearch(it) }
     )
 
 }

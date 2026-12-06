@@ -1,6 +1,10 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs
 
-import com.arkhins.nihonjo.BuildConfig
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import com.arkhins.nihonjo.core.content.message
+import com.arkhins.nihonjo.core.content.ContentUpdateResult
+import com.arkhins.nihonjo.core.content.ContentUpdater
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.platform.LocalFocusManager
@@ -69,6 +73,7 @@ import org.koin.compose.koinInject
 import com.arkhins.nihonjo.core.course.CourseDashboard
 import com.arkhins.nihonjo.core.course.CourseManager
 import com.arkhins.nihonjo.core.update.AppUpdates
+import com.arkhins.nihonjo.core.update.appVersionLabel
 import com.arkhins.nihonjo.core.update.UpdateCheckResult
 import com.arkhins.nihonjo.presentation.common.ui.AppIconMark
 import com.arkhins.nihonjo.presentation.common.ui.rememberToast
@@ -78,6 +83,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import org.jetbrains.compose.resources.painterResource
+import com.arkhins.nihonjo.Res
+import com.arkhins.nihonjo.buy_me_a_coffee
+import com.arkhins.nihonjo.github_mark
 import androidx.compose.ui.unit.dp
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
@@ -94,7 +107,9 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsTextButton
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.studyAndLook
 
-private const val ReleasesUrl = "https://github.com/Arkhins-0/Nihonjo/releases"
+private const val ReleasesUrl = "https://nihonjo.arkhins.com/downloads/"
+private const val SponsorUrl = "https://github.com/sponsors/Arkhins-0"
+private const val CoffeeUrl = "https://buymeacoffee.com/Arkhins"
 
 /** The You card: Nihonjo red into a deep red. */
 private val YouCardGradient = Brush.linearGradient(listOf(Color(0xFFE8304F), Color(0xFF8A0E2E)))
@@ -120,10 +135,17 @@ fun YouScreen(
     LaunchedEffect(pageMessage) {
         if (pageMessage != null) { delay(4.seconds); pageMessage = null }
     }
+    val contentUpdater = koinInject<ContentUpdater>()
+    val scope = rememberCoroutineScope()
     fun say(message: String) {
         if (toast != null) toast(message) else pageMessage = message
     }
     fun checkForUpdates(fromButton: Boolean = false) {
+        // Lessons are checked too; only a download is worth its own message.
+        scope.launch {
+            val result = contentUpdater.check(force = true)
+            if (result is ContentUpdateResult.Updated) say(result.message())
+        }
         val checker = AppUpdates.checker
         if (checker == null) {
             // Desktop and iOS don't update themselves: new versions are on the downloads page.
@@ -233,7 +255,7 @@ fun YouScreen(
                         ) { showGuide = true }
                         SettingsFeedbackButton { mainNavigationState.navigate(MainDestination.Feedback(FeedbackTopic.General)) }
                         SettingsAboutButton { mainNavigationState.navigate(MainDestination.About) }
-                        SettingsTextButton(title = "Downloads", subtitle = "Nihonjo on GitHub") { uriHandler.openUri(ReleasesUrl) }
+                        SettingsTextButton(title = "Downloads", subtitle = "nihonjo.arkhins.com/downloads") { uriHandler.openUri(ReleasesUrl) }
                         SettingsTextButton(title = "Website", subtitle = "nihonjo.arkhins.com") {
                             uriHandler.openUri("https://nihonjo.arkhins.com/")
                         }
@@ -334,8 +356,12 @@ fun YouScreen(
             shape = RoundedCornerShape(18.dp),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp).heightIn(min = 52.dp)
         ) { Text("Check for updates", fontWeight = FontWeight.Bold) }
+        SupportButtons(
+            onSponsor = { uriHandler.openUri(SponsorUrl) },
+            onCoffee = { uriHandler.openUri(CoffeeUrl) }
+        )
         Text(
-            text = "Nihonjo ${BuildConfig.versionName} · nihonjo.arkhins.com",
+            text = "Nihonjo ${appVersionLabel()} · nihonjo.arkhins.com",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -394,6 +420,56 @@ private fun searchYou(query: String, hasCourse: Boolean): List<YouFindable> {
 }
 
 /** The search box, in the dictionary's look: a rounded field with a quiet hint and a clear button. */
+/**
+ * Ways to support Nihonjo, side by side under "Check for updates": GitHub Sponsors in the
+ * Nihonjo red, like the coloured rows, and Buy Me a Coffee's own yellow button.
+ */
+@Composable
+private fun SupportButtons(onSponsor: () -> Unit, onCoffee: () -> Unit) {
+    val red = StudyTint.Kanji.color
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Row(
+            modifier = Modifier
+                .height(48.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(StudyTint.Kanji.soft)
+                .border(1.5.dp, red.copy(alpha = 0.4f), RoundedCornerShape(12.dp))
+                .clickable(onClickLabel = "Sponsor Nihonjo on GitHub", onClick = onSponsor)
+                .padding(horizontal = 18.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                painter = painterResource(Res.drawable.github_mark),
+                contentDescription = null,
+                tint = red,
+                modifier = Modifier.size(18.dp)
+            )
+            // The font sits a little low in its line; lift the word so it centres on the logo.
+            Text(
+                text = "Sponsor",
+                color = red,
+                fontSize = 15.sp,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier.offset(y = (-1).dp)
+            )
+        }
+        Image(
+            painter = painterResource(Res.drawable.buy_me_a_coffee),
+            contentDescription = "Buy me a coffee",
+            modifier = Modifier
+                .height(48.dp)
+                .width(171.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .clickable(onClick = onCoffee)
+        )
+    }
+}
+
 @Composable
 private fun YouSearchField(query: String, onChange: (String) -> Unit) {
     val focusManager = LocalFocusManager.current

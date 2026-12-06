@@ -1,0 +1,629 @@
+{
+  "level": "N5",
+  "passages": [
+    {
+      "id": "n5-tg01",
+      "title": "私[わたし]の好[す]きな店[みせ]",
+      "kind": "text-grammar",
+      "text": "私[わたし]の家[いえ]の近[ちか]くに、小[ちい]さいパン屋[や]があります。（１）店[みせ]のパンはとてもおいしいです。私[わたし]は毎朝[まいあさ]そこでパンを買[か]います。いちばん好[す]きなパンは、チーズのパンです。一[ひと]つ百五十円[ひゃくごじゅうえん]で、安[やす]いです。\n店[みせ]の人[ひと]は、おばあさんです。いつも「おはよう」と言[い]って、（２）。日曜日[にちようび]は、店[みせ]が休[やす]みです。（３）、日曜日[にちようび]の朝[あさ]は、家[いえ]でごはんを食[た]べます。\n来週[らいしゅう]、友[とも]だちと一緒[いっしょ]にその店[みせ]へ（４）。",
+      "translation": "There is a small bakery near my house. That shop's bread is very good. I buy bread there every morning. My favourite is the cheese bread. It is 150 yen each, which is cheap.\nThe person at the shop is an old woman. She always says \"Good morning\" and smiles. On Sundays the shop is closed. So on Sunday mornings I eat at home.\nNext week I want to go to that shop with a friend.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "その",
+            "どの",
+            "これ",
+            "ここ"
+          ],
+          "answer": 0,
+          "explanation": "その points back to the bakery just mentioned: その店 = \"that shop\".",
+          "reasons": [
+            "その + noun refers to something the writer just mentioned: the bakery.",
+            "どの is a question word (which?), but this sentence is not a question.",
+            "これ cannot come right before a noun; you need この or その.",
+            "ここ means \"here\" and cannot come right before 店."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "わらってください",
+            "わらいましょう",
+            "わらいませんか",
+            "わらいます"
+          ],
+          "answer": 3,
+          "explanation": "いつも describes a habit, so the plain polite ～ます form fits: she always smiles.",
+          "reasons": [
+            "～てください is a request; the writer is describing the old woman, not asking her.",
+            "～ましょう means \"let's\"; it does not describe a habit.",
+            "～ませんか is an invitation; it breaks the description.",
+            "いつも + ～ます describes what she always does: she smiles."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "でも",
+            "だから",
+            "もっと",
+            "まだ"
+          ],
+          "answer": 1,
+          "explanation": "The shop is closed on Sundays, so the writer eats at home: a cause and its result needs だから.",
+          "reasons": [
+            "でも shows contrast, but eating at home is the natural result, not a contrast.",
+            "The shop is closed, so (だから) the writer eats at home: cause then result.",
+            "もっと means \"more\"; it is not a sentence connector.",
+            "まだ means \"still / not yet\"; it does not link the two sentences."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "行[い]きました",
+            "行[い]っています",
+            "行[い]きたいです",
+            "行[い]きませんでした"
+          ],
+          "answer": 2,
+          "explanation": "来週 (next week) is in the future, so the writer says what they want to do.",
+          "reasons": [
+            "行きました is past, but 来週 is next week.",
+            "行っています describes a current state or habit, not a plan for next week.",
+            "来週 is the future, and ～たいです says what the writer wants to do.",
+            "行きませんでした is past negative; it clashes with 来週."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5-tg02",
+      "title": "日曜日[にちようび]のこと",
+      "kind": "text-grammar",
+      "text": "私[わたし]は日曜日[にちようび]に、友[とも]だちのリンさんと公園[こうえん]へ行[い]きました。公園[こうえん]には花[はな]が（１）さいていました。とてもきれいでした。\n昼[ひる]ごはんは、リンさんが（２）サンドイッチを食[た]べました。リンさんは料理[りょうり]が上手[じょうず]です。\n午後[ごご]は雨[あめ]が降[ふ]りました。（３）、私[わたし]たちは近[ちか]くの喫茶店[きっさてん]に入[はい]って、コーヒーを飲[の]みました。\nとても楽[たの]しい一日[いちにち]（４）。また行[い]きたいです。次[つぎ]は、ほかの友[とも]だちも呼[よ]びます。",
+      "translation": "On Sunday I went to the park with my friend Lin. In the park, lots of flowers were blooming. It was very pretty.\nFor lunch we ate sandwiches that Lin made. Lin is good at cooking.\nIn the afternoon it rained. So we went into a café nearby and drank coffee.\nIt was a very fun day. I want to go again. Next time I will invite other friends too.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "とても",
+            "あまり",
+            "ぜんぜん",
+            "たくさん"
+          ],
+          "answer": 3,
+          "explanation": "たくさん (a lot, many) tells how many flowers were blooming.",
+          "reasons": [
+            "とても goes with adjectives (とてもきれい), not with a verb like さく.",
+            "あまり needs a negative verb after it, but さいていました is positive.",
+            "ぜんぜん needs a negative verb after it, but さいていました is positive.",
+            "たくさん tells the amount: many flowers were blooming."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "作[つく]った",
+            "作[つく]って",
+            "作[つく]ります",
+            "作[つく]りに"
+          ],
+          "answer": 0,
+          "explanation": "A plain past verb can describe a noun: リンさんが作ったサンドイッチ = the sandwiches Lin made.",
+          "reasons": [
+            "Plain past 作った describes サンドイッチ: the sandwiches Lin made.",
+            "The て-form cannot sit directly before a noun to describe it.",
+            "The polite ～ます form is not used to describe a noun, and the lunch is in the past.",
+            "作りに means \"to go and make\"; it needs a verb of motion like 行く after it."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "でも",
+            "だから",
+            "まだ",
+            "それに"
+          ],
+          "answer": 1,
+          "explanation": "It rained, and because of that they went into a café: cause then result.",
+          "reasons": [
+            "でも shows contrast, but going inside is the result of the rain.",
+            "It rained, so (だから) they went inside a café: cause and result.",
+            "まだ means \"still / not yet\"; it does not connect the sentences.",
+            "それに adds one more point; going into a café is a result, not an extra point."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "でしょう",
+            "ですか",
+            "でした",
+            "になります"
+          ],
+          "answer": 2,
+          "explanation": "The writer is looking back on Sunday, so the past でした fits.",
+          "reasons": [
+            "でしょう guesses about something unknown, but the writer was there.",
+            "ですか makes a question; the writer is not asking anything.",
+            "The day is over, so the past でした fits.",
+            "になります talks about the future, but Sunday has already passed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5-tg03",
+      "title": "私[わたし]の部屋[へや]",
+      "kind": "text-grammar",
+      "text": "私[わたし]の部屋[へや]は二階[にかい]に（１）。あまり広[ひろ]くありませんが、窓[まど]が大[おお]きくて、明[あか]るいです。部屋[へや]の右[みぎ]にベッドがあって、左[ひだり]に本棚[ほんだな]があります。\n窓[まど]の近[ちか]くに机[つくえ]があります。私[わたし]は毎晩[まいばん]そこで日本語[にほんご]を勉強[べんきょう]します。机[つくえ]の上[うえ]には、母[はは]（２）写真[しゃしん]があります。\n部屋[へや]には、テレビが（３）。でも、ラジオがありますから、毎朝[まいあさ]ニュースを聞[き]きます。\n私[わたし]はこの部屋[へや]が（４）好[す]きです。毎週[まいしゅう]日曜日[にちようび]に、部屋[へや]をそうじします。",
+      "translation": "My room is on the second floor. It is not very big, but the window is large and it is bright. There is a bed on the right of the room and a bookshelf on the left.\nThere is a desk near the window. Every night I study Japanese there. On the desk there is a photo of my mother.\nThere is no TV in the room. But there is a radio, so every morning I listen to the news.\nI like this room very much. Every Sunday I clean it.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "います",
+            "あります",
+            "しています",
+            "なります"
+          ],
+          "answer": 1,
+          "explanation": "A room is a thing, so its location is shown with あります.",
+          "reasons": [
+            "います is for people and animals, not rooms.",
+            "A room is not alive, so あります shows where it is.",
+            "～にしています does not show location; it needs a noun + に to mean \"decide on\".",
+            "～になります means \"becomes\"; it does not say where the room is."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "が",
+            "を",
+            "に",
+            "の"
+          ],
+          "answer": 3,
+          "explanation": "母の写真 = a photo of my mother; の links the two nouns.",
+          "reasons": [
+            "が would make 母 the subject, and the sentence would break.",
+            "を marks an object, but there is no action verb here.",
+            "に would mark a place or person to give to; 母に写真 does not fit before があります.",
+            "の links two nouns: 母の写真, a photo of my mother."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "ありません",
+            "あります",
+            "います",
+            "いません"
+          ],
+          "answer": 0,
+          "explanation": "でも comes next and introduces the radio as a substitute, so the room has no TV.",
+          "reasons": [
+            "でも, the radio is there instead, so the TV is missing: ありません.",
+            "If there were a TV, でも + \"there is a radio\" would make no sense.",
+            "います is for living things, not a TV.",
+            "いません is for living things too; a TV needs ありません."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "あまり",
+            "ぜんぜん",
+            "とても",
+            "たくさん"
+          ],
+          "answer": 2,
+          "explanation": "とても + 好きです = like very much. The verb is positive.",
+          "reasons": [
+            "あまり needs a negative after it (あまり好きじゃありません).",
+            "ぜんぜん needs a negative after it.",
+            "とても strengthens a positive adjective: とても好きです.",
+            "たくさん is for amounts of things, not for how much you like something."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5-tg04",
+      "title": "好[す]きな食[た]べ物[もの]",
+      "kind": "text-grammar",
+      "text": "マリアさんの作文[さくぶん]\n私[わたし]はすしが好[す]きです。国[くに]では、すしを（１）。日本[にほん]に来[き]て、初[はじ]めて食[た]べました。とてもおいしかったです。今[いま]は、一[いっ]か月[げつ]に二回[にかい]（２）すし屋[や]へ行[い]きます。\n\nトムさんの作文[さくぶん]\n私[わたし]はラーメンが好[す]きです。学校[がっこう]の前[まえ]に、安[やす]くておいしい店[みせ]があります。私[わたし]は昼[ひる]ごはんに、よくそこ（３）ラーメンを食[た]べます。昨日[きのう]は、クラスの友[とも]だち（４）一緒[いっしょ]に行[い]きました。みんなで大[おお]きいラーメンを食[た]べました。",
+      "translation": "Maria's composition\nI like sushi. In my country, I did not eat sushi. I ate it for the first time after coming to Japan. It was very good. Now I go to a sushi restaurant about twice a month.\n\nTom's composition\nI like ramen. In front of the school there is a cheap and tasty shop. For lunch I often eat ramen there. Yesterday I went with friends from my class. We all ate big bowls of ramen.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "食[た]べました",
+            "食[た]べたいです",
+            "食[た]べてください",
+            "食[た]べませんでした"
+          ],
+          "answer": 3,
+          "explanation": "She ate sushi for the first time (初めて) in Japan, so in her country she did not eat it.",
+          "reasons": [
+            "If she ate it at home, 初めて (for the first time) in Japan would be wrong.",
+            "～たいです talks about a wish, but the sentence is about her past in her country.",
+            "～てください is a request; the composition is not asking anyone.",
+            "初めて食べました in Japan means she never ate it before: 食べませんでした."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "ごろ",
+            "ぐらい",
+            "が",
+            "を"
+          ],
+          "answer": 1,
+          "explanation": "二回ぐらい = about twice. ぐらい gives an amount.",
+          "reasons": [
+            "ごろ is for points in time (三時ごろ), not for how many times.",
+            "ぐらい after a number means \"about\": about twice a month.",
+            "が cannot follow 二回 here; it would make the number the subject.",
+            "を cannot follow 二回 here; 二回 is not the object of 行きます."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "で",
+            "に",
+            "を",
+            "へ"
+          ],
+          "answer": 0,
+          "explanation": "The place where an action happens takes で: そこで食べます.",
+          "reasons": [
+            "で marks where the action (eating) happens.",
+            "に marks where something exists or a destination, not where you eat.",
+            "を is already used for ラーメン; そこ is the place, not the object.",
+            "へ marks a direction of movement; 食べます is not movement."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "を",
+            "に",
+            "と",
+            "の"
+          ],
+          "answer": 2,
+          "explanation": "友だちと一緒に = together with friends.",
+          "reasons": [
+            "を would make the friends the object of 行きました, which does not work.",
+            "に marks a target or place; 友だちに一緒に does not make sense.",
+            "と + 一緒に means \"together with\" someone.",
+            "の links nouns, but 一緒に is not a noun here."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5-tg05",
+      "title": "私[わたし]の家族[かぞく]",
+      "kind": "text-grammar",
+      "text": "私[わたし]の家族[かぞく]は四人[よにん]です。父[ちち]と母[はは]と兄[あに]と私[わたし]です。私[わたし]たちは、小[ちい]さいアパートに住[す]んでいます。\n父[ちち]は銀行[ぎんこう]で（１）。毎朝[まいあさ]七時[しちじ]に家[いえ]を出[で]ます。母[はは]は料理[りょうり]が上手[じょうず]です。母[はは]のカレーは、レストランのカレー（２）おいしいです。\n兄[あに]は大学生[だいがくせい]です。今[いま]、アメリカに（３）。英語[えいご]を勉強[べんきょう]しています。毎週[まいしゅう]、家族[かぞく]に電話[でんわ]をかけます。\n来月[らいげつ]、兄[あに]が家[いえ]へ帰[かえ]って来[き]ます。私[わたし]は兄[あに]に早[はや]く（４）。",
+      "translation": "There are four people in my family: my father, my mother, my older brother and me. We live in a small apartment.\nMy father works at a bank. He leaves home at seven every morning. My mother is good at cooking. Her curry is tastier than restaurant curry.\nMy brother is a university student. He is in America now. He is studying English. He phones the family every week.\nNext month my brother is coming home. I want to see him soon.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "働[はたら]きませんか",
+            "働[はたら]いています",
+            "働[はたら]きましょう",
+            "働[はたら]いてください"
+          ],
+          "answer": 1,
+          "explanation": "The writer describes the father's job, so the state form ～ています fits.",
+          "reasons": [
+            "～ませんか is an invitation, not a description.",
+            "～ています describes his job: he works at a bank.",
+            "～ましょう means \"let's\"; it does not describe the father.",
+            "～てください is a request; the writer is describing, not asking."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "から",
+            "まで",
+            "より",
+            "ほど"
+          ],
+          "answer": 2,
+          "explanation": "A より B = better than A: her curry is tastier than restaurant curry.",
+          "reasons": [
+            "から means \"from\" or \"because\"; it does not compare.",
+            "まで means \"until / as far as\"; it does not compare.",
+            "より compares: tastier than restaurant curry.",
+            "ほど needs a negative after it (ほどおいしくない); here the verb is positive."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "います",
+            "あります",
+            "なります",
+            "いました"
+          ],
+          "answer": 0,
+          "explanation": "A person's location takes います, and 今 (now) needs the present.",
+          "reasons": [
+            "People use います, and 今 needs the present tense.",
+            "あります is for things, not people.",
+            "～になります means \"becomes\"; it does not say where he is.",
+            "いました is past, but 今 means now."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "会[あ]いました",
+            "会[あ]いませんでした",
+            "会[あ]ってください",
+            "会[あ]いたいです"
+          ],
+          "answer": 3,
+          "explanation": "The brother comes next month, so the writer says what they want: to see him soon.",
+          "reasons": [
+            "会いました is past, but he comes next month.",
+            "会いませんでした is past negative; it clashes with 来月.",
+            "～てください asks someone else to act; the subject here is 私.",
+            "He comes next month, so ～たいです (want to see him) fits."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5-tg06",
+      "title": "雨[あめ]の日[ひ]",
+      "kind": "text-grammar",
+      "text": "今朝[けさ]は雨[あめ]が強[つよ]く降[ふ]っていました。風[かぜ]も強[つよ]くて、とても寒[さむ]かったです。私[わたし]は傘[かさ]を（１）家[いえ]を出[で]ました。\n駅[えき]まで歩[ある]いて十分[じゅっぷん]ですが、今日[きょう]はバスで行[い]きました。（２）、バスがなかなか来[き]ませんでした。私[わたし]は二十分[にじゅっぷん]（３）バスを待[ま]ちました。\n学校[がっこう]に着[つ]いたとき、もう九時[くじ]でした。先生[せんせい]に「すみません、（４）」と言[い]いました。先生[せんせい]は「雨[あめ]の日[ひ]は大変[たいへん]ですね」と言[い]いました。",
+      "translation": "This morning it was raining hard. It was windy too, and very cold. I took my umbrella and left home.\nIt is a ten-minute walk to the station, but today I went by bus. But the bus just would not come. I waited as long as twenty minutes for the bus.\nWhen I got to school it was already nine o'clock. I said to the teacher, \"Sorry, I'm late.\" The teacher said, \"Rainy days are hard, aren't they?\"",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "持[も]ちます",
+            "持[も]って",
+            "持[も]ちたい",
+            "持[も]ちましょう"
+          ],
+          "answer": 1,
+          "explanation": "The て-form joins two actions in order: took the umbrella, then left home.",
+          "reasons": [
+            "持ちます ends a sentence; it cannot join the next verb directly.",
+            "The て-form links the actions: took the umbrella and left.",
+            "持ちたい (want to hold) cannot link straight to 家を出ました.",
+            "持ちましょう means \"let's hold\"; it cannot join the next verb."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "だから",
+            "じゃあ",
+            "でも",
+            "もっと"
+          ],
+          "answer": 2,
+          "explanation": "Taking the bus should be faster, but it did not come: a contrast, so でも.",
+          "reasons": [
+            "だから shows a result, but the bus not coming is not caused by taking it.",
+            "じゃあ means \"well then\" in speech; it does not show contrast.",
+            "The bus was meant to help, but it did not come: でも shows the contrast.",
+            "もっと means \"more\"; it is not a connector."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "に",
+            "を",
+            "が",
+            "も"
+          ],
+          "answer": 3,
+          "explanation": "Number + も stresses that it is a lot: as long as twenty minutes.",
+          "reasons": [
+            "に marks a point in time (九時に), not how long you wait.",
+            "を is already used for バス; it cannot follow 二十分 too.",
+            "が would make 二十分 the subject of 待ちました.",
+            "も after an amount stresses it is a lot: twenty whole minutes."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "おそくなりました",
+            "はやくなりました",
+            "おそくなりましょう",
+            "おそくないです"
+          ],
+          "answer": 0,
+          "explanation": "It was already nine, so the writer apologizes for being late.",
+          "reasons": [
+            "It was already nine: \"Sorry, I'm late\" (おそくなりました).",
+            "はやく means early; there is nothing to apologize for if you are early.",
+            "～ましょう (let's) makes no sense in an apology.",
+            "おそくないです means \"not late\", but the writer was late."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5-tg07",
+      "title": "夏休[なつやす]み",
+      "kind": "text-grammar",
+      "text": "去年[きょねん]の夏休[なつやす]み、私[わたし]は家族[かぞく]と海[うみ]へ行[い]きました。海[うみ]は家[いえ]（１）車[くるま]で三時間[さんじかん]ぐらいです。\n海[うみ]の水[みず]は、あまり（２）。でも、天気[てんき]がよかったから、たくさん泳[およ]ぎました。弟[おとうと]は、海[うみ]で小[ちい]さい魚[さかな]を見[み]ました。\n夜[よる]は、ホテルの近[ちか]くの店[みせ]で、魚[さかな]を食[た]べました。（３）魚[さかな]は、とても新[あたら]しくて、おいしかったです。\n今年[ことし]の夏休[なつやす]みは、山[やま]へ（４）です。山[やま]で、写真[しゃしん]をたくさん撮[と]りたいです。",
+      "translation": "Last summer vacation I went to the sea with my family. The sea is about three hours by car from my house.\nThe sea water was not very clean. But the weather was good, so we swam a lot. My little brother saw small fish in the sea.\nIn the evening we ate fish at a shop near the hotel. That fish was very fresh and tasty.\nThis summer vacation I want to go to the mountains. I want to take lots of photos there.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "に",
+            "を",
+            "が",
+            "から"
+          ],
+          "answer": 3,
+          "explanation": "家から = from my house: the starting point of the three-hour trip.",
+          "reasons": [
+            "に marks a destination or location; 家に車で三時間 does not work.",
+            "を marks an object; there is no verb taking an object here.",
+            "が would make 家 the subject, which breaks the sentence.",
+            "から marks the starting point: three hours from my house."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "きれいじゃありませんでした",
+            "きれいでした",
+            "きれいです",
+            "きれいでしょう"
+          ],
+          "answer": 0,
+          "explanation": "あまり needs a negative, and the trip was last year, so past negative.",
+          "reasons": [
+            "あまり + negative, and past because the trip was last year.",
+            "あまり cannot go with a positive form like きれいでした.",
+            "あまり needs a negative, and the trip is in the past.",
+            "でしょう is a guess, but the writer saw the water."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "どの",
+            "その",
+            "これ",
+            "それ"
+          ],
+          "answer": 1,
+          "explanation": "その魚 = that fish, the one just mentioned.",
+          "reasons": [
+            "どの is a question word (which?); this is not a question.",
+            "その + noun points back to the fish just mentioned.",
+            "これ cannot stand directly before a noun.",
+            "それ cannot stand directly before a noun; you need その."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "行[い]きたく",
+            "行[い]って",
+            "行[い]きたい",
+            "行[い]った"
+          ],
+          "answer": 2,
+          "explanation": "行きたいです = want to go. This year's vacation has not come yet.",
+          "reasons": [
+            "行きたく must be followed by something like ない; it cannot sit before です.",
+            "The て-form cannot end the sentence with です.",
+            "行きたいです: a wish for this summer.",
+            "行ったです is not correct Japanese, and the trip is in the future."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n5-tg08",
+      "title": "私[わたし]の町[まち]",
+      "kind": "text-grammar",
+      "text": "ジョンさんの作文[さくぶん]\n私[わたし]の町[まち]には、大[おお]きい図書館[としょかん]があります。本[ほん]がたくさんあって、いつも静[しず]かです。私[わたし]は土曜日[どようび]によく図書館[としょかん]へ行[い]って、本[ほん]を（１）。図書館[としょかん]の近[ちか]くには、きれいな公園[こうえん]もあります。\n\nキムさんの作文[さくぶん]\n私[わたし]の町[まち]は、山[やま]の近[ちか]くにあります。町[まち]はあまり（２）が、とても静[しず]かです。駅[えき]の前[まえ]に古[ふる]い喫茶店[きっさてん]があります。その店[みせ]（３）、私[わたし]はよくコーヒーを飲[の]みます。ケーキもおいしいです。皆[みな]さんも、ぜひ（４）。",
+      "translation": "John's composition\nIn my town there is a big library. It has a lot of books and it is always quiet. On Saturdays I often go to the library and read books. There is also a pretty park near the library.\n\nKim's composition\nMy town is near the mountains. The town is not very lively, but it is very quiet. In front of the station there is an old café. I often drink coffee at that shop. The cake is good too. Please come, everyone.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "読[よ]みます",
+            "読[よ]みましょう",
+            "読[よ]みに",
+            "読[よ]んで"
+          ],
+          "answer": 0,
+          "explanation": "よく describes a habit, so the sentence ends with the ～ます form.",
+          "reasons": [
+            "よく + ～ます describes what John often does.",
+            "～ましょう means \"let's\"; the sentence describes a habit.",
+            "読みに needs a motion verb after it, and the sentence would not end.",
+            "The て-form cannot end a sentence here."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "にぎやかです",
+            "にぎやかで",
+            "にぎやかじゃありません",
+            "にぎやかな"
+          ],
+          "answer": 2,
+          "explanation": "あまり needs a negative, and が contrasts it with とても静か.",
+          "reasons": [
+            "あまり cannot go with a positive form.",
+            "にぎやかで cannot come before が.",
+            "あまり + negative: not very lively, but very quiet.",
+            "にぎやかな must be followed by a noun."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "に",
+            "で",
+            "へ",
+            "を"
+          ],
+          "answer": 1,
+          "explanation": "The place where an action happens takes で: at that shop I drink coffee.",
+          "reasons": [
+            "に marks where something is; it does not mark where you drink.",
+            "で marks where the action (drinking) happens.",
+            "へ marks a direction of movement; 飲みます is not movement.",
+            "を is already used for コーヒー."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "来[き]ました",
+            "来[き]ません",
+            "来[き]ませんでした",
+            "来[き]てください"
+          ],
+          "answer": 3,
+          "explanation": "ぜひ + ～てください invites the readers to come.",
+          "reasons": [
+            "来ました is a past fact; it does not go with ぜひ.",
+            "来ません is negative; it does not go with ぜひ.",
+            "来ませんでした is past negative; it does not go with ぜひ.",
+            "ぜひ + ～てください: please do come."
+          ]
+        }
+      ]
+    }
+  ]
+}

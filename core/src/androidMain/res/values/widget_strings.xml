@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="kanji_of_the_day_widget_label">Nihonjo · Kanji of the day</string>
+    <string name="kanji_of_the_day_widget_description">A kanji of your level each day, with its readings and meaning</string>
+    <string name="word_of_the_day_widget_label">Nihonjo · Word of the day</string>
+    <string name="word_of_the_day_widget_description">The dictionary\'s word of the day</string>
+    <string name="reviews_widget_label">Nihonjo · Reviews</string>
+    <string name="reviews_widget_description">Kanji and words to review now</string>
+    <string name="streak_widget_label">Nihonjo · Streak</string>
+    <string name="streak_widget_description">Days in a row and your last seven days</string>
     <string name="today_widget_label">Nihonjo · Today</string>
     <string name="today_widget_description">What is left of today\'s study</string>
+    <string name="study_widget_label">Nihonjo · All in one</string>
+    <string name="study_widget_description">Kanji and word of the day, reviews, streak and today</string>
 </resources>

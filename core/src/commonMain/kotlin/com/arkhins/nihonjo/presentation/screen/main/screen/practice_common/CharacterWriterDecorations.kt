@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_common
 
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.CompositionLocalProvider
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.updateTransition
@@ -39,23 +42,26 @@ fun CharacterWriterDecorations(
     content: @Composable BoxScope.() -> Unit
 ) {
 
-    // A soft flat practice square, like the stroke tiles elsewhere; no dark outline.
+    // A soft red practice square, like the stroke box on the writing review.
     val inputShape = RoundedCornerShape(28.dp)
 
     Box(
         modifier = modifier
             .fillMaxSize()
             .clip(inputShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow, inputShape)
+            // The kanji red, faint, as the stroke box on the review card.
+            .background(StudyTint.Kanji.soft, inputShape)
+            .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), inputShape)
             .padding(2.dp)
     ) {
-
         KanjiBackground(Modifier.fillMaxSize())
         content()
-        SingleStrokeInputButtons(state)
-        MultiStrokeInputButtons(state)
-        SummaryButtons(state)
-
+        // The hint, check, undo and play buttons in the kanji red.
+        CompositionLocalProvider(LocalContentColor provides StudyTint.Kanji.color) {
+            SingleStrokeInputButtons(state)
+            MultiStrokeInputButtons(state)
+            SummaryButtons(state)
+        }
     }
 
 }

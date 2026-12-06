@@ -1,0 +1,1359 @@
+{
+ "level": "N4",
+ "context": [
+  {
+   "id": "n4-ctx-001",
+   "sentence": "パーティーの 前[まえ]に、部屋[へや]を きれいに（　）おきました。",
+   "choices": [
+    "汚[よご]して",
+    "壊[こわ]して",
+    "間違[まちが]えて",
+    "片付[かたづ]けて"
+   ],
+   "answer": 3,
+   "en": "Before the party, I tidied up the room.",
+   "reasons": [
+    "汚す is to make dirty, the opposite of きれいに.",
+    "壊す is to break something.",
+    "間違える is to make a mistake.",
+    "片付ける is to tidy up: you make the room neat before guests come."
+   ]
+  },
+  {
+   "id": "n4-ctx-002",
+   "sentence": "駅[えき]で 財布[さいふ]を（　）しまいました。",
+   "choices": [
+    "落[お]として",
+    "届[とど]けて",
+    "拾[ひろ]って",
+    "払[はら]って"
+   ],
+   "answer": 0,
+   "en": "I dropped my wallet at the station.",
+   "reasons": [
+    "落とす is to drop or lose; てしまう shows it was a bad thing.",
+    "届ける is to hand in (to the police); not something you regret.",
+    "拾う is to pick up; that is not bad luck, so てしまう doesn't fit.",
+    "払う is to pay; you pay money, not a wallet."
+   ]
+  },
+  {
+   "id": "n4-ctx-003",
+   "sentence": "熱[ねつ]が あるので、今日[きょう]は 会社[かいしゃ]を（　）ことに しました。",
+   "choices": [
+    "止[と]める",
+    "休[やす]む",
+    "遅[おく]れる",
+    "辞[や]める"
+   ],
+   "answer": 1,
+   "en": "I have a fever, so I decided to take the day off work.",
+   "reasons": [
+    "止める is to stop a machine or car, not work.",
+    "会社を 休む is to take a day off work: natural with a fever.",
+    "遅れる takes に (会社に 遅れる), not を.",
+    "辞める is to quit the job; too much for one day's fever."
+   ]
+  },
+  {
+   "id": "n4-ctx-004",
+   "sentence": "将来[しょうらい]、医者[いしゃ]に なるのが 私[わたし]の（　）です。",
+   "choices": [
+    "興味[きょうみ]",
+    "趣味[しゅみ]",
+    "意見[いけん]",
+    "夢[ゆめ]"
+   ],
+   "answer": 3,
+   "en": "My dream is to become a doctor in the future.",
+   "reasons": [
+    "興味 is interest; you say 〜に 興味が ある.",
+    "趣味 is a hobby; becoming a doctor is not a hobby.",
+    "意見 is an opinion.",
+    "夢 is a dream or goal for the future."
+   ]
+  },
+  {
+   "id": "n4-ctx-005",
+   "sentence": "この 道[みち]は 車[くるま]が 多[おお]いので、（　）ですよ。",
+   "choices": [
+    "珍[めずら]しい",
+    "細[こま]かい",
+    "危[あぶ]ない",
+    "浅[あさ]い"
+   ],
+   "answer": 2,
+   "en": "There are lots of cars on this road, so it's dangerous.",
+   "reasons": [
+    "珍しい means rare; many cars is not rare.",
+    "細かい means small or detailed.",
+    "危ない means dangerous: many cars make a road dangerous.",
+    "浅い means shallow, for water."
+   ]
+  },
+  {
+   "id": "n4-ctx-006",
+   "sentence": "電車[でんしゃ]が（　）いて、座[すわ]れませんでした。",
+   "choices": [
+    "込[こ]んで",
+    "止[と]まって",
+    "空[す]いて",
+    "遅[おく]れて"
+   ],
+   "answer": 0,
+   "en": "The train was crowded and I couldn't sit down.",
+   "reasons": [
+    "込む is to be crowded: that is why there was no seat.",
+    "A stopped train is not a reason you can't sit.",
+    "空く is to be empty; then you could sit.",
+    "A late train is not a reason you can't sit."
+   ]
+  },
+  {
+   "id": "n4-ctx-007",
+   "sentence": "引[ひ]っ越[こ]しを したので、新[あたら]しい（　）を 友[とも]だちに 教[おし]えました。",
+   "choices": [
+    "番組[ばんぐみ]",
+    "予約[よやく]",
+    "住所[じゅうしょ]",
+    "規則[きそく]"
+   ],
+   "answer": 2,
+   "en": "I moved, so I told my friends my new address.",
+   "reasons": [
+    "番組 is a TV or radio programme.",
+    "予約 is a booking.",
+    "住所 is an address: it changes when you move.",
+    "規則 is a rule."
+   ]
+  },
+  {
+   "id": "n4-ctx-008",
+   "sentence": "試験[しけん]に（　）ように、毎日[まいにち] 勉強[べんきょう]して います。",
+   "choices": [
+    "割[わ]れない",
+    "足[た]りない",
+    "負[ま]けない",
+    "落[お]ちない"
+   ],
+   "answer": 3,
+   "en": "I study every day so that I don't fail the exam.",
+   "reasons": [
+    "割れる is for glass or plates breaking.",
+    "足りる is to be enough; it doesn't go with 試験に.",
+    "負ける is for games and matches, not exams.",
+    "試験に 落ちる is to fail an exam."
+   ]
+  },
+  {
+   "id": "n4-ctx-009",
+   "sentence": "この 漢字[かんじ]の（　）を 教[おし]えて ください。",
+   "choices": [
+    "意味[いみ]",
+    "習慣[しゅうかん]",
+    "用意[ようい]",
+    "計画[けいかく]"
+   ],
+   "answer": 0,
+   "en": "Please tell me the meaning of this kanji.",
+   "reasons": [
+    "意味 is meaning: a kanji has a meaning.",
+    "習慣 is a custom or habit.",
+    "用意 is preparation.",
+    "計画 is a plan."
+   ]
+  },
+  {
+   "id": "n4-ctx-010",
+   "sentence": "来週[らいしゅう]の 旅行[りょこう]の ホテルを インターネットで（　）しました。",
+   "choices": [
+    "相談[そうだん]",
+    "説明[せつめい]",
+    "案内[あんない]",
+    "予約[よやく]"
+   ],
+   "answer": 3,
+   "en": "I booked the hotel for next week's trip online.",
+   "reasons": [
+    "相談 is to consult someone; ホテルを 相談 is not said.",
+    "説明 is to explain; you don't explain a hotel.",
+    "案内 is to guide or show around.",
+    "予約 is to book or reserve: you book a hotel."
+   ]
+  },
+  {
+   "id": "n4-ctx-011",
+   "sentence": "寝坊[ねぼう]して、授業[じゅぎょう]に（　）しまいました。",
+   "choices": [
+    "間違[まちが]えて",
+    "負[ま]けて",
+    "遅[おく]れて",
+    "忘[わす]れて"
+   ],
+   "answer": 2,
+   "en": "I overslept and was late for class.",
+   "reasons": [
+    "間違える takes を, not に.",
+    "負ける is for games, not classes.",
+    "授業に 遅れる is to be late for class.",
+    "忘れる takes を; 授業に 忘れる is not said."
+   ]
+  },
+  {
+   "id": "n4-ctx-012",
+   "sentence": "父[ちち]は たばこを（　）ことに しました。",
+   "choices": [
+    "消[け]す",
+    "止[と]まる",
+    "落[お]とす",
+    "やめる"
+   ],
+   "answer": 3,
+   "en": "My father decided to quit smoking.",
+   "reasons": [
+    "消す is to put out one cigarette, not a decision for life.",
+    "止まる is intransitive: it can't take を.",
+    "落とす is to drop.",
+    "たばこを やめる is to quit smoking."
+   ]
+  },
+  {
+   "id": "n4-ctx-013",
+   "sentence": "先生[せんせい]に 作文[さくぶん]を（　）いただきました。",
+   "choices": [
+    "倒[たお]して",
+    "直[なお]して",
+    "壊[こわ]して",
+    "逃[に]がして"
+   ],
+   "answer": 1,
+   "en": "The teacher kindly corrected my essay.",
+   "reasons": [
+    "倒す is to knock over.",
+    "直す is to correct: teachers correct essays.",
+    "壊す is to break; you wouldn't thank someone for it.",
+    "逃がす is to let go or set free (an animal)."
+   ]
+  },
+  {
+   "id": "n4-ctx-014",
+   "sentence": "夜[よる] 遅[おそ]くまで 起[お]きて いたので、とても（　）です。",
+   "choices": [
+    "深[ふか]い",
+    "固[かた]い",
+    "眠[ねむ]い",
+    "苦[にが]い"
+   ],
+   "answer": 2,
+   "en": "I stayed up late, so I'm very sleepy.",
+   "reasons": [
+    "深い is deep.",
+    "固い is hard (to the touch).",
+    "眠い is sleepy: what you feel after staying up late.",
+    "苦い is bitter (taste)."
+   ]
+  },
+  {
+   "id": "n4-ctx-015",
+   "sentence": "宿題[しゅくだい]が（　）終[お]わりました。",
+   "choices": [
+    "やっと",
+    "もっと",
+    "きっと",
+    "ずっと"
+   ],
+   "answer": 0,
+   "en": "I finally finished my homework.",
+   "reasons": [
+    "やっと means finally, after a long time.",
+    "もっと means more; it doesn't go with 終わる.",
+    "きっと means surely, for guesses, not finished facts.",
+    "ずっと means all the time; it doesn't go with finishing."
+   ]
+  },
+  {
+   "id": "n4-ctx-016",
+   "sentence": "私[わたし]は 日本[にほん]の 文化[ぶんか]に（　）が あります。",
+   "choices": [
+    "意味[いみ]",
+    "興味[きょうみ]",
+    "気分[きぶん]",
+    "趣味[しゅみ]"
+   ],
+   "answer": 1,
+   "en": "I'm interested in Japanese culture.",
+   "reasons": [
+    "意味 is meaning.",
+    "〜に 興味が ある is to be interested in something.",
+    "気分 is mood.",
+    "趣味 is a hobby; 〜に 趣味が ある is not said."
+   ]
+  },
+  {
+   "id": "n4-ctx-017",
+   "sentence": "会議[かいぎ]に 遅[おく]れて、部長[ぶちょう]に（　）。",
+   "choices": [
+    "招待[しょうたい]されました",
+    "案内[あんない]されました",
+    "ほめられました",
+    "叱[しか]られました"
+   ],
+   "answer": 3,
+   "en": "I was late for the meeting and got told off by the manager.",
+   "reasons": [
+    "招待される is to be invited.",
+    "案内される is to be shown the way.",
+    "ほめられる is to be praised; not for being late.",
+    "叱られる is to be scolded: what happens when you are late."
+   ]
+  },
+  {
+   "id": "n4-ctx-018",
+   "sentence": "自転車[じてんしゃ]が（　）ので、歩[ある]いて 来[き]ました。",
+   "choices": [
+    "壊[こわ]れた",
+    "折[お]れた",
+    "割[わ]れた",
+    "破[やぶ]れた"
+   ],
+   "answer": 0,
+   "en": "My bicycle broke, so I walked here.",
+   "reasons": [
+    "壊れる is for machines and things that stop working.",
+    "折れる is for sticks or bones that snap.",
+    "割れる is for glass or plates that crack apart.",
+    "破れる is for paper or cloth that tears."
+   ]
+  },
+  {
+   "id": "n4-ctx-019",
+   "sentence": "道[みち]が 分[わ]からなかったので、地図[ちず]で（　）。",
+   "choices": [
+    "調[しら]べました",
+    "訪[たず]ねました",
+    "届[とど]けました",
+    "集[あつ]めました"
+   ],
+   "answer": 0,
+   "en": "I didn't know the way, so I looked it up on the map.",
+   "reasons": [
+    "調べる is to look up or check.",
+    "訪ねる is to visit a person or place.",
+    "届ける is to deliver.",
+    "集める is to collect."
+   ]
+  },
+  {
+   "id": "n4-ctx-020",
+   "sentence": "店[みせ]の 人[ひと]が とても（　）で、いろいろ 教[おし]えて くれました。",
+   "choices": [
+    "不便[ふべん]",
+    "親切[しんせつ]",
+    "複雑[ふくざつ]",
+    "残念[ざんねん]"
+   ],
+   "answer": 1,
+   "en": "The shop assistant was very kind and told me lots of things.",
+   "reasons": [
+    "不便 means inconvenient, for things and places.",
+    "親切 is kind: kind people help and explain.",
+    "複雑 means complicated, for things.",
+    "残念 means a pity; it doesn't describe a person."
+   ]
+  },
+  {
+   "id": "n4-ctx-021",
+   "sentence": "空港[くうこう]まで 友[とも]だちを（　）に 行[い]きました。",
+   "choices": [
+    "迎[むか]え",
+    "決[き]め",
+    "渡[わた]し",
+    "集[あつ]め"
+   ],
+   "answer": 0,
+   "en": "I went to the airport to meet my friend.",
+   "reasons": [
+    "迎えに 行く is to go and pick someone up.",
+    "決める is to decide.",
+    "渡す is to hand something over.",
+    "集める is to collect things."
+   ]
+  },
+  {
+   "id": "n4-ctx-022",
+   "sentence": "この 本[ほん]は 図書館[としょかん]から（　）ものです。",
+   "choices": [
+    "預[あず]けた",
+    "借[か]りた",
+    "貸[か]した",
+    "売[う]った"
+   ],
+   "answer": 1,
+   "en": "This book is one I borrowed from the library.",
+   "reasons": [
+    "預ける is to leave something with someone.",
+    "から 借りる is to borrow from someone.",
+    "貸す is to lend; it takes に, not から.",
+    "売る is to sell; you can't sell a library book."
+   ]
+  },
+  {
+   "id": "n4-ctx-023",
+   "sentence": "毎朝[まいあさ]、犬[いぬ]と 公園[こうえん]を（　）します。",
+   "choices": [
+    "見物[けんぶつ]",
+    "散歩[さんぽ]",
+    "世話[せわ]",
+    "練習[れんしゅう]"
+   ],
+   "answer": 1,
+   "en": "Every morning I take a walk in the park with my dog.",
+   "reasons": [
+    "見物 is sightseeing; not done every morning with a dog.",
+    "公園を 散歩する is to take a walk in the park.",
+    "世話 is looking after someone, with の.",
+    "練習 is practice; 公園を 練習 is not said."
+   ]
+  },
+  {
+   "id": "n4-ctx-024",
+   "sentence": "台風[たいふう]で 電車[でんしゃ]が（　）しまいました。",
+   "choices": [
+    "下[さ]がって",
+    "落[お]ちて",
+    "止[と]まって",
+    "止[と]めて"
+   ],
+   "answer": 2,
+   "en": "The trains stopped because of the typhoon.",
+   "reasons": [
+    "下がる is to go down (prices, temperature).",
+    "落ちる is to fall.",
+    "電車が 止まる: intransitive, the train stops.",
+    "止める is transitive; it needs を, not が."
+   ]
+  },
+  {
+   "id": "n4-ctx-025",
+   "sentence": "大[おお]きな 声[こえ]で 話[はな]さないで ください。赤[あか]ちゃんが（　）しまいます。",
+   "choices": [
+    "太[ふと]って",
+    "寝[ね]て",
+    "起[お]きて",
+    "慣[な]れて"
+   ],
+   "answer": 2,
+   "en": "Please don't talk loudly. The baby will wake up.",
+   "reasons": [
+    "太る is to put on weight.",
+    "寝る is to fall asleep; noise doesn't do that.",
+    "起きる is to wake up: loud voices wake a baby.",
+    "慣れる is to get used to something."
+   ]
+  },
+  {
+   "id": "n4-ctx-026",
+   "sentence": "お客[きゃく]さんが 来[く]るので、ケーキと お茶[ちゃ]を（　）して おきます。",
+   "choices": [
+    "用事[ようじ]",
+    "用意[ようい]",
+    "遠慮[えんりょ]",
+    "注意[ちゅうい]"
+   ],
+   "answer": 1,
+   "en": "Guests are coming, so I'll get cake and tea ready.",
+   "reasons": [
+    "用事 is an errand; 用事を する doesn't take things.",
+    "用意 is to prepare or get ready.",
+    "遠慮 is to hold back politely.",
+    "注意 is to be careful or warn."
+   ]
+  },
+  {
+   "id": "n4-ctx-027",
+   "sentence": "夏休[なつやす]みの（　）を 立[た]てました。",
+   "choices": [
+    "経験[けいけん]",
+    "計画[けいかく]",
+    "約束[やくそく]",
+    "番組[ばんぐみ]"
+   ],
+   "answer": 1,
+   "en": "I made plans for the summer holidays.",
+   "reasons": [
+    "経験 is experience; it isn't 'made' with 立てる.",
+    "計画を 立てる is to make a plan.",
+    "約束 takes する (約束を する), not 立てる.",
+    "番組 is a TV programme."
+   ]
+  },
+  {
+   "id": "n4-ctx-028",
+   "sentence": "この スープは 少[すこ]し（　）ので、塩[しお]を 入[い]れました。",
+   "choices": [
+    "辛[から]い",
+    "濃[こ]い",
+    "固[かた]い",
+    "薄[うす]い"
+   ],
+   "answer": 3,
+   "en": "This soup was a little bland, so I added salt.",
+   "reasons": [
+    "辛い soup is already strong; you wouldn't add salt.",
+    "濃い means strong in taste; it doesn't need salt.",
+    "固い means hard; soup isn't hard.",
+    "薄い (weak in taste) is why you add salt."
+   ]
+  },
+  {
+   "id": "n4-ctx-029",
+   "sentence": "雨[あめ]の 日[ひ]は 道[みち]が（　）やすいので、気[き]を つけて ください。",
+   "choices": [
+    "割[わ]れ",
+    "落[お]ち",
+    "滑[すべ]り",
+    "倒[たお]れ"
+   ],
+   "answer": 2,
+   "en": "Roads are slippery on rainy days, so please be careful.",
+   "reasons": [
+    "割れる is for glass cracking.",
+    "落ちる is to fall; a road doesn't fall.",
+    "滑る is to be slippery: wet roads are slippery.",
+    "倒れる is for things falling over."
+   ]
+  },
+  {
+   "id": "n4-ctx-030",
+   "sentence": "説明[せつめい]が よく（　）ので、もう 一度[いちど] 言[い]って ください。",
+   "choices": [
+    "聞[き]こえなかった",
+    "見[み]えなかった",
+    "治[なお]らなかった",
+    "間[ま]に合[あ]わなかった"
+   ],
+   "answer": 0,
+   "en": "I couldn't hear the explanation well, so please say it again.",
+   "reasons": [
+    "聞こえない is can't hear: a reason to ask to say it again.",
+    "見える is for seeing; you hear an explanation.",
+    "治る is to get better from illness.",
+    "間に合う is to be in time."
+   ]
+  }
+ ],
+ "paraphrase": [
+  {
+   "id": "n4-par-001",
+   "sentence": "【だんだん】 寒[さむ]く なって きました。",
+   "choices": [
+    "少[すこ]しずつ",
+    "とても",
+    "急[きゅう]に",
+    "また"
+   ],
+   "answer": 0,
+   "en": "It has gradually been getting colder.",
+   "reasons": [
+    "だんだん means gradually, little by little.",
+    "とても means very; it says nothing about change.",
+    "急に means suddenly, the opposite.",
+    "また means again."
+   ]
+  },
+  {
+   "id": "n4-par-002",
+   "sentence": "母[はは]は その ニュースを 聞[き]いて 【びっくりしました】。",
+   "choices": [
+    "驚[おどろ]きました",
+    "困[こま]りました",
+    "怒[おこ]りました",
+    "喜[よろこ]びました"
+   ],
+   "answer": 0,
+   "en": "My mother was surprised when she heard the news.",
+   "reasons": [
+    "びっくりする means to be surprised: 驚く.",
+    "困る is to be in trouble.",
+    "怒る is to get angry.",
+    "喜ぶ is to be glad."
+   ]
+  },
+  {
+   "id": "n4-par-003",
+   "sentence": "この 町[まち]は 【にぎやか】です。",
+   "choices": [
+    "建物[たてもの]が 古[ふる]くて きれい",
+    "人[ひと]や 店[みせ]が 多[おお]くて 楽[たの]しそう",
+    "人[ひと]が 少[すく]なくて 静[しず]か",
+    "道[みち]が 広[ひろ]くて 便利[べんり]"
+   ],
+   "answer": 1,
+   "en": "This town is lively.",
+   "reasons": [
+    "Old buildings say nothing about being lively.",
+    "にぎやか means lively, with many people and shops.",
+    "Few people and quiet is the opposite.",
+    "Wide roads say nothing about being lively."
+   ]
+  },
+  {
+   "id": "n4-par-004",
+   "sentence": "林[はやし]さんは 【たいてい】 自転車[じてんしゃ]で 会社[かいしゃ]に 来[き]ます。",
+   "choices": [
+    "たまに",
+    "ときどき",
+    "はじめて",
+    "ほとんど いつも"
+   ],
+   "answer": 3,
+   "en": "Mr. Hayashi usually comes to work by bicycle.",
+   "reasons": [
+    "たまに is once in a while, much less often.",
+    "ときどき is only sometimes.",
+    "はじめて is for the first time.",
+    "たいてい means usually, almost always."
+   ]
+  },
+  {
+   "id": "n4-par-005",
+   "sentence": "弟[おとうと]の 話[はなし]は 【うそでした】。",
+   "choices": [
+    "とても 長[なが]かったです",
+    "よく 分[わ]かりませんでした",
+    "本当[ほんとう]では ありませんでした",
+    "本当[ほんとう]でした"
+   ],
+   "answer": 2,
+   "en": "My younger brother's story was a lie.",
+   "reasons": [
+    "Being long has nothing to do with a lie.",
+    "Being hard to understand is not a lie.",
+    "うそ is a lie: something that is not true.",
+    "本当 is true, the opposite."
+   ]
+  },
+  {
+   "id": "n4-par-006",
+   "sentence": "けさは 【寝坊[ねぼう]しました】。",
+   "choices": [
+    "寝[ね]るのが 遅[おそ]く なりました",
+    "早[はや]く 寝[ね]ました",
+    "起[お]きるのが 遅[おそ]く なりました",
+    "早[はや]く 起[お]きました"
+   ],
+   "answer": 2,
+   "en": "I overslept this morning.",
+   "reasons": [
+    "Going to bed late is 夜更かし, not 寝坊.",
+    "Going to bed early is not 寝坊.",
+    "寝坊 is getting up late.",
+    "Getting up early is the opposite."
+   ]
+  },
+  {
+   "id": "n4-par-007",
+   "sentence": "田中[たなか]さんは 今[いま] 【留守[るす]です】。",
+   "choices": [
+    "病気[びょうき]です",
+    "家[いえ]に いません",
+    "忙[いそが]しいです",
+    "寝[ね]て います"
+   ],
+   "answer": 1,
+   "en": "Mr. Tanaka is out right now.",
+   "reasons": [
+    "Ill says nothing about being away.",
+    "留守 means not at home.",
+    "Busy says nothing about being away.",
+    "Sleeping means he is at home."
+   ]
+  },
+  {
+   "id": "n4-par-008",
+   "sentence": "友[とも]だちとの 約束[やくそく]を 【すっかり】 忘[わす]れて いました。",
+   "choices": [
+    "ときどき",
+    "また",
+    "全部[ぜんぶ]",
+    "少[すこ]し"
+   ],
+   "answer": 2,
+   "en": "I had completely forgotten my promise to my friend.",
+   "reasons": [
+    "ときどき is sometimes.",
+    "また is again.",
+    "すっかり means completely: 全部.",
+    "少し is a little, not completely."
+   ]
+  },
+  {
+   "id": "n4-par-009",
+   "sentence": "この エレベーターは 【故障[こしょう]して います】。",
+   "choices": [
+    "込[こ]んで います",
+    "新[あたら]しく なりました",
+    "古[ふる]く なりました",
+    "壊[こわ]れて います"
+   ],
+   "answer": 3,
+   "en": "This lift is out of order.",
+   "reasons": [
+    "込む is to be crowded.",
+    "New is the opposite.",
+    "Old doesn't mean it is broken.",
+    "故障 means broken down: 壊れて いる."
+   ]
+  },
+  {
+   "id": "n4-par-010",
+   "sentence": "【さっき】 山本[やまもと]さんから 電話[でんわ]が ありました。",
+   "choices": [
+    "朝[あさ] 早[はや]く",
+    "少[すこ]し 前[まえ]に",
+    "昨日[きのう]",
+    "何度[なんど]も"
+   ],
+   "answer": 1,
+   "en": "Mr. Yamamoto called a little while ago.",
+   "reasons": [
+    "朝早く is early in the morning.",
+    "さっき means a short time ago.",
+    "昨日 is yesterday, longer ago.",
+    "何度も is many times."
+   ]
+  },
+  {
+   "id": "n4-par-011",
+   "sentence": "弟[おとうと]は 母[はは]に 【あやまりました】。",
+   "choices": [
+    "「おやすみなさい」と 言[い]いました",
+    "「いただきます」と 言[い]いました",
+    "「ありがとう」と 言[い]いました",
+    "「ごめんなさい」と 言[い]いました"
+   ],
+   "answer": 3,
+   "en": "My younger brother apologised to our mother.",
+   "reasons": [
+    "おやすみなさい is good night.",
+    "いただきます is said before eating.",
+    "ありがとう is thanks.",
+    "あやまる is to apologise: ごめんなさい."
+   ]
+  },
+  {
+   "id": "n4-par-012",
+   "sentence": "パーティーの 【会場[かいじょう]】は どこですか。",
+   "choices": [
+    "パーティーで 食[た]べる 物[もの]",
+    "パーティーを する 場所[ばしょ]",
+    "パーティーが 始[はじ]まる 時間[じかん]",
+    "パーティーに 来[く]る 人[ひと]"
+   ],
+   "answer": 1,
+   "en": "Where is the party venue?",
+   "reasons": [
+    "The food is not a place.",
+    "会場 is the place where an event is held.",
+    "The starting time is not a place.",
+    "The guests are not a place."
+   ]
+  },
+  {
+   "id": "n4-par-013",
+   "sentence": "駅[えき]から 遠[とお]くて、【不便[ふべん]です】。",
+   "choices": [
+    "きれいでは ありません",
+    "便利[べんり]では ありません",
+    "安[やす]いです",
+    "静[しず]かです"
+   ],
+   "answer": 1,
+   "en": "It's far from the station, so it's inconvenient.",
+   "reasons": [
+    "Not clean is about dirt.",
+    "不便 means not convenient.",
+    "Cheap is about price.",
+    "Quiet is about noise."
+   ]
+  },
+  {
+   "id": "n4-par-014",
+   "sentence": "先週[せんしゅう]、先生[せんせい]の 【お宅[たく]を 訪[たず]ねました】。",
+   "choices": [
+    "家[いえ]を 探[さが]しました",
+    "家[いえ]に 電話[でんわ]しました",
+    "家[いえ]に 行[い]きました",
+    "家[いえ]の 写真[しゃしん]を 撮[と]りました"
+   ],
+   "answer": 2,
+   "en": "Last week I visited my teacher's home.",
+   "reasons": [
+    "探す is to look for.",
+    "Phoning is not visiting.",
+    "訪ねる is to visit: go to the house.",
+    "Taking a photo is not visiting."
+   ]
+  },
+  {
+   "id": "n4-par-015",
+   "sentence": "三年[さんねん] かかって、【とうとう】 小説[しょうせつ]を 書[か]き終[お]わりました。",
+   "choices": [
+    "初[はじ]めて",
+    "急[きゅう]に",
+    "やっと",
+    "もう 一度[いちど]"
+   ],
+   "answer": 2,
+   "en": "After three years, I finally finished writing the novel.",
+   "reasons": [
+    "初めて is for the first time.",
+    "急に is suddenly.",
+    "とうとう means finally, after a long time: やっと.",
+    "もう一度 is once more."
+   ]
+  },
+  {
+   "id": "n4-par-016",
+   "sentence": "【なるべく】 早[はや]く 来[き]て ください。",
+   "choices": [
+    "もっと",
+    "できるだけ",
+    "必[かなら]ず",
+    "少[すこ]し"
+   ],
+   "answer": 1,
+   "en": "Please come as early as possible.",
+   "reasons": [
+    "もっと is more (than now).",
+    "なるべく means as much as possible: できるだけ.",
+    "必ず means without fail; stronger than なるべく.",
+    "少し is a little."
+   ]
+  },
+  {
+   "id": "n4-par-017",
+   "sentence": "私[わたし]は 数学[すうがく]が 【苦手[にがて]です】。",
+   "choices": [
+    "得意[とくい]です",
+    "好[す]きです",
+    "得意[とくい]では ありません",
+    "大切[たいせつ]です"
+   ],
+   "answer": 2,
+   "en": "I'm not good at maths.",
+   "reasons": [
+    "得意 is good at, the opposite.",
+    "好き is liking, close to the opposite.",
+    "苦手 means weak at: not 得意.",
+    "大切 means important."
+   ]
+  },
+  {
+   "id": "n4-par-018",
+   "sentence": "【具合[ぐあい]が 悪[わる]い】ので、早[はや]く 帰[かえ]ります。",
+   "choices": [
+    "道[みち]が 込[こ]んで いる",
+    "天気[てんき]が よくない",
+    "仕事[しごと]が 多[おお]い",
+    "体[からだ]の 調子[ちょうし]が よくない"
+   ],
+   "answer": 3,
+   "en": "I'm not feeling well, so I'm going home early.",
+   "reasons": [
+    "Busy roads are a different reason.",
+    "The weather is not about how you feel.",
+    "A lot of work is a different reason.",
+    "具合が悪い here means feeling unwell."
+   ]
+  },
+  {
+   "id": "n4-par-019",
+   "sentence": "けさの 電車[でんしゃ]は 【すいて いました】。",
+   "choices": [
+    "人[ひと]が 少[すく]なかったです",
+    "遅[おく]れて いました",
+    "人[ひと]が 多[おお]かったです",
+    "早[はや]く 着[つ]きました"
+   ],
+   "answer": 0,
+   "en": "This morning's train was empty.",
+   "reasons": [
+    "すく means few people: not crowded.",
+    "Late is about time.",
+    "Many people is crowded, the opposite.",
+    "Arriving early is about time."
+   ]
+  },
+  {
+   "id": "n4-par-020",
+   "sentence": "この 花[はな]は 日本[にほん]では 【珍[めずら]しいです】。",
+   "choices": [
+    "あまり 見[み]ません",
+    "人気[にんき]が あります",
+    "とても 高[たか]いです",
+    "よく 見[み]ます"
+   ],
+   "answer": 0,
+   "en": "This flower is rare in Japan.",
+   "reasons": [
+    "珍しい means rare: not often seen.",
+    "Popular is not the same as rare.",
+    "Expensive is about price.",
+    "Often seen is the opposite."
+   ]
+  },
+  {
+   "id": "n4-par-021",
+   "sentence": "この 国[くに]は 車[くるま]を 【輸出[ゆしゅつ]して います】。",
+   "choices": [
+    "たくさん 作[つく]って います",
+    "外国[がいこく]から 買[か]って います",
+    "安[やす]く 売[う]って います",
+    "外国[がいこく]に 売[う]って います"
+   ],
+   "answer": 3,
+   "en": "This country exports cars.",
+   "reasons": [
+    "Making many is production, not export.",
+    "Buying from abroad is 輸入, import.",
+    "Selling cheaply is not export.",
+    "輸出 is selling goods to other countries."
+   ]
+  },
+  {
+   "id": "n4-par-022",
+   "sentence": "弟[おとうと]は 朝[あさ]ごはんを 【ほとんど 食[た]べませんでした】。",
+   "choices": [
+    "少[すこ]ししか 食[た]べませんでした",
+    "ゆっくり 食[た]べました",
+    "全部[ぜんぶ] 食[た]べました",
+    "急[いそ]いで 食[た]べました"
+   ],
+   "answer": 0,
+   "en": "My younger brother hardly ate any breakfast.",
+   "reasons": [
+    "ほとんど〜ない means almost none: only a little.",
+    "ゆっくり is about speed.",
+    "全部 is all of it, the opposite.",
+    "急いで is about speed."
+   ]
+  },
+  {
+   "id": "n4-par-023",
+   "sentence": "この かばんが 【気[き]に 入[い]りました】。",
+   "choices": [
+    "好[す]きに なりました",
+    "重[おも]く なりました",
+    "古[ふる]く なりました",
+    "いらなく なりました"
+   ],
+   "answer": 0,
+   "en": "I've taken a liking to this bag.",
+   "reasons": [
+    "気に入る is to come to like something.",
+    "Heavy is about weight.",
+    "Old is about age.",
+    "いらない is not needed, the opposite."
+   ]
+  },
+  {
+   "id": "n4-par-024",
+   "sentence": "来週[らいしゅう]の 旅行[りょこう]を 【楽[たの]しみに して います】。",
+   "choices": [
+    "行[い]きたくないと 思[おも]って います",
+    "もう 忘[わす]れて います",
+    "心配[しんぱい]して います",
+    "早[はや]く 行[い]きたいと 思[おも]って います"
+   ],
+   "answer": 3,
+   "en": "I'm looking forward to next week's trip.",
+   "reasons": [
+    "Not wanting to go is the opposite.",
+    "Having forgotten is not looking forward.",
+    "Worrying is a different feeling.",
+    "楽しみに する is to look forward to: you want it to come soon."
+   ]
+  },
+  {
+   "id": "n4-par-025",
+   "sentence": "兄[あに]は タクシーの 【運転手[うんてんしゅ]】です。",
+   "choices": [
+    "兄[あに]は タクシーを 運転[うんてん]する 仕事[しごと]を して います。",
+    "兄[あに]は タクシーを 作[つく]る 仕事[しごと]を して います。",
+    "兄[あに]は タクシーを 売[う]る 仕事[しごと]を して います。",
+    "兄[あに]は タクシーを 洗[あら]う 仕事[しごと]を して います。"
+   ],
+   "answer": 0,
+   "en": "My older brother is a taxi driver.",
+   "reasons": [
+    "運転手 is a driver: his job is driving.",
+    "Making taxis is factory work.",
+    "Selling taxis is not driving.",
+    "Washing taxis is not driving."
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "id": "n4-use-001",
+   "word": "届[とど]ける",
+   "choices": [
+    "拾[ひろ]った 財布[さいふ]を 交番[こうばん]に 届[とど]けました。",
+    "毎朝[まいあさ] 七時[しちじ]に 駅[えき]に 届[とど]けます。",
+    "先生[せんせい]に 質問[しつもん]を 届[とど]けました。",
+    "手[て]を 伸[の]ばして、棚[たな]の 上[うえ]に 届[とど]けました。"
+   ],
+   "answer": 0,
+   "en": "I took the wallet I found to the police box.",
+   "reasons": [
+    "届ける is to take or deliver something to someone: correct.",
+    "Arriving at the station is 着く.",
+    "You ask (する) a question; 届ける is not used.",
+    "Reaching a shelf is 届く (intransitive), not 届ける."
+   ]
+  },
+  {
+   "id": "n4-use-002",
+   "word": "似合[にあ]う",
+   "choices": [
+    "私[わたし]は 母[はは]に 顔[かお]が よく 似合[にあ]って います。",
+    "その 赤[あか]い セーター、よく 似合[にあ]って いますね。",
+    "この 料理[りょうり]は ワインに よく 似合[にあ]います。",
+    "走[はし]ったので、約束[やくそく]の 時間[じかん]に 似合[にあ]いました。"
+   ],
+   "answer": 1,
+   "en": "That red sweater really suits you.",
+   "reasons": [
+    "Looking like your mother is 似て いる.",
+    "似合う is for clothes that suit a person: correct.",
+    "Food and drink that go well together is 合う.",
+    "Being in time is 間に合う."
+   ]
+  },
+  {
+   "id": "n4-use-003",
+   "word": "冷[ひ]える",
+   "choices": [
+    "熱[ねつ]が あるので、タオルで 頭[あたま]を 冷[ひ]えました。",
+    "冷蔵庫[れいぞうこ]に 入[い]れて おいたので、ビールが よく 冷[ひ]えて います。",
+    "寒[さむ]いので、窓[まど]を 冷[ひ]えて ください。",
+    "彼[かれ]は 冷[ひ]えた 声[こえ]で 返事[へんじ]を しました。"
+   ],
+   "answer": 1,
+   "en": "I kept the beer in the fridge, so it's nicely chilled.",
+   "reasons": [
+    "Cooling your head is 冷やす, the transitive verb.",
+    "Something becomes cold: ビールが 冷える. Correct.",
+    "Closing a window is 閉める.",
+    "A cold voice is 冷たい声."
+   ]
+  },
+  {
+   "id": "n4-use-004",
+   "word": "拾[ひろ]う",
+   "choices": [
+    "棚[たな]の 上[うえ]の 本[ほん]を 拾[ひろ]いました。",
+    "先生[せんせい]の 話[はなし]を よく 拾[ひろ]って ください。",
+    "道[みち]で 百円玉[ひゃくえんだま]を 拾[ひろ]いました。",
+    "試験[しけん]で いい 点[てん]を 拾[ひろ]いました。"
+   ],
+   "answer": 2,
+   "en": "I picked up a 100-yen coin on the street.",
+   "reasons": [
+    "Taking something from a shelf is 取る; 拾う is from the ground.",
+    "Listening to a talk is 聞く.",
+    "拾う is to pick something up from the ground: correct.",
+    "Getting a good score is 取る."
+   ]
+  },
+  {
+   "id": "n4-use-005",
+   "word": "光[ひか]る",
+   "choices": [
+    "部屋[へや]の 電気[でんき]を 光[ひか]って ください。",
+    "寝[ね]る 前[まえ]に 歯[は]を 光[ひか]って ください。",
+    "夜空[よぞら]に 星[ほし]が 光[ひか]って います。",
+    "今日[きょう]は 一日中[いちにちじゅう] 光[ひか]って いて、暑[あつ]かったです。"
+   ],
+   "answer": 2,
+   "en": "Stars are shining in the night sky.",
+   "reasons": [
+    "Turning on a light is つける.",
+    "Brushing teeth is みがく.",
+    "光る is to shine, as stars do: correct.",
+    "A sunny day is 晴れる."
+   ]
+  },
+  {
+   "id": "n4-use-006",
+   "word": "足[た]りる",
+   "choices": [
+    "この 靴[くつ]は 私[わたし]の 足[あし]に よく 足[た]ります。",
+    "もう 少[すこ]し 塩[しお]を 足[た]りて ください。",
+    "時間[じかん]が 足[た]りたので、急[いそ]いで 走[はし]りました。",
+    "千円[せんえん] あれば、昼[ひる]ごはん代[だい]は 足[た]ります。"
+   ],
+   "answer": 3,
+   "en": "1,000 yen is enough for lunch.",
+   "reasons": [
+    "Shoes that fit are 合う.",
+    "Adding salt is 足す.",
+    "If there was enough time you wouldn't run: it should be 足りなかった.",
+    "足りる is to be enough: correct."
+   ]
+  },
+  {
+   "id": "n4-use-007",
+   "word": "間[ま]に合[あ]う",
+   "choices": [
+    "この 服[ふく]は あなたに よく 間[ま]に合[あ]いますね。",
+    "走[はし]ったので、九時[くじ]の 電車[でんしゃ]に 間[ま]に合[あ]いました。",
+    "答[こた]えが 間[ま]に合[あ]って いるか、もう 一度[いちど] 見[み]て ください。",
+    "駅[えき]で 偶然[ぐうぜん] 友[とも]だちに 間[ま]に合[あ]いました。"
+   ],
+   "answer": 1,
+   "en": "I ran, so I made the nine o'clock train.",
+   "reasons": [
+    "Clothes that suit you is 似合う.",
+    "間に合う is to be in time for something: correct.",
+    "An answer being right is 合う.",
+    "Meeting someone is 会う."
+   ]
+  },
+  {
+   "id": "n4-use-008",
+   "word": "慣[な]れる",
+   "choices": [
+    "日本[にほん]の 生活[せいかつ]にも だいぶ 慣[な]れました。",
+    "新[あたら]しい 単語[たんご]を 毎日[まいにち] 十[じゅっ]個[こ] 慣[な]れて います。",
+    "私[わたし]は 父[ちち]に よく 慣[な]れて いると 言[い]われます。",
+    "先生[せんせい]の 説明[せつめい]を 聞[き]いて、やっと 慣[な]れました。"
+   ],
+   "answer": 0,
+   "en": "I've got quite used to life in Japan.",
+   "reasons": [
+    "慣れる is to get used to something: correct.",
+    "Learning words is 覚える.",
+    "Looking like your father is 似て いる.",
+    "Understanding an explanation is 分かる."
+   ]
+  },
+  {
+   "id": "n4-use-009",
+   "word": "決[き]まる",
+   "choices": [
+    "来年[らいねん]から 大阪[おおさか]で 働[はたら]く ことが 決[き]まりました。",
+    "旅行[りょこう]の 日[ひ]を 早[はや]く 決[き]まって ください。",
+    "夕[ゆう]ごはんは カレーに 決[き]まりましょう。",
+    "風[かぜ]で ドアが 決[き]まりました。"
+   ],
+   "answer": 0,
+   "en": "It's been decided that I'll work in Osaka from next year.",
+   "reasons": [
+    "決まる is intransitive: something gets decided. Correct.",
+    "Asking someone to decide needs 決めて (transitive).",
+    "Let's decide is 決めましょう (transitive).",
+    "A door shutting is 閉まる."
+   ]
+  },
+  {
+   "id": "n4-use-010",
+   "word": "汚[よご]れる",
+   "choices": [
+    "空[そら]が 汚[よご]れて、雨[あめ]が 降[ふ]りそうです。",
+    "子[こ]どもが 服[ふく]を 汚[よご]れて しまいました。",
+    "雨[あめ]の 中[なか]を 歩[ある]いたので、靴[くつ]が 汚[よご]れました。",
+    "牛乳[ぎゅうにゅう]が 古[ふる]く 汚[よご]れて いたので、捨[す]てました。"
+   ],
+   "answer": 2,
+   "en": "I walked in the rain, so my shoes got dirty.",
+   "reasons": [
+    "A cloudy sky is 曇る.",
+    "With を it must be 汚す (transitive).",
+    "汚れる is intransitive: shoes get dirty. Correct.",
+    "Milk that has gone off is 悪く なる or 腐る, not 汚れる."
+   ]
+  },
+  {
+   "id": "n4-use-011",
+   "word": "増[ふ]える",
+   "choices": [
+    "ラジオの 音[おと]を 少[すこ]し 増[ふ]えて ください。",
+    "毎日[まいにち] 練習[れんしゅう]して、ピアノが 増[ふ]えました。",
+    "背[せ]が 増[ふ]えて、服[ふく]が 小[ちい]さく なりました。",
+    "最近[さいきん]、この 町[まち]に 住[す]む 外国人[がいこくじん]が 増[ふ]えました。"
+   ],
+   "answer": 3,
+   "en": "Recently the number of foreigners living in this town has increased.",
+   "reasons": [
+    "Turning up the volume is 大きく する.",
+    "Getting better at piano is 上手に なる.",
+    "Growing taller is 伸びる or 高く なる.",
+    "増える is for numbers going up: correct."
+   ]
+  },
+  {
+   "id": "n4-use-012",
+   "word": "世話[せわ]",
+   "choices": [
+    "時間[じかん]が ないので、急[いそ]いで 出[で]かける 世話[せわ]を して ください。",
+    "電話[でんわ]で 友[とも]だちと 一時間[いちじかん] 世話[せわ]を しました。",
+    "進学[しんがく]の ことを 先生[せんせい]に 世話[せわ]しました。",
+    "旅行中[りょこうちゅう]、隣[となり]の 人[ひと]に 犬[いぬ]の 世話[せわ]を して もらいました。"
+   ],
+   "answer": 3,
+   "en": "While I was travelling, my neighbour looked after my dog.",
+   "reasons": [
+    "Getting ready to go out is 準備 or 用意.",
+    "Chatting on the phone is 話を する.",
+    "Asking a teacher for advice is 相談する.",
+    "世話を する is to look after a person or animal: correct."
+   ]
+  },
+  {
+   "id": "n4-use-013",
+   "word": "騒[さわ]ぐ",
+   "choices": [
+    "図書館[としょかん]では 騒[さわ]がないで ください。",
+    "雨[あめ]が 一晩中[ひとばんじゅう] 騒[さわ]いで いました。",
+    "電話[でんわ]が 急[きゅう]に 騒[さわ]ぎました。",
+    "朝[あさ]、目覚[めざ]まし時計[どけい]が 騒[さわ]いで 起[お]きました。"
+   ],
+   "answer": 0,
+   "en": "Please don't make noise in the library.",
+   "reasons": [
+    "騒ぐ is for people being noisy: correct.",
+    "Rain falling is 降る.",
+    "A phone ringing is 鳴る.",
+    "An alarm clock going off is 鳴る."
+   ]
+  },
+  {
+   "id": "n4-use-014",
+   "word": "伺[うかが]う",
+   "choices": [
+    "お客様[きゃくさま]、どうぞ 中[なか]へ 伺[うかが]って ください。",
+    "部長[ぶちょう]は 毎朝[まいあさ] 新聞[しんぶん]を 伺[うかが]います。",
+    "先生[せんせい]が 私[わたし]の 家[いえ]に 伺[うかが]いました。",
+    "明日[あした]、先生[せんせい]の 事務所[じむしょ]に 伺[うかが]います。"
+   ],
+   "answer": 3,
+   "en": "I will visit the teacher's office tomorrow.",
+   "reasons": [
+    "Asking a guest to come in is お入りください.",
+    "A manager reading is お読みに なる, not 伺う.",
+    "For a teacher coming, use いらっしゃる, not humble 伺う.",
+    "伺う is humble: I go to a superior's place. Correct."
+   ]
+  },
+  {
+   "id": "n4-use-015",
+   "word": "大事[だいじ]",
+   "choices": [
+    "この 部屋[へや]は 大事[だいじ]で 気持[き]ちが いいです。",
+    "彼[かれ]は いつも 大事[だいじ]な 声[こえ]で 話[はな]します。",
+    "これは 祖母[そぼ]に もらった 大事[だいじ]な 時計[とけい]です。",
+    "昨日[きのう]は 雨[あめ]で 帰[かえ]るのが 大事[だいじ]でした。"
+   ],
+   "answer": 2,
+   "en": "This is a precious watch my grandmother gave me.",
+   "reasons": [
+    "A nice clean room is きれい.",
+    "A loud voice is 大きな声.",
+    "大事 means precious or important: correct.",
+    "Hard to get home is 大変."
+   ]
+  },
+  {
+   "id": "n4-use-016",
+   "word": "ずいぶん",
+   "choices": [
+    "来年[らいねん]は ずいぶん 日本[にほん]へ 行[い]きたいです。",
+    "明日[あした]は ずいぶん 晴[は]れるでしょう。",
+    "ずいぶん 早[はや]く 来[き]て ください。",
+    "久[ひさ]しぶりに 会[あ]ったら、弟[おとうと]は ずいぶん 背[せ]が 伸[の]びて いました。"
+   ],
+   "answer": 3,
+   "en": "When I saw my brother after a long time, he had grown quite a lot taller.",
+   "reasons": [
+    "Wanting to go for sure is ぜひ.",
+    "A forecast uses たぶん or きっと.",
+    "For requests, use なるべく or できるだけ.",
+    "ずいぶん means quite a lot, for a change you notice: correct."
+   ]
+  },
+  {
+   "id": "n4-use-017",
+   "word": "予定[よてい]",
+   "choices": [
+    "試験[しけん]の 前[まえ]に しっかり 予定[よてい]しました。",
+    "レストランに 電話[でんわ]して、席[せき]を 予定[よてい]しました。",
+    "来月[らいげつ]、引[ひ]っ越[こ]す 予定[よてい]です。",
+    "天気[てんき]予定[よてい]では 明日[あした]は 雨[あめ]です。"
+   ],
+   "answer": 2,
+   "en": "I'm planning to move next month.",
+   "reasons": [
+    "Getting ready for a test is 準備.",
+    "Booking a table is 予約.",
+    "予定 is a plan or schedule: correct.",
+    "A weather forecast is 天気予報."
+   ]
+  },
+  {
+   "id": "n4-use-018",
+   "word": "熱心[ねっしん]",
+   "choices": [
+    "林[はやし]さんは 毎晩[まいばん] 遅[おそ]くまで 熱心[ねっしん]に 勉強[べんきょう]して います。",
+    "風邪[かぜ]で 熱心[ねっしん]が 出[で]ました。",
+    "熱心[ねっしん]な コーヒーを 飲[の]みました。",
+    "今日[きょう]は 熱心[ねっしん]で、エアコンを つけました。"
+   ],
+   "answer": 0,
+   "en": "Hayashi studies hard until late every night.",
+   "reasons": [
+    "熱心 means eager and hard-working: correct.",
+    "A fever is 熱.",
+    "Hot coffee is 熱い.",
+    "A hot day is 暑い."
+   ]
+  },
+  {
+   "id": "n4-use-019",
+   "word": "浅[あさ]い",
+   "choices": [
+    "今朝[けさ]は 浅[あさ]い 時間[じかん]に 起[お]きました。",
+    "この 川[かわ]は 浅[あさ]いので、子[こ]どもでも 安全[あんぜん]です。",
+    "弟[おとうと]は 背[せ]が 浅[あさ]いです。",
+    "この 本[ほん]は 浅[あさ]くて、すぐ 読[よ]めます。"
+   ],
+   "answer": 1,
+   "en": "This river is shallow, so it's safe even for children.",
+   "reasons": [
+    "Early in the day is 早い.",
+    "浅い means shallow, for water: correct.",
+    "Short in height is 低い.",
+    "A thin book is 薄い."
+   ]
+  },
+  {
+   "id": "n4-use-020",
+   "word": "特[とく]に",
+   "choices": [
+    "弟[おとうと]は 今朝[けさ] 特[とく]に 起[お]きて、学校[がっこう]へ 行[い]きました。",
+    "果物[くだもの]は 何[なん]でも 好[す]きですが、特[とく]に りんごが 好[す]きです。",
+    "宿題[しゅくだい]は 特[とく]に 終[お]わりました。",
+    "電車[でんしゃ]が 特[とく]に 止[と]まって、遅刻[ちこく]しました。"
+   ],
+   "answer": 1,
+   "en": "I like all fruit, but especially apples.",
+   "reasons": [
+    "Getting up early is 早く.",
+    "特に means especially, picking one from many: correct.",
+    "Already finished is もう.",
+    "A train stopping suddenly is 急に."
+   ]
+  }
+ ]
+}

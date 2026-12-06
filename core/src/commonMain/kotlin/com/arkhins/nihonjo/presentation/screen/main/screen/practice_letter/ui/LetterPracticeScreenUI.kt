@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui
 
+import androidx.compose.ui.graphics.Color
 import kotlin.math.roundToInt
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
@@ -410,7 +411,8 @@ private fun SummaryState(
 @Composable
 fun KanjiVariantsRow(
     variants: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    chipColor: Color? = null
 ) {
 
     Row(
@@ -425,7 +427,8 @@ fun KanjiVariantsRow(
 
         val overlayAlpha = animateFloatAsState(targetValue = if (showVariants.value) 0f else 1f)
 
-        val overlayColor = MaterialTheme.colorScheme.surfaceVariant
+        // On the tinted answer card, the chip takes the card's border colour.
+        val overlayColor = chipColor ?: MaterialTheme.colorScheme.surfaceVariant
             .copy(alpha = overlayAlpha.value)
         val hintTextColor = MaterialTheme.colorScheme.onSurface
             .copy(alpha = overlayAlpha.value)

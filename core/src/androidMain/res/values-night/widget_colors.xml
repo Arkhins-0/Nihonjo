@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widgets in dark mode: a dark card, the brighter study colours. -->
+<resources>
+    <color name="study_widget_card">#FF1F1B20</color>
+    <color name="study_widget_text">#FFEDE5EA</color>
+    <color name="study_widget_quiet">#FFB4A4AC</color>
+    <color name="study_widget_on_tile">#FFFFFFFF</color>
+    <color name="study_widget_kanji">#FFFF5A75</color>
+    <color name="study_widget_words">#FF4DB3FF</color>
+    <color name="study_widget_grammar">#FFFFC24A</color>
+    <color name="study_widget_sentences">#FF4FD483</color>
+    <color name="study_widget_track">#FF332D34</color>
+    <color name="study_widget_skill">#FF3FD9D2</color>
+</resources>

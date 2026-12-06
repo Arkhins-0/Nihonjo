@@ -1,0 +1,793 @@
+{
+ "sets": [
+  {
+   "id": "tsu",
+   "counter": "つ",
+   "title": "つ",
+   "counts": "things, ages of small children; 1 to 9",
+   "rule": "The old Japanese numbers: ひと, ふた, みっ, よっ, いつ, むっ, なな, やっ, ここの. Mind みっつ (3) and むっつ (6), よっつ (4) and やっつ (8).",
+   "kind": "Counters",
+   "items": [
+    {
+     "written": "1つ",
+     "reading": "ひとつ"
+    },
+    {
+     "written": "2つ",
+     "reading": "ふたつ"
+    },
+    {
+     "written": "3つ",
+     "reading": "みっつ"
+    },
+    {
+     "written": "4つ",
+     "reading": "よっつ"
+    },
+    {
+     "written": "5つ",
+     "reading": "いつつ"
+    },
+    {
+     "written": "6つ",
+     "reading": "むっつ"
+    },
+    {
+     "written": "7つ",
+     "reading": "ななつ"
+    },
+    {
+     "written": "8つ",
+     "reading": "やっつ"
+    },
+    {
+     "written": "9つ",
+     "reading": "ここのつ"
+    }
+   ]
+  },
+  {
+   "id": "nin",
+   "counter": "人",
+   "title": "人",
+   "counts": "people",
+   "rule": "ひとり and ふたり are old words; from 3 it is にん: さんにん. 4 is よにん, not よんにん.",
+   "kind": "Counters",
+   "items": [
+    {
+     "written": "1人",
+     "reading": "ひとり"
+    },
+    {
+     "written": "2人",
+     "reading": "ふたり"
+    },
+    {
+     "written": "3人",
+     "reading": "さんにん"
+    },
+    {
+     "written": "4人",
+     "reading": "よにん"
+    },
+    {
+     "written": "5人",
+     "reading": "ごにん"
+    },
+    {
+     "written": "6人",
+     "reading": "ろくにん"
+    },
+    {
+     "written": "7人",
+     "reading": "しちにん",
+     "also": [
+      "ななにん"
+     ]
+    },
+    {
+     "written": "8人",
+     "reading": "はちにん"
+    },
+    {
+     "written": "9人",
+     "reading": "きゅうにん",
+     "also": [
+      "くにん"
+     ]
+    },
+    {
+     "written": "10人",
+     "reading": "じゅうにん"
+    }
+   ]
+  },
+  {
+   "id": "hon",
+   "counter": "本",
+   "title": "本",
+   "counts": "long, thin things: pens, bottles, trees, umbrellas",
+   "rule": "ほん changes: 1, 6, 8 and 10 take a small っ and become ぽん (いっぽん, ろっぽん, はっぽん, じゅっぽん); 3 becomes ぼん (さんぼん).",
+   "kind": "Counters",
+   "items": [
+    {
+     "written": "1本",
+     "reading": "いっぽん"
+    },
+    {
+     "written": "2本",
+     "reading": "にほん"
+    },
+    {
+     "written": "3本",
+     "reading": "さんぼん"
+    },
+    {
+     "written": "4本",
+     "reading": "よんほん"
+    },
+    {
+     "written": "5本",
+     "reading": "ごほん"
+    },
+    {
+     "written": "6本",
+     "reading": "ろっぽん"
+    },
+    {
+     "written": "7本",
+     "reading": "ななほん"
+    },
+    {
+     "written": "8本",
+     "reading": "はっぽん",
+     "also": [
+      "はちほん"
+     ]
+    },
+    {
+     "written": "9本",
+     "reading": "きゅうほん"
+    },
+    {
+     "written": "10本",
+     "reading": "じゅっぽん",
+     "also": [
+      "じっぽん"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mai",
+   "counter": "枚",
+   "title": "枚",
+   "counts": "flat things: paper, shirts, plates, tickets",
+   "rule": "The easy one: the number and まい, with no change. いちまい, さんまい, ろくまい, はちまい.",
+   "kind": "Counters",
+   "items": [
+    {
+     "written": "1枚",
+     "reading": "いちまい"
+    },
+    {
+     "written": "2枚",
+     "reading": "にまい"
+    },
+    {
+     "written": "3枚",
+     "reading": "さんまい"
+    },
+    {
+     "written": "4枚",
+     "reading": "よんまい"
+    },
+    {
+     "written": "5枚",
+     "reading": "ごまい"
+    },
+    {
+     "written": "6枚",
+     "reading": "ろくまい"
+    },
+    {
+     "written": "7枚",
+     "reading": "ななまい"
+    },
+    {
+     "written": "8枚",
+     "reading": "はちまい"
+    },
+    {
+     "written": "9枚",
+     "reading": "きゅうまい"
+    },
+    {
+     "written": "10枚",
+     "reading": "じゅうまい"
+    }
+   ]
+  },
+  {
+   "id": "hiki",
+   "counter": "匹",
+   "title": "匹",
+   "counts": "small animals: cats, dogs, fish, insects",
+   "rule": "Like 本: いっぴき, ろっぴき, はっぴき, じゅっぴき with ぴ, and さんびき with び.",
+   "kind": "Counters",
+   "items": [
+    {
+     "written": "1匹",
+     "reading": "いっぴき"
+    },
+    {
+     "written": "2匹",
+     "reading": "にひき"
+    },
+    {
+     "written": "3匹",
+     "reading": "さんびき"
+    },
+    {
+     "written": "4匹",
+     "reading": "よんひき"
+    },
+    {
+     "written": "5匹",
+     "reading": "ごひき"
+    },
+    {
+     "written": "6匹",
+     "reading": "ろっぴき"
+    },
+    {
+     "written": "7匹",
+     "reading": "ななひき"
+    },
+    {
+     "written": "8匹",
+     "reading": "はっぴき",
+     "also": [
+      "はちひき"
+     ]
+    },
+    {
+     "written": "9匹",
+     "reading": "きゅうひき"
+    },
+    {
+     "written": "10匹",
+     "reading": "じゅっぴき",
+     "also": [
+      "じっぴき"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kai",
+   "counter": "回",
+   "title": "回",
+   "counts": "times, how often",
+   "rule": "1, 6, 8 and 10 take a small っ: いっかい, ろっかい, はっかい, じゅっかい. 3 stays さんかい.",
+   "kind": "Counters",
+   "items": [
+    {
+     "written": "1回",
+     "reading": "いっかい"
+    },
+    {
+     "written": "2回",
+     "reading": "にかい"
+    },
+    {
+     "written": "3回",
+     "reading": "さんかい"
+    },
+    {
+     "written": "4回",
+     "reading": "よんかい"
+    },
+    {
+     "written": "5回",
+     "reading": "ごかい"
+    },
+    {
+     "written": "6回",
+     "reading": "ろっかい"
+    },
+    {
+     "written": "7回",
+     "reading": "ななかい"
+    },
+    {
+     "written": "8回",
+     "reading": "はっかい",
+     "also": [
+      "はちかい"
+     ]
+    },
+    {
+     "written": "9回",
+     "reading": "きゅうかい"
+    },
+    {
+     "written": "10回",
+     "reading": "じゅっかい",
+     "also": [
+      "じっかい"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ko",
+   "counter": "個",
+   "title": "個",
+   "counts": "small round things: apples, eggs, sweets",
+   "rule": "Like 回: いっこ, ろっこ, はっこ, じゅっこ.",
+   "kind": "Counters",
+   "items": [
+    {
+     "written": "1個",
+     "reading": "いっこ"
+    },
+    {
+     "written": "2個",
+     "reading": "にこ"
+    },
+    {
+     "written": "3個",
+     "reading": "さんこ"
+    },
+    {
+     "written": "4個",
+     "reading": "よんこ"
+    },
+    {
+     "written": "5個",
+     "reading": "ごこ"
+    },
+    {
+     "written": "6個",
+     "reading": "ろっこ"
+    },
+    {
+     "written": "7個",
+     "reading": "ななこ"
+    },
+    {
+     "written": "8個",
+     "reading": "はっこ",
+     "also": [
+      "はちこ"
+     ]
+    },
+    {
+     "written": "9個",
+     "reading": "きゅうこ"
+    },
+    {
+     "written": "10個",
+     "reading": "じゅっこ",
+     "also": [
+      "じっこ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "satsu",
+   "counter": "冊",
+   "title": "冊",
+   "counts": "books and notebooks",
+   "rule": "1, 8 and 10 take a small っ: いっさつ, はっさつ, じゅっさつ. 6 stays ろくさつ.",
+   "kind": "Counters",
+   "items": [
+    {
+     "written": "1冊",
+     "reading": "いっさつ"
+    },
+    {
+     "written": "2冊",
+     "reading": "にさつ"
+    },
+    {
+     "written": "3冊",
+     "reading": "さんさつ"
+    },
+    {
+     "written": "4冊",
+     "reading": "よんさつ"
+    },
+    {
+     "written": "5冊",
+     "reading": "ごさつ"
+    },
+    {
+     "written": "6冊",
+     "reading": "ろくさつ"
+    },
+    {
+     "written": "7冊",
+     "reading": "ななさつ"
+    },
+    {
+     "written": "8冊",
+     "reading": "はっさつ",
+     "also": [
+      "はちさつ"
+     ]
+    },
+    {
+     "written": "9冊",
+     "reading": "きゅうさつ"
+    },
+    {
+     "written": "10冊",
+     "reading": "じゅっさつ",
+     "also": [
+      "じっさつ"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "date",
+   "counter": "日",
+   "title": "日",
+   "counts": "the days of the month",
+   "rule": "1 to 10 are old words: ついたち, ふつか, みっか, よっか, いつか, むいか, なのか, ようか, ここのか, とおか. Also 14 じゅうよっか, 20 はつか, 24 にじゅうよっか. The rest are the number and にち. Mind よっか (4) and ようか (8).",
+   "kind": "Dates",
+   "items": [
+    {
+     "written": "1日",
+     "reading": "ついたち",
+     "traps": [
+      "いちにち",
+      "ひとか"
+     ]
+    },
+    {
+     "written": "2日",
+     "reading": "ふつか",
+     "traps": [
+      "ににち",
+      "ふたか"
+     ]
+    },
+    {
+     "written": "3日",
+     "reading": "みっか",
+     "traps": [
+      "さんにち",
+      "みつか"
+     ]
+    },
+    {
+     "written": "4日",
+     "reading": "よっか",
+     "traps": [
+      "ようか",
+      "よんにち"
+     ]
+    },
+    {
+     "written": "5日",
+     "reading": "いつか",
+     "traps": [
+      "ごにち",
+      "いっか"
+     ]
+    },
+    {
+     "written": "6日",
+     "reading": "むいか",
+     "traps": [
+      "むっか",
+      "ろくにち"
+     ]
+    },
+    {
+     "written": "7日",
+     "reading": "なのか",
+     "also": [
+      "なぬか"
+     ],
+     "traps": [
+      "ななか",
+      "しちにち"
+     ]
+    },
+    {
+     "written": "8日",
+     "reading": "ようか",
+     "traps": [
+      "よっか",
+      "はちにち"
+     ]
+    },
+    {
+     "written": "9日",
+     "reading": "ここのか",
+     "traps": [
+      "くにち",
+      "ここのつか"
+     ]
+    },
+    {
+     "written": "10日",
+     "reading": "とおか",
+     "traps": [
+      "じゅうにち",
+      "とうか"
+     ]
+    },
+    {
+     "written": "11日",
+     "reading": "じゅういちにち",
+     "traps": [
+      "じゅういっか",
+      "じゅうついたち"
+     ]
+    },
+    {
+     "written": "14日",
+     "reading": "じゅうよっか",
+     "traps": [
+      "じゅうよんにち",
+      "じゅうようか"
+     ]
+    },
+    {
+     "written": "17日",
+     "reading": "じゅうしちにち",
+     "traps": [
+      "じゅうなのか",
+      "じゅうななか"
+     ]
+    },
+    {
+     "written": "19日",
+     "reading": "じゅうくにち",
+     "traps": [
+      "じゅうここのか",
+      "じゅうきゅうか"
+     ]
+    },
+    {
+     "written": "20日",
+     "reading": "はつか",
+     "traps": [
+      "にじゅうにち",
+      "はっか"
+     ]
+    },
+    {
+     "written": "24日",
+     "reading": "にじゅうよっか",
+     "traps": [
+      "にじゅうよんにち",
+      "にじゅうようか"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "month",
+   "counter": "月",
+   "title": "月",
+   "counts": "the months",
+   "rule": "The number and がつ, with three to watch: しがつ (April), しちがつ (July), くがつ (September).",
+   "kind": "Dates",
+   "items": [
+    {
+     "written": "1月",
+     "reading": "いちがつ"
+    },
+    {
+     "written": "2月",
+     "reading": "にがつ"
+    },
+    {
+     "written": "3月",
+     "reading": "さんがつ"
+    },
+    {
+     "written": "4月",
+     "reading": "しがつ"
+    },
+    {
+     "written": "5月",
+     "reading": "ごがつ"
+    },
+    {
+     "written": "6月",
+     "reading": "ろくがつ"
+    },
+    {
+     "written": "7月",
+     "reading": "しちがつ",
+     "also": [
+      "なながつ"
+     ]
+    },
+    {
+     "written": "8月",
+     "reading": "はちがつ"
+    },
+    {
+     "written": "9月",
+     "reading": "くがつ"
+    },
+    {
+     "written": "10月",
+     "reading": "じゅうがつ"
+    },
+    {
+     "written": "11月",
+     "reading": "じゅういちがつ"
+    },
+    {
+     "written": "12月",
+     "reading": "じゅうにがつ"
+    }
+   ]
+  },
+  {
+   "id": "ji",
+   "counter": "時",
+   "title": "時",
+   "counts": "o'clock",
+   "rule": "The number and じ, but 4 is よじ, 7 is しちじ and 9 is くじ.",
+   "kind": "Times",
+   "items": [
+    {
+     "written": "1時",
+     "reading": "いちじ"
+    },
+    {
+     "written": "2時",
+     "reading": "にじ"
+    },
+    {
+     "written": "3時",
+     "reading": "さんじ"
+    },
+    {
+     "written": "4時",
+     "reading": "よじ"
+    },
+    {
+     "written": "5時",
+     "reading": "ごじ"
+    },
+    {
+     "written": "6時",
+     "reading": "ろくじ"
+    },
+    {
+     "written": "7時",
+     "reading": "しちじ",
+     "also": [
+      "ななじ"
+     ]
+    },
+    {
+     "written": "8時",
+     "reading": "はちじ"
+    },
+    {
+     "written": "9時",
+     "reading": "くじ"
+    },
+    {
+     "written": "10時",
+     "reading": "じゅうじ"
+    },
+    {
+     "written": "11時",
+     "reading": "じゅういちじ"
+    },
+    {
+     "written": "12時",
+     "reading": "じゅうにじ"
+    }
+   ]
+  },
+  {
+   "id": "fun",
+   "counter": "分",
+   "title": "分",
+   "counts": "minutes",
+   "rule": "ふん becomes ぷん after 1, 3, 4, 6, 8 and 10: いっぷん, さんぷん, よんぷん, ろっぷん, はっぷん, じゅっぷん. 2, 5, 7 and 9 keep ふん. 30 minutes past is also はん (半).",
+   "kind": "Times",
+   "items": [
+    {
+     "written": "1分",
+     "reading": "いっぷん"
+    },
+    {
+     "written": "2分",
+     "reading": "にふん"
+    },
+    {
+     "written": "3分",
+     "reading": "さんぷん"
+    },
+    {
+     "written": "4分",
+     "reading": "よんぷん"
+    },
+    {
+     "written": "5分",
+     "reading": "ごふん"
+    },
+    {
+     "written": "6分",
+     "reading": "ろっぷん"
+    },
+    {
+     "written": "7分",
+     "reading": "ななふん"
+    },
+    {
+     "written": "8分",
+     "reading": "はっぷん",
+     "also": [
+      "はちふん"
+     ]
+    },
+    {
+     "written": "9分",
+     "reading": "きゅうふん"
+    },
+    {
+     "written": "10分",
+     "reading": "じゅっぷん",
+     "also": [
+      "じっぷん"
+     ]
+    },
+    {
+     "written": "15分",
+     "reading": "じゅうごふん",
+     "traps": [
+      "じゅうごぷん",
+      "じゅうごぶん"
+     ]
+    },
+    {
+     "written": "20分",
+     "reading": "にじゅっぷん",
+     "also": [
+      "にじっぷん"
+     ],
+     "traps": [
+      "にじゅうふん",
+      "にじゅうぷん"
+     ]
+    },
+    {
+     "written": "30分",
+     "reading": "さんじゅっぷん",
+     "also": [
+      "さんじっぷん"
+     ],
+     "traps": [
+      "さんじゅうふん",
+      "さんじゅうぶん"
+     ]
+    },
+    {
+     "written": "45分",
+     "reading": "よんじゅうごふん",
+     "traps": [
+      "よんじゅうごぷん",
+      "しじゅうごぷん"
+     ]
+    }
+   ]
+  }
+ ]
+}

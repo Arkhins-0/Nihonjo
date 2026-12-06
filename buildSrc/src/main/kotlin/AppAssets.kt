@@ -10,7 +10,7 @@ data class AssetLocation(
 object AppAssets {
 
     // Managed by the dictionary tool (dictionary/dictionary.py build); it raises this when the dictionary changes.
-    const val AppDataDatabaseVersion = 1
+    const val AppDataDatabaseVersion = 2
     const val AppDataAssetFileName = "nihonjo-data-base-v$AppDataDatabaseVersion.sql"
 
     val kanaVoiceOpus = Asset(

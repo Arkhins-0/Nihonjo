@@ -4,6 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.ReadingPassage
+import com.arkhins.nihonjo.core.listening.ListeningPicture
 
 /** The parts of a test, named and ordered like the JLPT. */
 @Serializable
@@ -36,13 +37,16 @@ data class ExamConfig(
     val minutes: Int?,
     val pool: ExamPool,
     /** A full-length paper in the real test's timed parts, with breaks between them. */
-    val examDay: Boolean = false
+    val examDay: Boolean = false,
+    /** Redo my mistakes: questions got wrong before, until each is right twice. Untimed. */
+    val redo: Boolean = false
 ) {
     val level: JlptLevel get() = JlptLevel.of(levelNumber)
 
     val title: String
         get() = when {
             examDay -> "${level.label} exam day"
+            redo -> "${level.label} mistakes"
             mock -> "${level.label} mock exam"
             else -> "${level.label} custom test"
         }
@@ -73,6 +77,17 @@ data class ExamConfig(
         )
 
         /** The full paper with the real test's timings; [listening] as in [mock]. */
+        /** A test of the questions got wrong at [level], at most [MistakeBank.TestSize] of them. */
+        fun redo(level: JlptLevel) = ExamConfig(
+            mock = false,
+            levelNumber = level.number,
+            sections = ExamSection.entries,
+            questionCount = MistakeBank.TestSize,
+            minutes = null,
+            pool = ExamPool.Syllabus,
+            redo = true
+        )
+
         fun examDay(level: JlptLevel, listening: Boolean = false): ExamConfig {
             val sections = if (listening) ExamSection.entries else ExamSection.written
             val periods = ExamDayShape.periods(level).filter { period -> period.sections.any { it in sections } }
@@ -130,6 +145,31 @@ object ExamDayShape {
         JlptLevel.N3 -> 35
         JlptLevel.N2 -> 30
         JlptLevel.N1 -> 25
+    }
+
+    /**
+     * The vocabulary paper's parts as the real test has them since 2020: kanji reading, writing,
+     * words in context, paraphrase and usage. N2's word formation (語形成) counts as context here,
+     * and N1 has no writing part.
+     */
+    fun vocabularyParts(level: JlptLevel): List<Pair<QuestionKind, Int>> = when (level) {
+        JlptLevel.N5 -> listOf(QuestionKind.WordReading to 7, QuestionKind.WordWriting to 5, QuestionKind.WordContext to 6, QuestionKind.Paraphrase to 3)
+        JlptLevel.N4 -> listOf(QuestionKind.WordReading to 7, QuestionKind.WordWriting to 5, QuestionKind.WordContext to 8, QuestionKind.Paraphrase to 4, QuestionKind.WordUsage to 4)
+        JlptLevel.N3 -> listOf(QuestionKind.WordReading to 8, QuestionKind.WordWriting to 6, QuestionKind.WordContext to 11, QuestionKind.Paraphrase to 5, QuestionKind.WordUsage to 5)
+        JlptLevel.N2 -> listOf(QuestionKind.WordReading to 5, QuestionKind.WordWriting to 5, QuestionKind.WordContext to 10, QuestionKind.Paraphrase to 5, QuestionKind.WordUsage to 5)
+        JlptLevel.N1 -> listOf(QuestionKind.WordReading to 6, QuestionKind.WordContext to 7, QuestionKind.Paraphrase to 6, QuestionKind.WordUsage to 6)
+    }
+
+    /** The grammar paper's text-grammar part (文章の文法): the blanks of one text. */
+    fun textGrammarBlanks(level: JlptLevel): Int = when (level) {
+        JlptLevel.N5, JlptLevel.N4 -> 4
+        else -> 5
+    }
+
+    /** The grammar paper's sentence-building part (文の組み立て). */
+    fun starQuestions(level: JlptLevel): Int = when (level) {
+        JlptLevel.N5, JlptLevel.N4 -> 4
+        else -> 5
     }
 
     fun grammar(level: JlptLevel): Int = when (level) {
@@ -196,11 +236,15 @@ enum class QuestionKind(val instruction: String) {
     WordWriting("Which kanji is used for this word?"),
     WordMeaning("What does the word mean?"),
     MeaningToWord("Which word has this meaning?"),
+    WordContext("Which word fits the blank?"),
+    Paraphrase("Which is closest in meaning to the 【marked】 part?"),
+    WordUsage("Which sentence uses the word correctly?"),
     KanjiReading("Which is a reading of this kanji?"),
     KanjiMeaning("What does this kanji mean?"),
     GrammarCloze("Choose what fits the blank"),
     GrammarOrder("Put the parts in order"),
     GrammarStar("Which part goes in the ★ place?"),
+    TextGrammar("Which fits the numbered blank in the text?"),
     ReadingQuestion("Answer from the passage"),
     ListenWord("Which word did you hear?"),
     ListenMeaning("What does the word you heard mean?"),
@@ -225,10 +269,14 @@ val QuestionKind.paperName: String
         QuestionKind.WordWriting -> "Writing in kanji  表記"
         QuestionKind.WordMeaning -> "Word meaning"
         QuestionKind.MeaningToWord -> "Meaning to word"
+        QuestionKind.WordContext -> "Words in context  文脈規定"
+        QuestionKind.Paraphrase -> "Paraphrase  言い換え類義"
+        QuestionKind.WordUsage -> "Usage  用法"
         QuestionKind.KanjiReading -> "Single kanji: reading"
         QuestionKind.KanjiMeaning -> "Single kanji: meaning"
         QuestionKind.GrammarCloze -> "Grammar form  文法形式の判断"
         QuestionKind.GrammarOrder, QuestionKind.GrammarStar -> "Sentence building  文の組み立て"
+        QuestionKind.TextGrammar -> "Text grammar  文章の文法"
         QuestionKind.ReadingQuestion -> "Reading  読解"
         QuestionKind.ListenWord -> "Hearing a word"
         QuestionKind.ListenMeaning -> "Hearing a word's meaning"
@@ -294,6 +342,8 @@ sealed interface ExamSource {
  * has the kana to type in [typed] instead of choices. A question about a word keeps its
  * [reading], so the answer review can say it. A JLPT-style listening question may have its
  * choices heard and not shown ([choicesSpoken]), and has a reason for every choice ([reasons]).
+ * A picture question has a [scene] with an arrow at the speaker, or a picture per choice
+ * ([choicePictures]), drawn by the app.
  */
 @Serializable
 data class ExamQuestion(
@@ -317,7 +367,9 @@ data class ExamQuestion(
     val choicesSpoken: Boolean = false,
     val choicesEn: List<String> = emptyList(),
     val reasons: List<String> = emptyList(),
-    val skill: String? = null
+    val skill: String? = null,
+    val scene: ListeningPicture? = null,
+    val choicePictures: List<ListeningPicture> = emptyList()
 ) {
     val isOrdering: Boolean get() = kind == QuestionKind.GrammarOrder
 
@@ -379,7 +431,9 @@ data class SavedAnswers(
     /** Exam day: the part being sat, when it started, and the end of the break before it, if on one. */
     val period: Int = 0,
     val periodStartedAt: Long = 0,
-    val breakUntil: Long? = null
+    val breakUntil: Long? = null,
+    /** Milliseconds spent on each question, by question id. */
+    val spent: Map<String, Long> = emptyMap()
 )
 
 data class InProgressExam(
@@ -391,12 +445,47 @@ data class InProgressExam(
     val played: Map<String, Int> = emptyMap(),
     val period: Int = 0,
     val periodStartedAt: Long = startedAt,
-    val breakUntil: Long? = null
+    val breakUntil: Long? = null,
+    val spent: Map<String, Long> = emptyMap()
 ) {
     val answeredCount: Int get() = exam.questions.count { answers[it.id]?.isNotEmpty() == true }
 }
 
 // region Results and history
+
+/**
+ * The questions got wrong, kept to be asked again ("Redo my mistakes"). A question leaves once it
+ * has been answered right [RightToClear] times in a row; a wrong answer starts the count again.
+ * Device-only and backed up; not synced, as each question carries its passage or recording.
+ */
+@Serializable
+data class MistakeBank(val entries: List<MistakeEntry> = emptyList()) {
+
+    fun count(level: Int): Int = entries.count { it.level == level }
+
+    companion object {
+        const val RightToClear = 2
+        const val TestSize = 20
+        const val MaxEntries = 300
+    }
+}
+
+@Serializable
+data class MistakeEntry(
+    /** What makes two questions the same one, whatever test they came from. */
+    val key: String,
+    val level: Int,
+    val question: ExamQuestion,
+    val right: Int = 0,
+    val addedAt: Long = 0
+)
+
+/** The same question in any test has the same key: its kind, text, choices and passage. */
+val ExamQuestion.mistakeKey: String
+    get() = listOf(
+        kind.name, prompt, choices.joinToString("|"), parts.joinToString("|"),
+        passage?.id.orEmpty(), audio?.script.orEmpty(), typed.orEmpty()
+    ).joinToString("§")
 
 /**
  * One part's score. The part is stored by name, not as the enum, so history written by a newer

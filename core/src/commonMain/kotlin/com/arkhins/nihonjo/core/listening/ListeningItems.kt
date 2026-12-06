@@ -31,7 +31,9 @@ data class ListeningItem(
     val lines: List<ListeningLine> = emptyList(),
     val asks: List<ListeningAsk> = emptyList(),
     /** Who says the heard choices of an utterance item (M or F): the person the scene is about. */
-    val voice: String = ""
+    val voice: String = "",
+    /** An utterance item's picture: the scene, with an arrow at the person who speaks. */
+    val scene: ListeningPicture? = null
 )
 
 /** [speaker] is M, F, M2 or F2. */
@@ -51,7 +53,9 @@ data class ListeningAsk(
     val choicesEn: List<String> = emptyList(),
     val answer: Int = 0,
     val why: List<ListeningWhy> = emptyList(),
-    val show: Boolean = false
+    val show: Boolean = false,
+    /** A task asked with pictures: one picture per choice, in the order of [choices]. */
+    val pictures: List<ListeningPicture> = emptyList()
 )
 
 /** Why a choice is right, or the [trap] that makes a wrong one tempting. */
@@ -61,81 +65,33 @@ data class ListeningWhy(
     val en: String = ""
 )
 
-/** The question types of the 聴解 paper that need no picture, in the paper's order. */
+/**
+ * The question types of the 聴解 paper, in the paper's order. A task or an utterance item may come
+ * with pictures ([ListeningAsk.pictures], [ListeningItem.scene]), as on the N5 to N3 papers.
+ */
 enum class ListeningType(
     val key: String,
     val kind: QuestionKind,
     /** Whether the choices are heard and not printed, as in the real test. */
-    val choicesHeard: Boolean,
-    /** The type's name, in English and as the paper prints it. */
-    val title: String,
-    /** How one question of this type goes in the test, step by step. */
-    val steps: List<String>,
-    /** What to do while listening. */
-    val tip: String
+    val choicesHeard: Boolean
 ) {
-    Task(
-        "task", QuestionKind.ListenTask, choicesHeard = false,
-        title = "Task  課題理解",
-        steps = listOf(
-            "You hear the situation and the question.",
-            "The choices are printed: read them before the talk starts.",
-            "The conversation plays once.",
-            "The question is said again. Pick what the person does."
-        ),
-        tip = "Every choice is mentioned in the talk. Cross off what is turned down, already done or left for later."
-    ),
-    Point(
-        "point", QuestionKind.ListenPoint, choicesHeard = false,
-        title = "Key point  ポイント理解",
-        steps = listOf(
-            "You hear the situation and the question.",
-            "You get a moment to read the printed choices.",
-            "The conversation plays once.",
-            "The question is said again. Pick the one detail it asks for."
-        ),
-        tip = "Hold on to the question word: why, when, what. The talk mentions the other choices too."
-    ),
-    Gist(
-        "gist", QuestionKind.ListenGist, choicesHeard = true,
-        title = "Gist  概要理解",
-        steps = listOf(
-            "You hear only the scene. There is no question yet, and nothing is printed.",
-            "The talk plays once.",
-            "Then you hear the question and four choices, once each."
-        ),
-        tip = "Listen for the whole point, not for details. でも, 実は and つまり mark where the speaker's own view comes."
-    ),
-    Utterance(
-        "utterance", QuestionKind.ListenUtterance, choicesHeard = true,
-        title = "Utterance  発話表現",
-        steps = listOf(
-            "You hear the scene: where you are and what you want. On the test a picture shows it, with an arrow at one person.",
-            "You hear 何と言いますか, then three things that person could say, once each. Nothing is printed.",
-            "Pick what the person with the arrow says."
-        ),
-        tip = "Who speaks, and to whom? Asking a favour (〜てください) and offering one (〜ましょうか) are easy to mix up."
-    ),
-    Reply(
-        "reply", QuestionKind.ListenReply, choicesHeard = true,
-        title = "Quick reply  即時応答",
-        steps = listOf(
-            "You hear one short line.",
-            "You hear three replies, once each. Nothing is printed.",
-            "Pick the reply that fits, and move on."
-        ),
-        tip = "Judge each reply as you hear it: yes, no or maybe. There is no time to go back."
-    ),
-    Integrated(
-        "integrated", QuestionKind.ListenIntegrated, choicesHeard = true,
-        title = "Integrated  統合理解",
-        steps = listOf(
-            "You hear a long talk: three people deciding something, or a talk and then two people discussing it.",
-            "For the first kind nothing is printed. For the second, the choices are.",
-            "Then you hear the question, or two questions."
-        ),
-        tip = "Note each option and what each person says about it. Taking notes is allowed in the real test."
-    );
+    Task("task", QuestionKind.ListenTask, choicesHeard = false),
+    Point("point", QuestionKind.ListenPoint, choicesHeard = false),
+    Gist("gist", QuestionKind.ListenGist, choicesHeard = true),
+    Utterance("utterance", QuestionKind.ListenUtterance, choicesHeard = true),
+    Reply("reply", QuestionKind.ListenReply, choicesHeard = true),
+    Integrated("integrated", QuestionKind.ListenIntegrated, choicesHeard = true);
+
+    private val guide: ListeningGuideFile.Type? get() = ListeningGuide.file.types.find { it.key == key }
+
+    /** The type's name, in English and as the paper prints it (files/course/listening_guide.json). */
+    val title: String get() = guide?.title ?: key
+
+    /** How one question of this type goes in the test, step by step. */
+    val steps: List<String> get() = guide?.steps.orEmpty()
+
+    /** What to do while listening. */
+    val tip: String get() = guide?.tip.orEmpty()
 
     companion object {
         fun of(key: String): ListeningType? = entries.find { it.key == key }
@@ -143,13 +99,13 @@ enum class ListeningType(
 
         /**
          * How many of each type a mock exam asks, by level: the real paper's proportions at about
-         * a third of its length. The picture questions of N5 to N3 (task, utterance) are asked with
-         * written choices or a described scene.
+         * a third of its length. At N5 and N4 the tasks, and at N5 to N3 the utterances, are asked
+         * with pictures where the level has them ([prefersPictures]).
          */
         fun mockShape(level: JlptLevel): List<Pair<ListeningType, Int>> = when (level) {
-            JlptLevel.N5 -> listOf(Task to 2, Point to 2, Utterance to 2, Reply to 2)
+            JlptLevel.N5 -> listOf(Task to 3, Point to 2, Utterance to 2, Reply to 3)
             JlptLevel.N4 -> listOf(Task to 3, Point to 2, Utterance to 2, Reply to 3)
-            JlptLevel.N3 -> listOf(Task to 2, Point to 2, Gist to 1, Utterance to 1, Reply to 3)
+            JlptLevel.N3 -> listOf(Task to 2, Point to 2, Gist to 1, Utterance to 2, Reply to 2)
             JlptLevel.N2, JlptLevel.N1 -> listOf(Task to 2, Point to 2, Gist to 2, Reply to 4, Integrated to 1)
         }
 
@@ -161,32 +117,53 @@ enum class ListeningType(
             JlptLevel.N2 -> listOf(Task to 5, Point to 6, Gist to 5, Reply to 12, Integrated to 3)
             JlptLevel.N1 -> listOf(Task to 5, Point to 6, Gist to 5, Reply to 11, Integrated to 3)
         }
+
+        /**
+         * Whether a test picks this type's picture items first, as the real paper prints pictures
+         * there: tasks at N5 and N4, utterances (a scene with an arrow) at N5 to N3.
+         */
+        fun prefersPictures(type: ListeningType, level: JlptLevel): Boolean = when (type) {
+            Task -> level == JlptLevel.N5 || level == JlptLevel.N4
+            Utterance -> level == JlptLevel.N5 || level == JlptLevel.N4 || level == JlptLevel.N3
+            else -> false
+        }
     }
 }
 
 /** What an item trains: the one thing its answer turns on. */
-enum class ListeningSkill(val key: String, val glyph: String, val title: String, val detail: String) {
-    FirstAction("first-action", "先", "What comes first", "Several things get done. Pick the one that is done first."),
-    Conditions("conditions", "条", "It depends", "The person's conditions decide: the day, the price, who is coming."),
-    ListenToEnd("listen-to-end", "後", "Listen to the end", "The plan changes in the last lines. Don't answer early."),
-    LaterWins("later-wins", "変", "The later one wins", "A first idea is turned down or changed. What is said last counts."),
-    Paraphrase("paraphrase", "換", "Said in other words", "The right choice uses different words from the ones you hear."),
-    OneOfMany("one-of-many", "選", "One of many", "Several reasons or things are mentioned. Only one answers the question."),
-    PositiveNegative("positive-negative", "良", "Good or bad?", "Good and bad points are mixed. Pick the one the question asks about."),
-    Topic("topic", "題", "What it is about", "Name the subject of the whole talk, not one detail of it."),
-    Intent("intent", "意", "What the speaker wants to say", "The one message the speaker most wants to get across."),
-    Structure("structure", "構", "How the talk turns", "A common view, then ところが or でも: the speaker's own view comes after the turn."),
-    WhoActs("who-acts", "誰", "Who does it", "あげる, くれる, もらう and 〜てもらう: who does it, and for whom."),
-    HappenedOrNot("happened-or-not", "済", "Did it happen?", "〜ところだった, 〜ばよかった, 〜はずだった: it did not happen."),
-    Keigo("keigo", "敬", "Polite speech", "Respectful and humble forms: who is spoken about, and how to answer."),
-    SetReply("set-reply", "決", "Set replies", "Lines with a fixed answer: お先に失礼します, お疲れ様でした."),
-    Indirect("indirect", "遠", "Indirect answers", "A reply that never says yes or no, but means it."),
-    Intonation("intonation", "調", "Tone of voice", "The same words as a question, a doubt or praise: the voice decides."),
-    TwoSpeakers("two-speakers", "論", "Several opinions", "Three people weigh the choices. Keep track of who wants what."),
-    TwoTalks("two-talks", "二", "A talk, then a conversation", "Note the options in the talk, then hear which one each person picks."),
-    Numbers("numbers", "数", "Numbers and times", "Prices, times and dates, sometimes to be worked out."),
-    CasualSpeech("casual-speech", "略", "Casual speech", "Shortened spoken forms: 〜ちゃう, 〜とく, 〜なきゃ."),
-    LongShort("long-short", "長", "Long and short sounds", "A long vowel, a small っ or an ん changes the word.");
+enum class ListeningSkill(val key: String) {
+    FirstAction("first-action"),
+    Conditions("conditions"),
+    ListenToEnd("listen-to-end"),
+    LaterWins("later-wins"),
+    Paraphrase("paraphrase"),
+    OneOfMany("one-of-many"),
+    PositiveNegative("positive-negative"),
+    Topic("topic"),
+    Intent("intent"),
+    Structure("structure"),
+    WhoActs("who-acts"),
+    HappenedOrNot("happened-or-not"),
+    Keigo("keigo"),
+    SetReply("set-reply"),
+    Indirect("indirect"),
+    Intonation("intonation"),
+    TwoSpeakers("two-speakers"),
+    TwoTalks("two-talks"),
+    Numbers("numbers"),
+    CasualSpeech("casual-speech"),
+    LongShort("long-short");
+
+    private val guide: ListeningGuideFile.Skill? get() = ListeningGuide.file.skills.find { it.key == key }
+
+    /** A kanji for the skill (files/course/listening_guide.json). */
+    val glyph: String get() = guide?.glyph ?: "聞"
+
+    /** The skill's name. */
+    val title: String get() = guide?.title ?: key
+
+    /** What the skill is about, in one line. */
+    val detail: String get() = guide?.detail.orEmpty()
 
     companion object {
         fun of(key: String?): ListeningSkill? = entries.find { it.key == key }
@@ -293,7 +270,28 @@ fun ListeningItem.toQuestions(): List<ExamQuestion> {
             choicesSpoken = heard,
             choicesEn = ask.choicesEn,
             reasons = ask.why.map { it.en },
-            skill = skill
+            skill = skill,
+            scene = scene,
+            // Pictures only where every choice has one.
+            choicePictures = ask.pictures.takeIf { it.size == ask.choices.size }.orEmpty()
         )
     }
+}
+
+/** files/course/listening_guide.json: how each question type goes, and the listening skills. */
+@kotlinx.serialization.Serializable
+data class ListeningGuideFile(
+    val types: List<Type> = emptyList(),
+    val skills: List<Skill> = emptyList()
+) {
+    @kotlinx.serialization.Serializable
+    data class Type(val key: String, val title: String, val steps: List<String> = emptyList(), val tip: String = "")
+
+    @kotlinx.serialization.Serializable
+    data class Skill(val key: String, val glyph: String, val title: String, val detail: String = "")
+}
+
+/** The listening guide in use: set by CourseContentRepository whenever it reads the listening files. */
+object ListeningGuide {
+    var file: ListeningGuideFile = ListeningGuideFile()
 }

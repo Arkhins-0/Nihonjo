@@ -73,6 +73,7 @@ interface ExamHomeScreenContract {
     interface ViewModel {
         val history: StateFlow<List<ExamAttempt>?>
         val inProgress: StateFlow<InProgressExam?>
+        val mistakes: StateFlow<com.arkhins.nihonjo.core.exam.MistakeBank?>
         fun load()
     }
 }
@@ -88,6 +89,9 @@ class ExamHomeViewModel(
     private val _inProgress = MutableStateFlow<InProgressExam?>(null)
     override val inProgress: StateFlow<InProgressExam?> = _inProgress
 
+    private val _mistakes = MutableStateFlow<com.arkhins.nihonjo.core.exam.MistakeBank?>(null)
+    override val mistakes: StateFlow<com.arkhins.nihonjo.core.exam.MistakeBank?> = _mistakes
+
     init {
         // A finished or started test changes the page while it waits underneath.
         historyManager.changesFlow
@@ -102,6 +106,7 @@ class ExamHomeViewModel(
     private suspend fun refresh() {
         _history.value = historyManager.history().attempts
         _inProgress.value = historyManager.inProgress()
+        _mistakes.value = historyManager.mistakes()
     }
 }
 
@@ -116,6 +121,7 @@ fun ExamHomeScreen(
     LaunchedEffect(Unit) { viewModel.load() }
     val history by viewModel.history.collectAsState()
     val unfinished by viewModel.inProgress.collectAsState()
+    val mistakeBank by viewModel.mistakes.collectAsState()
     // The unfinished test's timer runs on, so its "min left" line is refreshed while the page is open.
     var now by remember { mutableStateOf(Clock.System.now().toEpochMilliseconds()) }
     LaunchedEffect(unfinished) {
@@ -228,6 +234,35 @@ fun ExamHomeScreen(
                 tint = StudyTint.Skill,
                 onClick = { showCustom = true }
             )
+        }
+
+        EditorialSection("Redo my mistakes", "復習")
+        val bank = mistakeBank
+        val withMistakes = JlptLevel.entries.filter { (bank?.count(it.number) ?: 0) > 0 }
+        if (bank != null && withMistakes.isEmpty()) {
+            EditorialNote(
+                "The questions you get wrong in a test wait here, to be asked again. " +
+                        "Each one leaves once you get it right ${com.arkhins.nihonjo.core.exam.MistakeBank.RightToClear} times."
+            )
+        } else if (bank != null) {
+            EditorialNote(
+                "Questions you got wrong, asked again without a timer. " +
+                        "Each one leaves once you get it right ${com.arkhins.nihonjo.core.exam.MistakeBank.RightToClear} times."
+            )
+            ExamRows {
+                withMistakes.forEach { level ->
+                    val count = bank.count(level.number)
+                    val asked = minOf(count, com.arkhins.nihonjo.core.exam.MistakeBank.TestSize)
+                    PartRow(
+                        glyph = level.label,
+                        title = "${level.label} mistakes",
+                        detail = if (count == 1) "1 question waiting" else "$count questions waiting" +
+                                if (asked < count) " · $asked at a time" else "",
+                        tint = levelTint(level.label),
+                        onClick = { start(ExamConfig.redo(level)) }
+                    )
+                }
+            }
         }
 
         history?.let { PassPredictorSection(it) }

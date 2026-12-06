@@ -62,6 +62,11 @@ class TextReader(private val appData: AppDataRepository) {
         return pieces
     }
 
+    /** The whole of [text] as one furigana string: readings over its kanji words, the rest plain. */
+    suspend fun furigana(text: String): FuriganaString = FuriganaString(
+        read(text).flatMap { piece -> piece.furigana?.compounds ?: listOf(FuriganaStringCompound(piece.text)) }
+    )
+
     /**
      * The word starting at [at]: the longest stretch from there that is a word or a form of one,
      * and what it was found as. Null when nothing there is in the dictionary.

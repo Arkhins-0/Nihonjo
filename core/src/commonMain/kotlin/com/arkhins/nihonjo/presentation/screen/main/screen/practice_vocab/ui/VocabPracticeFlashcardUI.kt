@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.ui
 
+import com.arkhins.nihonjo.presentation.common.ui.rememberPitchAccent
+import com.arkhins.nihonjo.presentation.common.ui.PitchKana
+import com.arkhins.nihonjo.presentation.common.ui.SayItButton
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -205,8 +208,8 @@ fun VocabPracticeFlashcardUI(
                         modifier = Modifier.fillMaxWidth().widthIn(max = 480.dp)
                             .then(if (isAnswer) Modifier.answerPart() else Modifier)
                             .clip(sentenceShape)
-                            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), sentenceShape)
+                            .background(StudyTint.Sentences.soft)
+                            .border(1.dp, StudyTint.Sentences.color.copy(alpha = 0.22f), sentenceShape)
                             .padding(16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -418,7 +421,17 @@ private fun WordLesson(
             return@Column
         }
 
-        if (kana != written) {
+        // The reading with its pitch where it's known: a line over the high part.
+        val accent = rememberPitchAccent(reviewState.vocabReference.kanjiReading, kana)
+        if (accent != null) {
+            PitchKana(
+                kana = kana,
+                accent = accent,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 17.sp,
+                letterSpacing = 1.sp
+            )
+        } else if (kana != written) {
             Text(
                 text = kana,
                 fontSize = 17.sp,
@@ -474,6 +487,8 @@ private fun WordLesson(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+                // Say it back: the phone checks it and shows its pitch beside the voice's.
+                SayItButton(sentence.furigana, StudyTint.Sentences)
                 TintedPlayButton(
                     text = remember(sentence) { sentence.furigana.toSpeakText() },
                     color = StudyTint.Sentences.color,

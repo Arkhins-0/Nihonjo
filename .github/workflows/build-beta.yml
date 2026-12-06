@@ -1,0 +1,74 @@
+name: Build Beta
+
+# A beta-<version> tag builds the beta app (com.arkhins.nihonjo.beta, orange icon) and publishes it
+# as a pre-release. The beta app updates itself from these; the stable app never sees them.
+on:
+  push:
+    tags:
+      - "beta-*"
+
+jobs:
+  build-beta:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build dictionary database
+        shell: bash
+        run: python dictionary/dictionary.py build --ci
+
+      - name: Setup build environment
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Build
+        env:
+          NIHONJO_KEYSTORE_BASE64: ${{ secrets.NIHONJO_KEYSTORE_BASE64 }}
+          NIHONJO_KEYSTORE_PATH: ${{ secrets.NIHONJO_KEYSTORE_PATH }}
+          NIHONJO_KEYSTORE_PASSWORD: ${{ secrets.NIHONJO_KEYSTORE_PASSWORD }}
+          NIHONJO_KEY_ALIAS: ${{ secrets.NIHONJO_KEY_ALIAS }}
+          NIHONJO_KEY_PASSWORD: ${{ secrets.NIHONJO_KEY_PASSWORD }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          chmod +x gradlew
+          if [ -n "$NIHONJO_KEYSTORE_BASE64" ]; then
+            printf '%s' "$NIHONJO_KEYSTORE_BASE64" | base64 --decode > "${NIHONJO_KEYSTORE_PATH:-nihonjo-release.jks}"
+          else
+            echo "::warning::NIHONJO_KEYSTORE_BASE64 secret not set, APK will be debug-signed"
+          fi
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "::error::GOOGLE_SERVICES_JSON secret not set"
+            exit 1
+          elif printf '%s' "$GOOGLE_SERVICES_JSON" | grep -q '^[[:space:]]*{'; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          else
+            printf '%s' "$GOOGLE_SERVICES_JSON" | base64 --decode > app/google-services.json
+          fi
+          ./gradlew app:assembleBeta
+
+      - name: Write checksums
+        run: |
+          mkdir out
+          cp app/build/outputs/apk/beta/*.apk out/
+          cd out
+          sha256sum *.apk > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Publish pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: true
+          files: |
+            out/*.apk
+            out/SHA256SUMS

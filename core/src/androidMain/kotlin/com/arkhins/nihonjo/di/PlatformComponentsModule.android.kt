@@ -1,5 +1,11 @@
 package com.arkhins.nihonjo.di
 
+import com.arkhins.nihonjo.core.speech.AndroidPitchRecorder
+import com.arkhins.nihonjo.core.speech.AndroidSpeechListener
+import com.arkhins.nihonjo.core.speech.PitchRecorder
+import com.arkhins.nihonjo.core.speech.SpeechListener
+import com.arkhins.nihonjo.core.content.FileContentFileStore
+import com.arkhins.nihonjo.core.content.ContentFileStore
 import android.app.ActivityManager
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.getSystemService
@@ -62,6 +68,10 @@ actual val platformComponentsModule: Module = module {
     }
 
     single<SpeechEngine> { AndroidSpeechEngine(context = androidContext()) }
+    single<SpeechListener> { AndroidSpeechListener(androidContext()) }
+    single<PitchRecorder> { AndroidPitchRecorder(androidContext(), get()) }
+
+    single<ContentFileStore> { FileContentFileStore(java.io.File(androidContext().filesDir, "content")) }
 
     single<AppDataDatabaseProvider> {
         AndroidAppDataDatabaseProvider(

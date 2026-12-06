@@ -4,7 +4,8 @@ Run from the repo root:  python -I preview_assets/make_app_icon.py
 
 Writes:
   Android  app/src/main/res/drawable/drawable_icon_{,alpha_,beta_}{background,foreground}.xml,
-           drawable_icon_monochrome.xml and the splash animation anim_splash.xml (main, beta, debug)
+           drawable_icon_monochrome.xml and the splash animation anim_splash.xml (main, beta, debug);
+           the status-bar icon core/src/androidMain/res/drawable/ic_notification_nihonjo.xml
   Masters  preview_assets/nihonjo_icon{,_square,_macos}.svg
   Preview  preview_assets/app-icon.html (every channel, splash animation, phone and desktop mock-ups)
   Rasters  (needs Chrome or Edge) desktop .ico/.icns/.png, iOS 1024,
@@ -178,6 +179,75 @@ def a_splash(channel):
 '''
 
 
+def path_points(d):
+    """Points along an SVG path (M, L, C, S, absolute or relative), enough to find its bounds."""
+    import re
+    tokens = re.findall(r"[MmLlCcSs]|-?\d*\.?\d+(?:e-?\d+)?", d)
+    pts, x, y, i, cmd, last = [], 0.0, 0.0, 0, "M", None
+
+    def num():
+        nonlocal i
+        i += 1
+        return float(tokens[i - 1])
+
+    while i < len(tokens):
+        if tokens[i].isalpha():
+            cmd = tokens[i]
+            i += 1
+        bx, by = (x, y) if cmd.islower() else (0.0, 0.0)
+        c = cmd.upper()
+        if c in "ML":
+            x, y = bx + num(), by + num()
+            pts.append((x, y))
+            last = None
+            cmd = "l" if cmd.islower() else "L"
+        else:
+            c1 = (bx + num(), by + num()) if c == "C" else ((2 * x - last[0], 2 * y - last[1]) if last else (x, y))
+            c2 = (bx + num(), by + num())
+            end = (bx + num(), by + num())
+            for step in range(1, 21):
+                t = step / 20
+                u = 1 - t
+                pts.append((u ** 3 * x + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t ** 3 * end[0],
+                            u ** 3 * y + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t ** 3 * end[1]))
+            last = c2
+            x, y = end
+    return pts
+
+
+def a_notification():
+    """The status-bar icon: the monochrome あ and its star, cropped to their own outline so they fill it."""
+    s, tx, ty = a_glyph_transform()
+    half = GLYPH["stroke"] / 2
+    xs, ys = [], []
+    for d in A_STROKES:
+        for px, py in path_points(d):
+            xs += [tx + (px - half) * s, tx + (px + half) * s]
+            ys += [ty + (py - half) * s, ty + (py + half) * s]
+    cx, cy, r = A0 + STAR["cx"] * AS, A0 + STAR["cy"] * AS, STAR["r"] * AS
+    xs += [cx - r, cx + r]
+    ys += [cy - r, cy + r]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    side = max(x1 - x0, y1 - y0) * 1.04          # a little room so the round ends aren't cut
+    ox, oy = (x0 + x1 - side) / 2, (y0 + y1 - side) / 2
+    return "\n".join([
+        NOTE,
+        "<!-- The app's mark, あ with its star, as a one-colour silhouette for the status bar. -->",
+        '<vector xmlns:android="http://schemas.android.com/apk/res/android"',
+        '    android:width="24dp" android:height="24dp"',
+        f'    android:viewportWidth="{side:.2f}" android:viewportHeight="{side:.2f}">',
+        f'    <group android:translateX="{-ox:.2f}" android:translateY="{-oy:.2f}">',
+        f'        <group android:scaleX="{s:.4f}" android:scaleY="{s:.4f}"',
+        f'            android:translateX="{tx:.2f}" android:translateY="{ty:.2f}">',
+        a_strokes("#FFFFFFFF", indent=12),
+        '        </group>',
+        f'        <path android:fillColor="#FFFFFFFF" android:pathData="{a_star()}" />',
+        '    </group>',
+        '</vector>',
+        '',
+    ])
+
+
 def write(path, text):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
@@ -192,6 +262,7 @@ def write_android():
     for prefix in ("", "beta_", "alpha_"):
         write(f"{d}/drawable_icon_{prefix}foreground.xml", a_foreground(INK))
     write(f"{d}/drawable_icon_monochrome.xml", a_foreground("#FFFFFF"))
+    write("core/src/androidMain/res/drawable/ic_notification_nihonjo.xml", a_notification())
     write("app/src/main/res/drawable/anim_splash.xml", a_splash("release"))
     write("app/src/beta/res/drawable/anim_splash.xml", a_splash("beta"))
     write("app/src/debug/res/drawable/anim_splash.xml", a_splash("alpha"))

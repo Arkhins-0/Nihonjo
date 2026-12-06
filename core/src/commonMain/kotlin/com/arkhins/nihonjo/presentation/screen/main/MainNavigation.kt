@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main
 
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.numbers.NumbersScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.league.LeagueScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamSessionScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamHomeScreen
 import com.arkhins.nihonjo.core.exam.ExamConfig
@@ -310,14 +312,16 @@ interface MainDestination {
 
     @Serializable
     data class GrammarStudy(
-        val pointIds: List<String>? = null
+        val pointIds: List<String>? = null,
+        /** The points' lesson was just read (from the grammar point page): start at the quiz. */
+        val lessonSeen: Boolean = false
     ) : MainDestination {
 
         override val analyticsName: String = "grammar_study"
 
         @Composable
         override fun Content(state: MainNavigationState) {
-            GrammarStudyScreen(pointIds = pointIds, mainNavigationState = state)
+            GrammarStudyScreen(pointIds = pointIds, lessonSeen = lessonSeen, mainNavigationState = state)
         }
 
     }
@@ -386,6 +390,31 @@ interface MainDestination {
         @Composable
         override fun Content(state: MainNavigationState) {
             LookalikeGroupScreen(groupId = groupId, mainNavigationState = state)
+        }
+
+    }
+
+    @Serializable
+    data object Numbers : MainDestination {
+
+        override val analyticsName: String = "numbers"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            NumbersScreen(mainNavigationState = state)
+        }
+
+    }
+
+    /** The weekly league (opt-in), opened from Progress. */
+    @Serializable
+    data object League : MainDestination {
+
+        override val analyticsName: String = "league"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            LeagueScreen(mainNavigationState = state)
         }
 
     }
@@ -550,6 +579,8 @@ val defaultMainDestinations: List<MainDestinationConfiguration<*>> = listOf(
     MainDestination.Exam.configuration(),
     MainDestination.ConfusionNotebook.configuration(),
     MainDestination.Lookalikes.configuration(),
+    MainDestination.Numbers.configuration(),
+    MainDestination.League.configuration(),
     MainDestination.LookalikeGroup::class.configuration(),
     MainDestination.ExamSession::class.configuration(),
     MainDestination.Listening.configuration(),

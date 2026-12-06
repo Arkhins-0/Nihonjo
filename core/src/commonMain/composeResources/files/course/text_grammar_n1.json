@@ -1,0 +1,765 @@
+{
+  "level": "N1",
+  "passages": [
+    {
+      "id": "n1-tg01",
+      "title": "効率[こうりつ]の陰[かげ]で",
+      "kind": "text-grammar",
+      "text": "近年[きんねん]、あらゆる場面[ばめん]で効率[こうりつ]が重視[じゅうし]されるようになった。会議[かいぎ]は短[みじか]く、資料[しりょう]は簡潔[かんけつ]に、移動[いどう]は最短[さいたん]経路[けいろ]で。無駄[むだ]を省[はぶ]くことは、それ自体[じたい]（１）悪[わる]いことではない。限[かぎ]られた時間[じかん]や資源[しげん]を有効[ゆうこう]に使[つか]うことは、むしろ現代人[げんだいじん]に求[もと]められる能力[のうりょく]の一[ひと]つであろう。\nだが、効率[こうりつ]を追[お]い求[もと]めるあまり、私[わたし]たちは何[なに]か大切[たいせつ]なものを見落[みお]としてはいないだろうか。たとえば、目的地[もくてきち]まで最短[さいたん]で行[い]く人[ひと]は、途中[とちゅう]にある小[ちい]さな店[みせ]や路地[ろじ]の風景[ふうけい]に気[き]づくことはない。回[まわ]り道[みち]をしたからこそ出会[であ]えたものの価値[かち]は、効率[こうりつ]の物差[ものさ]しでは測[はか]れない（２）。\n学問[がくもん]の世界[せかい]も例外[れいがい]ではない。すぐに成果[せいか]の出[で]る研究[けんきゅう]ばかりが評価[ひょうか]され、役[やく]に立[た]つかどうか分[わ]からない基礎[きそ]研究[けんきゅう]は予算[よさん]の削減[さくげん]を（３）。しかし、歴史[れきし]を振[ふ]り返[かえ]れば、当初[とうしょ]は何[なん]の役[やく]に立[た]つのか分[わ]からなかった研究[けんきゅう]が、後[のち]に社会[しゃかい]を大[おお]きく変[か]えた例[れい]は枚挙[まいきょ]にいとまがない。\n（４）、効率[こうりつ]を否定[ひてい]せよと言[い]うつもりは毛頭[もうとう]ない。問[と]われているのは、効率[こうりつ]をあらゆる物事[ものごと]を測[はか]る唯一[ゆいいつ]の基準[きじゅん]にしてしまうことの危[あや]うさである。一見[いっけん]無駄[むだ]に見[み]える時間[じかん]や回[まわ]り道[みち]を許容[きょよう]する余裕[よゆう]こそ、社会[しゃかい]の豊[ゆた]かさの証[あかし]（５）。",
+      "translation": "In recent years, efficiency has come to be prized in every situation. Short meetings, concise documents, the shortest route. Cutting waste is by no means bad in itself. Using limited time and resources effectively is, if anything, one of the abilities demanded of people today.\nYet in our eagerness to pursue efficiency, are we not overlooking something important? For example, a person who takes the shortest route to their destination never notices the small shops or the scenery of the side streets along the way. The value of what we encounter precisely because we took a detour is something that cannot be measured by the yardstick of efficiency.\nThe academic world is no exception. Only research that produces quick results is rated highly, and basic research whose usefulness is unclear is being forced into budget cuts. Yet looking back through history, examples of research whose use was unknown at first but which later changed society greatly are too many to count.\nMind you, I have no intention whatsoever of saying we should reject efficiency. What is at issue is the danger of making efficiency the sole standard by which everything is measured. The leeway to allow time and detours that seem wasteful at first glance is nothing other than proof of a society's richness.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "決[けっ]して",
+            "まさに",
+            "いかにも",
+            "あたかも"
+          ],
+          "answer": 0,
+          "explanation": "決して + negative = by no means: cutting waste is by no means bad.",
+          "reasons": [
+            "決して pairs with ではない: by no means bad.",
+            "まさに means \"exactly\" and does not pair with a negative like this.",
+            "いかにも means \"truly / just like\"; it clashes with the negative.",
+            "あたかも needs ～ようだ (as if); it does not fit."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "ものではない",
+            "はずがない",
+            "わけにはいかない",
+            "ものだ"
+          ],
+          "answer": 3,
+          "explanation": "The writer states a general truth: such value cannot be measured by efficiency.",
+          "reasons": [
+            "測れないものではない means \"not impossible to measure\", against the point.",
+            "測れないはずがない means \"surely measurable\", against the point.",
+            "～わけにはいかない means \"cannot afford to\"; it does not fit.",
+            "～ものだ states a general truth about such value."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "余儀[よぎ]なくさせている",
+            "禁[きん]じ得[え]ない",
+            "余儀[よぎ]なくされている",
+            "免[まぬか]れている"
+          ],
+          "answer": 2,
+          "explanation": "Research is forced into cuts against its will: ～を余儀なくされる.",
+          "reasons": [
+            "Causative: research forces cuts on others. The roles are reversed.",
+            "～を禁じ得ない is for feelings one cannot hold back, like tears or anger.",
+            "～を余儀なくされる: forced to accept cuts.",
+            "\"Escapes cuts\" contradicts the complaint about only quick results being valued."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "ゆえに",
+            "もっとも",
+            "しかも",
+            "かくして"
+          ],
+          "answer": 1,
+          "explanation": "もっとも adds a qualification: mind you, I'm not saying reject efficiency.",
+          "reasons": [
+            "ゆえに draws a conclusion; this sentence softens the argument instead.",
+            "もっとも qualifies the argument so far.",
+            "しかも adds in the same direction; this sentence turns.",
+            "かくして means \"thus\" and sums up a process; it does not fit."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "にすぎない",
+            "にほかならない",
+            "にかたくない",
+            "に足[た]りない"
+          ],
+          "answer": 1,
+          "explanation": "こそ + にほかならない: this leeway is nothing other than proof of richness.",
+          "reasons": [
+            "にすぎない (merely) plays it down and clashes with こそ.",
+            "こそ + にほかならない strongly asserts: it is exactly that proof.",
+            "にかたくない is used with 想像 or 理解 (easy to imagine); it does not fit 証.",
+            "に足りない means \"not worth\"; it reverses the writer's point."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1-tg02",
+      "title": "老舗[しにせ]の味[あじ]",
+      "kind": "text-grammar",
+      "text": "創業[そうぎょう]から三百年[さんびゃくねん]以上[いじょう]続[つづ]くある和菓子屋[わがしや]の当主[とうしゅ]は、「伝統[でんとう]とは、変[か]わらないことではなく、変[か]わり続[つづ]けることだ」と語[かた]る。老舗[しにせ]（１）、昔[むかし]ながらの製法[せいほう]を頑[かたく]なに守[まも]っているものと思[おも]いがちだが、実情[じつじょう]はそう単純[たんじゅん]ではない。\nこの店[みせ]では、代々[だいだい]の当主[とうしゅ]が、時代[じだい]ごとの人々[ひとびと]の好[この]みに合[あ]わせて、砂糖[さとう]の量[りょう]や素材[そざい]の組[く]み合[あ]わせを少[すこ]しずつ変[か]えてきたという。それも、客[きゃく]に気[き]づかれないほどのわずかな変化[へんか]にとどめてきたのだそうだ。客[きゃく]が「昔[むかし]と同[おな]じ味[あじ]だ」と感[かん]じるのは、味[あじ]が変[か]わっていないからではない。（２）、客[きゃく]の舌[した]の変化[へんか]に合[あ]わせて絶[た]えず調整[ちょうせい]が加[くわ]えられてきたからこそ、変[か]わらないと感[かん]じられるのである。\n（３）店[みせ]のあり方[かた]は、伝統[でんとう]産業[さんぎょう]に限[かぎ]った話[はなし]ではない。いかに優[すぐ]れた製品[せいひん]や制度[せいど]であれ、環境[かんきょう]の変化[へんか]に目[め]を向[む]けず、過去[かこ]の成功[せいこう]にしがみついていれば、早晩[そうばん]立[た]ち行[ゆ]かなくなる（４）。業界[ぎょうかい]を問[と]わず、かつての名門[めいもん]企業[きぎょう]が姿[すがた]を消[け]していった例[れい]は少[すく]なくない。\nもちろん、変化[へんか]のための変化[へんか]では意味[いみ]がない。何[なに]を守[まも]り、何[なに]を変[か]えるのか。その見極[みきわ]めにこそ、長[なが]い年月[ねんげつ]をかけて培[つちか]われた知恵[ちえ]が生[い]きるのだろう。三百年[さんびゃくねん]という歳月[さいげつ]は、変[か]わることを恐[おそ]れなかった人々[ひとびと]の積[つ]み重[かさ]ねの結果[けっか]（５）。",
+      "translation": "The head of a Japanese sweet shop founded more than three hundred years ago says, \"Tradition is not staying the same, but continuing to change.\" When it comes to long-established shops, we tend to think they stubbornly keep to time-honoured methods, but the reality is not so simple.\nAt this shop, generation after generation of heads have reportedly changed the amount of sugar and the combination of ingredients little by little to suit the tastes of each era, and always by changes so slight that customers would not notice. When customers feel \"it tastes the same as before\", it is not because the taste hasn't changed. Rather, it is precisely because adjustments have constantly been made to match changes in customers' palates that it feels unchanged.\nThis way of running a shop is not limited to traditional industries. However excellent a product or system may be, if it ignores changes in its environment and clings to past success, it is obvious that sooner or later it will no longer be viable. In every industry, there are many examples of once-prestigious companies that have disappeared.\nOf course, change for the sake of change is meaningless. What to keep, and what to change? It is surely in making that judgement that wisdom cultivated over long years comes to life. It would be no exaggeration to say that three hundred years are the result of the accumulated efforts of people who were not afraid to change.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "にしては",
+            "ともなく",
+            "とあって",
+            "というと"
+          ],
+          "answer": 3,
+          "explanation": "Noun + というと = speaking of / when it comes to: the image people have of old shops.",
+          "reasons": [
+            "にしては means \"for (a) ... it is surprisingly\"; it does not fit 思いがち.",
+            "ともなく means \"without really intending\"; it does not follow a noun like this.",
+            "とあって gives a special reason; it does not introduce a common image.",
+            "というと brings up the usual image of old shops."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "ちなみに",
+            "よって",
+            "むしろ",
+            "もしくは"
+          ],
+          "answer": 2,
+          "explanation": "Not because the taste is unchanged; rather, because it was adjusted: むしろ.",
+          "reasons": [
+            "ちなみに adds a side note; this is the main point.",
+            "よって draws a conclusion; it does not correct a denied idea.",
+            "むしろ (rather) gives the true explanation after the denial.",
+            "もしくは means \"or\"; it offers an alternative, which does not fit."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "こうした",
+            "ああした",
+            "どうした",
+            "いかなる"
+          ],
+          "answer": 0,
+          "explanation": "こうした points back to the shop's approach just described.",
+          "reasons": [
+            "こうした refers to the approach just described.",
+            "ああした points to something both know from before, not a text reference.",
+            "どうした is a question (\"what happened?\"); it does not refer back.",
+            "いかなる means \"any / whatever\" and needs a different sentence shape."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "に越[こ]したことはない",
+            "までもない",
+            "のは目[め]に見[み]えている",
+            "べくもない"
+          ],
+          "answer": 2,
+          "explanation": "The writer predicts a sure bad outcome: ～のは目に見えている (it is obvious that).",
+          "reasons": [
+            "～に越したことはない means \"it's best to\"; nobody hopes to fail.",
+            "～までもない means \"no need to\"; it makes no sense with failing.",
+            "～のは目に見えている: decline is plainly predictable.",
+            "～べくもない means \"there's no way to\", the opposite of the warning."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "だとは言[い]い難[がた]い",
+            "どころではない",
+            "に過[す]ぎなかった",
+            "だと言[い]っても過言[かごん]ではない"
+          ],
+          "answer": 3,
+          "explanation": "The writer closes with a strong claim: it is no exaggeration to say...",
+          "reasons": [
+            "\"Hard to say\" undercuts the writer's own conclusion.",
+            "どころではない means \"far from / no time for\"; it does not fit.",
+            "Past \"was merely\" plays the history down and breaks the flow.",
+            "A strong closing claim that sums up the essay."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1-tg03",
+      "title": "わからなさに耐[た]える",
+      "kind": "text-grammar",
+      "text": "難解[なんかい]な本[ほん]を読[よ]むとき、私[わたし]たちはしばしば途中[とちゅう]で投[な]げ出[だ]したくなる。一[ひと]つの段落[だんらく]を何度[なんど]読[よ]み返[かえ]しても意味[いみ]がつかめない。そんな経験[けいけん]は、誰[だれ]にでもあるだろう。\nだが、すぐに理解[りかい]できる本[ほん]（１）読[よ]んでいては、読書[どくしょ]から得[え]られるものは限[かぎ]られてしまう。自分[じぶん]がすでに知[し]っていることや、もともと考[かんが]えていたことを確認[かくにん]するだけに終[お]わりかねないからだ。わからない部分[ぶぶん]と格闘[かくとう]し、著者[ちょしゃ]の思考[しこう]の筋道[すじみち]をたどろうとする（２）、私[わたし]たちの考[かんが]え方[かた]そのものが少[すこ]しずつ変[か]わっていく。\nもっとも、わからない本[ほん]を最後[さいご]まで読[よ]み通[とお]さなければならない、というわけではない。どうしても歯[は]が立[た]たないなら、一度[いちど]本[ほん]を閉[と]じ、時間[じかん]を置[お]いてから再[ふたた]び開[ひら]けばよい。数年[すうねん]を経[へ]て読[よ]み返[かえ]したとき、かつてはまったく理解[りかい]できなかった一節[いっせつ]が、すっと胸[むね]に落[お]ちてくることがある。その間[あいだ]に重[かさ]ねた経験[けいけん]が、ようやく本[ほん]に追[お]いついた（３）。\n情報[じょうほう]が瞬時[しゅんじ]に手[て]に入[はい]る今日[こんにち]、わかりやすさはますます重[おも]んじられている。要点[ようてん]を三行[さんぎょう]にまとめた記事[きじ]や、倍速[ばいそく]で視聴[しちょう]できる動画[どうが]が好[この]まれるのも、（４）時代[じだい]の表[あらわ]れだろう。しかし、すぐにわかることばかりを求[もと]めていては、わからないことに向[む]き合[あ]う力[ちから]は衰[おとろ]える一方[いっぽう]だ。\nわからなさに耐[た]える時間[じかん]は、決[けっ]して無駄[むだ]ではない。それは、自分[じぶん]の枠[わく]の外[そと]にある世界[せかい]へ通[つう]じる扉[とびら]を開[ひら]こうとする営[いとな]み（５）のである。",
+      "translation": "When reading a difficult book, we often feel like giving up halfway. However many times we reread a paragraph, we cannot grasp its meaning. Everyone has probably had that experience.\nBut if we read only books we can understand at once, what we gain from reading is limited. That is because it can end up merely confirming what we already know or already thought. It is precisely in the process of wrestling with the parts we don't understand and trying to follow the author's line of thought that our very way of thinking gradually changes.\nMind you, this does not mean we must read a book we don't understand through to the end. If it is truly beyond us, we can close the book once, let some time pass and open it again. When we reread it years later, a passage we once could not understand at all may suddenly make perfect sense. Presumably the experience we built up in the meantime has finally caught up with the book.\nToday, when information can be obtained instantly, ease of understanding is valued more and more. The popularity of articles that sum up the key points in three lines and videos that can be watched at double speed is probably a sign of such times. But if we seek only what can be understood immediately, our ability to face what we don't understand will only keep declining.\nTime spent bearing with not understanding is never wasted. It is nothing other than the endeavour to open a door to the world outside our own frame.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "こそ",
+            "ばかり",
+            "すら",
+            "までも"
+          ],
+          "answer": 1,
+          "explanation": "Noun + ばかり～ていては = if you do nothing but: read only easy books.",
+          "reasons": [
+            "こそ stresses \"exactly this one\"; it praises easy books, against the point.",
+            "ばかり: reading nothing but easy books limits what you gain.",
+            "すら means \"even\" and usually needs a negative; it does not fit.",
+            "までも means \"even\"; it does not express \"only\"."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "過程[かてい]でこそ",
+            "かたわら",
+            "や否[いな]や",
+            "そばから"
+          ],
+          "answer": 0,
+          "explanation": "It is precisely in the process of wrestling that thinking changes: ～過程でこそ.",
+          "reasons": [
+            "過程でこそ: change happens precisely during the struggle.",
+            "かたわら means \"while also doing (a side job)\"; it does not fit.",
+            "や否や means \"the instant that\", which clashes with 少しずつ (gradually).",
+            "そばから means \"no sooner... than (it is undone)\"; it does not fit."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "までもない",
+            "わけがない",
+            "ものではない",
+            "のであろう"
+          ],
+          "answer": 3,
+          "explanation": "The writer explains the phenomenon with a reasoned guess: ～のであろう.",
+          "reasons": [
+            "までもない means \"no need to\"; it does not explain anything.",
+            "わけがない denies the explanation the writer is offering.",
+            "ものではない is a moral rule (\"one should not\"); it does not fit.",
+            "～のであろう gives the writer's explanation of why it now makes sense."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "ああした",
+            "そうした",
+            "どうした",
+            "いかなる"
+          ],
+          "answer": 1,
+          "explanation": "そうした時代 = such times: the age of instant information just described.",
+          "reasons": [
+            "ああした points to shared memories, not to the text.",
+            "そうした refers back to the age just described.",
+            "どうした is a question; it does not refer back.",
+            "いかなる means \"any / whatever\"; it does not refer back."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "にほかならない",
+            "にすぎない",
+            "とは限[かぎ]らない",
+            "に値[あたい]しない"
+          ],
+          "answer": 0,
+          "explanation": "決して無駄ではない is followed by a strong positive: it is nothing other than...",
+          "reasons": [
+            "にほかならない asserts strongly what this time truly is.",
+            "にすぎない (merely) plays it down, against 決して無駄ではない.",
+            "とは限らない (not necessarily) weakens the writer's conclusion.",
+            "に値しない (not worth) contradicts 決して無駄ではない."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1-tg04",
+      "title": "地方[ちほう]移住[いじゅう]の光[ひかり]と影[かげ]",
+      "kind": "text-grammar",
+      "text": "都会[とかい]から地方[ちほう]へ移[うつ]り住[す]む人[ひと]が増[ふ]えている。通信[つうしん]環境[かんきょう]の整備[せいび]により、場所[ばしょ]を選[えら]ばずに働[はたら]ける職種[しょくしゅ]が広[ひろ]がったこと（１）、自然[しぜん]に囲[かこ]まれた暮[く]らしを求[もと]める人[ひと]が増[ふ]えたことも背景[はいけい]にあるようだ。\n人口[じんこう]の流出[りゅうしゅつ]に悩[なや]む自治体[じちたい]（２）、移住者[いじゅうしゃ]は貴重[きちょう]な存在[そんざい]である。住宅[じゅうたく]の提供[ていきょう]や子育[こそだ]て支援[しえん]など、さまざまな優遇策[ゆうぐうさく]を打[う]ち出[だ]す自治体[じちたい]も少[すく]なくない。\nしかし、移住[いじゅう]が必[かなら]ずしもうまくいくとは限[かぎ]らない。豊[ゆた]かな自然[しぜん]や安[やす]い家賃[やちん]といった魅力[みりょく]に引[ひ]かれて移[うつ]ったものの、地域[ちいき]の慣習[かんしゅう]になじめず、数年[すうねん]で都会[とかい]に戻[もど]る人[ひと]もいる。草刈[くさか]りや祭[まつ]りの準備[じゅんび]といった共同[きょうどう]作業[さぎょう]への参加[さんか]を当然[とうぜん]のこととして求[もと]められ、戸惑[とまど]う（３）。\nこうしたすれ違[ちが]いは、どちらか一方[いっぽう]に非[ひ]があるというより、互[たが]いの「当[あ]たり前[まえ]」が異[こと]なることに起因[きいん]している。長年[ながねん]その土地[とち]で暮[く]らしてきた住民[じゅうみん]（４）、共同[きょうどう]作業[さぎょう]は地域[ちいき]を維持[いじ]するために欠[か]かせないものであり、義務[ぎむ]という意識[いしき]すらないのかもしれない。\n移住[いじゅう]を一時[いちじ]のブームで終[お]わらせないためには、迎[むか]え入[い]れる側[がわ]と移[うつ]り住[す]む側[がわ]の双方[そうほう]が、相手[あいて]の事情[じじょう]を理解[りかい]しようと努[つと]めることが欠[か]かせない。行政[ぎょうせい]には、優遇策[ゆうぐうさく]を用意[ようい]する（５）、両者[りょうしゃ]の橋渡[はしわた]しをする役割[やくわり]も期待[きたい]されている。",
+      "translation": "More and more people are moving from cities to the countryside. Behind this, it seems, is the spread of jobs that can be done anywhere thanks to better communications, in addition to the growing number of people seeking a life surrounded by nature.\nFor local governments struggling with population outflow, newcomers are precious. Not a few of them are rolling out various incentives such as housing and childcare support.\nHowever, moving does not always go well. Some people move, drawn by attractions such as rich nature and low rent, but cannot adapt to local customs and return to the city within a few years. It is said there are quite a few cases where people are bewildered at being expected, as a matter of course, to take part in communal work such as cutting grass or preparing for festivals.\nSuch mismatches stem not so much from either side being at fault as from the two sides having different ideas of what is \"normal\". From the point of view of residents who have lived there for many years, communal work is essential to keep the community going, and they may not even think of it as an obligation.\nTo keep migration from ending as a passing boom, it is essential that both the receiving side and the newcomers try to understand each other's circumstances. Local government is expected not only to provide incentives but also to act as a bridge between the two.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "をよそに",
+            "はおろか",
+            "に加[くわ]え",
+            "をもって"
+          ],
+          "answer": 2,
+          "explanation": "Two background reasons are listed: A に加え、B も.",
+          "reasons": [
+            "をよそに means \"ignoring (others' concern)\"; it does not list reasons.",
+            "はおろか (let alone) needs a negative statement after it.",
+            "に加え pairs with ～も: one reason in addition to another.",
+            "をもって means \"by means of / as of\"; it does not list reasons."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "をめぐって",
+            "にわたって",
+            "にとって",
+            "を通[つう]じて"
+          ],
+          "answer": 2,
+          "explanation": "自治体にとって = for local governments: from their point of view, newcomers are precious.",
+          "reasons": [
+            "をめぐって means \"over (a dispute)\"; it does not give a viewpoint.",
+            "にわたって means \"over a span of\" time or space; it does not fit.",
+            "にとって gives the viewpoint: precious for the local government.",
+            "を通じて means \"through / via\"; it does not give a viewpoint."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "までもないという",
+            "ケースも少[すく]なくないという",
+            "べくもないという",
+            "にはあたらないという"
+          ],
+          "answer": 1,
+          "explanation": "The paragraph is about moves that fail; this adds a common example of friction.",
+          "reasons": [
+            "\"No need to be bewildered\" contradicts the point about difficulties.",
+            "Reports that such bewilderment is common, which fits the paragraph.",
+            "\"There's no way to be bewildered\" makes no sense here.",
+            "\"No reason to be bewildered\" dismisses the problem the writer is describing."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "をもってすれば",
+            "をよそに",
+            "にひきかえ",
+            "からすれば"
+          ],
+          "answer": 3,
+          "explanation": "住民からすれば = from the residents' point of view.",
+          "reasons": [
+            "をもってすれば means \"with (the power of)\"; it does not give a viewpoint.",
+            "をよそに means \"ignoring\"; it does not fit.",
+            "にひきかえ contrasts with something else; the sentence is about residents' view.",
+            "からすれば gives the residents' viewpoint."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "だけでなく",
+            "どころか",
+            "ばかりに",
+            "ことなしに"
+          ],
+          "answer": 0,
+          "explanation": "Not only provide incentives but ALSO act as a bridge: ～だけでなく ～も.",
+          "reasons": [
+            "だけでなく pairs with ～も: incentives plus a bridging role.",
+            "どころか implies they don't provide incentives at all; that is wrong.",
+            "ばかりに means \"just because (bad result)\"; it does not fit.",
+            "ことなしに means \"without doing\"; it contradicts the role."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1-tg05",
+      "title": "降水[こうすい]確率[かくりつ]の読[よ]み方[かた]",
+      "kind": "text-grammar",
+      "text": "「降水[こうすい]確率[かくりつ]三十[さんじゅう]パーセント」と聞[き]いて、傘[かさ]を持[も]って出[で]かけるかどうか迷[まよ]った経験[けいけん]は誰[だれ]にでもあるだろう。この数字[すうじ]の意味[いみ]を正確[せいかく]に説明[せつめい]できる人[ひと]は、意外[いがい]に少[すく]ない。\n降水[こうすい]確率[かくりつ]三十[さんじゅう]パーセントとは、同[おな]じような予報[よほう]が百回[ひゃっかい]出[で]た場合[ばあい]、そのうち三十回[さんじゅっかい]程度[ていど]は一[いち]ミリ以上[いじょう]の雨[あめ]が降[ふ]るという意味[いみ]である。雨[あめ]の量[りょう]や降[ふ]る時間[じかん]の長[なが]さを表[あらわ]している（１）。したがって、確率[かくりつ]が低[ひく]くても激[はげ]しい雨[あめ]が降[ふ]ることは十分[じゅうぶん]あり得[え]る。\nにもかかわらず、多[おお]くの人[ひと]は確率[かくりつ]の数字[すうじ]を「雨[あめ]の強[つよ]さ」の印象[いんしょう]として受[う]け止[と]める（２）。三十[さんじゅう]パーセントなら大[たい]したことはないだろうと高[たか]をくくり、ずぶぬれになって帰[かえ]ってくる。（３）、七十[ななじゅう]パーセントと聞[き]いて一日中[いちにちじゅう]雨[あめ]を覚悟[かくご]したのに、結局[けっきょく]一滴[いってき]も降[ふ]らなかったということもある。\nこれは天気[てんき]予報[よほう]に限[かぎ]った問題[もんだい]ではない。病気[びょうき]の発症率[はっしょうりつ]、災害[さいがい]の発生[はっせい]確率[かくりつ]など、私[わたし]たちの判断[はんだん]を左右[さゆう]する数字[すうじ]は身[み]の回[まわ]りにあふれている。それらを正[ただ]しく読[よ]み解[と]く力[ちから]がなければ、根拠[こんきょ]のない不安[ふあん]にとらわれたり、逆[ぎゃく]に必要[ひつよう]な備[そな]えを怠[おこた]ったりし（４）。\n数字[すうじ]は客観的[きゃっかんてき]に見[み]えるが、それをどう受[う]け取[と]るかは、受[う]け手[て]の知識[ちしき]（５）である。",
+      "translation": "Everyone has probably hesitated over whether to take an umbrella on hearing \"a thirty percent chance of rain\". Surprisingly few people can explain exactly what this figure means.\nA thirty percent chance of rain means that if the same kind of forecast were issued a hundred times, at least one millimetre of rain would fall on about thirty of those occasions. It does not mean it shows the amount of rain or how long it will fall. So even with a low percentage, heavy rain is entirely possible.\nNevertheless, many people tend to take the percentage as an impression of how heavy the rain will be. They assume thirty percent won't amount to much, and come home soaked. Then again, there are times when people hear seventy percent, resign themselves to rain all day, and in the end not a drop falls.\nThis is not a problem limited to weather forecasts. Figures that sway our judgement, such as the rate of developing a disease or the probability of a disaster, are all around us. Without the ability to read them correctly, we may be gripped by groundless anxiety or, on the contrary, neglect necessary preparations.\nNumbers look objective, but how they are received depends on the knowledge of the person receiving them.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "に違[ちが]いない",
+            "ものと思[おも]われる",
+            "ほかない",
+            "わけではない"
+          ],
+          "answer": 3,
+          "explanation": "The writer corrects a misunderstanding: it does NOT show amount or duration. したがって follows from that.",
+          "reasons": [
+            "に違いない asserts it shows the amount, which contradicts the definition.",
+            "ものと思われる also asserts it, against the definition.",
+            "ほかない (\"no choice but\") makes no sense here.",
+            "わけではない denies the common mistake, so したがって follows logically."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "べきである",
+            "きらいがある",
+            "に越[こ]したことはない",
+            "ものではない"
+          ],
+          "answer": 1,
+          "explanation": "にもかかわらず + a bad tendency people have: ～きらいがある.",
+          "reasons": [
+            "べきである says people should do it, but it is a mistake.",
+            "～きらいがある describes an unfortunate tendency, which fits にもかかわらず.",
+            "に越したことはない says it's best to, but it is a mistake.",
+            "ものではない gives advice, but the next lines describe what people actually do."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "それゆえ",
+            "ひいては",
+            "かと思[おも]えば",
+            "すなわち"
+          ],
+          "answer": 2,
+          "explanation": "One case, and then the opposite case: かと思えば.",
+          "reasons": [
+            "それゆえ shows a result, but this is an opposite example.",
+            "ひいては means \"and by extension\"; it does not introduce an opposite case.",
+            "かと思えば introduces the opposite case: 70% and no rain.",
+            "すなわち rephrases, but this is a different example."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "かねない",
+            "かねる",
+            "えない",
+            "がたい"
+          ],
+          "answer": 0,
+          "explanation": "～しかねない = may well (do something bad): we may fall into anxiety or neglect.",
+          "reasons": [
+            "～かねない warns that bad outcomes may well happen.",
+            "～かねる means \"cannot (politely)\"; it reverses the meaning.",
+            "～えない means \"cannot\"; it reverses the warning.",
+            "～がたい means \"hard to\"; it reverses the warning."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "まみれ",
+            "次第[しだい]",
+            "ずくめ",
+            "ならでは"
+          ],
+          "answer": 1,
+          "explanation": "Noun + 次第だ = depends on: it depends on the receiver's knowledge.",
+          "reasons": [
+            "まみれ means \"covered in\" (dirt, blood); it does not fit.",
+            "次第: how numbers are received depends on knowledge.",
+            "ずくめ means \"full of / nothing but\"; it does not fit.",
+            "ならでは means \"unique to\"; it does not fit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1-tg06",
+      "title": "会議[かいぎ]の沈黙[ちんもく]",
+      "kind": "text-grammar",
+      "text": "日本[にほん]の会議[かいぎ]では、発言[はつげん]が少[すく]ないと指摘[してき]されることが多[おお]い。海外[かいがい]の企業[きぎょう]と合同[ごうどう]で会議[かいぎ]を行[おこな]うと、日本[にほん]側[がわ]の参加者[さんかしゃ]がほとんど口[くち]を開[ひら]かないまま終[お]わることも珍[めずら]しくないという。\n沈黙[ちんもく]の理由[りゆう]はさまざまだ。上司[じょうし]の前[まえ]で異論[いろん]を唱[とな]えるのは失礼[しつれい]だと考[かんが]える人[ひと]もいれば、十分[じゅうぶん]に考[かんが]えがまとまってからでないと発言[はつげん]すべきではないと思[おも]う人[ひと]もいる。（１）、沈黙[ちんもく]は必[かなら]ずしも無関心[むかんしん]や消極性[しょうきょくせい]の表[あらわ]れとは限[かぎ]らない。\nとはいえ、発言[はつげん]しなければ、どんなに優[すぐ]れた考[かんが]えを持[も]っていても、相手[あいて]には伝[つた]わらない。言[い]わずとも察[さっ]してもらえるという期待[きたい]は、価値観[かちかん]を共有[きょうゆう]する者[もの]同士[どうし]の間[あいだ]でしか通用[つうよう]しない（２）。背景[はいけい]の異[こと]なる相手[あいて]との議論[ぎろん]では、黙[だま]っていることは同意[どうい]したもの（３）かねない。\nでは、どうすれば発言[はつげん]しやすい場[ば]を作[つく]れるのか。ある企業[きぎょう]では、会議[かいぎ]の冒頭[ぼうとう]に、役職[やくしょく]の低[ひく]い順[じゅん]に一言[ひとこと]ずつ意見[いけん]を述[の]べてもらうことにしたところ、議論[ぎろん]が見違[みちが]えるほど活発[かっぱつ]になったそうだ。上[うえ]の人[ひと]が先[さき]に意見[いけん]を言[い]ってしまうと、それ（４）異[こと]なる意見[いけん]は言[い]いにくくなる。発言[はつげん]の順番[じゅんばん]を変[か]えるだけで空気[くうき]が変[か]わるのだ。\n沈黙[ちんもく]を美徳[びとく]とする文化[ぶんか]を一概[いちがい]に否定[ひてい]するには及[およ]ばない。ただ、黙[だま]っていることの意味[いみ]が相手[あいて]に正[ただ]しく伝[つた]わるとは限[かぎ]らない以上[いじょう]、伝[つた]えるべきことは言葉[ことば]にする努力[どりょく]を（５）。",
+      "translation": "It is often pointed out that people say little in Japanese meetings. When joint meetings are held with overseas companies, it is said to be not unusual for them to end with the Japanese participants hardly opening their mouths.\nThe reasons for silence vary. Some people think it is rude to voice disagreement in front of their boss, while others feel they should not speak until their thoughts are fully formed. In other words, silence is not necessarily a sign of indifference or passivity.\nThat said, if you don't speak, however excellent your ideas, they will not reach the other side. The expectation that others will understand without being told only works between people who share the same values. In discussions with people from different backgrounds, staying silent may well be taken as agreement.\nSo how can we create a setting where people find it easier to speak? At one company, when they began having everyone state a brief opinion at the start of the meeting in order from the most junior, discussion reportedly became dramatically livelier. Once the senior people have spoken first, it becomes hard to voice an opinion that differs from theirs. Simply changing the order of speaking changes the atmosphere.\nThere is no need to reject outright a culture that regards silence as a virtue. However, since the meaning of silence is not always conveyed correctly to others, we must not spare the effort to put into words what needs to be conveyed.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "ところが",
+            "それどころか",
+            "つまり",
+            "そのくせ"
+          ],
+          "answer": 2,
+          "explanation": "After listing the reasons, the writer sums up: つまり (in other words).",
+          "reasons": [
+            "ところが shows an unexpected turn; this is a summary.",
+            "それどころか means \"far from it\" and needs a denied statement before it.",
+            "つまり sums up the reasons: silence isn't indifference.",
+            "そのくせ criticises inconsistency; it does not fit."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "わけがない",
+            "べきだ",
+            "ことにする",
+            "ものだ"
+          ],
+          "answer": 3,
+          "explanation": "The writer states a general truth: such expectations only work among people who share values.",
+          "reasons": [
+            "通用しないわけがない means \"must work\", the opposite of the point.",
+            "べきだ cannot follow a negative like 通用しない here.",
+            "ことにする is a decision; it does not fit a general truth.",
+            "～ものだ states a general truth about such expectations."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "とみなされ",
+            "とみなし",
+            "とみなさせ",
+            "とみなされず"
+          ],
+          "answer": 0,
+          "explanation": "Staying silent may be taken as agreement: passive ～とみなされかねない.",
+          "reasons": [
+            "Passive: silence may be regarded as agreement.",
+            "Active: silence would be doing the regarding. Wrong subject.",
+            "Causative: silence makes someone regard it. It does not fit.",
+            "～ずかねない is not a correct form."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "と",
+            "を",
+            "へ",
+            "に"
+          ],
+          "answer": 0,
+          "explanation": "～と異なる = different from: an opinion different from the boss's.",
+          "reasons": [
+            "と異なる: different from that opinion.",
+            "を異なる is not correct; 異なる does not take を.",
+            "へ marks direction; it does not go with 異なる.",
+            "に異なる is not the standard pattern; 異なる takes と."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "惜[お]しむべきである",
+            "惜[お]しむに越[こ]したことはない",
+            "惜[お]しんでやまない",
+            "惜[お]しんではなるまい"
+          ],
+          "answer": 3,
+          "explanation": "The writer concludes: we must not spare the effort to put things into words.",
+          "reasons": [
+            "\"We should spare the effort\" contradicts the whole essay.",
+            "\"It's best to spare the effort\" also contradicts it.",
+            "～てやまない is for heartfelt wishes; \"keep sparing effort\" makes no sense.",
+            "～てはなるまい: we must not spare the effort."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1-tg07",
+      "title": "機械[きかい]翻訳[ほんやく]と外国語[がいこくご]学習[がくしゅう]",
+      "kind": "text-grammar",
+      "text": "機械[きかい]翻訳[ほんやく]の精度[せいど]は、ここ数年[すうねん]で飛躍的[ひやくてき]に向上[こうじょう]した。旅行先[りょこうさき]で看板[かんばん]を読[よ]むことはもとより、外国語[がいこくご]の論文[ろんぶん]を読[よ]む（１）、もはや翻訳[ほんやく]ソフトなしには考[かんが]えられないという人[ひと]も多[おお]いだろう。\nこうした状況[じょうきょう]を受[う]けて、「もう外国語[がいこくご]を学[まな]ぶ必要[ひつよう]はない」という声[こえ]も聞[き]かれる。確[たし]かに、意味[いみ]を理解[りかい]するという目的[もくてき]（２）、機械[きかい]翻訳[ほんやく]で事足[ことた]りる場面[ばめん]は増[ふ]えている。\nしかし、言葉[ことば]を学[まな]ぶことの意義[いぎ]は、単[たん]に情報[じょうほう]をやりとりすることにとどまらない。ある言語[げんご]を学[まな]ぶことは、その言語[げんご]を話[はな]す人々[ひとびと]の物[もの]の見方[みかた]や感[かん]じ方[かた]に触[ふ]れることでもある。日本語[にほんご]の「もったいない」や「よろしく」に相当[そうとう]する言葉[ことば]が他[た]の言語[げんご]に見当[みあ]たらないように、言葉[ことば]には、その文化[ぶんか]（３）発想[はっそう]が刻[きざ]み込[こ]まれている。\n加[くわ]えて、相手[あいて]の言葉[ことば]で直接[ちょくせつ]語[かた]りかけることには、翻訳[ほんやく]では代[か]えがたい力[ちから]がある。たどたどしくても自分[じぶん]の国[くに]の言葉[ことば]で話[はな]そうとする外国人[がいこくじん]に、心[こころ]を開[ひら]か（４）人[ひと]はいないだろう。\n機械[きかい]翻訳[ほんやく]は便利[べんり]な道具[どうぐ]であり、使[つか]わない手[て]はない。だが、道具[どうぐ]が便利[べんり]になればなるほど、人[ひと]が自[みずか]ら言葉[ことば]を学[まな]ぶことの価値[かち]は、（５）際立[きわだ]ってくるのではないだろうか。",
+      "translation": "The accuracy of machine translation has improved dramatically in the past few years. Not only reading signs at travel destinations, but even reading foreign-language papers is something many people can no longer imagine doing without translation software.\nIn response to this situation, some say, \"There's no longer any need to learn foreign languages.\" Certainly, if we limit ourselves to the purpose of understanding meaning, the situations in which machine translation is enough are increasing.\nHowever, the significance of learning a language does not stop at simply exchanging information. Learning a language also means touching the way its speakers see and feel things. Just as words equivalent to Japanese \"mottainai\" or \"yoroshiku\" cannot be found in other languages, words carry ideas unique to their culture.\nIn addition, speaking directly to people in their own language has a power that translation can hardly replace. There is probably nobody who would not open their heart to a foreigner trying to speak their language, however haltingly.\nMachine translation is a convenient tool, and it would be foolish not to use it. But the more convenient the tool becomes, won't the value of people learning languages themselves stand out all the more?",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "にひきかえ",
+            "をよそに",
+            "に至[いた]っては",
+            "とあって"
+          ],
+          "answer": 2,
+          "explanation": "From a light example (signs) to an extreme one (papers): ～に至っては.",
+          "reasons": [
+            "にひきかえ contrasts two opposite things; these two cases go the same way.",
+            "をよそに means \"ignoring others' concern\"; it does not fit.",
+            "に至っては introduces the extreme case: even academic papers.",
+            "とあって gives a special reason; it does not introduce an extreme case."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "をものともせず",
+            "に限[かぎ]って言[い]えば",
+            "にもまして",
+            "を余儀[よぎ]なくされ"
+          ],
+          "answer": 1,
+          "explanation": "Restricting the claim: speaking only of understanding meaning, MT is enough.",
+          "reasons": [
+            "をものともせず means \"in defiance of (hardship)\"; it does not fit 目的.",
+            "に限って言えば narrows the claim to one purpose.",
+            "にもまして means \"more than\"; it makes no sense with 目的.",
+            "を余儀なくされ means \"forced to\"; you cannot be forced into a purpose here."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "ずくめの",
+            "まみれの",
+            "がてらの",
+            "ならではの"
+          ],
+          "answer": 3,
+          "explanation": "その文化ならではの発想 = ideas unique to that culture.",
+          "reasons": [
+            "ずくめの means \"full of nothing but\"; it does not fit 文化.",
+            "まみれの means \"covered in (dirt)\"; it does not fit.",
+            "がてら means \"while doing (on the way)\"; it needs a verb or action noun.",
+            "ならではの: ideas that only that culture has."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "せる",
+            "れる",
+            "ない",
+            "ずにはおかない"
+          ],
+          "answer": 2,
+          "explanation": "心を開かない人はいない = there is nobody who would not open their heart.",
+          "reasons": [
+            "Causative \"nobody makes them open up\" makes no sense.",
+            "Passive \"nobody is opened\" makes no sense.",
+            "The double negative 開かない人はいない means everyone opens up.",
+            "ずにはおかない cannot sit before 人はいない; it breaks the grammar."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "かろうじて",
+            "いっそう",
+            "いまだに",
+            "ろくに"
+          ],
+          "answer": 1,
+          "explanation": "～ば～ほど + いっそう: the value stands out all the more.",
+          "reasons": [
+            "かろうじて means \"barely\"; it does not fit \"the more... the more\".",
+            "いっそう (all the more) fits the ～ばなるほど pattern.",
+            "いまだに means \"still (not yet)\"; it does not fit.",
+            "ろくに needs a negative; the verb here is positive."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n1-tg08",
+      "title": "手仕事[てしごと]の価値[かち]",
+      "kind": "text-grammar",
+      "text": "大量[たいりょう]生産[せいさん]された製品[せいひん]が安価[あんか]で手[て]に入[はい]る時代[じだい]に、あえて手仕事[てしごと]の品[しな]を選[えら]ぶ人[ひと]が増[ふ]えているという。一[ひと]つ一[ひと]つ職人[しょくにん]の手[て]で作[つく]られた器[うつわ]や布[ぬの]は、決[けっ]して安[やす]くはない。（１）、それを求[もと]める人[ひと]が後[あと]を絶[た]たないのはなぜだろうか。\nある陶芸家[とうげいか]は、「同[おな]じ形[かたち]を作[つく]ろうとしても、土[つち]の状態[じょうたい]やその日[ひ]の気温[きおん]によって、一[ひと]つとして同[おな]じものはできない」と語[かた]る。工業[こうぎょう]製品[せいひん]であれば欠陥[けっかん]とみなされ（２）わずかな違[ちが]いこそが、手仕事[てしごと]の魅力[みりょく]なのである。使[つか]い手[て]は、その不揃[ふぞろ]いさの中[なか]に、作[つく]り手[て]の存在[そんざい]を感[かん]じ取[と]るのだろう。\nしかし、手仕事[てしごと]を取[と]り巻[ま]く環境[かんきょう]は厳[きび]しい。技術[ぎじゅつ]の習得[しゅうとく]には長[なが]い年月[ねんげつ]を要[よう]する（３）、収入[しゅうにゅう]は不安定[ふあんてい]で、後継者[こうけいしゃ]不足[ぶそく]に悩[なや]む産地[さんち]は少[すく]なくない。どれほど優[すぐ]れた技術[ぎじゅつ]であれ、受[う]け継[つ]ぐ者[もの]がいなければ途絶[とだ]えてしまう。一度[いちど]失[うしな]われた技術[ぎじゅつ]を取[と]り戻[もど]すのは、容易[ようい]なことではない。\n近年[きんねん]は、インターネットを通[つう]じて作[つく]り手[て]が直接[ちょくせつ]消費者[しょうひしゃ]に作品[さくひん]を届[とど]けられるようになった。作[つく]り手[て]の思[おも]いや制作[せいさく]の過程[かてい]が伝[つた]わることで、価格[かかく]（４）価値[かち]を認[みと]める買[か]い手[て]も現[あらわ]れている。こうした動[うご]きが、若[わか]い世代[せだい]が職人[しょくにん]の道[みち]を志[こころざ]すきっかけになることを願[ねが]って（５）。",
+      "translation": "In an age when mass-produced goods can be had cheaply, more and more people are said to be deliberately choosing handmade items. Bowls and cloth made one by one by craftspeople are by no means cheap. Even so, why is there no end of people who seek them?\nOne potter says, \"Even when I try to make the same shape, depending on the state of the clay and the temperature that day, no two pieces ever come out the same.\" The slight differences that might be regarded as defects in an industrial product are precisely the charm of handmade work. Users probably sense the maker's presence in that unevenness.\nHowever, the environment surrounding handwork is harsh. On top of the many years it takes to master the skills, income is unstable, and quite a few production areas suffer from a shortage of successors. However excellent a skill may be, it dies out if there is nobody to inherit it. Once a skill is lost, recovering it is no easy matter.\nIn recent years, makers have become able to deliver their work directly to consumers via the internet. As the makers' thoughts and the making process come across, buyers who see value beyond the price have also appeared. I sincerely hope that such movements will become an opportunity for young people to aim for the path of the craftsperson.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "それでもなお",
+            "それゆえ",
+            "すなわち",
+            "おまけに"
+          ],
+          "answer": 0,
+          "explanation": "Not cheap, and yet people keep seeking them: それでもなお (even so).",
+          "reasons": [
+            "それでもなお: expensive, yet demand never ends.",
+            "それゆえ shows a result; high prices do not cause demand.",
+            "すなわち rephrases; this is a contrast.",
+            "おまけに adds another drawback; the sentence turns to demand."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "っこない",
+            "かねない",
+            "がたい",
+            "ようがない"
+          ],
+          "answer": 1,
+          "explanation": "～とみなされかねない差異 = differences that could be regarded as defects.",
+          "reasons": [
+            "～っこない means \"no way that\"; it reverses the meaning.",
+            "～かねない: such differences could well count as defects.",
+            "～がたい means \"hard to\"; it reverses the meaning.",
+            "～ようがない means \"no way to\"; it reverses the meaning."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "ものの",
+            "くせに",
+            "ものなら",
+            "うえに"
+          ],
+          "answer": 3,
+          "explanation": "Two hardships are piled up: long training, AND unstable income.",
+          "reasons": [
+            "ものの means \"although\", but the two hardships do not contrast.",
+            "くせに criticises someone; it does not fit.",
+            "ものなら means \"if one could\"; it does not fit.",
+            "うえに adds one hardship on top of another."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "以上[いじょう]の",
+            "ばかりの",
+            "ごときの",
+            "ずくめの"
+          ],
+          "answer": 0,
+          "explanation": "価格以上の価値 = value beyond the price.",
+          "reasons": [
+            "以上の: value exceeding the price.",
+            "ばかりの does not attach to 価格 to mean \"beyond\".",
+            "ごとき is not used as ごときの before a noun like this.",
+            "ずくめの means \"full of nothing but\"; it does not fit."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "ならない",
+            "かなわない",
+            "やまない",
+            "たまらない"
+          ],
+          "answer": 2,
+          "explanation": "～てやまない = to wish sincerely: a fixed phrase with 願う.",
+          "reasons": [
+            "～てならない is used with feelings (気がしてならない), not with 願う here.",
+            "～てかなわない expresses something unbearable; it is negative.",
+            "～てやまない: the writer's heartfelt, lasting wish.",
+            "～てたまらない is for strong emotions like being hungry or sad; it does not fit 願う."
+          ]
+        }
+      ]
+    }
+  ]
+}

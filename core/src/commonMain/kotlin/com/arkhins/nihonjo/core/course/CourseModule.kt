@@ -1,10 +1,13 @@
 package com.arkhins.nihonjo.core.course
 
+import com.arkhins.nihonjo.core.content.ContentUpdater
 import org.koin.core.module.Module
 
 fun Module.addCourseDefinitions() {
 
-    single { CourseContentRepository() }
+    single { CourseContentRepository(store = get()) }
+
+    single { ContentUpdater(store = get(), repository = get(), networkClients = get(), courseChanges = get()) }
 
     single { CourseChanges() }
 

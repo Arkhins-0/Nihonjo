@@ -115,7 +115,7 @@ data class LessonPair(
 val GrammarSceneNames = setOf(
     "build", "particle", "distance", "timeline", "morph", "meter", "compare", "certainty", "cause",
     "condition", "contrast", "giving", "rule", "register", "feeling", "stack", "pick", "evidence", "change",
-    "goal", "question", "lens", "voice"
+    "goal", "question", "lens", "voice", "topic"
 )
 
 @Serializable

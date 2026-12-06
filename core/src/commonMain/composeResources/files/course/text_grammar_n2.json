@@ -1,0 +1,765 @@
+{
+  "level": "N2",
+  "passages": [
+    {
+      "id": "n2-tg01",
+      "title": "「待[ま]つ」ということ",
+      "kind": "text-grammar",
+      "text": "現代[げんだい]の私[わたし]たちは、待[ま]つことが苦手[にがて]になったと言[い]われる。電車[でんしゃ]が二[に]、三分[さんぷん]遅[おく]れただけでいらいらし、ウェブページの表示[ひょうじ]に数秒[すうびょう]かかると、すぐに別[べつ]のページへ移[うつ]ってしまう。\n（１）、昔[むかし]の人[ひと]がもっと我慢[がまん]強[づよ]かったのかというと、必[かなら]ずしもそうとは言[い]えない。手紙[てがみ]の返事[へんじ]を何週間[なんしゅうかん]も待[ま]ったのは、それ以外[いがい]に方法[ほうほう]がなかったからに（２）。待[ま]つことが当[あ]たり前[まえ]の時代[じだい]には、待[ま]つことを苦痛[くつう]だと感[かん]じる機会[きかい]も少[すく]なかったのだろう。\n問題[もんだい]は、技術[ぎじゅつ]の進歩[しんぽ]によって待[ま]つ時間[じかん]が減[へ]った（３）、わずかな待[ま]ち時間[じかん]さえ無駄[むだ]だと感[かん]じるようになったことだ。私[わたし]たちは空[あ]いた時間[じかん]があると、すぐにスマートフォンを取[と]り出[だ]す。何[なに]もしない時間[じかん]を持[も]つことが、ほとんどなくなってしまった。\nしかし、待[ま]つ時間[じかん]は本当[ほんとう]に無駄[むだ]なのだろうか。私[わたし]はそうは思[おも]わない。バスを待[ま]ちながら空[そら]を眺[なが]めたり、ぼんやりと考[かんが]え事[ごと]をしたりする時間[じかん]から、新[あたら]しいアイデアが生[う]まれることもある（４）。\nすべての待[ま]ち時間[じかん]を楽[たの]しめとは言[い]わない。ただ、ときにはスマートフォンをポケットにしまったまま、待[ま]つ時間[じかん]そのものを味[あじ]わってみてはどうだろうか。（５）ことで、見[み]えてくるものもあるはずだ。",
+      "translation": "It is said that we modern people have become bad at waiting. We get irritated when a train is just two or three minutes late, and if a web page takes a few seconds to load, we immediately move on to another page.\nThen, were people in the past more patient? Not necessarily. They waited weeks for a reply to a letter merely because there was no other way. In an age when waiting was normal, there were probably few occasions to feel it as painful.\nThe problem is that, as a result of technology reducing waiting time, we have come to feel that even a short wait is wasted. Whenever we have a spare moment, we take out our smartphones. Time spent doing nothing has almost disappeared.\nBut is waiting time really wasted? I don't think so. This is because new ideas can be born from time spent gazing at the sky or idly thinking while waiting for a bus.\nI am not saying we should enjoy every wait. But how about sometimes leaving the smartphone in your pocket and savouring the waiting itself? By doing so, there are surely things you will begin to see.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "そのうえ",
+            "では",
+            "なぜなら",
+            "それどころか"
+          ],
+          "answer": 1,
+          "explanation": "では raises the natural question that follows from the first paragraph.",
+          "reasons": [
+            "そのうえ adds a further point; it cannot open a question like this.",
+            "では opens the question: so were people in the past more patient?",
+            "なぜなら gives a reason and needs からだ at the end.",
+            "それどころか means \"far from it\"; nothing was just denied."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "限[かぎ]らない",
+            "対[たい]して",
+            "すぎない",
+            "応[おう]じて"
+          ],
+          "answer": 2,
+          "explanation": "～からにすぎない = it was merely because: they waited only because they had no choice.",
+          "reasons": [
+            "～とは限らない is the pattern for \"not always\"; ～からに限らない is not used.",
+            "に対して cannot end a sentence after から.",
+            "～にすぎない plays it down: merely because there was no other way.",
+            "に応じて means \"according to\" and cannot end the sentence here."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "結果[けっか]",
+            "くせに",
+            "ついでに",
+            "うえに"
+          ],
+          "answer": 0,
+          "explanation": "～た結果 = as a result of: less waiting led to feeling even short waits are wasted.",
+          "reasons": [
+            "～た結果: cause (less waiting) leads to result (impatience).",
+            "くせに criticises someone; it does not show cause and result.",
+            "ついでに means \"while you're at it\"; it makes no sense here.",
+            "うえに adds a second, similar point; the two parts here are cause and effect."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "わけがない",
+            "どころではない",
+            "ものではない",
+            "からだ"
+          ],
+          "answer": 3,
+          "explanation": "After \"I don't think so\", the writer gives the reason: ～からだ.",
+          "reasons": [
+            "わけがない would deny ideas are born, against the writer's point.",
+            "どころではない means \"no time for that\"; it does not fit.",
+            "ものではない gives a moral rule; it does not explain the writer's view.",
+            "～からだ gives the reason for the writer's view."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "ああする",
+            "どうする",
+            "そうさせる",
+            "そうする"
+          ],
+          "answer": 3,
+          "explanation": "そうする points back to the suggestion just made: savouring the wait.",
+          "reasons": [
+            "ああする points to something both sides already know, not a suggestion just made.",
+            "どうする is a question; it does not refer back.",
+            "そうさせる means making someone else do it; the reader is the one acting.",
+            "そうする refers back to the suggestion in the previous sentence."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2-tg02",
+      "title": "「わからない」と言[い]える人[ひと]",
+      "kind": "text-grammar",
+      "text": "仕事[しごと]をしていると、「わかりません」と素直[すなお]に言[い]える人[ひと]は意外[いがい]に少[すく]ないと感[かん]じる。特[とく]に経験[けいけん]を積[つ]んだ人[ひと]ほど、知[し]らないことを知[し]らないと認[みと]めるのが難[むずか]しくなるようだ。\nその気持[きも]ちは理解[りかい]できる。ある程度[ていど]の立場[たちば]になれば、周[まわ]りから何[なん]でも知[し]っていて当然[とうぜん]だと見[み]られる。そこで「わからない」と言[い]えば、能力[のうりょく]がないと思[おも]われ（１）。\nしかし、わからないことをわかったふりをして進[すす]めると、後[あと]で大[おお]きな問題[もんだい]になりかねない。（２）、早[はや]い段階[だんかい]で質問[しつもん]しておけば数分[すうふん]で済[す]んだことが、何日[なんにち]もかけてやり直[なお]す結果[けっか]になることもある。\n私[わたし]が以前[いぜん]勤[つと]めていた会社[かいしゃ]に、部長[ぶちょう]でありながら、若手[わかて]社員[しゃいん]にも平気[へいき]で質問[しつもん]する人[ひと]がいた。「この機能[きのう]、どう使[つか]うの？」と新入[しんにゅう]社員[しゃいん]に聞[き]く姿[すがた]を見[み]て、最初[さいしょ]は驚[おどろ]いた。（３）、その部長[ぶちょう]の部署[ぶしょ]は社内[しゃない]でもっとも風通[かぜとお]しがよく、ミスも少[すく]なかった。上[うえ]の人[ひと]が率先[そっせん]して質問[しつもん]するので、部下[ぶか]も遠慮[えんりょ]なく相談[そうだん]できたのだろう。\n「わからない」と言[い]うことは、決[けっ]して恥[は]ずかしいことではない。（４）、わからないままにしておくことのほうが、よほど問題[もんだい]だ。知[し]らないことを認[みと]められる人[ひと]こそ、本当[ほんとう]の意味[いみ]で信頼[しんらい]できる人[ひと]（５）。",
+      "translation": "Working, I feel that surprisingly few people can honestly say \"I don't know\". It seems that the more experience people have, the harder it becomes for them to admit they don't know something.\nI understand that feeling. Once you reach a certain position, people around you assume you naturally know everything. If you say \"I don't know\" then, you risk being thought incompetent.\nHowever, if you press on pretending to understand what you don't, it may become a big problem later. For example, something that would have taken a few minutes if you had asked early on can end up needing days to redo.\nAt a company I used to work for, there was a department head who, despite his position, thought nothing of asking even young staff questions. At first I was surprised to see him ask a new employee, \"How do you use this function?\" In fact, his department was the most open in the company and made the fewest mistakes. Because the boss took the lead in asking questions, his staff could probably consult him without hesitation.\nSaying \"I don't know\" is never something to be ashamed of. Rather, leaving things not understood is far more of a problem. Isn't it precisely the person who can admit what they don't know who can be trusted in the true sense?",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "かねる",
+            "かねない",
+            "がたい",
+            "ようがない"
+          ],
+          "answer": 1,
+          "explanation": "～かねない = there is a risk of (something bad): you may be thought incompetent.",
+          "reasons": [
+            "～かねる means \"cannot (politely)\"; it reverses the meaning.",
+            "～かねない warns of a bad possibility: you may be seen as incompetent.",
+            "～がたい means \"hard to\"; being thought incompetent would become unlikely.",
+            "～ようがない means \"there is no way to\"; it does not fit."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "それでも",
+            "ところが",
+            "たとえば",
+            "にもかかわらず"
+          ],
+          "answer": 2,
+          "explanation": "The next sentence is a concrete case of \"a big problem later\": たとえば.",
+          "reasons": [
+            "それでも means \"even so\"; the example supports the point rather than opposing it.",
+            "ところが shows an unexpected turn; this is an illustration.",
+            "たとえば introduces a concrete example of the problem.",
+            "にもかかわらず means \"despite\"; there is no contrast here."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "実際[じっさい]",
+            "ところで",
+            "なぜなら",
+            "または"
+          ],
+          "answer": 0,
+          "explanation": "実際 introduces the real outcome that backs up the writer's story.",
+          "reasons": [
+            "実際 (in fact) gives the evidence: the department did well.",
+            "ところで changes the subject, but the story continues.",
+            "なぜなら gives a reason and needs からだ; this is a result.",
+            "または means \"or\"; it offers an alternative, which is not the case."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "ところが",
+            "すると",
+            "むしろ",
+            "ちなみに"
+          ],
+          "answer": 2,
+          "explanation": "Not A; rather B: むしろ pairs with ～のほうが.",
+          "reasons": [
+            "ところが shows an unexpected event, not a corrected view.",
+            "すると shows what happened next; this is an opinion.",
+            "むしろ (rather) goes with ～のほうが: leaving it is the real problem.",
+            "ちなみに adds a side note, but this is the main point."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "にすぎない",
+            "というわけではない",
+            "とは限[かぎ]らない",
+            "なのではないだろうか"
+          ],
+          "answer": 3,
+          "explanation": "こそ stresses this kind of person; the writer closes with a soft claim: ～なのではないだろうか.",
+          "reasons": [
+            "にすぎない plays it down, which clashes with こそ.",
+            "This denies the point the whole essay makes.",
+            "とは限らない (not necessarily) weakens the writer's own conclusion.",
+            "A soft but firm conclusion that fits こそ: isn't this the person to trust?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2-tg03",
+      "title": "商店街[しょうてんがい]に灯[とも]る明[あ]かり",
+      "kind": "text-grammar",
+      "text": "かつて多[おお]くの人[ひと]でにぎわっていた地方[ちほう]の商店街[しょうてんがい]が、今[いま]、次々[つぎつぎ]とシャッターを下[お]ろしている。郊外[こうがい]に大型[おおがた]のショッピングセンターができ、車[くるま]で買[か]い物[もの]に行[い]く人[ひと]が増[ふ]えたことが、その大[おお]きな原因[げんいん]（１）。\n（２）、最近[さいきん]、そうした商店街[しょうてんがい]の空[あ]き店舗[てんぽ]を利用[りよう]して、新[あたら]しい店[みせ]を始[はじ]める若者[わかもの]が少[すこ]しずつ増[ふ]えている。家賃[やちん]が安[やす]いことに加[くわ]え、地元[じもと]の人[ひと]との距離[きょり]が近[ちか]いことが魅力[みりょく]だという。\n私[わたし]が訪[おとず]れたある町[まち]では、元[もと]は時計店[とけいてん]だった建物[たてもの]が、小[ちい]さなパン屋[や]に生[う]まれ変[か]わっていた。店主[てんしゅ]の女性[じょせい]は都会[とかい]から移[うつ]り住[す]んできたそうだ。「最初[さいしょ]は不安[ふあん]でしたが、近所[きんじょ]の方[かた]が毎朝[まいあさ]のように買[か]いに来[き]てくださるので、続[つづ]けられています」と笑顔[えがお]で（３）。\nもちろん、新[あたら]しい店[みせ]がいくつかできた（４）、商店街[しょうてんがい]全体[ぜんたい]がすぐに元[もと]のにぎわいを取[と]り戻[もど]せるわけではない。高齢化[こうれいか]や人口[じんこう]の減少[げんしょう]といった問題[もんだい]は、依然[いぜん]として残[のこ]っている。店[みせ]を継[つ]ぐ後継者[こうけいしゃ]も、多[おお]くの場合[ばあい]見[み]つかっていない。\nそれでも、人[ひと]と人[ひと]とのつながりを大切[たいせつ]にする小[ちい]さな店[みせ]が、町[まち]に再[ふたた]び明[あ]かりをともしつつあることは確[たし]かだ。大型店[おおがたてん]にはない温[あたた]かさこそ、これからの商店街[しょうてんがい]が生[い]き残[のこ]るための鍵[かぎ]になる（５）。",
+      "translation": "Local shopping streets that were once bustling with people are now pulling down their shutters one after another. A major cause is considered to be the building of large shopping centres in the suburbs and the growing number of people who drive to do their shopping.\nOn the other hand, the number of young people who use the empty shops on such streets to open new businesses has recently been growing little by little. Besides the low rent, they say the appeal is the closeness to local people.\nIn one town I visited, a building that used to be a watch shop had been reborn as a small bakery. The owner, a woman, apparently moved there from the city. \"I was anxious at first, but the neighbours come to buy almost every morning, so I've been able to keep going,\" she told me with a smile.\nOf course, just because a few new shops have opened does not mean the whole street can quickly regain its old liveliness. Problems such as an ageing and shrinking population still remain. In many cases, no successor has been found to take over the shops either.\nEven so, it is certain that small shops which value connections between people are beginning to light up the towns again. Isn't the warmth that large stores lack the very key to the survival of shopping streets from now on?",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "とされている",
+            "に限[かぎ]る",
+            "どころではない",
+            "ものか"
+          ],
+          "answer": 0,
+          "explanation": "A widely held view about the cause: ～とされている (is considered to be).",
+          "reasons": [
+            "～とされている presents a widely accepted view of the cause.",
+            "～に限る means \"nothing beats\"; it does not state a cause.",
+            "～どころではない means \"far from / no time for\"; it does not fit.",
+            "～ものか is a strong spoken denial; it breaks the neutral tone."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "そのため",
+            "一方[いっぽう]",
+            "つまり",
+            "なぜなら"
+          ],
+          "answer": 1,
+          "explanation": "Shops closing vs. young people opening new ones: two sides, so 一方.",
+          "reasons": [
+            "そのため shows a result, but new shops are not caused by the closures' causes.",
+            "一方 introduces the other side: new shops are opening.",
+            "つまり rephrases the previous point; this is a new, opposite trend.",
+            "なぜなら gives a reason and needs からだ."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "話[はな]してあげた",
+            "話[はな]してくれた",
+            "話[はな]させた",
+            "話[はな]さずにいた"
+          ],
+          "answer": 1,
+          "explanation": "The owner told the writer, a favour toward the writer: ～てくれた.",
+          "reasons": [
+            "～てあげた means a favour to someone else; the writer is the listener.",
+            "The owner shared her story with the writer: ～てくれた.",
+            "Causative: the writer made her talk. Wrong and rude.",
+            "\"Did not say\" contradicts the quote just given."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "からこそ",
+            "ばかりか",
+            "からといって",
+            "おかげで"
+          ],
+          "answer": 2,
+          "explanation": "～からといって ～わけではない = just because..., it does not mean...",
+          "reasons": [
+            "からこそ stresses a reason; it clashes with ～わけではない.",
+            "ばかりか means \"not only\"; it does not lead into a denial.",
+            "～からといって pairs with ～わけではない: a few shops won't fix everything.",
+            "おかげで gives a good result; here the result is denied."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "のではないだろうか",
+            "わけがない",
+            "どころではない",
+            "ものではない"
+          ],
+          "answer": 0,
+          "explanation": "こそ + a soft claim to close the essay: ～のではないだろうか.",
+          "reasons": [
+            "A soft claim that matches こそ and the hopeful ending.",
+            "わけがない denies the writer's own hope.",
+            "どころではない means \"no time for that\"; it makes no sense here.",
+            "ものではない gives a moral rule; it does not fit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2-tg04",
+      "title": "手書[てが]きの手紙[てがみ]",
+      "kind": "text-grammar",
+      "text": "メールやメッセージアプリが当[あ]たり前[まえ]になった今[いま]、手書[てが]きで手紙[てがみ]を書[か]く機会[きかい]はめっきり減[へ]った。私[わたし]自身[じしん]、年賀状[ねんがじょう]（１）、ペンを持[も]って長[なが]い文章[ぶんしょう]を書[か]くことはほとんどない。\n先日[せんじつ]、引[ひ]っ越[こ]しの準備[じゅんび]をしていて、学生[がくせい]時代[じだい]に祖母[そぼ]からもらった手紙[てがみ]の束[たば]が出[で]てきた。少[すこ]し震[ふる]えた文字[もじ]で、私[わたし]の体[からだ]を気遣[きづか]う言葉[ことば]がつづられている。読[よ]み返[かえ]すうちに、当時[とうじ]の祖母[そぼ]の声[こえ]や表情[ひょうじょう]までが思[おも]い出[だ]されて、思[おも]わず涙[なみだ]がこぼれた。祖母[そぼ]が亡[な]くなって、もう十年[じゅうねん]になる。\n同[おな]じ内容[ないよう]がメールで届[とど]いていたら、これほど心[こころ]を動[うご]かされた（２）。手書[てが]きの文字[もじ]には、書[か]いた人[ひと]の、その時[とき]の気持[きも]ちや体調[たいちょう]までが表[あらわ]れる。（３）、手紙[てがみ]は紙[かみ]という形[かたち]で残[のこ]るので、何年[なんねん]たっても手[て]に取[と]って読[よ]み返[かえ]すことができる。\n（４）、メールが手紙[てがみ]より劣[おと]っていると言[い]いたいわけではない。急[いそ]ぎの連絡[れんらく]や仕事[しごと]のやりとりには、メールのほうがずっと便利[べんり]だ。記録[きろく]が残[のこ]り、検索[けんさく]もしやすい。大切[たいせつ]なのは、目的[もくてき]に応[おう]じて使[つか]い分[わ]けることだろう。\n今年[ことし]は、お世話[せわ]になった人[ひと]に、一通[いっつう]でもいいから手書[てが]きの手紙[てがみ]を送[おく]ってみようと思[おも]う。上手[じょうず]な字[じ]でなくても（５）。気持[きも]ちがこもっていれば、それで十分[じゅうぶん]なのだから。",
+      "translation": "Now that email and messaging apps are the norm, opportunities to write letters by hand have dropped sharply. Apart from New Year's cards, I myself hardly ever pick up a pen and write anything long.\nThe other day, while getting ready to move, I came across a bundle of letters my grandmother sent me in my student days. In slightly shaky handwriting, she had written words of concern for my health. As I reread them, even her voice and expression back then came back to me, and tears came before I knew it. It has already been ten years since she died.\nIf the same words had arrived by email, would I have been moved this much? Handwriting shows even the writer's feelings and health at that moment. Furthermore, a letter remains in the form of paper, so you can pick it up and reread it years later.\nThat said, I don't mean that email is inferior to letters. For urgent messages and work exchanges, email is far more convenient. It leaves a record and is easy to search. What matters is probably using each according to the purpose.\nThis year, I am going to try sending a handwritten letter, even just one, to someone who has helped me. It doesn't matter if the handwriting isn't neat. As long as it carries feeling, that is enough.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "に限[かぎ]らず",
+            "に加[くわ]えて",
+            "をはじめ",
+            "を除[のぞ]けば"
+          ],
+          "answer": 3,
+          "explanation": "年賀状を除けば = apart from New Year's cards: the one exception to \"hardly ever\".",
+          "reasons": [
+            "に限らず means \"not only\"; it does not set up an exception to ほとんどない.",
+            "に加えて means \"in addition to\"; it does not fit a negative statement.",
+            "をはじめ means \"starting with\"; it lists examples, not exceptions.",
+            "を除けば sets aside the one exception: New Year's cards."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "に違[ちが]いない",
+            "はずだ",
+            "だろうか",
+            "ものだ"
+          ],
+          "answer": 2,
+          "explanation": "A rhetorical question: would I have been this moved by an email? (No.)",
+          "reasons": [
+            "に違いない asserts the email would have moved the writer, against the point.",
+            "はずだ also asserts it, against the writer's point.",
+            "A rhetorical question: an email would not have moved me like this.",
+            "ものだ states a general truth; it does not fit a counterfactual."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "ところが",
+            "さらに",
+            "それなのに",
+            "すなわち"
+          ],
+          "answer": 1,
+          "explanation": "A second merit of letters is added: さらに (furthermore).",
+          "reasons": [
+            "ところが shows an unexpected turn; this is another merit.",
+            "さらに adds another merit of handwritten letters.",
+            "それなのに shows frustration at a contrast; the two points agree.",
+            "すなわち rephrases the point; this is a new point."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "もっとも",
+            "したがって",
+            "そのうえ",
+            "要[よう]するに"
+          ],
+          "answer": 0,
+          "explanation": "もっとも qualifies what came before: that said, email isn't inferior.",
+          "reasons": [
+            "もっとも (that said) adds a qualification to the praise of letters.",
+            "したがって shows a conclusion, but this softens the earlier point.",
+            "そのうえ adds in the same direction; this turns the other way.",
+            "要するに sums up, but this is a qualification."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "いけない",
+            "たまらない",
+            "困[こま]る",
+            "かまわない"
+          ],
+          "answer": 3,
+          "explanation": "～なくてもかまわない = it is fine even if not: the next line says feeling is enough.",
+          "reasons": [
+            "\"Must not be untidy\" clashes with \"feeling is enough\".",
+            "～てたまらない expresses strong emotion; it does not fit ～なくても.",
+            "\"It's a problem if not neat\" clashes with the next sentence.",
+            "～なくてもかまわない: neat writing isn't needed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2-tg05",
+      "title": "ほめ方[かた]の難[むずか]しさ",
+      "kind": "text-grammar",
+      "text": "子[こ]どもはほめて育[そだ]てるのがよいと、よく言[い]われる。たしかに、ほめられると子[こ]どもは自信[じしん]を持[も]ち、意欲[いよく]的[てき]に物事[ものごと]に取[と]り組[く]むようになる。しかし、ほめ方[かた]を間違[まちが]えると、（１）逆[ぎゃく]の効果[こうか]を生[う]むこともあるという。\nある研究[けんきゅう]では、テストでよい点[てん]を取[と]った子[こ]どもを二[ふた]つのグループに分[わ]け、一方[いっぽう]には「頭[あたま]がいいね」と、もう一方[いっぽう]には「よくがんばったね」と声[こえ]をかけた。（２）、「頭[あたま]がいい」とほめられた子[こ]どもたちには、次[つぎ]に難[むずか]しい問題[もんだい]を避[さ]ける傾向[けいこう]が見[み]られたそうだ。失敗[しっぱい]して「頭[あたま]がよくない」と思[おも]われるのを恐[おそ]れた（３）。\n一方[いっぽう]、努力[どりょく]をほめられた子[こ]どもたちは、難[むずか]しい問題[もんだい]にも進[すす]んで挑戦[ちょうせん]した。たとえうまくいかなくても、がんばること自体[じたい]に価値[かち]があると感[かん]じていたからだろう。\nこの結果[けっか]は、大人[おとな]にも当[あ]てはまるのではないか。職場[しょくば]で部下[ぶか]をほめるときも、「優秀[ゆうしゅう]だ」と才能[さいのう]を評価[ひょうか]する（４）、具体的[ぐたいてき]な行動[こうどう]や工夫[くふう]を認[みと]めるほうが、相手[あいて]の成長[せいちょう]につながりやすいはずだ。\nほめることは簡単[かんたん]なようで、実[じつ]は奥[おく]が深[ふか]い。相手[あいて]の何[なに]を見[み]て、どんな言葉[ことば]をかけるか。（５）を考[かんが]えることが、ほめる側[がわ]にも求[もと]められている。",
+      "translation": "It is often said that children should be raised with praise. Certainly, when praised, children gain confidence and start to tackle things eagerly. But it is said that praising the wrong way can actually have the opposite effect.\nIn one study, children who had scored well on a test were split into two groups; one group was told \"You're clever\", the other \"You worked hard\". Then, the children praised as clever reportedly tended to avoid difficult problems next time. Presumably they were afraid of failing and being thought not clever.\nOn the other hand, the children praised for their effort willingly took on difficult problems. This is probably because they felt that trying hard had value in itself, even if it didn't go well.\nDoesn't this result apply to adults too? When praising staff at work, recognising specific actions and ideas, rather than praising talent by saying \"You're excellent\", should more easily lead to the person's growth.\nPraising seems easy but is actually deep. What do you look at in the other person, and what words do you offer? Those who praise are also being asked to think about that.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "ようやく",
+            "せっかく",
+            "かえって",
+            "さすがに"
+          ],
+          "answer": 2,
+          "explanation": "かえって = contrary to what you'd expect: praise can actually backfire.",
+          "reasons": [
+            "ようやく means \"finally\"; it does not show a reversed effect.",
+            "せっかく means \"having gone to the trouble\" and needs a different sentence shape.",
+            "かえって: praise meant to help ends up doing the opposite.",
+            "さすがに means \"as expected / even so\"; it does not fit."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "ところで",
+            "すると",
+            "なぜなら",
+            "ただし"
+          ],
+          "answer": 1,
+          "explanation": "After the experiment's set-up comes its result: すると (then, as a result).",
+          "reasons": [
+            "ところで changes the subject, but this is the same study.",
+            "すると introduces what happened after the set-up.",
+            "なぜなら gives a reason and needs からだ.",
+            "ただし adds an exception; this is the main result."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "わけがない",
+            "はずがない",
+            "べきだ",
+            "のだろう"
+          ],
+          "answer": 3,
+          "explanation": "The writer offers an explanation of the children's behaviour: ～のだろう.",
+          "reasons": [
+            "わけがない denies the fear, which would leave the behaviour unexplained.",
+            "はずがない also denies it, against the flow.",
+            "べきだ says they should be afraid; that is nonsense.",
+            "～のだろう gives the writer's likely explanation."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "よりも",
+            "うえに",
+            "ばかりか",
+            "とともに"
+          ],
+          "answer": 0,
+          "explanation": "A よりも B のほうが: recognising actions is better than praising talent.",
+          "reasons": [
+            "よりも pairs with ～ほうが to compare the two ways of praising.",
+            "うえに adds both together; the sentence compares them.",
+            "ばかりか means \"not only... but also\"; it does not pair with ほうが.",
+            "とともに means \"together with\"; it does not compare."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "そこ",
+            "あそこ",
+            "どこ",
+            "あちら"
+          ],
+          "answer": 0,
+          "explanation": "そこ points back to the questions just asked: what to look at, what to say.",
+          "reasons": [
+            "そこ refers back to the two questions just asked.",
+            "あそこ points to a physical place far away; it does not refer back.",
+            "どこ is a question word; it does not refer back.",
+            "あちら points to a direction or person far off; it does not fit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2-tg06",
+      "title": "計画[けいかく]を立[た]てない旅[たび]",
+      "kind": "text-grammar",
+      "text": "旅行[りょこう]に出[で]かけるとき、私[わたし]はあまり細[こま]かい計画[けいかく]を立[た]てない。泊[と]まる場所[ばしょ]と帰[かえ]りの切符[きっぷ]（１）決[き]めておけば、あとは現地[げんち]で考[かんが]えることにしている。\n以前[いぜん]は違[ちが]った。限[かぎ]られた日数[にっすう]でできるだけ多[おお]くの名所[めいしょ]を回[まわ]ろうと、分刻[ふんきざ]みのスケジュールを作[つく]っていた。ところが、予定[よてい]どおりに進[すす]まないと焦[あせ]ってしまい、せっかくの景色[けしき]も十分[じゅうぶん]に楽[たの]しめなかった。旅[たび]から帰[かえ]ると、楽[たの]しかったというより、疲[つか]れた（２）が残[のこ]っていた。\n考[かんが]え方[かた]が変[か]わったのは、ある地方[ちほう]の町[まち]で電車[でんしゃ]に乗[の]り遅[おく]れたことがきっかけだった。次[つぎ]の電車[でんしゃ]まで二時間[にじかん]もある。仕方[しかた]なく駅[えき]の周[まわ]りを歩[ある]いていると、小[ちい]さな食堂[しょくどう]を見[み]つけた。そこで食[た]べた定食[ていしょく]の味[あじ]と、店[みせ]のおばあさんとの会話[かいわ]は、どんな有名[ゆうめい]な観光地[かんこうち]（３）強[つよ]く心[こころ]に残[のこ]っている。\n（４）経験[けいけん]から、私[わたし]は旅[たび]の楽[たの]しみは予定外[よていがい]の出来事[できごと]にこそあると思[おも]うようになった。もちろん、計画[けいかく]を立[た]てることが悪[わる]いというわけではない。限[かぎ]られた時間[じかん]を有効[ゆうこう]に使[つか]うためには、ある程度[ていど]の準備[じゅんび]は必要[ひつよう]だ。\nただ、予定[よてい]を詰[つ]め込[こ]みすぎると、偶然[ぐうぜん]の出会[であ]いが入[はい]り込[こ]む余地[よち]がなくなって（５）。旅[たび]には、少[すこ]しくらいの「すき間[ま]」があったほうがいい。",
+      "translation": "When I go travelling, I don't make very detailed plans. As long as I decide where to stay and get a return ticket, I make a habit of working out the rest on the spot.\nIt used to be different. I made minute-by-minute schedules so as to see as many famous sights as possible in the limited days. But when things didn't go to plan I got flustered and couldn't properly enjoy even the scenery I had come all that way for. When I came home, rather than feeling it had been fun, I was left with nothing but memories of being tired.\nWhat changed my thinking was missing a train in a country town. The next train was two whole hours away. With nothing else to do, I walked around the station and found a small diner. The taste of the set meal I ate there, and my conversation with the old woman who ran it, have stayed with me more strongly than any famous sightseeing spot.\nFrom experiences like this, I came to think that the joy of travel lies precisely in unplanned events. Of course, that doesn't mean making plans is bad. To use limited time well, a certain amount of preparation is necessary.\nBut if you cram in too many plans, there is no room left for chance encounters. A trip is better with a few gaps in it.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "こそ",
+            "まで",
+            "ほど",
+            "さえ"
+          ],
+          "answer": 3,
+          "explanation": "～さえ～ば = as long as: as long as I fix where to stay and the return ticket.",
+          "reasons": [
+            "こそ stresses \"this one above all\"; it does not form the \"as long as\" pattern.",
+            "まで means \"even\"; it suggests deciding a lot, against the writer's style.",
+            "ほど shows degree and does not fit here.",
+            "さえ + 決めておけば: these are the only things that need fixing."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "記憶[きおく]どころか",
+            "記憶[きおく]ばかり",
+            "記憶[きおく]なしに",
+            "記憶[きおく]ぬきで"
+          ],
+          "answer": 1,
+          "explanation": "Rather than fun, only memories of tiredness were left: ～ばかり.",
+          "reasons": [
+            "どころか needs a following contrast; the sentence just ends with 残っていた.",
+            "ばかり: nothing but tired memories remained.",
+            "なしに means \"without\" and needs a verb after it, not が残っていた.",
+            "ぬきで means \"leaving out\"; it makes no sense with が残っていた."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "までも",
+            "ほども",
+            "よりも",
+            "だけでも"
+          ],
+          "answer": 2,
+          "explanation": "どんな～よりも = more than any...: stays with me more than any famous spot.",
+          "reasons": [
+            "までも means \"even\"; it does not compare.",
+            "ほど needs a negative (ほど～ない); here the verb is positive.",
+            "どんな + よりも: more strongly than any famous sight.",
+            "だけでも means \"even just\"; it does not compare."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "どうした",
+            "こうして",
+            "どのような",
+            "こうした"
+          ],
+          "answer": 3,
+          "explanation": "こうした + noun points back to the experience just described.",
+          "reasons": [
+            "どうした is a question (\"what happened?\"); it does not refer back.",
+            "こうして must modify a verb, not the noun 経験.",
+            "どのような is a question word; it does not refer back.",
+            "こうした経験 refers to the experience just told."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "みる",
+            "おく",
+            "しまう",
+            "あげる"
+          ],
+          "answer": 2,
+          "explanation": "An unwanted result: room for chance encounters ends up disappearing.",
+          "reasons": [
+            "～てみる means \"try\"; nobody tries to lose that room.",
+            "～ておく means doing on purpose in advance; it does not fit.",
+            "～てしまう shows an unwanted result: no room left.",
+            "～てあげる means doing a favour; it makes no sense."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2-tg07",
+      "title": "変[か]わっていく言葉[ことば]",
+      "kind": "text-grammar",
+      "text": "「ら抜[ぬ]き言葉[ことば]」という言葉[ことば]を聞[き]いたことがあるだろうか。「見[み]られる」を「見[み]れる」、「来[こ]られる」を「来[こ]れる」と言[い]うような言[い]い方[かた]のことだ。かつては「正[ただ]しくない日本語[にほんご]」として批判[ひはん]されることが多[おお]かった。テレビの字幕[じまく]では、話[はな]し手[て]が「見[み]れる」と言[い]っても「見[み]られる」と直[なお]して表示[ひょうじ]されることもある。\nしかし、ある調査[ちょうさ]では、今[いま]や若[わか]い世代[せだい]（１）、中高年[ちゅうこうねん]の間[あいだ]でもら抜[ぬ]き言葉[ことば]を使[つか]う人[ひと]が半数[はんすう]を超[こ]えているという。言葉[ことば]は時代[じだい]とともに変化[へんか]する（２）だと言[い]えよう。\nもっとも、ら抜[ぬ]き言葉[ことば]が広[ひろ]まったのには、それなりの理由[りゆう]がある。「見[み]られる」は、「見[み]ることができる」という意味[いみ]（３）、「人[ひと]に見[み]られる」という受[う]け身[み]の意味[いみ]も持[も]つ。「見[み]れる」と言[い]えば、可能[かのう]の意味[いみ]だけがはっきり伝[つた]わる。つまり、ら抜[ぬ]き言葉[ことば]は、単[たん]なる言葉[ことば]の乱[みだ]れ（４）、言葉[ことば]をより分[わ]かりやすくしようとする自然[しぜん]な動[うご]きとも考[かんが]えられるのだ。\nとはいえ、就職[しゅうしょく]の面接[めんせつ]や改[あらた]まった文章[ぶんしょう]では、今[いま]でも「見[み]られる」のほうが無難[ぶなん]だろう。（５）変化[へんか]しつつある言葉[ことば]でも、場面[ばめん]によっては不快[ふかい]に感[かん]じる人[ひと]がいることを忘[わす]れてはならない。",
+      "translation": "Have you heard the term \"ra-nuki kotoba\"? It refers to saying \"mireru\" instead of \"mirareru\", or \"koreru\" instead of \"korareru\". It used to be widely criticised as \"incorrect Japanese\". In TV subtitles, even when a speaker says \"mireru\", it is sometimes corrected to \"mirareru\".\nHowever, according to one survey, not only among the young but now also among middle-aged and older people, more than half use ra-nuki forms. It can be said that language is something that changes with the times.\nAdmittedly, there is a reason why ra-nuki forms have spread. Besides the meaning \"can see\", \"mirareru\" also has the passive meaning \"be seen by someone\". If you say \"mireru\", only the potential meaning comes across clearly. In other words, ra-nuki forms can be seen not so much as mere corruption of the language, but as a natural move to make it easier to understand.\nThat said, in job interviews and formal writing, \"mirareru\" is probably still the safer choice. We must not forget that, even with words that are in the process of changing, some people find them unpleasant depending on the situation.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "に限[かぎ]って",
+            "に限[かぎ]らず",
+            "にとって",
+            "に対[たい]して"
+          ],
+          "answer": 1,
+          "explanation": "若い世代に限らず、中高年でも = not only the young but also older people.",
+          "reasons": [
+            "に限って means \"of all people, just them\"; it clashes with 中高年でも.",
+            "に限らず pairs with ～でも: not just the young, older people too.",
+            "にとって means \"for (someone)\"; it does not link to the next group.",
+            "に対して means \"towards / in contrast to\"; it breaks the sentence."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "もの",
+            "はず",
+            "べき",
+            "ところ"
+          ],
+          "answer": 0,
+          "explanation": "Dictionary form + ものだ states a general truth: language is something that changes.",
+          "reasons": [
+            "～ものだ states the nature of language: it changes.",
+            "はずだ is an expectation about a case; it does not state a general nature.",
+            "べきだ means \"should\"; language does not have a duty to change.",
+            "ところだ means \"about to\"; it does not fit."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "に反[はん]して",
+            "のほかに",
+            "に代[か]わって",
+            "をめぐって"
+          ],
+          "answer": 1,
+          "explanation": "Besides the potential meaning, it ALSO has a passive one: ～のほかに ～も.",
+          "reasons": [
+            "に反して means \"contrary to\"; the two meanings are not opposed.",
+            "のほかに pairs with も: as well as \"can see\", it also means \"be seen\".",
+            "に代わって means \"instead of\", but both meanings exist together.",
+            "をめぐって means \"concerning (a dispute)\"; it does not fit."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "にもかかわらず",
+            "をきっかけに",
+            "に沿[そ]って",
+            "というより"
+          ],
+          "answer": 3,
+          "explanation": "Not so much A as B: というより, with ～とも考えられる.",
+          "reasons": [
+            "にもかかわらず means \"despite\"; it does not reframe A as B.",
+            "をきっかけに means \"triggered by\"; it does not fit.",
+            "に沿って means \"in line with\"; it does not fit.",
+            "というより: less corruption, more a natural move."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "たとえ",
+            "まさか",
+            "せっかく",
+            "さすがに"
+          ],
+          "answer": 0,
+          "explanation": "たとえ～でも = even if: even words that are changing...",
+          "reasons": [
+            "たとえ pairs with ～でも: even if the language is changing.",
+            "まさか means \"surely not\"; it does not pair with でも like this.",
+            "せっかく means \"having gone to trouble\"; it does not fit.",
+            "さすがに means \"as expected / even so\"; it does not pair with でも."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n2-tg08",
+      "title": "在宅[ざいたく]勤務[きんむ]のこれから",
+      "kind": "text-grammar",
+      "text": "数年前[すうねんまえ]まで、会社[かいしゃ]に行[い]かずに家[いえ]で働[はたら]くことは、一部[いちぶ]の職種[しょくしゅ]に限[かぎ]られていた。それが今[いま]では、多[おお]くの企業[きぎょう]が在宅[ざいたく]勤務[きんむ]を取[と]り入[い]れている。\n在宅[ざいたく]勤務[きんむ]のよさは、何[なん]と言[い]っても通勤[つうきん]時間[じかん]がなくなることだ。満員[まんいん]電車[でんしゃ]に一時間[いちじかん]以上[いじょう]揺[ゆ]られて出社[しゅっしゃ]していた人[ひと]にとって、（１）時間[じかん]を家族[かぞく]や趣味[しゅみ]に使[つか]えるようになったことの意味[いみ]は大[おお]きい。子育[こそだ]てや介護[かいご]をしながら働[はたら]き続[つづ]けられるようになった人[ひと]もいる。\n（２）、問題[もんだい]がないわけではない。私[わたし]の周[まわ]りでも、「仕事[しごと]とプライベートの区別[くべつ]がつかなくなった」という声[こえ]をよく聞[き]く。家[いえ]にいると、夜[よる]遅[おそ]くまでついパソコンに向[む]かって（３）のだという。\nまた、同僚[どうりょう]と顔[かお]を合[あ]わせる機会[きかい]が減[へ]った（４）、ちょっとした相談[そうだん]がしにくくなったという人[ひと]も多[おお]い。廊下[ろうか]ですれ違[ちが]ったときの何気[なにげ]ない会話[かいわ]が、実[じつ]は仕事[しごと]を進[すす]めるうえで大切[たいせつ]な役割[やくわり]を果[は]たしていたのだ。新[あたら]しく入[はい]った社員[しゃいん]が職場[しょくば]になじみにくいという問題[もんだい]も指摘[してき]されている。\nこうしたことから、最近[さいきん]は週[しゅう]に何日[なんにち]かは出社[しゅっしゃ]し、残[のこ]りは在宅[ざいたく]で働[はたら]くという形[かたち]をとる会社[かいしゃ]が増[ふ]えている。どちらか一方[いっぽう]が正[ただ]しいというより、それぞれのよさを生[い]かした働[はたら]き方[かた]を探[さが]して（５）。",
+      "translation": "Until a few years ago, working from home instead of going to the office was limited to certain kinds of jobs. Now, many companies have adopted remote work.\nThe great benefit of working from home is, above all, that the commute disappears. For people who used to spend over an hour being jostled on packed trains to get to work, being able to use that time for family or hobbies means a lot. Some people have become able to keep working while raising children or caring for relatives.\nThat said, it is not without problems. Around me, too, I often hear people say \"I can't separate work and private life any more.\" They say that at home they end up sitting at the computer until late at night.\nAlso, many people say that because they see their colleagues less often, it has become harder to ask quick questions. Casual chats when passing in the corridor actually played an important role in getting work done. It has also been pointed out that new employees find it harder to settle into the workplace.\nFor these reasons, more companies have recently been adopting a pattern of going to the office a few days a week and working from home the rest. Rather than one being right, we should keep looking for ways of working that make the most of each.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "あの",
+            "どの",
+            "その",
+            "それ"
+          ],
+          "answer": 2,
+          "explanation": "その時間 points back to the commute time just mentioned.",
+          "reasons": [
+            "あの points to something both sides remember, not a text reference.",
+            "どの is a question word; this is not a question.",
+            "その refers back to the commute time just described.",
+            "それ cannot come directly before a noun."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "そのため",
+            "それゆえ",
+            "とはいえ",
+            "なぜなら"
+          ],
+          "answer": 2,
+          "explanation": "After the benefits, a qualification: とはいえ (that said), followed by ～わけではない.",
+          "reasons": [
+            "そのため shows a result; problems are not a result of the benefits.",
+            "それゆえ also shows a result; the flow needs a turn.",
+            "とはいえ turns from the benefits to the problems.",
+            "なぜなら gives a reason and needs からだ."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "みる",
+            "しまう",
+            "あげる",
+            "もらう"
+          ],
+          "answer": 1,
+          "explanation": "つい + ～てしまう: they end up at the computer without meaning to.",
+          "reasons": [
+            "～てみる means \"try\"; it does not go with つい.",
+            "つい + ～てしまう: working late without meaning to.",
+            "～てあげる is a favour; it makes no sense with パソコンに向かう.",
+            "～てもらう is receiving a favour; it makes no sense here."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "ことに",
+            "ものの",
+            "ついでに",
+            "ことで"
+          ],
+          "answer": 3,
+          "explanation": "～ことで = because of (as a means or cause): fewer meetings made quick questions harder.",
+          "reasons": [
+            "～たことに expresses the speaker's feeling (驚いたことに); it does not fit.",
+            "ものの means \"although\", but the two parts are cause and result.",
+            "ついでに means \"while at it\"; it makes no sense.",
+            "～ことで shows the cause: fewer face-to-face chances."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "いくべきだろう",
+            "いくべきではないだろう",
+            "きたはずがない",
+            "いくまでもない"
+          ],
+          "answer": 0,
+          "explanation": "The writer's conclusion: we should keep searching for a balanced way of working.",
+          "reasons": [
+            "～ていくべきだろう: we should keep searching from now on.",
+            "This says we should not search, against the writer's point.",
+            "～てきたはずがない denies past searching; it makes no sense.",
+            "～までもない means \"no need to\", against the conclusion."
+          ]
+        }
+      ]
+    }
+  ]
+}

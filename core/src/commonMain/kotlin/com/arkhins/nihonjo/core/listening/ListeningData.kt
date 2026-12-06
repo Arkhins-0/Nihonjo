@@ -14,7 +14,8 @@ import com.arkhins.nihonjo.core.speech.speakTextOfWord
 /**
  * The listening drills. The first five are built from the word lists and the course; the next
  * three train the sounds of spoken Japanese and don't depend on what has been studied; the
- * last six ask the question types of the real 聴解 paper from the bundled listening items.
+ * rest ask the question types of the real 聴解 paper from the bundled listening items, with
+ * [Pictures] asking only its picture questions.
  */
 @Serializable
 enum class ListeningDrill(
@@ -38,6 +39,11 @@ enum class ListeningDrill(
     LongShort("Long or short?", "長", "おばさん or おばあさん: hear the difference in a sentence", usesPool = false),
     CasualSpeech("Casual speech", "略", "食べちゃった is 食べてしまった: pick the full form", fromLevel = JlptLevel.N4, usesPool = false),
     JlptMix("JLPT mix", "聴", "Every question type of this level's paper, in the paper's order", usesPool = false, jlpt = true),
+    // The N5 to N3 picture questions; where a level has none, the drill isn't listed.
+    Pictures(
+        "Pictures", "絵", "Pick the picture of what happens, or see a scene and pick what to say",
+        usesPool = false, jlpt = true
+    ),
     Task(
         "Task", "課", "課題理解: hear a conversation and pick what the person does next",
         usesPool = false, type = ListeningType.Task
@@ -119,6 +125,10 @@ fun ExamQuestion.spoken(level: JlptLevel? = null): SpeakText? = when {
     kind == QuestionKind.GrammarOrder || kind == QuestionKind.GrammarStar ->
         speakTextOfMarkup(prefix.orEmpty() + parts.joinToString("") + suffix.orEmpty())
     kind == QuestionKind.GrammarCloze -> speakTextOfMarkup(prompt.replace(Regex("＿+"), choices.getOrNull(answer).orEmpty()))
+    // Words in context: the sentence with the right word in its blank. Paraphrase: the sentence as written.
+    kind == QuestionKind.WordContext -> speakTextOfMarkup(prompt.replace(Regex("（\\s*　*\\s*）"), choices.getOrNull(answer).orEmpty()))
+    kind == QuestionKind.Paraphrase -> speakTextOfMarkup(prompt.replace("【", "").replace("】", ""))
+    kind == QuestionKind.WordUsage -> choices.getOrNull(answer)?.let { speakTextOfMarkup(it) }
     else -> null
 }?.takeIf { !it.isBlank }
 

@@ -46,9 +46,52 @@ class ExamHistoryManager(
             played = answers?.played.orEmpty(),
             period = answers?.period ?: 0,
             periodStartedAt = answers?.periodStartedAt?.takeIf { it > 0 } ?: saved.startedAt,
-            breakUntil = answers?.breakUntil
+            breakUntil = answers?.breakUntil,
+            spent = answers?.spent.orEmpty()
         )
     }
+
+    // region Redo my mistakes
+
+    suspend fun mistakes(): MistakeBank = appPreferences.examMistakes.get()
+
+    /** Up to [MistakeBank.TestSize] mistakes at [level], oldest first, in the paper's section order. */
+    suspend fun mistakeQuestions(level: Int): List<ExamQuestion> =
+        mistakes().entries.filter { it.level == level }
+            .sortedBy { it.addedAt }
+            .take(MistakeBank.TestSize)
+            .map { it.question }
+            .sortedBy { it.section.ordinal }
+
+    /**
+     * After a test: wrong answers go in (or start their count again); in a redo test, right answers
+     * count towards leaving, and leave at [MistakeBank.RightToClear].
+     */
+    suspend fun recordMistakes(exam: Exam, answers: Map<String, List<Int>>, at: Long) {
+        val level = exam.config.levelNumber
+        val byKey = mistakes().entries.associateBy { it.key }.toMutableMap()
+        exam.questions.forEach { question ->
+            val key = question.mistakeKey
+            val existing = byKey[key]
+            if (question.isCorrect(answers[question.id])) {
+                if (existing != null && exam.config.redo) {
+                    val right = existing.right + 1
+                    if (right >= MistakeBank.RightToClear) byKey.remove(key) else byKey[key] = existing.copy(right = right)
+                }
+            } else {
+                byKey[key] = MistakeEntry(
+                    key = key, level = level,
+                    question = question.copy(id = ""),
+                    right = 0, addedAt = existing?.addedAt ?: at
+                )
+            }
+        }
+        val kept = byKey.values.sortedByDescending { it.addedAt }.take(MistakeBank.MaxEntries)
+        appPreferences.examMistakes.set(MistakeBank(kept))
+        changes.value++
+    }
+
+    // endregion
 
     /** A new test: its questions are written once here. */
     suspend fun startInProgress(exam: Exam, startedAt: Long) {

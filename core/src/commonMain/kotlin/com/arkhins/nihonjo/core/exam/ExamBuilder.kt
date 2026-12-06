@@ -50,8 +50,8 @@ class ExamBuilder(
         ExamSection.entries.forEach { section ->
             val count = perSection[section] ?: return@forEach
             questions += when (section) {
-                ExamSection.Vocabulary -> vocabulary(pool, count, config.mock)
-                ExamSection.Grammar -> grammar(pool.grammar, count, config.mock)
+                ExamSection.Vocabulary -> vocabulary(pool, count, config)
+                ExamSection.Grammar -> grammar(pool, count, config)
                 // A mock exam counts passages; a custom test counts questions.
                 ExamSection.Reading -> reading(pool.passages, count, byPassages = config.mock)
                 ExamSection.Listening -> listening.examPart(
@@ -69,18 +69,25 @@ class ExamBuilder(
 
     // region Vocabulary
 
-    private fun vocabulary(pool: StudyPool, count: Int, mock: Boolean): List<ExamQuestion> {
-        // A mock exam asks what the JLPT asks: reading, writing and meaning of words.
-        // A custom test mixes in single kanji and meaning-to-word too.
+    private fun vocabulary(pool: StudyPool, count: Int, config: ExamConfig): List<ExamQuestion> {
+        val mock = config.mock
+        // A mock exam asks what the JLPT asks, part by part in the paper's order: reading, writing,
+        // words in context, paraphrase and usage. A custom test mixes in single kanji and meanings too.
         val kinds = if (mock) {
-            List(7) { QuestionKind.WordReading } + List(5) { QuestionKind.WordWriting } + List(6) { QuestionKind.WordMeaning }
+            scaled(ExamDayShape.vocabularyParts(config.level), count)
         } else {
-            val cycle = listOf(
-                QuestionKind.WordReading, QuestionKind.WordMeaning, QuestionKind.KanjiReading,
-                QuestionKind.WordWriting, QuestionKind.MeaningToWord, QuestionKind.KanjiMeaning
+            val cycle = listOfNotNull(
+                QuestionKind.WordReading, QuestionKind.WordMeaning, QuestionKind.WordContext,
+                QuestionKind.KanjiReading, QuestionKind.WordWriting, QuestionKind.Paraphrase,
+                QuestionKind.MeaningToWord, QuestionKind.KanjiMeaning,
+                QuestionKind.WordUsage.takeIf { pool.vocab.usage.isNotEmpty() }
             )
             List(count) { cycle[it % cycle.size] }
         }.take(count)
+
+        val contexts = pool.vocab.context.shuffled().toMutableList()
+        val paraphrases = pool.vocab.paraphrase.shuffled().toMutableList()
+        val usages = pool.vocab.usage.shuffled().toMutableList()
 
         val withKanji = pool.words.filter { !it.kanji.isNullOrBlank() }.shuffled().toMutableList()
         val anyWords = pool.words.shuffled().toMutableList()
@@ -97,8 +104,15 @@ class ExamBuilder(
             return null
         }
 
-        return kinds.mapNotNull { kind ->
+        val questions = kinds.mapNotNull { kind ->
             when (kind) {
+                // Written items; when a level has run out of them, a word-meaning question stands in.
+                QuestionKind.WordContext -> contexts.removeFirstOrNull()?.let { written(it, QuestionKind.WordContext) }
+                    ?: nextWord(false)?.let { wordMeaning(it, pool.allWords, facts) }
+                QuestionKind.Paraphrase -> paraphrases.removeFirstOrNull()?.let { written(it, QuestionKind.Paraphrase) }
+                    ?: nextWord(false)?.let { wordMeaning(it, pool.allWords, facts) }
+                QuestionKind.WordUsage -> usages.removeFirstOrNull()?.let { usage(it) }
+                    ?: nextWord(false)?.let { wordMeaning(it, pool.allWords, facts) }
                 QuestionKind.WordReading -> nextWord(true)?.let { wordReading(it, pool.allWords, facts) }
                 QuestionKind.WordWriting -> nextWord(true)?.let { wordWriting(it, pool.allWords, facts) }
                 QuestionKind.WordMeaning -> nextWord(false)?.let { wordMeaning(it, pool.allWords, facts) }
@@ -107,7 +121,45 @@ class ExamBuilder(
                 QuestionKind.KanjiMeaning -> kanji.removeFirstOrNull()?.let { kanjiMeaning(it, pool.allKanji, facts) }
                 else -> null
             }
-        }.shuffled()
+        }
+        // The paper keeps each part together; a custom test mixes them.
+        return if (mock) questions else questions.shuffled()
+    }
+
+    /** [parts] with their counts scaled to [total], each part keeping at least one where there's room. */
+    private fun scaled(parts: List<Pair<QuestionKind, Int>>, total: Int): List<QuestionKind> {
+        val full = parts.sumOf { it.second }
+        if (full == 0 || total <= 0) return emptyList()
+        val exact = parts.map { (kind, n) -> kind to n.toDouble() * total / full }
+        val counts = exact.map { (_, x) -> maxOf(if (total >= parts.size) 1 else 0, x.toInt()) }.toMutableList()
+        // Hand out what's left to the largest remainders, or take back from the largest parts.
+        val order = exact.indices.sortedByDescending { exact[it].second - exact[it].second.toInt() }
+        var i = 0
+        while (counts.sum() < total) { counts[order[i % order.size]]++; i++ }
+        while (counts.sum() > total) { counts[counts.indices.maxBy { counts[it] }]-- }
+        return parts.flatMapIndexed { index, (kind, _) -> List(counts[index]) { kind } }
+    }
+
+    /** A written 文脈規定 or 言い換え question from the course files. */
+    private fun written(item: VocabItem, kind: QuestionKind): ExamQuestion? {
+        if (item.choices.size < 2 || item.answer !in item.choices.indices) return null
+        return ExamQuestion(
+            id = "", section = ExamSection.Vocabulary, kind = kind,
+            prompt = item.sentence, choices = item.choices, answer = item.answer,
+            explanation = item.en.takeIf { it.isNotBlank() },
+            reasons = item.reasons.takeIf { it.size == item.choices.size }.orEmpty()
+        )
+    }
+
+    /** A 用法 question: the word, and four sentences that use it. */
+    private fun usage(item: UsageItem): ExamQuestion? {
+        if (item.choices.size < 2 || item.answer !in item.choices.indices) return null
+        return ExamQuestion(
+            id = "", section = ExamSection.Vocabulary, kind = QuestionKind.WordUsage,
+            prompt = item.word, choices = item.choices, answer = item.answer,
+            explanation = item.en.takeIf { it.isNotBlank() },
+            reasons = item.reasons.takeIf { it.size == item.choices.size }.orEmpty()
+        )
     }
 
     private fun wordReading(word: ImportDeckWord, all: List<ImportDeckWord>, facts: ChoiceFacts): ExamQuestion? {
@@ -212,8 +264,25 @@ class ExamBuilder(
 
     // region Grammar and reading
 
-    private fun grammar(points: List<GrammarPoint>, count: Int, mock: Boolean): List<ExamQuestion> {
-        val orderShare = if (mock) 4 else count / 3
+    private fun grammar(pool: StudyPool, count: Int, config: ExamConfig): List<ExamQuestion> {
+        val points = pool.grammar
+        val mock = config.mock
+        // 文章の文法: the blanks of one text, last on the paper. A custom test has one when it's long enough.
+        val text = pool.textGrammar.filter { it.questions.isNotEmpty() }.shuffled()
+            .firstOrNull { it.questions.size <= if (mock) count / 2 else count / 3 }
+        val textQuestions = text?.questions.orEmpty().map { q ->
+            ExamQuestion(
+                id = "", section = ExamSection.Grammar, kind = QuestionKind.TextGrammar,
+                prompt = q.question, choices = q.choices, answer = q.answer,
+                passage = text, explanation = q.explanation, reasons = q.reasons
+            )
+        }
+        val left = count - textQuestions.size
+        val orderShare = when {
+            config.examDay -> minOf(ExamDayShape.starQuestions(config.level), left / 2)
+            mock -> minOf(3, left / 2)
+            else -> left / 3
+        }
         val clozes = points.flatMap { p -> p.quiz.filter { !it.isOrdering }.map { p to it } }.shuffled()
         val orders = points.flatMap { p -> p.quiz.filter { it.isOrdering }.map { p to it } }.shuffled()
         val pickedPoints = mutableSetOf<String>()
@@ -223,7 +292,7 @@ class ExamBuilder(
             (from.filter { pickedPoints.add(it.first.id) } + from).distinct().take(n)
 
         val orderItems = spread(orders, orderShare)
-        val clozeItems = spread(clozes, count - orderItems.size)
+        val clozeItems = spread(clozes, left - orderItems.size)
 
         return (clozeItems + orderItems).map { (point, quiz) ->
             val explanation = listOfNotNull(
@@ -259,7 +328,7 @@ class ExamBuilder(
                     reasons = quiz.reasons
                 )
             }
-        }
+        } + textQuestions
     }
 
     private fun reading(passages: List<ReadingPassage>, count: Int, byPassages: Boolean): List<ExamQuestion> {

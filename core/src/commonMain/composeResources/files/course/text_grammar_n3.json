@@ -1,0 +1,765 @@
+{
+  "level": "N3",
+  "passages": [
+    {
+      "id": "n3-tg01",
+      "title": "「すみません」という言葉[ことば]",
+      "kind": "text-grammar",
+      "text": "日本[にほん]に来[き]て驚[おどろ]いたことの一[ひと]つに、「すみません」という言葉[ことば]がある。日本人[にほんじん]は、謝[あやま]るときだけでなく、お礼[れい]を言[い]うときにも「すみません」を使[つか]う。店[みせ]で店員[てんいん]を呼[よ]ぶときにも使[つか]うので、一[ひと]つの言葉[ことば]にいくつもの意味[いみ]があることになる。\n例[たと]えば、電車[でんしゃ]で席[せき]を譲[ゆず]ってもらったとき、多[おお]くの人[ひと]は「ありがとう」ではなく「すみません」と言[い]う。初[はじ]めてこれを聞[き]いたとき、私[わたし]は、どうして謝[あやま]る（１）のか分[わ]からなかった。\n（２）、日本人[にほんじん]の友[とも]だちに聞[き]いてみた。友[とも]だちによると、この「すみません」には、「私[わたし]のために、あなたに迷惑[めいわく]をかけてしまった」という気持[きも]ちが入[はい]っている（３）。つまり、相手[あいて]の負担[ふたん]を思[おも]いやる言葉[ことば]なのだ。\n（４）説明[せつめい]を聞[き]いて、私[わたし]はこの言葉[ことば]が少[すこ]し好[す]きになった。しかし、私[わたし]はやはり「ありがとう」のほうが気持[きも]ちがはっきり伝[つた]わると思[おも]う。だから、私[わたし]はこれからも「ありがとう」を（５）。",
+      "translation": "One of the things that surprised me after coming to Japan is the word \"sumimasen\". Japanese people use \"sumimasen\" not only when apologising but also when thanking someone. They also use it to call a shop assistant, so one word has several meanings.\nFor example, when someone gives up their seat on the train, many people say \"sumimasen\" rather than \"arigatou\". When I first heard this, I did not understand why there was any need to apologise.\nSo I asked a Japanese friend. According to my friend, this \"sumimasen\" carries the feeling of \"I have caused you trouble for my sake\". In other words, it is a word that shows thought for the other person's burden.\nHearing that explanation, I came to like the word a little. Still, I think \"arigatou\" conveys the feeling more clearly. So I want to keep on using \"arigatou\" from now on.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "必要[ひつよう]がある",
+            "ばかりだ",
+            "ところだ",
+            "ようにする"
+          ],
+          "answer": 0,
+          "explanation": "The writer could not see why apologising was needed: どうして謝る必要があるのか.",
+          "reasons": [
+            "The writer wondered why there was any need to apologise.",
+            "～るばかりだ means \"keeps getting more\"; it does not fit a question about reasons.",
+            "～るところだ means \"about to do\"; it makes no sense in this question.",
+            "～ようにする means \"make an effort to\"; it does not fit."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "ところが",
+            "そこで",
+            "それでも",
+            "ただし"
+          ],
+          "answer": 1,
+          "explanation": "Not understanding led the writer to ask a friend: そこで (so, for that reason).",
+          "reasons": [
+            "ところが shows an unexpected turn, but asking a friend is a natural next step.",
+            "Confused, the writer took action: そこで introduces that step.",
+            "それでも means \"even so\"; there is nothing to go against here.",
+            "ただし adds a condition or exception, which this is not."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "ためだ",
+            "つもりだ",
+            "ことにする",
+            "そうだ"
+          ],
+          "answer": 3,
+          "explanation": "友だちによると needs a hearsay ending: ～そうだ.",
+          "reasons": [
+            "ためだ gives a reason, but によると needs a reported statement.",
+            "つもりだ is the speaker's own plan; it does not report what a friend said.",
+            "ことにする is a decision; it does not fit a reported explanation.",
+            "友だちによると pairs with hearsay そうだ."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "ああいう",
+            "どういう",
+            "そういう",
+            "どんな"
+          ],
+          "answer": 2,
+          "explanation": "The explanation was just given in the text, so the writer points back with そういう.",
+          "reasons": [
+            "ああいう points to something both people know from before, not a text just written.",
+            "どういう is a question word; this is not a question.",
+            "そういう refers back to what was just explained.",
+            "どんな is a question word too; it does not refer back."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "使[つか]ってきた",
+            "使[つか]わないつもりだ",
+            "使[つか]っていきたい",
+            "使[つか]わせたい"
+          ],
+          "answer": 2,
+          "explanation": "これからも (from now on as well) needs a forward-looking form: ～ていきたい.",
+          "reasons": [
+            "～てきた looks back to the past, but これからも looks ahead.",
+            "This contradicts the writer's view that ありがとう conveys feelings better.",
+            "これからも + ～ていきたい: will keep using it from now on.",
+            "Causative: want to make others use it. The writer is talking about their own speech."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-tg02",
+      "title": "電車[でんしゃ]の中[なか]の読書[どくしょ]",
+      "kind": "text-grammar",
+      "text": "最近[さいきん]、電車[でんしゃ]の中[なか]で本[ほん]を読[よ]んでいる人[ひと]をあまり見[み]かけなくなった。ほとんどの人[ひと]がスマートフォンを見[み]ている。メールを読[よ]んだり、ゲームをしたりしているようだ。（１）、本[ほん]を読[よ]む人[ひと]が減[へ]ったのだろうか。\nある調査[ちょうさ]によると、一[いっ]か月[げつ]に一冊[いっさつ]も本[ほん]を読[よ]まない人[ひと]は、十年前[じゅうねんまえ]より増[ふ]えている（２）。しかし、スマートフォンで小説[しょうせつ]やニュースを読[よ]んでいる人[ひと]も多[おお]い。（３）、文字[もじ]を読[よ]む量[りょう]そのものは、それほど減[へ]っていないのかもしれない。\n私[わたし]自身[じしん]も、以前[いぜん]は紙[かみ]の本[ほん]（４）読[よ]まなかったが、今[いま]は電子[でんし]書籍[しょせき]をよく利用[りよう]している。重[おも]い本[ほん]を持[も]ち歩[ある]かなくてもいいし、夜[よる]でも電気[でんき]をつけずに読[よ]める。文字[もじ]の大[おお]きさを自由[じゆう]に変[か]えられるのも便利[べんり]だ。\nただ、紙[かみ]の本[ほん]には紙[かみ]の本[ほん]のよさがある。ページをめくる感覚[かんかく]は、画面[がめん]では味[あじ]わえない。本棚[ほんだな]に並[なら]んだ本[ほん]の背表紙[せびょうし]を眺[なが]めるのも、紙[かみ]の本[ほん]にしかない楽[たの]しみだ。どちらがいいかは、人[ひと]（５）違[ちが]うだろう。",
+      "translation": "Lately I rarely see people reading books on the train. Almost everyone is looking at a smartphone. They seem to be reading messages or playing games. Then, have fewer people come to read books?\nAccording to one survey, the number of people who do not read even one book a month is said to have grown compared with ten years ago. However, many people read novels and news on their smartphones. In other words, the amount of text people read may not have dropped all that much.\nI myself used to read only paper books, but now I often use e-books. I don't have to carry heavy books around, and I can read at night without turning on the light. Being able to change the size of the text freely is handy too.\nStill, paper books have their own good points. The feel of turning a page cannot be enjoyed on a screen. Looking at the spines of books lined up on a shelf is also a pleasure only paper books offer. Which is better probably differs from person to person.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "しかも",
+            "では",
+            "たとえば",
+            "なぜなら"
+          ],
+          "answer": 1,
+          "explanation": "After the observation, the writer raises the natural question: では (then, does that mean...?).",
+          "reasons": [
+            "しかも adds a further point; it does not lead into a question.",
+            "では draws a question out of what was just said.",
+            "たとえば introduces an example, but the sentence is a question.",
+            "なぜなら gives a reason and needs から at the end."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "とする",
+            "ばかりだ",
+            "ものか",
+            "という"
+          ],
+          "answer": 3,
+          "explanation": "ある調査によると pairs with a reporting ending: ～という (it is said).",
+          "reasons": [
+            "～とする means \"assume / treat as\"; it does not report a finding.",
+            "ばかりだ needs the dictionary form (増えるばかりだ), not 増えている.",
+            "～ものか is a strong denial in speech; it does not fit a report.",
+            "～という reports the survey's finding."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "つまり",
+            "ところが",
+            "ところで",
+            "それなのに"
+          ],
+          "answer": 0,
+          "explanation": "The writer sums up the two facts: つまり (in other words).",
+          "reasons": [
+            "つまり sums up: overall reading may not have dropped.",
+            "ところが shows a surprising turn, but this is a conclusion.",
+            "ところで changes the subject, but the topic stays the same.",
+            "それなのに shows frustration at a contrast, which is not the point."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "だけ",
+            "ばかり",
+            "しか",
+            "から"
+          ],
+          "answer": 2,
+          "explanation": "しか + negative = only: I used to read only paper books.",
+          "reasons": [
+            "だけ + negative means \"the only thing I didn't read was paper books\", which makes no sense.",
+            "ばかり does not go with a negative verb like this.",
+            "しか + 読まなかった: read nothing but paper books.",
+            "から marks a starting point; it makes no sense here."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "にとって",
+            "によって",
+            "について",
+            "に対[たい]して"
+          ],
+          "answer": 1,
+          "explanation": "人によって違う = it differs from person to person.",
+          "reasons": [
+            "にとって means \"for (someone)\"; it does not go with 違う like this.",
+            "～によって違う: it varies depending on the person.",
+            "について means \"about\"; it does not show variation.",
+            "に対して means \"towards / in contrast to\"; it does not fit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-tg03",
+      "title": "町[まち]の夏祭[なつまつ]り",
+      "kind": "text-grammar",
+      "text": "私[わたし]の住[す]んでいる町[まち]では、毎年[まいとし]八月[はちがつ]に夏祭[なつまつ]りが行[おこな]われる。今年[ことし]、私[わたし]は初[はじ]めてボランティアとして祭[まつ]りに参加[さんか]した。\n最初[さいしょ]の会議[かいぎ]で、私[わたし]は子[こ]ども向[む]けのゲームの係[かかり]を（１）。外国人[がいこくじん]の私[わたし]にできるかどうか心配[しんぱい]だったが、町内会[ちょうないかい]の人[ひと]たちが親切[しんせつ]に教[おし]えてくれた。ゲームの道具[どうぐ]も、みんなで一緒[いっしょ]に準備[じゅんび]した。\n祭[まつ]りの当日[とうじつ]は朝[あさ]から雨[あめ]が降[ふ]っていた。これでは人[ひと]が来[こ]ない（２）と心配[しんぱい]したが、昼[ひる]ごろには雨[あめ]がやみ、たくさんの家族[かぞく]が集[あつ]まった。夜[よる]には花火[はなび]も上[あ]がり、会場[かいじょう]は大[おお]きな拍手[はくしゅ]に包[つつ]まれた。\nゲームのコーナーには、子[こ]どもたちが長[なが]い列[れつ]を作[つく]った。私[わたし]は休[やす]む時間[じかん]も（３）ほど忙[いそが]しかったが、子[こ]どもたちの笑顔[えがお]を見[み]ると、疲[つか]れも忘[わす]れてしまった。\n祭[まつ]りが終[お]わった後[あと]、町内会[ちょうないかい]の会長[かいちょう]から「来年[らいねん]もぜひ手伝[てつだ]ってほしい」と（４）。この町[まち]の一員[いちいん]として認[みと]められた（５）気[き]がして、本当[ほんとう]にうれしかった。",
+      "translation": "In the town where I live, a summer festival is held every August. This year I took part in the festival as a volunteer for the first time.\nAt the first meeting, I was put in charge of the games for children. I was worried whether a foreigner like me could do it, but the people of the neighbourhood association taught me kindly. We also prepared the game equipment together.\nOn the day of the festival it had been raining since morning. I worried that perhaps nobody would come like this, but around noon the rain stopped and lots of families gathered. In the evening there were fireworks, and the whole site was filled with applause.\nAt the games corner, the children formed a long line. I was so busy I had no time even to rest, but when I saw the children's smiles, I forgot my tiredness.\nAfter the festival, the head of the association told me, \"I'd really like you to help again next year.\" I felt as if I had been accepted as a member of this town, and I was truly happy.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "任[まか]された",
+            "任[まか]せた",
+            "任[まか]せさせた",
+            "任[まか]せてあげた"
+          ],
+          "answer": 0,
+          "explanation": "The writer was given the job by others at the meeting: passive 任された.",
+          "reasons": [
+            "Passive: the writer was entrusted with the games.",
+            "Active 任せた would mean the writer gave the job to someone else; the next sentence shows they did it.",
+            "Causative of 任せる is not what happened here.",
+            "～てあげた means the writer handed it over as a favour; that does not fit."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "はずがない",
+            "わけだ",
+            "ことにする",
+            "のではないか"
+          ],
+          "answer": 3,
+          "explanation": "The writer feared something bad: 人が来ないのではないか (maybe nobody will come).",
+          "reasons": [
+            "来ないはずがない means \"they will surely come\"; that is not a worry.",
+            "～わけだ draws a logical conclusion, but the writer is only worried.",
+            "～ことにする is a decision; you cannot decide that people won't come.",
+            "～のではないか expresses a worry: perhaps nobody will come."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "ある",
+            "あった",
+            "なくて",
+            "ない"
+          ],
+          "answer": 3,
+          "explanation": "休む時間もないほど = so busy there was not even time to rest.",
+          "reasons": [
+            "も + ある here would say there was time, which is not \"busy\".",
+            "Past あった before ほど breaks the pattern and the meaning.",
+            "The て-form cannot come before ほど.",
+            "～もないほど: so busy that there was no time even to rest."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "言[い]った",
+            "言[い]われた",
+            "言[い]わせた",
+            "言[い]ってあげた"
+          ],
+          "answer": 1,
+          "explanation": "会長から + passive: the writer was told this by the head.",
+          "reasons": [
+            "Active 言った would mean the writer said it, but the head is the one asking.",
+            "Passive with から: the writer was told by the head.",
+            "Causative: the writer made the head say it. That is not what happened.",
+            "～てあげた means the writer said it as a favour; the words are the head's."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "ような",
+            "ように",
+            "そうに",
+            "ための"
+          ],
+          "answer": 0,
+          "explanation": "～ような気がする = to feel as if...",
+          "reasons": [
+            "～ような気がする: I felt as if I had been accepted.",
+            "ように needs a verb after it, not the noun 気.",
+            "そうに cannot follow a past verb like this.",
+            "ための gives a purpose; it does not fit 気がする."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-tg04",
+      "title": "一人[ひとり]暮[ぐ]らし",
+      "kind": "text-grammar",
+      "text": "大学[だいがく]に入[はい]って、一人[ひとり]暮[ぐ]らしを始[はじ]めてから半年[はんとし]がたった。家[いえ]を出[で]る前[まえ]は、自由[じゆう]な生活[せいかつ]ができると思[おも]って楽[たの]しみにしていた。（１）、実際[じっさい]に始[はじ]めてみると、大変[たいへん]なことばかりだった。\nまず困[こま]ったのは食事[しょくじ]だ。実家[じっか]にいたころは、何[なに]も言[い]わなくても母[はは]が食事[しょくじ]を用意[ようい]して（２）。しかし今[いま]は、買[か]い物[もの]も料理[りょうり]も後片付[あとかたづ]けも、全部[ぜんぶ]自分[じぶん]でしなければならない。忙[いそが]しい日[ひ]は、ついコンビニの弁当[べんとう]（３）食[た]べてしまう。これでは体[からだ]に悪[わる]いと分[わ]かっているのだが、なかなかやめられない。\nお金[かね]の管理[かんり]も難[むずか]しい。最初[さいしょ]の月[つき]は、気[き]がついたら月末[げつまつ]にほとんどお金[かね]が残[のこ]っていなかった。それ（４）、毎日[まいにち]使[つか]ったお金[かね]をノートに書[か]くことにしている。書[か]いてみると、意外[いがい]なところでお金[かね]を使[つか]っていることに気[き]がついた。\n一人[ひとり]で暮[く]らしてみて、両親[りょうしん]がどれだけ私[わたし]のためにしてくれていたかがよく分[わ]かった。今度[こんど]実家[じっか]に帰[かえ]ったら、きちんとお礼[れい]を（５）と思[おも]う。",
+      "translation": "Half a year has passed since I entered university and started living alone. Before leaving home, I was looking forward to it, thinking I could live freely. However, once I actually started, it was nothing but hard work.\nThe first problem was meals. When I lived at my parents' home, my mother made meals for me without my saying anything. But now I have to do all the shopping, cooking and washing up myself. On busy days, I end up eating nothing but convenience-store lunches. I know this is bad for my health, but I just can't stop.\nManaging money is hard too. In the first month, before I knew it, I had almost no money left at the end of the month. Since then, I have made a habit of writing down the money I spend each day in a notebook. Writing it down, I noticed I was spending money in unexpected places.\nLiving alone, I have come to see how much my parents did for me. Next time I go home, I intend to thank them properly.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "そのうえ",
+            "だから",
+            "ところが",
+            "例[たと]えば"
+          ],
+          "answer": 2,
+          "explanation": "Expected freedom, got hardship: the result went against expectations, so ところが.",
+          "reasons": [
+            "そのうえ adds a further point in the same direction; this is a contrast.",
+            "だから shows a natural result, but hardship is not caused by looking forward.",
+            "ところが marks a result that goes against what was expected.",
+            "例えば introduces an example; this is a turn in the story."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "くれた",
+            "あげた",
+            "もらった",
+            "いただいた"
+          ],
+          "answer": 0,
+          "explanation": "母が (subject) made meals for the writer: ～てくれた.",
+          "reasons": [
+            "Mother did it for the writer: 母が ～てくれた.",
+            "～てあげた would be mother doing it for someone else.",
+            "With 母が as subject, ～てもらった does not work.",
+            "～ていただいた also needs the writer as subject, not 母が."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "しか",
+            "ほど",
+            "こそ",
+            "ばかり"
+          ],
+          "answer": 3,
+          "explanation": "Noun + ばかり + verb: eat nothing but convenience-store lunches.",
+          "reasons": [
+            "しか needs a negative verb, but 食べてしまう is positive.",
+            "ほど shows degree and does not fit after 弁当 here.",
+            "こそ stresses \"this one above all\"; it gives the wrong nuance.",
+            "ばかり: always the same thing, convenience-store lunches."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "なのに",
+            "以来[いらい]",
+            "でも",
+            "ほど"
+          ],
+          "answer": 1,
+          "explanation": "それ以来 = ever since then: a habit that started after that first month.",
+          "reasons": [
+            "それなのに shows frustration at a contrast; the notebook is a response, not a contrast.",
+            "それ以来: since that first month the writer keeps a notebook.",
+            "それでも means \"even so\"; keeping a notebook does not go against running out of money.",
+            "それほど means \"to that extent\" and needs a negative; it does not fit."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "言[い]った",
+            "言[い]われよう",
+            "言[い]おう",
+            "言[い]わせよう"
+          ],
+          "answer": 2,
+          "explanation": "Volitional + と思う: I intend to thank them.",
+          "reasons": [
+            "Past 言った clashes with 今度 (next time).",
+            "Passive volitional makes no sense: the writer is the one thanking.",
+            "Volitional 言おう + と思う: I intend to say thank you.",
+            "Causative: make someone else say thanks. That is not the meaning."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-tg05",
+      "title": "朝型[あさがた]の生活[せいかつ]",
+      "kind": "text-grammar",
+      "text": "私[わたし]は以前[いぜん]、夜[よる]遅[おそ]くまで起[お]きている生活[せいかつ]をしていた。夜[よる]のほうが静[しず]かで、勉強[べんきょう]に集中[しゅうちゅう]できると思[おも]っていた（１）。しかし、朝[あさ]起[お]きるのがつらく、授業中[じゅぎょうちゅう]に眠[ねむ]くなることもよくあった。\nある日[ひ]、テレビで「朝[あさ]の時間[じかん]は頭[あたま]がいちばんよく働[はたら]く」という話[はなし]を聞[き]いた。本当[ほんとう]かどうか分[わ]からなかったが、試[ため]しに一[いっ]か月[げつ]、朝型[あさがた]の生活[せいかつ]をして（２）ことにした。\n最初[さいしょ]の一週間[いっしゅうかん]は、なかなか早[はや]く寝[ね]られなかった。布団[ふとん]に入[はい]っても、つい携帯[けいたい]を見[み]て（３）のだ。そこで、夜[よる]十時[じゅうじ]以降[いこう]は携帯[けいたい]を別[べつ]の部屋[へや]に置[お]くようにした。\nすると、だんだん早[はや]く眠[ねむ]れるようになり、朝[あさ]五時半[ごじはん]に自然[しぜん]に目[め]が覚[さ]める（４）。朝[あさ]の一時間[いちじかん]で、夜[よる]の二時間分[にじかんぶん]の勉強[べんきょう]ができる気[き]がする。授業中[じゅぎょうちゅう]に眠[ねむ]くなることも、ほとんどなくなった。\n一[いっ]か月[げつ]が過[す]ぎた今[いま]も、この生活[せいかつ]を続[つづ]けている。友[とも]だちには驚[おどろ]かれるが、体[からだ]の調子[ちょうし]もいい。（５）夜型[よるがた]の生活[せいかつ]に戻[もど]るつもりはない。",
+      "translation": "I used to live a life of staying up late at night. That was because I thought it was quieter at night and I could concentrate on studying. But getting up in the morning was hard, and I often got sleepy in class.\nOne day I heard on TV that \"the brain works best in the morning\". I did not know if it was true, but I decided to try living as a morning person for a month.\nIn the first week I just could not get to sleep early. Even after getting into bed, I would end up looking at my phone. So I made a point of leaving my phone in another room after ten at night.\nThen I gradually became able to fall asleep early, and came to wake up naturally at five-thirty. I feel I can do two hours' worth of night study in one morning hour. I hardly ever get sleepy in class any more.\nNow, a month later, I am still living this way. My friends are surprised, but I feel physically well too. I have no intention of going back to being a night owl any more.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "そうだ",
+            "からだ",
+            "ところだ",
+            "ばかりだ"
+          ],
+          "answer": 1,
+          "explanation": "The sentence explains why the writer stayed up late: ～からだ (it was because...).",
+          "reasons": [
+            "そうだ is hearsay; the writer cannot report their own thoughts as hearsay.",
+            "～からだ gives the reason for staying up late.",
+            "～ていたところだ means \"was just thinking that\"; it does not give a reason.",
+            "ばかりだ does not attach to 思っていた like this."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "おく",
+            "しまう",
+            "ある",
+            "みる"
+          ],
+          "answer": 3,
+          "explanation": "試しに (as a test) + ～てみる: try living as a morning person.",
+          "reasons": [
+            "～ておく means preparing in advance; it does not fit 試しに.",
+            "～てしまう shows completion or regret; it clashes with 試しに.",
+            "～てある describes a state left by someone; it cannot take ことにした here.",
+            "試しに + ～てみる: try it out to see."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "しまう",
+            "あげる",
+            "くれる",
+            "もらう"
+          ],
+          "answer": 0,
+          "explanation": "つい + ～てしまう: I end up looking at my phone without meaning to.",
+          "reasons": [
+            "つい + ～てしまう: doing it without meaning to.",
+            "～てあげる is doing a favour; looking at a phone is not a favour.",
+            "～てくれる is a favour done for the writer; it does not fit.",
+            "～てもらう is receiving a favour; it does not fit."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "ことになった",
+            "ようにした",
+            "ようになった",
+            "ことにした"
+          ],
+          "answer": 2,
+          "explanation": "A natural change over time: 目が覚めるようになった.",
+          "reasons": [
+            "～ことになった is a decision made by others; waking up is not decided.",
+            "～ようにした means the writer made an effort, but 自然に shows it just happened.",
+            "～ようになった: a change that happened over time.",
+            "～ことにした is the writer's decision; you cannot decide to wake naturally."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "まだ",
+            "もう",
+            "やっと",
+            "さっき"
+          ],
+          "answer": 1,
+          "explanation": "もう + negative intention: I won't go back any more.",
+          "reasons": [
+            "まだ means \"still\" and clashes with the writer's new habit.",
+            "もう + ～つもりはない: no intention of going back any more.",
+            "やっと means \"at last\" and does not fit a refusal.",
+            "さっき means \"a moment ago\"; it does not fit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-tg06",
+      "title": "ホストファミリーへの手紙[てがみ]",
+      "kind": "text-grammar",
+      "text": "山本[やまもと]様[さま]\nすっかり秋[あき]らしくなりましたが、皆様[みなさま]お元気[げんき]でいらっしゃいますか。\n先日[せんじつ]は、三日間[みっかかん]もお宅[たく]に泊[と]めて（１）、本当[ほんとう]にありがとうございました。初[はじ]めての日本[にほん]の家庭[かてい]で、最初[さいしょ]はとても緊張[きんちょう]していましたが、皆様[みなさま]が温[あたた]かく迎[むか]えてくださった（２）、すぐに楽[たの]しく過[す]ごせるようになりました。週末[しゅうまつ]には近[ちか]くのお寺[てら]や市場[いちば]にも連[つ]れて行[い]ってくださり、日本[にほん]の生活[せいかつ]を身近[みぢか]に感[かん]じることができました。\n特[とく]に、奥様[おくさま]が作[つく]ってくださった料理[りょうり]は、どれもとてもおいしかったです。（３）、一緒[いっしょ]に作[つく]った餃子[ぎょうざ]の味[あじ]は今[いま]も忘[わす]れられません。教[おし]えていただいた作[つく]り方[かた]で、寮[りょう]の友[とも]だちにも作[つく]って（４）が、とても喜[よろこ]んでくれました。今度[こんど]は、私[わたし]の国[くに]の料理[りょうり]も皆様[みなさま]に作[つく]ってさしあげたいです。\n来年[らいねん]の春[はる]には帰国[きこく]する予定[よてい]ですが、その前[まえ]にもう一度[いちど]（５）できればうれしいです。\n寒[さむ]くなりますので、どうぞお体[からだ]を大切[たいせつ]になさってください。\nリー・ウェイ",
+      "translation": "Dear Mr. and Mrs. Yamamoto,\nIt has become truly autumn-like. I hope you are all well.\nThank you so much for letting me stay at your home for three whole days the other day. It was my first time in a Japanese home and at first I was very nervous, but thanks to your warm welcome, I was soon able to have a good time. At the weekend you also took me to a nearby temple and market, and I could feel Japanese daily life up close.\nThe food your wife made was all delicious. Above all, I still cannot forget the taste of the gyoza we made together. I tried making them for my friends in the dormitory using the recipe you taught me, and they were very pleased. Next time, I would like to cook a dish from my country for you all.\nI plan to return home next spring, but I would be happy if I could visit you once more before then.\nIt is getting colder, so please take good care of yourselves.\nLi Wei",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "いただき",
+            "さしあげ",
+            "いたし",
+            "なさり"
+          ],
+          "answer": 0,
+          "explanation": "～ていただき、ありがとうございました: thank you for (the favour I received).",
+          "reasons": [
+            "Humble ～ていただき: I received the favour of staying.",
+            "～てさしあげる means the writer did the family a favour; it is backwards.",
+            "いたす is the humble form of する and cannot follow a て-form here.",
+            "なさる is an honorific form of する and cannot follow a て-form here."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "せいで",
+            "くせに",
+            "おかげで",
+            "わりに"
+          ],
+          "answer": 2,
+          "explanation": "A good result thanks to the family's welcome: ～おかげで.",
+          "reasons": [
+            "せいで blames someone for a bad result, but the result here is good.",
+            "くせに criticises someone; it would be rude and wrong here.",
+            "おかげで: a good result thanks to them.",
+            "わりに means \"considering\", which does not fit the cause and result."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "それでも",
+            "ところが",
+            "それなのに",
+            "中[なか]でも"
+          ],
+          "answer": 3,
+          "explanation": "From all the delicious dishes, one is picked out: 中でも (above all).",
+          "reasons": [
+            "それでも means \"even so\"; there is nothing to go against.",
+            "ところが shows an unexpected turn; the gyoza praise is not unexpected.",
+            "それなのに shows frustration at a contrast; it does not fit praise.",
+            "中でも picks the best example out of all the dishes."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "もらいました",
+            "みました",
+            "くれました",
+            "いただきました"
+          ],
+          "answer": 1,
+          "explanation": "The writer tried making gyoza for friends: ～てみました.",
+          "reasons": [
+            "～てもらいました means the friends made them, but the writer used the recipe.",
+            "～てみました: the writer tried cooking them for friends.",
+            "～てくれました would mean someone made them for the writer.",
+            "～ていただきました also means someone made them for the writer."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "お越[こ]し",
+            "おいで",
+            "ご覧[らん]",
+            "お伺[うかが]い"
+          ],
+          "answer": 3,
+          "explanation": "The writer's own visit needs humble language: お伺いする.",
+          "reasons": [
+            "お越し is honorific, for the other person's visit, not your own.",
+            "おいで is honorific for others coming or going.",
+            "ご覧 is honorific for seeing; ご覧できれば is not correct.",
+            "Humble お伺いする: the writer visiting the family."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-tg07",
+      "title": "レジ袋[ぶくろ]とごみ",
+      "kind": "text-grammar",
+      "text": "数年前[すうねんまえ]から、スーパーやコンビニでレジ袋[ぶくろ]が有料[ゆうりょう]になった。最初[さいしょ]は面倒[めんどう]だと感[かん]じる人[ひと]も多[おお]かった（１）、今[いま]では自分[じぶん]の袋[ふくろ]を持[も]って買[か]い物[もの]に行[い]く人[ひと]がほとんどだ。折[お]りたたんでかばんに入[い]れておける、小[ちい]さな袋[ふくろ]も人気[にんき]がある。\nレジ袋[ぶくろ]を減[へ]らす目的[もくてき]は、プラスチックごみを少[すく]なくすることだ。海[うみ]に流[なが]れたプラスチックは、魚[さかな]や鳥[とり]が食[た]べて（２）ことがあるという。また、プラスチックは自然[しぜん]の中[なか]ではなかなか分解[ぶんかい]されず、何百年[なんびゃくねん]も残[のこ]ってしまう。\n（３）、レジ袋[ぶくろ]をやめるだけで問題[もんだい]が解決[かいけつ]するわけではない。私[わたし]たちの身[み]の回[まわ]りには、ペットボトルや食品[しょくひん]のパックなど、プラスチック製品[せいひん]があふれている。一人[ひとり]ひとりが、本当[ほんとう]に必要[ひつよう]なものだけを買[か]う（４）心[こころ]がけることが大切[たいせつ]だ。\n小[ちい]さなことでも、多[おお]くの人[ひと]が続[つづ]ければ大[おお]きな力[ちから]になる。まずは自分[じぶん]にできることから始[はじ]めたい。マイバッグは、その第一歩[だいいっぽ]（５）。",
+      "translation": "A few years ago, plastic shopping bags started to cost money at supermarkets and convenience stores. At first many people found it a nuisance, but now almost everyone takes their own bag when they go shopping. Small bags that fold up and stay in your handbag are popular too.\nThe aim of cutting plastic bags is to reduce plastic waste. It is said that plastic that flows into the sea sometimes ends up being eaten by fish and birds. Also, plastic hardly breaks down in nature and remains for hundreds of years.\nHowever, giving up plastic bags alone does not solve the problem. Our surroundings overflow with plastic products such as PET bottles and food packs. It is important that each of us try to buy only what we really need.\nEven small things become a great force if many people keep them up. I want to start with what I myself can do. A reusable bag can be called the first step.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "が",
+            "ので",
+            "から",
+            "ため"
+          ],
+          "answer": 0,
+          "explanation": "Many found it a bother at first, but now almost everyone brings a bag: contrast with が.",
+          "reasons": [
+            "が joins the contrast: a bother at first, but normal now.",
+            "ので gives a reason; finding it a bother does not cause people to bring bags.",
+            "から also gives a reason; the flow needs a contrast.",
+            "ため gives a cause; it breaks the contrast."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "みる",
+            "おく",
+            "しまう",
+            "あげる"
+          ],
+          "answer": 2,
+          "explanation": "An unwanted result: fish and birds end up eating plastic.",
+          "reasons": [
+            "～てみる means \"try\"; animals do not try eating plastic.",
+            "～ておく means doing on purpose in advance; it does not fit.",
+            "～てしまう: an unwanted result, the animals eat it.",
+            "～てあげる is doing a favour; eating plastic is not a favour."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "そのうえ",
+            "だから",
+            "たとえば",
+            "しかし"
+          ],
+          "answer": 3,
+          "explanation": "After the aim of the policy, the writer points out its limit: しかし.",
+          "reasons": [
+            "そのうえ adds a point in the same direction, but this is a limit.",
+            "だから shows a result, but the limit is not caused by the aim.",
+            "たとえば introduces an example, but this is a counterpoint.",
+            "しかし turns to a limit: bags alone don't solve it."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "ために",
+            "ように",
+            "ことに",
+            "そうに"
+          ],
+          "answer": 1,
+          "explanation": "～ように心がける = try to (make a habit of)...",
+          "reasons": [
+            "ために shows purpose and does not pair with 心がける like this.",
+            "～ように心がける: make an effort to buy only what you need.",
+            "ことに does not connect to 心がける.",
+            "そうに cannot follow the dictionary form 買う."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "と言[い]えるだろう",
+            "とは言[い]えないだろう",
+            "ではないだろう",
+            "だったそうだ"
+          ],
+          "answer": 0,
+          "explanation": "The writer concludes: a reusable bag can be called the first step.",
+          "reasons": [
+            "と言えるだろう: a natural conclusion to the essay.",
+            "This denies it is the first step, which contradicts the writer's point.",
+            "This also denies it, against the whole essay.",
+            "Past hearsay breaks the writer's own conclusion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n3-tg08",
+      "title": "失敗[しっぱい]から学[まな]んだこと",
+      "kind": "text-grammar",
+      "text": "高校[こうこう]二年[にねん]のとき、私[わたし]は英語[えいご]のスピーチ大会[たいかい]に出[で]た。毎日[まいにち]練習[れんしゅう]したので、自信[じしん]があった。（１）、本番[ほんばん]では緊張[きんちょう]して、途中[とちゅう]で何[なに]を言[い]うか忘[わす]れてしまった。結果[けっか]は最下位[さいかい]だった。会場[かいじょう]にいた家族[かぞく]の顔[かお]を見[み]ることもできなかった。\nその夜[よる]、私[わたし]は悔[くや]しくて眠[ねむ]れなかった。もう二度[にど]と人前[ひとまえ]で話[はな]したくない（２）思[おも]った。\n次[つぎ]の日[ひ]、英語[えいご]の先生[せんせい]が私[わたし]を呼[よ]んで、こう言[い]った。「失敗[しっぱい]したのは、練習[れんしゅう]が足[た]りなかったからではない。一人[ひとり]で練習[れんしゅう]して（３）からだ。」確[たし]かに、私[わたし]は誰[だれ]かの前[まえ]で話[はな]す練習[れんしゅう]を一度[いちど]もしていなかった。鏡[かがみ]の前[まえ]で一人[ひとり]で話[はな]すだけで、十分[じゅうぶん]だと思[おも]っていたのだ。\nそれから私[わたし]は、家族[かぞく]や友[とも]だちに聞[き]いて（４）、何度[なんど]もスピーチの練習[れんしゅう]をした。翌年[よくねん]の大会[たいかい]では、二位[にい]になることができた。結果[けっか]よりも、最後[さいご]まで落[お]ち着[つ]いて話[はな]せたことがうれしかった。\nあの失敗[しっぱい]がなかったら、私[わたし]は今[いま]も人前[ひとまえ]で話[はな]すのが苦手[にがて]な（５）。",
+      "translation": "In my second year of high school, I entered an English speech contest. I had practised every day, so I was confident. However, on the day I got nervous and forgot what to say halfway through. I came last. I couldn't even look at my family in the hall.\nThat night I was so frustrated I could not sleep. I thought I never wanted to speak in front of people again.\nThe next day, my English teacher called me over and said: \"You didn't fail because you didn't practise enough. It's because you only ever practised alone.\" It was true: I had never once practised speaking in front of anyone. I had thought that just talking alone in front of a mirror was enough.\nAfter that, I had my family and friends listen to me and practised my speech many times. At the next year's contest, I was able to come second. More than the result, I was happy that I could speak calmly to the end.\nIf not for that failure, I would probably still be bad at speaking in front of people.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "だから",
+            "それに",
+            "しかし",
+            "つまり"
+          ],
+          "answer": 2,
+          "explanation": "Confident from practice, yet the writer froze on the day: contrast, しかし.",
+          "reasons": [
+            "だから shows a natural result, but freezing is not caused by confidence.",
+            "それに adds a similar point; this is a reversal.",
+            "しかし: confident, but then it went wrong.",
+            "つまり sums up, but the next sentence is new information."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "と",
+            "を",
+            "が",
+            "に"
+          ],
+          "answer": 0,
+          "explanation": "Quoting a thought: ～と思った.",
+          "reasons": [
+            "と marks the content of 思った.",
+            "を cannot mark a quoted thought before 思う.",
+            "が cannot mark the content of 思う here.",
+            "に does not mark what you think."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "おいた",
+            "ばかりいた",
+            "みせた",
+            "あげた"
+          ],
+          "answer": 1,
+          "explanation": "～てばかりいる = do nothing but: you only ever practised alone.",
+          "reasons": [
+            "～ておいた means prepared in advance, which sounds like praise, not a cause of failure.",
+            "～てばかりいた: did nothing but practise alone.",
+            "～てみせた means showing someone how; there was nobody watching.",
+            "～てあげた means doing a favour; it makes no sense."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "あげて",
+            "くれて",
+            "させて",
+            "もらって"
+          ],
+          "answer": 3,
+          "explanation": "家族や友だちに + ～てもらう: had them listen to the speech.",
+          "reasons": [
+            "～てあげて means the writer listened for them; it reverses the roles.",
+            "～てくれて needs 家族が as subject, not 家族に.",
+            "聞いてさせて is not a correct form.",
+            "The writer received the favour: family and friends listened."
+          ]
+        },
+        {
+          "question": "（５）",
+          "choices": [
+            "はずがない",
+            "ことにした",
+            "ままだっただろう",
+            "ようにした"
+          ],
+          "answer": 2,
+          "explanation": "A counterfactual (なかったら): I would probably still be bad at it.",
+          "reasons": [
+            "苦手なはずがない means \"can't be bad at it\"; it does not fit なかったら.",
+            "You cannot decide to be bad at something.",
+            "～ままだっただろう: would have stayed bad at it.",
+            "～ようにした means made an effort; nobody tries to be bad."
+          ]
+        }
+      ]
+    }
+  ]
+}

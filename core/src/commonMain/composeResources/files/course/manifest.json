@@ -1,0 +1,335 @@
+{
+ "version": 1,
+ "minAppVersionCode": 6,
+ "notes": "Lessons, grammar, reading, listening and exam questions for N5 to N1, as in Nihonjo 1.0.1.2.",
+ "files": [
+  {
+   "name": "exam_vocab_n1.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "ffa25e2e11fef3892e8d5ea0cd8b71d58916fb518113173740ce5bd5aba5bbd0",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "exam_vocab_n2.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "b1c9e0c73efef9cb84a641c882de8976e9286ae64e8b5390b34b28301389b108",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "exam_vocab_n3.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "c9a17ade8b42a1dc0a0fe50a539d706e821eefed9cc229acec02f4962d36aa7a",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "exam_vocab_n4.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "c16b725aca379da4091f7f275bf2035c3dcd3ba49492bdf1082b7813804a98bf",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "exam_vocab_n5.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "fedb96e8c3753489733186f8d720498b0cd57b70b8e6e7659d923a24ef515cee",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "grammar_n1.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "650ad545e709b9ae79db3eb47e178846b7d37df40708f6d275c50aa2d35397ce",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "grammar_n2.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "6d86635a9775e30be6ca3f960eb523038977309c0d9dd8fee4c0e63824a19dae",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "grammar_n3.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "07d2eb7b4d07be9dff2a89c81afe502764887d46f1d6e5207457b7ddb5381914",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "grammar_n4.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "0429b6dc658408f654f67ab5cc096b656b26831015674e219ef1f9d2b4d40b1f",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "grammar_n5.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "e7d0b1d7adeb3cbc1beeb16f728279dc569c8a3746614c542c021d0b4e072d8f",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "grammar_scenes_n1.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "f1489314fb8c63926fcc2ca9e980f0470c8df74b275d456f42eea89754075abe",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "grammar_scenes_n2.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "32e07b2f90c5fc0950062b1701500a7d44f3b5773c27f31cb2d14c819b92dabf",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "grammar_scenes_n3.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "e637adfd0f69971b550d192448c77169ae9b7ba3dfa7c68fb2614e1ecd8a8a8c",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "grammar_scenes_n4.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "dfdecd657edfcb8b7fa55acb38bc80417d48cd0be80a5884951166f34b20d6cf",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "grammar_scenes_n5.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "2595df7a3043526044d47657941e7fdf9000da24e9da839d860c5e2169a413fb",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "kanji_order.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "6b8462b3ea55aeeb2a550ff73a3f3202a1bd39ee76be8855f6b2b10038148858",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "lessons_n1.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "5c2d94b52913754bb31e468701960a47106f0c26e0a5b036c1450587e47ef2f1",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "lessons_n2.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "3debb274328ed7e881d999cef40b8a6e94d8ba0a8c1cad1c6c946b088f0554cd",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "lessons_n3.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "84628260ba9d802d245b2ad8c2398c10d17f3d058f801d29e5b562eadbfaf0a9",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "lessons_n4.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "e39afba968722456aa7551d6507ae46c088fa480de0d692c30bc15d54f81d74f",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "lessons_n5.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "d6d72a92b0278d8664559bfe8d66842e363dfd5cb1f07b02b0f5afe5c843e86b",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "listening_guide.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "17391ee7a19b743e674badfe2304ef9c281e17117b776dfbb0ddfdbf91b8a42b",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "listening_n1.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "436673f286af52a08759a70c9a8a3e6186f375337d96cd731ca6c5dbc5f6ddc7",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "listening_n2.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "ea7860b6976f6354a3ea270a9303b6f020acfddf761176a4a98b8055cfb53c69",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "listening_n3.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "7bb5cf3709ae906834dc4984301bb00321c78931bef6730b53fdfd156fffbc2f",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "listening_n4.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "d5ca5ba6bd5a19a5579ca68a6e2269af98a8851c766246d2a65f047bf7e88673",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "listening_n5.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "052fbb0ba49fb8680724f033b0bd47db6abcc5a504112b56763bb5277adec893",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "listening_sounds.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "038a9c68cd273bbde0521d5405640e30a642cb2cce68ac90b50bff5d7d5f7a26",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "lookalikes.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "aa17be3d85189789a38d9062c7fe91289a236549e8a48defd14b913e08ec6299",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "numbers.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "f88965fa3203c76ad8db80647416df89e26baaf5e4ff79574e47be88bdd5261c",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "pitch_accents.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "ce2e5f9ad76335057a12c242af9ef330407a6141e5ad88540154db6724c7b331",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "reading_n1.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "169ff19993e4f56ad8c7681cc4f90a1619c19e89312097f34baa4dc6103b19ba",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "reading_n2.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "d6dc9623c8f7d1e17be1319d79aa226b1711cab00f09cb186fb9d8159e03c360",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "reading_n3.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "83d5ce14546fa284c91c23662bd68d0ee8a4fac741ef4d15956f4f8d56b551e5",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "reading_n4.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "d8a0701649605f3c12ee1a32c06478c91399c1a0cfe06295ded5b96dc898be09",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "reading_n5.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "455bf0bf8a5196eaa866a221c4485fbf4a51035d1add0e5a28ad148959b4a796",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "text_grammar_n1.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "155ff6df3380f5c6cdeb9f534a309915de41c1521c8ceb60cb48d9611e3dfc14",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "text_grammar_n2.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "19222f4a1db0fe6be5116e7b216711ede749795b00e445f30ce84695a5e05b23",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "text_grammar_n3.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "09a2cb21b5d6a0f9a9d5dc9460c9768700b78e6f641158f70be4a9a1a6a155be",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "text_grammar_n4.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "dc072987648cb54c91416677c03a92c57b845627d43a5a8df3c5f4aa5cf15d9b",
+   "new": [],
+   "updated": []
+  },
+  {
+   "name": "text_grammar_n5.json",
+   "version": 1,
+   "tag": "content-v1",
+   "sha256": "2605537c92bc7e4b433573bf70477dc9b83379ee4cd73b622547f0dfcf888a0e",
+   "new": [],
+   "updated": []
+  }
+ ]
+}

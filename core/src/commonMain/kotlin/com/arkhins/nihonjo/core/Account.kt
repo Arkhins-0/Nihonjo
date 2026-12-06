@@ -27,6 +27,11 @@ interface AccountManager {
     fun signOut()
     fun refreshUserData()
     fun invalidateAuth()
+
+    /** Changes the account's name; empty goes back to the Google name, or none. */
+    suspend fun setName(name: String): Result<Unit>
+    suspend fun setPhoto(jpeg: ByteArray): Result<Unit>
+    suspend fun removePhoto(): Result<Unit>
 }
 
 sealed interface AccountState {
@@ -37,8 +42,15 @@ sealed interface AccountState {
 
     data class LoggedIn(
         val email: String,
-        val issue: ApiRequestIssue?
-    ) : AccountState
+        val issue: ApiRequestIssue?,
+        val name: String = "",
+        val photo: String? = null,
+        val providers: List<String> = emptyList(),
+        val emailVerified: Boolean = true
+    ) : AccountState {
+        val hasPassword: Boolean get() = "password" in providers
+        val hasGoogle: Boolean get() = "google.com" in providers
+    }
 
     data class Error(
         val issue: ApiRequestIssue
@@ -144,7 +156,11 @@ class DefaultAccountManager(
 
             userInfo != null -> AccountState.LoggedIn(
                 email = userInfo.email,
-                issue = issue
+                issue = issue,
+                name = userInfo.name,
+                photo = userInfo.photo,
+                providers = userInfo.providers,
+                emailVerified = userInfo.emailVerified
             )
 
             issue != null -> AccountState.Error(issue)
@@ -157,8 +173,22 @@ class DefaultAccountManager(
     private fun ApiUserInfo.toPreferencesType(): PreferencesUserInfo = PreferencesUserInfo(
         email = email,
         subscriptionEnabled = true,
-        subscriptionDue = null
+        subscriptionDue = null,
+        name = name,
+        photo = photo,
+        providers = providers,
+        emailVerified = emailVerified
     )
+
+    override suspend fun setName(name: String): Result<Unit> = applyProfile(networkApi.setUserName(name))
+    override suspend fun setPhoto(jpeg: ByteArray): Result<Unit> = applyProfile(networkApi.uploadUserPhoto(jpeg))
+    override suspend fun removePhoto(): Result<Unit> = applyProfile(networkApi.deleteUserPhoto())
+
+    /** Saves the profile the server answered with and shows it. */
+    private suspend fun applyProfile(result: Result<ApiUserInfo>): Result<Unit> = result.mapCatching {
+        appPreferences.userInfo.set(it.toPreferencesType())
+        updateStateFromLocal()
+    }
 
     private suspend fun clearUserData() {
         appPreferences.apply {

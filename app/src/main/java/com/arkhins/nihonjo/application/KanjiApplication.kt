@@ -7,6 +7,7 @@ import org.koin.core.context.startKoin
 import com.arkhins.nihonjo.di.appComponentsModule
 import com.arkhins.nihonjo.di.appModules
 import com.arkhins.nihonjo.androidModule
+import com.arkhins.nihonjo.core.update.AppChannel
 import java.io.File
 
 class KanjiApplication : Application() {
@@ -17,6 +18,8 @@ class KanjiApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        // The alpha and the beta show a mark after their version (1.0.1.2-α, 1.0.1.2-β).
+        AppChannel.current = AppChannel.fromPackageName(packageName)
         startKoin {
             androidContext(this@KanjiApplication)
             loadKoinModules(modules)

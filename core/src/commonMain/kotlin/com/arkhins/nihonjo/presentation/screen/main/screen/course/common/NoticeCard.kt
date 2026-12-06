@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.common
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
@@ -169,7 +170,7 @@ fun NoticeCard(text: String, showFurigana: Boolean, modifier: Modifier = Modifie
         blocks.forEach { block ->
             when (block) {
                 is NoticeBlock.Heading -> Box(
-                    Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    Modifier.fillMaxWidth().background(StudyTint.Sentences.soft)
                         .padding(horizontal = 16.dp, vertical = 12.dp)
                 ) {
                     CourseJapaneseText(
@@ -250,7 +251,7 @@ private fun NoticeTable(table: NoticeBlock.Table, showFurigana: Boolean, style: 
                     Row(
                         modifier = Modifier.width(whole)
                             .background(
-                                if (titles) MaterialTheme.colorScheme.surfaceContainerLow
+                                if (titles) StudyTint.Sentences.soft
                                 else MaterialTheme.colorScheme.surface
                             )
                             .drawBehind {

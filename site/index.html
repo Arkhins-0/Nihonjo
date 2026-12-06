@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nihonjo · A little Japanese a day</title>
-  <meta name="description" content="Nihonjo is a free, open-source app for learning Japanese a little each day, from N5 to N1: write kana and more than 6,000 kanji stroke by stroke, learn words and grammar, listen, and take a mock JLPT. Works offline on Android, Windows, macOS and Linux.">
+  <meta name="description" content="Nihonjo is a free, open-source app for learning Japanese a little each day, from N5 to N1: write kana and more than 6,000 kanji stroke by stroke, learn words and grammar, listen, and take a mock JLPT. Study offline on Android, Windows, macOS and Linux; it goes online when it opens for new lessons and updates.">
   <meta name="theme-color" content="#9e0f28">
   <link rel="canonical" href="https://nihonjo.arkhins.com/">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
@@ -66,7 +66,7 @@
           <div class="hero-tags">
             <span class="tag tag-light">Free</span>
             <span class="tag tag-dark">No ads</span>
-            <span class="tag tag-dark">Works offline</span>
+            <span class="tag tag-dark">Study offline</span>
           </div>
         </div>
 
@@ -89,7 +89,7 @@
         <div class="stat k"><b>6,000+</b><span>kanji to write</span></div>
         <div class="stat g"><b>N5 → N1</b><span>JLPT courses</span></div>
         <div class="stat w"><b>4</b><span>Android, Windows, macOS, Linux</span></div>
-        <div class="stat l"><b>Offline</b><span>no internet needed</span></div>
+        <div class="stat l"><b>Offline</b><span>study without internet</span></div>
         <div class="stat a"><b>Free</b><span>no ads, nothing to unlock</span></div>
       </div>
     </section>
@@ -242,13 +242,14 @@
           <details>
             <summary>Do I need an account or an internet connection?</summary>
             <div class="answer">
-              <p>Neither. Everything is built into the app and your progress is saved on your device. A free account is only needed if you want to sync between devices.</p>
+              <p>No account: your progress is saved on your device, and a free account is only needed to sync between devices.</p>
+              <p>An internet connection is needed when the app opens. That is when it downloads new and updated lessons (grammar, reading, listening and more) and checks for a new version of the app. Once that is done you can study offline: everything you have is on your device.</p>
             </div>
           </details>
           <details>
             <summary>How do I get updates?</summary>
             <div class="answer">
-              <p>The Android app checks for new versions and offers to install them. On a computer, download the latest version from the <a href="/downloads/">Downloads</a> page. Every release is also on <a href="https://github.com/Arkhins-0/Nihonjo/releases" rel="noopener">GitHub</a>.</p>
+              <p>New and updated lessons download by themselves when the app opens. The Android app also checks for new versions when it opens, and an update has to be installed before you carry on: everyone studies with the newest lessons and fixes. On a computer, download the latest version from the <a href="/downloads/">Downloads</a> page. Every release is also on <a href="https://github.com/Arkhins-0/Nihonjo/releases" rel="noopener">GitHub</a>.</p>
             </div>
           </details>
           <details>
@@ -258,11 +259,50 @@
             </div>
           </details>
           <details>
+            <summary>What happens to my progress when I sign in or out?</summary>
+            <div class="answer">
+              <p>Signing in syncs right away: a new phone downloads your progress, and a phone with progress uploads it. If the phone and the cloud both changed, the app asks which to keep. The app also syncs each time it opens.</p>
+              <p>Signing out syncs first, then clears the progress from that phone, so the next account starts clean. Your progress is safe in your account and comes back when you sign in again.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I switch between Google and email sign-in without losing my data?</summary>
+            <div class="answer">
+              <p>If you signed up with a Gmail address and a password, signing in with Google using that same Gmail opens the same account, with the same progress.</p>
+              <p>A different email is a different account, and progress doesn't move between accounts on its own. To move it: sign in with the old account, make a backup from <b>You → Data and account</b>, sign out, sign in with the new account, then restore the backup.</p>
+            </div>
+          </details>
+          <details>
             <summary>Can I help?</summary>
             <div class="answer">
               <p>Yes. Bug reports, translations and pull requests are welcome on <a href="https://github.com/Arkhins-0/Nihonjo" rel="noopener">GitHub</a>. You can also send ideas from the Feedback page in the app.</p>
             </div>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 六: support. -->
+    <section class="section" id="support">
+      <div class="container">
+        <header class="section-head">
+          <span class="eyebrow"><span class="glyph-tile jp g" aria-hidden="true">六</span>Support</span>
+          <h2>Free, with no ads. Help keep it that way.</h2>
+          <p>Nihonjo is made at Arkhins Studio. If it helps you, you can sponsor the work on GitHub or buy a coffee.</p>
+        </header>
+        <div class="support-card">
+          <span class="support-glyph" aria-hidden="true">応</span>
+          <div class="support-who">
+            <img class="support-avatar" src="https://github.com/Arkhins-0.png?size=112" alt="" width="56" height="56" loading="lazy">
+            <div>
+              <h3>Sponsor Arkhins</h3>
+              <p>Monthly on GitHub, or a coffee once. Every bit keeps Nihonjo free.</p>
+            </div>
+          </div>
+          <div class="support-actions">
+            <a class="btn btn-light" href="https://github.com/sponsors/Arkhins-0" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg>Sponsor on GitHub</a>
+            <a class="support-coffee" href="https://buymeacoffee.com/Arkhins" rel="noopener"><img src="/assets/img/bmc-button.svg" alt="Buy me a coffee" width="200" height="56"></a>
+          </div>
         </div>
       </div>
     </section>
@@ -286,6 +326,7 @@
         <div class="footer-brand">
           <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="36" height="36">Nihonjo</a>
           <p>A little Japanese a day, from N5 to N1. Free, open source and offline.</p>
+          <a class="footer-coffee" href="https://buymeacoffee.com/Arkhins" rel="noopener"><img src="/assets/img/bmc-button.svg" alt="Buy me a coffee" width="171" height="48"></a>
         </div>
         <ul class="footer-links">
           <li><a href="/downloads/">Downloads</a></li>

@@ -21,14 +21,14 @@ class GrammarStudyViewModel(
 
     private var loadStarted = false
 
-    override fun load(pointIds: List<String>?) {
+    override fun load(pointIds: List<String>?, lessonSeen: Boolean) {
         // A session in progress survives leaving and returning to the screen.
         if (loadStarted) return
         loadStarted = true
         viewModelScope.launch {
             val items = courseManager.grammarSession(pointIds)
             _state.value = if (items.isEmpty()) ScreenState.NothingToStudy
-            else ScreenState.Studying(GrammarSession(items))
+            else ScreenState.Studying(GrammarSession(items, skipLessons = lessonSeen))
         }
     }
 

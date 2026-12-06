@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common
 
+import androidx.compose.foundation.shape.CircleShape
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
@@ -59,11 +61,13 @@ fun <T : ScreenPracticeType> AnimatedContentScope.DeckDashboardBottomBar(
             var dropdownExpanded by remember { mutableStateOf(false) }
             val item = selectedItem.value
             Box {
+                // The practice kind as a soft teal pill (a setting), with its arrow.
                 Row(
                     modifier = Modifier
-                        .clip(MaterialTheme.shapes.medium)
+                        .clip(CircleShape)
+                        .background(StudyTint.Skill.soft)
                         .clickable(onClick = { dropdownExpanded = true })
-                        .padding(ButtonDefaults.TextButtonContentPadding),
+                        .padding(start = 16.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     val practiceTypeLabel = resolveString(item.practiceType.titleResolver)
@@ -72,9 +76,10 @@ fun <T : ScreenPracticeType> AnimatedContentScope.DeckDashboardBottomBar(
                             commonDashboard.selectedPracticeTypeTemplate(practiceTypeLabel)
                         },
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Light
+                        fontWeight = FontWeight.Bold,
+                        color = StudyTint.Skill.color
                     )
-                    Icon(Icons.Default.ArrowDropDown, null)
+                    Icon(Icons.Default.ArrowDropDown, null, tint = StudyTint.Skill.color)
                 }
 
                 AppDropdownMenu(

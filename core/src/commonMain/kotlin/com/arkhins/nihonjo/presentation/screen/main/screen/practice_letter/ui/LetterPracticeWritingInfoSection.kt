@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import androidx.compose.foundation.border
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticePrompt
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -349,7 +351,8 @@ private fun AnimatedKanjiSection(
         modifier = modifier
             .size(84.dp)
             .clip(RoundedCornerShape(18.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(StudyTint.Kanji.soft)
+            .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), RoundedCornerShape(18.dp))
             .clickable(onClick = toggleRadicalsHighlight)
             .padding(6.dp),
         transitionSpec = { fadeIn() togetherWith fadeOut() }
@@ -415,10 +418,13 @@ private fun ExpressionsSection(
             .fillMaxWidth()
             .padding(top = 4.dp)
             .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .background(StudyTint.Words.soft)
+            .border(1.dp, StudyTint.Words.color.copy(alpha = 0.22f), RoundedCornerShape(20.dp))
             .clickable(onClick = onClick)
             .padding(start = 18.dp, top = 14.dp)
     ) {
+        // The examples in the word blue, as everywhere words are listed.
+        val wordColor = StudyTint.Words.color
 
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
@@ -426,7 +432,7 @@ private fun ExpressionsSection(
                 fontFamily = MaterialTheme.japaneseFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,
-                color = MaterialTheme.colorScheme.primary
+                color = wordColor
             )
             Text(
                 text = "EXAMPLES",
@@ -440,7 +446,7 @@ private fun ExpressionsSection(
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                    .background(MaterialTheme.colorScheme.surface)
                     .padding(horizontal = 8.dp, vertical = 2.dp)
             )
         }
@@ -479,7 +485,7 @@ private fun ExpressionsSection(
             examples.firstOrNull()?.takeIf { it.romaji == null }?.let { first ->
                 PlayButton(
                     text = remember(first) { first.word.speakText() },
-                    tint = MaterialTheme.colorScheme.outline,
+                    tint = wordColor,
                     modifier = Modifier.padding(bottom = 4.dp)
                 )
             }
@@ -488,7 +494,7 @@ private fun ExpressionsSection(
                 onClick = onClick,
                 modifier = Modifier.padding(bottom = 4.dp)
             ) {
-                Icon(Icons.Default.KeyboardArrowDown, "Show all examples", tint = MaterialTheme.colorScheme.outline)
+                Icon(Icons.Default.KeyboardArrowDown, "Show all examples", tint = wordColor)
             }
 
         }

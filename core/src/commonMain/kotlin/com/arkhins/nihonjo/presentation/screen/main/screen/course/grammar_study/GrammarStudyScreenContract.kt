@@ -7,8 +7,11 @@ interface GrammarStudyScreenContract {
     interface ViewModel {
         val state: StateFlow<ScreenState>
 
-        /** Today's grammar, or exactly [pointIds] when given. */
-        fun load(pointIds: List<String>?)
+        /**
+         * Today's grammar, or exactly [pointIds] when given. With [lessonSeen] the new points'
+         * lesson was just read on the point's page, so the session starts at their quiz.
+         */
+        fun load(pointIds: List<String>?, lessonSeen: Boolean = false)
 
         fun onQuizShown(step: GrammarStep.Quiz)
         /** [picked] is the choice tapped, or null for an ordering question. */

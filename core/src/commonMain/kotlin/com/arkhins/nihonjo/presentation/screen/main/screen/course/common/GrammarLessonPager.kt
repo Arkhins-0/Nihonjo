@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.common
 
+import com.arkhins.nihonjo.presentation.common.ui.SayItButton
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -83,7 +84,8 @@ fun GrammarLessonPager(
     modifier: Modifier = Modifier
 ) {
     // A new point starts its lesson from the first page.
-    key(point.id) { LessonPages(level, point, showFurigana, doneLabel, onDone, modifier) }
+    // Readings as You › Look › Readings over kanji says (by default only over kanji not met yet).
+    key(point.id) { ProvideKnownKanji { LessonPages(level, point, showFurigana, doneLabel, onDone, modifier) } }
 }
 
 @Composable
@@ -225,6 +227,8 @@ private fun LessonPageView(
                     }
                     BuildStep(step.ja, step.note, last = index == page.steps.lastIndex, showFurigana, Modifier.enter(clock, at))
                 }
+                // A word the steps bring in is taught here, not pages later.
+                NewWordsRow(page.words, Modifier.padding(horizontal = 8.dp).enter(clock, 1.6f + page.steps.size * 1.1f))
             }
             "contrast" -> {
                 PageText(page.text, showFurigana, Modifier.enter(clock, 0.8f))
@@ -335,6 +339,8 @@ private fun SentenceCard(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (label != null) SceneTile(label, StudyTint.Grammar, filled = true, fontSize = 15)
             Box(Modifier.weight(1f))
+            // Say the example back: the phone checks it and draws its pitch beside the voice's.
+            SayItButton(ja, StudyTint.Grammar)
             Icon(
                 imageVector = Icons.Rounded.PlayArrow,
                 contentDescription = "Play",
@@ -435,6 +441,8 @@ private fun CheckPage(page: LessonPage, showFurigana: Boolean, clock: Animatable
             modifier = Modifier.padding(horizontal = 8.dp).enter(clock, 1f)
         )
     }
+    // The sentence's words come before the choices: a new word shouldn't stand in the way of the grammar.
+    NewWordsRow(page.words, Modifier.padding(horizontal = 8.dp).enter(clock, 1.3f))
     page.choices.forEachIndexed { index, choice ->
         CourseChoice(
             state = when {
@@ -471,7 +479,6 @@ private fun CheckPage(page: LessonPage, showFurigana: Boolean, clock: Animatable
             modifier = Modifier.padding(horizontal = 8.dp)
         )
         page.en?.let { PageText(it, false, quiet = true) }
-        NewWordsRow(page.words, Modifier.padding(horizontal = 8.dp))
     }
 }
 

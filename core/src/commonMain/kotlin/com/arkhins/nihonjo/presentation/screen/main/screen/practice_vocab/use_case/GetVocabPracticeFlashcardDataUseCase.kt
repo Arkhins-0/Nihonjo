@@ -8,6 +8,8 @@ import com.arkhins.nihonjo.core.app_data.data.toFurigana
 import com.arkhins.nihonjo.core.app_data.data.withEmptyFurigana
 import com.arkhins.nihonjo.core.course.KnownKanji
 import com.arkhins.nihonjo.core.course.unmetKanjiParts
+import com.arkhins.nihonjo.core.reader.ReaderSentences
+import com.arkhins.nihonjo.core.reader.TextReader
 import com.arkhins.nihonjo.core.toInfoScreenData
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabExampleSentence
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.VocabPracticeItemData
@@ -26,8 +28,11 @@ interface GetVocabPracticeFlashcardDataUseCase {
 class DefaultGetVocabPracticeFlashcardDataUseCase(
     private val vocabCardResolver: VocabCardResolver,
     private val appDataRepository: AppDataRepository,
-    private val knownKanji: KnownKanji
+    private val knownKanji: KnownKanji,
+    private val readerSentences: ReaderSentences
 ) : GetVocabPracticeFlashcardDataUseCase {
+
+    private val textReader by lazy { TextReader(appDataRepository) }
 
     override suspend fun invoke(
         descriptor: VocabPracticeQueueItemDescriptor.Flashcard
@@ -59,12 +64,24 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
         // so the word and its sentence can always be read.
         val known = knownKanji.get()
 
+        // A word saved from Read anything keeps the sentence it was met in, every time.
+        val ownSentence = readerSentences.get(card.kanjiReading, card.kanaReading)?.let { text ->
+            runCatching { textReader.furigana(text) }.getOrNull()?.let { furigana ->
+                VocabExampleSentence(
+                    text = text,
+                    furigana = furigana,
+                    translation = OwnSentenceNote,
+                    help = furigana.unmetKanjiParts(known)
+                )
+            }
+        }
+
         return VocabPracticeItemData.Flashcard(
             reading = revealedReading,
             readingHelp = revealedReading.unmetKanjiParts(known),
             hiddenReading = hiddenReading,
             meaning = card.meaning,
-            exampleSentence = sentence?.let {
+            exampleSentence = ownSentence ?: sentence?.let {
                 VocabExampleSentence(
                     text = it.value,
                     it.furigana,
@@ -85,6 +102,9 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
 }
 
 private const val SentenceCandidates = 30
+
+/** In place of a translation under a sentence the learner saved from their own reading. */
+private const val OwnSentenceNote = "From your reading"
 
 /** How many sentences a word goes round, a different one each day. */
 private const val VariedSentences = 5

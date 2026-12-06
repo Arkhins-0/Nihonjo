@@ -60,6 +60,12 @@ class ListeningBuilder(
                 else items.filter { it.skill == config.skill }.shuffled(random).take(count).flatMap { it.toQuestions() }
             }
 
+            ListeningDrill.Pictures -> playable(level).filter { it.hasPictures }
+                .shuffled(random).take(count)
+                // In the paper's order: tasks, then scenes.
+                .sortedBy { ListeningType.of(it.type)?.ordinal ?: 0 }
+                .flatMap { it.toQuestions() }
+
             ListeningDrill.Task, ListeningDrill.Point, ListeningDrill.Gist, ListeningDrill.Utterance, ListeningDrill.Reply,
             ListeningDrill.Integrated -> playable(level)
                 .filter { it.type == config.drill.type?.key }
@@ -83,9 +89,9 @@ class ListeningBuilder(
 
     /**
      * The Exam's Listening part. Where the level has JLPT-style items it is made of them, in the
-     * real paper's order; a mock exam at N5 or N4 starts with two questions on course words or
-     * sentences, standing in for the picture questions those papers also have. Without items
-     * it falls back to [coursePart]. A device without a voice gets no Listening part.
+     * real paper's order, with the picture tasks and scenes of N5 to N3 picked first where the
+     * paper has pictures ([ListeningType.prefersPictures]). Without items it falls back to
+     * [coursePart]. A device without a voice gets no Listening part.
      */
     suspend fun examPart(
         level: JlptLevel,
@@ -99,31 +105,35 @@ class ListeningBuilder(
         val items = playable(level)
         if (items.isEmpty()) return coursePart(pool, count, mock, read)
         // Exam day: the real paper's question types in its numbers.
-        if (full) return mix(items, level, ListeningType.fullShape(level).sumOf { it.second }, ListeningType.fullShape(level))
-        if (!mock) return mix(items, level, count).take(count)
-        val standIns = when (level) {
-            JlptLevel.N5 -> words(pool, 2) { whichWord(it, pool.allWords) }
-            JlptLevel.N4 -> sentences(pool, 2)
-            else -> emptyList()
+        if (full) {
+            val shape = ListeningType.fullShape(level)
+            return mix(items, level, shape.sumOf { it.second }, shape, pictures = true)
         }
-        return standIns + mix(items, level, ListeningType.mockShape(level).sumOf { it.second })
+        if (!mock) return mix(items, level, count).take(count)
+        return mix(items, level, ListeningType.mockShape(level).sumOf { it.second }, pictures = true)
     }
 
     /**
      * About [count] questions in the proportions and order of the level's real paper: tasks,
-     * key points, gist, quick replies, integrated talks.
+     * key points, gist, quick replies, integrated talks. With [pictures], a type the paper asks
+     * with pictures takes its picture items first, and text ones only when those run out.
      */
     private fun mix(
         items: List<ListeningItem>,
         level: JlptLevel,
         count: Int,
-        shape: List<Pair<ListeningType, Int>> = ListeningType.mockShape(level)
+        shape: List<Pair<ListeningType, Int>> = ListeningType.mockShape(level),
+        pictures: Boolean = false
     ): List<ExamQuestion> {
         val total = shape.sumOf { it.second }
         val byType = items.groupBy { it.type }
         return shape.flatMap { (type, share) ->
             val wanted = ((share * count + total / 2) / total).coerceAtLeast(1)
-            byType[type.key].orEmpty().shuffled(random).take(wanted)
+            val shuffled = byType[type.key].orEmpty().shuffled(random)
+            val ordered = if (pictures && ListeningType.prefersPictures(type, level)) {
+                shuffled.sortedByDescending { it.hasPictures }
+            } else shuffled
+            ordered.take(wanted)
         }.flatMap { it.toQuestions() }
     }
 

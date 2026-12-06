@@ -22,6 +22,9 @@ interface AppDataDatabaseProvider {
 interface AppDataRepository {
 
     suspend fun getStrokes(character: String): List<String>
+
+    /** Every character written with [strokeCount] strokes (kanji and kana alike), for draw to search. */
+    suspend fun getCharactersWithStrokeCount(strokeCount: Int): List<CharacterStrokes>
     suspend fun getRadicalsInCharacter(character: String): List<CharacterRadical>
 
     suspend fun getMeanings(kanji: String): List<String>
@@ -110,6 +113,13 @@ data class WordForm(
     val form: String,
     val kana: String,
     val isKana: Boolean
+)
+
+/** A character's stroke paths in writing order, and its newspaper frequency rank when it has one. */
+data class CharacterStrokes(
+    val character: String,
+    val strokes: List<String>,
+    val frequency: Int?
 )
 
 data class DictionaryWordRef(

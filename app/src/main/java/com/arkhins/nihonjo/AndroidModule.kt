@@ -14,7 +14,10 @@ val androidModule = module {
     multiplatformViewModel<AndroidAccountScreenContract.ViewModel> {
         AndroidAccountScreenViewModel(
             coroutineScope = it.component1(),
-            accountManager = get()
+            accountManager = get(),
+            syncManager = get(),
+            deleteLocalDataUseCase = get(),
+            appPreferences = get()
         )
     }
 

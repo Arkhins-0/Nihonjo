@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -172,8 +175,13 @@ private fun PracticeGroupDetails(
             LetterGroupSrsIndicator(group.summary.state)
         }
 
+        // When the group was first and last reviewed, on a soft kanji-red card.
         Column(
-            modifier = Modifier.padding(horizontal = EditorialMargin),
+            modifier = Modifier.padding(horizontal = EditorialMargin).fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(StudyTint.Kanji.soft)
+                .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), RoundedCornerShape(16.dp))
+                .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             listOf(

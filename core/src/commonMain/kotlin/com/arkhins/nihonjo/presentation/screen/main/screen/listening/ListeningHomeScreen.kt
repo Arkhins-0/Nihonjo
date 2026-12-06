@@ -49,7 +49,9 @@ import com.arkhins.nihonjo.core.listening.ListeningConfig
 import com.arkhins.nihonjo.core.listening.ListeningDrill
 import com.arkhins.nihonjo.core.listening.ListeningSetup
 import com.arkhins.nihonjo.core.listening.ListeningSkill
+import com.arkhins.nihonjo.core.listening.PictureItemsKey
 import com.arkhins.nihonjo.core.listening.askable
+import com.arkhins.nihonjo.core.listening.hasPictures
 import com.arkhins.nihonjo.core.listening.skillCounts
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
@@ -135,8 +137,11 @@ class ListeningHomeViewModel(
 
     private suspend fun loadTypes(levelNumber: Int) {
         val items = content.listeningItems(JlptLevel.of(levelNumber))
-        _jlptTypes.value = items.map { it.type }.toSet()
-        _jlptCounts.value = items.askable().groupingBy { it.type }.eachCount()
+        // Picture items are counted twice: under their type, and under [PictureItemsKey] for the Pictures drill.
+        _jlptTypes.value = items.map { it.type }.toSet() + if (items.any { it.hasPictures }) setOf(PictureItemsKey) else emptySet()
+        val askable = items.askable()
+        _jlptCounts.value = askable.groupingBy { it.type }.eachCount() +
+                (PictureItemsKey to askable.count { it.hasPictures })
         _skills.value = items.skillCounts()
     }
 
@@ -276,9 +281,16 @@ fun ListeningHomeScreen(
             )
             ListeningDrill.entries.filter { it.jlpt }.forEach { drill ->
                 // A type the level's paper has, but with nothing written for it yet, is left out.
-                val written = drill.type == null || drill.type.key in jlptTypes
-                // How many items it can ask: the mix asks from all of them.
-                val count = if (drill.type == null) jlptCounts.values.sum() else jlptCounts[drill.type.key]
+                val written = when {
+                    drill == ListeningDrill.Pictures -> PictureItemsKey in jlptTypes
+                    else -> drill.type == null || drill.type.key in jlptTypes
+                }
+                // How many items it can ask: the mix asks from all of them, pictures among them.
+                val count = when {
+                    drill == ListeningDrill.Pictures -> jlptCounts[PictureItemsKey]
+                    drill.type == null -> jlptCounts.filterKeys { it != PictureItemsKey }.values.sum()
+                    else -> drill.type?.let { jlptCounts[it.key] }
+                }
                 if (written || !drill.opensAt(level)) {
                     DrillRow(drill, level, ready, count = count?.takeIf { it > 0 }, onOpen = { open(drill) })
                 }

@@ -1,0 +1,194 @@
+{
+ "types": [
+  {
+   "key": "task",
+   "title": "Task  課題理解",
+   "steps": [
+    "You hear the situation and the question.",
+    "The choices are printed: read them before the talk starts.",
+    "The conversation plays once.",
+    "The question is said again. Pick what the person does."
+   ],
+   "tip": "Every choice is mentioned in the talk. Cross off what is turned down, already done or left for later."
+  },
+  {
+   "key": "point",
+   "title": "Key point  ポイント理解",
+   "steps": [
+    "You hear the situation and the question.",
+    "You get a moment to read the printed choices.",
+    "The conversation plays once.",
+    "The question is said again. Pick the one detail it asks for."
+   ],
+   "tip": "Hold on to the question word: why, when, what. The talk mentions the other choices too."
+  },
+  {
+   "key": "gist",
+   "title": "Gist  概要理解",
+   "steps": [
+    "You hear only the scene. There is no question yet, and nothing is printed.",
+    "The talk plays once.",
+    "Then you hear the question and four choices, once each."
+   ],
+   "tip": "Listen for the whole point, not for details. でも, 実は and つまり mark where the speaker's own view comes."
+  },
+  {
+   "key": "utterance",
+   "title": "Utterance  発話表現",
+   "steps": [
+    "You hear the scene: where you are and what you want. On the test a picture shows it, with an arrow at one person.",
+    "You hear 何と言いますか, then three things that person could say, once each. Nothing is printed.",
+    "Pick what the person with the arrow says."
+   ],
+   "tip": "Who speaks, and to whom? Asking a favour (〜てください) and offering one (〜ましょうか) are easy to mix up."
+  },
+  {
+   "key": "reply",
+   "title": "Quick reply  即時応答",
+   "steps": [
+    "You hear one short line.",
+    "You hear three replies, once each. Nothing is printed.",
+    "Pick the reply that fits, and move on."
+   ],
+   "tip": "Judge each reply as you hear it: yes, no or maybe. There is no time to go back."
+  },
+  {
+   "key": "integrated",
+   "title": "Integrated  統合理解",
+   "steps": [
+    "You hear a long talk: three people deciding something, or a talk and then two people discussing it.",
+    "For the first kind nothing is printed. For the second, the choices are.",
+    "Then you hear the question, or two questions."
+   ],
+   "tip": "Note each option and what each person says about it. Taking notes is allowed in the real test."
+  }
+ ],
+ "skills": [
+  {
+   "key": "first-action",
+   "glyph": "先",
+   "title": "What comes first",
+   "detail": "Several things get done. Pick the one that is done first."
+  },
+  {
+   "key": "conditions",
+   "glyph": "条",
+   "title": "It depends",
+   "detail": "The person's conditions decide: the day, the price, who is coming."
+  },
+  {
+   "key": "listen-to-end",
+   "glyph": "後",
+   "title": "Listen to the end",
+   "detail": "The plan changes in the last lines. Don't answer early."
+  },
+  {
+   "key": "later-wins",
+   "glyph": "変",
+   "title": "The later one wins",
+   "detail": "A first idea is turned down or changed. What is said last counts."
+  },
+  {
+   "key": "paraphrase",
+   "glyph": "換",
+   "title": "Said in other words",
+   "detail": "The right choice uses different words from the ones you hear."
+  },
+  {
+   "key": "one-of-many",
+   "glyph": "選",
+   "title": "One of many",
+   "detail": "Several reasons or things are mentioned. Only one answers the question."
+  },
+  {
+   "key": "positive-negative",
+   "glyph": "良",
+   "title": "Good or bad?",
+   "detail": "Good and bad points are mixed. Pick the one the question asks about."
+  },
+  {
+   "key": "topic",
+   "glyph": "題",
+   "title": "What it is about",
+   "detail": "Name the subject of the whole talk, not one detail of it."
+  },
+  {
+   "key": "intent",
+   "glyph": "意",
+   "title": "What the speaker wants to say",
+   "detail": "The one message the speaker most wants to get across."
+  },
+  {
+   "key": "structure",
+   "glyph": "構",
+   "title": "How the talk turns",
+   "detail": "A common view, then ところが or でも: the speaker's own view comes after the turn."
+  },
+  {
+   "key": "who-acts",
+   "glyph": "誰",
+   "title": "Who does it",
+   "detail": "あげる, くれる, もらう and 〜てもらう: who does it, and for whom."
+  },
+  {
+   "key": "happened-or-not",
+   "glyph": "済",
+   "title": "Did it happen?",
+   "detail": "〜ところだった, 〜ばよかった, 〜はずだった: it did not happen."
+  },
+  {
+   "key": "keigo",
+   "glyph": "敬",
+   "title": "Polite speech",
+   "detail": "Respectful and humble forms: who is spoken about, and how to answer."
+  },
+  {
+   "key": "set-reply",
+   "glyph": "決",
+   "title": "Set replies",
+   "detail": "Lines with a fixed answer: お先に失礼します, お疲れ様でした."
+  },
+  {
+   "key": "indirect",
+   "glyph": "遠",
+   "title": "Indirect answers",
+   "detail": "A reply that never says yes or no, but means it."
+  },
+  {
+   "key": "intonation",
+   "glyph": "調",
+   "title": "Tone of voice",
+   "detail": "The same words as a question, a doubt or praise: the voice decides."
+  },
+  {
+   "key": "two-speakers",
+   "glyph": "論",
+   "title": "Several opinions",
+   "detail": "Three people weigh the choices. Keep track of who wants what."
+  },
+  {
+   "key": "two-talks",
+   "glyph": "二",
+   "title": "A talk, then a conversation",
+   "detail": "Note the options in the talk, then hear which one each person picks."
+  },
+  {
+   "key": "numbers",
+   "glyph": "数",
+   "title": "Numbers and times",
+   "detail": "Prices, times and dates, sometimes to be worked out."
+  },
+  {
+   "key": "casual-speech",
+   "glyph": "略",
+   "title": "Casual speech",
+   "detail": "Shortened spoken forms: 〜ちゃう, 〜とく, 〜なきゃ."
+  },
+  {
+   "key": "long-short",
+   "glyph": "長",
+   "title": "Long and short sounds",
+   "detail": "A long vowel, a small っ or an ん changes the word."
+  }
+ ]
+}

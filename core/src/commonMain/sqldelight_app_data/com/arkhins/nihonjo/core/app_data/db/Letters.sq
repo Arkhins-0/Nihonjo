@@ -72,6 +72,19 @@ CREATE TABLE kanji_radical(
 getStrokes:
 SELECT stroke_path FROM character_stroke WHERE character = ? ORDER BY stroke_number;
 
+-- Draw to search: every character written with this many strokes, its strokes in order.
+getStrokesOfCharactersWithStrokeCount:
+SELECT s.character, s.stroke_path, d.frequency
+FROM character_stroke AS s
+LEFT JOIN kanji_data AS d ON d.kanji = s.character
+WHERE s.character IN (
+    SELECT character
+    FROM character_stroke
+    GROUP BY character
+    HAVING COUNT(*) = :strokeCount
+)
+ORDER BY s.character, s.stroke_number;
+
 getCharacterRadicals:
 SELECT kanji_radical.*
 FROM kanji_radical

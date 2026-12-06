@@ -283,6 +283,25 @@ class AppPreferences(
         initialValue = { null }
     )
 
+    // The questions got wrong, for "Redo my mistakes". Backed up but not synced: each question
+    // carries its whole passage or recording script.
+    override val examMistakes: SuspendedProperty<com.arkhins.nihonjo.core.exam.MistakeBank> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "exam_mistakes",
+        initialValue = { com.arkhins.nihonjo.core.exam.MistakeBank() },
+        affectSync = false
+    )
+
+    // The league opt-in lives on the server with the account; this copy only lets the app skip sending
+    // points when it opens. Not backed up or synced.
+    override val leagueJoined: SuspendedProperty<Boolean> = createProperty(
+        type = BooleanSuspendedPropertyType,
+        key = "league_joined",
+        enableBackup = false,
+        affectSync = false,
+        initialValue = { false }
+    )
+
     // The voice belongs to the device (a phone may have one, a desktop has none): not synced.
     override val speechRate: SuspendedProperty<SpeechRate> = createProperty(
         type = enumSuspendedPropertyType(),
@@ -325,6 +344,21 @@ class AppPreferences(
         key = "haptics_enabled",
         affectSync = false,
         initialValue = { true }
+    )
+
+    // The pitch line over word readings: off unless chosen in You > Settings.
+    override val pitchLineEnabled: SuspendedProperty<Boolean> = createProperty(
+        type = BooleanSuspendedPropertyType,
+        key = "pitch_line_enabled",
+        affectSync = false,
+        initialValue = { false }
+    )
+
+    override val furiganaMode: SuspendedProperty<String> = createProperty(
+        type = StringSuspendedPropertyType,
+        key = "furigana_mode",
+        affectSync = false,
+        initialValue = { "known" }
     )
 
     override val knownItems: SuspendedProperty<KnownItems> = createProperty(

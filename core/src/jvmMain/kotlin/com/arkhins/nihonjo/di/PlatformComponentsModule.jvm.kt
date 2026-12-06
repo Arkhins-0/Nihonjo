@@ -1,5 +1,12 @@
 package com.arkhins.nihonjo.di
 
+import com.arkhins.nihonjo.core.speech.NoPitchRecorder
+import com.arkhins.nihonjo.core.speech.NoSpeechListener
+import com.arkhins.nihonjo.core.speech.PitchRecorder
+import com.arkhins.nihonjo.core.speech.SpeechListener
+import com.arkhins.nihonjo.core.getUserDataDirectory
+import com.arkhins.nihonjo.core.content.FileContentFileStore
+import com.arkhins.nihonjo.core.content.ContentFileStore
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import org.koin.core.module.Module
@@ -49,6 +56,10 @@ actual val platformComponentsModule: Module = module {
 
     // Desktop has no Japanese voice in this release: play buttons stay hidden, and so does Listening.
     single<SpeechEngine> { NoSpeechEngine }
+    single<SpeechListener> { NoSpeechListener }
+    single<PitchRecorder> { NoPitchRecorder }
+
+    single<ContentFileStore> { FileContentFileStore(java.io.File(getUserDataDirectory(), "content")) }
 
     single<SyncBackupFileProvider> {
         JvmSyncBackupFileProvider()

@@ -63,7 +63,51 @@ fun VersionChangeDialog(
             LazyColumn(
                 modifier = Modifier.weight(1f, fill = false).fillMaxWidth()
             ) {
-                version("1.0.1.1", LocalDate(2026, 12, 6), latest = true) {
+                version("1.0.1.2", LocalDate(2026, 12, 6), latest = true) {
+                    """
+                    Speaking
+                    - Speaking check: say an example sentence and see which parts were heard
+                    - Shadowing: record yourself after an example and compare the pitch lines
+                    - Pitch accent: a line over the high part of a word's reading, turn it on in Settings
+
+                    Reading and words
+                    - Read anything takes a photo or the camera: menus, signs and book pages
+                    - Tap an unknown word in your own text to save it as a card
+                    - Readings over kanji: only over kanji you don't know yet, always or never
+                    - Draw to search: write a kanji with your finger in the dictionary
+                    - The read-aloud bar pulses with the voice
+
+                    Grammar
+                    - Every grammar pattern has its moving scene now, は, が and も included
+                    - Scenes keep still when the phone's animations are turned off, and fit narrow phones
+
+                    Exam
+                    - The vocabulary part as on the real paper: words in context, paraphrase and usage
+                    - Text grammar: a short text with numbered blanks, as the grammar paper ends
+                    - Redo my mistakes: questions you got wrong come back until you get each right twice
+                    - Time in the result: how long each part took, against its share of the time
+
+                    Listening and numbers
+                    - Picture listening for N5 to N3: pick the picture that matches what you hear
+                    - Counters, dates and times: a drill for つ, 本, 枚, 人, ついたち, はつか and more
+
+                    And
+                    - Six colourful home-screen widgets
+                    - Tap a day in the calendar on Progress to see what you studied
+                    - Weekly league: join to see your week's reviews beside up to 29 other learners
+                    - Pull down on the league to bring it up to date
+                    - Signing in syncs your progress; signing out syncs it, then clears this phone
+                    - Account: your Google name and photo, or pick your own name and photo
+                    - A short swipe turns the page in kanji lessons
+                    - New lessons and listening arrive by themselves, without an app update
+                    - App updates must be installed to carry on
+                    - More colour across the app
+                    - Support Nihonjo: Sponsor on GitHub or buy a coffee, from the You tab
+                    - Credits: a short page about Nihonjo and Arkhins Studio
+                    - Test builds show -α or -β after the version number
+                    """
+                }
+                version("1.0.1.1", LocalDate(2026, 12, 6)) {
                     """
                     Grammar
                     - Grammar lessons in pages, with a moving scene that shows what each pattern does

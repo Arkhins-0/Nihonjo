@@ -23,7 +23,11 @@ class StudyPool(
     val allKanji: List<KanjiFacts>,
     val grammar: List<GrammarPoint>,
     val allGrammar: List<GrammarPoint>,
-    val passages: List<ReadingPassage>
+    val passages: List<ReadingPassage>,
+    /** The written vocabulary questions (context, paraphrase, usage); the whole level, studied or not. */
+    val vocab: ExamVocabFile = ExamVocabFile(),
+    /** 文章の文法 texts; the whole level. */
+    val textGrammar: List<ReadingPassage> = emptyList()
 )
 
 class KanjiFacts(val character: String, val readings: List<String>, val meaning: String?)
@@ -49,9 +53,11 @@ class ExamPools(
         }
         val allGrammar = content.grammar(level)
         val allPassages = content.reading(level)
+        val vocab = content.examVocab(level)
+        val textGrammar = content.textGrammar(level)
 
         if (pool == ExamPool.Syllabus) {
-            return StudyPool(allWords, allWords, allKanji, allKanji, allGrammar, allGrammar, allPassages)
+            return StudyPool(allWords, allWords, allKanji, allKanji, allGrammar, allGrammar, allPassages, vocab, textGrammar)
         }
 
         // Only what's been started: an existing review card for the item.
@@ -71,7 +77,9 @@ class ExamPools(
             grammar = allGrammar.filter { it.id in learnedGrammar },
             allGrammar = allGrammar,
             // Only passages already read. With none read, Reading is left out and the test says so.
-            passages = allPassages.filter { it.id in readPassages }
+            passages = allPassages.filter { it.id in readPassages },
+            vocab = vocab,
+            textGrammar = textGrammar
         )
     }
 

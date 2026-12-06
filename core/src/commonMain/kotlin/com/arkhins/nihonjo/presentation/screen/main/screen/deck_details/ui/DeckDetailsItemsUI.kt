@@ -1,5 +1,10 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import androidx.compose.foundation.combinedClickable
@@ -83,9 +88,10 @@ fun DeckDetailsItemsUI(
 
         LazyVerticalGrid(
             columns = GridCells.Adaptive(300.dp),
-            horizontalArrangement = Arrangement.Center,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
             modifier = Modifier.fillMaxSize()
-                .padding(horizontal = 20.dp)
+                .padding(horizontal = 12.dp)
                 .nestedScroll(collapsibleConfigurationContainerState.nestedScrollConnection)
         ) {
 
@@ -121,9 +127,14 @@ private fun LetterListItem(
 ) {
 
     val haptic = rememberHaptic()
+    // A soft card in the kanji colour, like the other deck layouts.
+    val tint = StudyTint.Kanji
+    val shape = RoundedCornerShape(20.dp)
     Row(
         modifier = Modifier.fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
+            .clip(shape)
+            .background(tint.soft)
+            .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
             .combinedClickable(
                 onClick = { if (isSelectionModeEnabled.value) onSelectionToggled(item) },
                 // A long press starts picking, with this one picked.
@@ -135,8 +146,8 @@ private fun LetterListItem(
                     } else onSelectionToggled(item)
                 }
             )
-            .padding(horizontal = 10.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.Top
     ) {
 
@@ -157,19 +168,18 @@ private fun LetterListItem(
 
             Text(
                 text = strings.expectedReviewDate(summary.expectedReviewDate),
-                style = MaterialTheme.typography.bodySmall
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.Bold
             )
             Text(
                 text = strings.lastReviewDate(summary.lastReviewDate),
-                style = MaterialTheme.typography.bodySmall
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = strings.repetitions(summary.repeats),
-                style = MaterialTheme.typography.bodySmall
-            )
-            Text(
-                text = strings.lapses(summary.lapses),
-                style = MaterialTheme.typography.bodySmall
+                text = strings.repetitions(summary.repeats) + " · " + strings.lapses(summary.lapses),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 

@@ -43,6 +43,13 @@ val searchScreenModule = module {
         )
     }
 
+    // One for the app: the stroke data it reads is kept for the next drawing.
+    single<SearchScreenContract.DrawSearchUseCase> {
+        SearchScreenDrawSearchUseCase(
+            appDataRepository = get()
+        )
+    }
+
     multiplatformViewModel<SearchScreenContract.ViewModel> {
         SearchViewModel(
             viewModelScope = it.component1(),
@@ -52,6 +59,7 @@ val searchScreenModule = module {
             searchByRadicalsUseCase = get(),
             updateEnabledRadicalsUseCase = get(),
             dictionaryHomeUseCase = get(),
+            drawSearchUseCase = get(),
             analyticsManager = get()
         )
     }

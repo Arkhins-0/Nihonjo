@@ -45,12 +45,16 @@ import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.levelTint
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.common.ui.WideLayout
+import com.arkhins.nihonjo.presentation.screen.main.MainDestination
+import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
+import com.arkhins.nihonjo.presentation.screen.main.screen.league.LeagueEntryRow
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.courseFormat
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.StatsScreen
 
-/** The streak, how far the course has come, the stamps collected, the weeks, then the study history. */
+/** The streak, how far the course has come, the stamps collected, the weeks and the league, then the study history. */
 @Composable
-fun ProgressScreen() {
+fun ProgressScreen(mainNavigationState: MainNavigationState) {
+    val openLeague = { mainNavigationState.navigate(MainDestination.League) }
     val courseManager = koinInject<CourseManager>()
     // Recounted after every practice; it used to load once and then show old numbers.
     val dashboard by produceState<CourseDashboard?>(null) {
@@ -86,6 +90,7 @@ fun ProgressScreen() {
                             }
                             StampsSection(course, margin = 0.dp)
                             WeeksSection(margin = 0.dp)
+                            LeagueEntryRow(margin = 0.dp, onClick = openLeague)
                         }
                     }
                     Box(Modifier.width(HistoryPaneWidth).fillMaxHeight()) {
@@ -122,6 +127,9 @@ fun ProgressScreen() {
                         }
                         item(span = StaggeredGridItemSpan.FullLine) {
                             WeeksSection(margin = 4.dp)
+                        }
+                        item(span = StaggeredGridItemSpan.FullLine) {
+                            LeagueEntryRow(margin = 4.dp, onClick = openLeague)
                         }
                     }
                 }

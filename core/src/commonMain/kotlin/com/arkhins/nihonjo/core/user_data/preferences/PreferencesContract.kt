@@ -64,6 +64,10 @@ interface PreferencesContract {
         val confusionNotes: SuspendedProperty<com.arkhins.nihonjo.core.course.ConfusionNotes>
         val examInProgress: SuspendedProperty<com.arkhins.nihonjo.core.exam.SavedExam?>
         val examInProgressAnswers: SuspendedProperty<com.arkhins.nihonjo.core.exam.SavedAnswers?>
+        val examMistakes: SuspendedProperty<com.arkhins.nihonjo.core.exam.MistakeBank>
+
+        /** Joined the weekly league (opt-in); the League page checks with the server each time it opens. */
+        val leagueJoined: SuspendedProperty<Boolean>
 
         val speechRate: SuspendedProperty<com.arkhins.nihonjo.core.speech.SpeechRate>
         val speechAutoPlay: SuspendedProperty<Boolean>
@@ -73,6 +77,10 @@ interface PreferencesContract {
 
         /** Small vibrations on taps (choices, answers, buttons). */
         val hapticsEnabled: SuspendedProperty<Boolean>
+        val pitchLineEnabled: SuspendedProperty<Boolean>
+
+        /** Readings over kanji in course text: "always", "known" (only over kanji not met yet) or "never". */
+        val furiganaMode: SuspendedProperty<String>
 
         /** Kanji and words marked as known: kept out of lessons and reviews. */
         val knownItems: SuspendedProperty<com.arkhins.nihonjo.core.srs.KnownItems>
@@ -136,5 +144,10 @@ data class PreferencesSyncDataInfo(
 data class PreferencesUserInfo(
     val email: String,
     val subscriptionEnabled: Boolean,
-    val subscriptionDue: Long?
+    val subscriptionDue: Long?,
+    // The profile, from 1.0.1.2: saved accounts from before load with these empty.
+    val name: String = "",
+    val photo: String? = null,
+    val providers: List<String> = emptyList(),
+    val emailVerified: Boolean = true
 )

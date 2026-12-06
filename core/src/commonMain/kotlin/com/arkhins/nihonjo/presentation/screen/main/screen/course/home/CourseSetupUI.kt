@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.home
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.PartCard
 import androidx.compose.runtime.remember
 import kotlinx.datetime.Clock
 import kotlinx.datetime.TimeZone
@@ -44,7 +46,6 @@ import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseContentMaxWidth
@@ -220,11 +221,11 @@ fun CourseSetupUI(
 
             item { EditorialSection("Writing", "書") }
             item {
-                EditorialRow(
+                PartCard(
                     glyph = "書",
                     title = "Learn kanji by writing",
-                    detail = "New kanji and kana show their strokes, then you write them. Flashcards and " +
-                            "writing review them. Off: flashcards only.",
+                    detail = "See the strokes, then write each new kanji. Off: flashcards only.",
+                    tint = StudyTint.Kanji,
                     onClick = { onKanjiWritingChanged(!state.kanjiWriting) },
                     trailing = { Switch(checked = state.kanjiWriting, onCheckedChange = onKanjiWritingChanged) }
                 )

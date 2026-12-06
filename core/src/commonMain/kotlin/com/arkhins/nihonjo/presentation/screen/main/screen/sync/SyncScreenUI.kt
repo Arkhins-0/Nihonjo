@@ -1,9 +1,9 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.sync
 
+import com.arkhins.nihonjo.presentation.common.editorial.PartCard
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.PartRow
 import com.arkhins.nihonjo.presentation.common.PullUpAlert
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.editorial.TileState
@@ -324,10 +324,11 @@ private fun SyncStatusListItem(syncState: SyncState) {
         }
     }
 
-    EditorialRow(
+    PartCard(
         glyph = "雲",
         title = strings.statusTitle,
         detail = statusMessage,
+        tint = StudyTint.Skill,
         trailing = statusIndicator
     )
 }
@@ -398,8 +399,9 @@ private fun LocalSyncDataListItem(
         ?: "-"
 
     // The full id is long; the first part is enough to tell two copies apart.
-    EditorialRow(
+    PartCard(
         glyph = "端",
+        tint = StudyTint.Neutral,
         title = strings.localDataTitle,
         detail = strings.localDataTimestampTemplate.format(formattedTimestamp) + "\n" +
                 strings.localDataIdTemplate.format(localData.dataId.toString().take(8)),

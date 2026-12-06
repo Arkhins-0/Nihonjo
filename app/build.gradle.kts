@@ -34,7 +34,7 @@ android {
     /*
      * Three channels, each its own app with its own icon colour, so they sit side by side:
      *   stable   com.arkhins.nihonjo        rose    release build, updates itself from GitHub releases
-     *   beta     com.arkhins.nihonjo.beta   orange  release-like build, does not update itself yet
+     *   beta     com.arkhins.nihonjo.beta   orange  release-like build, updates itself from beta-* pre-releases
      *   alpha    com.arkhins.nihonjo.alpha  blue    debug build installed from this PC, never updates itself
      */
     buildTypes {

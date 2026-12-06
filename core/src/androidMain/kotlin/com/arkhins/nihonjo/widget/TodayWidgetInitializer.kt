@@ -1,7 +1,6 @@
 package com.arkhins.nihonjo.widget
 
 import android.content.Context
-import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleInitializer
@@ -9,11 +8,11 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.startup.Initializer
 import kotlinx.coroutines.launch
-import com.arkhins.nihonjo.core.logger.Logger
 
 /**
- * Redraws the home-screen widget each time the app goes to the background, so what was
- * just studied is already crossed off. Besides this the widget refreshes itself hourly.
+ * Redraws the home-screen widgets each time the app goes to the background, so what was
+ * just studied is already crossed off. Besides this each widget refreshes itself every
+ * 30 minutes.
  *
  * Runs from the core library's manifest through AndroidX Startup, so the app module needs
  * no changes. Only the observer is set up here; the widget reads its data later, after the
@@ -26,10 +25,7 @@ class TodayWidgetInitializer : Initializer<Unit> {
         val owner = ProcessLifecycleOwner.get()
         owner.lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStop(owner: LifecycleOwner) {
-                owner.lifecycleScope.launch {
-                    runCatching { TodayWidget().updateAll(appContext) }
-                        .onFailure { Logger.d("Today widget refresh failed: $it") }
-                }
+                owner.lifecycleScope.launch { updateAllWidgets(appContext) }
             }
         })
     }

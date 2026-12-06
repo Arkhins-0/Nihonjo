@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items
 
+import androidx.compose.material3.TimePickerDefaults
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -108,6 +110,13 @@ class DailyResetTimeSettingItem(
             content = {
                 TimeInput(
                     state = state,
+                    // The hour and minute boxes in the settings teal.
+                    colors = TimePickerDefaults.colors(
+                        timeSelectorSelectedContainerColor = StudyTint.Skill.soft,
+                        timeSelectorSelectedContentColor = StudyTint.Skill.color,
+                        periodSelectorSelectedContainerColor = StudyTint.Skill.soft,
+                        periodSelectorSelectedContentColor = StudyTint.Skill.color
+                    ),
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 )
             },

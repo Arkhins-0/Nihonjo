@@ -2,7 +2,8 @@
 
 Usage: python dictionary/kanji_order.py
 Reads the app database and writes
-core/src/commonMain/kotlin/com/arkhins/nihonjo/core/course/CourseKanjiOrderData.kt
+core/src/commonMain/composeResources/files/course/kanji_order.json (course content, released with
+the lessons: run scripts/content/release_content.py after changing it)
 
 Why themes: kanji of one topic work together, so real words open sooner, and themed sets are
 learned faster than random or frequency order (Tinkham 1997). Why look-alikes apart: items too
@@ -17,6 +18,7 @@ How:
    pushed back until it is at least SPACING places after the other.
 N5 is written by hand (N5_ORDER).
 """
+import json
 import re
 import sqlite3
 import sys
@@ -24,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "core/src/commonMain/composeResources/files/nihonjo-data-base-v1.sql"
-OUT = ROOT / "core/src/commonMain/kotlin/com/arkhins/nihonjo/core/course/CourseKanjiOrderData.kt"
+OUT = ROOT / "core/src/commonMain/composeResources/files/course/kanji_order.json"
 
 SPACING = 8  # two days at the slowest pace
 
@@ -269,30 +271,13 @@ def main() -> None:
 
 
 def write(levels: dict[str, list[tuple[str, str]]]) -> None:
-    def block(name: str, sections: list[tuple[str, str]]) -> str:
-        lines = [f"    val {name}: List<KanjiTheme> = listOf("]
-        for i, (title, kanji) in enumerate(sections):
-            comma = "," if i < len(sections) - 1 else ""
-            lines.append(f'        KanjiTheme("{title}", "{JAPANESE[title]}",')
-            for j in range(0, len(kanji), 40):
-                chunk = kanji[j:j + 40]
-                last = j + 40 >= len(kanji)
-                lines.append(f'            "{chunk}"' + (")" + comma if last else " +"))
-        lines.append("    )")
-        return "\n".join(lines)
+    def level(name: str, sections: list[tuple[str, str]]) -> dict:
+        return {"level": name, "themes": [
+            {"name": title, "japaneseName": JAPANESE[title], "kanji": kanji} for title, kanji in sections
+        ]}
 
-    blocks = [block("N5", N5_ORDER)]
-    for level in ["n4", "n3", "n2", "n1"]:
-        blocks.append(block(level.upper(), levels[level]))
-    OUT.write_text(
-        "package com.arkhins.nihonjo.core.course\n\n"
-        "// Made by dictionary/kanji_order.py: change the script and run it again rather than editing this.\n\n"
-        "/** Each level's kanji in teaching order, theme by theme, look-alikes apart (see [CourseKanjiOrder]). */\n"
-        "internal object CourseKanjiOrderData {\n\n"
-        + "\n\n".join(blocks) +
-        "\n\n}\n",
-        encoding="utf-8",
-    )
+    data = {"levels": [level("N5", N5_ORDER)] + [level(lv.upper(), levels[lv]) for lv in ["n4", "n3", "n2", "n1"]]}
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("wrote", OUT.relative_to(ROOT), file=sys.stderr)
 
 

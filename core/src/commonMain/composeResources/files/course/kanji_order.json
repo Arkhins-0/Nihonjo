@@ -1,0 +1,374 @@
+{
+ "levels": [
+  {
+   "level": "N5",
+   "themes": [
+    {
+     "name": "Numbers and money",
+     "japaneseName": "数とお金",
+     "kanji": "一二三四五六七八九十百千万円"
+    },
+    {
+     "name": "Time",
+     "japaneseName": "時間",
+     "kanji": "日月年時間分半今午前後毎"
+    },
+    {
+     "name": "People and school",
+     "japaneseName": "人と学校",
+     "kanji": "人男女子父母友名先生学校誰"
+    },
+    {
+     "name": "Places and directions",
+     "japaneseName": "場所と方角",
+     "kanji": "上下中外東西南北右国"
+    },
+    {
+     "name": "Nature and the days of the week",
+     "japaneseName": "自然と曜日",
+     "kanji": "山川天気雨水火木金土"
+    },
+    {
+     "name": "Size and description",
+     "japaneseName": "大きさと様子",
+     "kanji": "大小高長白"
+    },
+    {
+     "name": "Verbs",
+     "japaneseName": "動き",
+     "kanji": "行来見聞食読書話休入出貼"
+    },
+    {
+     "name": "The rest",
+     "japaneseName": "その他",
+     "kanji": "何語本電車左丈無"
+    }
+   ]
+  },
+  {
+   "level": "N4",
+   "themes": [
+    {
+     "name": "Numbers and amounts",
+     "japaneseName": "数と量",
+     "kanji": "度多少"
+    },
+    {
+     "name": "Time and the calendar",
+     "japaneseName": "時間と暦",
+     "kanji": "元朝早去夜週春秋夏夕曜冬昼"
+    },
+    {
+     "name": "People and family",
+     "japaneseName": "人と家族",
+     "kanji": "者主族私自親弟兄姉坊員妹"
+    },
+    {
+     "name": "Body and health",
+     "japaneseName": "体と健康",
+     "kanji": "手死足病口医目体"
+    },
+    {
+     "name": "Food and drink",
+     "japaneseName": "食べ物と飲み物",
+     "kanji": "飲肉茶魚味飯"
+    },
+    {
+     "name": "Home and daily life",
+     "japaneseName": "家と暮らし",
+     "kanji": "家室紙服屋"
+    },
+    {
+     "name": "School, study and language",
+     "japaneseName": "学校と言葉",
+     "kanji": "問言題教文画知研究楽試験英写字答音歌習勉漢"
+    },
+    {
+     "name": "Work, business and money",
+     "japaneseName": "仕事とお金",
+     "kanji": "社業売品料工店仕買"
+    },
+    {
+     "name": "Society, government and law",
+     "japaneseName": "社会と法律",
+     "kanji": "公世院界堂"
+    },
+    {
+     "name": "Places, travel and directions",
+     "japaneseName": "場所と移動",
+     "kanji": "発方場京通近道町着帰図館駅旅"
+    },
+    {
+     "name": "Nature, weather and animals",
+     "japaneseName": "自然と天気と動物",
+     "kanji": "地野田海空銀風花洋鳥牛犬"
+    },
+    {
+     "name": "Feelings and the mind",
+     "japaneseName": "気持ちと心",
+     "kanji": "意思心考"
+    },
+    {
+     "name": "Actions and movement",
+     "japaneseName": "動作",
+     "kanji": "会立開代動作用持集別使始運終台住有建急止送切転起待注借貸歩走"
+    },
+    {
+     "name": "Qualities, colours and shapes",
+     "japaneseName": "様子と色と形",
+     "kanji": "同新力明強安重正特広真古悪赤青黒色痩"
+    },
+    {
+     "name": "Ideas and other words",
+     "japaneseName": "その他の言葉",
+     "kanji": "事不以物計質理映凄"
+    }
+   ]
+  },
+  {
+   "level": "N3",
+   "themes": [
+    {
+     "name": "Numbers and amounts",
+     "japaneseName": "数と量",
+     "kanji": "全数共両規程号余努皆偶幾"
+    },
+    {
+     "name": "Time and the calendar",
+     "japaneseName": "時間と暦",
+     "kanji": "期初次昨歳落候降亡倒更暮晩頃昔"
+    },
+    {
+     "name": "People and family",
+     "japaneseName": "人と家族",
+     "kanji": "民係身夫若客師彼婦王妻婚老君娘祖才粧籠"
+    },
+    {
+     "name": "Body and health",
+     "japaneseName": "体と健康",
+     "kanji": "首指面害声頭背薬徒息痛寝吸歯顔吹疲腹眠耳髪尻膝頂"
+    },
+    {
+     "name": "Food and drink",
+     "japaneseName": "食べ物と飲み物",
+     "kanji": "米果酒鍋餌杯"
+    },
+    {
+     "name": "Home and daily life",
+     "japaneseName": "家と暮らし",
+     "kanji": "表解局職宅席段座園具庭洗窓箱靴袖"
+    },
+    {
+     "name": "School, study and language",
+     "japaneseName": "学校と言葉",
+     "kanji": "部受報告論談説術識科辞覚等絵謎"
+    },
+    {
+     "name": "Work, business and money",
+     "japaneseName": "仕事とお金",
+     "kanji": "市記済利確費収労働福値積処給払畑財富"
+    },
+    {
+     "name": "Society, government and law",
+     "japaneseName": "社会と法律",
+     "kanji": "政戦法制治和権交組任官式役神警例殺罪犯盗礼"
+    },
+    {
+     "name": "Places, travel and directions",
+     "japaneseName": "場所と移動",
+     "kanji": "内経都点資際所過乗伝渡横様側港達路飛寄返宿険船途遠戻越到脇挨拶"
+    },
+    {
+     "name": "Nature, weather and animals",
+     "japaneseName": "自然と天気と動物",
+     "kanji": "実支産放石葉景望光馬冷熱草陽雪煙寒猫溺"
+    },
+    {
+     "name": "Feelings and the mind",
+     "japaneseName": "気持ちと心",
+     "kanji": "信感情疑想念好種申苦愛類喜幸恐欲笑迷夢悲頼忘慣怒鳴怖忙恥偉戚"
+    },
+    {
+     "name": "Actions and movement",
+     "japaneseName": "動作",
+     "kanji": "連合選決化当成取続進加得勝引求増投示変打演争置流与供割付消番備配育訪追商退負失末守助観呼突登敗除完捕迎舞許抜留散浮絶押曲招刻賛抱願探逃遊閉折掛暗泳"
+    },
+    {
+     "name": "Qualities, colours and shapes",
+     "japaneseName": "様子と色と形",
+     "kanji": "相回最平容常難形美直深良満太易速単危適精遅雑互貧静"
+    },
+    {
+     "name": "Ideas and other words",
+     "japaneseName": "その他の言葉",
+     "kanji": "議対定関現調約性的要務機活予向反判原認参在件必能位格状球可構由優断違残然限差命非察他否存破責因未込便勤居欠束似列緒晴御誤諦僅困"
+    }
+   ]
+  },
+  {
+   "level": "N2",
+   "themes": [
+    {
+     "name": "Numbers and amounts",
+     "japaneseName": "数と量",
+     "kanji": "総各算量諸倍億複双零"
+    },
+    {
+     "name": "Time and the calendar",
+     "japaneseName": "時間と暦",
+     "kanji": "再歴換久齢季翌泉秒"
+    },
+    {
+     "name": "People and family",
+     "japaneseName": "人と家族",
+     "kanji": "旧将仲孝童幼臣孫姓児"
+    },
+    {
+     "name": "Body and health",
+     "japaneseName": "体と健康",
+     "kanji": "革額脳含療患裏血香骨臓皮胸腕毛肩寿乳腰涙匹毒汗鼻肌胃膚枯麓嗅肘"
+    },
+    {
+     "name": "Food and drink",
+     "japaneseName": "食べ物と飲み物",
+     "kanji": "油焼塩甘菜卵喫粉隻辛麦沸菓釜皿丼餅煎"
+    },
+    {
+     "name": "Home and daily life",
+     "japaneseName": "家と暮らし",
+     "kanji": "門管戸装針帯布宇札柱筆掃袋棒糸綿瓶板缶灯筒衣濯帽拭巾床箋机枕"
+    },
+    {
+     "name": "School, study and language",
+     "japaneseName": "学校と言葉",
+     "kanji": "技課史録券編印芸層版著誌刊像巻跡章封刷訓詞"
+    },
+    {
+     "name": "Work, business and money",
+     "japaneseName": "仕事とお金",
+     "kanji": "税農賞蔵販署囲庁庫雇漁宝鉱貿耕畜伺損貨預貯"
+    },
+    {
+     "name": "Society, government and law",
+     "japaneseName": "社会と法律",
+     "kanji": "党区県府委軍団勢領境州武域村兵省講禁乱卒城令述仏則寺籍律祭祝拝"
+    },
+    {
+     "name": "Places, travel and directions",
+     "japaneseName": "場所と移動",
+     "kanji": "輸欧辺復階湾橋央航陸練角底届詰殿郊隅塔舟塞遡"
+    },
+    {
+     "name": "Nature, weather and animals",
+     "japaneseName": "自然と天気と動物",
+     "kanji": "島象谷岸竹森介根林河鉄植玉波狙岩池温星坂震照群片砂液荷凍炭雲湖虫湯溶枝氷銅咲蒸泥灰涼貝曇"
+    },
+    {
+     "name": "Feelings and the mind",
+     "japaneseName": "気持ちと心",
+     "kanji": "希触栄奥快敬悩恋勇祈憎稽宛"
+    },
+    {
+     "name": "Actions and movement",
+     "japaneseName": "動作",
+     "kanji": "改営防補担造低移捜採競般劇圧停爆延伸承順了募築混郵燃昇紹贈刺掘捨沈踊塗泊叫拾磨粒挟滴斬捻潰召"
+    },
+    {
+     "name": "Qualities, colours and shapes",
+     "japaneseName": "様子と色と形",
+     "kanji": "細丸短輪清普厚永巨汚枚豊弱薄純荒硬緑柔濃黄浅軟紅珍干鋭乾湿脂燥鈍"
+    },
+    {
+     "name": "Ideas and other words",
+     "japaneseName": "その他の言葉",
+     "kanji": "協設査減比導副線準被個極型況専接効周材超並幅逆暴占均羽固測略軽績依包駐替簡傾絡埋浴賢兆尊冊械軒畳符肯瓦爪芯匂蹴蓋桁羨遜隙"
+    }
+   ]
+  },
+  {
+   "level": "N1",
+   "themes": [
+    {
+     "name": "Numbers and amounts",
+     "japaneseName": "数と量",
+     "kanji": "独須庶弥伯寡朕"
+    },
+    {
+     "name": "Time and the calendar",
+     "japaneseName": "時間と暦",
+     "kanji": "抑節既暫陥恒旬暇墜亜鎮即跳暦宵旦弐"
+    },
+    {
+     "name": "People and family",
+     "japaneseName": "人と家族",
+     "kanji": "氏士修郎雄皇己僕帝倫輩添紋稚嫁謙后娠賓昆媛妃盲媒叔雌姻帥嬢翁瞳嫡侯婆謁侶璽"
+    },
+    {
+     "name": "Body and health",
+     "japaneseName": "体と健康",
+     "kanji": "訴健創筋崩傷項還露携誕顧甲症肝剤脚冒酔穂癒睡飽慌舌又尺痕逝襟裾喉咽骸"
+    },
+    {
+     "name": "Food and drink",
+     "japaneseName": "食べ物と飲み物",
+     "kanji": "盤稲斎旨酸腐潮糧豆糖釣煮飢炊汁酢湧麺瘍鉢餓汎酌酎"
+    },
+    {
+     "name": "Home and daily life",
+     "japaneseName": "家と暮らし",
+     "kanji": "邦壁郷賄卓浄錦搭俵鏡垣墨傘紳枢衡扉笛塀幽鍵升膳椅"
+    },
+    {
+     "name": "School, study and language",
+     "japaneseName": "学校と言葉",
+     "kanji": "応検票模標宣紀刑描訳綱奏句塾拍級稿帳詩謡款譜唄謄丙楷詠"
+    },
+    {
+     "name": "Work, business and money",
+     "japaneseName": "仕事とお金",
+     "kanji": "価製益恵債購銭倉稼秩舗酬堤貢俸曹倹綻租賃貴"
+    },
+    {
+     "name": "Society, government and law",
+     "japaneseName": "社会と法律",
+     "kanji": "派裁井宮監審義憲隊僚儀闘司康陣懸属郡奪宗是典妥誠旗泰慶陳簿緯里廷諭矛宰盆宴僧唐掌窃屯尉劾婿囚吏爵刹詣"
+    },
+    {
+     "name": "Places, travel and directions",
+     "japaneseName": "場所と移動",
+     "kanji": "閣渉遺江削載街邸浦紛至津翼巡丁偏往艇径拓廊碁亭傍畿舶鍛旋坪胴悠帆斑楼剝"
+    },
+    {
+     "name": "Nature, weather and animals",
+     "japaneseName": "自然と天気と動物",
+     "kanji": "幹岡影松融振浜沖射揮鹿樹華熊竜礎炎牲輝梨岳没壌栃岐暑駒沼雷丘漂浪涯阜虎駄忍珠凝獣猿紺羊豚恨殻沙嵐峠闇礁侮汽渓霜冥昧曖"
+    },
+    {
+     "name": "Feelings and the mind",
+     "japaneseName": "気持ちと心",
+     "kanji": "志慮賀祉誉歓喚懇驚嫌祥憶泣誇恩胆霊脈懐魔幻憂惜悼如哀恭魂悦辱娯敢慨享篤崇愉煩惧慕愁衷畏虞傲彙慄羞臆"
+    },
+    {
+     "name": "Actions and movement",
+     "japaneseName": "動作",
+     "kanji": "保結提挙援施護展視張撃佐請討攻催摘批従拡就遣臨踏維壊継逮聴脱締救執撤措為幕択償拠致尾掲躍棄需端獲併徹析挑控握撮括駆看隠沿唱襲柄貫敷騒尽彩摩蓄阻撲漏揚潜黙遇鑑飼随尋啓屈抽披翻覧顕遭呈仰征砕伏殴奉赴搬循垂眺呉憩刈錯狩伐薫挫扶戯奔嘱挿陪遷侍逓捉抹匿殉罷剖怨玩逐斥頒戴附乞遵墾勃塡弄捗毀錮"
+    },
+    {
+     "name": "Qualities, colours and shapes",
+     "japaneseName": "様子と色と形",
+     "kanji": "環姿衆異緊昭吉善染鈴裕堅豪隆詳茂繁圏膨狭朗丹玄淡繊肥紫穏疎潔朴佳潤寸凶虜粗訂蛇凡弊窮麗宜羅粋斗迅淑幣渇甚肪禍庸醜矯厄堆褐憧旺采梗氾貌"
+    },
+    {
+     "name": "Ideas and other words",
+     "japaneseName": "その他の言葉",
+     "kanji": "統第案基企藤沢証態鮮策条率衛株核評整響阪推器韓崎督授及離激系盟織故弁献厳塁抗素廃盛興源障葬避迫惑博房密我奈秀徴弾功拒塚繰喪伴秘養契縮枠緩充却埼衝焦災譲称納誘促慎宙俊渋銃操侵診謝透仮裂敏排芝扱託戒勧閥縄揺免薦隣訟範徳哲杉釈威滞微忠妙索俳麻瀬趣仙慰序兼聖柳舎偽較覇抵脅犠距雅飾網茨潟敵魅斉罰擁滅梅桜滑孤賠鋼頑鎖励縦軸瞬砲噴唆堀菊絞縁唯矢耐猛芳懲剣彰棋曽仁克概拘墓雰諮亀炉牧殊殖艦穴奇慢鶴謀暖寛覆胞隔肺貞陰銘烈棟漫粘悟妊熟騰遂狂陛培衰准奨浸剰虚悔惨据徐盾滝軌妨虐擦鯨荘諾勘栽拐冠斜詐壇勲卸奮欄逸眼尚獄彫巧欺葛粛愚架鬼滋姫誓把践剛疾嘆菌鎌巣頻琴班棚酷寂俗漠邪晶洞履劣那怪穫乏該桑髄壮疫累痴郭尿吐陶鐘憾磁芽騎寧怠寮鉛苗匠澄縫溝穀柿陵霧腎臭刃縛轄弦窒洪摂冗桃朱渦碑刀鼓裸猶塊弓膜扇腸槽慈漬糾墳峡厘峰醸弔乙尼遍猟閲偵喝胎酵憤遮硫赦泡紡忌濁肖朽藩鶏禅迭椎絹暁傑奴錠拳拙俺堪叙吟妖漆岬癖賭擬唇睦閑卑鋳隷酪茎蛍痢坑藍賊搾臼畔孔呂拷廉牙謹窯褒堕桟某虹泌漸藻呪串嚇凸腫蚊韻硝箸勅棺儒摯眉薪賜繕栓蜜凹艶股錬蜂詔妄蚕脊嗣嫉肢恣畝抄爽惰蛮壱瑠弧訃但芋倣緻哺罵蔑繭且斤賦痘耗伎箇瞭冶汰璃塑濫勾唾喩嘲妬崖憬拉柵沃淫璧窟腺舷苛萎蔽詮諧貪踪辣醒頰鬱賂頓顎"
+    },
+    {
+     "name": "Mostly in names",
+     "japaneseName": "主に名前の漢字",
+     "kanji": "伊智弘彦阿李浩宏之昌靖也磯聡曙萩栗嘉旭辰霞淳鳩桂晋晃桐鷹猪紘庄敦祐鵬亘笹綾毅稔楊駿亮椿圭蓮瑞伍蘭秦茅郁楠玲輔翔肇亨嶺喬寅乃洲樺槙巌胡峻槻蝶琢蕉琉朋遼橘漱苑巽杜欣巴禎稜倭斐魁鴻於赳葵禄孟尭巳暢芹杏鳳馨慧彬匡欽嵯綜翠鮎榛惣蔦隼渚稀芙皐雛佑耀黛惟渥惇脩甫嬉蒼暉只檀凱彗梓丑汐絢朔叶伽黎冴萌偲允蒔鯉遥舜瑛彪卯綺茜凌皓洸毬緋鯛怜邑碧啄穣酉悌柚楓哉栞亦詢紗眸玖錘颯諄倖笙侃裟洵爾昴銑莞伶碩宥滉晏迪綸竣晨燦麿頌琳梧澪匁晟衿凪梢茄勺恕蕗瑚燎柊侑嵩捺蓉茉袈燿誼勁菖椋叡紬胤凜亥脹麟莉瑶瑳耶椰絃丞奎昂柾熙菫諒鞠崚捷"
+    }
+   ]
+  }
+ ]
+}

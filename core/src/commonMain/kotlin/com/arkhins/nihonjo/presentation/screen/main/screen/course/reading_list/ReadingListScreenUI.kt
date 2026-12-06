@@ -1,5 +1,9 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_list
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import com.arkhins.nihonjo.presentation.common.ui.ContentBadgeChip
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
@@ -63,6 +67,9 @@ fun ReadingListScreenUI(
                     tint = StudyTint.Sentences,
                     onClick = { onPassageClick(passage) },
                     trailing = {
+                      Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        // New or Updated after a lesson download, until opened.
+                        ContentBadgeChip(passage.id)
                         if (passage.bestScore != null) {
                             Text(
                                 text = "${passage.bestScore} / ${passage.questions}",
@@ -77,6 +84,7 @@ fun ReadingListScreenUI(
                                 tint = StudyTint.Sentences.color
                             )
                         }
+                      }
                     }
                 )
             }

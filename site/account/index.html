@@ -118,6 +118,67 @@
         <h1>Your account</h1>
         <p class="sub">You're signed in on this browser.</p>
         <div class="account-row" data-account></div>
+        <p class="message info" data-verify hidden>Check your inbox: we sent a link to confirm your email.
+          Your name, photo and sign-in options open once it's confirmed.
+          <button class="link-btn" type="button" data-action="check-verify">I've confirmed it</button>
+          <button class="link-btn" type="button" data-action="send-verify">Send again</button></p>
+
+        <div class="profile-box" id="profile-box">
+          <form id="name-form" class="field" hidden>
+            <label for="name-input">Name</label>
+            <div class="inline-field">
+              <input id="name-input" maxlength="24" autocomplete="nickname" placeholder="How you show in the league">
+              <button class="btn btn-secondary" type="submit" id="name-save">Save</button>
+            </div>
+          </form>
+          <div class="photo-actions">
+            <label class="btn btn-secondary" for="photo-input" id="photo-upload">Upload photo</label>
+            <input id="photo-input" type="file" accept="image/*" hidden>
+            <button class="btn btn-secondary" type="button" id="photo-remove" hidden>Remove photo</button>
+          </div>
+          <p class="message info" id="profile-note" hidden></p>
+          <p class="message error" id="profile-error" role="alert" hidden></p>
+        </div>
+
+        <div class="ways">
+          <h2>Ways to sign in</h2>
+          <p class="sub">Each way opens this same account, with the same progress.</p>
+          <div class="way">
+            <span class="way-name">Google</span>
+            <span class="way-on" id="way-google-on" hidden>Connected</span>
+            <button class="btn btn-secondary" type="button" id="link-google" hidden>Connect Google</button>
+          </div>
+          <div class="way">
+            <span class="way-name">Email and password</span>
+            <span class="way-on" id="way-password-on" hidden>Connected</span>
+          </div>
+          <form id="link-password-form" class="field" hidden>
+            <label for="link-password">Password for <span id="link-email"></span></label>
+            <div class="inline-field">
+              <input id="link-password" type="password" autocomplete="new-password" minlength="6">
+              <button class="btn btn-secondary" type="submit" id="link-password-btn">Add a password</button>
+            </div>
+          </form>
+          <p class="message error" id="ways-error" role="alert" hidden></p>
+        </div>
+
+        <div class="ways" id="password-box" hidden>
+          <h2>Change password</h2>
+          <form id="password-form">
+            <div class="field">
+              <label for="current-password">Current password</label>
+              <input id="current-password" type="password" autocomplete="current-password" minlength="6" required>
+            </div>
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input id="new-password" type="password" autocomplete="new-password" minlength="6" required>
+            </div>
+            <button class="btn btn-secondary btn-block" type="submit" id="password-save">Change password</button>
+          </form>
+          <p class="message info" id="password-note" hidden></p>
+          <p class="message error" id="password-error" role="alert" hidden></p>
+        </div>
+
         <div class="stack">
           <button class="btn btn-secondary btn-block" type="button" data-action="sign-out">Sign out</button>
           <a class="btn btn-danger btn-block" href="/account/?delete=true">Delete account</a>
@@ -130,6 +191,8 @@
         <h1>Connect the app</h1>
         <p class="sub">Continue to sign the Nihonjo app in with this account.</p>
         <div class="account-row" data-account></div>
+        <p class="message info" data-verify hidden>Check your inbox: we sent a link to confirm your email.
+          <button class="link-btn" type="button" data-action="send-verify">Send again</button></p>
         <div class="stack">
           <button class="btn btn-primary btn-block" type="button" id="continue-btn">Continue</button>
           <button class="btn btn-secondary btn-block" type="button" data-action="switch">Use a different account</button>
@@ -153,6 +216,11 @@
         <h1>Delete account</h1>
         <p class="sub">This permanently deletes your Nihonjo account. Study progress saved on your devices isn't affected. This can't be undone.</p>
         <div class="account-row" data-account></div>
+        <p class="sub">To be sure it's you, confirm before deleting.</p>
+        <div class="field" id="delete-password-field" hidden>
+          <label for="delete-password">Your password</label>
+          <input id="delete-password" type="password" autocomplete="current-password" minlength="6">
+        </div>
         <p class="message error" id="delete-error" role="alert" hidden></p>
         <div class="stack">
           <button class="btn btn-danger btn-block" type="button" id="delete-btn">Delete my account</button>
@@ -183,6 +251,7 @@
         <div class="footer-brand">
           <a class="brand" href="/"><img src="/assets/img/icon.svg" alt="" width="36" height="36">Nihonjo</a>
           <p>A little Japanese a day, from N5 to N1. Free, open source and offline.</p>
+          <a class="footer-coffee" href="https://buymeacoffee.com/Arkhins" rel="noopener"><img src="/assets/img/bmc-button.svg" alt="Buy me a coffee" width="171" height="48"></a>
         </div>
         <ul class="footer-links">
           <li><a href="/downloads/">Downloads</a></li>

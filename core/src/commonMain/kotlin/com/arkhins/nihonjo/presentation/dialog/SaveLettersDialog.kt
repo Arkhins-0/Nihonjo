@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.dialog
 
+import androidx.compose.material3.ListItemDefaults
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
@@ -145,10 +147,15 @@ private fun DialogContent(
                         },
                         trailingContent = {
                             if (deck.id == state.selectedDeck.value?.id)
-                                Icon(Icons.Default.Check, null)
+                                Icon(Icons.Default.Check, null, tint = StudyTint.Kanji.color)
                         },
                         onClick = { state.selectedDeck.value = deck },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        // The picked deck in a soft kanji red.
+                        colors = ListItemDefaults.colors(
+                            containerColor = if (deck.id == state.selectedDeck.value?.id) StudyTint.Kanji.soft
+                            else MaterialTheme.colorScheme.background
+                        )
                     )
                 }
             }

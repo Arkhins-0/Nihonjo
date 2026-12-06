@@ -19,7 +19,7 @@ fun GrammarPointScreen(
     GrammarPointScreenUI(
         state = viewModel.state.collectAsState(),
         navigateBack = { mainNavigationState.navigateBack() },
-        onPractise = { mainNavigationState.navigate(MainDestination.GrammarStudy(listOf(pointId))) }
+        onPractise = { mainNavigationState.navigate(MainDestination.GrammarStudy(listOf(pointId), lessonSeen = true)) }
     )
 
 }

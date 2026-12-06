@@ -113,7 +113,8 @@ private class SyncEnabledState(
             }
         }
         if (initialStateIssue == null) {
-            coroutineScope.launch { intentJobChannel.send(IntentData(SyncIntent.Refresh)) }
+            // Sign-in and app start sync on their own: upload, download, or ask on a real conflict.
+            coroutineScope.launch { intentJobChannel.send(IntentData(SyncIntent.Sync)) }
         }
     }
 

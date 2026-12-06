@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A solid words colour tile, for the widget previews. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/study_widget_words" />
+    <corners android:radius="8dp" />
+</shape>

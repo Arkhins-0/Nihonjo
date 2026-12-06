@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings
 
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.FuriganaSettingItem
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -69,6 +70,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.DailyResetTimeSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.DefaultHomeTabSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.HapticsSettingItem
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.PitchLineSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.SystemFontSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.ThemeSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.VoiceSettingItem
@@ -198,6 +200,8 @@ fun List<SettingsScreenContract.ListItem>.studyAndLook():
         is DailyResetTimeSettingItem -> 1
         is SystemFontSettingItem -> 2
         is DefaultHomeTabSettingItem -> 3
+        is FuriganaSettingItem -> 4
+        is PitchLineSettingItem -> 5
         else -> -1
     }
     fun studyOrder(item: SettingsScreenContract.ListItem): Int = when (item) {
@@ -312,8 +316,9 @@ fun SettingsRow(
                     Text(
                         text = value,
                         style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Bold,
+                        // The current choice in the row's own colour.
+                        color = tint,
                         maxLines = 1,
                         modifier = Modifier.widthIn(max = 120.dp)
                     )
@@ -342,7 +347,9 @@ fun SettingsSwitchRow(
                 checked = isEnabled,
                 onCheckedChange = { onToggled() },
                 colors = SwitchDefaults.colors(
-                    uncheckedTrackColor = MaterialTheme.colorScheme.background
+                    uncheckedTrackColor = MaterialTheme.colorScheme.background,
+                    // On, the switch takes the colour of the row's tile.
+                    checkedTrackColor = settingsTint(glyph)
                 )
             )
         }
@@ -452,7 +459,7 @@ fun settingsTint(glyph: String): Color = when (glyph) {
     "日", "鈴", "声" -> StudyTint.Grammar.light
     "色", "情", "計", "析" -> SettingsGrey
     "時", "同" -> StudyTint.Skill.light
-    "字", "案" -> StudyTint.Sentences.light
+    "字", "案", "読" -> StudyTint.Sentences.light
     "家" -> SettingsOrange
     "記", "落" -> StudyTint.Words.light
     "人" -> StudyTint.Dialogue.light
@@ -475,25 +482,33 @@ fun <T> SettingsPreferencePickerDialog(
         onDismissRequest = onDismissRequest,
         title = { Text(title) },
         content = {
+            // Settings are teal: the picked option is a soft teal card with a tick, the others outlined.
             options.forEach {
                 val isOptionSelected = selected == it
-                ListItem(
-                    headlineContent = {
-                        Text(resolveString(it.titleResolver))
-                    },
-                    trailingContent = {
-                        if (isOptionSelected) Icon(Icons.Default.Check, null)
-                    },
-                    colors = ListItemDefaults.colors(
-                        containerColor = when {
-                            isOptionSelected -> MaterialTheme.colorScheme.surfaceVariant
-                            else -> MaterialTheme.colorScheme.surface
-                        }
-                    ),
-                    modifier = Modifier
-                        .clip(MaterialTheme.shapes.large)
+                val shape = RoundedCornerShape(16.dp)
+                Row(
+                    modifier = Modifier.fillMaxWidth()
+                        .padding(vertical = 3.dp)
+                        .clip(shape)
+                        .background(if (isOptionSelected) StudyTint.Skill.soft else Color.Transparent)
+                        .border(
+                            1.dp,
+                            if (isOptionSelected) StudyTint.Skill.color.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant,
+                            shape
+                        )
                         .clickable { selected = it }
-                )
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = resolveString(it.titleResolver),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = if (isOptionSelected) FontWeight.Bold else null,
+                        color = if (isOptionSelected) StudyTint.Skill.color else MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (isOptionSelected) Icon(Icons.Default.Check, null, tint = StudyTint.Skill.color)
+                }
             }
         },
         buttons = {

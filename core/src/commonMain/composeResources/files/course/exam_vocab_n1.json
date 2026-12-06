@@ -1,0 +1,1359 @@
+{
+ "level": "N1",
+ "context": [
+  {
+   "id": "n1-ctx-001",
+   "sentence": "両社[りょうしゃ]の間[あいだ]には長年[ながねん]の（　）があり、合併[がっぺい]交渉[こうしょう]は行[い]き詰[づ]まった。",
+   "choices": [
+    "執着[しゅうちゃく]",
+    "固執[こしつ]",
+    "執念[しゅうねん]",
+    "確執[かくしつ]"
+   ],
+   "answer": 3,
+   "en": "There was long-standing discord between the two companies, and the merger talks reached a deadlock.",
+   "reasons": [
+    "執着 = attachment, clinging to something; one-sided, not between two parties.",
+    "固執 = sticking stubbornly to an idea; not something 'between' two firms.",
+    "執念 = tenacity, obsession; belongs to one person, not a relationship.",
+    "確執 = deep-rooted discord between parties; fits 両社の間に."
+   ]
+  },
+  {
+   "id": "n1-ctx-002",
+   "sentence": "その政治家[せいじか]の発言[はつげん]は誤解[ごかい]を（　）恐[おそ]れがあるとして、批判[ひはん]を浴[あ]びた。",
+   "choices": [
+    "誘[さそ]う",
+    "及[およ]ぼす",
+    "招[まね]く",
+    "促[うなが]す"
+   ],
+   "answer": 2,
+   "en": "The politician's remark was criticised as liable to cause misunderstanding.",
+   "reasons": [
+    "誘う = to invite people or tempt; 誤解を誘う is not used.",
+    "及ぼす takes 影響 or 被害, not 誤解.",
+    "誤解を招く = to invite misunderstanding; the set phrase.",
+    "促す = to urge, prompt (action, growth); not used with 誤解."
+   ]
+  },
+  {
+   "id": "n1-ctx-003",
+   "sentence": "一部[いちぶ]の社員[しゃいん]の不正[ふせい]が発覚[はっかく]し、会社[かいしゃ]の信頼[しんらい]は（　）した。",
+   "choices": [
+    "墜落[ついらく]",
+    "失墜[しっつい]",
+    "落下[らっか]",
+    "低迷[ていめい]"
+   ],
+   "answer": 1,
+   "en": "Wrongdoing by some employees came to light, and the company's credibility collapsed.",
+   "reasons": [
+    "墜落 = a plane or object crashing down; physical, not trust.",
+    "失墜 = loss of trust or authority; 信頼が失墜する is the set phrase.",
+    "落下 = falling physically from a height; not trust.",
+    "低迷 = staying sluggish (sales, rankings); not a sudden loss of trust."
+   ]
+  },
+  {
+   "id": "n1-ctx-004",
+   "sentence": "交渉[こうしょう]は（　）を極[きわ]め、合意[ごうい]に至[いた]るまで半年[はんとし]を要[よう]した。",
+   "choices": [
+    "難関[なんかん]",
+    "難航[なんこう]",
+    "難点[なんてん]",
+    "難題[なんだい]"
+   ],
+   "answer": 1,
+   "en": "The negotiations ran into great difficulty, and it took half a year to reach an agreement.",
+   "reasons": [
+    "難関 = a difficult barrier (e.g. an exam); not used with を極める for talks.",
+    "難航 = difficult progress; 難航を極める = to be extremely difficult going.",
+    "難点 = a drawback; a negotiation doesn't 'reach the extreme of a drawback'.",
+    "難題 = a hard problem or demand; doesn't describe the course of talks."
+   ]
+  },
+  {
+   "id": "n1-ctx-005",
+   "sentence": "景気[けいき]の先行[さきゆ]きが（　）なため、企業[きぎょう]は設備[せつび]投資[とうし]に慎重[しんちょう]になっている。",
+   "choices": [
+    "不適切[ふてきせつ]",
+    "不用意[ふようい]",
+    "不本意[ふほんい]",
+    "不透明[ふとうめい]"
+   ],
+   "answer": 3,
+   "en": "Because the economic outlook is uncertain, companies are cautious about capital investment.",
+   "reasons": [
+    "不適切 = inappropriate; an outlook isn't 'inappropriate'.",
+    "不用意 = careless; describes actions or remarks.",
+    "不本意 = against one's wishes; describes a person's feelings.",
+    "先行きが不透明 = the outlook is unclear; the set phrase."
+   ]
+  },
+  {
+   "id": "n1-ctx-006",
+   "sentence": "彼女[かのじょ]は周囲[しゅうい]の反対[はんたい]にも（　）、自分[じぶん]の信念[しんねん]を貫[つらぬ]いた。",
+   "choices": [
+    "怠[おこた]らず",
+    "顧[かえり]みず",
+    "屈[くっ]せず",
+    "惜[お]しまず"
+   ],
+   "answer": 2,
+   "en": "Undaunted by the opposition around her, she stuck to her convictions.",
+   "reasons": [
+    "怠らず = without neglecting; takes を (努力を怠らず).",
+    "顧みず takes を (危険を顧みず); 反対にも顧みず is ungrammatical.",
+    "〜に屈せず = without giving in to; fits 反対にも.",
+    "惜しまず = without sparing (effort, money); takes を."
+   ]
+  },
+  {
+   "id": "n1-ctx-007",
+   "sentence": "長年[ながねん]の経験[けいけん]に（　）判断[はんだん]には、データだけでは得[え]られない価値[かち]がある。",
+   "choices": [
+    "裏切[うらぎ]られた",
+    "見積[みつ]もられた",
+    "打[う]ち切[き]られた",
+    "裏打[うらう]ちされた"
+   ],
+   "answer": 3,
+   "en": "Judgement backed by years of experience has a value that data alone cannot give.",
+   "reasons": [
+    "裏切られた = betrayed; experience doesn't betray judgement here.",
+    "見積もられた = estimated; judgement isn't estimated by experience.",
+    "打ち切られた = cut off, discontinued; contradicts 'has value'.",
+    "〜に裏打ちされた = backed up by; fits experience supporting judgement."
+   ]
+  },
+  {
+   "id": "n1-ctx-008",
+   "sentence": "事故[じこ]の原因[げんいん]を（　）に調査[ちょうさ]するよう、遺族[いぞく]は強[つよ]く求[もと]めた。",
+   "choices": [
+    "圧倒[あっとう]的[てき]",
+    "徹底[てってい]的[てき]",
+    "画期[かっき]的[てき]",
+    "断片[だんぺん]的[てき]"
+   ],
+   "answer": 1,
+   "en": "The bereaved families strongly demanded a thorough investigation into the cause of the accident.",
+   "reasons": [
+    "圧倒的 = overwhelming; used for wins or majorities, not investigations.",
+    "徹底的 = thorough; 徹底的に調査する is natural.",
+    "画期的 = groundbreaking; not how an investigation is carried out.",
+    "断片的 = fragmentary; families wouldn't demand a partial investigation."
+   ]
+  },
+  {
+   "id": "n1-ctx-009",
+   "sentence": "その作家[さっか]の文章[ぶんしょう]は（　）で、余計[よけい]な言葉[ことば]が一[ひと]つもない。",
+   "choices": [
+    "潔白[けっぱく]",
+    "完結[かんけつ]",
+    "清潔[せいけつ]",
+    "簡潔[かんけつ]"
+   ],
+   "answer": 3,
+   "en": "That writer's prose is concise, without a single unnecessary word.",
+   "reasons": [
+    "潔白 = innocent, of clean conscience; not for writing.",
+    "完結 = completed, concluded; not about having no extra words.",
+    "清潔 = hygienic, clean; physical cleanliness.",
+    "簡潔 = concise; matches 'no unnecessary words'."
+   ]
+  },
+  {
+   "id": "n1-ctx-010",
+   "sentence": "今回[こんかい]の調査[ちょうさ]では、（　）な量[りょう]のデータが集[あつ]められた。",
+   "choices": [
+    "盛大[せいだい]",
+    "寛大[かんだい]",
+    "膨大[ぼうだい]",
+    "偉大[いだい]"
+   ],
+   "answer": 2,
+   "en": "This survey gathered an enormous amount of data.",
+   "reasons": [
+    "盛大 = grand, lavish (parties, ceremonies); not amounts.",
+    "寛大 = generous, lenient; describes people.",
+    "膨大 = enormous (amount); 膨大な量 is the set phrase.",
+    "偉大 = great (people, achievements); not amounts."
+   ]
+  },
+  {
+   "id": "n1-ctx-011",
+   "sentence": "試合[しあい]終了[しゅうりょう]間際[まぎわ]の逆転[ぎゃくてん]に、観客[かんきゃく]は（　）した。",
+   "choices": [
+    "熱望[ねつぼう]",
+    "熱演[ねつえん]",
+    "熱狂[ねっきょう]",
+    "熱意[ねつい]"
+   ],
+   "answer": 2,
+   "en": "The crowd went wild at the comeback just before the end of the match.",
+   "reasons": [
+    "熱望 = to long for; you can't long for something that just happened.",
+    "熱演 = an impassioned performance; done by performers, not the crowd.",
+    "熱狂する = to go wild with excitement; fits a crowd reacting.",
+    "熱意 = enthusiasm; a noun, not used with した."
+   ]
+  },
+  {
+   "id": "n1-ctx-012",
+   "sentence": "彼[かれ]は自[みずか]らの非[ひ]を（　）認[みと]め、関係者[かんけいしゃ]に謝罪[しゃざい]した。",
+   "choices": [
+    "快[こころよ]く",
+    "潔[いさぎよ]く",
+    "甚[はなは]だしく",
+    "慌[あわ]ただしく"
+   ],
+   "answer": 1,
+   "en": "He gracefully admitted his own fault and apologised to those involved.",
+   "reasons": [
+    "快く = willingly, gladly; odd for admitting a fault.",
+    "潔く = without excuses, gracefully; 非を潔く認める is natural.",
+    "甚だしく = extremely (usually of something bad); not a manner of admitting.",
+    "慌ただしく = hurriedly, busily; doesn't fit a sincere admission."
+   ]
+  },
+  {
+   "id": "n1-ctx-013",
+   "sentence": "予算[よさん]の（　）を受[う]けて、計画[けいかく]の一部[いちぶ]を見送[みおく]ることになった。",
+   "choices": [
+    "削減[さくげん]",
+    "削除[さくじょ]",
+    "控除[こうじょ]",
+    "免除[めんじょ]"
+   ],
+   "answer": 0,
+   "en": "Following the budget cuts, part of the plan was shelved.",
+   "reasons": [
+    "削減 = reduction, cut; 予算の削減 is the usual phrase.",
+    "削除 = deletion (text, data); a budget isn't deleted.",
+    "控除 = deduction (tax); not a budget cut.",
+    "免除 = exemption (fees, duties); doesn't fit a budget."
+   ]
+  },
+  {
+   "id": "n1-ctx-014",
+   "sentence": "東洋[とうよう]と西洋[せいよう]の文化[ぶんか]が（　）して、独特[どくとく]の建築[けんちく]様式[ようしき]が生[う]まれた。",
+   "choices": [
+    "融合[ゆうごう]",
+    "融資[ゆうし]",
+    "融通[ゆうずう]",
+    "溶解[ようかい]"
+   ],
+   "answer": 0,
+   "en": "Eastern and Western cultures fused, giving rise to a unique architectural style.",
+   "reasons": [
+    "融合 = fusion, blending; 文化が融合する is natural.",
+    "融資 = financing, a loan; unrelated.",
+    "融通 = flexibility, lending; not cultures blending.",
+    "溶解 = dissolving (chemistry); physical, not cultural."
+   ]
+  },
+  {
+   "id": "n1-ctx-015",
+   "sentence": "会議[かいぎ]は議論[ぎろん]が（　）し、結論[けつろん]が出[で]ないまま終[お]わった。",
+   "choices": [
+    "紛失[ふんしつ]",
+    "紛糾[ふんきゅう]",
+    "追及[ついきゅう]",
+    "糾明[きゅうめい]"
+   ],
+   "answer": 1,
+   "en": "The discussion became tangled, and the meeting ended without a conclusion.",
+   "reasons": [
+    "紛失 = loss of an item; unrelated.",
+    "紛糾 = to become tangled and chaotic; 議論が紛糾する is the set phrase.",
+    "追及 = pressing for answers; done by someone to someone, not by a 議論.",
+    "糾明 = investigating fully; not what a debate 'does'."
+   ]
+  },
+  {
+   "id": "n1-ctx-016",
+   "sentence": "彼[かれ]の説明[せつめい]には（　）が多[おお]く、聞[き]いている人[ひと]は納得[なっとく]できなかった。",
+   "choices": [
+    "矛盾[むじゅん]",
+    "抵抗[ていこう]",
+    "根拠[こんきょ]",
+    "前提[ぜんてい]"
+   ],
+   "answer": 0,
+   "en": "His explanation was full of contradictions, and the listeners weren't convinced.",
+   "reasons": [
+    "矛盾 = contradiction; explains why people weren't convinced.",
+    "抵抗 = resistance; an explanation doesn't contain resistance.",
+    "根拠 = grounds, evidence; many grounds would make it convincing.",
+    "前提 = premise; many premises don't explain the failure to convince."
+   ]
+  },
+  {
+   "id": "n1-ctx-017",
+   "sentence": "長引[ながび]く不況[ふきょう]で、地方[ちほう]の商店街[しょうてんがい]は（　）の一途[いっと]をたどっている。",
+   "choices": [
+    "衰退[すいたい]",
+    "撤退[てったい]",
+    "引退[いんたい]",
+    "辞退[じたい]"
+   ],
+   "answer": 0,
+   "en": "With the prolonged recession, local shopping streets are in steady decline.",
+   "reasons": [
+    "衰退の一途をたどる = to keep declining; the set phrase.",
+    "撤退 = withdrawal; a shopping street doesn't withdraw.",
+    "引退 = retirement; for people.",
+    "辞退 = declining an offer; for people."
+   ]
+  },
+  {
+   "id": "n1-ctx-018",
+   "sentence": "新[あたら]しい技術[ぎじゅつ]が普及[ふきゅう]すれば、人手[ひとで]不足[ぶそく]の問題[もんだい]は（　）されるだろう。",
+   "choices": [
+    "解除[かいじょ]",
+    "和解[わかい]",
+    "緩慢[かんまん]",
+    "緩和[かんわ]"
+   ],
+   "answer": 3,
+   "en": "If the new technology spreads, the labour shortage should be eased.",
+   "reasons": [
+    "解除 = lifting (bans, alerts); a shortage isn't 'lifted'.",
+    "和解 = reconciliation; between people in dispute.",
+    "緩慢 = sluggish; an adjective, not used with される.",
+    "緩和 = easing, relief; 不足が緩和される is natural."
+   ]
+  },
+  {
+   "id": "n1-ctx-019",
+   "sentence": "彼女[かのじょ]の作品[さくひん]は、素人[しろうと]とは思[おも]えないほど（　）出来[でき]だった。",
+   "choices": [
+    "無難[ぶなん]な",
+    "粗末[そまつ]な",
+    "見事[みごと]な",
+    "稚拙[ちせつ]な"
+   ],
+   "answer": 2,
+   "en": "Her work was so splendid you'd never think an amateur made it.",
+   "reasons": [
+    "無難 = safe, passable; too weak for that praise.",
+    "粗末 = shabby; the opposite.",
+    "見事 = splendid; matches 'hard to believe an amateur made it'.",
+    "稚拙 = clumsy, childish; the opposite."
+   ]
+  },
+  {
+   "id": "n1-ctx-020",
+   "sentence": "事件[じけん]の（　）を明[あき]らかにするため、警察[けいさつ]は関係者[かんけいしゃ]から話[はなし]を聞[き]いている。",
+   "choices": [
+    "真意[しんい]",
+    "真価[しんか]",
+    "真心[まごころ]",
+    "真相[しんそう]"
+   ],
+   "answer": 3,
+   "en": "The police are questioning those involved to uncover the truth of the case.",
+   "reasons": [
+    "真意 = someone's true intention; belongs to a person, not an incident.",
+    "真価 = true worth; not for an incident.",
+    "真心 = sincerity; unrelated.",
+    "真相 = the real facts of a case; 事件の真相 is the set phrase."
+   ]
+  },
+  {
+   "id": "n1-ctx-021",
+   "sentence": "締[し]め切[き]りが迫[せま]っているのに、作業[さぎょう]は（　）進[すす]んでいない。",
+   "choices": [
+    "一向[いっこう]に",
+    "一概[いちがい]に",
+    "一様[いちよう]に",
+    "一斉[いっせい]に"
+   ],
+   "answer": 0,
+   "en": "The deadline is approaching, yet the work isn't progressing at all.",
+   "reasons": [
+    "一向に + negative = not at all; fits 進んでいない.",
+    "一概に + negative = can't say across the board; for generalising, not progress.",
+    "一様に = uniformly; doesn't fit a single task.",
+    "一斉に = all at once; doesn't fit a negative about progress."
+   ]
+  },
+  {
+   "id": "n1-ctx-022",
+   "sentence": "彼[かれ]の（　）な態度[たいど]に、周囲[しゅうい]の人々[ひとびと]は不快感[ふかいかん]を抱[いだ]いた。",
+   "choices": [
+    "謙虚[けんきょ]",
+    "寛容[かんよう]",
+    "横柄[おうへい]",
+    "誠実[せいじつ]"
+   ],
+   "answer": 2,
+   "en": "People around him were put off by his arrogant attitude.",
+   "reasons": [
+    "謙虚 = humble; wouldn't cause displeasure.",
+    "寛容 = tolerant; wouldn't cause displeasure.",
+    "横柄 = arrogant, overbearing; explains people's displeasure.",
+    "誠実 = sincere; wouldn't cause displeasure."
+   ]
+  },
+  {
+   "id": "n1-ctx-023",
+   "sentence": "何度[なんど]も同[おな]じ説明[せつめい]を求[もと]められ、さすがに（　）してきた。",
+   "choices": [
+    "恐縮[きょうしゅく]",
+    "辟易[へきえき]",
+    "感心[かんしん]",
+    "満喫[まんきつ]"
+   ],
+   "answer": 1,
+   "en": "Being asked for the same explanation again and again, I was getting thoroughly fed up.",
+   "reasons": [
+    "恐縮 = to feel obliged or embarrassed by kindness; the wrong feeling.",
+    "辟易する = to be fed up, sick of something; fits repeated requests.",
+    "感心 = to be impressed; doesn't fit repetition.",
+    "満喫 = to enjoy fully; the opposite feeling."
+   ]
+  },
+  {
+   "id": "n1-ctx-024",
+   "sentence": "この地域[ちいき]では、昔[むかし]ながらの祭[まつ]りが今[いま]も（　）と受[う]け継[つ]がれている。",
+   "choices": [
+    "堂々[どうどう]",
+    "黙々[もくもく]",
+    "脈々[みゃくみゃく]",
+    "刻々[こっこく]"
+   ],
+   "answer": 2,
+   "en": "In this area, the traditional festival is still handed down unbroken from generation to generation.",
+   "reasons": [
+    "堂々と = with dignity, openly; doesn't fit being passed down.",
+    "黙々と = silently (working); a festival isn't passed on silently.",
+    "脈々と = continuing unbroken; 脈々と受け継がれる is the set phrase.",
+    "刻々と = moment by moment (changing); for rapid change, not tradition."
+   ]
+  },
+  {
+   "id": "n1-ctx-025",
+   "sentence": "経営陣[けいえいじん]は、赤字[あかじ]部門[ぶもん]からの撤退[てったい]という（　）決断[けつだん]を下[くだ]した。",
+   "choices": [
+    "苦手[にがて]の",
+    "苦渋[くじゅう]の",
+    "苦情[くじょう]の",
+    "苦境[くきょう]の"
+   ],
+   "answer": 1,
+   "en": "Management made the painful decision to pull out of the loss-making division.",
+   "reasons": [
+    "苦手 = weak at, dislike; doesn't modify 決断.",
+    "苦渋の決断 = a painful, agonising decision; the set phrase.",
+    "苦情 = complaint; 苦情の決断 makes no sense.",
+    "苦境 = a predicament; you'd say 苦境の中での, not 苦境の決断."
+   ]
+  },
+  {
+   "id": "n1-ctx-026",
+   "sentence": "不祥事[ふしょうじ]が相次[あいつ]ぎ、社長[しゃちょう]は辞任[じにん]に（　）。",
+   "choices": [
+    "追[お]い込[こ]まれた",
+    "追[お]い越[こ]された",
+    "追[お]い払[はら]われた",
+    "追[お]い付[つ]かれた"
+   ],
+   "answer": 0,
+   "en": "After a string of scandals, the president was forced to resign.",
+   "reasons": [
+    "〜に追い込まれる = to be driven into (a bad outcome); fits forced resignation.",
+    "追い越す = to overtake; not used with 辞任に.",
+    "追い払う = to drive away; doesn't take 辞任に.",
+    "追い付く = to catch up with; doesn't fit."
+   ]
+  },
+  {
+   "id": "n1-ctx-027",
+   "sentence": "彼[かれ]は細部[さいぶ]にまで（　）作風[さくふう]で知[し]られる映画[えいが]監督[かんとく]だ。",
+   "choices": [
+    "届[とど]く",
+    "拘束[こうそく]する",
+    "逆[さか]らう",
+    "こだわる"
+   ],
+   "answer": 3,
+   "en": "He is a film director known for a style that is particular about every detail.",
+   "reasons": [
+    "届く = to reach; 細部に届く作風 is not a natural expression.",
+    "拘束する = to restrain, detain; takes を and means physical restraint.",
+    "逆らう = to go against; going against details makes no sense.",
+    "〜にこだわる = to be particular about; fits attention to detail."
+   ]
+  },
+  {
+   "id": "n1-ctx-028",
+   "sentence": "環境[かんきょう]保護[ほご]と経済[けいざい]成長[せいちょう]をいかに（　）させるかが課題[かだい]だ。",
+   "choices": [
+    "対立[たいりつ]",
+    "両立[りょうりつ]",
+    "自立[じりつ]",
+    "成立[せいりつ]"
+   ],
+   "answer": 1,
+   "en": "The challenge is how to make environmental protection compatible with economic growth.",
+   "reasons": [
+    "対立させる = to set against each other; not a goal anyone would seek.",
+    "AとBを両立させる = to make A and B coexist; fits the challenge.",
+    "自立 = independence; for a person or one thing, not two together.",
+    "成立 = to be established (laws, deals); doesn't fit two goals."
+   ]
+  },
+  {
+   "id": "n1-ctx-029",
+   "sentence": "足[あし]を痛[いた]めた彼[かれ]は、（　）ながらも最後[さいご]まで走[はし]り抜[ぬ]いた。",
+   "choices": [
+    "よろめき",
+    "ひらめき",
+    "ささやき",
+    "つぶやき"
+   ],
+   "answer": 0,
+   "en": "Though he had hurt his leg and was staggering, he ran all the way to the finish.",
+   "reasons": [
+    "よろめく = to stagger; fits running with an injured leg.",
+    "ひらめく = to have a flash of inspiration; unrelated to the injury.",
+    "ささやく = to whisper; unrelated to running hurt.",
+    "つぶやく = to mutter; unrelated to running hurt."
+   ]
+  },
+  {
+   "id": "n1-ctx-030",
+   "sentence": "その提案[ていあん]は、（　）実現[じつげん]不可能[ふかのう]というわけではない。",
+   "choices": [
+    "あながち",
+    "とっさに",
+    "いやに",
+    "ひいては"
+   ],
+   "answer": 0,
+   "en": "That proposal isn't necessarily impossible to carry out.",
+   "reasons": [
+    "あながち〜わけではない = not necessarily; fits the partial negative.",
+    "とっさに = on the spur of the moment; doesn't fit わけではない.",
+    "いやに = oddly, awfully; doesn't fit a partial negative.",
+    "ひいては = and by extension; links two things, not a negative."
+   ]
+  }
+ ],
+ "paraphrase": [
+  {
+   "id": "n1-par-001",
+   "sentence": "父[ちち]は休日[きゅうじつ]を【もっぱら】読書[どくしょ]をして過[す]ごしている。",
+   "choices": [
+    "たまに",
+    "主[おも]に",
+    "一人[ひとり]で",
+    "静[しず]かに"
+   ],
+   "answer": 1,
+   "en": "My father spends his days off mostly reading.",
+   "reasons": [
+    "たまに = occasionally; the opposite.",
+    "もっぱら = mainly, almost exclusively; same as 主に.",
+    "一人で = alone; who, not how much.",
+    "静かに = quietly; manner, not how much."
+   ]
+  },
+  {
+   "id": "n1-par-002",
+   "sentence": "資金[しきん]不足[ぶそく]のため、その計画[けいかく]は【頓挫[とんざ]した】。",
+   "choices": [
+    "途中[とちゅう]でだめになった",
+    "予定[よてい]どおり終[お]わった",
+    "大幅[おおはば]に変更[へんこう]された",
+    "正式[せいしき]に発表[はっぴょう]された"
+   ],
+   "answer": 0,
+   "en": "Because of a lack of funds, the plan fell through partway.",
+   "reasons": [
+    "頓挫する = to break down partway; same as 途中でだめになる.",
+    "Finishing as planned is the opposite.",
+    "Being changed means it continued in another form.",
+    "Being announced says nothing about failing."
+   ]
+  },
+  {
+   "id": "n1-par-003",
+   "sentence": "新[あたら]しい秘書[ひしょ]の仕事[しごと]ぶりは【そつがない】。",
+   "choices": [
+    "冷[つめ]たい感[かん]じがする",
+    "手落[てお]ちや無駄[むだ]がない",
+    "時間[じかん]がかかる",
+    "自信[じしん]がなさそうだ"
+   ],
+   "answer": 1,
+   "en": "The new secretary's work is flawless.",
+   "reasons": [
+    "Cold is about manner, not about mistakes.",
+    "そつがない = without slips or waste; same as 手落ちや無駄がない.",
+    "Slowness isn't what そつがない describes.",
+    "Lacking confidence is unrelated."
+   ]
+  },
+  {
+   "id": "n1-par-004",
+   "sentence": "しばらく黙[だま]っていた部長[ぶちょう]は、【おもむろに】口[くち]を開[ひら]いた。",
+   "choices": [
+    "ゆっくりと",
+    "突然[とつぜん]",
+    "怒[おこ]って",
+    "小[ちい]さな声[こえ]で"
+   ],
+   "answer": 0,
+   "en": "The manager, who had been silent for a while, slowly began to speak.",
+   "reasons": [
+    "おもむろに = slowly, deliberately; same as ゆっくりと.",
+    "突然 = suddenly; a common mistake, but the opposite of おもむろに.",
+    "怒って = angrily; mood, not pace.",
+    "小さな声で = quietly; volume, not pace."
+   ]
+  },
+  {
+   "id": "n1-par-005",
+   "sentence": "担当者[たんとうしゃ]は事故[じこ]の報告書[ほうこくしょ]を【つぶさに】読[よ]んだ。",
+   "choices": [
+    "細[こま]かく丁寧[ていねい]に",
+    "急[いそ]いで",
+    "何度[なんど]も",
+    "声[こえ]に出[だ]して"
+   ],
+   "answer": 0,
+   "en": "The person in charge read the accident report in detail.",
+   "reasons": [
+    "つぶさに = in full detail; same as 細かく丁寧に.",
+    "急いで = in a hurry; the opposite of careful.",
+    "何度も = many times; frequency, not detail.",
+    "声に出して = aloud; manner of reading, not detail."
+   ]
+  },
+  {
+   "id": "n1-par-006",
+   "sentence": "今度[こんど]の上司[じょうし]は【気[き]さくな】人[ひと]だ。",
+   "choices": [
+    "気[き]が短[みじか]い",
+    "物知[ものし]りな",
+    "口[くち]うるさい",
+    "親[した]しみやすい"
+   ],
+   "answer": 3,
+   "en": "My new boss is an easygoing, friendly person.",
+   "reasons": [
+    "気が短い = short-tempered; the wrong trait.",
+    "物知り = knowledgeable; not about approachability.",
+    "口うるさい = nagging; the opposite impression.",
+    "気さく = friendly, easy to approach; same as 親しみやすい."
+   ]
+  },
+  {
+   "id": "n1-par-007",
+   "sentence": "彼[かれ]のデザインは【斬新[ざんしん]だ】。",
+   "choices": [
+    "昔[むかし]風[ふう]だ",
+    "評価[ひょうか]が高[たか]い",
+    "発想[はっそう]がこれまでになく新[あたら]しい",
+    "丁寧[ていねい]に作[つく]られている"
+   ],
+   "answer": 2,
+   "en": "His design is strikingly original.",
+   "reasons": [
+    "昔風 = old-fashioned; the opposite.",
+    "Being highly rated may follow, but isn't the meaning.",
+    "斬新 = strikingly new and original; same meaning.",
+    "Careful work is about craft, not originality."
+   ]
+  },
+  {
+   "id": "n1-par-008",
+   "sentence": "その知[し]らせを聞[き]いて、彼女[かのじょ]は【愕然[がくぜん]とした】。",
+   "choices": [
+    "とても喜[よろこ]んだ",
+    "激[はげ]しく怒[おこ]った",
+    "ひどく驚[おどろ]いた",
+    "落[お]ち着[つ]いていた"
+   ],
+   "answer": 2,
+   "en": "She was stunned when she heard the news.",
+   "reasons": [
+    "喜ぶ = to be glad; the wrong feeling.",
+    "怒る = to be angry; the wrong feeling.",
+    "愕然とする = to be shocked, stunned; same as ひどく驚く.",
+    "落ち着く = to be calm; the opposite."
+   ]
+  },
+  {
+   "id": "n1-par-009",
+   "sentence": "患者[かんじゃ]の容体[ようだい]は【一刻[いっこく]を争[あらそ]う】。",
+   "choices": [
+    "医者[いしゃ]の意見[いけん]が分[わ]かれている",
+    "非常[ひじょう]に急[いそ]ぐ必要[ひつよう]がある",
+    "少[すこ]しずつ良[よ]くなっている",
+    "時間[じかん]が経[た]てば落[お]ち着[つ]く"
+   ],
+   "answer": 1,
+   "en": "The patient's condition is critical; every second counts.",
+   "reasons": [
+    "争う here isn't about disagreement between doctors.",
+    "一刻を争う = every moment counts; same as 非常に急ぐ必要がある.",
+    "Improving gradually is the opposite of urgent.",
+    "Settling with time is the opposite of urgent."
+   ]
+  },
+  {
+   "id": "n1-par-010",
+   "sentence": "部長[ぶちょう]のあいさつは【冗長[じょうちょう]だった】。",
+   "choices": [
+    "正確[せいかく]だった",
+    "面白[おもしろ]かった",
+    "無駄[むだ]に長[なが]かった",
+    "短[みじか]すぎた"
+   ],
+   "answer": 2,
+   "en": "The manager's speech was long-winded.",
+   "reasons": [
+    "正確 = accurate; unrelated to length.",
+    "面白い = interesting; usually the opposite impression.",
+    "冗長 = needlessly long; same as 無駄に長い.",
+    "短すぎる = too short; the opposite."
+   ]
+  },
+  {
+   "id": "n1-par-011",
+   "sentence": "社長[しゃちょう]は報告[ほうこく]を聞[き]いて【いささか】不満[ふまん]そうだった。",
+   "choices": [
+    "とても",
+    "少[すこ]し",
+    "明[あき]らかに",
+    "いつも"
+   ],
+   "answer": 1,
+   "en": "The president looked a little dissatisfied after hearing the report.",
+   "reasons": [
+    "とても = very; too strong.",
+    "いささか = a little, somewhat; same as 少し.",
+    "明らかに = clearly; about how obvious, not degree.",
+    "いつも = always; frequency, not degree."
+   ]
+  },
+  {
+   "id": "n1-par-012",
+   "sentence": "両国[りょうこく]の関係[かんけい]は【ひところ】より改善[かいぜん]した。",
+   "choices": [
+    "以前[いぜん]のある時期[じき]",
+    "当初[とうしょ]の予想[よそう]",
+    "他[ほか]の国[くに]",
+    "当初[とうしょ]の目標[もくひょう]"
+   ],
+   "answer": 0,
+   "en": "Relations between the two countries have improved compared with a while back.",
+   "reasons": [
+    "ひところ = a certain time in the past; same as 以前のある時期.",
+    "The initial forecast is a prediction, not a past period.",
+    "Other countries is a comparison of place, not time.",
+    "The initial goal is a target, not a past period."
+   ]
+  },
+  {
+   "id": "n1-par-013",
+   "sentence": "その提案[ていあん]は【一考[いっこう]に値[あたい]する】。",
+   "choices": [
+    "考[かんが]えてみる価値[かち]がある",
+    "一度[いちど]で決[き]めるべきだ",
+    "すぐに断[ことわ]るべきだ",
+    "費用[ひよう]がかかりすぎる"
+   ],
+   "answer": 0,
+   "en": "That proposal is worth considering.",
+   "reasons": [
+    "一考に値する = worth thinking about; same meaning.",
+    "一 here isn't 'deciding at once'.",
+    "Rejecting at once is the opposite.",
+    "値 here means worth, not price."
+   ]
+  },
+  {
+   "id": "n1-par-014",
+   "sentence": "彼[かれ]は【ことさら】大[おお]きな声[こえ]で反対[はんたい]意見[いけん]を述[の]べた。",
+   "choices": [
+    "珍[めずら]しく",
+    "いつものように",
+    "わざと",
+    "思[おも]わず"
+   ],
+   "answer": 2,
+   "en": "He deliberately voiced his objection in a loud voice.",
+   "reasons": [
+    "珍しく = unusually for him; not intention.",
+    "いつものように = as usual; not intention.",
+    "ことさら = deliberately, pointedly; same as わざと.",
+    "思わず = involuntarily; the opposite of deliberate."
+   ]
+  },
+  {
+   "id": "n1-par-015",
+   "sentence": "式典[しきてん]の準備[じゅんび]は【万端[ばんたん]】整[ととの]った。",
+   "choices": [
+    "ほぼ",
+    "すべて",
+    "ようやく",
+    "急[いそ]いで"
+   ],
+   "answer": 1,
+   "en": "Preparations for the ceremony are all complete.",
+   "reasons": [
+    "ほぼ = almost; 万端 means nothing is missing.",
+    "万端 = every detail, all; same as すべて.",
+    "ようやく = finally; timing, not completeness.",
+    "急いで = in a hurry; manner, not completeness."
+   ]
+  },
+  {
+   "id": "n1-par-016",
+   "sentence": "彼女[かのじょ]は【かたくなに】取材[しゅざい]を拒[こば]んだ。",
+   "choices": [
+    "丁寧[ていねい]に",
+    "申[もう]し訳[わけ]なさそうに",
+    "何度[なんど]も",
+    "頑固[がんこ]に"
+   ],
+   "answer": 3,
+   "en": "She stubbornly refused the interview.",
+   "reasons": [
+    "丁寧に = politely; not stubbornness.",
+    "申し訳なさそうに = apologetically; a softer attitude.",
+    "何度も = many times; frequency, not attitude.",
+    "かたくなに = stubbornly, obstinately; same as 頑固に."
+   ]
+  },
+  {
+   "id": "n1-par-017",
+   "sentence": "新[あたら]しい制度[せいど]の【弊害[へいがい]】が指摘[してき]されている。",
+   "choices": [
+    "利点[りてん]",
+    "悪[わる]い影響[えいきょう]",
+    "目的[もくてき]",
+    "費用[ひよう]"
+   ],
+   "answer": 1,
+   "en": "The harmful effects of the new system are being pointed out.",
+   "reasons": [
+    "利点 = advantage; the opposite.",
+    "弊害 = harmful effect; same as 悪い影響.",
+    "目的 = purpose; not an effect.",
+    "費用 = cost; not the meaning of 弊害."
+   ]
+  },
+  {
+   "id": "n1-par-018",
+   "sentence": "彼[かれ]は相手[あいて]のミスに【すかさず】反撃[はんげき]した。",
+   "choices": [
+    "冷静[れいせい]に",
+    "激[はげ]しく",
+    "仕方[しかた]なく",
+    "すぐに"
+   ],
+   "answer": 3,
+   "en": "He struck back the instant his opponent made a mistake.",
+   "reasons": [
+    "冷静に = calmly; manner, not timing.",
+    "激しく = fiercely; strength, not timing.",
+    "仕方なく = reluctantly; attitude, not timing.",
+    "すかさず = without a moment's delay; same as すぐに."
+   ]
+  },
+  {
+   "id": "n1-par-019",
+   "sentence": "二人[ふたり]の会話[かいわ]は【たわいない】ものばかりだった。",
+   "choices": [
+    "信[しん]じられない",
+    "難[むずか]しい",
+    "悲[かな]しい",
+    "大[たい]したことのない"
+   ],
+   "answer": 3,
+   "en": "The two of them only talked about trivial things.",
+   "reasons": [
+    "信じられない = unbelievable; not trivial.",
+    "難しい = difficult; the opposite of trivial chat.",
+    "悲しい = sad; unrelated.",
+    "たわいない = trivial, harmless; same as 大したことのない."
+   ]
+  },
+  {
+   "id": "n1-par-020",
+   "sentence": "事態[じたい]がここに至[いた]った【経緯[けいい]】を説明[せつめい]してください。",
+   "choices": [
+    "結果[けっか]",
+    "責任者[せきにんしゃ]",
+    "いきさつ",
+    "今後[こんご]の対策[たいさく]"
+   ],
+   "answer": 2,
+   "en": "Please explain how things came to this point.",
+   "reasons": [
+    "結果 = the outcome; 経緯 is the process leading to it.",
+    "責任者 = the person responsible; not the course of events.",
+    "経緯 = the course of events; same as いきさつ.",
+    "今後の対策 = future measures; 経緯 is about the past."
+   ]
+  },
+  {
+   "id": "n1-par-021",
+   "sentence": "彼女[かのじょ]は【しなやかな】動[うご]きで舞台[ぶたい]を舞[ま]った。",
+   "choices": [
+    "速[はや]くて力強[ちからづよ]い",
+    "大[おお]きくて目立[めだ]つ",
+    "ぎこちない",
+    "柔[やわ]らかくて美[うつく]しい"
+   ],
+   "answer": 3,
+   "en": "She danced across the stage with supple movements.",
+   "reasons": [
+    "Fast and powerful is a different quality.",
+    "Big and showy is a different quality.",
+    "ぎこちない = stiff, awkward; the opposite.",
+    "しなやか = supple, graceful; same as 柔らかくて美しい."
+   ]
+  },
+  {
+   "id": "n1-par-022",
+   "sentence": "今年[ことし]は各社[かくしゃ]の売[う]り上[あ]げが【軒並[のきな]み】落[お]ち込[こ]んだ。",
+   "choices": [
+    "わずかに",
+    "予想[よそう]どおり",
+    "どこもみな",
+    "一時的[いちじてき]に"
+   ],
+   "answer": 2,
+   "en": "This year sales fell across the board at every company.",
+   "reasons": [
+    "わずかに = slightly; degree, not range.",
+    "予想どおり = as expected; not range.",
+    "軒並み = across the board, all alike; same as どこもみな.",
+    "一時的に = temporarily; time, not range."
+   ]
+  },
+  {
+   "id": "n1-par-023",
+   "sentence": "【やみくもに】勉強[べんきょう]しても、成績[せいせき]は上[あ]がらない。",
+   "choices": [
+    "よく考[かんが]えずに",
+    "誰[だれ]にも知[し]られずに",
+    "一人[ひとり]で",
+    "夜遅[よるおそ]くに"
+   ],
+   "answer": 0,
+   "en": "Studying blindly won't raise your grades.",
+   "reasons": [
+    "やみくもに = blindly, without a plan; same as よく考えずに.",
+    "Secretly isn't the meaning.",
+    "Alone isn't the meaning.",
+    "Late at night isn't the meaning."
+   ]
+  },
+  {
+   "id": "n1-par-024",
+   "sentence": "平日[へいじつ]の昼間[ひるま]、温泉[おんせん]街[がい]は【閑散[かんさん]としている】。",
+   "choices": [
+    "人[ひと]が少[すく]なくて静[しず]かだ",
+    "古[ふる]くて汚[きたな]い",
+    "緑[みどり]が多[おお]い",
+    "にぎやかだ"
+   ],
+   "answer": 0,
+   "en": "On weekday afternoons the hot-spring town is quiet and deserted.",
+   "reasons": [
+    "閑散 = deserted, quiet with few people; same meaning.",
+    "Old and dirty is about condition, not crowds.",
+    "Lots of greenery is unrelated.",
+    "にぎやか = lively; the opposite."
+   ]
+  },
+  {
+   "id": "n1-par-025",
+   "sentence": "客[きゃく]の要求[ようきゅう]は【理不尽[りふじん]だ】。",
+   "choices": [
+    "細[こま]かすぎる",
+    "金額[きんがく]が大[おお]きい",
+    "急[きゅう]すぎる",
+    "筋[すじ]が通[とお]らない"
+   ],
+   "answer": 3,
+   "en": "The customer's demand is unreasonable.",
+   "reasons": [
+    "Too detailed is not the same as unreasonable.",
+    "A large amount is not the meaning.",
+    "Too sudden is not the meaning.",
+    "理不尽 = unreasonable, against logic; same as 筋が通らない."
+   ]
+  }
+ ],
+ "usage": [
+  {
+   "id": "n1-use-001",
+   "word": "踏[ふ]まえる",
+   "choices": [
+    "彼[かれ]は約束[やくそく]を踏[ふ]まえて、待[ま]ち合[あ]わせに来[こ]なかった。",
+    "山道[やまみち]を一歩[いっぽ]ずつ踏[ふ]まえて、頂上[ちょうじょう]を目指[めざ]した。",
+    "来年[らいねん]の春[はる]に結婚[けっこん]することを踏[ふ]まえた。",
+    "前回[ぜんかい]の会議[かいぎ]での議論[ぎろん]を踏[ふ]まえて、新[あたら]しい案[あん]を作成[さくせい]した。"
+   ],
+   "answer": 3,
+   "en": "We drew up a new proposal based on the discussion at the last meeting.",
+   "reasons": [
+    "Breaking a promise is 約束を破る.",
+    "Treading carefully up a path is 踏みしめる.",
+    "Deciding to marry is 決めた.",
+    "Correct: 〜を踏まえて = taking ~ into account, based on."
+   ]
+  },
+  {
+   "id": "n1-use-002",
+   "word": "煩[わずら]わしい",
+   "choices": [
+    "彼[かれ]は煩[わずら]わしい病気[びょうき]にかかり、長期間[ちょうきかん]入院[にゅういん]した。",
+    "この料理[りょうり]は味[あじ]が煩[わずら]わしくて、食[た]べにくい。",
+    "煩[わずら]わしい天気[てんき]が続[つづ]いて、洗濯物[せんたくもの]が乾[かわ]かない。",
+    "引[ひ]っ越[こ]しの際[さい]の役所[やくしょ]の手続[てつづ]きは、何[なに]かと煩[わずら]わしい。"
+   ],
+   "answer": 3,
+   "en": "The paperwork at the city office when you move is a hassle in all sorts of ways.",
+   "reasons": [
+    "A serious illness is 重い病気.",
+    "Food that is too rich is くどい or しつこい.",
+    "Gloomy wet weather is うっとうしい or じめじめした.",
+    "Correct: 煩わしい = troublesome, a bother (procedures, relationships)."
+   ]
+  },
+  {
+   "id": "n1-use-003",
+   "word": "打診[だしん]",
+   "choices": [
+    "取引先[とりひきさき]に、納期[のうき]を一週間[いっしゅうかん]延[の]ばせないか打診[だしん]した。",
+    "会議[かいぎ]の結果[けっか]を全社員[ぜんしゃいん]にメールで打診[だしん]した。",
+    "試験[しけん]に合格[ごうかく]したことを、真[ま]っ先[さき]に両親[りょうしん]に打診[だしん]した。",
+    "新[あたら]しいパソコンの性能[せいのう]を打診[だしん]するため、いくつかのソフトを動[うご]かした。"
+   ],
+   "answer": 0,
+   "en": "We sounded out our client about whether the delivery date could be pushed back a week.",
+   "reasons": [
+    "Correct: 打診 = sounding someone out on a proposal before deciding.",
+    "Sending results to everyone is 通知.",
+    "Telling parents good news is 報告.",
+    "Testing performance is 試す or テストする."
+   ]
+  },
+  {
+   "id": "n1-use-004",
+   "word": "細心[さいしん]",
+   "choices": [
+    "細心[さいしん]の情報[じょうほう]を得[え]るため、毎朝[まいあさ]ニュースを見[み]る。",
+    "薬品[やくひん]を扱[あつか]う際[さい]は、細心[さいしん]の注意[ちゅうい]を払[はら]わなければならない。",
+    "彼女[かのじょ]は細心[さいしん]の体型[たいけい]を保[たも]つため、毎日[まいにち]走[はし]っている。",
+    "計画[けいかく]を細心[さいしん]にわたって説明[せつめい]した。"
+   ],
+   "answer": 1,
+   "en": "When handling chemicals, you must pay the utmost attention.",
+   "reasons": [
+    "The latest information is 最新の情報.",
+    "Correct: 細心の注意 = meticulous care; the standard collocation.",
+    "A slim figure is 細身.",
+    "In full detail is 詳細にわたって."
+   ]
+  },
+  {
+   "id": "n1-use-005",
+   "word": "臨[のぞ]む",
+   "choices": [
+    "親[おや]は子[こ]どもの将来[しょうらい]の幸[しあわ]せを臨[のぞ]んでいる。",
+    "選手[せんしゅ]たちは万全[ばんぜん]の態勢[たいせい]で決勝戦[けっしょうせん]に臨[のぞ]んだ。",
+    "彼[かれ]は友人[ゆうじん]の家[いえ]に臨[のぞ]んで、夕食[ゆうしょく]をごちそうになった。",
+    "長年[ながねん]の夢[ゆめ]が臨[のぞ]んで、ついに自分[じぶん]の店[みせ]を開[ひら]いた。"
+   ],
+   "answer": 1,
+   "en": "The players went into the final fully prepared.",
+   "reasons": [
+    "Hoping for happiness is 望む (same reading, different kanji).",
+    "Correct: 〜に臨む = to face, take part in (an important event).",
+    "Visiting a friend is 訪ねる.",
+    "A dream coming true is 叶う."
+   ]
+  },
+  {
+   "id": "n1-use-006",
+   "word": "手[て]がける",
+   "choices": [
+    "落[お]とした財布[さいふ]を手[て]がけてくれた人[ひと]にお礼[れい]をした。",
+    "風邪[かぜ]をひいた母[はは]を一晩中[ひとばんじゅう]手[て]がけた。",
+    "彼[かれ]は手[て]がけた荷物[にもつ]を駅[えき]に忘[わす]れてきた。",
+    "この建築家[けんちくか]は、これまでに多[おお]くの公共[こうきょう]施設[しせつ]の設計[せっけい]を手[て]がけてきた。"
+   ],
+   "answer": 3,
+   "en": "This architect has designed many public facilities.",
+   "reasons": [
+    "Picking up a wallet is 拾う.",
+    "Nursing someone is 看病する.",
+    "Luggage you were carrying is 持っていた荷物.",
+    "Correct: 手がける = to work on, handle a project yourself."
+   ]
+  },
+  {
+   "id": "n1-use-007",
+   "word": "損[そこ]なう",
+   "choices": [
+    "古[ふる]くなった家具[かぐ]を損[そこ]なって、新[あたら]しいものを買[か]った。",
+    "彼[かれ]は試験[しけん]で実力[じつりょく]を損[そこ]なって、一位[いちい]になった。",
+    "大切[たいせつ]な書類[しょるい]を損[そこ]なってしまい、探[さが]しても見[み]つからない。",
+    "不用意[ふようい]な発言[はつげん]で、取引先[とりひきさき]の機嫌[きげん]を損[そこ]なってしまった。"
+   ],
+   "answer": 3,
+   "en": "My careless remark put our client in a bad mood.",
+   "reasons": [
+    "Getting rid of furniture is 捨てる or 処分する.",
+    "Showing your ability is 発揮する.",
+    "Losing a document is なくす.",
+    "Correct: 損なう = to harm, spoil (mood, health, image)."
+   ]
+  },
+  {
+   "id": "n1-use-008",
+   "word": "名残[なごり]",
+   "choices": [
+    "この町[まち]には、かつて城下町[じょうかまち]として栄[さか]えた名残[なごり]が今[いま]も見[み]られる。",
+    "彼女[かのじょ]は小説家[しょうせつか]として名残[なごり]を上[あ]げた。",
+    "名残[なごり]の時間[じかん]が少[すく]ないので、急[いそ]いでください。",
+    "夕食[ゆうしょく]の名残[なごり]を捨[す]てずに、翌日[よくじつ]に食[た]べた。"
+   ],
+   "answer": 0,
+   "en": "Traces of the town's past prosperity as a castle town can still be seen today.",
+   "reasons": [
+    "Correct: 名残 = lingering traces of the past.",
+    "Making a name is 名を上げる.",
+    "Remaining time is 残り時間.",
+    "Leftover food is 残り物."
+   ]
+  },
+  {
+   "id": "n1-use-009",
+   "word": "漠然[ばくぜん]",
+   "choices": [
+    "窓[まど]の外[そと]には漠然[ばくぜん]とした草原[そうげん]が広[ひろ]がっていた。",
+    "彼[かれ]は試験[しけん]に落[お]ちて、漠然[ばくぜん]と肩[かた]を落[お]とした。",
+    "将来[しょうらい]に対[たい]して漠然[ばくぜん]とした不安[ふあん]を抱[かか]えている若者[わかもの]は多[おお]い。",
+    "部屋[へや]が漠然[ばくぜん]としていて、どこに何[なに]があるかわからない。"
+   ],
+   "answer": 2,
+   "en": "Many young people feel a vague anxiety about the future.",
+   "reasons": [
+    "A vast plain is 広大な草原.",
+    "Slumping in dejection is がっくりと.",
+    "Correct: 漠然 = vague, hazy (feelings, ideas).",
+    "A cluttered room is 雑然としている."
+   ]
+  },
+  {
+   "id": "n1-use-010",
+   "word": "一環[いっかん]",
+   "choices": [
+    "彼[かれ]は一環[いっかん]して増税[ぞうぜい]に反対[はんたい]の立場[たちば]をとっている。",
+    "社員[しゃいん]研修[けんしゅう]の一環[いっかん]として、工場[こうじょう]の見学[けんがく]が行[おこな]われた。",
+    "家族[かぞく]が一環[いっかん]となって、小[ちい]さな店[みせ]を守[まも]ってきた。",
+    "この本[ほん]は一環読[よ]んだだけでは理解[りかい]できない。"
+   ],
+   "answer": 1,
+   "en": "A factory tour was held as part of staff training.",
+   "reasons": [
+    "Consistently is 一貫して.",
+    "Correct: 〜の一環として = as one part of a larger programme.",
+    "United as one is 一丸となって.",
+    "Reading once is 一回 or 一度."
+   ]
+  },
+  {
+   "id": "n1-use-011",
+   "word": "携[たずさ]わる",
+   "choices": [
+    "彼女[かのじょ]はいつも大[おお]きなかばんを携[たずさ]わって通勤[つうきん]している。",
+    "留学[りゅうがく]中[ちゅう]に多[おお]くの友人[ゆうじん]と携[たずさ]わることができた。",
+    "父[ちち]は三十年[さんじゅうねん]にわたって、地域[ちいき]医療[いりょう]に携[たずさ]わってきた。",
+    "彼[かれ]の意見[いけん]に携[たずさ]わって、計画[けいかく]を修正[しゅうせい]した。"
+   ],
+   "answer": 2,
+   "en": "My father has been involved in community medicine for thirty years.",
+   "reasons": [
+    "Carrying a bag is 携える or 持つ.",
+    "Getting to know friends is 知り合う.",
+    "Correct: 〜に携わる = to be engaged in a field of work.",
+    "Following an opinion is 従う."
+   ]
+  },
+  {
+   "id": "n1-use-012",
+   "word": "気兼[きが]ね",
+   "choices": [
+    "明日[あした]は大切[たいせつ]な試験[しけん]なので、気兼[きが]ねして早[はや]く寝[ね]よう。",
+    "彼[かれ]は気兼[きが]ねが強[つよ]く、一度[いちど]決[き]めたことは最後[さいご]までやり通[とお]す。",
+    "雨[あめ]が降[ふ]りそうで気兼[きが]ねなので、傘[かさ]を持[も]って行[い]く。",
+    "一人暮[ひとりぐ]らしを始[はじ]めてから、誰[だれ]にも気兼[きが]ねせずに生活[せいかつ]できるようになった。"
+   ],
+   "answer": 3,
+   "en": "Since I started living alone, I can live without worrying about bothering anyone.",
+   "reasons": [
+    "Going to bed early to be safe is 念のため.",
+    "Strong will is 意志が強い.",
+    "Worry about rain is 心配.",
+    "Correct: 気兼ね = holding back out of consideration for others."
+   ]
+  },
+  {
+   "id": "n1-use-013",
+   "word": "拍車[はくしゃ]をかける",
+   "choices": [
+    "観客[かんきゃく]は選手[せんしゅ]の勝利[しょうり]に拍車[はくしゃ]をかけて、大[おお]きな拍手[はくしゅ]を送[おく]った。",
+    "遅刻[ちこく]しそうになり、駅[えき]まで拍車[はくしゃ]をかけて走[はし]った。",
+    "円安[えんやす]が物価[ぶっか]の上昇[じょうしょう]に拍車[はくしゃ]をかけている。",
+    "新[あたら]しい法律[ほうりつ]に拍車[はくしゃ]をかけて、不正[ふせい]を防[ふせ]ぐ。"
+   ],
+   "answer": 2,
+   "en": "The weak yen is accelerating the rise in prices.",
+   "reasons": [
+    "Cheering is 喝采を送る; 拍車 isn't about clapping.",
+    "Running flat out is 全速力で.",
+    "Correct: 〜に拍車をかける = to speed up a trend.",
+    "Based on a law is 法律に基づいて."
+   ]
+  },
+  {
+   "id": "n1-use-014",
+   "word": "おろそか",
+   "choices": [
+    "仕事[しごと]が忙[いそが]しいからといって、家族[かぞく]との時間[じかん]をおろそかにしてはいけない。",
+    "思[おも]ったよりおろそかな値段[ねだん]で、良[よ]い品物[しなもの]が買[か]えた。",
+    "彼女[かのじょ]はおろそかな人柄[ひとがら]で、誰[だれ]からも好[す]かれている。",
+    "雨[あめ]が朝[あさ]からおろそかに降[ふ]り続[つづ]いている。"
+   ],
+   "answer": 0,
+   "en": "Being busy with work is no excuse for neglecting time with your family.",
+   "reasons": [
+    "Correct: おろそかにする = to neglect, treat carelessly.",
+    "A reasonable price is 手頃な値段.",
+    "A relaxed, generous nature is おおらかな.",
+    "Soft steady rain is しとしと."
+   ]
+  },
+  {
+   "id": "n1-use-015",
+   "word": "痛感[つうかん]",
+   "choices": [
+    "転[ころ]んで膝[ひざ]をすりむき、強[つよ]い痛感[つうかん]があった。",
+    "彼[かれ]の冗談[じょうだん]に痛感[つうかん]して、みんな大笑[おおわら]いした。",
+    "海外[かいがい]で働[はたら]いてみて、語学力[ごがくりょく]の大切[たいせつ]さを痛感[つうかん]した。",
+    "その映画[えいが]に痛感[つうかん]して、涙[なみだ]が止[と]まらなかった。"
+   ],
+   "answer": 2,
+   "en": "Working abroad made me keenly aware of how important language skills are.",
+   "reasons": [
+    "Physical pain is 痛み.",
+    "Laughing at a joke has nothing to do with 痛感.",
+    "Correct: 痛感する = to feel keenly, realise deeply (a lesson).",
+    "Being moved by a film is 感動する."
+   ]
+  },
+  {
+   "id": "n1-use-016",
+   "word": "抜[ぬ]かり",
+   "choices": [
+    "彼[かれ]は何事[なにごと]にも抜[ぬ]かりがなく、出張[しゅっちょう]の準備[じゅんび]も完璧[かんぺき]だった。",
+    "抜[ぬ]かりのない細[ほそ]い道[みち]を通[とお]って、近道[ちかみち]した。",
+    "祖父[そふ]は歯[は]に抜[ぬ]かりがなく、今[いま]も何[なん]でも食[た]べられる。",
+    "彼[かれ]は今日[きょう]も抜[ぬ]かりなく遅刻[ちこく]して、上司[じょうし]に叱[しか]られた。"
+   ],
+   "answer": 0,
+   "en": "He never overlooks anything, and his preparations for the business trip were perfect.",
+   "reasons": [
+    "Correct: 抜かりがない = nothing overlooked, fully prepared.",
+    "A shortcut path is 抜け道.",
+    "Having all your teeth is 歯が抜けていない.",
+    "Being late as usual is 相変わらず."
+   ]
+  },
+  {
+   "id": "n1-use-017",
+   "word": "相[あい]まって",
+   "choices": [
+    "美[うつく]しい景色[けしき]とおいしい料理[りょうり]が相[あい]まって、忘[わす]れられない旅[たび]になった。",
+    "二人[ふたり]は相[あい]まって、駅前[えきまえ]で待[ま]ち合[あ]わせをした。",
+    "雨[あめ]が強[つよ]く、相[あい]まって試合[しあい]は中止[ちゅうし]になった。",
+    "彼[かれ]とは考[かんが]え方[かた]が相[あい]まって、すぐに友達[ともだち]になれた。"
+   ],
+   "answer": 0,
+   "en": "The beautiful scenery and the delicious food together made it an unforgettable trip.",
+   "reasons": [
+    "Correct: AとBが相まって = A and B combining to produce an effect.",
+    "Arranging together is 示し合わせて.",
+    "As a result is そのため.",
+    "Thinking alike is 考え方が合って."
+   ]
+  },
+  {
+   "id": "n1-use-018",
+   "word": "未然[みぜん]",
+   "choices": [
+    "その計画[けいかく]は未然[みぜん]のまま終[お]わってしまった。",
+    "定期的[ていきてき]な点検[てんけん]によって、事故[じこ]を未然[みぜん]に防[ふせ]ぐことができる。",
+    "彼[かれ]は未然[みぜん]にレストランの席[せき]を予約[よやく]しておいた。",
+    "人々[ひとびと]は未然[みぜん]の大地[だいち]を切[き]り開[ひら]いて、畑[はたけ]を作[つく]った。"
+   ],
+   "answer": 1,
+   "en": "Regular inspections can prevent accidents before they happen.",
+   "reasons": [
+    "Left unfinished is 未完成.",
+    "Correct: 未然に防ぐ = to prevent before it happens; the set phrase.",
+    "Booking in advance is 事前に.",
+    "Undeveloped land is 未開の."
+   ]
+  },
+  {
+   "id": "n1-use-019",
+   "word": "意表[いひょう]を突[つ]く",
+   "choices": [
+    "部長[ぶちょう]は会議[かいぎ]で自分[じぶん]の意表[いひょう]を突[つ]いて、計画[けいかく]に反対[はんたい]した。",
+    "長[なが]い間[あいだ]の努力[どりょく]が意表[いひょう]を突[つ]いて、ついに合格[ごうかく]した。",
+    "そのチームは意表[いひょう]を突[つ]く作戦[さくせん]で、強豪[きょうごう]相手[あいて]に勝利[しょうり]を収[おさ]めた。",
+    "彼[かれ]は相手[あいて]の話[はなし]の意表[いひょう]を突[つ]いて、うなずきながら聞[き]いていた。"
+   ],
+   "answer": 2,
+   "en": "That team beat a powerful opponent with a strategy that took them by surprise.",
+   "reasons": [
+    "Stating your own view is 意見を述べる.",
+    "Effort paying off is 実を結ぶ.",
+    "Correct: 意表を突く = to catch someone off guard, do the unexpected.",
+    "Grasping the point is 要点をつかむ."
+   ]
+  },
+  {
+   "id": "n1-use-020",
+   "word": "是正[ぜせい]",
+   "choices": [
+    "先生[せんせい]は生徒[せいと]の作文[さくぶん]の誤字[ごじ]を赤[あか]ペンで是正[ぜせい]した。",
+    "政府[せいふ]は地域[ちいき]間[かん]の経済[けいざい]格差[かくさ]を是正[ぜせい]するための政策[せいさく]を打[う]ち出[だ]した。",
+    "壊[こわ]れた時計[とけい]を時計屋[とけいや]で是正[ぜせい]してもらった。",
+    "実験[じっけん]によって、彼[かれ]の仮説[かせつ]が正[ただ]しいことが是正[ぜせい]された。"
+   ],
+   "answer": 1,
+   "en": "The government announced a policy to correct economic disparities between regions.",
+   "reasons": [
+    "Fixing typos is 訂正 or 添削.",
+    "Correct: 是正 = correcting an unfair or improper situation (gaps, practices).",
+    "Repairing a watch is 修理.",
+    "Proving a hypothesis is 証明."
+   ]
+  }
+ ]
+}

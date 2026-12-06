@@ -33,3 +33,17 @@ export async function verifyIdToken(token) {
     throw error;
   }
 }
+
+/**
+ * The name and photo on the account (from Google sign-in), the ways it can sign in and whether its
+ * email is checked; read here rather than taken from the app.
+ */
+export async function getProfile(uid) {
+  const user = await auth().getUser(uid);
+  return {
+    displayName: user.displayName || "",
+    photoURL: user.photoURL || "",
+    providers: (user.providerData || []).map((p) => p.providerId),
+    emailVerified: Boolean(user.emailVerified),
+  };
+}

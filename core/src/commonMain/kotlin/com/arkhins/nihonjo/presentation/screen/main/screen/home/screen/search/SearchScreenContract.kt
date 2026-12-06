@@ -1,6 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search
 
 import androidx.compose.runtime.State
+import androidx.compose.ui.graphics.Path
+import com.arkhins.nihonjo.core.PointF
 import com.arkhins.nihonjo.core.app_data.DictionaryWordRef
 import com.arkhins.nihonjo.core.app_data.WordOfTheDay
 import com.arkhins.nihonjo.core.app_data.data.JapaneseWord
@@ -33,6 +35,7 @@ interface SearchScreenContract {
         val state: State<ScreenState>
         val radicalsState: State<RadicalSearchState>
         val home: State<DictionaryHome>
+        val drawState: State<DrawSearchState>
 
         fun search(input: String)
 
@@ -46,6 +49,9 @@ interface SearchScreenContract {
         // Added for performance issues, loaded list makes switching to screen junky
         fun loadRadicalsData()
         fun radicalsSearch(radicals: Set<String>)
+
+        /** Draw to search: the strokes on the pad so far (in the 109-unit kanji box); empty clears it. */
+        fun drawSearch(strokes: List<Path>)
 
     }
 
@@ -103,6 +109,12 @@ interface SearchScreenContract {
         ) : WordSource
     }
 
+    /** Draw to search: the kanji that look most like the drawing, best first. */
+    data class DrawSearchState(
+        val candidates: List<String> = emptyList(),
+        val isLoading: Boolean = false
+    )
+
     /** What the dictionary shows before anything is typed. */
     data class DictionaryHome(
         val wordOfTheDay: WordOfTheDay? = null,
@@ -134,6 +146,11 @@ interface SearchScreenContract {
             allRadicals: List<RadicalSearchListItem>,
             selectedRadicals: Set<String>
         ): List<RadicalSearchListItem>
+    }
+
+    interface DrawSearchUseCase {
+        /** The kanji closest to [strokes], each stroke as points in the 109-unit box. */
+        suspend fun search(strokes: List<List<PointF>>): List<String>
     }
 
     interface DictionaryHomeUseCase {

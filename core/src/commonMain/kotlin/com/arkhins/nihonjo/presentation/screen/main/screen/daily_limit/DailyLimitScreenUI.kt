@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.daily_limit
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.rounded.Add
@@ -152,7 +153,8 @@ fun DailyLimitScreenUI(
                 when {
                     selectedCombinedLimit -> {
                         InputColumn(
-                            limitItem = screenState.vocabCombined
+                            limitItem = screenState.vocabCombined,
+                            tint = StudyTint.Words
                         )
                     }
 
@@ -160,7 +162,8 @@ fun DailyLimitScreenUI(
                         screenState.vocabSeparate.forEach { (practiceType, limitItem) ->
                             InputColumn(
                                 title = resolveString(practiceType.titleResolver),
-                                limitItem = limitItem
+                                limitItem = limitItem,
+                                tint = StudyTint.Words
                             )
                         }
                     }
@@ -413,13 +416,17 @@ private fun CategoryContainer(
 @Composable
 private fun InputColumn(
     title: String? = null,
-    limitItem: LimitItem
+    limitItem: LimitItem,
+    /** Kanji limits in the kanji red, word limits in the word blue. */
+    tint: StudyTint = StudyTint.Kanji
 ) {
 
+    val shape = RoundedCornerShape(22.dp)
     Column(
         modifier = Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .clip(shape)
+            .background(tint.soft)
+            .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
             .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
@@ -427,7 +434,9 @@ private fun InputColumn(
         title?.let {
             Text(
                 text = it,
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = tint.color
             )
         }
 
@@ -484,7 +493,7 @@ private fun LimitInputRow(
         Row(
             modifier = Modifier
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+                .background(MaterialTheme.colorScheme.surface)
                 .then(
                     if (isValid) Modifier
                     else Modifier.border(1.5.dp, MaterialTheme.colorScheme.error, CircleShape)

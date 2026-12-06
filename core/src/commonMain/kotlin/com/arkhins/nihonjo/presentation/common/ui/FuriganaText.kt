@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.common.ui
 
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.remember
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.unit.Constraints
@@ -60,12 +63,13 @@ fun FuriganaText(
             furiganaString = furiganaString,
             contentTextStyle = coloredTextStyle,
             annotationTextStyle = coloredAnnotationStyle,
-            inlineContent = { index, text, annotation ->
+            inlineContent = { index, text, annotation, shift ->
                 DefaultInlineFurigana(
                     text = text,
                     annotation = annotation,
                     contentTextStyle = coloredTextStyle,
-                    annotationTextStyle = if (index in alwaysShownParts) shownAnnotationStyle else coloredAnnotationStyle
+                    annotationTextStyle = if (index in alwaysShownParts) shownAnnotationStyle else coloredAnnotationStyle,
+                    shift = shift
                 )
             }
         ),
@@ -97,13 +101,14 @@ fun ClickableFuriganaText(
             furiganaString = joined,
             contentTextStyle = coloredTextStyle,
             annotationTextStyle = coloredAnnotationStyle,
-            inlineContent = { _, text, annotation ->
+            inlineContent = { _, text, annotation, shift ->
                 ClickableInlineFurigana(
                     text = text,
                     annotation = annotation,
                     contentTextStyle = coloredTextStyle,
                     annotationTextStyle = coloredAnnotationStyle,
-                    onCLick = onClick
+                    onCLick = onClick,
+                    shift = shift
                 )
             }
         ),
@@ -149,12 +154,13 @@ private fun getInlineContent(
     furiganaString: FuriganaString,
     contentTextStyle: TextStyle,
     annotationTextStyle: TextStyle,
-    inlineContent: @Composable (index: Int, text: String, annotation: String) -> Unit = { _, text, annotation ->
+    inlineContent: @Composable (index: Int, text: String, annotation: String, shift: Dp) -> Unit = { _, text, annotation, shift ->
         DefaultInlineFurigana(
             text = text,
             annotation = annotation,
             contentTextStyle = contentTextStyle,
-            annotationTextStyle = annotationTextStyle
+            annotationTextStyle = annotationTextStyle,
+            shift = shift
         )
     }
 ): Map<String, InlineTextContent> {
@@ -201,21 +207,33 @@ private fun getInlineContent(
                 return when {
                     reading != null -> ((textWidths[neighbour] - reading) / 2).coerceAtLeast(0f)
                     // Plain kana or punctuation: a reading may hang over what the reading beyond
-                    // it doesn't need (わたし and えんぴつ share the は of 私は鉛筆; を in 果物を食べる
-                    // is all くだもの's), less a sliver, and at most a character's width.
-                    else -> (minOf(textWidths[neighbour] - reach(beyond), characterWidth) - characterWidth * 0.12f)
-                        .coerceAtLeast(0f)
+                    // it can't take (わたし and えんぴつ share the は of 私は鉛筆; を in 果物を食べる
+                    // is all くだもの's), less a sliver, and at most a character's width. The reading
+                    // beyond may hang to one side only, so all it could take is kept for it.
+                    else -> (minOf(textWidths[neighbour] - minOf(2 * reach(beyond), characterWidth * 0.75f), characterWidth) -
+                        characterWidth * 0.12f).coerceAtLeast(0f)
                 }
             }
             val before = room(index - 1, index - 2)
             val after = room(index + 1, index + 2)
             // At most three quarters of a character past each side, so that at the start of a
             // wrapped line it stays within the usual padding of a card.
-            val overhang = 2 * minOf(before ?: after ?: 0f, after ?: before ?: 0f, characterWidth * 0.75f)
+            val roomLeft = minOf(before ?: after ?: 0f, characterWidth * 0.75f)
+            val roomRight = minOf(after ?: before ?: 0f, characterWidth * 0.75f)
+            // Each side hangs as far as its own room lets it, evenly where both have room: with a
+            // single は after 湖 the reading みずうみ hangs mostly over その, not leaving a gap there
+            // because the other side was short of room.
+            val excess = (furiganaMeasures.width * 1.02f - textMeasures.width.toFloat() * 1.01f).coerceAtLeast(0f)
+            val total = minOf(excess, roomLeft + roomRight)
+            var left = minOf(roomLeft, total / 2)
+            val right = minOf(roomRight, total - left)
+            left = minOf(roomLeft, total - right)
             // The kanji take their own width exactly; they are drawn unclipped (see
             // DefaultInlineFurigana), so the extra tenth that once kept them from being cut off
             // isn't needed, and it was a gap between every two words with readings.
-            val itemWidthPx = max(textMeasures.width.toFloat() * 1.01f, furiganaMeasures.width * 1.02f - overhang)
+            val itemWidthPx = max(textMeasures.width.toFloat() * 1.01f, furiganaMeasures.width * 1.02f - left - right)
+            // The reading moves toward the side it hangs over more; the kanji stays centred.
+            val shift = with(density) { ((right - left) / 2).toDp() }
             val itemHeightPx = textMeasures.height + furiganaMeasures.height * 1.1f
 
             index to InlineTextContent(
@@ -225,7 +243,7 @@ private fun getInlineContent(
                     placeholderVerticalAlign = PlaceholderVerticalAlign.TextBottom
                 ),
                 children = {
-                    inlineContent(index, furiganaAnnotatedCharacter.text, annotation)
+                    inlineContent(index, furiganaAnnotatedCharacter.text, annotation, shift)
                 }
             )
         }
@@ -250,7 +268,8 @@ private fun DefaultInlineFurigana(
     text: String,
     annotation: String,
     contentTextStyle: TextStyle,
-    annotationTextStyle: TextStyle
+    annotationTextStyle: TextStyle,
+    shift: Dp = 0.dp
 ) {
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -264,7 +283,7 @@ private fun DefaultInlineFurigana(
             style = annotationTextStyle,
             maxLines = 1,
             softWrap = false,
-            modifier = Modifier.wrapContentWidth(unbounded = true),
+            modifier = Modifier.wrapContentWidth(unbounded = true).offset(x = shift),
             textAlign = TextAlign.Center
         )
         Text(
@@ -284,7 +303,8 @@ private fun ClickableInlineFurigana(
     annotation: String,
     contentTextStyle: TextStyle,
     annotationTextStyle: TextStyle,
-    onCLick: (text: String) -> Unit
+    onCLick: (text: String) -> Unit,
+    shift: Dp = 0.dp
 ) {
     // Each kanji opens on its own, so a joined word (十四) still opens 十 or 四.
     Column(
@@ -296,7 +316,7 @@ private fun ClickableInlineFurigana(
             style = annotationTextStyle,
             maxLines = 1,
             softWrap = false,
-            modifier = Modifier.weight(1f).wrapContentSize(Alignment.BottomCenter, unbounded = true)
+            modifier = Modifier.weight(1f).wrapContentSize(Alignment.BottomCenter, unbounded = true).offset(x = shift)
         )
         Row {
             text.forEach { letter ->

@@ -1,5 +1,9 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.vocab_card
 
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.SwitchDefaults
+import com.arkhins.nihonjo.presentation.common.editorial.softCard
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.unit.dp
@@ -133,15 +137,14 @@ private fun ScreenUI(
 
         ScreenContent(it, screenState) { screenState ->
 
-            val textFieldModifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.surface)
-                .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(16.dp))
+            // Each field in its own colour: kanji red, kana teal, meaning blue.
+            @Composable
+            fun fieldModifier(tint: StudyTint) = Modifier.fillMaxWidth().softCard(tint)
 
             CompactCheckBoxRow(
                 text = stringResource(Res.string.vocab_card_kanji),
-                checked = screenState.kanjiEnabled
+                checked = screenState.kanjiEnabled,
+                tint = StudyTint.Kanji
             )
 
             Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)) {
@@ -153,14 +156,15 @@ private fun ScreenUI(
                         ReadingSuggestionButton(
                             fieldValue = screenState.kanji,
                             options = screenState.kanjiOptions,
-                            enabled = screenState.kanjiOptions.isNotEmpty()
+                            enabled = screenState.kanjiOptions.isNotEmpty(),
+                            tint = StudyTint.Kanji
                         )
                     },
-                    modifier = textFieldModifier
+                    modifier = fieldModifier(StudyTint.Kanji)
                 )
             }
 
-            FieldLabel(stringResource(Res.string.vocab_card_kana))
+            FieldLabel(stringResource(Res.string.vocab_card_kana), StudyTint.Skill)
 
             Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)) {
                 AppTextField(
@@ -170,14 +174,15 @@ private fun ScreenUI(
                         ReadingSuggestionButton(
                             fieldValue = screenState.kana,
                             options = screenState.kanaOptions,
-                            enabled = screenState.kanaOptions.isNotEmpty()
+                            enabled = screenState.kanaOptions.isNotEmpty(),
+                            tint = StudyTint.Skill
                         )
                     },
-                    modifier = textFieldModifier
+                    modifier = fieldModifier(StudyTint.Skill)
                 )
             }
 
-            FieldLabel(stringResource(Res.string.vocab_card_meaning))
+            FieldLabel(stringResource(Res.string.vocab_card_meaning), StudyTint.Words)
 
             Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)) {
                 val meaning = screenState.meaningData.selectedMeaning
@@ -193,14 +198,16 @@ private fun ScreenUI(
                             readOnly = readOnly
                         )
                     },
-                    modifier = textFieldModifier
+                    modifier = fieldModifier(StudyTint.Words)
                 )
             }
 
             if (screenState.meaningData.dictionaryMeaning != null) {
                 CompactCheckBoxRow(
                     text = stringResource(Res.string.vocab_card_dictionary_meaning),
-                    checked = screenState.meaningData.useDictionaryMeaning
+                    checked = screenState.meaningData.useDictionaryMeaning,
+                    tint = StudyTint.Words,
+                    modifier = Modifier.padding(top = 8.dp)
                 )
             }
 
@@ -271,38 +278,46 @@ private fun ScreenUI(
 
 }
 
-/** A yes-or-no about the word, with a switch at the end. */
+/** A yes-or-no about the word on a soft card in the field's colour, with a switch at the end. */
 @Composable
 private fun CompactCheckBoxRow(
     text: String,
-    checked: MutableState<Boolean>
+    checked: MutableState<Boolean>,
+    tint: StudyTint,
+    modifier: Modifier = Modifier
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = EditorialMargin - 12.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .padding(horizontal = EditorialMargin)
+            .softCard(tint)
             .clickable { checked.value = checked.value.not() }
-            .padding(horizontal = 12.dp, vertical = 4.dp)
+            .padding(start = 14.dp, end = 10.dp, top = 4.dp, bottom = 4.dp)
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
+            color = tint.color,
             modifier = Modifier.weight(1f)
         )
-        Switch(checked = checked.value, onCheckedChange = { checked.value = it })
+        Switch(
+            checked = checked.value,
+            onCheckedChange = { checked.value = it },
+            colors = SwitchDefaults.colors(checkedTrackColor = tint.color)
+        )
     }
 }
 
-/** The name over a field. */
+/** The name over a field, in the field's colour. */
 @Composable
-private fun FieldLabel(text: String) {
+private fun FieldLabel(text: String, tint: StudyTint) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.Bold,
+        color = tint.color,
         modifier = Modifier.padding(start = EditorialMargin, end = EditorialMargin, top = 14.dp, bottom = 2.dp)
     )
 }
@@ -311,7 +326,8 @@ private fun FieldLabel(text: String) {
 private fun ReadingSuggestionButton(
     fieldValue: MutableState<String>,
     options: List<VocabCardReadingSuggestion>,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    tint: StudyTint
 ) {
 
     var expand by remember { mutableStateOf(false) }
@@ -320,7 +336,7 @@ private fun ReadingSuggestionButton(
         onClick = { expand = true },
         enabled = options.isNotEmpty() && enabled
     ) {
-        Icon(Icons.Default.ArrowDropDown, null)
+        Icon(Icons.Default.ArrowDropDown, null, tint = if (options.isNotEmpty() && enabled) tint.color else LocalContentColor.current)
 
         AppDropdownMenu(
             expanded = expand,
@@ -358,7 +374,7 @@ private fun MeaningSuggestionButton(
         onClick = { expand = true },
         enabled = options.isNotEmpty() && !readOnly
     ) {
-        Icon(Icons.Default.ArrowDropDown, null)
+        Icon(Icons.Default.ArrowDropDown, null, tint = if (options.isNotEmpty() && !readOnly) StudyTint.Words.color else LocalContentColor.current)
 
         AppDropdownMenu(
             expanded = expand,

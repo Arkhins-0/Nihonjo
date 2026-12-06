@@ -322,3 +322,19 @@ fun PartCard(
         }
     }
 }
+
+/** The tint's soft card by hand, as a modifier: background, a faint border in the colour, and the shape. */
+@Composable
+fun Modifier.softCard(tint: StudyTint, shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(16.dp)): Modifier =
+    clip(shape).background(tint.soft).border(1.dp, tint.color.copy(alpha = 0.22f), shape)
+
+/** A short note on a soft card in the tint: a warning in red, a tip in teal. */
+@Composable
+fun SoftNote(text: String, tint: StudyTint, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = modifier.fillMaxWidth().softCard(tint).padding(horizontal = 14.dp, vertical = 12.dp)
+    )
+}

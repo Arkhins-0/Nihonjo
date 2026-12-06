@@ -260,6 +260,12 @@ interface SpeechEngine {
 
     /** Opens the system screen that installs the Japanese voice. */
     fun installVoice()
+
+    /**
+     * Records [text] said by the women's voice to a .wav file at [path], for its pitch line when
+     * shadowing. [onDone] says whether it worked; engines that can't record say no.
+     */
+    fun synthesizeToFile(text: String, rate: Float, path: String, onDone: (Boolean) -> Unit) = onDone(false)
 }
 
 private val NoVoiceChoices: StateFlow<List<VoiceChoice>> = MutableStateFlow(emptyList())

@@ -1,5 +1,11 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.common.scenes
 
+import com.arkhins.nihonjo.presentation.common.ui.rememberReducedMotion
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.foundation.layout.requiredHeight
+import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -110,7 +116,7 @@ class SceneSpec(
 /** A piece of the example as a scene labels it: 手を洗う, "wash hands". */
 class SceneWord(val ja: String, val en: String?)
 
-/** The scene for a point's animation; points whose scene isn't drawn yet build their sentence. */
+/** The scene for a point's animation; `build`, and any scene not known, builds the sentence. */
 internal fun sceneSpec(scene: GrammarScene?): SceneSpec = when (scene?.scene) {
     "morph" -> morphScene(scene)
     "particle" -> ParticleScene
@@ -123,6 +129,18 @@ internal fun sceneSpec(scene: GrammarScene?): SceneSpec = when (scene?.scene) {
     "giving" -> GivingScene
     "goal" -> GoalScene
     "change" -> ChangeScene
+    "cause" -> CauseScene
+    "condition" -> ConditionScene
+    "contrast" -> ContrastScene
+    "feeling" -> FeelingScene
+    "stack" -> StackScene
+    "pick" -> PickScene
+    "evidence" -> EvidenceScene
+    "lens" -> LensScene
+    "voice" -> VoiceScene
+    "meter" -> MeterScene
+    "register" -> RegisterScene
+    "topic" -> TopicScene
     else -> BuildScene
 }
 
@@ -150,7 +168,14 @@ fun GrammarScenePlayer(
     val speech = koinInject<JapaneseSpeech>()
     val speakText = remember(example) { speakTextOfMarkup(example.ja) }
 
+    val reducedMotion = rememberReducedMotion()
     LaunchedEffect(point.id, plays) {
+        if (reducedMotion) {
+            // Animations off on the phone: the finished picture at once, still read aloud.
+            progress.snapTo(spec.beats)
+            if (plays > 0) speech.speak(speakText)
+            return@LaunchedEffect
+        }
         progress.snapTo(0f)
         delay(if (plays == 0) 450L else 150L)
         progress.animateTo(spec.landing, tween((spec.landing * BeatMillis).toInt(), easing = LinearEasing))
@@ -175,8 +200,25 @@ fun GrammarScenePlayer(
             .clickable { plays++ }
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp)
     ) {
-        Box(Modifier.fillMaxWidth().height(spec.stageHeight)) {
-            spec.stage(this, time, input)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            // Scenes are laid out for at least StageMinWidth; on a narrower card the stage is
+            // shrunk to fit, so the right-hand card is never cut off.
+            val full = maxWidth
+            val scale = (full / StageMinWidth).coerceAtMost(1f)
+            Box(Modifier.fillMaxWidth().height(spec.stageHeight * scale)) {
+                Box(
+                    Modifier.wrapContentWidth(Alignment.Start, unbounded = true)
+                        .requiredWidth(if (scale < 1f) StageMinWidth else full)
+                        .requiredHeight(spec.stageHeight)
+                        .graphicsLayer {
+                            scaleX = scale
+                            scaleY = scale
+                            transformOrigin = TransformOrigin(0f, 0f)
+                        }
+                ) {
+                    spec.stage(this, time, input)
+                }
+            }
             Icon(
                 imageVector = Icons.Outlined.Refresh,
                 contentDescription = "Play again",
@@ -206,6 +248,9 @@ fun GrammarScenePlayer(
         )
     }
 }
+
+/** The narrowest stage the scenes are laid out for; narrower cards scale it down. */
+private val StageMinWidth = 300.dp
 
 /** A piece of the example as the scene shows it: a word with its reading, or a run of kana. */
 class ScenePiece(

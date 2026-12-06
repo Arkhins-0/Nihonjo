@@ -39,7 +39,7 @@ enum class HomeScreenTab(
         analyticsName = "progress",
         glyph = "歩",
         titleResolver = { "Progress" },
-        content = { ProgressScreen() }
+        content = { ProgressScreen(mainNavigationState = it) }
     ),
     You(
         analyticsName = "you",

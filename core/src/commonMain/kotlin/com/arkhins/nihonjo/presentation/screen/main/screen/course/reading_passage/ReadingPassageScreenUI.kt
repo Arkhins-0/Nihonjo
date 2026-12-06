@@ -18,7 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.rememberLazyListState
 import kotlinx.coroutines.launch
-import androidx.compose.material3.LinearProgressIndicator
+import com.arkhins.nihonjo.presentation.common.ui.PulseBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -338,7 +338,7 @@ private fun QuestionBlock(
 
 /**
  * The whole passage read aloud, as a player row in the reading green: a round play button and
- * "Read aloud", with a running bar while it speaks. Nothing where there is no Japanese voice.
+ * "Read aloud", with bars that pulse while it speaks. Nothing where there is no Japanese voice.
  */
 @Composable
 private fun ReadAloudPlayer(text: SpeakText, tint: StudyTint) {
@@ -362,18 +362,7 @@ private fun ReadAloudPlayer(text: SpeakText, tint: StudyTint) {
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
-            if (speaking) {
-                LinearProgressIndicator(
-                    modifier = Modifier.fillMaxWidth().height(5.dp).clip(CircleShape),
-                    color = tint.color,
-                    trackColor = MaterialTheme.colorScheme.surfaceContainerHigh
-                )
-            } else {
-                Box(
-                    Modifier.fillMaxWidth().height(5.dp).clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                )
-            }
+            PulseBar(active = speaking, color = tint.color)
         }
     }
 }

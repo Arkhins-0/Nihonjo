@@ -31887,6 +31887,124 @@
       }
     ]
   },
+  "1307320": {
+    "kanji": [
+      {
+        "reading": "４日",
+        "priority": 658,
+        "tags": [
+          "spec1"
+        ],
+        "info": []
+      },
+      {
+        "reading": "四日",
+        "priority": 4254,
+        "tags": [
+          "ichi1"
+        ],
+        "info": []
+      }
+    ],
+    "kana": [
+      {
+        "reading": "よっか",
+        "priority": 658,
+        "no_kanji": false,
+        "restrict_to": [],
+        "tags": [
+          "ichi1",
+          "spec1"
+        ],
+        "info": []
+      }
+    ],
+    "senses": [
+      {
+        "glosses": [
+          "4th day of the month"
+        ],
+        "pos": [
+          "n"
+        ],
+        "kanji_only": [],
+        "kana_only": [],
+        "xref": [],
+        "antonym": [],
+        "field": [],
+        "misc": [],
+        "dialect": [],
+        "info": [],
+        "examples": [
+          {
+            "reading": "４日",
+            "sentence_id": 234999
+          }
+        ]
+      },
+      {
+        "glosses": [
+          "four days"
+        ],
+        "pos": [
+          "n"
+        ],
+        "kanji_only": [],
+        "kana_only": [],
+        "xref": [],
+        "antonym": [],
+        "field": [],
+        "misc": [],
+        "dialect": [],
+        "info": [],
+        "examples": [
+          {
+            "reading": "４日",
+            "sentence_id": 125908
+          }
+        ]
+      }
+    ],
+    "furigana": [
+      {
+        "text": "４日",
+        "reading": "よっか",
+        "parts": [
+          {
+            "t": "４",
+            "a": "よっ"
+          },
+          {
+            "t": "日",
+            "a": "か"
+          }
+        ]
+      },
+      {
+        "text": "四日",
+        "reading": "よっか",
+        "parts": [
+          {
+            "t": "四",
+            "a": "よっ"
+          },
+          {
+            "t": "日",
+            "a": "か"
+          }
+        ]
+      }
+    ],
+    "decks": [
+      {
+        "deck": "n5",
+        "kanji": "四日",
+        "kana": "よっか",
+        "definition": "four days, fourth day of the month",
+        "priority": null
+      }
+    ]
+  },
   "1307520": {
     "kanji": [
       {

@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.core.course
 
+import com.arkhins.nihonjo.core.listening.ListeningGuideFile
+import com.arkhins.nihonjo.core.listening.ListeningGuide
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
@@ -9,9 +11,19 @@ import com.arkhins.nihonjo.core.listening.ListeningItem
 import com.arkhins.nihonjo.core.listening.ListeningItemsFile
 import com.arkhins.nihonjo.core.listening.ListeningSounds
 import com.arkhins.nihonjo.core.logger.Logger
+import com.arkhins.nihonjo.core.content.ContentFileStore
+import com.arkhins.nihonjo.core.content.ContentManifest
+import com.arkhins.nihonjo.core.content.ContentState
+import com.arkhins.nihonjo.core.content.NoContentFileStore
 
-/** The grammar points and reading passages bundled with the app, read once and kept. */
-class CourseContentRepository {
+/**
+ * The grammar points, lessons, reading passages and listening items, read once and kept. Each
+ * file is the one built into the app, or a newer one downloaded from a content release
+ * (core/content) when there is one and it can be read.
+ */
+class CourseContentRepository(
+    private val store: ContentFileStore = NoContentFileStore
+) {
 
     private val json = Json { ignoreUnknownKeys = true }
     private val mutex = Mutex()
@@ -42,11 +54,44 @@ class CourseContentRepository {
         }
     }
 
+    private val examVocabCache = mutableMapOf<JlptLevel, com.arkhins.nihonjo.core.exam.ExamVocabFile>()
+
+    /** The exam's written vocabulary questions: words in context, paraphrase and usage. */
+    suspend fun examVocab(level: JlptLevel): com.arkhins.nihonjo.core.exam.ExamVocabFile = mutex.withLock {
+        examVocabCache.getOrPut(level) {
+            loadFile<com.arkhins.nihonjo.core.exam.ExamVocabFile>("exam_vocab_${level.fileSuffix}.json")
+                ?: com.arkhins.nihonjo.core.exam.ExamVocabFile()
+        }
+    }
+
+    private val textGrammarCache = mutableMapOf<JlptLevel, List<ReadingPassage>>()
+
+    /** 文章の文法: short texts with numbered blanks, in the reading passages' shape. */
+    suspend fun textGrammar(level: JlptLevel): List<ReadingPassage> = mutex.withLock {
+        textGrammarCache.getOrPut(level) {
+            loadFile<ReadingFile>("text_grammar_${level.fileSuffix}.json")?.passages ?: emptyList()
+        }
+    }
+
     private var lookalikesCache: List<LookalikeGroup>? = null
 
     /** Grammar look-alikes: patterns that get mixed up, each group with a which-one drill. */
     suspend fun lookalikes(): List<LookalikeGroup> = mutex.withLock {
         lookalikesCache ?: (loadFile<LookalikesFile>("lookalikes.json")?.groups ?: emptyList()).also { lookalikesCache = it }
+    }
+
+    private var numbersCache: List<NumberSet>? = null
+
+    /** The counters, dates and times of the numbers drill. */
+    suspend fun numberSets(): List<NumberSet> = mutex.withLock {
+        numbersCache ?: (loadFile<NumbersFile>("numbers.json")?.sets ?: emptyList()).also { numbersCache = it }
+    }
+
+    private var pitchCache: Map<String, List<Int>>? = null
+
+    /** Pitch accents of the deck words, "kanji|kana" to the accents ([PitchAccent]). */
+    suspend fun pitchAccents(): Map<String, List<Int>> = mutex.withLock {
+        pitchCache ?: (loadFile<PitchAccentsFile>("pitch_accents.json")?.words ?: emptyMap()).also { pitchCache = it }
     }
 
     private var soundsCache: ListeningSounds? = null
@@ -55,13 +100,35 @@ class CourseContentRepository {
 
     /** The JLPT-style listening items of [level]; empty when none are bundled for it. */
     suspend fun listeningItems(level: JlptLevel): List<ListeningItem> = mutex.withLock {
+        loadListeningGuide()
         listeningCache.getOrPut(level) {
             loadFile<ListeningItemsFile>("listening_${level.fileSuffix}.json")?.items ?: emptyList()
         }
     }
 
+    private var kanjiOrderLoaded = false
+
+    /** The kanji teaching order, read once and put in [CourseKanjiOrder.current] for everything that sorts kanji. */
+    suspend fun kanjiOrder(): KanjiOrder = mutex.withLock {
+        if (!kanjiOrderLoaded) {
+            loadFile<KanjiOrderFile>("kanji_order.json")?.let { CourseKanjiOrder.current = KanjiOrder.of(it) }
+            kanjiOrderLoaded = true
+        }
+        CourseKanjiOrder.current
+    }
+
+    private var guideLoaded = false
+
+    /** How each listening type goes and the skills' names: set into [ListeningGuide] for the screens. */
+    private suspend fun loadListeningGuide() {
+        if (guideLoaded) return
+        loadFile<ListeningGuideFile>("listening_guide.json")?.let { ListeningGuide.file = it }
+        guideLoaded = true
+    }
+
     /** The long/short word sets and casual-speech sentences of the listening sound drills. */
     suspend fun listeningSounds(): ListeningSounds = mutex.withLock {
+        loadListeningGuide()
         soundsCache ?: (loadFile<ListeningSounds>("listening_sounds.json") ?: ListeningSounds()).also { soundsCache = it }
     }
 
@@ -79,11 +146,71 @@ class CourseContentRepository {
     fun levelOfId(id: String): JlptLevel? =
         id.getOrNull(1)?.digitToIntOrNull()?.let { n -> JlptLevel.entries.find { it.number == n } }
 
+    private suspend inline fun <reified T> loadFile(name: String): T? {
+        val downloaded = downloadedText(name)
+        if (downloaded != null) {
+            try {
+                return json.decodeFromString<T>(downloaded)
+            } catch (e: Exception) {
+                Logger.d("downloaded $name can't be read, using the built-in one: ${e.message}")
+            }
+        }
+        return runCatching { json.decodeFromString<T>(bundledText(name)) }
+            .onFailure { Logger.d("course file $name not loaded: ${it.message}") }
+            .getOrNull()
+    }
+
     @OptIn(ExperimentalResourceApi::class)
-    private suspend inline fun <reified T> loadFile(name: String): T? = runCatching {
-        val bytes = Res.readBytes("files/course/$name")
-        json.decodeFromString<T>(bytes.decodeToString())
-    }.onFailure { Logger.d("course file $name not loaded: ${it.message}") }.getOrNull()
+    private suspend fun bundledText(name: String): String = Res.readBytes("files/course/$name").decodeToString()
+
+    /** The downloaded copy of [name] when it is newer than the built-in one. */
+    private suspend fun downloadedText(name: String): String? {
+        val installed = contentState().installed[name] ?: return null
+        val bundled = bundledManifest().files.find { it.name == name }?.version ?: 0
+        if (installed <= bundled) return null
+        return store.read(name)
+    }
+
+    private val stateMutex = Mutex()
+    private var stateCache: ContentState? = null
+    private var bundledManifestCache: ContentManifest? = null
+
+    /** What has been downloaded from content releases. */
+    suspend fun contentState(): ContentState = stateMutex.withLock {
+        stateCache ?: (store.read(ContentStateFile)
+            ?.let { runCatching { json.decodeFromString<ContentState>(it) }.getOrNull() }
+            ?: ContentState()).also { stateCache = it }
+    }
+
+    suspend fun saveContentState(state: ContentState) = stateMutex.withLock {
+        store.write(ContentStateFile, json.encodeToString(ContentState.serializer(), state))
+        stateCache = state
+    }
+
+    /** The versions of the course files built into this app (files/course/manifest.json). */
+    suspend fun bundledManifest(): ContentManifest = stateMutex.withLock {
+        bundledManifestCache ?: (runCatching { json.decodeFromString<ContentManifest>(bundledText("manifest.json")) }
+            .getOrNull() ?: ContentManifest()).also { bundledManifestCache = it }
+    }
+
+    /** New files were downloaded: read everything again on next use. */
+    suspend fun clearCaches() = mutex.withLock {
+        grammarCache.clear()
+        readingCache.clear()
+        examVocabCache.clear()
+        textGrammarCache.clear()
+        listeningCache.clear()
+        lookalikesCache = null
+        soundsCache = null
+        numbersCache = null
+        pitchCache = null
+        guideLoaded = false
+        kanjiOrderLoaded = false
+    }
+
+    private companion object {
+        const val ContentStateFile = "state.json"
+    }
 
     private fun patternKey(pattern: String): String = stripFuriganaMarkup(pattern)
         .filterNot { it == '〜' || it == '~' || it.isWhitespace() }

@@ -95,8 +95,22 @@ interface ExamSessionScreenContract {
             /** Exam day: the part being sat, when it started, and the end of the break before it, if on one. */
             val period: Int = 0,
             val periodStartedAt: Long = startedAt,
-            val breakUntil: Long? = null
+            val breakUntil: Long? = null,
+            /** Milliseconds spent on each question so far, and when the current one was shown. */
+            val spent: Map<String, Long> = emptyMap(),
+            val shownAt: Long = startedAt
         ) : ScreenState {
+            /**
+             * The time since [shownAt] added to the current question. Time on a break or a notice
+             * isn't a question's, and one stretch counts at most [MaxStretch] (the app left open).
+             */
+            fun tallied(now: Long): Taking {
+                if (breakUntil != null || notice != null) return copy(shownAt = now)
+                val id = exam.questions.getOrNull(current)?.id ?: return copy(shownAt = now)
+                val stretch = (now - shownAt).coerceIn(0, ExamSessionScreenContract.MaxStretch)
+                return copy(spent = spent + (id to (spent[id] ?: 0) + stretch), shownAt = now)
+            }
+
             val answeredCount: Int get() = exam.questions.count { answers[it.id]?.isNotEmpty() == true }
 
             val examDay: Boolean get() = exam.config.examDay
@@ -133,13 +147,20 @@ interface ExamSessionScreenContract {
             val passed: Boolean,
             val seconds: Long,
             val timedOut: Boolean,
-            val mistakes: MistakesState
+            val mistakes: MistakesState,
+            /** Milliseconds spent on each question, by id. */
+            val spent: Map<String, Long> = emptyMap()
         ) : ScreenState {
             val percent: Int get() = if (total == 0) 0 else correct * 100 / total
             val wrongSources: List<ExamSource>
                 get() = exam.questions.filter { !it.isCorrect(answers[it.id]) }.map { it.source }
                     .filter { it != ExamSource.None }.distinct()
         }
+    }
+
+    companion object {
+        /** The most one look at a question counts: longer, the app was most likely left open. */
+        const val MaxStretch = 10 * 60_000L
     }
 
     sealed interface MistakesState {
@@ -203,7 +224,9 @@ class ExamSessionViewModel(
 
     private suspend fun build(config: ExamConfig) {
         run {
-            val exam = builder.build(config)
+            val exam = if (config.redo) {
+                Exam(config, history.mistakeQuestions(config.levelNumber).mapIndexed { i, q -> q.copy(id = "q$i") })
+            } else builder.build(config)
             if (exam.questions.isEmpty()) {
                 _state.value = ExamSessionScreenContract.ScreenState.Empty
                 return
@@ -246,7 +269,10 @@ class ExamSessionViewModel(
             played = saved.played,
             period = saved.period,
             periodStartedAt = saved.periodStartedAt,
-            breakUntil = saved.breakUntil
+            breakUntil = saved.breakUntil,
+            spent = saved.spent,
+            // Time away isn't counted against the question.
+            shownAt = now()
         )
         when {
             saved.exam.config.examDay -> {
@@ -308,7 +334,7 @@ class ExamSessionViewModel(
     private fun timeUp(taking: ExamSessionScreenContract.ScreenState.Taking, whileAway: Boolean) {
         timer?.cancel()
         stopPlaying()
-        timedOut = taking.copy(secondsLeft = 0)
+        timedOut = taking.tallied(now()).copy(secondsLeft = 0)
         _state.value = ExamSessionScreenContract.ScreenState.TimeUp(
             title = taking.exam.config.title,
             answered = taking.answeredCount,
@@ -325,7 +351,7 @@ class ExamSessionViewModel(
     }
 
     override fun saveAndLeave(onSaved: () -> Unit) {
-        val taking = _state.value as? ExamSessionScreenContract.ScreenState.Taking ?: return onSaved()
+        val taking = (_state.value as? ExamSessionScreenContract.ScreenState.Taking ?: return onSaved()).tallied(now())
         timer?.cancel()
         saving?.cancel()
         stopPlaying()
@@ -339,7 +365,8 @@ class ExamSessionViewModel(
                     played = taking.played,
                     period = taking.period,
                     periodStartedAt = taking.periodStartedAt,
-                    breakUntil = taking.breakUntil
+                    breakUntil = taking.breakUntil,
+                    spent = taking.spent
                 )
             )
             onSaved()
@@ -349,7 +376,7 @@ class ExamSessionViewModel(
     /** Says plainly when a custom test has fewer questions than asked, and which parts are missing and why. */
     private fun shortfallNotice(exam: Exam): String? {
         val config = exam.config
-        if (config.mock) return null
+        if (config.mock || config.redo) return null
         val present = exam.questions.map { it.section }.toSet()
         val missing = config.sections.filter { it !in present }
         val short = exam.questions.size < config.questionCount
@@ -409,7 +436,8 @@ class ExamSessionViewModel(
                     played = taking.played,
                     period = taking.period,
                     periodStartedAt = taking.periodStartedAt,
-                    breakUntil = taking.breakUntil
+                    breakUntil = taking.breakUntil,
+                    spent = taking.spent
                 )
             )
         }
@@ -457,7 +485,7 @@ class ExamSessionViewModel(
                     return false
                 }
                 stopPlaying()
-                _state.value = taking.copy(breakUntil = endsAt + ExamDayShape.BreakMinutes * 60_000L)
+                _state.value = taking.tallied(minOf(now, endsAt)).copy(breakUntil = endsAt + ExamDayShape.BreakMinutes * 60_000L)
                 save()
                 continue
             }
@@ -476,6 +504,7 @@ class ExamSessionViewModel(
             period = period,
             periodStartedAt = at,
             breakUntil = null,
+            shownAt = at,
             current = taking.exam.periodRange(period).first,
             secondsLeft = secondsUntil(at + minutes * 60_000L, now())
         )
@@ -495,7 +524,7 @@ class ExamSessionViewModel(
             taking.isLastPart -> return finish()
             else -> {
                 stopPlaying()
-                _state.value = taking.copy(breakUntil = now + ExamDayShape.BreakMinutes * 60_000L)
+                _state.value = taking.tallied(now).copy(breakUntil = now + ExamDayShape.BreakMinutes * 60_000L)
                     .let { it.copy(secondsLeft = secondsUntil(it.breakUntil!!, now)) }
             }
         }
@@ -529,13 +558,13 @@ class ExamSessionViewModel(
             var target = index.coerceIn(0, it.exam.questions.lastIndex)
             if (!reachable.isEmpty()) target = target.coerceIn(reachable)
             if (it.oneWay && target < it.current) target = it.current
-            it.copy(current = target)
+            if (target == it.current) it else it.tallied(now()).copy(current = target)
         }
         playWhenShown()
     }
 
     override fun dismissNotice() {
-        _state.update { if (it is ExamSessionScreenContract.ScreenState.Taking) it.copy(notice = null) else it }
+        _state.update { if (it is ExamSessionScreenContract.ScreenState.Taking) it.copy(notice = null, shownAt = now()) else it }
         playWhenShown()
     }
 
@@ -549,7 +578,8 @@ class ExamSessionViewModel(
     }
 
     private fun finishInternal(timedOut: Boolean) {
-        val taking = _state.value as? ExamSessionScreenContract.ScreenState.Taking ?: return
+        val taking = (_state.value as? ExamSessionScreenContract.ScreenState.Taking ?: return)
+            .let { if (timedOut) it else it.tallied(now()) }
         timer?.cancel()
         saving?.cancel()
         stopPlaying()
@@ -575,12 +605,16 @@ class ExamSessionViewModel(
             passed = passed,
             seconds = seconds,
             timedOut = timedOut,
-            mistakes = ExamSessionScreenContract.MistakesState.Idle
+            mistakes = ExamSessionScreenContract.MistakesState.Idle,
+            spent = taking.spent
         )
 
         viewModelScope.launch {
             history.clearInProgress()
-            history.save(
+            // Wrong answers wait in "Redo my mistakes"; in a redo, right ones count towards leaving it.
+            history.recordMistakes(exam, taking.answers, now())
+            // A redo is practice, not a test: it stays out of the history and the pass predictor.
+            if (!exam.config.redo) history.save(
                 ExamAttempt(
                     finishedAt = now(),
                     title = exam.config.title,

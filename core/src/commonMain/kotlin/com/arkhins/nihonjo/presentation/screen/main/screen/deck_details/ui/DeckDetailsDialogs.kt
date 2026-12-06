@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import androidx.compose.foundation.border
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -27,6 +29,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -109,11 +112,18 @@ fun DeckDetailsFilterDialog(
 
 @Composable
 private fun FilterRow(data: FilterCheckboxRowData) {
+    val shown = data.valueState.value
+    val shape = MaterialTheme.shapes.medium
+    // A shown state is a soft card in its own colour (new, due, done); a hidden one is only outlined.
+    val background by animateColorAsState(if (shown) data.dotColor.copy(alpha = 0.14f) else Color.Transparent)
     Row(
         modifier = Modifier.fillMaxWidth()
-            .clip(MaterialTheme.shapes.small)
+            .padding(horizontal = 10.dp, vertical = 3.dp)
+            .clip(shape)
+            .background(background)
+            .border(1.dp, if (shown) data.dotColor.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant, shape)
             .clickable(onClick = { data.valueState.value = !data.valueState.value })
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
 
@@ -135,7 +145,8 @@ private fun FilterRow(data: FilterCheckboxRowData) {
                 true -> Icons.Default.Visibility
                 false -> Icons.Default.VisibilityOff
             },
-            contentDescription = null
+            contentDescription = null,
+            tint = if (shown) data.dotColor else MaterialTheme.colorScheme.onSurfaceVariant
         )
 
     }
@@ -201,6 +212,7 @@ fun DeckDetailsSortDialog(
                         Icon(
                             imageVector = Icons.AutoMirrored.Outlined.ArrowForward,
                             contentDescription = null,
+                            tint = StudyTint.Skill.color,
                             modifier = Modifier.graphicsLayer(rotationZ = rotation)
                         )
                     }
@@ -232,34 +244,37 @@ fun DeckDetailsLayoutDialog(
     ) {
 
         DeckDetailsLayout.entries.forEach {
-            Row(
-                modifier = Modifier.fillMaxWidth()
-                    .padding(horizontal = 10.dp)
-                    .clip(MaterialTheme.shapes.large)
-                    .clickable { selectedLayout = it }
-                    .padding(horizontal = 10.dp, vertical = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            SelectableRow(isSelected = selectedLayout == it, onClick = { selectedLayout = it }) {
                 IconButton(onClick = { selectedLayout = it }) {
                     Icon(
                         imageVector = when (selectedLayout) {
                             it -> Icons.Default.RadioButtonChecked
                             else -> Icons.Default.RadioButtonUnchecked
                         },
-                        contentDescription = null
+                        contentDescription = null,
+                        tint = if (selectedLayout == it) StudyTint.Skill.color else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 Text(resolveString(it.titleResolver))
             }
         }
 
+        // Kana groups: an outlined row like the options above, a soft teal card while on.
+        val kanaShape = MaterialTheme.shapes.medium
+        val kanaBackground by animateColorAsState(if (selectedKanaGroups) StudyTint.Skill.soft else Color.Transparent)
         Row(
             modifier = Modifier.fillMaxWidth()
-                .padding(horizontal = 10.dp)
-                .clip(MaterialTheme.shapes.large)
+                .padding(horizontal = 10.dp, vertical = 3.dp)
+                .clip(kanaShape)
+                .background(kanaBackground)
+                .border(
+                    1.dp,
+                    if (selectedKanaGroups) StudyTint.Skill.color.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant,
+                    kanaShape
+                )
                 .clickable { selectedKanaGroups = !selectedKanaGroups }
-                .padding(start = 20.dp, end = 10.dp)
-                .padding(vertical = 6.dp),
+                .padding(start = 16.dp, end = 10.dp)
+                .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
@@ -270,7 +285,11 @@ fun DeckDetailsLayoutDialog(
                     style = MaterialTheme.typography.bodySmall
                 )
             }
-            Switch(checked = selectedKanaGroups, onCheckedChange = { selectedKanaGroups = it })
+            Switch(
+                checked = selectedKanaGroups,
+                onCheckedChange = { selectedKanaGroups = it },
+                colors = SwitchDefaults.colors(checkedTrackColor = StudyTint.Skill.color)
+            )
         }
 
     }
@@ -309,19 +328,21 @@ private fun SelectableRow(
     content: @Composable RowScope.() -> Unit
 ) {
 
-    val rowColor by animateColorAsState(
-        targetValue = when (isSelected) {
-            true -> MaterialTheme.colorScheme.surfaceVariant
-            false -> MaterialTheme.colorScheme.surface
-        }
-    )
+    // The picked option: a soft teal card (settings are teal), the others only outlined.
+    val rowColor by animateColorAsState(if (isSelected) StudyTint.Skill.soft else Color.Transparent)
+    val shape = MaterialTheme.shapes.medium
 
     Row(
         modifier = Modifier
-            .padding(horizontal = 10.dp)
+            .padding(horizontal = 10.dp, vertical = 3.dp)
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.small)
+            .clip(shape)
             .background(rowColor)
+            .border(
+                1.dp,
+                if (isSelected) StudyTint.Skill.color.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant,
+                shape
+            )
             .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         content = content

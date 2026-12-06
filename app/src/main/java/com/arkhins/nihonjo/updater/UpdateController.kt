@@ -43,7 +43,7 @@ class UpdateController(
     var stage: UpdateStage by mutableStateOf(UpdateStage.Idle)
         private set
 
-    /** Hidden while a download carries on in the background; it installs when done. */
+    /** Never set now that updates are compulsory; kept so the failure path below stays simple. */
     var hidden: Boolean by mutableStateOf(false)
         private set
 
@@ -59,30 +59,32 @@ class UpdateController(
         }
     }
 
+    private suspend fun newest(): UpdateInfo? =
+        if (updater.isBeta) GitHubReleases.latestBeta() else GitHubReleases.latest()
+
     fun check() {
         if (!updater.isEnabled) return
         scope.launch {
             val latest = try {
-                GitHubReleases.latest()
+                newest()
             } catch (e: IOException) {
                 Logger.d("update check failed: ${e.message}")
                 null
             } ?: return@launch
             if (!isNewerVersion(latest.version, updater.currentVersion)) return@launch
-            if (latest.version == updater.skipped) return@launch
             info = latest
         }
     }
 
     /**
      * A check the user asked for (long press on the app icon in You): unlike [check] it
-     * also offers a version that was skipped, and reports when there is nothing new.
+     * reports when there is nothing new.
      */
     override fun checkNow(onResult: (UpdateCheckResult) -> Unit) {
         if (!updater.isEnabled) return onResult(UpdateCheckResult.Disabled)
         scope.launch {
             val latest = try {
-                GitHubReleases.latest()
+                newest()
             } catch (e: IOException) {
                 Logger.d("update check failed: ${e.message}")
                 return@launch onResult(UpdateCheckResult.Failed)
@@ -133,21 +135,6 @@ class UpdateController(
     /** Back from the settings screen: carry on once the permission was granted. */
     fun onResume() {
         if (stage == UpdateStage.NeedsPermission && updater.canInstall()) install()
-    }
-
-    fun skip() {
-        info?.let { updater.skipped = it.version }
-        close()
-    }
-
-    fun dismiss() {
-        if (stage is UpdateStage.Downloading) hidden = true else close()
-    }
-
-    private fun close() {
-        info = null
-        stage = UpdateStage.Idle
-        hidden = false
     }
 
 }

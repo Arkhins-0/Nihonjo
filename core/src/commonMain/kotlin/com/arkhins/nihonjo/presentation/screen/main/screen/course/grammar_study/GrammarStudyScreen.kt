@@ -9,11 +9,12 @@ import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
 @Composable
 fun GrammarStudyScreen(
     pointIds: List<String>?,
+    lessonSeen: Boolean = false,
     mainNavigationState: MainNavigationState,
     viewModel: GrammarStudyScreenContract.ViewModel = getMultiplatformViewModel()
 ) {
 
-    LaunchedEffect(Unit) { viewModel.load(pointIds) }
+    LaunchedEffect(Unit) { viewModel.load(pointIds, lessonSeen) }
 
     GrammarStudyScreenUI(
         state = viewModel.state.collectAsState(),

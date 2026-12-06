@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widgets' colours: a white card, the study colours of StudyTint. -->
+<resources>
+    <color name="study_widget_card">#FFFFFFFF</color>
+    <color name="study_widget_text">#FF201A1D</color>
+    <color name="study_widget_quiet">#FF6E5F66</color>
+    <color name="study_widget_on_tile">#FFFFFFFF</color>
+    <color name="study_widget_kanji">#FFE8304F</color>
+    <color name="study_widget_words">#FF1A8FE0</color>
+    <color name="study_widget_grammar">#FFE09400</color>
+    <color name="study_widget_sentences">#FF23A55A</color>
+    <color name="study_widget_track">#FFEFE5E9</color>
+    <color name="study_widget_skill">#FF0FA9A2</color>
+</resources>

@@ -6,13 +6,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.StrokeCap
@@ -23,7 +20,10 @@ import com.arkhins.nihonjo.presentation.common.InvertedButton
 import com.arkhins.nihonjo.presentation.common.PullUpSheet
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 
-/** The whole update in one pull-up sheet: download the release APK here, then let Android's installer take over. */
+/**
+ * The whole update in one pull-up sheet: download the release APK here, then let Android's installer take over.
+ * Updates are compulsory: the sheet cannot be closed, skipped or put off.
+ */
 @Composable
 fun UpdateDialog(controller: UpdateController) {
     val info = controller.info ?: return
@@ -33,8 +33,9 @@ fun UpdateDialog(controller: UpdateController) {
     val uriHandler = LocalUriHandler.current
 
     PullUpSheet(
-        onDismiss = { controller.dismiss() },
-        title = "Update available"
+        onDismiss = {},
+        title = "Update needed",
+        dismissible = false
     ) {
 
         val bodyStyle = MaterialTheme.typography.bodyLarge
@@ -73,7 +74,10 @@ fun UpdateDialog(controller: UpdateController) {
             UpdateStage.Installing -> Text("Android is asking you to confirm the install.", style = bodyStyle, color = bodyColor)
             is UpdateStage.Failed -> Text(stage.message, style = bodyStyle, color = bodyColor)
             UpdateStage.Idle -> {
-                Text("$appName v${info.version} is ready to download.", style = bodyStyle, color = bodyColor)
+                Text(
+                    "This version of $appName is out of date. Update to v${info.version} to keep using it.",
+                    style = bodyStyle, color = bodyColor
+                )
                 val notes = info.notes.trim()
                 if (notes.isNotEmpty()) {
                     Text(
@@ -92,7 +96,7 @@ fun UpdateDialog(controller: UpdateController) {
             }
         }
 
-        // The main action as a rose pill, then quieter ways out.
+        // The one way on: there is no skipping or putting it off.
         val primary: Pair<String, () -> Unit>? = when (stage) {
             is UpdateStage.Downloading -> null
             UpdateStage.NeedsPermission -> "Open settings" to { controller.openInstallSettings() }
@@ -113,18 +117,6 @@ fun UpdateDialog(controller: UpdateController) {
             primary?.let { (label, action) ->
                 InvertedButton(onClick = action, modifier = Modifier.fillMaxWidth()) { Text(label) }
             }
-            if (stage == UpdateStage.Idle) {
-                OutlinedButton(
-                    onClick = { controller.skip() },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                    shape = CircleShape
-                ) { Text("Skip this version", fontWeight = FontWeight.Bold) }
-            }
-            TextButton(
-                onClick = { controller.dismiss() },
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                shape = CircleShape
-            ) { Text(if (stage is UpdateStage.Downloading) "Hide" else "Later", fontWeight = FontWeight.Bold) }
         }
     }
 }

@@ -1,6 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab
 
 import org.koin.dsl.module
+import com.arkhins.nihonjo.core.reader.ReaderSentences
 import com.arkhins.nihonjo.presentation.multiplatformViewModel
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.use_case.DefaultGetVocabPracticeFlashcardDataUseCase
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.use_case.DefaultGetVocabPracticeQueueDataUseCase
@@ -19,9 +20,13 @@ val vocabPracticeScreenModule = module {
         DefaultGetVocabPracticeFlashcardDataUseCase(
             vocabCardResolver = get(),
             appDataRepository = get(),
-            knownKanji = get()
+            knownKanji = get(),
+            readerSentences = get()
         )
     }
+
+    // Sentences words were saved from in Read anything, shown as their cards' examples.
+    factory { ReaderSentences(dataStore = get()) }
 
     factory<GetVocabPracticeQueueDataUseCase> {
         DefaultGetVocabPracticeQueueDataUseCase(

@@ -22,6 +22,7 @@ import com.arkhins.nihonjo.core.feedback.FeedbackManager
 import com.arkhins.nihonjo.core.feedback.FeedbackUserDataProvider
 import com.arkhins.nihonjo.core.japanese.CharacterClassifier
 import com.arkhins.nihonjo.core.japanese.DefaultCharacterClassifier
+import com.arkhins.nihonjo.core.league.addLeagueDefinitions
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.srs.applySrsDefinitions
 import com.arkhins.nihonjo.core.sync.addSyncDefinitions
@@ -44,11 +45,13 @@ val coreModule = module {
     addNetworkClientsDefinitions()
     addSyncDefinitions()
     addAccountDefinitions()
+    addLeagueDefinitions()
     addUserDataDatabaseDefinitions()
 
     single<AnalyticsManager> { PrintAnalyticsManager() }
 
     single { com.arkhins.nihonjo.presentation.common.haptics.AppHaptics(appPreferences = get()) }
+    single { com.arkhins.nihonjo.presentation.common.ui.AppPitchLine(appPreferences = get()) }
 
     single {
         JapaneseSpeech(

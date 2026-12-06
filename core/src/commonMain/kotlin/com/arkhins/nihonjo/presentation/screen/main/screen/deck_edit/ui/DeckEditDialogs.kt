@@ -1,5 +1,17 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_edit.ui
 
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.graphics.Color
+import com.arkhins.nihonjo.presentation.common.editorial.softCard
+import com.arkhins.nihonjo.presentation.common.editorial.SoftNote
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,7 +45,8 @@ fun DeleteDeckDialog(
     MultiplatformDialog(
         onDismissRequest = onDismissRequest,
         title = { Text(text = strings.deleteTitle) },
-        content = { Text(text = strings.deleteMessage(configuration.title)) },
+        // Deleting can't be undone: the message on a soft red card.
+        content = { SoftNote(strings.deleteMessage(configuration.title), StudyTint.Kanji) },
         buttons = {
             SheetButton(true, 
                 onClick = onDeleteConfirmed
@@ -62,8 +75,7 @@ fun SaveDeckDialog(
                 value = title.value,
                 onValueChange = { title.value = it },
                 singleLine = true,
-                modifier = Modifier.clip(MaterialTheme.shapes.small)
-                    .fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().softCard(StudyTint.Words, MaterialTheme.shapes.small),
                 isError = title.value.isEmpty(),
                 trailingIcon = {
                     IconButton(
@@ -80,11 +92,13 @@ fun SaveDeckDialog(
                     unfocusedLabelColor = MaterialTheme.colorScheme.onSurface,
                     disabledLabelColor = MaterialTheme.colorScheme.onSurface,
                     errorLabelColor = MaterialTheme.colorScheme.onSurface,
-                    focusedIndicatorColor = MaterialTheme.colorScheme.surfaceVariant,
-                    unfocusedIndicatorColor = MaterialTheme.colorScheme.surfaceVariant,
-                    disabledIndicatorColor = MaterialTheme.colorScheme.surfaceVariant,
-                    focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant
+                    // A soft blue field, like the deck editor's word rows.
+                    focusedIndicatorColor = StudyTint.Words.color,
+                    unfocusedIndicatorColor = Color.Transparent,
+                    disabledIndicatorColor = Color.Transparent,
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    errorContainerColor = Color.Transparent
                 )
             )
         },
@@ -126,6 +140,7 @@ fun DeckEditLeaveConfirmationDialog(
 }
 
 // Test with 丌
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DeckEditUnknownCharactersDialog(
     characters: List<String>,
@@ -138,7 +153,21 @@ fun DeckEditUnknownCharactersDialog(
             Text(text = resolveString { deckEdit.unknownTitle })
         },
         content = {
-            Text(text = resolveString { deckEdit.unknownMessage(characters.toList()) })
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(text = resolveString { deckEdit.unknownMessage(characters.toList()) })
+                // The characters that couldn't be added, as soft red tiles.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    characters.forEach {
+                        Text(
+                            text = it,
+                            fontSize = 22.sp,
+                            color = StudyTint.Kanji.color,
+                            modifier = Modifier.softCard(StudyTint.Kanji, RoundedCornerShape(10.dp))
+                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
+                    }
+                }
+            }
         },
         buttons = {
             SheetButton(true, 

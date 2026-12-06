@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.feedback
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialBackBar
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
@@ -210,13 +211,15 @@ fun FeedbackScreenUI(
 
 }
 
-/** Soft rounded fields with no underline, like the cards on the rest of the page. */
+/** Soft rounded fields with no underline, in the yellow of Feedback on the You tab. */
 @Composable
 private fun softFieldColors() = TextFieldDefaults.colors(
-    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-    disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-    errorContainerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+    focusedContainerColor = StudyTint.Grammar.soft,
+    unfocusedContainerColor = StudyTint.Grammar.soft,
+    disabledContainerColor = StudyTint.Grammar.soft,
+    errorContainerColor = StudyTint.Grammar.soft,
+    focusedLabelColor = StudyTint.Grammar.color,
+    cursorColor = StudyTint.Grammar.color,
     focusedIndicatorColor = Color.Transparent,
     unfocusedIndicatorColor = Color.Transparent,
     disabledIndicatorColor = Color.Transparent,

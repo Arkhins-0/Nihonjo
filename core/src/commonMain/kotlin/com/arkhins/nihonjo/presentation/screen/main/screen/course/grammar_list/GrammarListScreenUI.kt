@@ -1,5 +1,9 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_list
 
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import com.arkhins.nihonjo.presentation.common.ui.ContentBadgeChip
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
@@ -69,12 +73,16 @@ fun GrammarListScreenUI(
                         tint = StudyTint.Grammar,
                         onClick = { onPointClick(point) },
                         trailing = {
-                            Icon(
-                                imageVector = if (point.started) Icons.Rounded.Check else Icons.Rounded.ChevronRight,
-                                contentDescription = if (point.started) "Started" else null,
-                                modifier = Modifier.size(24.dp),
-                                tint = StudyTint.Grammar.color
-                            )
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                // New or Updated after a lesson download, until opened.
+                                ContentBadgeChip(point.id)
+                                Icon(
+                                    imageVector = if (point.started) Icons.Rounded.Check else Icons.Rounded.ChevronRight,
+                                    contentDescription = if (point.started) "Started" else null,
+                                    modifier = Modifier.size(24.dp),
+                                    tint = StudyTint.Grammar.color
+                                )
+                            }
                         }
                     )
                 }

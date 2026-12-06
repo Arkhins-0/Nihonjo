@@ -1,5 +1,11 @@
 package com.arkhins.nihonjo.presentation.screen.main
 
+import com.arkhins.nihonjo.core.course.CourseContentRepository
+import com.arkhins.nihonjo.core.content.message
+import com.arkhins.nihonjo.presentation.common.ui.rememberToast
+import com.arkhins.nihonjo.core.content.ContentUpdateResult
+import com.arkhins.nihonjo.core.content.ContentUpdater
+import com.arkhins.nihonjo.core.league.LeagueManager
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.ui.TutorialDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -50,6 +56,24 @@ fun MainScreen(
     }
 
     deepLinkHandler.HandleDeepLinksLaunchedEffect(navigationState)
+
+    // New and updated lessons from the content releases: at most every 12 hours, quietly.
+    val contentUpdater = koinInject<ContentUpdater>()
+    val courseContent = koinInject<CourseContentRepository>()
+    val toast = rememberToast()
+    LaunchedEffect(Unit) {
+        // The kanji teaching order is course content: read it before any deck sorts its kanji.
+        courseContent.kanjiOrder()
+        contentUpdater.loadBadges()
+        val result = contentUpdater.check(force = false)
+        if (result is ContentUpdateResult.Updated) toast?.invoke(result.message())
+    }
+
+    // The weekly league, if joined: this week's points go up when the app opens. Quiet on failure.
+    val leagueManager = koinInject<LeagueManager>()
+    LaunchedEffect(Unit) {
+        runCatching { leagueManager.sendPointsIfJoined() }
+    }
 
     HandleScreenReportsLaunchedEffect(
         navigationState = navigationState

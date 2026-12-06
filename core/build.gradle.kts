@@ -85,6 +85,7 @@ kotlin {
                 api(libs.core.ktx)
                 api(libs.appcompat)
                 implementation(libs.media3.exoplayer)
+                implementation(libs.mlkit.text.recognition.japanese)
             }
         }
         val jvmMain by getting {

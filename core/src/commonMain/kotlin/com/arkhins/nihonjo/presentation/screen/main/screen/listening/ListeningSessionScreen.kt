@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.listening
 
+import com.arkhins.nihonjo.presentation.common.editorial.PartCard
 import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -62,7 +63,6 @@ import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.PullUpAlert
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialProgressBar
@@ -237,6 +237,9 @@ private fun AskingUI(
                     )
                 }
 
+                // A scene question shows its picture, with the arrow at the person who speaks.
+                question.scene?.let { ListeningSceneCard(it) }
+
                 if (question.kind == QuestionKind.ListenDictation) {
                     Dictation(question, response, onCheck = viewModel::answerTyped)
                 } else {
@@ -352,6 +355,7 @@ private fun ExampleUI(example: WorkedExample, level: JlptLevel, viewModel: Liste
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal)
                         )
                     }
+                    question.scene?.let { ListeningSceneCard(it) }
                     Choices(question, answered, showFurigana, onPick = {})
                     // Two questions on one recording: what is said is written out once.
                     Feedback(
@@ -427,6 +431,23 @@ private fun Choices(
     showFurigana: Boolean,
     onPick: (Int) -> Unit
 ) {
+    // A task asked with pictures: four picture tiles in place of the written choices.
+    if (question.choicePictures.isNotEmpty()) {
+        PictureChoices(
+            question = question,
+            stateOf = { index ->
+                when {
+                    response == null -> ChoiceState.Idle
+                    index == question.answer -> ChoiceState.Right
+                    index == response.choice -> ChoiceState.Wrong
+                    else -> ChoiceState.Dimmed
+                }
+            },
+            showFurigana = showFurigana,
+            onPick = { if (response == null) onPick(it) }
+        )
+        return
+    }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         question.choices.forEachIndexed { index, choice ->
             CourseChoice(
@@ -782,10 +803,12 @@ private fun ResultsUI(
             EditorialSection("By skill", "技能")
             EditorialNote("What each question turned on, weakest first. Tap one to practise only that.")
             bySkill.forEach { score ->
-                EditorialRow(
+                PartCard(
                     glyph = score.skill.glyph,
                     title = score.skill.title,
                     detail = score.skill.detail,
+                    // Weak skills (under two in three right) in red, the rest in the listening violet.
+                    tint = if (score.correct * 3 < score.total * 2) StudyTint.Kanji else StudyTint.Dialogue,
                     onClick = { onTrain(score.skill) },
                     trailing = { EditorialChip("${score.correct}/${score.total}", emphasis = score.correct * 3 < score.total * 2) }
                 )

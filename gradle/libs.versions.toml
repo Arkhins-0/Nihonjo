@@ -24,6 +24,7 @@ startup = "1.1.1"
 datastore-preferences-core = "1.1.1"
 datastore-preferences = "1.1.1"
 media3-exoplayer = "1.4.1"
+mlkit-text-recognition-japanese = "16.0.1"
 
 firebase-bom = "33.7.0"
 
@@ -90,6 +91,9 @@ datastore-preferences = { module = "androidx.datastore:datastore-preferences", v
 
 # AndroidX Media3
 media3-exoplayer = { module = "androidx.media3:media3-exoplayer", version.ref = "media3-exoplayer" }
+
+# ML Kit: Japanese text from a photo, on the phone (Read anything)
+mlkit-text-recognition-japanese = { module = "com.google.mlkit:text-recognition-japanese", version.ref = "mlkit-text-recognition-japanese" }
 
 # Wanakana
 wanakana-core = { module = "dev.esnault.wanakana:wanakana-core", version.ref = "wanakana-core" }

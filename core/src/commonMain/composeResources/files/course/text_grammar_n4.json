@@ -1,0 +1,629 @@
+{
+  "level": "N4",
+  "passages": [
+    {
+      "id": "n4-tg01",
+      "title": "日本[にほん]で驚[おどろ]いたこと",
+      "kind": "text-grammar",
+      "text": "私[わたし]は去年[きょねん]の四月[しがつ]に日本[にほん]へ来[き]ました。日本[にほん]に来[き]たばかりのころ、驚[おどろ]いたことがたくさんありました。\n一[ひと]つ目[め]は、電車[でんしゃ]です。日本[にほん]の電車[でんしゃ]は、時間[じかん]どおりに来[き]ます。私[わたし]の国[くに]では、電車[でんしゃ]が十分[じゅっぷん]や二十分[にじゅっぷん]遅[おく]れることは珍[めずら]しくありません。（１）、初[はじ]めて日本[にほん]の駅[えき]で電車[でんしゃ]を待[ま]ったときは、本当[ほんとう]にびっくりしました。\n二[ふた]つ目[め]は、ごみです。日本[にほん]では、ごみを捨[す]てる日[ひ]が決[き]まっています。私[わたし]は最初[さいしょ]、それを知[し]らなかったので、隣[となり]の人[ひと]に（２）。そのとき、隣[となり]の人[ひと]は捨[す]て方[かた]をていねいに教[おし]えて（３）。\n今[いま]は、ごみの捨[す]て方[かた]も（４）。日本[にほん]の生活[せいかつ]にもだいぶ慣[な]れました。これからも、日本[にほん]でいろいろなことを経験[けいけん]したいです。",
+      "translation": "I came to Japan last April. When I had just arrived, there were many things that surprised me.\nThe first was the trains. Japanese trains come on time. In my country, it is not unusual for trains to be ten or twenty minutes late. So the first time I waited for a train at a Japanese station, I was really surprised.\nThe second was rubbish. In Japan, the days for putting out rubbish are fixed. At first I did not know that, so I was told off by my neighbour. Then my neighbour kindly taught me how to sort it.\nNow I have come to understand how to put out rubbish too. I have got quite used to life in Japan. I want to experience many more things in Japan from now on.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "しかし",
+            "たとえば",
+            "ところで",
+            "だから"
+          ],
+          "answer": 3,
+          "explanation": "Late trains are normal at home, so on-time trains surprised the writer: cause then result.",
+          "reasons": [
+            "しかし shows contrast, but the surprise follows naturally from the sentence before.",
+            "たとえば introduces an example, but the next sentence is a result.",
+            "ところで changes the subject, but the writer is still talking about trains.",
+            "Trains are often late at home, so (だから) the punctual train was a surprise."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "注意[ちゅうい]されてしまいました",
+            "注意[ちゅうい]させてしまいました",
+            "注意[ちゅうい]してしまいました",
+            "注意[ちゅうい]してあげました"
+          ],
+          "answer": 0,
+          "explanation": "The writer did not know the rules, so the neighbour warned them: passive 注意される.",
+          "reasons": [
+            "Passive: the writer was warned by (に) the neighbour, and regrets it (～てしまう).",
+            "Causative: the writer made the neighbour warn someone. That is not what happened.",
+            "This means the writer warned the neighbour, but the writer broke the rule.",
+            "～てあげる means the writer did the neighbour a favour by warning them; that is backwards."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "あげました",
+            "もらいました",
+            "くれました",
+            "やりました"
+          ],
+          "answer": 2,
+          "explanation": "The neighbour (subject) did something for the writer: ～てくれました.",
+          "reasons": [
+            "～てあげました would be a favour from the neighbour to someone else, not to the writer.",
+            "With 隣の人は as subject, ～てもらいました does not work; the receiver would be the subject.",
+            "The neighbour taught the writer a favour: ～てくれました.",
+            "～てやりました is for favours to people below you or animals; it is wrong here."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "分[わ]かることにしました",
+            "分[わ]かるようになりました",
+            "分[わ]からなくなりました",
+            "分[わ]かってみました"
+          ],
+          "answer": 1,
+          "explanation": "A change of ability over time: ～ようになりました (have come to understand).",
+          "reasons": [
+            "You cannot decide to understand something; ～ことにする is for choices.",
+            "～ようになる shows a change: now the writer understands.",
+            "This says the writer stopped understanding, but they have got used to life here.",
+            "～てみる means to try doing something; it does not work with 分かる."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n4-tg02",
+      "title": "アルバイト",
+      "kind": "text-grammar",
+      "text": "私[わたし]は今[いま]、駅[えき]の前[まえ]のレストランでアルバイトをしています。週[しゅう]に三回[さんかい]、夕方[ゆうがた]の五時[ごじ]から十時[じゅうじ]まで働[はたら]いています。店[みせ]はいつも込[こ]んでいて、とても忙[いそが]しいです。\n始[はじ]めたころは、仕事[しごと]がなかなか覚[おぼ]えられませんでした。お客[きゃく]さんの注文[ちゅうもん]を間違[まちが]えて、店長[てんちょう]に（１）こともありました。（２）、店長[てんちょう]はいつも「大丈夫[だいじょうぶ]、だんだん慣[な]れるよ」と言[い]ってくれました。\nアルバイトを始[はじ]めてから、日本語[にほんご]で話[はな]す機会[きかい]が増[ふ]えました。お客[きゃく]さんとたくさん話[はな]した（３）、日本語[にほんご]が少[すこ]し上手[じょうず]になったと思[おも]います。\n来月[らいげつ]から、店長[てんちょう]に新[あたら]しい仕事[しごと]を教[おし]えて（４）ことになりました。今[いま]から楽[たの]しみです。",
+      "translation": "I am now working part-time at a restaurant in front of the station. I work three times a week, from five to ten in the evening. The restaurant is always crowded and very busy.\nWhen I started, I just could not learn the work. Sometimes I got an order wrong and was scolded by the manager. But the manager always said to me, \"It's fine, you'll gradually get used to it.\"\nSince I started the job, I have had more chances to speak Japanese. Because I talked a lot with customers, I think my Japanese has got a little better.\nFrom next month, it has been arranged that the manager will teach me a new job. I am already looking forward to it.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "しかられた",
+            "しかった",
+            "しからせた",
+            "しかってあげた"
+          ],
+          "answer": 0,
+          "explanation": "The writer made mistakes, so the manager scolded them: passive しかられた.",
+          "reasons": [
+            "Passive: the writer was scolded by (に) the manager.",
+            "Active しかった would mean the writer scolded the manager.",
+            "Causative しからせた means the writer made someone scold; it does not fit.",
+            "～てあげた means the writer scolded someone as a favour; that is nonsense here."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "だから",
+            "それで",
+            "たとえば",
+            "でも"
+          ],
+          "answer": 3,
+          "explanation": "The writer was scolded, but the manager was still kind: contrast, so でも.",
+          "reasons": [
+            "だから shows a result, but kind words are not caused by mistakes here.",
+            "それで also shows a result; the flow needs a contrast.",
+            "たとえば introduces an example, but this is not an example.",
+            "The writer was scolded, but the manager was kind: でも shows the contrast."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "のに",
+            "けれど",
+            "から",
+            "まで"
+          ],
+          "answer": 2,
+          "explanation": "Talking a lot is the reason the writer's Japanese improved: ～から.",
+          "reasons": [
+            "のに shows a surprising contrast, but improving after practice is not surprising.",
+            "けれど shows contrast, but the two parts agree.",
+            "から gives the reason: talking a lot made the writer better.",
+            "まで means \"until\"; it does not give a reason."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "あげる",
+            "もらう",
+            "くれる",
+            "させる"
+          ],
+          "answer": 1,
+          "explanation": "店長に + ～てもらう: the writer receives the favour of being taught by the manager.",
+          "reasons": [
+            "～てあげる would mean the writer teaches the manager.",
+            "The writer is taught by (に) the manager: ～てもらう.",
+            "～てくれる needs the manager as subject (店長が), not 店長に.",
+            "教えさせる would mean the writer makes the manager teach; that is not polite or likely."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n4-tg03",
+      "title": "先生[せんせい]への手紙[てがみ]",
+      "kind": "text-grammar",
+      "text": "田中[たなか]先生[せんせい]\nお元気[げんき]ですか。私[わたし]が国[くに]に帰[かえ]ってから、もう半年[はんとし]になります。\n日本[にほん]にいたときは、本当[ほんとう]にお世話[せわ]になりました。先生[せんせい]に（１）日本語[にほんご]は、今[いま]の仕事[しごと]でとても役[やく]に立[た]っています。\n今[いま]、私[わたし]は旅行[りょこう]会社[がいしゃ]で働[はたら]いています。日本[にほん]から来[く]るお客[きゃく]さんを案内[あんない]する仕事[しごと]です。毎日[まいにち]忙[いそが]しいです（２）、とても楽[たの]しいです。日本[にほん]のお客[きゃく]さんと話[はな]すとき、先生[せんせい]の授業[じゅぎょう]をよく思[おも]い出[だ]します。\n来年[らいねん]の春[はる]、仕事[しごと]で日本[にほん]へ行[い]くことになりました。そのとき、ぜひ先生[せんせい]に（３）たいです。先生[せんせい]のご都合[つごう]のいい日[ひ]を教[おし]えて（４）。\n寒[さむ]くなりましたので、どうぞお体[からだ]に気[き]をつけてください。\nマリア",
+      "translation": "Dear Professor Tanaka,\nHow are you? It has already been half a year since I went back to my country.\nThank you so much for everything when I was in Japan. The Japanese you taught me is very useful in my job now.\nI am now working at a travel company. My job is guiding customers who come from Japan. I am busy every day, but it is a lot of fun. When I talk with Japanese customers, I often remember your classes.\nNext spring I will be going to Japan for work. I would really like to see you then. Please let me know which days suit you.\nIt has turned cold, so please take care of yourself.\nMaria",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "教[おし]えてさしあげた",
+            "教[おし]えていただいた",
+            "教[おし]えてくださった",
+            "教[おし]えさせた"
+          ],
+          "answer": 1,
+          "explanation": "先生に + ～ていただいた: the Japanese I received the favour of being taught by you.",
+          "reasons": [
+            "～てさしあげる would mean Maria taught the teacher.",
+            "先生に + humble ～ていただく: the Japanese I was taught by you.",
+            "～てくださる needs 先生が, not 先生に.",
+            "Causative 教えさせた means Maria made the teacher teach; it is rude and wrong."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "から",
+            "ので",
+            "と",
+            "が"
+          ],
+          "answer": 3,
+          "explanation": "Busy but fun: two contrasting facts are joined with が.",
+          "reasons": [
+            "から gives a reason, but being busy is not why it is fun.",
+            "ので also gives a reason; the flow needs a contrast.",
+            "と (if/when) does not fit after です here.",
+            "が joins a contrast: busy, but fun."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "お会[あ]いし",
+            "お会[あ]いになり",
+            "会[あ]われ",
+            "会[あ]わせ"
+          ],
+          "answer": 0,
+          "explanation": "Maria is meeting her teacher, so she uses humble お会いする: お会いしたいです.",
+          "reasons": [
+            "Humble お会いする lowers Maria, the one meeting: お会いしたいです.",
+            "お会いになる is honorific; you cannot use it for your own action.",
+            "会われたい is passive or honorific and does not fit Maria's own wish.",
+            "会わせたい means \"want to make someone meet\"; that is not the meaning."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "あげてください",
+            "しまいます",
+            "ください",
+            "くれます"
+          ],
+          "answer": 2,
+          "explanation": "A polite request to the teacher: 教えてください.",
+          "reasons": [
+            "～てあげてください asks the teacher to do a favour for someone else.",
+            "教えてしまいます means \"I'll end up telling\"; it is not a request.",
+            "～てください is a request: please tell me.",
+            "教えてくれます states a fact; it does not ask anything."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n4-tg04",
+      "title": "私[わたし]の趣味[しゅみ]",
+      "kind": "text-grammar",
+      "text": "私[わたし]の趣味[しゅみ]は料理[りょうり]です。小[ちい]さいころ、よく母[はは]の料理[りょうり]を手伝[てつだ]いました。母[はは]は私[わたし]に野菜[やさい]を（１）、スープの味[あじ]を見[み]させたりしました。\n日本[にほん]に来[き]てから、自分[じぶん]で料理[りょうり]を作[つく]るようになりました。最初[さいしょ]は国[くに]の料理[りょうり]を作[つく]ろうと思[おも]いましたが、同[おな]じ材料[ざいりょう]が（２）。それで、日本[にほん]の料理[りょうり]を習[なら]うことにしました。\n先月[せんげつ]、料理[りょうり]教室[きょうしつ]で肉[にく]じゃがを習[なら]いました。先生[せんせい]はとても親切[しんせつ]で、分[わ]からないところをていねいに説明[せつめい]してくれました。作[つく]り方[かた]は思[おも]ったより簡単[かんたん]でした。家[いえ]で作[つく]って、ルームメイトに食[た]べて（３）、「おいしい」と言[い]ってくれました。\n今度[こんど]は、てんぷらを作[つく]って（４）と思[おも]っています。",
+      "translation": "My hobby is cooking. When I was little, I often helped my mother cook. She had me cut vegetables and taste the soup.\nAfter coming to Japan I started cooking for myself. At first I thought I would make food from my country, but I just could not find the same ingredients. So I decided to learn Japanese cooking.\nLast month I learned nikujaga at a cooking class. The teacher was very kind and carefully explained the parts I did not understand. It was easier to make than I expected. I made it at home, and when I had my roommate eat it, she said, \"It's delicious.\"\nNext time I am thinking of trying to make tempura.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "切[き]られたり",
+            "切[き]ったり",
+            "切[き]れたり",
+            "切[き]らせたり"
+          ],
+          "answer": 3,
+          "explanation": "母は私に + causative: my mother had me cut vegetables. It pairs with 見させたり.",
+          "reasons": [
+            "Passive: something was cut by me. It clashes with 母は as subject.",
+            "Plain 切ったり means mother cut them; then 私に has no role.",
+            "切れたり means \"can cut\" or \"get cut\"; it does not fit 母は私に.",
+            "Causative ～させる with 私に: mother had me cut. It matches 見させたり."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "すぐ見[み]つかりました",
+            "たくさん売[う]っていました",
+            "なかなか見[み]つかりませんでした",
+            "見[み]つけておきました"
+          ],
+          "answer": 2,
+          "explanation": "が shows a problem, and それで the writer learned Japanese food instead: the ingredients were hard to find.",
+          "reasons": [
+            "If they were found quickly, there is no reason to switch to Japanese food.",
+            "If they were sold everywhere, それで (so) learning Japanese food makes no sense.",
+            "The ingredients could not be found, so the writer switched to Japanese food.",
+            "～ておく means \"prepared in advance\"; it does not explain the change of plan."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "あげたら",
+            "もらったら",
+            "くれたら",
+            "させたら"
+          ],
+          "answer": 1,
+          "explanation": "ルームメイトに + ～てもらったら: when I had my roommate eat it.",
+          "reasons": [
+            "～てあげたら means the writer ate it for the roommate.",
+            "The roommate ate it for the writer: ルームメイトに ～てもらったら.",
+            "～てくれたら needs ルームメイトが as subject, not に.",
+            "食べてさせたら is not a correct form."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "みよう",
+            "みた",
+            "みて",
+            "みました"
+          ],
+          "answer": 0,
+          "explanation": "～てみようと思っています: I'm thinking of trying it. 今度 points to the future.",
+          "reasons": [
+            "Volitional ～てみよう + と思っています: I plan to try.",
+            "みた (past) cannot go before と思っています for a future plan.",
+            "The て-form cannot come before と思っています.",
+            "みました cannot come before と思っています."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n4-tg05",
+      "title": "ホームステイ",
+      "kind": "text-grammar",
+      "text": "夏休[なつやす]みに、二週間[にしゅうかん]ホームステイをしました。北海道[ほっかいどう]の小[ちい]さい町[まち]で、山田[やまだ]さんという家族[かぞく]の家[いえ]に泊[と]まりました。\n山田[やまだ]さんの家[いえ]には、小学生[しょうがくせい]の男[おとこ]の子[こ]がいました。毎晩[まいばん]、私[わたし]はその子[こ]に英語[えいご]を教[おし]えて（１）、その子[こ]に日本語[にほんご]を教[おし]えてもらいました。\nある日[ひ]、お父[とう]さんが私[わたし]を釣[つ]りに連[つ]れて行[い]って（２）。そこで初[はじ]めて魚[さかな]を釣[つ]りました。思[おも]ったより難[むずか]しかったです（３）、とてもいい経験[けいけん]になりました。夜[よる]は、その魚[さかな]をお母[かあ]さんが料理[りょうり]してくれて、家族[かぞく]みんなで食[た]べました。\n国[くに]へ帰[かえ]る日[ひ]、男[おとこ]の子[こ]は泣[な]いていました。私[わたし]も（４）なりました。また必[かなら]ず会[あ]いに行[い]きたいです。",
+      "translation": "During the summer holidays I did a two-week homestay. I stayed at the home of a family called the Yamadas, in a small town in Hokkaido.\nThere was a boy in elementary school in the Yamadas' house. Every evening I taught him English, and he taught me Japanese.\nOne day, the father took me fishing. There I caught a fish for the first time. It was harder than I thought, but it was a very good experience. In the evening the mother cooked the fish for me, and the whole family ate it together.\nOn the day I went home, the boy was crying. I became sad too. I definitely want to go and see them again.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "もらって",
+            "くれて",
+            "あげて",
+            "させて"
+          ],
+          "answer": 2,
+          "explanation": "その子に + ～てあげる: I taught the boy English as a favour, and he taught me Japanese in return.",
+          "reasons": [
+            "This would mean the boy taught the writer English, and the trade breaks.",
+            "～てくれる is for favours done to the writer, but here the writer is the giver.",
+            "私は その子に ～てあげて: the writer did the boy a favour.",
+            "教えさせて means the writer made the boy teach; it does not fit 英語を."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "もらいました",
+            "あげました",
+            "いただきました",
+            "くれました"
+          ],
+          "answer": 3,
+          "explanation": "お父さんが (subject) did a favour for the writer: ～てくれました.",
+          "reasons": [
+            "With お父さんが as subject, ～てもらいました does not work.",
+            "～てあげました would mean the father did a favour for someone else.",
+            "～ていただきました also needs the receiver as subject, not お父さんが.",
+            "The father did the writer a favour: お父さんが ～てくれました."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "が",
+            "から",
+            "ので",
+            "たら"
+          ],
+          "answer": 0,
+          "explanation": "Harder than expected, but a good experience: contrast with が.",
+          "reasons": [
+            "が joins the contrast: hard, but a good experience.",
+            "から gives a reason; difficulty is not why it was a good experience here.",
+            "ので gives a reason too; the flow needs a contrast.",
+            "たら cannot follow です, and it means \"if/when\"."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "うれしく",
+            "悲[かな]しく",
+            "悲[かな]しい",
+            "悲[かな]しくて"
+          ],
+          "answer": 1,
+          "explanation": "Adjective + なる uses the く form: 悲しくなりました. The boy was crying, so the feeling is sad.",
+          "reasons": [
+            "The form is right, but the boy is crying as they part, so the feeling is sad, not happy.",
+            "い-adjective + なる takes the く form: became sad.",
+            "悲しい cannot come directly before なりました; use 悲しく.",
+            "悲しくて cannot come before なりました."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n4-tg06",
+      "title": "自転車[じてんしゃ]",
+      "kind": "text-grammar",
+      "text": "先週[せんしゅう]、私[わたし]の自転車[じてんしゃ]が（１）。駅[えき]の前[まえ]に止[と]めておいたのに、買[か]い物[もの]から戻[もど]ったら、なくなっていたのです。かぎもかけておきました。\nすぐ交番[こうばん]へ行[い]って、警官[けいかん]に話[はな]しました。警官[けいかん]は「見[み]つかったら、連絡[れんらく]します」と言[い]いました。（２）、なかなか連絡[れんらく]は来[き]ませんでした。\n自転車[じてんしゃ]がないと、とても不便[ふべん]です。学校[がっこう]まで歩[ある]くと四十分[よんじゅっぷん]もかかります。それで、新[あたら]しい自転車[じてんしゃ]を（３）と思[おも]っていました。\nところが、昨日[きのう]交番[こうばん]から電話[でんわ]がありました。私[わたし]の自転車[じてんしゃ]が見[み]つかった（４）です。本当[ほんとう]にうれしかったです。これからは、もっと安全[あんぜん]な場所[ばしょ]に自転車[じてんしゃ]を止[と]めようと思[おも]います。",
+      "translation": "Last week my bicycle was stolen. I had parked it in front of the station, but when I came back from shopping, it was gone. I had locked it, too.\nI went to the police box straight away and told an officer. The officer said, \"We'll contact you if we find it.\" But no call came for a long time.\nWithout a bicycle, life is very inconvenient. It takes as long as forty minutes to walk to school. So I was thinking of buying a new bicycle.\nBut yesterday there was a phone call from the police box. I was told my bicycle had been found. I was really happy. From now on, I am going to park my bicycle in a safer place.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "盗[ぬす]まれました",
+            "盗[ぬす]みました",
+            "盗[ぬす]ませました",
+            "盗[ぬす]んでおきました"
+          ],
+          "answer": 0,
+          "explanation": "The bicycle (subject) was the victim: passive 盗まれました.",
+          "reasons": [
+            "Passive: the bicycle was stolen.",
+            "Active 盗みました would mean the bicycle stole something.",
+            "Causative: the bicycle made someone steal. Nonsense.",
+            "～ておく means stealing on purpose in advance; it makes no sense here."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "だから",
+            "それで",
+            "しかし",
+            "たとえば"
+          ],
+          "answer": 2,
+          "explanation": "The officer promised to call, but no call came: contrast, so しかし.",
+          "reasons": [
+            "だから shows a result; no call is not the result of the promise.",
+            "それで also shows a result; the flow needs a contrast.",
+            "The officer promised to call, but no call came: しかし.",
+            "たとえば introduces an example, which this is not."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "買[か]った",
+            "買[か]おう",
+            "買[か]って",
+            "買[か]われる"
+          ],
+          "answer": 1,
+          "explanation": "Volitional + と思っていました: I was thinking of buying one.",
+          "reasons": [
+            "買ったと思っていました means \"I thought I had bought one\"; that is not the story.",
+            "Volitional 買おう + と思う: I was planning to buy one.",
+            "The て-form cannot come before と思う.",
+            "Passive 買われる means \"be bought\"; it does not fit the writer's plan."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "こと",
+            "ため",
+            "まま",
+            "そう"
+          ],
+          "answer": 3,
+          "explanation": "The writer heard it on the phone: plain form + そうです (I hear that...).",
+          "reasons": [
+            "～たことです does not end a sentence like this.",
+            "～たためです gives a reason, but nothing here needs a reason.",
+            "～たままです means \"left as it is\"; it does not fit.",
+            "Plain form + そうです reports what the writer was told on the phone."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n4-tg07",
+      "title": "私[わたし]の好[す]きな季節[きせつ]",
+      "kind": "text-grammar",
+      "text": "春[はる]は暖[あたた]かくて、花[はな]もきれいなので、好[す]きな人[ひと]が多[おお]いと思[おも]います。（１）、私[わたし]がいちばん好[す]きな季節[きせつ]は冬[ふゆ]です。\n私[わたし]の国[くに]は一年中[いちねんじゅう]暑[あつ]いので、雪[ゆき]が降[ふ]りません。それで、日本[にほん]に来[く]る前[まえ]は、雪[ゆき]を（２）ことがありませんでした。\n去年[きょねん]の十二月[じゅうにがつ]、朝[あさ]起[お]きたら、外[そと]が真[ま]っ白[しろ]になっていました。夜[よる]の間[あいだ]に雪[ゆき]が降[ふ]った（３）。私[わたし]はうれしくて、すぐ外[そと]へ出[で]て、写真[しゃしん]をたくさん撮[と]りました。近[ちか]くの公園[こうえん]では、子[こ]どもたちが雪[ゆき]だるまを作[つく]っていました。私[わたし]も一緒[いっしょ]に作[つく]らせてもらいました。\n冬[ふゆ]は寒[さむ]いですが、温[あたた]かい料理[りょうり]がおいしい（４）、雪[ゆき]で遊[あそ]ぶこともできます。だから、私[わたし]は冬[ふゆ]が好[す]きです。",
+      "translation": "Spring is warm and the flowers are pretty, so I think many people like it. But the season I like best is winter.\nMy country is hot all year round, so it never snows. So before I came to Japan, I had never seen snow.\nLast December, when I got up in the morning, everything outside had turned white. It seemed that snow had fallen during the night. I was so happy that I went outside at once and took lots of photos. In a nearby park, children were making a snowman. They let me make it with them.\nWinter is cold, but warm food tastes good, and you can play in the snow too. That is why I like winter.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "でも",
+            "だから",
+            "それで",
+            "たとえば"
+          ],
+          "answer": 0,
+          "explanation": "Many people like spring, but the writer likes winter: contrast.",
+          "reasons": [
+            "Most like spring, but the writer likes winter: でも.",
+            "だから shows a result, but liking winter is not caused by spring being popular.",
+            "それで also shows a result; the flow needs a contrast.",
+            "たとえば introduces an example, which this is not."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "見[み]て",
+            "見[み]た",
+            "見[み]よう",
+            "見[み]ない"
+          ],
+          "answer": 1,
+          "explanation": "Past plain form + ことがありません = have never done: had never seen snow.",
+          "reasons": [
+            "The て-form cannot come before こと.",
+            "～たことがない: the writer had never seen snow.",
+            "Volitional 見よう cannot come before ことがありません.",
+            "見ないことがありません would mean \"I always see\", the opposite."
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "つもりです",
+            "ことにします",
+            "ようです",
+            "ほうがいいです"
+          ],
+          "answer": 2,
+          "explanation": "The writer sees the white ground and guesses what happened: ～ようです.",
+          "reasons": [
+            "つもり is a plan, but snow does not make plans.",
+            "～ことにする is a decision; snow falling is not a decision.",
+            "～ようです guesses from what you see: it seems snow fell.",
+            "～たほうがいい gives advice; it does not fit here."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "のに",
+            "ので",
+            "たら",
+            "し"
+          ],
+          "answer": 3,
+          "explanation": "Two good points about winter are listed: ～し、～も.",
+          "reasons": [
+            "のに shows a surprising contrast, but both points are positive.",
+            "ので gives a cause, but good food does not cause snow play.",
+            "たら means \"if/when\"; it does not list reasons.",
+            "し lists reasons: warm food is good, and you can play in snow."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "n4-tg08",
+      "title": "漢字[かんじ]の勉強[べんきょう]",
+      "kind": "text-grammar",
+      "text": "私[わたし]は日本語[にほんご]を勉強[べんきょう]して一年[いちねん]になります。話[はな]すことは少[すこ]しできるようになりましたが、漢字[かんじ]はまだ苦手[にがて]です。\n国[くに]で勉強[べんきょう]していたときは、漢字[かんじ]を覚[おぼ]えるのがとても大変[たいへん]でした。一日[いちにち]に十[じゅう]ぐらい覚[おぼ]えても、次[つぎ]の日[ひ]には忘[わす]れて（１）。\nそこで、日本人[にほんじん]の友[とも]だちに相談[そうだん]しました。友[とも]だちは「毎日[まいにち]、日記[にっき]を書[か]いたら（２）？」と言[い]いました。漢字[かんじ]を使[つか]って書[か]けば、自然[しぜん]に覚[おぼ]えられるそうです。それに、日本語[にほんご]で文[ぶん]を作[つく]る練習[れんしゅう]にもなります。\n（３）、私[わたし]は毎晩[まいばん]寝[ね]る前[まえ]に、短[みじか]い日記[にっき]を書[か]くことにしました。今[いま]では、前[まえ]よりずっと漢字[かんじ]が読[よ]める（４）。これからも続[つづ]けたいと思[おも]います。来年[らいねん]は、N3の試験[しけん]を受[う]けるつもりです。",
+      "translation": "It has been a year since I started studying Japanese. I have become able to speak a little, but I am still weak at kanji.\nWhen I was studying in my country, memorising kanji was very hard. Even if I memorised about ten a day, I had forgotten them by the next day.\nSo I asked a Japanese friend for advice. My friend said, \"How about writing a diary every day?\" Apparently, if you write using kanji, you remember them naturally. It is also practice in making sentences in Japanese.\nSo I decided to write a short diary every night before bed. Now I have become able to read kanji much better than before. I want to keep it up. Next year I plan to take the N3 exam.",
+      "vocab": [],
+      "questions": [
+        {
+          "question": "（１）",
+          "choices": [
+            "おきました",
+            "みました",
+            "しまいました",
+            "あげました"
+          ],
+          "answer": 2,
+          "explanation": "Forgetting is an unwanted result: ～てしまいました.",
+          "reasons": [
+            "～ておく is doing something on purpose in advance; nobody forgets on purpose.",
+            "～てみる means \"try doing\"; you do not try to forget.",
+            "～てしまう shows an unwanted result: I forgot them.",
+            "～てあげる is doing a favour; forgetting is not a favour."
+          ]
+        },
+        {
+          "question": "（２）",
+          "choices": [
+            "どこ",
+            "なに",
+            "いつ",
+            "どう"
+          ],
+          "answer": 3,
+          "explanation": "～たらどう？ is a suggestion: how about writing a diary?",
+          "reasons": [
+            "どこ asks \"where\"; ～たらどこ is not a phrase.",
+            "なに asks \"what\"; it does not make a suggestion.",
+            "いつ asks \"when\"; it does not make a suggestion.",
+            "～たらどう？ makes a suggestion: how about...?"
+          ]
+        },
+        {
+          "question": "（３）",
+          "choices": [
+            "しかし",
+            "それで",
+            "でも",
+            "ところで"
+          ],
+          "answer": 1,
+          "explanation": "Following the friend's advice is the result of what was just said: それで.",
+          "reasons": [
+            "しかし shows contrast, but the writer follows the advice.",
+            "The writer acted on the advice: それで (so) shows the result.",
+            "でも shows contrast; the flow needs a result.",
+            "ところで changes the subject; the writer is still on the same topic."
+          ]
+        },
+        {
+          "question": "（４）",
+          "choices": [
+            "ようになりました",
+            "ことになりました",
+            "ことにしました",
+            "そうです"
+          ],
+          "answer": 0,
+          "explanation": "Potential + ようになる shows a new ability: now I can read kanji.",
+          "reasons": [
+            "Potential 読める + ようになる: a change in ability.",
+            "～ことになる is a decision made by others; it does not show ability.",
+            "You cannot decide to be able to read; ～ことにする is a choice.",
+            "そうです would report hearsay about the writer's own ability; it does not fit."
+          ]
+        }
+      ]
+    }
+  ]
+}

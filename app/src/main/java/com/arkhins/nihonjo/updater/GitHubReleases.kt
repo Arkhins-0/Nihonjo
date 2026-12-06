@@ -60,6 +60,23 @@ object GitHubReleases {
         toUpdateInfo(release)
     }
 
+    /**
+     * The newest beta: a pre-release tagged `beta-<version>`, for the beta app. Its version
+     * reads as "<version>-beta", the beta app's own version name.
+     */
+    suspend fun latestBeta(): UpdateInfo? = withContext(Dispatchers.IO) {
+        val releases = json.parseToJsonElement(get("https://api.github.com/repos/$GITHUB_REPO/releases?per_page=30")).jsonArray
+        releases.map { it.jsonObject }
+            .filter { r ->
+                r["prerelease"]?.jsonPrimitive?.content == "true" && r["draft"]?.jsonPrimitive?.content != "true" &&
+                        r["tag_name"]?.jsonPrimitive?.content.orEmpty().startsWith(BETA_TAG)
+            }
+            .map { toUpdateInfo(it) }
+            .maxWithOrNull { a, b -> if (isNewerVersion(a.version, b.version)) 1 else if (isNewerVersion(b.version, a.version)) -1 else 0 }
+    }
+
+    private const val BETA_TAG = "beta-"
+
     private fun toUpdateInfo(release: JsonObject): UpdateInfo {
         val assets = release["assets"]?.jsonArray.orEmpty().map { it.jsonObject }
             .mapNotNull { a ->
@@ -82,7 +99,9 @@ object GitHubReleases {
         }?.let { (_, url) -> runCatching { parseChecksums(get(url)) }.getOrNull() }.orEmpty()
 
         return UpdateInfo(
-            version = release["tag_name"]?.jsonPrimitive?.content.orEmpty().trim().removePrefix("v"),
+            version = release["tag_name"]?.jsonPrimitive?.content.orEmpty().trim().let { tag ->
+                if (tag.startsWith(BETA_TAG)) tag.removePrefix(BETA_TAG) + "-beta" else tag.removePrefix("v")
+            },
             releaseUrl = release["html_url"]?.jsonPrimitive?.content.orEmpty(),
             notes = release["body"]?.jsonPrimitive?.takeIf { it.isString }?.content.orEmpty(),
             apkUrl = universal?.second,

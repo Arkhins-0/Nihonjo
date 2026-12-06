@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details
 
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.foundation.layout.Column
 import com.arkhins.nihonjo.presentation.common.ui.LocalOrientation
 import com.arkhins.nihonjo.presentation.common.ui.Orientation as ScreenOrientation
@@ -33,7 +34,6 @@ import androidx.compose.material.icons.filled.FilterAlt
 import androidx.compose.material.icons.filled.LocalLibrary
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.rememberModalBottomSheetState
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -388,9 +388,10 @@ fun DeckDetailsConfigurationRow(
 /** The list's order as a quiet rounded button: its name and an arrow that points the way it runs. */
 @Composable
 private fun SortButton(title: String, isDescending: Boolean, onClick: () -> Unit) {
+    // Sort and filter are settings: soft teal pills.
     Row(
         modifier = Modifier.clip(RoundedCornerShape(10.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(StudyTint.Skill.soft)
             .clickable(onClick = onClick)
             .padding(start = 10.dp, end = 6.dp, top = 5.dp, bottom = 5.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -398,13 +399,13 @@ private fun SortButton(title: String, isDescending: Boolean, onClick: () -> Unit
         Text(
             text = title,
             style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            fontWeight = FontWeight.Bold,
+            color = StudyTint.Skill.color
         )
         Icon(
             imageVector = if (isDescending) Icons.Rounded.ArrowDownward else Icons.Rounded.ArrowUpward,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = StudyTint.Skill.color,
             modifier = Modifier.padding(start = 4.dp).size(16.dp)
         )
     }
@@ -415,12 +416,18 @@ private fun SrsFilterChip(
     filterConfiguration: FilterConfiguration,
     onClick: () -> Unit
 ) {
-    FilterChip(
-        selected = true,
-        onClick = onClick,
-        modifier = Modifier.wrapContentSize(Alignment.CenterStart),
-        label = {
+    Row(
+        modifier = Modifier.wrapContentSize(Alignment.CenterStart)
+            .clip(RoundedCornerShape(10.dp))
+            .background(StudyTint.Skill.soft)
+            .clickable(onClick = onClick)
+            .padding(start = 10.dp, end = 8.dp, top = 5.dp, bottom = 5.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
             Text(
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = StudyTint.Skill.color,
                 text = resolveString {
                     filterConfiguration.run {
                         when {
@@ -437,9 +444,13 @@ private fun SrsFilterChip(
                     }
                 }
             )
-        },
-        trailingIcon = { Icon(Icons.Default.FilterAlt, null) }
-    )
+        Icon(
+            imageVector = Icons.Default.FilterAlt,
+            contentDescription = null,
+            tint = StudyTint.Skill.color,
+            modifier = Modifier.padding(start = 4.dp).size(16.dp)
+        )
+    }
 }
 
 @Composable

@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.features
 
+import com.arkhins.nihonjo.presentation.common.editorial.SoftNote
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -50,7 +52,7 @@ private class SyncSheetContent(
 /**
  * Sync progress and problems in a pull-up sheet, like the rest of the app's sheets.
  * Drag it down or tap outside to close it (and cancel the sync), except while uploading
- * or downloading, when it stays until the transfer ends or Cancel is pressed.
+ * or downloading: a transfer can't be stopped halfway, so the sheet stays until it ends.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -66,13 +68,17 @@ fun SyncDialog(
     val upload = strings.buttonUpload to { resolveConflict(SyncConflictResolveStrategy.UploadLocal) }
     val download = strings.buttonDownload to { resolveConflict(SyncConflictResolveStrategy.DownloadRemote) }
 
+    // Problems are red; a transfer or a choice is the sync teal.
+    val isError = state.value is SyncDialogState.Error
+    val tint = if (isError) StudyTint.Kanji else StudyTint.Skill
+
     val content: SyncSheetContent = when (val current = state.value) {
         SyncDialogState.Hidden -> return
 
         SyncDialogState.Uploading -> SyncSheetContent(
             glyph = "送",
             title = strings.uploadingMessage.trimEnd('.'),
-            message = "Copying your progress to your account.",
+            message = "Copying your progress to your account. Keep the app open, this takes a moment.",
             loading = true,
             closeLabel = strings.buttonCancel
         )
@@ -80,7 +86,7 @@ fun SyncDialog(
         SyncDialogState.Downloading -> SyncSheetContent(
             glyph = "受",
             title = strings.downloadingMessage.trimEnd('.'),
-            message = "Bringing your progress from your account to this device.",
+            message = "Bringing your progress from your account to this device. Keep the app open, this takes a moment.",
             loading = true,
             closeLabel = strings.buttonCancel
         )
@@ -140,12 +146,12 @@ fun SyncDialog(
 
     val sheetState = rememberModalBottomSheetState(
         skipPartiallyExpanded = true,
-        // A transfer in progress only stops through Cancel, never by an accidental swipe.
+        // A transfer in progress can't be stopped: half a download would leave the data half-replaced.
         confirmValueChange = { it != SheetValue.Hidden || !content.loading }
     )
 
     ModalBottomSheet(
-        onDismissRequest = cancelSync,
+        onDismissRequest = { if (!content.loading) cancelSync() },
         sheetState = sheetState,
         containerColor = MaterialTheme.colorScheme.background,
         dragHandle = {
@@ -169,7 +175,7 @@ fun SyncDialog(
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 1.2.sp,
-                        color = MaterialTheme.colorScheme.primary
+                        color = tint.color
                     )
                     Text(
                         text = content.title,
@@ -181,18 +187,13 @@ fun SyncDialog(
                 }
             }
 
-            Text(
-                text = content.message,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            SoftNote(content.message, tint)
 
             if (content.loading) {
                 LinearProgressIndicator(
                     modifier = Modifier.fillMaxWidth(),
-                    color = MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    color = tint.color,
+                    trackColor = tint.soft,
                     strokeCap = StrokeCap.Round
                 )
             }
@@ -210,7 +211,7 @@ fun SyncDialog(
                         Text(label, fontWeight = FontWeight.Bold)
                     }
                 }
-                TextButton(
+                if (!content.loading) TextButton(
                     onClick = cancelSync,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     shape = CircleShape

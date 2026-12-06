@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_list
 
+import org.koin.compose.koinInject
+import com.arkhins.nihonjo.core.content.ContentUpdater
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -18,12 +20,16 @@ fun ReadingListScreen(
     val level = JlptLevel.of(levelNumber)
 
     LaunchedEffect(Unit) { viewModel.load(level) }
+    val contentUpdater = koinInject<ContentUpdater>()
 
     ReadingListScreenUI(
         level = level,
         state = viewModel.state.collectAsState(),
         navigateBack = { mainNavigationState.navigateBack() },
-        onPassageClick = { mainNavigationState.navigate(MainDestination.ReadingPassage(it.id)) }
+        onPassageClick = {
+            contentUpdater.markSeen(it.id)
+            mainNavigationState.navigate(MainDestination.ReadingPassage(it.id))
+        }
     )
 
 }

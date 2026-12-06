@@ -1,5 +1,10 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.backup
 
+import com.arkhins.nihonjo.presentation.common.editorial.levelTint
+import com.arkhins.nihonjo.presentation.common.editorial.PartCard
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -115,32 +120,17 @@ fun BackupScreenUI(
 
             summary.course?.let { (name, fraction, daysLeft) ->
                 EditorialSection("Course", "級")
-                Column(
-                    modifier = Modifier.padding(horizontal = EditorialMargin),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text(
-                            text = name,
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Text(
-                            text = "${(fraction * 100).roundToInt()}%",
-                            fontSize = 20.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    }
-                    EditorialProgressBar(fraction, height = 6)
-                    Text(
-                        text = if (daysLeft == 1) "1 day to the exam" else "$daysLeft days to the exam",
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                // The course on a card in its level's colour, its level on the tile and how far it has come.
+                val level = Regex("N[1-5]").find(name)?.value ?: "N5"
+                PartCard(
+                    glyph = level,
+                    title = name,
+                    detail = "${(fraction * 100).roundToInt()}% started · " +
+                        if (daysLeft == 1) "1 day to the exam" else "$daysLeft days to the exam",
+                    tint = levelTint(level),
+                    progress = fraction,
+                    trailing = {}
+                )
             }
 
             EditorialNote("${summary.decks} decks in your library.")
@@ -156,6 +146,7 @@ fun BackupScreenUI(
                 onClick = createBackup,
                 enabled = buttonsEnabled,
                 icon = Icons.Default.SaveAlt,
+                tint = StudyTint.Sentences,
                 title = "Export",
                 detail = "Save everything to a .nihonjo file"
             )
@@ -163,6 +154,7 @@ fun BackupScreenUI(
                 onClick = readBackup,
                 enabled = buttonsEnabled,
                 icon = Icons.Default.Restore,
+                tint = StudyTint.Words,
                 title = "Import",
                 detail = "Load a .nihonjo file from another device"
             )
@@ -293,24 +285,26 @@ private fun RowScope.BackupTile(
     onClick: () -> Unit,
     enabled: Boolean,
     icon: ImageVector,
+    tint: StudyTint,
     title: String,
     detail: String
 ) {
+    val shape = RoundedCornerShape(22.dp)
     Column(
         modifier = Modifier.weight(1f).fillMaxHeight()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .clip(shape)
+            .background(tint.soft)
+            .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
             .clickable(enabled = enabled, onClick = onClick)
             .alpha(if (enabled) 1f else 0.5f)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Box(
-            modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp))
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+            modifier = Modifier.size(44.dp).clip(RoundedCornerShape(14.dp)).background(tint.color),
             contentAlignment = Alignment.Center
         ) {
-            Icon(icon, null, Modifier.size(22.dp), MaterialTheme.colorScheme.primary)
+            Icon(icon, null, Modifier.size(24.dp), Color.White)
         }
         Text(text = title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         Text(

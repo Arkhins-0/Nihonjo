@@ -1,10 +1,10 @@
 {
   "level": "N5",
   "scenes": [
-    {"id": "n5-wa-desu", "scene": "build", "params": {"caption": "I am a student."}},
+    {"id": "n5-wa-desu", "scene": "topic", "params": {"kind": "topic", "caption": "I am a student."}},
     {"id": "n5-dewa-arimasen", "scene": "morph", "params": {"from": "先生です", "to": "先生ではありません", "caption": "I'm not a teacher; I'm a student."}},
     {"id": "n5-ka-question", "scene": "question", "params": {"caption": "Is Yamada a student?", "a": "学生", "a_en": "student"}},
-    {"id": "n5-mo", "scene": "build", "params": {"caption": "Like the others, I'm a student too."}},
+    {"id": "n5-mo", "scene": "topic", "params": {"kind": "also", "caption": "Like the others, I'm a student too."}},
     {"id": "n5-no", "scene": "build", "params": {"caption": "This book is mine: my book."}},
     {"id": "n5-kore-sore-are", "scene": "distance", "params": {"series": "kore", "caption": "This bag here, near me, is mine.", "a": "かばん", "a_en": "bag"}},
     {"id": "n5-kono-sono-ano", "scene": "distance", "params": {"series": "kono", "caption": "This book, near me, is interesting.", "a": "本", "a_en": "book"}},
@@ -29,8 +29,8 @@
     {"id": "n5-ni-target", "scene": "particle", "params": {"role": "target", "caption": "My mother is the one I call."}, "example": 1},
     {"id": "n5-aru-iru", "scene": "particle", "params": {"role": "existence", "caption": "A big tree is there in the park."}},
     {"id": "n5-ni-location", "scene": "particle", "params": {"role": "existence", "caption": "The post office is next to the bank."}, "example": 2},
-    {"id": "n5-ga-subject", "scene": "build", "params": {"caption": "Who was it that opened the window?"}},
-    {"id": "n5-wa-vs-ga", "scene": "build", "params": {"caption": "Who is Yamada? Me, I'm Yamada."}},
+    {"id": "n5-ga-subject", "scene": "topic", "params": {"kind": "subject", "caption": "Who was it that opened the window?"}},
+    {"id": "n5-wa-vs-ga", "scene": "topic", "params": {"kind": "subject", "caption": "Who is Yamada? Me, I'm Yamada."}},
     {"id": "n5-i-adjective", "scene": "morph", "params": {"from": "寒い", "to": "寒くない", "caption": "Today is not very cold."}, "example": 1},
     {"id": "n5-i-adjective-past", "scene": "morph", "params": {"from": "楽しい", "to": "楽しかった", "caption": "The trip was a lot of fun."}},
     {"id": "n5-na-adjective", "scene": "build", "params": {"caption": "This town is quiet."}},

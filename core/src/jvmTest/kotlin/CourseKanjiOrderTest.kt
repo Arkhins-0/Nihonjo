@@ -1,4 +1,8 @@
 import com.arkhins.nihonjo.core.course.CourseKanjiOrder
+import com.arkhins.nihonjo.core.course.KanjiOrder
+import com.arkhins.nihonjo.core.course.KanjiOrderFile
+import java.io.File
+import kotlinx.serialization.json.Json
 import com.arkhins.nihonjo.core.srs.SrsItemStatus
 import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.DeckDetailsItemData
@@ -10,6 +14,15 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class CourseKanjiOrderTest {
+
+    init {
+        // The order is course content: read files/course/kanji_order.json as the app does.
+        CourseKanjiOrder.current = KanjiOrder.of(
+            Json { ignoreUnknownKeys = true }.decodeFromString<KanjiOrderFile>(
+                File("src/commonMain/composeResources/files/course/kanji_order.json").readText()
+            )
+        )
+    }
 
     // N5 as the data lists it: by frequency, with four extra kanji at the end.
     private val n5ByFrequency = ("日一国人年大十二本中長出三時行見月分後前生五間上東四今金九入学高円子外八六下来気小七山話女" +
