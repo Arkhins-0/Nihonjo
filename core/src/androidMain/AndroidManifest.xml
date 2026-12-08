@@ -17,6 +17,9 @@
          for the Japanese voice and the speaking check. -->
     <queries>
         <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>
         <intent>

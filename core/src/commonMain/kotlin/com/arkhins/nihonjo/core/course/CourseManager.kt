@@ -599,7 +599,7 @@ class CourseManager(
             grammarDue = dueGrammar,
             nextReading = nextReading,
             // One passage a day, plus one for each extra day studied.
-            readingDoneToday = readingProgress.readsToday() >= dayShare,
+            readingDoneToday = readingProgress.readsToday() >= readingGoalToday(),
             levels = levelProgress,
             ownKanji = ownKanji,
             ownVocab = ownVocab,
@@ -644,15 +644,41 @@ class CourseManager(
             item.type == "point" && item.lines.map { it.speaker }.distinct().size >= 2
         }
         if (talks.isEmpty()) return null
-        val item = talks[(today.toEpochDays() % talks.size).toInt().let { if (it < 0) it + talks.size else it }]
-        val done = appPreferences.courseProgress.get().dialogueDate == today.toString()
+        val progress = appPreferences.courseProgress.get()
+        val item = talks[progress.dialogueNext.mod(talks.size)]
+        val done = dialoguesToday(progress, today.toString()) >= dialogueGoalToday(progress, today.toString())
         return DayDialogue(item.id, level, item.situationEn.ifBlank { "A conversation" }, done)
     }
 
-    /** The day's dialogue was opened: it counts as done for today. */
+    private fun dialoguesToday(progress: CourseProgress, today: String): Int =
+        if (progress.dialogueDate == today) progress.dialogueCountToday.coerceAtLeast(1) else 0
+
+    /** One dialogue a day, or as many as "Study more" asked for today. */
+    private fun dialogueGoalToday(progress: CourseProgress, today: String): Int =
+        if (progress.extraDate == today && progress.dialogueGoal > 0) progress.dialogueGoal else 1
+
+    /** One passage a day, or as many as "Study more" asked for today. */
+    private suspend fun readingGoalToday(): Int {
+        val progress = appPreferences.courseProgress.get()
+        val today = currentStudyDate(appPreferences, timeUtils).toString()
+        return when {
+            progress.extraDate != today -> 1
+            progress.readingGoal > 0 -> progress.readingGoal
+            else -> 1 + progress.extraBatches // asked for before goals were kept
+        }
+    }
+
+    /** The day's dialogue was opened: it counts as done, and the next one comes up next time. */
     suspend fun markDialogueDone() = withContext(Dispatchers.IO) {
         val progress = appPreferences.courseProgress.get()
-        appPreferences.courseProgress.set(progress.copy(dialogueDate = currentStudyDate(appPreferences, timeUtils).toString()))
+        val today = currentStudyDate(appPreferences, timeUtils).toString()
+        appPreferences.courseProgress.set(
+            progress.copy(
+                dialogueDate = today,
+                dialogueCountToday = dialoguesToday(progress, today) + 1,
+                dialogueNext = progress.dialogueNext + 1
+            )
+        )
         courseChanges.notifyChanged()
     }
 
@@ -725,7 +751,12 @@ class CourseManager(
         val today = currentStudyDate(appPreferences, timeUtils).toString()
         val progress = appPreferences.courseProgress.get()
         val count = if (progress.extraDate == today) progress.extraBatches + 1 else 1
-        appPreferences.courseProgress.set(progress.copy(extraDate = today, extraBatches = count))
+        // One more passage and one more dialogue than what is already read today, wherever it was read.
+        val readingGoal = maxOf(readingProgress.readsToday(), readingGoalToday()) + 1
+        val dialogueGoal = maxOf(dialoguesToday(progress, today), dialogueGoalToday(progress, today)) + 1
+        appPreferences.courseProgress.set(
+            progress.copy(extraDate = today, extraBatches = count, readingGoal = readingGoal, dialogueGoal = dialogueGoal)
+        )
         courseChanges.notifyChanged()
     }
 

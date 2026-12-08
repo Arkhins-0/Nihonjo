@@ -266,7 +266,9 @@ fun SayItSheet(sentence: FuriganaString, permission: MicPermission, onDismiss: (
 @Composable
 private fun ScoredSentence(sentence: FuriganaString, heardParts: List<Boolean>?) {
     FlowRow(
-        modifier = Modifier.fillMaxWidth().softCard(StudyTint.Dialogue).padding(horizontal = 16.dp, vertical = 14.dp)
+        modifier = Modifier.fillMaxWidth().softCard(StudyTint.Dialogue).padding(horizontal = 16.dp, vertical = 14.dp),
+        // Kana with no reading above sit on the same line as the kanji, not up with the readings.
+        itemVerticalAlignment = Alignment.Bottom
     ) {
         sentence.compounds.forEachIndexed { index, part ->
             val color = when (heardParts?.getOrNull(index)) {

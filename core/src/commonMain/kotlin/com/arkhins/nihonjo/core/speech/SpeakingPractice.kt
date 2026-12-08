@@ -199,7 +199,12 @@ fun pitchTrack(samples: ShortArray, sampleRate: Int): FloatArray {
         sqrt(sum / window).toFloat()
     }
     val loudest = energies.maxOrNull() ?: 0f
+    // The speech is the stretch from the first to the last clearly loud window: hum or noise
+    // before and after it (a fan, the room) isn't the voice and would squeeze the line.
+    val speechFirst = energies.indexOfFirst { it >= loudest * 0.3f }
+    val speechLast = energies.indexOfLast { it >= loudest * 0.3f }
     for (frame in 0 until frames) {
+        if (frame < speechFirst || frame > speechLast) continue
         if (energies[frame] < loudest * 0.12f) continue
         val start = frame * hop
         val norms = DoubleArray(maxLag + 1)
@@ -222,7 +227,7 @@ fun pitchTrack(samples: ShortArray, sampleRate: Int): FloatArray {
         // A voice repeats at twice its period too: the shortest period nearly as good as the best
         // is the pitch, not an octave below it.
         val bestLag = (minLag..maxLag).firstOrNull { norms[it] >= best * 0.93 && norms[it] >= norms.getOrElse(it - 1) { 0.0 } && norms[it] >= norms.getOrElse(it + 1) { 0.0 } } ?: 0
-        if (best > 0.6 && bestLag > 0) track[frame] = sampleRate.toFloat() / bestLag
+        if (best > 0.7 && bestLag > 0) track[frame] = sampleRate.toFloat() / bestLag
     }
     return smoothPitch(track)
 }
@@ -244,11 +249,24 @@ internal fun smoothPitch(track: FloatArray): FloatArray {
  * from the speaker's own middle, so a man's and a woman's voice sit on the same scale.
  */
 fun pitchContour(track: FloatArray): List<Float?> {
-    val first = track.indexOfFirst { it > 0f }
-    val last = track.indexOfLast { it > 0f }
+    // Voiced runs shorter than 50 ms are clicks or noise, not syllables.
+    val cleaned = track.copyOf()
+    var i = 0
+    while (i < cleaned.size) {
+        if (cleaned[i] <= 0f) { i++; continue }
+        var end = i
+        while (end < cleaned.size && cleaned[end] > 0f) end++
+        if (end - i < 5) for (j in i until end) cleaned[j] = 0f
+        i = end
+    }
+    val first = cleaned.indexOfFirst { it > 0f }
+    val last = cleaned.indexOfLast { it > 0f }
     if (first < 0) return emptyList()
-    val voiced = track.slice(first..last)
+    val voiced = cleaned.slice(first..last)
     val sorted = voiced.filter { it > 0f }.sorted()
     val middle = sorted[sorted.size / 2]
-    return voiced.map { if (it > 0f) (12 * ln(it / middle) / ln(2f)) else null }
+    // Far from the speaker's own middle is a misreading, not the voice: left as a gap.
+    return voiced.map { v ->
+        if (v > 0f) (12 * ln(v / middle) / ln(2f)).takeIf { abs(it) <= 9f } else null
+    }
 }

@@ -2,14 +2,17 @@ package com.arkhins.nihonjo.core.speech
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import android.os.Build
 import android.os.Bundle
 import android.speech.RecognitionListener
+import android.speech.RecognitionService
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import androidx.core.content.ContextCompat
@@ -20,6 +23,9 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.coroutines.resume
 import kotlin.math.sqrt
+
+/** This service has no Japanese (or failed to start): try the next one. */
+private val LanguageMissing: ListenResult = ListenResult.Failed("language missing")
 
 private fun Context.hasMicPermission(): Boolean =
     ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
@@ -39,8 +45,55 @@ class AndroidSpeechListener(context: Context) : SpeechListener {
     override suspend fun listen(onLevel: (Float) -> Unit): ListenResult = withContext(Dispatchers.Main) {
         if (!context.hasMicPermission()) return@withContext ListenResult.NoPermission
         if (!isAvailable) return@withContext ListenResult.Failed("This phone has no speech recognition.")
-        suspendCancellableCoroutine { continuation ->
+        // The phone's default service first, offline and then online; then its other Google services.
+        // Some phones' default (Google's speech engine) has no Japanese until its offline pack is added.
+        val tries = listOf<ComponentName?>(null).flatMap { listOf(it to true, it to false) } +
+            otherServices().map { it to false }
+        for ((service, offline) in tries) {
+            val result = attempt(service, offline, onLevel)
+            if (result !== LanguageMissing) return@withContext result
+        }
+        askForJapanesePack()
+        ListenResult.Failed(
+            "This phone's speech recognition has no Japanese yet. It may be downloading it now: try again in a minute, " +
+                "or add Japanese under Settings > Google > Voice (offline speech recognition)."
+        )
+    }
+
+    /** Google's speech services on the phone other than the default, by component. */
+    private fun otherServices(): List<ComponentName> {
+        val default = android.provider.Settings.Secure.getString(context.contentResolver, "voice_recognition_service")
+            ?.let(ComponentName::unflattenFromString)
+        @Suppress("DEPRECATION")
+        return context.packageManager.queryIntentServices(Intent(RecognitionService.SERVICE_INTERFACE), 0)
+            .map { ComponentName(it.serviceInfo.packageName, it.serviceInfo.name) }
+            .filter { it != default && it.packageName.startsWith("com.google.") }
+    }
+
+    /** Asks the default service to fetch Japanese (Android 13+); quietly does nothing elsewhere. */
+    private fun askForJapanesePack() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        runCatching {
             val speech = SpeechRecognizer.createSpeechRecognizer(context)
+            speech.triggerModelDownload(recognizeIntent(offline = true))
+            speech.destroy()
+        }
+    }
+
+    private fun recognizeIntent(offline: Boolean) = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ja-JP")
+        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ja-JP")
+        .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
+        .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, offline)
+        .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
+
+    private suspend fun attempt(service: ComponentName?, offline: Boolean, onLevel: (Float) -> Unit): ListenResult =
+        suspendCancellableCoroutine { continuation ->
+            val speech = runCatching {
+                if (service == null) SpeechRecognizer.createSpeechRecognizer(context)
+                else SpeechRecognizer.createSpeechRecognizer(context, service)
+            }.getOrElse { continuation.resume(LanguageMissing); return@suspendCancellableCoroutine }
             recognizer = speech
             fun finish(result: ListenResult) {
                 speech.destroy()
@@ -62,9 +115,10 @@ class AndroidSpeechListener(context: Context) : SpeechListener {
                         SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> ListenResult.NothingHeard
                         SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> ListenResult.NoPermission
                         SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT ->
-                            ListenResult.Failed("Speech recognition needs the internet, or the Japanese offline pack.")
-                        SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ->
-                            ListenResult.Failed("Japanese isn't available in this phone's speech recognition yet.")
+                            if (offline) LanguageMissing
+                            else ListenResult.Failed("Speech recognition needs the internet, or the Japanese offline pack.")
+                        SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE,
+                        SpeechRecognizer.ERROR_SERVER, SpeechRecognizer.ERROR_SERVER_DISCONNECTED -> LanguageMissing
                         else -> ListenResult.Failed("Speech recognition stopped (error $error). Try again.")
                     }
                 )
@@ -75,20 +129,12 @@ class AndroidSpeechListener(context: Context) : SpeechListener {
                     finish(if (texts.isEmpty()) ListenResult.NothingHeard else ListenResult.Heard(texts))
                 }
             })
-            val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "ja-JP")
-                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ja-JP")
-                .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5)
-                .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
-                .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
             continuation.invokeOnCancellation {
                 speech.cancel()
                 speech.destroy()
             }
-            speech.startListening(intent)
+            speech.startListening(recognizeIntent(offline))
         }
-    }
 
     override fun cancel() {
         recognizer?.cancel()

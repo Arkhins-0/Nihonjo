@@ -63,7 +63,20 @@ fun VersionChangeDialog(
             LazyColumn(
                 modifier = Modifier.weight(1f, fill = false).fillMaxWidth()
             ) {
-                version("1.0.1.2", LocalDate(2026, 12, 6), latest = true) {
+                version("1.0.1.3", LocalDate(2026, 12, 8), latest = true) {
+                    """
+                    Bug fixes
+                    - Study more brings back one more reading passage and one more dialogue each time, also after reading in the Library
+                    - Each finished Dialogue moves on to a new conversation
+                    - Say it: the sentence sits on one line again, kana no longer float up
+                    - Say it: tries the phone's other speech services and asks for Japanese when it is missing
+                    - Pitch line: your line starts and ends with your voice; background noise and stray jumps are left out
+
+                    Improvements
+                    - Account: name and photo open once your email is confirmed, and the app tells you why
+                    """
+                }
+                version("1.0.1.2", LocalDate(2026, 12, 6)) {
                     """
                     Speaking
                     - Speaking check: say an example sentence and see which parts were heard

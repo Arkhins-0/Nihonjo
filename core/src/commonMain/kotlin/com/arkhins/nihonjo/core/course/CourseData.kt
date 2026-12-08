@@ -325,7 +325,15 @@ data class CourseProgress(
     /** SRS date (ISO) the unit's sentences were last read. */
     val sentencesDate: String? = null,
     /** SRS date (ISO) the day's dialogue was last opened. */
-    val dialogueDate: String? = null
+    val dialogueDate: String? = null,
+    /** Dialogues opened on [dialogueDate]. */
+    val dialogueCountToday: Int = 0,
+    /** Which of the level's conversations comes next; goes round them in order. */
+    val dialogueNext: Int = 0,
+    /** On [extraDate]: passages and dialogues "Study more" asked for, so each press adds one more of each
+     *  whatever was already read that day (from Study or the Library). 0 = no press today. */
+    val readingGoal: Int = 0,
+    val dialogueGoal: Int = 0
 )
 
 /** What one press of "Study more" adds today: one more day's worth of the current level. */
