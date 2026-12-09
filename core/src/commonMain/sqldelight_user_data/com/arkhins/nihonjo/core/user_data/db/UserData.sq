@@ -58,6 +58,9 @@ WHERE deck_id IN :deckIdToMigrate;
 getEntriesForLetterDeck:
 SELECT * FROM letter_deck_entry WHERE deck_id=?;
 
+getAllLetterDeckEntries:
+SELECT * FROM letter_deck_entry;
+
 ------- VOCAB DECKS -------
 
 CREATE TABLE IF NOT EXISTS vocab_deck (
@@ -157,6 +160,14 @@ CREATE TABLE IF NOT EXISTS review_history(
 upsertReview:
 INSERT OR REPLACE INTO review_history(key, practice_type, timestamp, duration, grade, mistakes, deck_id)
 VALUES (?,?,?,?,?,?,?);
+
+insertOrIgnoreReview:
+INSERT OR IGNORE INTO review_history(key, practice_type, timestamp, duration, grade, mistakes, deck_id)
+VALUES (?,?,?,?,?,?,?);
+
+getAllReviewHistory:
+SELECT key, practice_type, timestamp, duration, grade, mistakes, deck_id
+FROM review_history;
 
 getReviewHistory:
 SELECT key, practice_type, timestamp, duration, grade, mistakes, deck_id
@@ -258,6 +269,10 @@ CREATE TABLE text_analysis (
 insertTextAnalysisData:
 INSERT INTO text_analysis (text, timestamp, translation, annotatedTextJson)
 VALUES (?, ?, ?, ?);
+
+getAllTextAnalysisData:
+SELECT id, text, timestamp, translation, annotatedTextJson
+FROM text_analysis;
 
 countTextAnalysisData:
 SELECT COUNT(*) FROM text_analysis;

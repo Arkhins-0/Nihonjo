@@ -37,6 +37,8 @@ import com.arkhins.nihonjo.presentation.common.ui.kanji.StrokeWidth
 import com.arkhins.nihonjo.presentation.common.ui.kanji.defaultStrokeColor
 import com.arkhins.nihonjo.presentation.common.ui.kanji.drawKanjiStroke
 import com.arkhins.nihonjo.presentation.common.ui.kanji.rememberStrokeInputState
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import kotlin.math.max
 import kotlin.math.min
 import androidx.compose.runtime.mutableIntStateOf
@@ -164,6 +166,9 @@ private fun SingleStrokeInputContent(
         derivedStateOf { min(settledCount.intValue, inputState.drawnStrokesCount.value) }
     }
 
+    // Each stroke is felt as it is checked: a soft tap when right, a buzz when wrong.
+    val haptic by rememberUpdatedState(rememberHaptic())
+
     Kanji(
         strokes = strokes.take(shownCount.value),
         modifier = Modifier.fillMaxSize()
@@ -215,6 +220,7 @@ private fun SingleStrokeInputContent(
         inputState.inputProcessingResults.collect {
             when (it) {
                 is StrokeProcessingResult.Correct -> {
+                    haptic(Haptic.Stroke)
                     // Same frame: the drawn line goes and the gliding copy takes its place.
                     movingProgress.snapTo(0f)
                     movingStroke.value = it
@@ -226,6 +232,7 @@ private fun SingleStrokeInputContent(
                 }
 
                 is StrokeProcessingResult.Mistake -> {
+                    haptic(Haptic.StrokeWrong)
                     strokeInputState.hideStroke()
                     mistakeStrokeAnimations.trySend(it)
                 }

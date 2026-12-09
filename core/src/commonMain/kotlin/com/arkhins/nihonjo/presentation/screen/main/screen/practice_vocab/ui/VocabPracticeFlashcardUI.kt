@@ -90,8 +90,9 @@ fun VocabPracticeFlashcardUI(
     // A new word made of two or more kanji already known is guessed first: what might 電車
     // mean? Working it out from its kanji, even wrongly, makes the answer stick better than
     // only reading it, and it practises reading new words from their kanji.
+    // A word taught again with its kanji is already known: nothing to guess.
     val guessFirst = remember(reviewState) {
-        reviewState.isLesson && reviewState.readingHelp.isEmpty() &&
+        reviewState.isLesson && !reviewState.withKanjiAgain && reviewState.readingHelp.isEmpty() &&
                 reviewState.reading.compounds.joinToString("") { it.text }.filter { it.isKanji() }.toSet().size >= 2
     }
     var guessing by remember(reviewState) { mutableStateOf(guessFirst) }
@@ -304,6 +305,9 @@ fun VocabPracticeFlashcardUI(
 /**
  * A new word, shown built from its kanji (電 + 車 = 電車) in the word blue, then its reading,
  * meaning and a Listen pill, and its sentence on a soft green card.
+ *
+ * A course word with a kanji not met yet is taught in kana, with one line saying how it is
+ * written; once its kanji are met it comes back here under "Now with its kanji".
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -326,7 +330,16 @@ private fun WordLesson(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        LessonPrompt(
+        if (reviewState.withKanjiAgain) {
+            // The same small capitals as LessonPrompt: a word met in kana, now with its kanji.
+            Text(
+                text = "Now with its kanji".uppercase(),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.2.sp,
+                color = wordTint.color
+            )
+        } else LessonPrompt(
             what = "word",
             tint = wordTint,
             detail = when {
@@ -399,6 +412,17 @@ private fun WordLesson(
                     maxLines = 1
                 )
             }
+        }
+
+        // Taught in kana for now: how it is written, learned with its kanji later.
+        reviewState.writtenLater?.let { writtenForm ->
+            Spacer(Modifier.height(10.dp))
+            Text(
+                text = "Written $writtenForm. You'll learn it with its kanji later.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
         }
 
         Spacer(Modifier.height(18.dp))

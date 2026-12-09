@@ -28,6 +28,11 @@ data class UpdateInfo(
     val abiApks: Map<String, String>,
     /** SHA-256 in lowercase hex by APK link, read from the release's SHA256SUMS file when it has one. */
     val sha256: Map<String, String>,
+    /**
+     * The release APK's build number (versionCode), read from the release's VERSION_CODE file;
+     * null for older releases without one, which are then compared by version name only.
+     */
+    val versionCode: Long? = null,
 ) {
     /** The APK for this phone: its own processor type's when the release has one, else the universal one. */
     fun apkFor(abis: Array<String>): String? =
@@ -43,6 +48,7 @@ data class UpdateInfo(
  * - `*.apk` — the universal APK (anything with "debug" in its name is ignored)
  * - `*.arm64-v8a.apk`, `*.armeabi-v7a.apk`, `*.x86_64.apk`, `*.x86.apk` — per-ABI APKs (optional)
  * - `SHA256SUMS` — `sha256sum` output for the APKs (optional; downloads are verified when present)
+ * - `VERSION_CODE` — the APKs' build number (optional; lets a re-release of the same version be offered)
  */
 object GitHubReleases {
 
@@ -72,7 +78,11 @@ object GitHubReleases {
                         r["tag_name"]?.jsonPrimitive?.content.orEmpty().startsWith(BETA_TAG)
             }
             .map { toUpdateInfo(it) }
-            .maxWithOrNull { a, b -> if (isNewerVersion(a.version, b.version)) 1 else if (isNewerVersion(b.version, a.version)) -1 else 0 }
+            .maxWithOrNull { a, b ->
+                if (isNewerRelease(a, b.version, b.versionCode)) 1
+                else if (isNewerRelease(b, a.version, a.versionCode)) -1
+                else 0
+            }
     }
 
     private const val BETA_TAG = "beta-"
@@ -98,6 +108,11 @@ object GitHubReleases {
             name.equals("SHA256SUMS", ignoreCase = true) || name.equals("SHA256SUMS.txt", ignoreCase = true)
         }?.let { (_, url) -> runCatching { parseChecksums(get(url)) }.getOrNull() }.orEmpty()
 
+        // The build number, when the release has one; without it the version name decides alone.
+        val versionCode = assets.firstOrNull { (name, _) ->
+            name.equals("VERSION_CODE", ignoreCase = true) || name.equals("VERSION_CODE.txt", ignoreCase = true)
+        }?.let { (_, url) -> runCatching { get(url).trim().toLongOrNull() }.getOrNull() }
+
         return UpdateInfo(
             version = release["tag_name"]?.jsonPrimitive?.content.orEmpty().trim().let { tag ->
                 if (tag.startsWith(BETA_TAG)) tag.removePrefix(BETA_TAG) + "-beta" else tag.removePrefix("v")
@@ -107,6 +122,7 @@ object GitHubReleases {
             apkUrl = universal?.second,
             abiApks = abiApks,
             sha256 = apks.mapNotNull { (name, url) -> sums[name]?.let { url to it } }.toMap(),
+            versionCode = versionCode,
         )
     }
 
@@ -158,6 +174,18 @@ fun isNewerVersion(remote: String, local: String): Boolean {
         if (rv != lv) return rv > lv
     }
     return isPreRelease(local) && !isPreRelease(remote)
+}
+
+/**
+ * Whether [remote] should be offered over the installed app ([localVersion], [localVersionCode]):
+ * a newer version name, or the same version re-released with a higher build number. A release
+ * without a build number (older releases) or an unknown local one falls back to the name alone.
+ */
+fun isNewerRelease(remote: UpdateInfo, localVersion: String, localVersionCode: Long?): Boolean {
+    if (isNewerVersion(remote.version, localVersion)) return true
+    if (isNewerVersion(localVersion, remote.version)) return false
+    val remoteCode = remote.versionCode ?: return false
+    return localVersionCode != null && remoteCode > localVersionCode
 }
 
 private fun baseVersion(version: String): String =

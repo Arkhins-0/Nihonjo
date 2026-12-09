@@ -111,10 +111,10 @@ fun LetterPracticeLessonUI(
         val pager = rememberPagerState { steps.size }
         val scope = rememberCoroutineScope()
 
-        // Each new step is felt as a small tick.
+        // Each new step is felt as a page turn.
         val haptic by rememberUpdatedState(rememberHaptic())
         LaunchedEffect(pager) {
-            snapshotFlow { pager.currentPage }.drop(1).collect { haptic(Haptic.Tick) }
+            snapshotFlow { pager.currentPage }.drop(1).collect { haptic(Haptic.Step) }
         }
 
         // A kanji's readings are said aloud the first time their step comes up, when practice

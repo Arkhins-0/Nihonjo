@@ -146,6 +146,7 @@ class MainScreenViewModel(
 
             SyncState.Uploading -> SyncDialogState.Uploading
             SyncState.Downloading -> SyncDialogState.Downloading
+            SyncState.Merging -> SyncDialogState.Merging
             is SyncState.Conflict -> {
                 when (syncState.diffType) {
                     SyncDataDiffType.RemoteUnsupported -> {

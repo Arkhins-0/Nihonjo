@@ -1,6 +1,9 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.reader
 
-import com.arkhins.nihonjo.presentation.common.ui.hangingAnnotation
+import com.arkhins.nihonjo.presentation.common.ui.FuriganaCell
+import com.arkhins.nihonjo.presentation.common.ui.FuriganaPart
+import com.arkhins.nihonjo.presentation.common.ui.furiganaLayout
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -410,13 +413,39 @@ private fun ReadingText(
         result.filter { it.isNotEmpty() }
     }
 
+    // Where each part of a paragraph goes: a reading hangs over the kana beside it, in its own
+    // word or the next, as far as it needs (the shared furigana layout), never over another reading.
+    val measurer = rememberTextMeasurer()
+    val places = remember(paragraphs, showFurigana, textStyle, annotationStyle) {
+        paragraphs.map { paragraph ->
+            val letter = measurer.measure("あ", textStyle).size.width.toFloat()
+            val parts = paragraph.flatMap { cell ->
+                val furigana = cell.piece?.furigana?.takeIf { showFurigana }
+                furigana?.compounds?.map { compound ->
+                    FuriganaPart(
+                        textWidth = measurer.measure(compound.text, textStyle).size.width.toFloat(),
+                        readingWidth = compound.annotation
+                            ?.let { measurer.measure(it, annotationStyle, maxLines = 1).size.width.toFloat() }
+                    )
+                } ?: listOf(FuriganaPart(measurer.measure(cell.text, textStyle).size.width.toFloat()))
+            }
+            furiganaLayout(parts, edgeRoom = letter * 0.75f, spacing = letter * 0.12f)
+        }
+    }
+
     Column(
         modifier = Modifier.padding(horizontal = EditorialMargin),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        paragraphs.forEach { paragraph ->
+        paragraphs.forEachIndexed { paragraphIndex, paragraph ->
+            val paragraphPlaces = places[paragraphIndex]
+            // The first part of each cell in the paragraph's layout.
+            val firstParts = paragraph.runningFold(0) { at, cell ->
+                at + (cell.piece?.furigana?.takeIf { showFurigana }?.compounds?.size ?: 1)
+            }
             FlowRow {
-                paragraph.forEach { cell ->
+                paragraph.forEachIndexed { cellIndex, cell ->
+                    val cellPart = firstParts[cellIndex]
                     val selected = picked != null && cell.start >= picked.start && cell.start < picked.start + picked.length
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
@@ -433,15 +462,15 @@ private fun ReadingText(
                             val furigana = cell.piece?.furigana
                             if (furigana != null) {
                                 Row {
-                                    furigana.compounds.forEach { compound ->
-                                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    furigana.compounds.forEachIndexed { i, compound ->
+                                        val place = paragraphPlaces.getOrNull(cellPart + i)
+                                        FuriganaCell(width = place?.width ?: 0f, shift = place?.shift ?: 0f) {
                                             Text(
                                                 text = compound.annotation.orEmpty(),
                                                 style = annotationStyle,
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                                 maxLines = 1,
-                                                softWrap = false,
-                                                modifier = Modifier.hangingAnnotation()
+                                                softWrap = false
                                             )
                                             Text(compound.text, style = textStyle)
                                         }

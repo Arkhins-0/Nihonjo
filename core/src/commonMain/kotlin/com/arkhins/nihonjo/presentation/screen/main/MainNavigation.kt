@@ -17,6 +17,7 @@ import org.koin.compose.koinInject
 import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
 import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
 import com.arkhins.nihonjo.presentation.screen.main.screen.about.AboutScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.haptics.HapticsScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.account.AccountScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.backup.BackupScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_list.GrammarListScreen
@@ -482,6 +483,19 @@ interface MainDestination {
 
     }
 
+    /** Vibration: its strength and which moments vibrate, opened from You > Vibration on touch. */
+    @Serializable
+    data object Haptics : MainDestination {
+
+        override val analyticsName: String = "haptics"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            HapticsScreen(mainNavigationState = state)
+        }
+
+    }
+
     @Serializable
     data class ListeningSession(
         val config: ListeningConfig
@@ -586,4 +600,5 @@ val defaultMainDestinations: List<MainDestinationConfiguration<*>> = listOf(
     MainDestination.Listening.configuration(),
     MainDestination.ListeningSession::class.configuration(),
     MainDestination.Reader.configuration(),
+    MainDestination.Haptics.configuration(),
 )

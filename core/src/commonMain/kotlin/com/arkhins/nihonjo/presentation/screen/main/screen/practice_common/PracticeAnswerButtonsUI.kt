@@ -221,7 +221,8 @@ fun FlashcardPracticeAnswerButtonsRow(
     onHideAnswerClick: (() -> Unit)? = null
 ) {
     val haptic = rememberHaptic()
-    val reveal = { haptic(Haptic.Tick); onRevealAnswerClick() }
+    // The answer turning over is felt as a page turn.
+    val reveal = { haptic(Haptic.Step); onRevealAnswerClick() }
 
   Column(
       modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background),

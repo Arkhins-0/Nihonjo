@@ -15,6 +15,17 @@ import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.text.font.FontWeight
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Icon
@@ -48,14 +59,40 @@ fun DeleteDeckDialog(
         // Deleting can't be undone: the message on a soft red card.
         content = { SoftNote(strings.deleteMessage(configuration.title), StudyTint.Kanji) },
         buttons = {
-            SheetButton(true, 
-                onClick = onDeleteConfirmed
-            ) {
+            SheetButton(false, onClick = onDismissRequest) {
+                Text(text = strings.leaveConfirmationCancel)
+            }
+            DestructiveSheetButton(onClick = onDeleteConfirmed) {
+                Icon(Icons.Rounded.Delete, null, Modifier.padding(end = 6.dp).size(20.dp))
                 Text(text = strings.deleteButtonDefault)
             }
         }
     )
 
+}
+
+/** [SheetButton] for an action that can't be undone: solid red with white text. */
+@Composable
+private fun RowScope.DestructiveSheetButton(
+    onClick: () -> Unit,
+    content: @Composable RowScope.() -> Unit
+) {
+    val haptic = rememberHaptic()
+    Button(
+        onClick = { haptic(Haptic.Tick); onClick() },
+        modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = StudyTint.Kanji.color,
+            contentColor = Color.White
+        )
+    ) {
+        CompositionLocalProvider(
+            LocalTextStyle provides MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+        ) {
+            content()
+        }
+    }
 }
 
 @Composable

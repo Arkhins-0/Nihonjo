@@ -7,7 +7,7 @@ Only Python 3.10+ is needed.
 
 ```
 dictionary/
-  dictionary.py     command line: serve | check | build
+  dictionary.py     command line: serve | check | build | publish | jlpt
   edits/            YOUR CHANGES. Commit these.
     letters.json      kanji and kana, by character
     words.json        words, by id
@@ -63,9 +63,33 @@ python dictionary/dictionary.py build
    `buildSrc/src/main/kotlin/AppAssets.kt`, so installed apps replace their old copy.
 3. Writes `nihonjo-data-base-vN.sql` next to the app and removes the old version.
 
+4. Adds the search tables (`tool/search_index.py`): which sentences and word spellings hold each kanji,
+   so the app's "Words with it" and "Sentences" lists read only those rows instead of every one.
+
 Then commit `dictionary/edits/`, `dictionary/build-info.json` and `AppAssets.kt`.
+
+The table layout the app's queries expect is `AppDataSchemaVersion` in `AppAssets.kt` (2: with the search
+tables). Change it by hand when the tables change (with `Vocab.sq` / `Letters.sq`); the next build then raises
+the version too.
 The `.sql` file itself is git-ignored: GitHub Actions rebuilds it with
 `python dictionary/dictionary.py build --ci`, which fails if you edited without building.
+
+## Dictionary updates without an app update
+
+```
+python dictionary/dictionary.py publish --notes "Fixed the reading of 四日"
+```
+
+Builds (raising the version if the edits changed), gzips the database into
+`dictionary/.work/publish/dict-vN/` with a `manifest.json`
+(`version`, `schema`, `minAppVersionCode`, `file`, `sha256`, `size`, `databaseSha256`, `databaseSize`, `notes`)
+and prints the `gh release create dict-vN ... --prerelease --latest=false` command. It never runs it.
+
+Installed apps (Android) look for the `dict-vN` release with the highest N with their lesson check, at most once
+a day and on Wi-Fi only. They download it when N is above the dictionary they use and `schema` is their own,
+check the sha256 and that SQLite opens it with the main tables filled, and switch to it at their next start.
+A broken download is deleted; an app update whose built-in dictionary is newer replaces an older download.
+`data-v1` stays the base of every build and is never replaced.
 
 ## JLPT decks
 

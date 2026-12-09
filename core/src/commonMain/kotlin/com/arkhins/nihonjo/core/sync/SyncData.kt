@@ -49,6 +49,9 @@ sealed interface SyncState {
 
     object Downloading : SyncState
 
+    /** "Keep both": joining the account's copy with this device's, then uploading the result. */
+    object Merging : SyncState
+
     object Canceled : SyncState
 
     data class Conflict(
@@ -71,7 +74,7 @@ sealed interface SyncIntent {
     object Cancel : SyncIntent
 }
 
-enum class SyncConflictResolveStrategy { UploadLocal, DownloadRemote }
+enum class SyncConflictResolveStrategy { UploadLocal, DownloadRemote, KeepBoth }
 
 enum class SyncDataDiffType { Equal, LocalNewer, RemoteNewer, Incompatible, RemoteUnsupported }
 

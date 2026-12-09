@@ -13,4 +13,9 @@ class AndroidSyncBackupFileProvider(
         File(context.cacheDir, "sync_backup.zip").toUri()
     )
 
+    // In the files folder, not the cache: Android may empty the cache at any time.
+    override fun mergeSafetyCopy(): PlatformFile = PlatformFile(
+        File(context.filesDir, "sync_merge_safety.zip").toUri()
+    )
+
 }

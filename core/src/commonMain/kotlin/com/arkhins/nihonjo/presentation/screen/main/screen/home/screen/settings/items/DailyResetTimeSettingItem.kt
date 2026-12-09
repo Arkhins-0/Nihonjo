@@ -5,6 +5,8 @@ import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -104,10 +106,19 @@ class DailyResetTimeSettingItem(
     ) {
         MultiplatformDialog(
             onDismissRequest = onDismissRequest,
+            // The setting's teal tile beside the title, as on its row.
             title = {
-                Text(text = stringResource(Res.string.setting_daily_reset_time_item))
+                SettingsDialogTitle("時", stringResource(Res.string.setting_daily_reset_time_item))
             },
             content = {
+                Text(
+                    text = "When a new study day begins",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 16.dp)
+                )
+                // The focused box's border and cursor use the theme's primary colour: teal here too.
+                MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(primary = StudyTint.Skill.color)) {
                 TimeInput(
                     state = state,
                     // The hour and minute boxes in the settings teal.
@@ -115,10 +126,13 @@ class DailyResetTimeSettingItem(
                         timeSelectorSelectedContainerColor = StudyTint.Skill.soft,
                         timeSelectorSelectedContentColor = StudyTint.Skill.color,
                         periodSelectorSelectedContainerColor = StudyTint.Skill.soft,
-                        periodSelectorSelectedContentColor = StudyTint.Skill.color
+                        periodSelectorSelectedContentColor = StudyTint.Skill.color,
+                        timeSelectorUnselectedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        periodSelectorBorderColor = StudyTint.Skill.color.copy(alpha = 0.35f)
                     ),
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 )
+                }
             },
             buttons = {
                 SheetButton(false, onClick = onDismissRequest) {

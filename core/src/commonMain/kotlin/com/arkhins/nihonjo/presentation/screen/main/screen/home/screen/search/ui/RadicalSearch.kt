@@ -1,6 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.ui
 
 import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.font.FontWeight
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.animation.AnimatedContent
@@ -69,6 +70,20 @@ import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 private val TextSize = 20.sp
+
+/** The rounded tile every radical, kanji and stroke-count marker sits on. */
+private val TileShape = RoundedCornerShape(10.dp)
+
+/** A section's name over its tiles, bold like the app's other section heads. */
+@Composable
+private fun SectionTitle(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+    )
+}
 private val ItemHeight: Dp
     @Composable
     get() {
@@ -91,7 +106,12 @@ fun RadicalSearch(
         modifier = Modifier.fillMaxWidth()
     ) {
 
-        BottomSheetDefaults.DragHandle(Modifier.align(Alignment.CenterHorizontally))
+        BottomSheetDefaults.DragHandle(
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+            color = MaterialTheme.colorScheme.primary,
+            width = 32.dp,
+            height = 4.dp
+        )
         Header(selectedRadicals)
         LoadingIndicator(loadingState = remember { derivedStateOf { state.value.isLoading } })
 
@@ -99,11 +119,7 @@ fun RadicalSearch(
 
             Column {
 
-                Text(
-                    text = resolveString { search.radicalsFoundCharacters },
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
-                )
+                SectionTitle(resolveString { search.radicalsFoundCharacters })
 
                 CharactersLine(
                     itemsState = charactersSectionDataState,
@@ -113,11 +129,7 @@ fun RadicalSearch(
                         .padding(start = 20.dp)
                 )
 
-                Text(
-                    text = resolveString { search.radicalSheetRadicalsSectionTitle },
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
-                )
+                SectionTitle(resolveString { search.radicalSheetRadicalsSectionTitle })
 
                 CharactersGrid(
                     items = radicalsSectionDataState,
@@ -140,16 +152,13 @@ fun RadicalSearch(
 
                 Column(modifier = Modifier.weight(1f)) {
 
-                    Text(
-                        text = resolveString { search.radicalsFoundCharacters },
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
-                    )
+                    SectionTitle(resolveString { search.radicalsFoundCharacters })
 
                     if (charactersSectionDataState.value.isEmpty()) {
                         Text(
                             text = resolveString { search.radicalsEmptyFoundCharacters },
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier
                                 .height(ItemHeight)
                                 .wrapContentSize()
@@ -172,17 +181,13 @@ fun RadicalSearch(
                     modifier = Modifier
                         .fillMaxHeight()
                         .width(1.dp)
-                        .background(MaterialTheme.colorScheme.outline)
+                        .background(MaterialTheme.colorScheme.outlineVariant)
                 )
 
 
                 Column(modifier = Modifier.weight(1f)) {
 
-                    Text(
-                        text = resolveString { search.radicalSheetRadicalsSectionTitle },
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
-                    )
+                    SectionTitle(resolveString { search.radicalSheetRadicalsSectionTitle })
 
                     CharactersGrid(
                         items = radicalsSectionDataState,
@@ -226,6 +231,7 @@ private fun Header(selectedRadicalsState: MutableState<Set<String>>) {
                 Text(
                     text = resolveString { search.radicalsSheetTitle },
                     style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.ExtraBold,
                     modifier = Modifier.padding(horizontal = 20.dp)
                 )
             } else {
@@ -248,7 +254,7 @@ private fun Header(selectedRadicalsState: MutableState<Set<String>>) {
                             modifier = Modifier
                                 .height(ItemHeight)
                                 .widthIn(min = ItemHeight)
-                                .clip(MaterialTheme.shapes.small)
+                                .clip(TileShape)
                                 .then(MultipleWidthModifier(ItemHeight))
                                 // A picked radical: solid kanji red, tap to take it away.
                                 .background(StudyTint.Kanji.color)
@@ -261,7 +267,7 @@ private fun Header(selectedRadicalsState: MutableState<Set<String>>) {
                 IconButton(
                     onClick = { selectedRadicalsState.value = emptySet() }
                 ) {
-                    Icon(Icons.Default.Close, null)
+                    Icon(Icons.Default.Close, null, tint = StudyTint.Kanji.color)
                 }
 
             }
@@ -286,7 +292,8 @@ private fun LoadingIndicator(loadingState: State<Boolean>) {
         ) {
             LinearProgressIndicator(
                 modifier = Modifier.fillMaxSize(),
-                trackColor = MaterialTheme.colorScheme.background
+                color = StudyTint.Kanji.color,
+                trackColor = StudyTint.Kanji.soft
             )
         }
     }
@@ -318,7 +325,8 @@ private fun CharactersLine(
     if (items.isEmpty()) {
         Text(
             text = resolveString { search.radicalsEmptyFoundCharacters },
-            style = MaterialTheme.typography.titleMedium,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
                 .height(ItemHeight)
                 .wrapContentSize()
@@ -338,7 +346,7 @@ private fun CharactersLine(
                             color = StudyTint.Kanji.color,
                             modifier = Modifier
                                 .aspectRatio(1f)
-                                .clip(MaterialTheme.shapes.small)
+                                .clip(TileShape)
                                 .background(StudyTint.Kanji.soft)
                                 .wrapContentSize()
                         )
@@ -348,13 +356,15 @@ private fun CharactersLine(
                         Text(
                             text = it.character,
                             fontSize = TextSize,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier
                                 .padding(horizontal = 2.dp)
                                 .aspectRatio(1f)
-                                .clip(MaterialTheme.shapes.small)
+                                .clip(TileShape)
                                 .then(MultipleWidthModifier(ItemHeight))
                                 .background(StudyTint.Kanji.soft)
-                                .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), MaterialTheme.shapes.small)
+                                .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), TileShape)
                                 .clickable { onClick(it.character) }
                                 .wrapContentSize()
                                 .padding(horizontal = ItemHeight / 5)
@@ -397,7 +407,7 @@ private fun CharactersGrid(
                         color = StudyTint.Kanji.color,
                         modifier = Modifier
                             .aspectRatio(1f)
-                            .clip(MaterialTheme.shapes.small)
+                            .clip(TileShape)
                             .background(StudyTint.Kanji.soft)
                             .wrapContentSize()
                     )
@@ -407,14 +417,18 @@ private fun CharactersGrid(
                     val picked = it.character in selected
                     val textColor = when {
                         picked -> Color.White
-                        it.isEnabled -> Color.Unspecified
-                        else -> MaterialTheme.colorScheme.onBackground.copy(alpha = 0.4f)
+                        it.isEnabled -> MaterialTheme.colorScheme.onSurface
+                        else -> MaterialTheme.colorScheme.onBackground.copy(alpha = 0.3f)
                     }
-                    val shape = MaterialTheme.shapes.small
+                    val shape = TileShape
                     Text(
                         text = it.character,
                         fontSize = TextSize,
-                        fontWeight = if (picked) FontWeight.Bold else null,
+                        fontWeight = when {
+                            picked -> FontWeight.Bold
+                            it.isEnabled -> FontWeight.SemiBold
+                            else -> null
+                        },
                         color = textColor,
                         modifier = Modifier
                             .aspectRatio(1f)
@@ -424,8 +438,15 @@ private fun CharactersGrid(
                                     picked -> Modifier.background(StudyTint.Kanji.color)
                                     foundKanji -> Modifier.background(StudyTint.Kanji.soft)
                                         .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), shape)
-                                    it.isEnabled -> Modifier.border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
-                                    else -> Modifier
+                                    // A radical that can still be added: a quiet tile with a faint red edge.
+                                    it.isEnabled -> Modifier.background(MaterialTheme.colorScheme.surfaceContainerLow)
+                                        .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), shape)
+                                    // One that would find nothing: only a faint outline.
+                                    else -> Modifier.border(
+                                        1.dp,
+                                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                                        shape
+                                    )
                                 }
                             )
                             .clickable(enabled = it.isEnabled) { onClick(it.character) }

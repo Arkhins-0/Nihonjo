@@ -171,6 +171,27 @@ CREATE TABLE vocab_deck_card(
     PRIMARY KEY (jmdict_seq, kanji, kana, deck)
 );
 
+-- Search tables, written by the dictionary build (dictionary/tool/search_index.py; there they are
+-- WITHOUT ROWID): which sentences and word spellings hold each kanji (and 々 〆 〇). The queries
+-- below read the rows holding one kanji of the text through them instead of scanning every row.
+CREATE TABLE sentence_character(
+    character TEXT NOT NULL,
+    tatoeba_id INTEGER NOT NULL,
+    PRIMARY KEY(character, tatoeba_id)
+);
+
+CREATE TABLE vocab_kanji_element_character(
+    character TEXT NOT NULL,
+    element_id INTEGER NOT NULL,
+    PRIMARY KEY(character, element_id)
+);
+
+CREATE TABLE vocab_kana_element_character(
+    character TEXT NOT NULL,
+    element_id INTEGER NOT NULL,
+    PRIMARY KEY(character, element_id)
+);
+
 getVocabDeckCardsCount:
 SELECT COUNT(*)
 FROM vocab_deck_card
@@ -252,6 +273,55 @@ WITH
     kana AS (SELECT entry_id, element_id, reading, priority, 1 AS isKana
              FROM vocab_kana_element
              WHERE reading LIKE '%' || :text || '%'),
+    combined AS (SELECT * FROM kanji UNION SELECT * FROM kana),
+    grouped AS (SELECT * FROM combined GROUP BY entry_id ORDER BY element_id)
+SELECT *
+FROM grouped
+ORDER BY priority IS NULL, priority
+LIMIT :offset, :limit;
+
+-- The two queries above, for a text holding the kanji :keyCharacter: only the spellings holding
+-- it are read (search tables), then matched as before, so the results and order are the same.
+getCountOfVocabReadingsWithTextByKey:
+WITH
+    kanji AS (SELECT entry_id, element_id, reading, priority, 0 AS isKana
+              FROM vocab_kanji_element
+              WHERE vocab_kanji_element.element_id IN (
+                        SELECT vocab_kanji_element_character.element_id
+                        FROM vocab_kanji_element_character
+                        WHERE vocab_kanji_element_character.character = :keyCharacter)
+                AND reading LIKE '%' || :text || '%'
+                AND :includeKanjiReadings),
+    kana AS (SELECT entry_id, element_id, reading, priority, 1 AS isKana
+             FROM vocab_kana_element
+             WHERE vocab_kana_element.element_id IN (
+                       SELECT vocab_kana_element_character.element_id
+                       FROM vocab_kana_element_character
+                       WHERE vocab_kana_element_character.character = :keyCharacter)
+               AND reading LIKE '%' || :text || '%'),
+    combined AS (SELECT * FROM kanji UNION SELECT * FROM kana),
+    grouped AS (SELECT * FROM combined GROUP BY entry_id ORDER BY element_id)
+SELECT COUNT(*)
+FROM grouped
+ORDER BY priority IS NULL, priority;
+
+getVocabReadingsWithTextByKey:
+WITH
+    kanji AS (SELECT entry_id, element_id, reading, priority, 0 AS isKana
+              FROM vocab_kanji_element
+              WHERE vocab_kanji_element.element_id IN (
+                        SELECT vocab_kanji_element_character.element_id
+                        FROM vocab_kanji_element_character
+                        WHERE vocab_kanji_element_character.character = :keyCharacter)
+                AND reading LIKE '%' || :text || '%'
+                AND :includeKanjiReadings),
+    kana AS (SELECT entry_id, element_id, reading, priority, 1 AS isKana
+             FROM vocab_kana_element
+             WHERE vocab_kana_element.element_id IN (
+                       SELECT vocab_kana_element_character.element_id
+                       FROM vocab_kana_element_character
+                       WHERE vocab_kana_element_character.character = :keyCharacter)
+               AND reading LIKE '%' || :text || '%'),
     combined AS (SELECT * FROM kanji UNION SELECT * FROM kana),
     grouped AS (SELECT * FROM combined GROUP BY entry_id ORDER BY element_id)
 SELECT *
@@ -353,6 +423,27 @@ getSentencesWithText:
 SELECT sentence, translation, furigana
 FROM sentence
 WHERE sentence LIKE '%' || :text || '%'
+ORDER BY score
+LIMIT :offset, :limit;
+
+-- The two queries above, for a text holding the kanji :keyCharacter (search tables): same results, same order.
+getSentencesWithTextByKeyCount:
+SELECT COUNT(*)
+FROM sentence
+WHERE sentence.tatoeba_id IN (
+          SELECT sentence_character.tatoeba_id
+          FROM sentence_character
+          WHERE sentence_character.character = :keyCharacter)
+  AND sentence LIKE '%' || :text || '%';
+
+getSentencesWithTextByKey:
+SELECT sentence, translation, furigana
+FROM sentence
+WHERE sentence.tatoeba_id IN (
+          SELECT sentence_character.tatoeba_id
+          FROM sentence_character
+          WHERE sentence_character.character = :keyCharacter)
+  AND sentence LIKE '%' || :text || '%'
 ORDER BY score
 LIMIT :offset, :limit;
 

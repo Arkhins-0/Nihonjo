@@ -91,7 +91,8 @@ fun LetterInfoUI(
                 }
                 item { memory() }
                 val radicalsData = letterData.radicalsSectionData
-                infoScreenExpandableSection(
+                // A kanji with no parts (十) has nothing to show: no empty "Made of 0".
+                if (radicalsData.radicals.isNotEmpty()) infoScreenExpandableSection(
                     headerText = "Made of",
                     headerCount = radicalsData.radicals.size,
                     expanded = radicalsExpanded,

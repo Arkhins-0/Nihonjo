@@ -683,7 +683,7 @@ fun PracticeSummaryContainer(
 
     val haptic = rememberHaptic()
     // The end of a practice is felt as well as seen.
-    LaunchedEffect(Unit) { haptic(Haptic.Confirm) }
+    LaunchedEffect(Unit) { haptic(Haptic.Success) }
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -779,7 +779,7 @@ fun PracticeSummaryContainer(
                     .heightIn(min = 58.dp)
                     .clip(CircleShape)
                     .background(Color.White)
-                    .clickable { haptic(Haptic.Confirm); onFinishClick() }
+                    .clickable { haptic(Haptic.Press); onFinishClick() }
                     .wrapContentSize()
             )
         }

@@ -69,6 +69,7 @@ import com.arkhins.nihonjo.presentation.common.ui.Orientation
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsScreenContract.ScreenState
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.DailyResetTimeSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.DefaultHomeTabSettingItem
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.DictionaryDataSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.HapticsSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.PitchLineSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.SystemFontSettingItem
@@ -208,6 +209,7 @@ fun List<SettingsScreenContract.ListItem>.studyAndLook():
         is VoiceSettingItem -> 0
         is WritingHintSettingItem -> 1
         is HapticsSettingItem -> 2
+        is DictionaryDataSettingItem -> 4
         else -> 3
     }
     val (look, study) = partition { lookOrder(it) >= 0 }
@@ -464,6 +466,12 @@ fun settingsTint(glyph: String): Color = when (glyph) {
     "記", "落" -> StudyTint.Words.light
     "人" -> StudyTint.Dialogue.light
     "網" -> StudyTint.Kanji.light
+    // The Vibration page's moments.
+    "触" -> StudyTint.Words.light
+    "答" -> StudyTint.Sentences.light
+    "頁" -> StudyTint.Skill.light
+    "祝" -> StudyTint.Grammar.light
+    "競" -> StudyTint.Dialogue.light
     else -> StudyTint.Neutral.light
 }
 

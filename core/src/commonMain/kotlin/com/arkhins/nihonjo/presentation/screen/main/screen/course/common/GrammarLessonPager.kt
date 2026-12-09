@@ -43,6 +43,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,6 +51,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import com.arkhins.nihonjo.core.course.GrammarPoint
@@ -103,6 +105,10 @@ private fun LessonPages(
     val haptic = rememberHaptic()
     val keys = remember(point) { grammarKeys(point.pattern) }
     val amber = StudyTint.Grammar
+    // Each new page, swiped or by Next, is felt as a page turn.
+    LaunchedEffect(pager, haptic) {
+        snapshotFlow { pager.currentPage }.drop(1).collect { haptic(Haptic.Step) }
+    }
 
     Column(modifier.fillMaxSize()) {
         // One segment per page, filled up to the one showing.
@@ -160,8 +166,9 @@ private fun LessonPages(
             CoursePrimaryButton(
                 text = if (last) doneLabel else "Next",
                 onClick = {
-                    haptic(Haptic.Tick)
-                    if (last) onDone() else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
+                    // Next is felt as the page turns; only the last one ticks here.
+                    if (last) { haptic(Haptic.Tick); onDone() }
+                    else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
                 },
                 modifier = Modifier.weight(if (pager.currentPage > 0) 2f else 1f),
                 color = amber.light

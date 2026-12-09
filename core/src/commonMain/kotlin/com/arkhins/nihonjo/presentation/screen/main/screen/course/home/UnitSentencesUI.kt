@@ -63,7 +63,7 @@ fun UnitSentencesDialog(sentences: List<Sentence>, onClose: () -> Unit, onDone: 
 
     // Each sentence is read aloud when its card comes up.
     LaunchedEffect(pager.currentPage) {
-        haptic(Haptic.Tick)
+        haptic(Haptic.Step)
         sentences.getOrNull(pager.currentPage)?.let { speech.autoPlay(it.furigana.toSpeakText()) }
     }
 
@@ -159,7 +159,7 @@ fun UnitSentencesDialog(sentences: List<Sentence>, onClose: () -> Unit, onDone: 
                 modifier = Modifier.padding(horizontal = 18.dp).fillMaxWidth().heightIn(min = 58.dp).clip(CircleShape)
                     .background(green)
                     .clickable {
-                        if (last) { haptic(Haptic.Confirm); onDone() }
+                        if (last) { haptic(Haptic.Success); onDone() }
                         else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
                     },
                 contentAlignment = Alignment.Center

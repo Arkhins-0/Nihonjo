@@ -7,7 +7,13 @@ import androidx.compose.material3.Text
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -159,29 +165,49 @@ fun LetterPracticeWritingWordsBottomSheet(
             .windowInsetsPadding(BottomSheetDefaults.windowInsets)
     ) {
 
+        BottomSheetDefaults.DragHandle(modifier = Modifier.align(Alignment.CenterHorizontally))
+
+        // The sheet's heading as on the examples box it opens from: 例 and the label in the
+        // words blue, the count on a white pill, then the close button.
+        val wordColor = StudyTint.Words.color
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.fillMaxWidth().padding(start = EditorialMargin, end = 8.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            // The sheet's heading in the words blue, like "Words with it" on the kanji page.
+            Text(
+                text = "例",
+                fontFamily = MaterialTheme.japaneseFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp,
+                color = wordColor
+            )
             Text(
                 text = "WORDS WITH IT",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 1.sp,
-                color = StudyTint.Words.color,
-                modifier = Modifier.weight(1f).padding(start = EditorialMargin)
+                color = wordColor
             )
-            BottomSheetDefaults.DragHandle()
-            IconButton(
-                onClick = hideSheet,
-                modifier = Modifier
-                    .weight(1f)
-                    .wrapContentWidth(Alignment.End)
-            ) {
+            val total = state.value.examples.total
+            if (total > 0) {
+                Text(
+                    text = total.toString(),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surface)
+                        .border(1.dp, wordColor.copy(alpha = 0.22f), CircleShape)
+                        .padding(horizontal = 8.dp, vertical = 2.dp)
+                )
+            }
+            Spacer(Modifier.weight(1f))
+            IconButton(onClick = hideSheet) {
                 Icon(
                     imageVector = Icons.Default.Close,
                     contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp)
                 )
             }

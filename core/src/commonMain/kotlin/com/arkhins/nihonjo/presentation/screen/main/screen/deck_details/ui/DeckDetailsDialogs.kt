@@ -15,14 +15,16 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.filled.RadioButtonChecked
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Icon
@@ -113,7 +115,7 @@ fun DeckDetailsFilterDialog(
 @Composable
 private fun FilterRow(data: FilterCheckboxRowData) {
     val shown = data.valueState.value
-    val shape = MaterialTheme.shapes.medium
+    val shape = OptionShape
     // A shown state is a soft card in its own colour (new, due, done); a hidden one is only outlined.
     val background by animateColorAsState(if (shown) data.dotColor.copy(alpha = 0.14f) else Color.Transparent)
     Row(
@@ -137,6 +139,9 @@ private fun FilterRow(data: FilterCheckboxRowData) {
 
         Text(
             text = resolveString(data.titleResolver),
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = if (shown) FontWeight.Bold else FontWeight.SemiBold,
+            color = if (shown) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f).alignByBaseline()
         )
 
@@ -179,15 +184,16 @@ fun DeckDetailsSortDialog(
                 }
             ) {
 
-                Text(
+                OptionTitle(
                     text = resolveString(it.titleResolver),
-                    modifier = Modifier.padding(start = 14.dp)
+                    selected = it == selectedSortOption,
+                    modifier = Modifier.padding(start = 12.dp)
                 )
 
                 var showHint by remember { mutableStateOf(false) }
 
                 IconButton(onClick = { showHint = true }) {
-                    Icon(ExtraIcons.Help, null)
+                    Icon(ExtraIcons.Help, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
 
                 AppDropdownMenu(
@@ -245,22 +251,16 @@ fun DeckDetailsLayoutDialog(
 
         DeckDetailsLayout.entries.forEach {
             SelectableRow(isSelected = selectedLayout == it, onClick = { selectedLayout = it }) {
-                IconButton(onClick = { selectedLayout = it }) {
-                    Icon(
-                        imageVector = when (selectedLayout) {
-                            it -> Icons.Default.RadioButtonChecked
-                            else -> Icons.Default.RadioButtonUnchecked
-                        },
-                        contentDescription = null,
-                        tint = if (selectedLayout == it) StudyTint.Skill.color else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                Text(resolveString(it.titleResolver))
+                OptionTitle(
+                    text = resolveString(it.titleResolver),
+                    selected = selectedLayout == it,
+                    modifier = Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 14.dp)
+                )
             }
         }
 
         // Kana groups: an outlined row like the options above, a soft teal card while on.
-        val kanaShape = MaterialTheme.shapes.medium
+        val kanaShape = OptionShape
         val kanaBackground by animateColorAsState(if (selectedKanaGroups) StudyTint.Skill.soft else Color.Transparent)
         Row(
             modifier = Modifier.fillMaxWidth()
@@ -279,10 +279,14 @@ fun DeckDetailsLayoutDialog(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Column(Modifier.weight(1f)) {
-                Text(text = resolveString { deckDetails.layoutDialog.kanaGroupsTitle })
+                OptionTitle(
+                    text = resolveString { deckDetails.layoutDialog.kanaGroupsTitle },
+                    selected = selectedKanaGroups
+                )
                 Text(
                     text = resolveString { deckDetails.layoutDialog.kanaGroupsSubtitle },
-                    style = MaterialTheme.typography.bodySmall
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
             Switch(
@@ -321,6 +325,9 @@ private fun BaseDialog(
 
 }
 
+/** The rounded card shape every option in these dialogs shares. */
+private val OptionShape = RoundedCornerShape(16.dp)
+
 @Composable
 private fun SelectableRow(
     isSelected: Boolean,
@@ -328,24 +335,55 @@ private fun SelectableRow(
     content: @Composable RowScope.() -> Unit
 ) {
 
-    // The picked option: a soft teal card (settings are teal), the others only outlined.
+    // The picked option: a soft teal card (settings are teal) with a teal tick, the others only outlined.
     val rowColor by animateColorAsState(if (isSelected) StudyTint.Skill.soft else Color.Transparent)
-    val shape = MaterialTheme.shapes.medium
 
     Row(
         modifier = Modifier
             .padding(horizontal = 10.dp, vertical = 3.dp)
             .fillMaxWidth()
-            .clip(shape)
+            .heightIn(min = 52.dp)
+            .clip(OptionShape)
             .background(rowColor)
             .border(
                 1.dp,
                 if (isSelected) StudyTint.Skill.color.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant,
-                shape
+                OptionShape
             )
-            .clickable(onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically,
-        content = content
-    )
+            .clickable(onClick = onClick)
+            .padding(start = 14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        PickMark(isSelected)
+        content()
+    }
 
+}
+
+/** A round mark for the picked option: filled teal with a white tick, or an empty ring. */
+@Composable
+private fun PickMark(selected: Boolean) {
+    val tint = StudyTint.Skill
+    Box(
+        modifier = Modifier.size(22.dp).clip(CircleShape)
+            .then(
+                if (selected) Modifier.background(tint.color)
+                else Modifier.border(2.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        if (selected) Icon(Icons.Rounded.Check, null, Modifier.size(15.dp), Color.White)
+    }
+}
+
+/** An option's name: bold and in the tint once picked. */
+@Composable
+private fun OptionTitle(text: String, selected: Boolean, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodyLarge,
+        fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+        color = if (selected) StudyTint.Skill.color else MaterialTheme.colorScheme.onSurface,
+        modifier = modifier
+    )
 }

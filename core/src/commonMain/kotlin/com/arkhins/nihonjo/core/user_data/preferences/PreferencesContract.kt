@@ -75,8 +75,14 @@ interface PreferencesContract {
         val listeningSetup: SuspendedProperty<com.arkhins.nihonjo.core.listening.ListeningSetup>
         val listeningSeen: SuspendedProperty<com.arkhins.nihonjo.core.listening.ListeningSeen>
 
-        /** Small vibrations on taps (choices, answers, buttons). */
+        /** Small vibrations on taps (choices, answers, buttons). Kept in step with [hapticsStrength]. */
         val hapticsEnabled: SuspendedProperty<Boolean>
+
+        /** How strong vibrations are, by name (Off, Light, Normal, Strong); null until picked. */
+        val hapticsStrength: SuspendedProperty<String?>
+
+        /** The moments that don't vibrate, by name; every moment vibrates until switched off. */
+        val hapticsMomentsOff: SuspendedProperty<List<String>>
         val pitchLineEnabled: SuspendedProperty<Boolean>
 
         /** Readings over kanji in course text: "always", "known" (only over kanji not met yet) or "never". */

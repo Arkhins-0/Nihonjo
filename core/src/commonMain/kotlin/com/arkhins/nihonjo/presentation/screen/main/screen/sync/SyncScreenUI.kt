@@ -318,6 +318,11 @@ private fun SyncStatusListItem(syncState: SyncState) {
             statusIndicator = {}
         }
 
+        SyncState.Merging -> {
+            statusMessage = "Joining both copies"
+            statusIndicator = {}
+        }
+
         SyncState.Canceled -> {
             statusMessage = strings.statusMessageCanceled
             statusIndicator = { Icon(Icons.Outlined.Stop, null) }

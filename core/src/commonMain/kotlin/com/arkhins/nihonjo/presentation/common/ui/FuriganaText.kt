@@ -34,7 +34,8 @@ import androidx.compose.ui.text.style.TextAlign
 import com.arkhins.nihonjo.core.app_data.data.FuriganaString
 import com.arkhins.nihonjo.core.app_data.data.FuriganaStringCompound
 import com.arkhins.nihonjo.presentation.common.copyCentered
-import kotlin.math.max
+import androidx.compose.ui.layout.Layout
+import kotlin.math.roundToInt
 
 
 @Composable
@@ -169,76 +170,34 @@ private fun getInlineContent(
     val density = LocalDensity.current
 
     val compounds = furiganaString.compounds
-    // Each part's width, and its reading's width where it has one.
-    val textWidths = compounds.map { textMeasurer.measure(AnnotatedString(it.text), contentTextStyle).size.width.toFloat() }
-    val readingWidths = compounds.map { compound ->
-        compound.annotation?.let { textMeasurer.measure(AnnotatedString(it), annotationTextStyle, maxLines = 1).size.width.toFloat() }
+    val textSizes = compounds.map { textMeasurer.measure(AnnotatedString(it.text), contentTextStyle).size }
+    val readingSizes = compounds.map { compound ->
+        compound.annotation?.let { textMeasurer.measure(AnnotatedString(it), annotationTextStyle, maxLines = 1).size }
     }
+    val letter = textMeasurer.measure(AnnotatedString("あ"), contentTextStyle).size.width.toFloat()
+    // A word with a reading takes a little more than its text (and its reading a little more than
+    // its own width), so neither is ever cut off; plain text takes what it measures.
+    val places = furiganaLayout(
+        parts = compounds.mapIndexed { index, compound ->
+            val reading = readingSizes[index]
+            if (compound.annotation == null || reading == null) FuriganaPart(textSizes[index].width.toFloat())
+            else FuriganaPart(textSizes[index].width * 1.01f, reading.width * 1.02f)
+        },
+        edgeRoom = letter * 0.75f,
+        spacing = letter * 0.12f
+    )
     return compounds.asSequence()
         .mapIndexed { index, furiganaAnnotatedCharacter ->
             val annotation = furiganaAnnotatedCharacter.annotation
                 ?: return@mapIndexed index to null
-
-            val textMeasures = AnnotatedString(furiganaAnnotatedCharacter.text)
-                .let { textMeasurer.measure(it, contentTextStyle) }
-                .size
-
-            val furiganaMeasures = AnnotatedString(annotation)
-                .let { textMeasurer.measure(it, annotationTextStyle, maxLines = 1) }
-                .size
-
-            // A reading wider than its kanji (しゅくだい over 宿題) may hang over the plain kana or
-            // punctuation beside it, as in printed Japanese; it used to push them away and leave a
-            // gap ("宿題 は"). It hangs as far as a character each side over two or more plain
-            // characters, three quarters of one over a single one (whose other side may have a reading of its
-            // own). Over a word with a reading of its own it hangs only into the room that reading
-            // leaves free (ろくじはん is narrower than 六時半), so 毎朝 六時半 don't stand apart. At the
-            // start or end of the text it takes the room of its other side, so a choice that starts
-            // with 先生 isn't pushed apart either.
-            val characterWidth = textMeasures.width.toFloat() / furiganaAnnotatedCharacter.text.length.coerceAtLeast(1)
-            // How far the reading of a part reaches past its own text on each side.
-            fun reach(part: Int): Float {
-                val reading = readingWidths.getOrNull(part) ?: return 0f
-                return ((reading - textWidths[part]) / 2).coerceAtLeast(0f)
-            }
-            fun room(neighbour: Int, beyond: Int): Float? {
-                val compound = compounds.getOrNull(neighbour) ?: return null
-                val reading = readingWidths[neighbour]
-                return when {
-                    reading != null -> ((textWidths[neighbour] - reading) / 2).coerceAtLeast(0f)
-                    // Plain kana or punctuation: a reading may hang over what the reading beyond
-                    // it can't take (わたし and えんぴつ share the は of 私は鉛筆; を in 果物を食べる
-                    // is all くだもの's), less a sliver, and at most a character's width. The reading
-                    // beyond may hang to one side only, so all it could take is kept for it.
-                    else -> (minOf(textWidths[neighbour] - minOf(2 * reach(beyond), characterWidth * 0.75f), characterWidth) -
-                        characterWidth * 0.12f).coerceAtLeast(0f)
-                }
-            }
-            val before = room(index - 1, index - 2)
-            val after = room(index + 1, index + 2)
-            // At most three quarters of a character past each side, so that at the start of a
-            // wrapped line it stays within the usual padding of a card.
-            val roomLeft = minOf(before ?: after ?: 0f, characterWidth * 0.75f)
-            val roomRight = minOf(after ?: before ?: 0f, characterWidth * 0.75f)
-            // Each side hangs as far as its own room lets it, evenly where both have room: with a
-            // single は after 湖 the reading みずうみ hangs mostly over その, not leaving a gap there
-            // because the other side was short of room.
-            val excess = (furiganaMeasures.width * 1.02f - textMeasures.width.toFloat() * 1.01f).coerceAtLeast(0f)
-            val total = minOf(excess, roomLeft + roomRight)
-            var left = minOf(roomLeft, total / 2)
-            val right = minOf(roomRight, total - left)
-            left = minOf(roomLeft, total - right)
-            // The kanji take their own width exactly; they are drawn unclipped (see
-            // DefaultInlineFurigana), so the extra tenth that once kept them from being cut off
-            // isn't needed, and it was a gap between every two words with readings.
-            val itemWidthPx = max(textMeasures.width.toFloat() * 1.01f, furiganaMeasures.width * 1.02f - left - right)
-            // The reading moves toward the side it hangs over more; the kanji stays centred.
-            val shift = with(density) { ((right - left) / 2).toDp() }
-            val itemHeightPx = textMeasures.height + furiganaMeasures.height * 1.1f
+            val reading = readingSizes[index] ?: return@mapIndexed index to null
+            val place = places[index]
+            val itemHeightPx = textSizes[index].height + reading.height * 1.1f
+            val shift = with(density) { place.shift.toDp() }
 
             index to InlineTextContent(
                 placeholder = Placeholder(
-                    width = with(density) { itemWidthPx.toSp() },
+                    width = with(density) { place.width.toSp() },
                     height = with(density) { itemHeightPx.toSp() },
                     placeholderVerticalAlign = PlaceholderVerticalAlign.TextBottom
                 ),
@@ -250,6 +209,158 @@ private fun getInlineContent(
         .filter { it.second != null }
         .map { it.first.toString() to it.second!! }
         .toMap()
+}
+
+/** One part of a line for [furiganaLayout]: its text's width and its reading's, in px. */
+class FuriganaPart(
+    val textWidth: Float,
+    /** The reading's width, or null for plain kana and punctuation, which a reading may hang over. */
+    val readingWidth: Float? = null,
+    /** A part no reading may hang over and that stands between readings, such as a blank to fill in. */
+    val solid: Boolean = false
+)
+
+/**
+ * Where [furiganaLayout] puts a part: the [width] it takes in the line (its text's, or more when
+ * its reading has no room to hang), and how far its reading moves from the centre ([shift], to the
+ * right when positive).
+ */
+class FuriganaPlace(val width: Float, val shift: Float)
+
+/**
+ * Lays out readings over a line of [parts] the way printed Japanese does. A reading wider than
+ * its text (みずうみ over 湖) hangs over the plain kana and punctuation beside it as far as it needs,
+ * evenly where both sides have room and toward the side that has it where one doesn't (その湖は:
+ * mostly over その), so no gap opens before or after the word. Two readings that share the kana
+ * between them split it, never overlapping, with [spacing] left between them; a reading narrower
+ * than its text (ろくじはん under 六時半) leaves its spare room to the reading beside it. Words with
+ * readings side by side (去[きょ]年[ねん]) are one block whose readings sit end to end above them, each
+ * over its own kanji as near as it can, so they don't push the kanji apart. At the start and end of
+ * the line a reading hangs at most [edgeRoom] past the text; over a solid part, not at all. Only
+ * what can't hang anywhere widens its part.
+ */
+fun furiganaLayout(parts: List<FuriganaPart>, edgeRoom: Float, spacing: Float): List<FuriganaPlace> {
+    val count = parts.size
+    fun hasReading(i: Int) = parts[i].readingWidth != null && !parts[i].solid
+
+    // Runs of parts with readings side by side.
+    val groups = mutableListOf<IntRange>()
+    var i = 0
+    while (i < count) {
+        if (!hasReading(i)) { i++; continue }
+        var end = i
+        while (end + 1 < count && hasReading(end + 1)) end++
+        groups += i..end
+        i = end + 1
+    }
+
+    class Group(val range: IntRange) {
+        val text = range.sumOf { parts[it].textWidth.toDouble() }.toFloat()
+        val reading = range.sumOf { parts[it].readingWidth!!.toDouble() }.toFloat()
+        // Each reading over its own text without help: nothing to place.
+        val fits = range.all { parts[it].readingWidth!! <= parts[it].textWidth }
+        val excess = if (fits) 0f else (reading - text).coerceAtLeast(0f)
+        // Room its readings leave free over its own text, on each side.
+        val freeLeft = when {
+            fits -> (parts[range.first].textWidth - parts[range.first].readingWidth!!) / 2
+            excess > 0f -> 0f
+            else -> (text - reading) / (2 * range.count())
+        }
+        val freeRight = when {
+            fits -> (parts[range.last].textWidth - parts[range.last].readingWidth!!) / 2
+            excess > 0f -> 0f
+            else -> (text - reading) / (2 * range.count())
+        }
+        var roomLeft = 0f
+        var roomRight = 0f
+    }
+    val blocks = groups.map { Group(it) }
+
+    // The plain text between two places, and what stands at each end: the line's edge, a solid
+    // part, or a block of readings.
+    fun plainWidth(from: Int, until: Int) =
+        (from until until).sumOf { if (parts[it].solid) 0.0 else parts[it].textWidth.toDouble() }.toFloat()
+    blocks.forEachIndexed { index, block ->
+        // Left side: back to the block before, a solid part or the start.
+        var j = block.range.first - 1
+        while (j >= 0 && !parts[j].solid && !hasReading(j)) j--
+        val before = blocks.getOrNull(index - 1)
+        when {
+            j < 0 -> block.roomLeft = plainWidth(0, block.range.first) + edgeRoom
+            parts[j].solid -> block.roomLeft = plainWidth(j + 1, block.range.first)
+            before != null -> {
+                // Shared with the block before: each may take half, or more of what the other doesn't need.
+                val space = (plainWidth(before.range.last + 1, block.range.first) +
+                        before.freeRight + block.freeLeft - spacing).coerceAtLeast(0f)
+                val right = minOf(before.excess, maxOf(space / 2, space - block.excess))
+                before.roomRight = right
+                block.roomLeft = minOf(block.excess, space - right)
+            }
+        }
+        // Right side, when nothing with a reading comes after (the next block sets it otherwise).
+        var k = block.range.last + 1
+        while (k < count && !parts[k].solid && !hasReading(k)) k++
+        when {
+            k >= count -> block.roomRight = plainWidth(block.range.last + 1, count) + edgeRoom
+            parts[k].solid -> block.roomRight = plainWidth(block.range.last + 1, k)
+        }
+    }
+
+    val places = MutableList(count) { FuriganaPlace(parts[it].textWidth, 0f) }
+    blocks.forEach { block ->
+        if (block.fits) return@forEach
+        // How far the block's readings hang on each side, evenly where both sides have room.
+        val total = minOf(block.excess, block.roomLeft + block.roomRight)
+        var left = minOf(block.roomLeft, total / 2)
+        val right = minOf(block.roomRight, total - left)
+        left = minOf(block.roomLeft, total - right)
+        // What can't hang anywhere widens the parts, evenly.
+        val size = block.range.count()
+        val extra = (block.excess - left - right).coerceAtLeast(0f) / size
+        // The readings end to end from the block's left edge less its hang, each in a slot of its
+        // own width plus an even share of any room to spare, centred in it.
+        val span = block.text + extra * size + left + right
+        val spare = ((span - block.reading) / size).coerceAtLeast(0f)
+        var textAt = 0f
+        var slotAt = -left
+        block.range.forEach { p ->
+            val width = parts[p].textWidth + extra
+            val slot = parts[p].readingWidth!! + spare
+            places[p] = FuriganaPlace(width, (slotAt + slot / 2) - (textAt + width / 2))
+            textAt += width
+            slotAt += slot
+        }
+    }
+    return places
+}
+
+/**
+ * A reading over its text, where [furiganaLayout] placed it: [content] is the reading, then the
+ * text (or the text alone). The text is centred in [width] px (never less than its own width) and
+ * the reading moved [shift] px from the centre, so it may hang over the parts beside it.
+ */
+@Composable
+fun FuriganaCell(
+    width: Float,
+    shift: Float,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    Layout(content = content, modifier = modifier) { measurables, constraints ->
+        val loose = constraints.copy(minWidth = 0, maxWidth = Constraints.Infinity)
+        val placeables = measurables.map { it.measure(loose) }
+        val reading = placeables.takeIf { it.size > 1 }?.first()
+        val body = placeables.last()
+        val cellWidth = maxOf(body.width, width.roundToInt())
+        layout(cellWidth, placeables.sumOf { it.height }) {
+            var y = 0
+            reading?.let {
+                it.place(((cellWidth - it.width) / 2f + shift).roundToInt(), y)
+                y += it.height
+            }
+            body.place((cellWidth - body.width) / 2, y)
+        }
+    }
 }
 
 /**

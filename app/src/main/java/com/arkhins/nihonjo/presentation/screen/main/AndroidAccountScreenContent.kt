@@ -28,6 +28,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.account.AccountScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.account.AccountScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.account.AccountScreenError
 import com.arkhins.nihonjo.presentation.screen.main.screen.account.AccountScreenLoading
+import com.arkhins.nihonjo.presentation.screen.main.screen.account.AccountScreenSignOutBlocked
 import com.arkhins.nihonjo.presentation.screen.main.screen.account.AccountScreenSignedIn
 import com.arkhins.nihonjo.presentation.screen.main.screen.account.AccountScreenSignedOut
 
@@ -51,6 +52,7 @@ object AndroidAccountScreenContent : AccountScreenContract.Content {
             onUpClick = { state.navigateBack() },
             onSignInClick = { uriHandler.openUri(AccountScreenContract.deepLinkAuthUrl(viewModel.startSignIn())) },
             onSignOutClick = { viewModel.signOut() },
+            onOpenSyncClick = { state.navigate(MainDestination.Sync) },
             refresh = { viewModel.refresh() },
             setName = viewModel::setName,
             setPhoto = viewModel::setPhoto,
@@ -90,6 +92,11 @@ interface AndroidAccountScreenContract {
         data class Error(
             val issue: ApiRequestIssue
         ) : ScreenState
+
+        /** Sign-out couldn't sync first, so the account stays signed in; [message] says why. */
+        data class SignOutBlocked(
+            val message: String
+        ) : ScreenState
     }
 
 }
@@ -100,6 +107,7 @@ fun FdroidAccountScreenUI(
     onUpClick: () -> Unit,
     onSignInClick: () -> Unit,
     onSignOutClick: () -> Unit,
+    onOpenSyncClick: () -> Unit,
     refresh: () -> Unit,
     setName: (String) -> Unit,
     setPhoto: (ByteArray) -> Unit,
@@ -142,6 +150,14 @@ fun FdroidAccountScreenUI(
                 AccountScreenError(
                     issue = screenState.issue,
                     startSignIn = onSignInClick
+                )
+            }
+
+            is ScreenState.SignOutBlocked -> {
+                AccountScreenSignOutBlocked(
+                    message = screenState.message,
+                    openSync = onOpenSyncClick,
+                    tryAgain = onSignOutClick
                 )
             }
         }
@@ -199,10 +215,12 @@ class AndroidAccountScreenViewModel(
             val result = sync?.sync()?.await()
             if (result !is SyncState.TrackingChanges) {
                 val why = if (result is SyncState.Conflict)
-                    "This phone and the cloud have different data. Open Sync, choose which to keep, then sign out."
+                    "This phone and the cloud have different data. Open Sync, choose which to keep, then try again."
+                else if (sync == null)
+                    "Sync is off, so your progress isn't saved yet. Open Sync to turn it on, then try again."
                 else
                     "Couldn't sync your progress, so you're still signed in. Connect to the internet and try again."
-                _state.value = ScreenState.Error(ApiRequestIssue.Other(IllegalStateException(why)))
+                _state.value = ScreenState.SignOutBlocked(why)
                 return@launch
             }
             deleteLocalDataUseCase()

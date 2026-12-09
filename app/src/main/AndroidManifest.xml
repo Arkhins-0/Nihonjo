@@ -18,6 +18,7 @@
             android:name="com.arkhins.nihonjo.presentation.screen.main.MainActivity"
             android:exported="true"
             android:launchMode="singleInstance"
+            android:configChanges="uiMode|orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|fontScale"
             android:theme="@style/NihonjoBaseTheme.AppTheme">
 
             <intent-filter>

@@ -19,7 +19,6 @@ import com.arkhins.nihonjo.core.user_data.preferences.PreferencesTheme
 import com.arkhins.nihonjo.presentation.common.resources.string.StringResolveScope
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsPreferencePickerDialog
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsTextButton
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.DisplayableEnum
@@ -61,9 +60,10 @@ class ThemeSettingItem(
         )
 
         if (showPicker) {
-            SettingsPreferencePickerDialog(
+            SettingsTintPickerDialog(
                 onDismissRequest = { showPicker = false },
                 title = resolveString { settings.themeTitle },
+                glyph = "色",
                 options = DisplayableTheme.entries,
                 defaultSelected = currentTheme,
                 onSelected = { coroutineScope.launch { themeManager.changeTheme(it.prefType) } }

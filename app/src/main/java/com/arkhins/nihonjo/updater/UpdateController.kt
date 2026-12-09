@@ -71,7 +71,7 @@ class UpdateController(
                 Logger.d("update check failed: ${e.message}")
                 null
             } ?: return@launch
-            if (!isNewerVersion(latest.version, updater.currentVersion)) return@launch
+            if (!isNewerRelease(latest, updater.currentVersion, updater.currentVersionCode)) return@launch
             info = latest
         }
     }
@@ -89,7 +89,7 @@ class UpdateController(
                 Logger.d("update check failed: ${e.message}")
                 return@launch onResult(UpdateCheckResult.Failed)
             }
-            if (latest == null || !isNewerVersion(latest.version, updater.currentVersion)) {
+            if (latest == null || !isNewerRelease(latest, updater.currentVersion, updater.currentVersionCode)) {
                 return@launch onResult(UpdateCheckResult.UpToDate)
             }
             info = latest

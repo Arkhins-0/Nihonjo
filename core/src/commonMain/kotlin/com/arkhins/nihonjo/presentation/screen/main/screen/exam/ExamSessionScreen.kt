@@ -62,6 +62,8 @@ import com.arkhins.nihonjo.core.exam.paperName
 import com.arkhins.nihonjo.core.exam.ExamPace
 import com.arkhins.nihonjo.core.exam.typeGrade
 import com.arkhins.nihonjo.presentation.common.InvertedButton
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
 import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.PlayPill
@@ -130,6 +132,9 @@ fun ExamSessionScreen(
         }
 
         is ScreenState.TimeUp -> {
+            // The timer running out is felt: a long buzz, unless it ran out while away.
+            val haptic = rememberHaptic()
+            LaunchedEffect(Unit) { if (!current.whileAway) haptic(Haptic.TimeUp) }
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
             // Swiping it away mustn't decide for the learner, so only the two buttons close it.
             PullUpSheet(
@@ -946,6 +951,9 @@ private fun ResultsUI(
     val success = MaterialTheme.extraColorScheme.success
     val error = MaterialTheme.colorScheme.error
     var onlyWrong by remember { mutableStateOf(false) }
+    // A pass is felt as well as seen.
+    val haptic = rememberHaptic()
+    LaunchedEffect(Unit) { if (state.passed) haptic(Haptic.Success) }
 
     Box(Modifier.fillMaxSize()) {
     EditorialPage(

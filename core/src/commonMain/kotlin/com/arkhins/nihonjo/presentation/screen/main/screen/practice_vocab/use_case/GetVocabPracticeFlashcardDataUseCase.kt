@@ -6,7 +6,7 @@ import com.arkhins.nihonjo.core.app_data.data.FuriganaString
 import com.arkhins.nihonjo.core.app_data.data.formattedVocabReading
 import com.arkhins.nihonjo.core.app_data.data.toFurigana
 import com.arkhins.nihonjo.core.app_data.data.withEmptyFurigana
-import com.arkhins.nihonjo.core.course.KnownKanji
+import com.arkhins.nihonjo.core.course.CourseWordForms
 import com.arkhins.nihonjo.core.course.unmetKanjiParts
 import com.arkhins.nihonjo.core.reader.ReaderSentences
 import com.arkhins.nihonjo.core.reader.TextReader
@@ -28,7 +28,7 @@ interface GetVocabPracticeFlashcardDataUseCase {
 class DefaultGetVocabPracticeFlashcardDataUseCase(
     private val vocabCardResolver: VocabCardResolver,
     private val appDataRepository: AppDataRepository,
-    private val knownKanji: KnownKanji,
+    private val courseWordForms: CourseWordForms,
     private val readerSentences: ReaderSentences
 ) : GetVocabPracticeFlashcardDataUseCase {
 
@@ -38,10 +38,19 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
         descriptor: VocabPracticeQueueItemDescriptor.Flashcard
     ): VocabPracticeItemData.Flashcard {
         val card = vocabCardResolver.resolveUserCard(descriptor.cardId)
-        val revealedReading = card.run {
+
+        // While the course runs, kanji not met yet keep their furigana on the question side,
+        // so the word and its sentence can always be read. A course word with such a kanji is
+        // taught and asked in kana until its kanji are met; then it is taught again with them.
+        val view = courseWordForms.load()
+        val known = view?.known
+        val kanaForNow = view?.isKanaForNow(descriptor.deckId, card.kanjiReading) == true
+        val withKanjiAgain = view?.needsKanjiLesson(descriptor.deckId, card.kanjiReading, card.kanaReading) == true
+
+        val revealedReading = if (kanaForNow) card.kanaReading.toFurigana() else card.run {
             formattedVocabReading(kanaReading, kanjiReading, furigana)
         }
-        val hiddenReading = card.furigana?.withEmptyFurigana()
+        val hiddenReading = if (kanaForNow) card.kanaReading.toFurigana() else card.furigana?.withEmptyFurigana()
             ?: card.kanjiReading?.toFurigana()
             ?: card.kanaReading.toFurigana()
 
@@ -59,10 +68,6 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
         }.take(VariedSentences)
         val day = Clock.System.todayIn(TimeZone.currentSystemDefault()).toEpochDays()
         val sentence = sentences.takeIf { it.isNotEmpty() }?.let { it[(day % it.size).toInt().let { i -> if (i < 0) i + it.size else i }] }
-
-        // While the course runs, kanji not met yet keep their furigana on the question side,
-        // so the word and its sentence can always be read.
-        val known = knownKanji.get()
 
         // A word saved from Read anything keeps the sentence it was met in, every time.
         val ownSentence = readerSentences.get(card.kanjiReading, card.kanaReading)?.let { text ->
@@ -92,10 +97,13 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
             showMeaningInFront = descriptor.translationInFont,
             vocabReference = card.toInfoScreenData(),
             // What each kanji means, so a new word can be worked out from them (電 + 車).
-            kanjiMeanings = card.kanjiReading.orEmpty().filter { it.isKanji() }.map { it.toString() }.distinct()
+            kanjiMeanings = if (kanaForNow) emptyMap() else card.kanjiReading.orEmpty().filter { it.isKanji() }
+                .map { it.toString() }.distinct()
                 .associateWith { kanji ->
                     appDataRepository.getMeanings(kanji).firstOrNull { "radical (no" !in it }.orEmpty()
-                }.filterValues { it.isNotEmpty() }
+                }.filterValues { it.isNotEmpty() },
+            writtenLater = card.kanjiReading.takeIf { kanaForNow },
+            withKanjiAgain = withKanjiAgain
         )
     }
 

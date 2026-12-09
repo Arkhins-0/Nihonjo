@@ -19,6 +19,8 @@ import com.arkhins.nihonjo.Res
 import com.arkhins.nihonjo.core.IosAppDataDatabaseProvider
 import com.arkhins.nihonjo.core.IosUserDataDatabasePlatformHandler
 import com.arkhins.nihonjo.core.app_data.AppDataDatabaseProvider
+import com.arkhins.nihonjo.core.app_data.DictionaryUpdater
+import com.arkhins.nihonjo.core.app_data.NoDictionaryUpdater
 import com.arkhins.nihonjo.core.file.IosPlatformFileHandler
 import com.arkhins.nihonjo.core.file.PlatformFileHandler
 import com.arkhins.nihonjo.core.getPrivateAppDataDirPath
@@ -50,6 +52,9 @@ actual val platformComponentsModule: Module = module {
     single<AppDataDatabaseProvider> {
         IosAppDataDatabaseProvider()
     }
+
+    // iOS keeps the built-in dictionary for now.
+    single<DictionaryUpdater> { NoDictionaryUpdater }
 
     single<SpeechEngine> { IosSpeechEngine() }
     single<SpeechListener> { NoSpeechListener }

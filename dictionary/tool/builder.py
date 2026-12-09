@@ -14,7 +14,7 @@ import shutil
 import sqlite3
 import urllib.request
 
-from . import paths, records, store
+from . import paths, records, search_index, store
 
 
 class BuildError(Exception):
@@ -105,8 +105,12 @@ def open_base() -> sqlite3.Connection:
 
 def read_build_info() -> dict:
     if paths.BUILD_INFO_FILE.exists():
-        return json.loads(paths.BUILD_INFO_FILE.read_text(encoding="utf-8"))
-    return {"version": paths.BASE_VERSION, "edits_hash": store.edits_hash({k: {} for k in store.KINDS})}
+        info = json.loads(paths.BUILD_INFO_FILE.read_text(encoding="utf-8"))
+    else:
+        info = {"version": paths.BASE_VERSION, "edits_hash": store.edits_hash({k: {} for k in store.KINDS})}
+    # Builds before the search tables had no schema number: that layout is schema 1.
+    info.setdefault("schema", 1)
+    return info
 
 
 def _write_build_info(info: dict) -> None:
@@ -123,6 +127,17 @@ def read_app_version() -> int:
     return int(match.group(2))
 
 
+_SCHEMA_RE = re.compile(r"const val AppDataSchemaVersion\s*=\s*(\d+)")
+
+
+def read_app_schema() -> int:
+    """The table layout the app's queries expect (AppAssets.kt). Raise it by hand when the layout changes."""
+    match = _SCHEMA_RE.search(paths.APP_ASSETS_KT.read_text(encoding="utf-8"))
+    if not match:
+        raise BuildError(f"AppDataSchemaVersion not found in {paths.APP_ASSETS_KT}")
+    return int(match.group(1))
+
+
 def _write_app_version(version: int) -> None:
     text = paths.APP_ASSETS_KT.read_text(encoding="utf-8")
     paths.APP_ASSETS_KT.write_text(_VERSION_RE.sub(rf"\g<1>{version}", text, count=1), encoding="utf-8", newline="")
@@ -134,7 +149,7 @@ def status() -> dict:
     return {
         "version": info["version"],
         "app_version": read_app_version(),
-        "edits_changed_since_build": current_hash != info["edits_hash"],
+        "edits_changed_since_build": current_hash != info["edits_hash"] or info["schema"] != read_app_schema(),
         "built_file_present": paths.app_db_file(info["version"]).exists(),
     }
 
@@ -150,17 +165,22 @@ def build(ci: bool = False, log=print) -> dict:
     current_hash = store.edits_hash(all_edits)
     info = read_build_info()
     app_version = read_app_version()
+    schema = read_app_schema()
 
     if ci:
         if current_hash != info["edits_hash"]:
             raise BuildError("Dictionary edits changed since the last build. "
                              "Run `python dictionary/dictionary.py build` locally and commit the result.")
+        if info["schema"] != schema:
+            raise BuildError(f"AppAssets.kt says schema {schema} but dictionary/build-info.json says "
+                             f"{info['schema']}. Run `python dictionary/dictionary.py build` locally and commit the result.")
         if app_version != info["version"]:
             raise BuildError(f"AppAssets.kt says v{app_version} but dictionary/build-info.json says v{info['version']}")
         version = info["version"]
     else:
         version = info["version"]
-        if current_hash != info["edits_hash"]:
+        # New edits or a new table layout: installed apps must replace their copy.
+        if current_hash != info["edits_hash"] or info["schema"] != schema:
             version = max(info["version"], app_version) + 1
 
     output = paths.app_db_file(version)
@@ -170,7 +190,9 @@ def build(ci: bool = False, log=print) -> dict:
     conn = sqlite3.connect(tmp)
     try:
         drop_tool_indexes(conn)
+        counts = search_index.add_search_tables(conn)
         conn.commit()
+        log("Search tables: " + ", ".join(f"{name} {count}" for name, count in counts.items()))
         conn.execute(f"PRAGMA user_version = {version}")
         conn.execute("VACUUM")
     finally:
@@ -185,12 +207,12 @@ def build(ci: bool = False, log=print) -> dict:
     if not ci:
         if app_version != version:
             _write_app_version(version)
-        _write_build_info({"version": version, "edits_hash": current_hash})
+        _write_build_info({"version": version, "schema": schema, "edits_hash": current_hash})
 
     size_mb = output.stat().st_size / 1_000_000
     shown = _display(output)
     log(f"Built {shown} ({size_mb:.1f} MB)")
-    return {"version": version, "file": shown, "size_mb": round(size_mb, 1)}
+    return {"version": version, "schema": schema, "file": shown, "size_mb": round(size_mb, 1)}
 
 
 def _display(path) -> str:

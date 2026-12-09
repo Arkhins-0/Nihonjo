@@ -71,6 +71,13 @@ sealed interface VocabReviewState {
         val readingHelp: Set<Int>
         /** Each kanji of the word and its main meaning, shown under its tile in a lesson. */
         val kanjiMeanings: Map<String, String>
+        /**
+         * A course word whose kanji aren't all met yet is shown in kana ([reading] is its kana):
+         * this is how it is written, and it is learned so once its kanji are. Null otherwise.
+         */
+        val writtenLater: String?
+        /** Taught in kana before, its kanji are all met now: its lesson teaches it again with them. */
+        val withKanjiAgain: Boolean
     }
 
     interface Reading : VocabReviewState {

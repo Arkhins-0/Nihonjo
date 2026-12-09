@@ -13,6 +13,8 @@ fun Module.addCourseDefinitions() {
 
     factory { KnownKanji(appPreferences = get(), srsCardRepository = get(), appDataRepository = get()) }
 
+    factory { CourseWordForms(appPreferences = get(), knownKanji = get()) }
+
     single { KnownWords(appPreferences = get(), srsCardRepository = get(), appDataRepository = get()) }
 
     factory { CoursePlanner(timeUtils = get()) }

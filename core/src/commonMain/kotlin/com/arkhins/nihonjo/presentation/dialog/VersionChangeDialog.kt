@@ -27,7 +27,15 @@ import com.arkhins.nihonjo.presentation.common.SheetButton
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import com.arkhins.nihonjo.core.app_data.DictionaryUpdateRecord
+import com.arkhins.nihonjo.core.app_data.DictionaryUpdater
+import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import org.koin.compose.koinInject
 
 /**
  * What changed in each version, newest first: the version as a coloured tag with its date, then
@@ -37,6 +45,12 @@ import kotlinx.datetime.LocalDate
 fun VersionChangeDialog(
     onDismissRequest: () -> Unit
 ) {
+
+    // Dictionaries downloaded since the app was installed, above the app's own versions.
+    val dictionaryUpdater = koinInject<DictionaryUpdater>()
+    val dictionaries by produceState(emptyList<DictionaryUpdateRecord>()) {
+        value = dictionaryUpdater.history()
+    }
 
     MultiplatformDialog(onDismissRequest) {
         Column(
@@ -63,7 +77,28 @@ fun VersionChangeDialog(
             LazyColumn(
                 modifier = Modifier.weight(1f, fill = false).fillMaxWidth()
             ) {
-                version("1.0.1.3", LocalDate(2026, 12, 8), latest = true) {
+                dictionaries.forEachIndexed { index, record ->
+                    dictionary(record, latest = index == 0)
+                }
+                version("1.0.1.4", LocalDate(2026, 12, 9), latest = true) {
+                    """
+                    Improvements
+                    - Vibration: a page of its own with Light, Normal and Strong, and switches for taps, answers, writing strokes, page turns, milestones and the league
+                    - Words are taught in kana until you learn their kanji, then once more with the kanji
+                    - Kanji and word pages open much faster
+                    - The dictionary updates itself when a new one is out, without a new app; Settings can allow mobile data
+                    - Sync: Keep both joins this device's and your account's progress when both changed
+                    - Your progress syncs once a day in the background, even when the app stays closed
+
+                    Bug fixes
+                    - Readings over kanji line up without gaps
+                    - A kanji with no parts no longer shows an empty "Made of"
+                    - The league shows the hours left on its last day, and when it ends
+                    - Signing out waits until your progress is synced, and says how to sync it
+                    - An update of the same version number is offered when it is newer
+                    """
+                }
+                version("1.0.1.3", LocalDate(2026, 12, 8)) {
                     """
                     Bug fixes
                     - Study more brings back one more reading passage and one more dialogue each time, also after reading in the Library
@@ -307,6 +342,44 @@ private fun LazyListScope.version(
             val tint = GroupTints[index % GroupTints.size]
             ChangeGroupBlock(group, if (latest) tint.color else MaterialTheme.colorScheme.onSurfaceVariant)
         }
+    }
+}
+
+/** A dictionary update: its number and day, then what changed, from the notes it was published with. */
+private fun LazyListScope.dictionary(record: DictionaryUpdateRecord, latest: Boolean) {
+    item(key = "dict${record.version}") {
+        val date = Instant.fromEpochMilliseconds(record.appliedAt)
+            .toLocalDateTime(TimeZone.currentSystemDefault()).date
+        Row(
+            modifier = Modifier.fillMaxWidth()
+                .padding(start = EditorialMargin, end = EditorialMargin, top = 20.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val tint = StudyTint.Words.color
+            Text(
+                text = "Dictionary ${record.version}",
+                color = if (latest) Color.White else MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .background(
+                        if (latest) tint else MaterialTheme.colorScheme.surfaceContainerHigh,
+                        RoundedCornerShape(10.dp)
+                    )
+                    .padding(horizontal = 12.dp, vertical = 6.dp)
+            )
+            Box(Modifier.weight(1f))
+            Text(
+                text = "${date.dayOfMonth} ${Months[date.monthNumber - 1]} ${date.year}",
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        val lines = record.notes.split('\n', ';').map { it.trim().removePrefix("- ") }.filter { it.isNotEmpty() }
+        ChangeGroupBlock(
+            ChangeGroup("Dictionary", lines.ifEmpty { listOf("Fixes to words, kanji and sentences") }),
+            if (latest) StudyTint.Words.color else MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 

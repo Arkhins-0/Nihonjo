@@ -14,6 +14,8 @@ import org.koin.dsl.module
 import com.arkhins.nihonjo.JvmMainBuildConfig
 import com.arkhins.nihonjo.core.app_data.AppDataDatabaseProvider
 import com.arkhins.nihonjo.core.app_data.JvmAppDataDatabaseProvider
+import com.arkhins.nihonjo.core.app_data.DictionaryUpdater
+import com.arkhins.nihonjo.core.app_data.NoDictionaryUpdater
 import com.arkhins.nihonjo.core.backup.BackupArchiveHandler
 import com.arkhins.nihonjo.core.backup.JvmBackupArchiveHandler
 import com.arkhins.nihonjo.core.file.JvmPlatformFileHandler
@@ -53,6 +55,9 @@ actual val platformComponentsModule: Module = module {
     single<AppDataDatabaseProvider> {
         JvmAppDataDatabaseProvider()
     }
+
+    // Desktop keeps the built-in dictionary.
+    single<DictionaryUpdater> { NoDictionaryUpdater }
 
     // Desktop has no Japanese voice in this release: play buttons stay hidden, and so does Listening.
     single<SpeechEngine> { NoSpeechEngine }

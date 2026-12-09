@@ -5,6 +5,8 @@ Nihonjo dictionary tool. Needs only Python 3.10+.
   python dictionary/dictionary.py check      list problems (duplicates, broken links, ...)
   python dictionary/dictionary.py build      build the app's database from base + your edits
   python dictionary/dictionary.py build --ci same, but never bumps the version (GitHub Actions)
+  python dictionary/dictionary.py publish    build, gzip and write manifest.json for a dict-vN release;
+                                             prints the `gh release create` command, never runs it
 """
 
 import argparse
@@ -47,6 +49,10 @@ def main() -> int:
     sub.add_parser("check", help="list data problems")
     build = sub.add_parser("build", help="build the app database")
     build.add_argument("--ci", action="store_true", help="fail instead of bumping the version")
+    publish = sub.add_parser("publish", help="pack a dict-vN release (prints the gh command, runs nothing)")
+    publish.add_argument("--min-app-version-code", type=int, default=0,
+                         help="oldest app build that may use it (the schema already has to match)")
+    publish.add_argument("--notes", default="", help="a line about what changed, shown in the app")
     jlpt = sub.add_parser("jlpt", help="remake the JLPT decks from the lists in sources/jlpt")
     jlpt.add_argument("--dry-run", action="store_true", help="only report, change nothing")
     args = parser.parse_args()
@@ -67,6 +73,10 @@ def main() -> int:
             return 0
         if args.command == "check":
             return _check()
+        if args.command == "publish":
+            from tool import publish as publisher
+            publisher.publish(min_app_version_code=args.min_app_version_code, notes=args.notes)
+            return 0
         builder.build(ci=args.ci)
         return 0
     except builder.BuildError as e:

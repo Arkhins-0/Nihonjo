@@ -358,7 +358,7 @@ fun EditorialStartButton(
     Surface(
         modifier = modifier.fillMaxWidth().padding(horizontal = EditorialMargin).heightIn(min = 68.dp)
             .clip(CircleShape)
-            .then(if (enabled) Modifier.clickable { haptic(Haptic.Confirm); onClick() } else Modifier),
+            .then(if (enabled) Modifier.clickable { haptic(Haptic.Press); onClick() } else Modifier),
         color = container,
         contentColor = content,
         shape = CircleShape

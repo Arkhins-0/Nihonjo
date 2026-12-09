@@ -66,7 +66,7 @@ sealed interface UnitMoment {
 @Composable
 fun UnitMomentDialog(moment: UnitMoment, onDismiss: () -> Unit, onStudyMore: () -> Unit) {
     val haptic = rememberHaptic()
-    LaunchedEffect(moment) { haptic(Haptic.Confirm) }
+    LaunchedEffect(moment) { haptic(Haptic.Success) }
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false)
@@ -267,7 +267,7 @@ private fun MomentButton(text: String, background: Color, content: Color, onClic
     val haptic = rememberHaptic()
     Box(
         modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp).clip(CircleShape).background(background)
-            .clickable { haptic(Haptic.Confirm); onClick() },
+            .clickable { haptic(Haptic.Press); onClick() },
         contentAlignment = Alignment.Center
     ) {
         Text(text, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = content)

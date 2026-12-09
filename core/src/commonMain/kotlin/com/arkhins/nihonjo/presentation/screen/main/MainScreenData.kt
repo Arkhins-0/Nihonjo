@@ -21,6 +21,7 @@ sealed interface SyncDialogState {
 
     data object Uploading : SyncDialogState
     data object Downloading : SyncDialogState
+    data object Merging : SyncDialogState
 
     data class Conflict(
         val diffType: SyncDataDiffType,

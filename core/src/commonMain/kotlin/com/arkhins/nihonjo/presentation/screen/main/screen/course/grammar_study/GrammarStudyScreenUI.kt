@@ -111,6 +111,9 @@ fun GrammarStudyScreenUI(
 
                     is ScreenState.Studying -> when (val step = current.session.current) {
                         null -> Box(Modifier.fillMaxSize()) {
+                            // The end of a session is felt as well as seen.
+                            val doneHaptic = rememberHaptic()
+                            LaunchedEffect(Unit) { doneHaptic(Haptic.Success) }
                             CourseMessage(
                                 title = "Session done",
                                 body = "${current.session.pointsRight} of ${current.session.pointsDone} reviews right first time.",

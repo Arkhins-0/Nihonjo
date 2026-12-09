@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.use_case
 
+import com.arkhins.nihonjo.core.VocabCardResolver
+import com.arkhins.nihonjo.core.course.CourseWordForms
 import com.arkhins.nihonjo.core.srs.SrsCardRepository
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesNewCardsOrder
 import com.arkhins.nihonjo.presentation.common.ScreenVocabPracticeType
@@ -16,17 +18,29 @@ interface GetVocabPracticeQueueDataUseCase {
 }
 
 class DefaultGetVocabPracticeQueueDataUseCase(
-    private val srsCardRepository: SrsCardRepository
+    private val srsCardRepository: SrsCardRepository,
+    private val vocabCardResolver: VocabCardResolver,
+    private val courseWordForms: CourseWordForms
 ) : GetVocabPracticeQueueDataUseCase {
 
     override suspend fun invoke(
         configuration: VocabPracticeScreenConfiguration,
         configuratedState: ScreenState.Configuration
     ): List<VocabPracticeQueueItemDescriptor> {
-        return configuration.cards
+        // The reading picker asks how a word's kanji are read: a course word still learned in
+        // kana (a kanji of it not met yet) waits for it until its kanji are met.
+        val view = if (configuratedState.practiceType == ScreenVocabPracticeType.ReadingPicker) courseWordForms.load()
+        else null
+        val cards = if (view == null) configuration.cards else {
+            val userCards = vocabCardResolver.cardsCache.await()
+            configuration.cards.filterNot { card ->
+                view.isKanaForNow(card.deckId, userCards[card.cardId]?.data?.kanjiReading)
+            }
+        }
+        return cards
             .let {
                 val srsCardCache = srsCardRepository.getAll()
-                val defaultCardsOrder = configuration.cards.map {
+                val defaultCardsOrder = cards.map {
                     val srsKey = configuration.practiceType.dataType.toSrsKey(it.cardId)
                     VocabPracticeCardConfigurationData(
                         cardId = it.cardId,

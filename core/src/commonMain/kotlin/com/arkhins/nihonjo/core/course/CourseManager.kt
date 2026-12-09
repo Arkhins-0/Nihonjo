@@ -244,11 +244,14 @@ class CourseManager(
     /** How each word of a deck is written (its kanji form, or null for kana-only), by card id. */
     private var wordWritingsCache: Triple<Long, Int, Map<Long, String?>>? = null
 
+    /** The kana of each word of the deck last read by [wordWritings], by card id. */
+    private var wordKanaCache: Map<Long, String> = emptyMap()
+
     private suspend fun wordWritings(deckId: Long, deckSize: Int): Map<Long, String?> {
         wordWritingsCache?.let { (id, size, map) -> if (id == deckId && size == deckSize) return map }
-        val map = vocabRepository.getAllCards()
-            .filter { it.deckId == deckId }
-            .associate { it.cardId to it.data.kanjiReading }
+        val cards = vocabRepository.getAllCards().filter { it.deckId == deckId }
+        val map = cards.associate { it.cardId to it.data.kanjiReading }
+        wordKanaCache = cards.associate { it.cardId to it.data.kanaReading }
         wordWritingsCache = Triple(deckId, deckSize, map)
         return map
     }
@@ -456,13 +459,15 @@ class CourseManager(
         }
 
         // New words follow the kanji. First the words the kanji open: all their kanji met or new
-        // today, those with the newest kanji first. Then words written in kana only, then the rest
-        // (those show furigana over the kanji not met yet). Today's kanji count as met whether or
-        // not they have been studied yet, so the order stays the same all day.
+        // today, those with the newest kanji first. Then words written in kana only, then the rest:
+        // those are taught and asked in kana until their kanji are met, then taught once more with
+        // them (CourseWordForms). Today's kanji count as met whether or not they have been studied
+        // yet, so the order stays the same all day. Met kanji include those marked as known, as
+        // KnownKanji has them, so this agrees with the word cards and the furigana help.
         val metKanji: Set<Char> = letterData.decks.asSequence()
             .flatMap { deck -> deck.progressMap.values.asSequence().flatMap { it.done.asSequence() + it.due.asSequence() } }
             .mapNotNull { it.singleOrNull() }
-            .toSet() + skippedLevelKanji(settings)
+            .toSet() + skippedLevelKanji(settings) + knownKanji.get().orEmpty()
         // The unit: today's new kanji, studied first.
         val unitKanji: List<String> = if (holdNewCards) emptyList() else kanjiToday(learnType).new.map { it.first }
         val readableKanji = metKanji + unitKanji.mapNotNull { it.singleOrNull() }
@@ -613,8 +618,12 @@ class CourseManager(
             streak = streaks.currentStreak(today),
             longestStreak = streaks.maxOfOrNull { it.length } ?: 0,
             unitKanji = unitKanji,
-            unlockedWords = vocabToday.new.mapNotNull { (cardId, _) -> wordWriting[cardId]?.takeIf { it.isOpened() } }
-                .distinct(), // 一日 is two words (いちにち, ついたち) but one to read
+            // Named as the lesson will show them now: in kana while today's kanji aren't studied yet.
+            unlockedWords = vocabToday.new.mapNotNull { (cardId, _) ->
+                wordWriting[cardId]?.takeIf { it.isOpened() }?.let { written ->
+                    if (written.hasUnmetKanji(metKanji)) wordKanaCache[cardId] ?: written else written
+                }
+            }.distinct(), // 一日 is two words (いちにち, ついたち) but one to read
             unitSentences = if (holdNew || sentencesDone) emptyList() else unitSentences(kanjiOrder, readableKanji),
             sentencesDoneToday = sentencesDone,
             dialogue = if (holdNew) null else dayDialogue(currentLevel, today)

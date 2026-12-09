@@ -333,7 +333,11 @@ data class CourseProgress(
     /** On [extraDate]: passages and dialogues "Study more" asked for, so each press adds one more of each
      *  whatever was already read that day (from Study or the Library). 0 = no press today. */
     val readingGoal: Int = 0,
-    val dialogueGoal: Int = 0
+    val dialogueGoal: Int = 0,
+    /** Course words seen in kana while their kanji weren't met yet, as [courseWordKey] ("午後|ごご"). */
+    val kanaTaughtWords: Set<String> = emptySet(),
+    /** Of [kanaTaughtWords], those taught again with their kanji once every one was met. */
+    val kanjiRetaughtWords: Set<String> = emptySet()
 )
 
 /** What one press of "Study more" adds today: one more day's worth of the current level. */

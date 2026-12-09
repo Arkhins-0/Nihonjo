@@ -130,22 +130,66 @@ class SqlDelightAppDataRepository(
 
 
     override suspend fun getWordsWithTextCount(text: String): Int = vocabQuery {
-        getCountOfVocabReadingsWithText(text = text, includeKanjiReadings = true).executeAsOne()
-            .toInt()
+        countWordElementsWithText(text = text, includeKanjiReadings = true)
     }
 
     override suspend fun getWordsWithText(
         text: String, offset: Int, limit: Int
     ): List<JapaneseWord> = vocabQuery {
-        getVocabReadingsWithText(text, true, offset.toLong(), limit.toLong())
-            .executeAsList()
+        findWordElementsWithText(text = text, includeKanjiReadings = true, offset = offset, limit = limit)
             .map { element ->
                 getWord(
-                    id = element.entry_id,
-                    kanaReading = element.reading.takeIf { element.isKana == 1L },
-                    kanjiReading = element.reading.takeIf { element.isKana == 0L }
+                    id = element.entryId,
+                    kanaReading = element.reading.takeIf { element.isKana },
+                    kanjiReading = element.reading.takeIf { !element.isKana }
                 )!!
             }
+    }
+
+    /** A word's spelling that holds a searched text. */
+    private class FoundWordElement(val entryId: Long, val reading: String, val isKana: Boolean)
+
+    // With a kanji in the text, the search tables give the rows holding it at once; the
+    // results and their order are the same as the full scan's (dictionary/tool/search_index.py).
+
+    private fun VocabQueries.countWordElementsWithText(text: String, includeKanjiReadings: Boolean): Int {
+        val key = searchKeyOf(text)
+        val count = if (key == null) {
+            getCountOfVocabReadingsWithText(text = text, includeKanjiReadings = includeKanjiReadings)
+                .executeAsOne()
+        } else {
+            getCountOfVocabReadingsWithTextByKey(
+                keyCharacter = key,
+                text = text,
+                includeKanjiReadings = includeKanjiReadings
+            ).executeAsOne()
+        }
+        return count.toInt()
+    }
+
+    private fun VocabQueries.findWordElementsWithText(
+        text: String,
+        includeKanjiReadings: Boolean,
+        offset: Int,
+        limit: Int
+    ): List<FoundWordElement> {
+        val key = searchKeyOf(text)
+        return if (key == null) {
+            getVocabReadingsWithText(
+                text = text,
+                includeKanjiReadings = includeKanjiReadings,
+                offset = offset.toLong(),
+                limit = limit.toLong()
+            ).executeAsList().map { FoundWordElement(it.entry_id, it.reading, it.isKana == 1L) }
+        } else {
+            getVocabReadingsWithTextByKey(
+                keyCharacter = key,
+                text = text,
+                includeKanjiReadings = includeKanjiReadings,
+                offset = offset.toLong(),
+                limit = limit.toLong()
+            ).executeAsList().map { FoundWordElement(it.entry_id, it.reading, it.isKana == 1L) }
+        }
     }
 
     override suspend fun getWordExamples(letter: String): List<JapaneseWord> {
@@ -263,8 +307,7 @@ class SqlDelightAppDataRepository(
     }
 
     override suspend fun getKanaWordsWithTextCount(text: String): Int = vocabQuery {
-        getCountOfVocabReadingsWithText(text = text, includeKanjiReadings = false).executeAsOne()
-            .toInt()
+        countWordElementsWithText(text = text, includeKanjiReadings = false)
     }
 
     override suspend fun getKanaWords(
@@ -272,19 +315,20 @@ class SqlDelightAppDataRepository(
         limit: Int,
         offset: Int
     ): List<JapaneseWord> = vocabQuery {
-        getVocabReadingsWithText(
+        findWordElementsWithText(
             text = char,
             includeKanjiReadings = false,
-            offset = offset.toLong(),
-            limit = limit.toLong()
-        )
-            .executeAsList()
-            .map { getWord(it.entry_id, it.reading, null)!! }
+            offset = offset,
+            limit = limit
+        ).map { getWord(it.entryId, it.reading, null)!! }
     }
 
     override suspend fun getSentencesWithTextCount(text: String): Int = vocabQuery {
         runCatching {
-            getSentencesWithTextCount(text).executeAsOne().toInt()
+            val key = searchKeyOf(text)
+            val count = if (key == null) getSentencesWithTextCount(text).executeAsOne()
+            else getSentencesWithTextByKeyCount(keyCharacter = key, text = text).executeAsOne()
+            count.toInt()
         }.getOrElse {
             Logger.e(it.message ?: it.stackTraceToString())
             0
@@ -298,18 +342,29 @@ class SqlDelightAppDataRepository(
     ): List<Sentence> = vocabQuery {
         val rows = runCatching {
             // TODO remove try catch after investigation
-            getSentencesWithText(text = text, offset = offset.toLong(), limit = limit.toLong())
-                .executeAsList()
+            val key = searchKeyOf(text)
+            if (key == null) {
+                getSentencesWithText(text = text, offset = offset.toLong(), limit = limit.toLong())
+                    .executeAsList()
+                    .map { Triple(it.sentence, it.translation, it.furigana) }
+            } else {
+                getSentencesWithTextByKey(
+                    keyCharacter = key,
+                    text = text,
+                    offset = offset.toLong(),
+                    limit = limit.toLong()
+                ).executeAsList().map { Triple(it.sentence, it.translation, it.furigana) }
+            }
         }.getOrElse {
             Logger.e(it.message ?: it.stackTraceToString())
             emptyList()
         }
 
-        rows.map {
+        rows.map { (sentence, translation, furigana) ->
             Sentence(
-                value = it.sentence.withJapanesePunctuation(),
-                translation = it.translation,
-                furigana = it.furigana.parseAsFurigana().withJapanesePunctuation()
+                value = sentence.withJapanesePunctuation(),
+                translation = translation,
+                furigana = furigana.parseAsFurigana().withJapanesePunctuation()
             )
         }
     }
@@ -619,6 +674,35 @@ class SqlDelightAppDataRepository(
     companion object {
 
         private const val DELIMITER = "|||"
+
+        /**
+         * The first kanji of [text] (one code point, so two chars outside the BMP), which the
+         * search tables index; null when the text has none and the full scan is used.
+         */
+        internal fun searchKeyOf(text: String): String? {
+            var index = 0
+            while (index < text.length) {
+                val char = text[index]
+                val next = text.getOrNull(index + 1)
+                if (char in '\uD800'..'\uDBFF' && next != null && next in '\uDC00'..'\uDFFF') {
+                    val codePoint = ((char.code - 0xD800) shl 10) + (next.code - 0xDC00) + 0x10000
+                    if (isSearchKeyCodePoint(codePoint)) return text.substring(index, index + 2)
+                    index += 2
+                } else {
+                    if (isSearchKeyCodePoint(char.code)) return char.toString()
+                    index++
+                }
+            }
+            return null
+        }
+
+        /** Must match is_search_character in dictionary/tool/search_index.py. */
+        private fun isSearchKeyCodePoint(codePoint: Int): Boolean =
+            codePoint in 0x3005..0x3007 ||      // 々 〆 〇
+                    codePoint in 0x3400..0x4DBF ||
+                    codePoint in 0x4E00..0x9FFF ||
+                    codePoint in 0xF900..0xFAFF ||
+                    codePoint in 0x20000..0x3FFFF
 
         private val readingInfoSetWithLowerPriority = setOf(
             VocabReadingInfo.IrregularKanaUsage,

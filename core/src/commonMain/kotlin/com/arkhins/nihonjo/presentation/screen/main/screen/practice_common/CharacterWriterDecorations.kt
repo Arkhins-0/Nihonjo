@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Check
@@ -89,10 +91,10 @@ private fun BoxScope.SingleStrokeInputButtons(state: State<CharacterWriterState?
     ) {
         if (it == null) return@AnimatedContent
 
-        IconButton(
+        DecorationButton(
             onClick = { coroutineScope.launch { it.notifyHintClick() } }
         ) {
-            Icon(ExtraIcons.Help, null)
+            Icon(ExtraIcons.Help, null, Modifier.size(20.dp))
         }
     }
 
@@ -102,10 +104,10 @@ private fun BoxScope.SingleStrokeInputButtons(state: State<CharacterWriterState?
     ) {
         if (it == null) return@AnimatedContent
 
-        IconButton(
+        DecorationButton(
             onClick = { it.skipRemainingStrokes() }
         ) {
-            Icon(Icons.Default.Check, null)
+            Icon(Icons.Default.Check, null, Modifier.size(20.dp))
         }
     }
 }
@@ -131,7 +133,7 @@ private fun BoxScope.MultiStrokeInputButtons(state: State<CharacterWriterState?>
         if (contentState !is CharacterWriterContent.MultipleStrokeInput.Writing)
             return@AnimatedContent
 
-        IconButton(
+        DecorationButton(
             onClick = {
                 writerState!!.submit(
                     CharacterInputData.MultipleStrokes(
@@ -141,7 +143,7 @@ private fun BoxScope.MultiStrokeInputButtons(state: State<CharacterWriterState?>
                 )
             }
         ) {
-            Icon(Icons.Default.Check, null)
+            Icon(Icons.Default.Check, null, Modifier.size(20.dp))
         }
     }
 
@@ -153,12 +155,12 @@ private fun BoxScope.MultiStrokeInputButtons(state: State<CharacterWriterState?>
         if (contentState !is CharacterWriterContent.MultipleStrokeInput.Writing)
             return@AnimatedContent
 
-        IconButton(
+        DecorationButton(
             onClick = {
                 contentState.strokes.value = contentState.strokes.value.dropLast(1)
             }
         ) {
-            Icon(Icons.AutoMirrored.Filled.Undo, null)
+            Icon(Icons.AutoMirrored.Filled.Undo, null, Modifier.size(20.dp))
         }
     }
 }
@@ -181,7 +183,7 @@ private fun BoxScope.SummaryButtons(state: State<CharacterWriterState?>) {
         if (writerState == null || progress == null || progress == CharacterWritingProgress.Writing)
             return@AnimatedContent
 
-        IconButton(
+        DecorationButton(
             onClick = { writerState.toggleAnimationState() }
         ) {
             val icon = when (progress) {
@@ -189,7 +191,27 @@ private fun BoxScope.SummaryButtons(state: State<CharacterWriterState?>) {
                 is CharacterWritingProgress.Completed.Animating -> Icons.Default.Stop
                 CharacterWritingProgress.Writing -> throw IllegalStateException()
             }
-            Icon(icon, null)
+            Icon(icon, null, Modifier.size(20.dp))
+        }
+    }
+}
+
+/**
+ * A button in a corner of the practice square: the icon in the kanji red on a small white
+ * circle with a faint red edge, like the count pill on the review card.
+ */
+@Composable
+private fun DecorationButton(onClick: () -> Unit, icon: @Composable () -> Unit) {
+    IconButton(onClick = onClick, modifier = Modifier.padding(4.dp)) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .size(36.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), CircleShape)
+        ) {
+            icon()
         }
     }
 }

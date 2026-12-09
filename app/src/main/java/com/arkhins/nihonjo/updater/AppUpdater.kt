@@ -38,6 +38,14 @@ class AppUpdater(private val context: Context) {
     val currentVersion: String
         get() = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
 
+    /** The installed build number (versionCode), so a re-release of the same version name is still offered. */
+    val currentVersionCode: Long
+        get() {
+            val info = context.packageManager.getPackageInfo(context.packageName, 0)
+            return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode
+            else @Suppress("DEPRECATION") info.versionCode.toLong()
+        }
+
     /**
      * The stable and beta apps update themselves; alpha (debug) builds don't check.
      * Each is its own package, so each follows its own releases (see [isBeta]).

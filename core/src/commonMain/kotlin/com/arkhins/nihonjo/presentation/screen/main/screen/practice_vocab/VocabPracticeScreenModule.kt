@@ -20,7 +20,7 @@ val vocabPracticeScreenModule = module {
         DefaultGetVocabPracticeFlashcardDataUseCase(
             vocabCardResolver = get(),
             appDataRepository = get(),
-            knownKanji = get(),
+            courseWordForms = get(),
             readerSentences = get()
         )
     }
@@ -30,7 +30,9 @@ val vocabPracticeScreenModule = module {
 
     factory<GetVocabPracticeQueueDataUseCase> {
         DefaultGetVocabPracticeQueueDataUseCase(
-            srsCardRepository = get()
+            srsCardRepository = get(),
+            vocabCardResolver = get(),
+            courseWordForms = get()
         )
     }
 
@@ -46,7 +48,8 @@ val vocabPracticeScreenModule = module {
     factory<GetVocabPracticeWritingDataUseCase> {
         DefaultGetVocabPracticeWritingDataUseCase(
             vocabCardResolver = get(),
-            appDataRepository = get()
+            appDataRepository = get(),
+            courseWordForms = get()
         )
     }
 
@@ -62,7 +65,9 @@ val vocabPracticeScreenModule = module {
             getWritingReviewStateUseCase = get(),
             getSummaryItemUseCase = get(),
             reviewHistoryRepository = get(),
-            analyticsManager = get()
+            analyticsManager = get(),
+            vocabCardResolver = get(),
+            courseWordForms = get()
         )
     }
 

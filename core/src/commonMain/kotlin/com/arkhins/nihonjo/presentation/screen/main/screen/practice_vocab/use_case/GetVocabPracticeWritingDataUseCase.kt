@@ -6,6 +6,7 @@ import com.arkhins.nihonjo.core.app_data.data.FuriganaString
 import com.arkhins.nihonjo.core.app_data.data.formattedVocabReading
 import com.arkhins.nihonjo.core.app_data.data.toFurigana
 import com.arkhins.nihonjo.core.app_data.data.withoutAnnotations
+import com.arkhins.nihonjo.core.course.CourseWordForms
 import com.arkhins.nihonjo.core.stroke_evaluator.DefaultKanjiStrokeEvaluator
 import com.arkhins.nihonjo.core.toInfoScreenData
 import com.arkhins.nihonjo.presentation.common.ui.kanji.parseKanjiStrokes
@@ -22,7 +23,8 @@ interface GetVocabPracticeWritingDataUseCase {
 
 class DefaultGetVocabPracticeWritingDataUseCase(
     private val vocabCardResolver: VocabCardResolver,
-    private val appDataRepository: AppDataRepository
+    private val appDataRepository: AppDataRepository,
+    private val courseWordForms: CourseWordForms
 ) : GetVocabPracticeWritingDataUseCase {
 
     override suspend fun invoke(
@@ -34,7 +36,15 @@ class DefaultGetVocabPracticeWritingDataUseCase(
         val letters: String
         val summaryReading: FuriganaString
 
+        // A course word whose kanji aren't all met yet is written in kana until they are.
+        val kanaForNow = courseWordForms.load()?.isKanaForNow(descriptor.deckId, card.kanjiReading) == true
+
         when {
+            kanaForNow -> {
+                letters = card.kanaReading
+                summaryReading = card.kanaReading.toFurigana()
+            }
+
             card.furigana != null -> {
                 letters = card.furigana.withoutAnnotations()
                 summaryReading = card.furigana

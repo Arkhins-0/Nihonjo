@@ -7,4 +7,8 @@ class IosSyncBackupFileProvider : SyncBackupFileProvider {
     override fun invoke(): PlatformFile = PlatformFile(
         getPrivateAppDataDirPath() + "sync_backup.zip"
     )
+
+    override fun mergeSafetyCopy(): PlatformFile = PlatformFile(
+        getPrivateAppDataDirPath() + "sync_merge_safety.zip"
+    )
 }

@@ -20,6 +20,7 @@ class DefaultHandleSyncIntentUseCase(
     private val uploadSyncDataUseCase: UploadSyncDataUseCase,
     private val applyRemoteSyncDataUseCase: ApplyRemoteSyncDataUseCase,
     private val createTrackingChangesSyncStateUseCase: CreateTrackingChangesSyncStateUseCase,
+    private val mergeSyncDataUseCase: MergeSyncDataUseCase,
 ) : HandleSyncIntentUseCase {
 
     override suspend fun invoke(
@@ -102,6 +103,10 @@ class DefaultHandleSyncIntentUseCase(
                     SyncConflictResolveStrategy.DownloadRemote -> {
                         handleDownload(coroutineScope)
                     }
+
+                    SyncConflictResolveStrategy.KeepBoth -> {
+                        handleMerge(coroutineScope)
+                    }
                 }
             }
 
@@ -119,6 +124,21 @@ class DefaultHandleSyncIntentUseCase(
         val updatedSyncState = when (uploadResult) {
             UploadSyncDataResult.Success -> createTrackingChangesSyncStateUseCase(coroutineScope)
             is UploadSyncDataResult.Fail -> SyncState.Error.Api(uploadResult.issue)
+        }
+
+        emit(updatedSyncState)
+    }
+
+    private suspend fun FlowCollector<SyncState>.handleMerge(coroutineScope: CoroutineScope) {
+        Logger.logMethod()
+        emit(SyncState.Merging)
+
+        val mergeResult = mergeSyncDataUseCase()
+        Logger.d("mergeResult[$mergeResult]")
+
+        val updatedSyncState = when (mergeResult) {
+            MergeSyncResult.Success -> createTrackingChangesSyncStateUseCase(coroutineScope)
+            is MergeSyncResult.Fail -> SyncState.Error.Api(mergeResult.issue)
         }
 
         emit(updatedSyncState)

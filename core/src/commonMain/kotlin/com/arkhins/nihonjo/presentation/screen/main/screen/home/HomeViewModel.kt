@@ -74,7 +74,8 @@ class HomeViewModel(
             when (it) {
                 SyncState.Refreshing,
                 SyncState.Uploading,
-                SyncState.Downloading -> flowOf(SyncIconState(true))
+                SyncState.Downloading,
+                SyncState.Merging -> flowOf(SyncIconState(true))
 
                 is SyncState.TrackingChanges -> it.uploadAvailable.map { uploadAvailable ->
                     SyncIconState(

@@ -1,5 +1,21 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -7,6 +23,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.launchIn
@@ -19,7 +41,11 @@ import com.arkhins.nihonjo.core.speech.SpeechRate
 import com.arkhins.nihonjo.core.speech.SpeechVoices
 import com.arkhins.nihonjo.core.speech.speakTextOfWord
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsRow
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsSwitchRow
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsTextButton
@@ -95,9 +121,11 @@ class VoiceSettingItem(
     }
 
     /**
-     * The women's and the men's voice, each a row that goes on to the phone's next voice and says
-     * a sample in it, and Google's online voices where the phone has them.
+     * The women's and the men's voice, each a row with the phone's voices as chips under it:
+     * tapping one picks it and says a sample in it. Then Google's online voices where the phone
+     * has them.
      */
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     private fun VoicePicker() {
         val choices = speech.voiceChoices.collectAsState().value
@@ -108,21 +136,32 @@ class VoiceSettingItem(
             val ids = choices.filter { it.woman == woman }.map { it.id }
             if (ids.size < 2) return
             val picked = (if (woman) voices.value.woman else voices.value.man)?.takeIf { it in ids } ?: ids.first()
-            val index = ids.indexOf(picked)
-            SettingsTextButton(
-                title = if (woman) "Women's voice" else "Men's voice",
-                subtitle = (if (woman) "Hana and Yui" else "Ren and Sota") + " speak in it. Tap to hear the next one",
+            SettingsRow(
                 glyph = if (woman) "女" else "男",
-                value = "Voice ${'A' + index}",
-                onClick = {
-                    val next = ids[(index + 1) % ids.size]
-                    voices.value = if (woman) voices.value.copy(woman = next) else voices.value.copy(man = next)
-                    scope.launch {
-                        speech.chooseVoices(voices.value)
-                        speech.speak(if (woman) WomanSample else ManSample)
-                    }
-                }
+                title = if (woman) "Women's voice" else "Men's voice",
+                detail = (if (woman) "Hana and Yui" else "Ren and Sota") + " speak in it. Tap one to hear it",
+                // The voice setting's violet, like the Japanese voice row above.
+                tint = StudyTint.Dialogue.light
             )
+            FlowRow(
+                modifier = Modifier.fillMaxWidth().padding(start = 60.dp, end = 14.dp, bottom = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                ids.forEachIndexed { index, id ->
+                    VoiceChip(
+                        text = "Voice ${'A' + index}",
+                        selected = id == picked,
+                        onClick = {
+                            voices.value = if (woman) voices.value.copy(woman = id) else voices.value.copy(man = id)
+                            scope.launch {
+                                speech.chooseVoices(voices.value)
+                                speech.speak(if (woman) WomanSample else ManSample)
+                            }
+                        }
+                    )
+                }
+            }
         }
 
         pickRow(woman = true)
@@ -141,6 +180,37 @@ class VoiceSettingItem(
                     }
                 },
                 glyph = "網"
+            )
+        }
+    }
+
+    /** One voice as a small rounded choice, as on the Vibration page: soft violet with a tick when picked. */
+    @Composable
+    private fun VoiceChip(text: String, selected: Boolean, onClick: () -> Unit) {
+        val tint = StudyTint.Dialogue
+        val haptic = rememberHaptic()
+        val shape = RoundedCornerShape(14.dp)
+        Row(
+            modifier = Modifier
+                .clip(shape)
+                .background(if (selected) tint.soft else Color.Transparent)
+                .border(
+                    1.dp,
+                    if (selected) tint.color.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant,
+                    shape
+                )
+                .clickable { haptic(Haptic.Tick); onClick() }
+                .padding(horizontal = 12.dp, vertical = 9.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            if (selected) Icon(Icons.Rounded.Check, null, Modifier.size(16.dp), tint.color)
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+                color = if (selected) tint.color else MaterialTheme.colorScheme.onSurface,
+                maxLines = 1
             )
         }
     }

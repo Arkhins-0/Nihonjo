@@ -1,6 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details
 
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.softCard
 import androidx.compose.foundation.layout.Column
 import com.arkhins.nihonjo.presentation.common.ui.LocalOrientation
 import com.arkhins.nihonjo.presentation.common.ui.Orientation as ScreenOrientation
@@ -388,12 +389,12 @@ fun DeckDetailsConfigurationRow(
 /** The list's order as a quiet rounded button: its name and an arrow that points the way it runs. */
 @Composable
 private fun SortButton(title: String, isDescending: Boolean, onClick: () -> Unit) {
-    // Sort and filter are settings: soft teal pills.
+    // Sort and filter are settings: soft teal cards with a thin teal border.
     Row(
-        modifier = Modifier.clip(RoundedCornerShape(10.dp))
-            .background(StudyTint.Skill.soft)
+        modifier = Modifier.padding(start = 6.dp)
+            .softCard(StudyTint.Skill, RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
-            .padding(start = 10.dp, end = 6.dp, top = 5.dp, bottom = 5.dp),
+            .padding(start = 12.dp, end = 8.dp, top = 7.dp, bottom = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -418,10 +419,10 @@ private fun SrsFilterChip(
 ) {
     Row(
         modifier = Modifier.wrapContentSize(Alignment.CenterStart)
-            .clip(RoundedCornerShape(10.dp))
-            .background(StudyTint.Skill.soft)
+            .padding(start = 6.dp)
+            .softCard(StudyTint.Skill, RoundedCornerShape(12.dp))
             .clickable(onClick = onClick)
-            .padding(start = 10.dp, end = 8.dp, top = 5.dp, bottom = 5.dp),
+            .padding(start = 12.dp, end = 8.dp, top = 7.dp, bottom = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
             Text(

@@ -8,4 +8,8 @@ class JvmSyncBackupFileProvider : SyncBackupFileProvider {
     override fun invoke() = PlatformFile(
         javaFile = File(getUserDataDirectory(), "sync_backup.zip")
     )
+
+    override fun mergeSafetyCopy() = PlatformFile(
+        javaFile = File(getUserDataDirectory(), "sync_merge_safety.zip")
+    )
 }

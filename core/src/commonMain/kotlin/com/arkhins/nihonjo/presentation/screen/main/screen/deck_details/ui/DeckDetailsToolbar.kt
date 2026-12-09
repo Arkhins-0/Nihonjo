@@ -14,6 +14,13 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -84,11 +91,7 @@ fun NavigationIcon(
 
     when {
         loadedState != null && loadedState.isSelectionModeEnabled.value -> {
-            IconButton(
-                onClick = { loadedState.isSelectionModeEnabled.value = false }
-            ) {
-                Icon(Icons.Default.Close, null)
-            }
+            ToolbarAction(Icons.Default.Close, onClick = { loadedState.isSelectionModeEnabled.value = false })
         }
 
         else -> {
@@ -201,43 +204,40 @@ private fun ToolbarActions(
 
                 is DisplayingToolbarActions.Default -> {
                     if (it.sharableDeckData != null) {
-                        IconButton(
-                            onClick = { shareButtonClick(it.sharableDeckData) }
-                        ) {
-                            Icon(Icons.Default.Share, null)
-                        }
+                        ToolbarAction(Icons.Default.Share, onClick = { shareButtonClick(it.sharableDeckData) })
                     }
                     if (it.showVisibilityButton) {
-                        IconButton(
-                            onClick = onVisibilityButtonClick
-                        ) {
-                            Icon(Icons.Default.Visibility, null)
-                        }
+                        ToolbarAction(Icons.Default.Visibility, onClick = onVisibilityButtonClick)
                     }
                     // Picking cards to practise; a long press on a card starts it too.
-                    IconButton(onClick = startSelection) {
-                        Icon(Icons.Rounded.Checklist, null)
-                    }
-                    IconButton(
-                        onClick = editButtonClick
-                    ) {
-                        Icon(Icons.Default.Edit, null)
-                    }
+                    ToolbarAction(Icons.Rounded.Checklist, onClick = startSelection)
+                    ToolbarAction(Icons.Default.Edit, onClick = editButtonClick)
                 }
 
                 is DisplayingToolbarActions.Selection -> {
-                    IconButton(
-                        onClick = { it.items.forEach { it.selected.value = false } }
-                    ) {
-                        Icon(ExtraIcons.DeselectAll, null)
-                    }
-                    IconButton(
-                        onClick = { it.items.forEach { it.selected.value = true } }
-                    ) {
-                        Icon(ExtraIcons.SelectAll, null)
-                    }
+                    ToolbarAction(ExtraIcons.DeselectAll, onClick = { it.items.forEach { it.selected.value = false } })
+                    ToolbarAction(ExtraIcons.SelectAll, onClick = { it.items.forEach { it.selected.value = true } })
                 }
             }
         }
+    }
+}
+
+/** A toolbar action as a quiet rounded square like the back button: neutral, the icon in the page's text colour. */
+@Composable
+private fun ToolbarAction(icon: ImageVector, onClick: () -> Unit) {
+    Box(
+        // A soft neutral tile, so each button reads as one, with a small gap between them.
+        modifier = Modifier.padding(horizontal = 3.dp).size(44.dp).clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            modifier = Modifier.size(24.dp),
+            tint = MaterialTheme.colorScheme.onBackground
+        )
     }
 }

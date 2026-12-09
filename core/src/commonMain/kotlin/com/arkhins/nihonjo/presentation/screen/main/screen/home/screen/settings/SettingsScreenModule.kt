@@ -12,6 +12,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.HapticsSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.PitchLineSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.DailyResetTimeSettingItem
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.DictionaryDataSettingItem
 
 val defaultSettingItemsQualifier = qualifier("default_setting_items")
 val settingItemsQualifier = qualifier("setting_items")
@@ -36,7 +37,8 @@ val settingsScreenModule = module {
             VoiceSettingItem(speech = get(), appPreferences = get()),
             WritingHintSettingItem(practicePreferences = get()),
             HapticsSettingItem(haptics = get()),
-            PitchLineSettingItem(pitchLine = get())
+            PitchLineSettingItem(pitchLine = get()),
+            DictionaryDataSettingItem(dictionaryUpdater = get())
         )
     }
 

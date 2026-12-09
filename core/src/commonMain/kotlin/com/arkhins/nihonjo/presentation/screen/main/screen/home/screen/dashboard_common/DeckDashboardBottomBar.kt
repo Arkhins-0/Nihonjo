@@ -6,17 +6,17 @@ import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -38,6 +38,8 @@ import com.arkhins.nihonjo.presentation.common.AppDropdownMenu
 import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
 import com.arkhins.nihonjo.presentation.common.ScreenPracticeType
 import com.arkhins.nihonjo.presentation.common.ScreenVocabPracticeType
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import kotlin.math.max
 
@@ -60,14 +62,16 @@ fun <T : ScreenPracticeType> AnimatedContentScope.DeckDashboardBottomBar(
         centralContent = {
             var dropdownExpanded by remember { mutableStateOf(false) }
             val item = selectedItem.value
+            val haptic = rememberHaptic()
             Box {
-                // The practice kind as a soft teal pill (a setting), with its arrow.
+                // The practice kind as a soft teal pill (a setting) with a faint teal border and its arrow.
                 Row(
                     modifier = Modifier
                         .clip(CircleShape)
                         .background(StudyTint.Skill.soft)
-                        .clickable(onClick = { dropdownExpanded = true })
-                        .padding(start = 16.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+                        .border(1.dp, StudyTint.Skill.color.copy(alpha = 0.22f), CircleShape)
+                        .clickable(onClick = { haptic(Haptic.Tick); dropdownExpanded = true })
+                        .padding(start = 16.dp, end = 10.dp, top = 9.dp, bottom = 9.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     val practiceTypeLabel = resolveString(item.practiceType.titleResolver)
@@ -102,8 +106,12 @@ fun <T : ScreenPracticeType> AnimatedContentScope.DeckDashboardBottomBar(
             }
         },
         fabContent = {
+            // The add button as the app's rounded square in its rose, like the other pages' buttons.
             FloatingActionButton(
                 onClick = onFabClick,
+                shape = RoundedCornerShape(18.dp),
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
                 modifier = Modifier.animateEnterExit(
                     enter = scaleIn(),
                     exit = scaleOut()
@@ -144,7 +152,11 @@ private fun DeckDashboardBottomBarLayout(
                     .background(MaterialTheme.colorScheme.surface)
                     .clickable(false) { } // Prevents clicks from passing through
             ) {
-                HorizontalDivider(Modifier.width(380.dp).align(Alignment.TopCenter))
+                // A faint line over the bar, the width of the page.
+                HorizontalDivider(
+                    modifier = Modifier.fillMaxWidth().align(Alignment.TopCenter),
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
+                )
             }
         }
     ) { measurables, constraints ->

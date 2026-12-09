@@ -27,10 +27,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.drop
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -81,6 +84,14 @@ fun VocabPracticeReadingPickerUI(
 
         val selectedAnswer by reviewState.selectedAnswer
         val wordTint = StudyTint.Words
+
+        // The pick is felt as right or wrong once it is made (not again when the card comes back).
+        val haptic by rememberUpdatedState(rememberHaptic())
+        LaunchedEffect(reviewState) {
+            snapshotFlow { reviewState.selectedAnswer.value }.drop(1).collect { picked ->
+                if (picked != null) haptic(if (picked.isCorrect) Haptic.Confirm else Haptic.Reject)
+            }
+        }
         val cardShape = RoundedCornerShape(28.dp)
 
         Column(
@@ -196,7 +207,6 @@ private fun ReadingAnswerTile(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val haptic = rememberHaptic()
     val shape = RoundedCornerShape(18.dp)
     val tint: StudyTint? = when {
         answer == selectedAnswer?.correct -> StudyTint.Sentences
@@ -214,7 +224,7 @@ private fun ReadingAnswerTile(
                 color = tint?.color ?: MaterialTheme.colorScheme.outlineVariant,
                 shape = shape
             )
-            .clickable(enabled = !answered) { haptic(Haptic.Tick); onClick() }
+            .clickable(enabled = !answered) { onClick() }
             .padding(horizontal = 12.dp, vertical = 14.dp),
         contentAlignment = Alignment.Center
     ) {

@@ -12,7 +12,6 @@ import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
 import com.arkhins.nihonjo.presentation.common.resources.string.StringResolveScope
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsPreferencePickerDialog
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsTextButton
 import kotlinx.coroutines.CoroutineScope
@@ -64,9 +63,10 @@ class FuriganaSettingItem(
             onClick = { showPicker = true }
         )
         if (showPicker) {
-            SettingsPreferencePickerDialog(
+            SettingsTintPickerDialog(
                 onDismissRequest = { showPicker = false },
                 title = "Readings over kanji",
+                glyph = "読",
                 options = DisplayableFuriganaMode.entries,
                 defaultSelected = mode.value,
                 onSelected = { mode.value = it }

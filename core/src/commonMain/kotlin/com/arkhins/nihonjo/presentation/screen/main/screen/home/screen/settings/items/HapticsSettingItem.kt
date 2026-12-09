@@ -2,26 +2,32 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
 import com.arkhins.nihonjo.presentation.common.haptics.AppHaptics
+import com.arkhins.nihonjo.presentation.common.haptics.HapticMoment
+import com.arkhins.nihonjo.presentation.common.haptics.HapticStrength
+import com.arkhins.nihonjo.presentation.screen.main.MainDestination
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsScreenContract
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsSwitchRow
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsTextButton
 
-/** Vibration on touch: the small taps felt on choices, answers and buttons. */
+/** Vibration on touch: opens the Vibration page (strength, and which moments vibrate). */
 class HapticsSettingItem(private val haptics: AppHaptics) : SettingsScreenContract.ListItem {
 
     @Composable
     override fun content(mainNavigationState: MainNavigationState) {
-        val scope = rememberCoroutineScope()
-        val enabled = haptics.enabled.collectAsState().value
-        SettingsSwitchRow(
+        val strength = haptics.strength.collectAsState().value
+        val momentsOff = haptics.momentsOff.collectAsState().value
+        val all = HapticMoment.entries.size
+        SettingsTextButton(
             title = "Vibration on touch",
-            message = if (enabled) "A light tap on choices, answers and buttons" else "No vibration",
-            isEnabled = enabled,
-            onToggled = { scope.launch { haptics.setEnabled(!enabled) } },
-            glyph = "振"
+            subtitle = when {
+                strength == HapticStrength.Off -> "No vibration"
+                momentsOff.isEmpty() -> "How strong it is, and which moments vibrate"
+                else -> "${all - momentsOff.size} of $all moments vibrate"
+            },
+            glyph = "振",
+            value = strength.label,
+            onClick = { mainNavigationState.navigate(MainDestination.Haptics) }
         )
     }
 

@@ -1,6 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.ui
 
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.softCard
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.border
 import androidx.compose.animation.animateContentSize
@@ -116,14 +117,19 @@ fun DeckDetailsBottomSheet(
         modifier = Modifier.animateContentSize(tween(100, easing = LinearEasing))
     ) {
 
+        // The same short handle as the app's other sheets.
         BottomSheetDefaults.DragHandle(
-            modifier = Modifier.align(Alignment.CenterHorizontally)
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+            color = MaterialTheme.colorScheme.primary,
+            width = 32.dp,
+            height = 4.dp
         )
 
         when (val currentState = sheetContentState.value) {
             SheetContentState.Loading,
             SheetContentState.NothingSelected -> {
                 CircularProgressIndicator(
+                    color = StudyTint.Kanji.color,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(200.dp)
@@ -178,9 +184,7 @@ private fun PracticeGroupDetails(
         // When the group was first and last reviewed, on a soft kanji-red card.
         Column(
             modifier = Modifier.padding(horizontal = EditorialMargin).fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                .background(StudyTint.Kanji.soft)
-                .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), RoundedCornerShape(16.dp))
+                .softCard(StudyTint.Kanji, RoundedCornerShape(16.dp))
                 .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
@@ -251,6 +255,7 @@ private fun LetterGroupSrsIndicator(state: SrsItemStatus) {
         modifier = Modifier
             .clip(CircleShape)
             .background(color.copy(alpha = 0.14f))
+            .border(1.dp, color.copy(alpha = 0.3f), CircleShape)
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)

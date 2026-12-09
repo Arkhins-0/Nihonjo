@@ -57,11 +57,21 @@ jobs:
           ./gradlew app:assembleRelease
           ./desktopApp/linux/AppImage/make.sh
 
+      # The APK's build number, released as VERSION_CODE: the in-app updater compares it with the
+      # installed one, so a re-release of the same version name is still offered.
+      - name: Write build number
+        run: |
+          grep -oE 'versionCode = [0-9]+' buildSrc/src/main/kotlin/AppVersion.kt | grep -oE '[0-9]+' > app/build/outputs/apk/release/VERSION_CODE
+          test -s app/build/outputs/apk/release/VERSION_CODE
+          cat app/build/outputs/apk/release/VERSION_CODE
+
       - name: Upload Android Build
         uses: actions/upload-artifact@v4
         with:
           name: android
-          path: app/build/outputs/apk/release/*.apk
+          path: |
+            app/build/outputs/apk/release/*.apk
+            app/build/outputs/apk/release/VERSION_CODE
           retention-days: 1
 
       - name: Upload Desktop Build

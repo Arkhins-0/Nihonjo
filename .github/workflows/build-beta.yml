@@ -64,6 +64,10 @@ jobs:
           cd out
           sha256sum *.apk > SHA256SUMS
           cat SHA256SUMS
+          # The build number: the beta app compares it with its own, so a re-released beta is still offered.
+          grep -oE 'versionCode = [0-9]+' ../buildSrc/src/main/kotlin/AppVersion.kt | grep -oE '[0-9]+' > VERSION_CODE
+          test -s VERSION_CODE
+          cat VERSION_CODE
 
       - name: Publish pre-release
         uses: softprops/action-gh-release@v2
@@ -72,3 +76,4 @@ jobs:
           files: |
             out/*.apk
             out/SHA256SUMS
+            out/VERSION_CODE

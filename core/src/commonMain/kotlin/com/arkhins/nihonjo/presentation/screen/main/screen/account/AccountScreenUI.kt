@@ -3,6 +3,7 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.account
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.PartCard
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseTonalButton
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Alignment
@@ -493,6 +494,48 @@ fun AccountScreenError(
 
 }
 
+/**
+ * Sign-out stopped because this device couldn't sync first: still signed in, with [message]
+ * saying why, Sync one tap away and the sign-out ready to try again.
+ */
+@Composable
+fun AccountScreenSignOutBlocked(
+    message: String,
+    openSync: () -> Unit,
+    tryAgain: () -> Unit
+) {
+
+    ScrollableScreenContainer(
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+
+        PartCard(
+            glyph = "注",
+            title = "Couldn't sign out",
+            detail = message,
+            tint = StudyTint.Kanji
+        )
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        CourseTonalButton(
+            text = "Open Sync",
+            onClick = openSync,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)
+        )
+
+        InvertedButton(
+            onClick = tryAgain,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)
+        ) {
+            Icon(Icons.Outlined.Refresh, null)
+            Text(text = "Try again")
+        }
+
+    }
+
+}
+
 @Composable
 private fun IssueListItem(
     issue: ApiRequestIssue,
@@ -528,14 +571,27 @@ private fun IssueListItem(
         }
     }
 
-    // A problem with the account: a red card, its glyph 注, and the sign-in arrow when that fixes it.
+    // A problem with the account: a red card, its glyph 注, and the sign-in arrow when that fixes it,
+    // white on a solid red circle like the tick on a done part.
     PartCard(
         glyph = "注",
         title = title,
         detail = message,
         tint = StudyTint.Kanji,
         onClick = action,
-        trailing = { trailingIcon?.let { Icon(it, null, tint = StudyTint.Kanji.color) } }
+        trailing = if (trailingIcon == null) null else {
+            {
+                val icon: ImageVector = trailingIcon
+                androidx.compose.foundation.layout.Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier.size(32.dp)
+                        .clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(StudyTint.Kanji.color)
+                ) {
+                    Icon(icon, null, Modifier.size(18.dp), androidx.compose.ui.graphics.Color.White)
+                }
+            }
+        }
     )
 
 }

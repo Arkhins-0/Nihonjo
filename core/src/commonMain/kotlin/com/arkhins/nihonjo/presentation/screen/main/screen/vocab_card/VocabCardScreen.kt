@@ -1,6 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.vocab_card
 
-import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.SwitchDefaults
 import com.arkhins.nihonjo.presentation.common.editorial.softCard
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
@@ -38,7 +39,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -61,7 +61,6 @@ import com.arkhins.nihonjo.Res
 import com.arkhins.nihonjo.core.user_data.database.VocabCardData
 import com.arkhins.nihonjo.presentation.common.AppCheckBox
 import com.arkhins.nihonjo.presentation.common.AppDropdownMenu
-import com.arkhins.nihonjo.presentation.common.AppDropdownMenuItem
 import com.arkhins.nihonjo.presentation.common.AppListItem
 import com.arkhins.nihonjo.presentation.common.AppTextField
 import com.arkhins.nihonjo.presentation.common.theme.Dimens
@@ -137,17 +136,17 @@ private fun ScreenUI(
 
         ScreenContent(it, screenState) { screenState ->
 
-            // Each field in its own colour: kanji red, kana teal, meaning blue.
+            // The word's fields on soft blue cards, the colour of words, like Feedback's yellow fields.
             @Composable
-            fun fieldModifier(tint: StudyTint) = Modifier.fillMaxWidth().softCard(tint)
+            fun fieldModifier() = Modifier.fillMaxWidth().softCard(StudyTint.Words, FieldShape)
 
             CompactCheckBoxRow(
                 text = stringResource(Res.string.vocab_card_kanji),
                 checked = screenState.kanjiEnabled,
-                tint = StudyTint.Kanji
+                tint = StudyTint.Words
             )
 
-            Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 6.dp)) {
                 AppTextField(
                     value = screenState.kanji.value,
                     onValueChange = { screenState.kanji.value = it },
@@ -157,14 +156,14 @@ private fun ScreenUI(
                             fieldValue = screenState.kanji,
                             options = screenState.kanjiOptions,
                             enabled = screenState.kanjiOptions.isNotEmpty(),
-                            tint = StudyTint.Kanji
+                            tint = StudyTint.Words
                         )
                     },
-                    modifier = fieldModifier(StudyTint.Kanji)
+                    modifier = fieldModifier()
                 )
             }
 
-            FieldLabel(stringResource(Res.string.vocab_card_kana), StudyTint.Skill)
+            FieldLabel(stringResource(Res.string.vocab_card_kana), StudyTint.Words)
 
             Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)) {
                 AppTextField(
@@ -175,10 +174,10 @@ private fun ScreenUI(
                             fieldValue = screenState.kana,
                             options = screenState.kanaOptions,
                             enabled = screenState.kanaOptions.isNotEmpty(),
-                            tint = StudyTint.Skill
+                            tint = StudyTint.Words
                         )
                     },
-                    modifier = fieldModifier(StudyTint.Skill)
+                    modifier = fieldModifier()
                 )
             }
 
@@ -198,7 +197,7 @@ private fun ScreenUI(
                             readOnly = readOnly
                         )
                     },
-                    modifier = fieldModifier(StudyTint.Words)
+                    modifier = fieldModifier()
                 )
             }
 
@@ -291,7 +290,7 @@ private fun CompactCheckBoxRow(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = EditorialMargin)
-            .softCard(tint)
+            .softCard(tint, FieldShape)
             .clickable { checked.value = checked.value.not() }
             .padding(start = 14.dp, end = 10.dp, top = 4.dp, bottom = 4.dp)
     ) {
@@ -332,30 +331,29 @@ private fun ReadingSuggestionButton(
 
     var expand by remember { mutableStateOf(false) }
 
-    IconButton(
-        onClick = { expand = true },
-        enabled = options.isNotEmpty() && enabled
+    SuggestionChip(
+        enabled = options.isNotEmpty() && enabled,
+        tint = tint,
+        onClick = { expand = true }
+    )
+
+    AppDropdownMenu(
+        expanded = expand,
+        onDismissRequest = { expand = false }
     ) {
-        Icon(Icons.Default.ArrowDropDown, null, tint = if (options.isNotEmpty() && enabled) tint.color else LocalContentColor.current)
-
-        AppDropdownMenu(
-            expanded = expand,
-            onDismissRequest = { expand = false }
-        ) {
-            options.forEach {
-                AppDropdownMenuItem(
-                    onClick = {
-                        fieldValue.value = it.reading
-                        expand = false
-                    }
-                ) {
-                    when {
-                        it.matchingReadings.isEmpty() -> Text(it.reading)
-                        else -> Text("${it.reading} [${it.matchingReadings.joinToString()}]")
-                    }
-
+        options.forEach {
+            SuggestionOption(
+                text = when {
+                    it.matchingReadings.isEmpty() -> it.reading
+                    else -> "${it.reading} [${it.matchingReadings.joinToString()}]"
+                },
+                picked = it.reading == fieldValue.value,
+                tint = tint,
+                onClick = {
+                    fieldValue.value = it.reading
+                    expand = false
                 }
-            }
+            )
         }
     }
 
@@ -370,29 +368,76 @@ private fun MeaningSuggestionButton(
 
     var expand by remember { mutableStateOf(false) }
 
-    IconButton(
-        onClick = { expand = true },
-        enabled = options.isNotEmpty() && !readOnly
-    ) {
-        Icon(Icons.Default.ArrowDropDown, null, tint = if (options.isNotEmpty() && !readOnly) StudyTint.Words.color else LocalContentColor.current)
+    SuggestionChip(
+        enabled = options.isNotEmpty() && !readOnly,
+        tint = StudyTint.Words,
+        onClick = { expand = true }
+    )
 
-        AppDropdownMenu(
-            expanded = expand,
-            onDismissRequest = { expand = false }
-        ) {
-            options.forEach {
-                AppDropdownMenuItem(
-                    onClick = {
-                        fieldValue.value = it
-                        expand = false
-                    }
-                ) {
-                    Text(it)
+    AppDropdownMenu(
+        expanded = expand,
+        onDismissRequest = { expand = false }
+    ) {
+        options.forEach {
+            SuggestionOption(
+                text = it,
+                picked = it == fieldValue.value,
+                tint = StudyTint.Words,
+                onClick = {
+                    fieldValue.value = it
+                    expand = false
                 }
-            }
+            )
         }
     }
 
+}
+
+private val FieldShape = RoundedCornerShape(18.dp)
+
+/** The small button at the end of a field that opens its suggestions: a soft chip in the tint, grey when there are none. */
+@Composable
+private fun SuggestionChip(enabled: Boolean, tint: StudyTint, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(12.dp)
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .padding(end = 8.dp)
+            .size(36.dp)
+            .then(
+                if (enabled) Modifier.clip(shape).background(MaterialTheme.colorScheme.surface)
+                    .border(1.dp, tint.color.copy(alpha = 0.35f), shape)
+                    .clickable(onClick = onClick)
+                else Modifier
+            )
+    ) {
+        Icon(
+            imageVector = Icons.Default.ArrowDropDown,
+            contentDescription = null,
+            tint = if (enabled) tint.color else MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+        )
+    }
+}
+
+/** One suggestion in the sheet: a soft card in the tint, solid with white text when it is the one in the field. */
+@Composable
+private fun SuggestionOption(text: String, picked: Boolean, tint: StudyTint, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = if (picked) Color.White else MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 4.dp)
+            .then(
+                if (picked) Modifier.clip(shape).background(tint.color)
+                else Modifier.softCard(tint, shape)
+            )
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
+    )
 }
 
 

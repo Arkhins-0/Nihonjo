@@ -1,6 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main
 
 import com.arkhins.nihonjo.core.course.CourseContentRepository
+import com.arkhins.nihonjo.core.app_data.DictionaryUpdater
+import com.arkhins.nihonjo.core.app_data.message as dictionaryMessage
 import com.arkhins.nihonjo.core.content.message
 import com.arkhins.nihonjo.presentation.common.ui.rememberToast
 import com.arkhins.nihonjo.core.content.ContentUpdateResult
@@ -60,6 +62,7 @@ fun MainScreen(
     // New and updated lessons from the content releases: at most every 12 hours, quietly.
     val contentUpdater = koinInject<ContentUpdater>()
     val courseContent = koinInject<CourseContentRepository>()
+    val dictionaryUpdater = koinInject<DictionaryUpdater>()
     val toast = rememberToast()
     LaunchedEffect(Unit) {
         // The kanji teaching order is course content: read it before any deck sorts its kanji.
@@ -67,6 +70,13 @@ fun MainScreen(
         contentUpdater.loadBadges()
         val result = contentUpdater.check(force = false)
         if (result is ContentUpdateResult.Updated) toast?.invoke(result.message())
+
+        // Dictionary updates (dict-vN releases): one downloaded last time is in use from this start;
+        // a newer one downloads quietly (at most once a day, on Wi-Fi) for the next.
+        runCatching {
+            dictionaryUpdater.takeAppliedUpdate()?.let { toast?.invoke(it.dictionaryMessage()) }
+            dictionaryUpdater.check(force = false)
+        }
     }
 
     // The weekly league, if joined: this week's points go up when the app opens. Quiet on failure.

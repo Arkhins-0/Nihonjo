@@ -22,6 +22,8 @@ import com.arkhins.nihonjo.core.AndroidThemeManager
 import com.arkhins.nihonjo.core.BuildConfig
 import com.arkhins.nihonjo.core.app_data.AppDataDatabaseProvider
 import com.arkhins.nihonjo.core.app_data.AndroidAppDataDatabaseProvider
+import com.arkhins.nihonjo.core.app_data.AndroidDictionaryUpdater
+import com.arkhins.nihonjo.core.app_data.DictionaryUpdater
 import com.arkhins.nihonjo.core.backup.AndroidBackupArchiveHandler
 import com.arkhins.nihonjo.core.backup.BackupArchiveHandler
 import com.arkhins.nihonjo.core.file.AndroidPlatformFileHandler
@@ -78,6 +80,9 @@ actual val platformComponentsModule: Module = module {
             context = androidContext()
         )
     }
+
+    // Dictionary updates from the dict-vN releases, switched to at the next start.
+    single<DictionaryUpdater> { AndroidDictionaryUpdater(context = androidContext()) }
 
     single<UserDataDatabaseContract.PlatformHandler> {
         AndroidUserDataDatabasePlatformHandler(

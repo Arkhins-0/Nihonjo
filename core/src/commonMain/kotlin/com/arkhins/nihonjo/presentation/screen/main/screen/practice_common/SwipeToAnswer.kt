@@ -20,8 +20,8 @@ import kotlin.math.abs
 
 /**
  * A revealed flashcard can be swiped: left for Again, right for Good. The card follows the
- * finger and tilts; past the threshold it flies off and the answer is given, with a tick as
- * the threshold is crossed. Short of it, the card springs back. The buttons still work.
+ * finger and tilts; past the threshold it flies off and the answer is given, felt as the
+ * threshold is crossed. Short of it, the card springs back. The buttons still work.
  */
 fun Modifier.swipeToAnswer(
     enabled: Boolean,
@@ -74,7 +74,7 @@ fun Modifier.swipeToAnswer(
                 val past = abs(offset.value + amount) >= threshold
                 if (past != crossed[0]) {
                     crossed[0] = past
-                    if (past) tap(if (offset.value < 0) Haptic.Reject else Haptic.Tick)
+                    if (past) tap(if (offset.value < 0) Haptic.Reject else Haptic.Step)
                 }
             }
         }

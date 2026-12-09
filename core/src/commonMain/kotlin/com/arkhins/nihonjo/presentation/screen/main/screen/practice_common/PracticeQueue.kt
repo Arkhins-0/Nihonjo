@@ -108,6 +108,15 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
     /** Whether a new card of this kind opens as a lesson. Off unless a practice turns it on. */
     protected open suspend fun teachesFirst(item: QueueItem): Boolean = false
 
+    /**
+     * Whether a card already started opens as a lesson once more before it is asked, as a course
+     * word learned in kana is taught again with its kanji. Off unless a practice turns it on.
+     */
+    protected open suspend fun teachesAgain(item: QueueItem): Boolean = false
+
+    /** "Got it" was pressed on the lesson of [item]. */
+    protected open suspend fun onLessonDone(item: QueueItem) {}
+
     protected abstract suspend fun Descriptor.toQueueItem(): QueueItem
     protected abstract fun createSummaryItem(
         queueItem: QueueItem,
@@ -125,7 +134,7 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
     override suspend fun initialize(items: List<Descriptor>) {
         practiceStartInstant = timeUtils.now()
         queue = items.map { it.toQueueItem() }.toMutableList()
-        queue.filter { it.srsCard.lastReview == null && teachesFirst(it) }
+        queue.filter { (it.srsCard.lastReview == null && teachesFirst(it)) || teachesAgain(it) }
             .forEach { lessonsPending.add(it.srsCardKey) }
         updateState()
     }
@@ -169,6 +178,7 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
     private suspend fun handleLessonDone() {
         val item = queue.firstOrNull() ?: return
         if (!lessonsPending.remove(item.srsCardKey)) return
+        onLessonDone(item)
         // Met in the lesson, its first question skips the one-minute step: Again 5m, Hard 10m,
         // Good in days, as a kanji already written does.
         val taught = if (item.srsCard.lastReview == null) item.copyWithCard(srsScheduler.startedCard()) else item

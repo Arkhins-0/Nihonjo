@@ -47,6 +47,7 @@ import com.arkhins.nihonjo.core.ApiLeagueMember
 import com.arkhins.nihonjo.core.league.LeagueManager
 import com.arkhins.nihonjo.core.league.LeagueState
 import com.arkhins.nihonjo.core.time.TimeUtils
+import kotlinx.datetime.toLocalDateTime
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
@@ -88,9 +89,11 @@ fun LeagueScreen(mainNavigationState: MainNavigationState) {
     LaunchedEffect(signedOut) { league.refresh() }
 
     var pulling by remember { mutableStateOf(false) }
+    val haptic = rememberHaptic()
     PullToRefreshBox(
         isRefreshing = pulling,
         onRefresh = {
+            haptic(Haptic.Step)
             scope.launch {
                 pulling = true
                 league.refresh(force = true)
@@ -215,18 +218,30 @@ private fun JoinCard(joined: Boolean, onChange: () -> Unit) {
     }
 }
 
+/** The week (its end) and my rank the last time the table was shown. */
+private var lastSeenRank: Pair<Long, Int>? = null
+
 /** My rank, points and the days left, then the whole league with my row in the league's colour. */
 @Composable
 private fun Standings(table: ApiLeague, league: LeagueManager) {
     val timeUtils = koinInject<TimeUtils>()
     val me = table.members.firstOrNull { it.me }
-    val daysLeft = daysLeft(table.endsAt, timeUtils.now().toEpochMilliseconds())
+    val timeLeft = timeLeft(table.endsAt, timeUtils.now().toEpochMilliseconds())
+    val endsAt = endsAtText(table.endsAt)
+    // Moving up the table since it was last seen (this week, while the app is open) gives a little buzz.
+    val haptic = rememberHaptic()
+    LaunchedEffect(me?.rank, table.endsAt) {
+        val rank = me?.rank ?: return@LaunchedEffect
+        val seen = lastSeenRank?.takeIf { it.first == table.endsAt }?.second
+        if (seen != null && rank < seen) haptic(Haptic.RankUp)
+        lastSeenRank = table.endsAt to rank
+    }
 
     EditorialStatCard(
         stats = listOf(
             (me?.let { "#${it.rank}" } ?: "–") to "Rank",
             "${me?.points ?: 0}" to "Points",
-            "$daysLeft" to if (daysLeft == 1) "Day left" else "Days left"
+            timeLeft
         ),
         modifier = Modifier.padding(top = 4.dp)
     )
@@ -241,7 +256,7 @@ private fun Standings(table: ApiLeague, league: LeagueManager) {
         }
     )
     if (table.members.isEmpty()) {
-        EditorialNote("You join this week's league with your first review of the week.")
+        EditorialNote("You join this week's league with your first review of the week. It $endsAt.")
         return
     }
     Column(
@@ -251,8 +266,9 @@ private fun Standings(table: ApiLeague, league: LeagueManager) {
         table.members.forEach { member -> MemberRow(member, league) }
     }
     EditorialNote(
-        if (table.members.size < 20) "More learners join as the week goes on. Points are this week's reviews."
-        else "Points are this week's reviews. A new league starts on Monday."
+        if (table.members.size < 20) "More learners join as the week goes on. Points are this week's reviews. " +
+                "This league $endsAt."
+        else "Points are this week's reviews. This league $endsAt, then a new one starts."
     )
 }
 
@@ -335,8 +351,36 @@ private fun Avatar(member: ApiLeagueMember, league: LeagueManager) {
     }
 }
 
-/** Whole days until the week ends, counting today: 7 on Monday, 1 on Sunday. */
-private fun daysLeft(endsAt: Long, now: Long): Int {
-    val day = 86_400_000L
-    return ((endsAt - now + day - 1) / day).toInt().coerceIn(1, 7)
+/**
+ * The time until the week ends, as a stat (value to label): whole days counting today (7 on Monday),
+ * then hours in the last 24 hours ("5" "Hours left"), then minutes in the last hour.
+ */
+private fun timeLeft(endsAt: Long, now: Long): Pair<String, String> {
+    val minute = 60_000L
+    val hour = 60 * minute
+    val day = 24 * hour
+    val left = (endsAt - now).coerceAtLeast(0L)
+    return when {
+        left > day -> {
+            val days = ((left + day - 1) / day).toInt().coerceIn(2, 7)
+            "$days" to "Days left"
+        }
+        left > hour -> {
+            val hours = ((left + hour - 1) / hour).toInt().coerceIn(2, 24)
+            "$hours" to "Hours left"
+        }
+        else -> {
+            val minutes = ((left + minute - 1) / minute).toInt().coerceIn(1, 60)
+            "$minutes" to if (minutes == 1) "Minute left" else "Minutes left"
+        }
+    }
+}
+
+/** When the week ends in the phone's own time zone: "ends Monday 05:30". */
+private fun endsAtText(endsAt: Long): String {
+    val local = kotlinx.datetime.Instant.fromEpochMilliseconds(endsAt)
+        .toLocalDateTime(kotlinx.datetime.TimeZone.currentSystemDefault())
+    val weekday = local.dayOfWeek.name.lowercase().replaceFirstChar { it.uppercase() }
+    val time = "${local.hour.toString().padStart(2, '0')}:${local.minute.toString().padStart(2, '0')}"
+    return "ends $weekday $time"
 }

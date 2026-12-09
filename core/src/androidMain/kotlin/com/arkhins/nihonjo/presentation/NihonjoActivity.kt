@@ -1,8 +1,12 @@
 package com.arkhins.nihonjo.presentation
 
 import android.content.Intent
+import android.graphics.Color
+import com.arkhins.nihonjo.core.sync.DailySyncWorker
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.LaunchedEffect
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.Composable
@@ -23,11 +27,21 @@ open class NihonjoActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         themeManager.invalidate()
+        DailySyncWorker.schedule(applicationContext)
 
         Logger.d("intentData[${intent.dataString}]")
         intent.dataString?.let { deepLinkHandler.notifyDeepLink(it) }
 
         setContent {
+            // The theme changes without restarting the screen (configChanges in the manifest),
+            // so the status and navigation bar icons follow the app's theme here.
+            val dark = themeManager.isDarkTheme
+            LaunchedEffect(dark) {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark },
+                    navigationBarStyle = SystemBarStyle.auto(LightScrim, DarkScrim) { dark }
+                )
+            }
             NihonjoApp(
                 windowSizeClass = calculateWindowSizeClass(this),
                 deepLinkHandler = deepLinkHandler,
@@ -45,5 +59,11 @@ open class NihonjoActivity : AppCompatActivity() {
     /** Drawn above the app inside its theme; flavors use it for app-wide dialogs. */
     @Composable
     protected open fun AppOverlay() = Unit
+
+    private companion object {
+        // The scrims enableEdgeToEdge uses by default behind three-button navigation.
+        val LightScrim = Color.argb(0xe6, 0xFF, 0xFF, 0xFF)
+        val DarkScrim = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+    }
 
 }

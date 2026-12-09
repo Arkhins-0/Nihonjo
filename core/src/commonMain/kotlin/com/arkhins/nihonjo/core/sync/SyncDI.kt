@@ -7,6 +7,8 @@ import com.arkhins.nihonjo.core.sync.use_case.DefaultApplyRemoteSyncDataUseCase
 import com.arkhins.nihonjo.core.sync.use_case.DefaultCreateTrackingChangesSyncStateUseCase
 import com.arkhins.nihonjo.core.sync.use_case.DefaultGetLocalSyncDataInfoUseCase
 import com.arkhins.nihonjo.core.sync.use_case.DefaultHandleSyncIntentUseCase
+import com.arkhins.nihonjo.core.sync.use_case.DefaultMergeSyncDataUseCase
+import com.arkhins.nihonjo.core.sync.use_case.MergeSyncDataUseCase
 import com.arkhins.nihonjo.core.sync.use_case.DefaultRefreshSyncStateUseCase
 import com.arkhins.nihonjo.core.sync.use_case.DefaultUploadSyncDataUseCase
 import com.arkhins.nihonjo.core.sync.use_case.GetLocalSyncDataInfoUseCase
@@ -41,7 +43,20 @@ fun Module.addSyncDefinitions() {
             refreshSyncStateUseCase = get(),
             uploadSyncDataUseCase = get(),
             applyRemoteSyncDataUseCase = get(),
-            createTrackingChangesSyncStateUseCase = get()
+            createTrackingChangesSyncStateUseCase = get(),
+            mergeSyncDataUseCase = get()
+        )
+    }
+
+    factory<MergeSyncDataUseCase> {
+        DefaultMergeSyncDataUseCase(
+            userDataDatabaseManager = get(),
+            appPreferences = get(),
+            applyRemoteSyncDataUseCase = get(),
+            uploadSyncDataUseCase = get(),
+            backupManager = get(),
+            syncBackupFileProvider = get(),
+            platformFileHandler = get()
         )
     }
 

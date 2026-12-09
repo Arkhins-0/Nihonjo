@@ -25,6 +25,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -103,12 +105,15 @@ fun StampsSection(dashboard: CourseDashboard, margin: Dp) {
     // Stamps earned since they were last shown: marked "New" and greeted with a burst, once.
     val preferences = koinInject<PreferencesContract.AppPreferences>()
     var fresh by remember { mutableStateOf(emptySet<String>()) }
+    val haptic = rememberHaptic()
     LaunchedEffect(stamps) {
         val seen = preferences.seenStamps.get().toSet()
         val now = stamps.filter { it.earned }.map { it.caption }
         val new = now.filterNot { it in seen }
         if (new.isNotEmpty()) {
             fresh = fresh + new
+            // A new stamp is a milestone: felt as well as seen.
+            haptic(Haptic.Success)
             preferences.seenStamps.set((seen + now).toList())
         }
     }

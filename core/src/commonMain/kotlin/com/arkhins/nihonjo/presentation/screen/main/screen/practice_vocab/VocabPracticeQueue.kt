@@ -6,7 +6,12 @@ import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
+import kotlinx.coroutines.withContext
+import com.arkhins.nihonjo.core.VocabCardResolver
 import com.arkhins.nihonjo.core.analytics.AnalyticsManager
+import com.arkhins.nihonjo.core.course.CourseWordForms
+import com.arkhins.nihonjo.core.course.CourseWordView
+import com.arkhins.nihonjo.core.srs.SrsCardKey
 import com.arkhins.nihonjo.core.srs.SrsCardRepository
 import com.arkhins.nihonjo.core.srs.SrsScheduler
 import com.arkhins.nihonjo.core.srs.VocabPracticeType
@@ -40,7 +45,9 @@ class DefaultVocabPracticeQueue(
     private val getWritingReviewStateUseCase: GetVocabPracticeWritingDataUseCase,
     private val getSummaryItemUseCase: GetVocabPracticeSummaryItemUseCase,
     reviewHistoryRepository: ReviewHistoryRepository,
-    analyticsManager: AnalyticsManager
+    analyticsManager: AnalyticsManager,
+    private val vocabCardResolver: VocabCardResolver,
+    private val courseWordForms: CourseWordForms
 ) : BaseVocabPracticeQueue(
     practiceScope = coroutineScope,
     timeUtils = timeUtils,
@@ -98,6 +105,48 @@ class DefaultVocabPracticeQueue(
         else -> srsCardRepository.get(VocabPracticeType.Flashcard.toSrsKey(item.descriptor.cardId))?.lastReview == null
     }
 
+    /** How course words are written, as the session began: read once, then kept. */
+    private var courseWordView: CourseWordView? = null
+    private var courseWordViewLoaded = false
+
+    private suspend fun courseWords(): CourseWordView? {
+        if (!courseWordViewLoaded) {
+            courseWordView = withContext(Dispatchers.IO) { courseWordForms.load() }
+            courseWordViewLoaded = true
+        }
+        return courseWordView
+    }
+
+    /** The word's kanji form and reading, or null for a word written in kana only. */
+    private suspend fun kanjiAndKana(cardId: Long): Pair<String, String>? {
+        val data = vocabCardResolver.cardsCache.await()[cardId]?.data ?: return null
+        val kanji = data.kanjiReading ?: return null
+        return kanji to data.kanaReading
+    }
+
+    /** Words shown in kana this session, kept once each. */
+    private val markedInKana = mutableSetOf<Long>()
+
+    /** Lessons in view that teach a word again with its kanji, marked done on "Got it". */
+    private val kanjiLessons = mutableSetOf<SrsCardKey>()
+
+    /**
+     * A course word taught in kana whose kanji are all met now is taught again with them,
+     * once, the first time it comes up: the lesson, then its question as usual.
+     */
+    override suspend fun teachesAgain(item: VocabPracticeQueueItem): Boolean {
+        val view = courseWords() ?: return false
+        if (item.deckId !in view.courseDeckIds) return false
+        val (kanji, kana) = kanjiAndKana(item.descriptor.cardId) ?: return false
+        return view.needsKanjiLesson(item.deckId, kanji, kana)
+    }
+
+    override suspend fun onLessonDone(item: VocabPracticeQueueItem) {
+        if (!kanjiLessons.remove(item.srsCardKey)) return
+        val (kanji, kana) = kanjiAndKana(item.descriptor.cardId) ?: return
+        courseWordForms.markTaughtWithKanji(kanji, kana)
+    }
+
     override suspend fun getReviewState(
         item: VocabPracticeQueueItem,
         answers: PracticeAnswers,
@@ -119,6 +168,13 @@ class DefaultVocabPracticeQueue(
             // A lesson is the card with its answer already in view.
             state.isLesson = true
             state.showAnswer.value = true
+            if (state.withKanjiAgain) kanjiLessons.add(item.srsCardKey)
+        }
+        // Seen in kana: once its kanji are met, the word is taught again with them.
+        if (state is MutableVocabReviewState.Flashcard && state.writtenLater != null &&
+            markedInKana.add(item.descriptor.cardId)
+        ) {
+            kanjiAndKana(item.descriptor.cardId)?.let { (kanji, kana) -> courseWordForms.markTaughtInKana(kanji, kana) }
         }
         return VocabPracticeQueueState.Review(
             progress = getProgress(),

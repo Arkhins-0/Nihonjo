@@ -58,6 +58,8 @@ import com.arkhins.nihonjo.core.listening.ListeningSkill
 import com.arkhins.nihonjo.core.listening.toSpeakText
 import com.arkhins.nihonjo.core.speech.listeningLevelRate
 import com.arkhins.nihonjo.presentation.common.InvertedButton
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.MultiplatformBackHandler
 import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.PullUpAlert
@@ -431,6 +433,12 @@ private fun Choices(
     showFurigana: Boolean,
     onPick: (Int) -> Unit
 ) {
+    // A right pick is felt here; a wrong one is felt by the choice itself.
+    val haptic = rememberHaptic()
+    val pick: (Int) -> Unit = { index ->
+        if (index == question.answer) haptic(Haptic.Confirm)
+        onPick(index)
+    }
     // A task asked with pictures: four picture tiles in place of the written choices.
     if (question.choicePictures.isNotEmpty()) {
         PictureChoices(
@@ -444,7 +452,7 @@ private fun Choices(
                 }
             },
             showFurigana = showFurigana,
-            onPick = { if (response == null) onPick(it) }
+            onPick = { if (response == null) pick(it) }
         )
         return
     }
@@ -457,7 +465,7 @@ private fun Choices(
                     index == response.choice -> ChoiceState.Wrong
                     else -> ChoiceState.Dimmed
                 },
-                onClick = { if (response == null) onPick(index) }
+                onClick = { if (response == null) pick(index) }
             ) {
                 if (question.choicesSpoken) {
                     Text(
@@ -753,6 +761,9 @@ private fun ResultsUI(
     onDone: () -> Unit
 ) {
     val wrong = state.total - state.correct
+    // The end of a session is felt as well as seen.
+    val haptic = rememberHaptic()
+    LaunchedEffect(Unit) { haptic(Haptic.Success) }
 
     Box(Modifier.fillMaxSize()) {
     EditorialPage(

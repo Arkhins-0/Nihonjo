@@ -346,6 +346,21 @@ class AppPreferences(
         initialValue = { true }
     )
 
+    // Unset until picked on the Haptics page; then the old switch above only follows it.
+    override val hapticsStrength: SuspendedProperty<String?> = createNullableProperty(
+        type = StringSuspendedPropertyType,
+        key = "haptics_strength",
+        affectSync = false,
+        initialValue = { null }
+    )
+
+    override val hapticsMomentsOff: SuspendedProperty<List<String>> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "haptics_moments_off",
+        affectSync = false,
+        initialValue = { emptyList() }
+    )
+
     // The pitch line over word readings: off unless chosen in You > Settings.
     override val pitchLineEnabled: SuspendedProperty<Boolean> = createProperty(
         type = BooleanSuspendedPropertyType,

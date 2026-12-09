@@ -57,7 +57,10 @@ import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
-import com.arkhins.nihonjo.presentation.common.ui.hangingAnnotation
+import com.arkhins.nihonjo.presentation.common.ui.FuriganaCell
+import com.arkhins.nihonjo.presentation.common.ui.FuriganaPart
+import com.arkhins.nihonjo.presentation.common.ui.furiganaLayout
+import androidx.compose.ui.text.rememberTextMeasurer
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.LocalKnownKanji
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.grammarKeys
 
@@ -326,11 +329,30 @@ internal fun SceneSentence(
     val accent = tint.color
     val soft = tint.soft
     val count = pieces.size.coerceAtLeast(1)
+    // Where each piece goes: a reading hangs over the kana beside it as far as it needs (the
+    // shared furigana layout), so no gap opens around a word with a reading.
+    val measurer = rememberTextMeasurer()
+    val places = remember(pieces, showFurigana, textStyle, annotationStyle) {
+        val letter = measurer.measure("あ", textStyle).size.width.toFloat()
+        furiganaLayout(
+            parts = pieces.map { piece ->
+                FuriganaPart(
+                    textWidth = measurer.measure(piece.text, textStyle).size.width.toFloat(),
+                    readingWidth = piece.reading?.takeIf { showFurigana }
+                        ?.let { measurer.measure(it, annotationStyle, maxLines = 1).size.width.toFloat() }
+                )
+            },
+            edgeRoom = letter * 0.75f,
+            spacing = letter * 0.12f
+        )
+    }
     FlowRow(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         pieces.forEachIndexed { index, piece ->
             val shown = (reveal * count - index).coerceIn(0f, 1f)
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
+            val place = places[index]
+            FuriganaCell(
+                width = place.width,
+                shift = place.shift,
                 modifier = Modifier.graphicsLayer {
                     alpha = shown
                     translationY = (1f - shown) * 14.dp.toPx()
@@ -342,8 +364,7 @@ internal fun SceneSentence(
                         style = annotationStyle,
                         color = if (piece.showReading) color else androidx.compose.ui.graphics.Color.Transparent,
                         maxLines = 1,
-                        softWrap = false,
-                        modifier = Modifier.hangingAnnotation()
+                        softWrap = false
                     )
                 }
                 Text(

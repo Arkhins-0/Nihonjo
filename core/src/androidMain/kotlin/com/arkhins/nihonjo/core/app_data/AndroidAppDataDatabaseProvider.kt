@@ -28,14 +28,60 @@ class AndroidAppDataDatabaseProvider(
     private val coroutineScope = CoroutineScope(context = Dispatchers.IO)
 
     override fun provideAsync(): Deferred<AppDataDatabase> = coroutineScope.async {
-        getExistingDatabaseIfUpdated() ?: createNewDatabaseFromResources()
+        val updates = DictionaryUpdateState(context)
+        runCatching { switchToPendingDownload(updates) }
+            .onFailure { Logger.d("staged dictionary not used: ${it.message}") }
+
+        // A downloaded dictionary (dict-vN release) newer than the built-in one, made for this app.
+        val downloadedVersion = updates.usableActiveVersion
+        if (downloadedVersion != null) {
+            val database = runCatching { getExistingDatabaseIfUpdated(downloadedVersion.toLong()) }
+                .onFailure { Logger.d("downloaded dictionary failed to open: ${it.message}") }
+                .getOrNull()
+            if (database != null) return@async database
+            Logger.d("downloaded dictionary v$downloadedVersion not usable, back to the built-in one")
+        }
+        // The built-in dictionary: it replaces any older or unusable download below.
+        if (updates.activeVersion != 0) updates.clearActive()
+
+        runCatching { getExistingDatabaseIfUpdated(AppDataDatabaseVersion) }
+            .onFailure { Logger.d("dictionary failed to open: ${it.message}") }
+            .getOrNull()
+            ?: createNewDatabaseFromResources()
     }
 
-    private suspend fun getExistingDatabaseIfUpdated(): AppDataDatabase? {
+    /**
+     * A dictionary the updater downloaded and checked last time takes the old copy's place now,
+     * before anything opens it. One that doesn't fit this app (older than the built-in one, or
+     * another table layout) is deleted.
+     */
+    private fun switchToPendingDownload(updates: DictionaryUpdateState) {
+        val pending = updates.pendingFile
+        val version = updates.usablePendingVersion
+        if (version == null) {
+            if (pending.exists()) pending.delete()
+            if (updates.pendingVersion != 0) updates.clearPending()
+            return
+        }
+        val schema = updates.pendingSchema
+        val notes = updates.pendingNotes
+        context.deleteDatabase(AppDataDatabaseName)
+        val dbFile = context.getDatabasePath(AppDataDatabaseName)
+        dbFile.parentFile?.mkdirs()
+        if (!pending.renameTo(dbFile)) {
+            Files.copy(pending.toPath(), dbFile.toPath(), StandardCopyOption.REPLACE_EXISTING)
+            pending.delete()
+        }
+        updates.clearPending()
+        updates.setActive(version, schema, notes)
+        Logger.d("switched to downloaded dictionary v$version")
+    }
+
+    private suspend fun getExistingDatabaseIfUpdated(expectedVersion: Long): AppDataDatabase? {
         val dbFile = context.getDatabasePath(AppDataDatabaseName)
         if (!dbFile.exists()) return null
 
-        val result = createDriver(dbFile)
+        val result = createDriver(dbFile, expectedVersion)
 
         if (result.wasUpgraded) {
             Logger.d("Database is outdated")
@@ -60,7 +106,7 @@ class AndroidAppDataDatabaseProvider(
         val path = dbFile.toPath()
         withContext(Dispatchers.IO) { Files.copy(input, path, StandardCopyOption.REPLACE_EXISTING) }
 
-        val result = createDriver(dbFile)
+        val result = createDriver(dbFile, AppDataDatabaseVersion)
         return AppDataDatabase(result.driver)
     }
 
@@ -69,8 +115,9 @@ class AndroidAppDataDatabaseProvider(
         val wasUpgraded: Boolean
     )
 
-    private suspend fun createDriver(dbFile: File): DriverCreationResult {
-        val schema = CustomVersionSqlSchema(AppDataDatabaseVersion, AppDataDatabase.Schema)
+    /** Opens [dbFile]; wasUpgraded tells its user_version is not [expectedVersion] (then it is replaced). */
+    private suspend fun createDriver(dbFile: File, expectedVersion: Long): DriverCreationResult {
+        val schema = CustomVersionSqlSchema(expectedVersion, AppDataDatabase.Schema)
         var wasUpgraded = false
         val onDatabaseOpen = CompletableDeferred<Unit>()
         val driver = AndroidSqliteDriver(
