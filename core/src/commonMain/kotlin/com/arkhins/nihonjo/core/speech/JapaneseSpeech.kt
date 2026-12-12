@@ -26,12 +26,15 @@ sealed interface SpeechAvailability {
 }
 
 /**
- * What to say. A voice reading kanji can guess wrong (今日 as こんにち), so wherever the app
- * knows the reading the voice is given [kana]; [display] is the text as written.
+ * What to say. [kana] is what the voice is given: for a sentence, the sentence as written, kanji
+ * and all, like Google Translate does. The voice needs the kanji to find where each word starts and
+ * ends and to give it its own pitch; all in kana it runs the words together like one long word.
+ * [reading] is the sentence all in kana, for showing; [display] is the text as written.
  */
 data class SpeakText(
     val kana: String,
     val display: String,
+    val reading: String = kana,
     /**
      * A conversation: the speaker of each line of [kana] (N, M, F, M2, F2). Each is said in a voice
      * of their own where the phone has several, and told apart by pitch where it has one.
@@ -111,15 +114,49 @@ internal fun String.toSpokenKatakana(): String =
     map { c -> if (c in 'ぁ'..'ゖ') c + ('ァ' - 'ぁ') else c }.joinToString("")
 
 /**
- * Text with furigana: every annotated part is said by its reading. In all-kana text a voice
- * can't see that は and へ are particles and says "ha" and "he" (わたしは as "watashi ha"), so
- * where the markup shows a particle it is given as it sounds: わ and え.
+ * Text with furigana: the voice gets it as written ([spokenText]); the all-kana reading
+ * ([spokenKana]) is kept for showing.
  */
 fun FuriganaString.toSpeakText() = SpeakText(
-    kana = spokenKana(),
-    display = compounds.joinToString("") { it.text }
+    kana = spokenText(),
+    display = compounds.joinToString("") { it.text },
+    reading = spokenKana()
 )
 
+/**
+ * The sentence for the voice: as written, so the voice reads it word by word with natural pitch.
+ * Only readings a voice is known to guess wrong are given in katakana in place of their kanji
+ * (一日 as ついたち, 明日 as あす): katakana is still read as a word of its own. A sentence with no
+ * kanji at all is given as [spokenKana], with は and へ as they sound.
+ */
+private fun FuriganaString.spokenText(): String {
+    if (compounds.none { it.annotation != null }) return spokenKana()
+    return compounds.joinToString("") { compound ->
+        val reading = compound.annotation
+        if (reading != null && isReadingTrap(compound.text, reading)) reading.toSpokenKatakana() else compound.text
+    }
+}
+
+/** Days of the month read their own way (ついたち, ふつか... はつか), which voices often read as numbers. */
+private val DayReadings = listOf(
+    "ついたち", "ふつか", "みっか", "よっか", "いつか", "むいか", "なのか", "ようか", "ここのか", "とおか", "はつか"
+)
+
+/** Words written alike with two common readings, where the course means the less usual one. */
+private val LessUsualReadings = mapOf(
+    "明日" to "あす", "今日" to "こんにち", "一日" to "いちにち", "昨日" to "さくじつ", "何" to "なん",
+    "大人" to "たいじん", "上手" to "うわて", "生物" to "なまもの", "人気" to "ひとけ", "一行" to "いちぎょう"
+)
+
+private fun isReadingTrap(text: String, reading: String): Boolean =
+    text.any { it.isDigit() } || // a number before its counter takes one reading (14日, 1,000円)
+        ('日' in text && DayReadings.any { reading.endsWith(it) }) || LessUsualReadings[text] == reading
+
+/**
+ * Every annotated part by its reading. In all-kana text a voice can't see that は and へ are
+ * particles and says "ha" and "he" (わたしは as "watashi ha"), so where the markup shows a
+ * particle it is given as it sounds: わ and え.
+ */
 private fun FuriganaString.spokenKana(): String {
     val out = StringBuilder()
     compounds.forEachIndexed { index, compound ->

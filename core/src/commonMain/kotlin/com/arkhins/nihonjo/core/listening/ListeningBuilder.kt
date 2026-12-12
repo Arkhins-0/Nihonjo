@@ -301,7 +301,7 @@ class ListeningBuilder(
     private fun longShort(set: SoundSet, target: Int): ExamQuestion {
         val word = set.words[target]
         val sentence = set.frame.replace(SoundBlank, word.text)
-        val choices = set.words.map { speakTextOfMarkup(it.text).kana }
+        val choices = set.words.map { speakTextOfMarkup(it.text).reading }
         return ExamQuestion(
             id = "", section = ExamSection.Listening, kind = QuestionKind.ListenLongShort, prompt = "",
             choices = choices, answer = target,
@@ -310,7 +310,7 @@ class ListeningBuilder(
                 script = sentence,
                 translation = set.en.replace(SoundBlank, word.en)
             ),
-            explanation = set.words.joinToString("\n") { "${speakTextOfMarkup(it.text).kana}: ${it.en}" }
+            explanation = set.words.joinToString("\n") { "${speakTextOfMarkup(it.text).reading}: ${it.en}" }
         )
     }
 

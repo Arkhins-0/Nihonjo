@@ -7,15 +7,29 @@ import kotlin.test.assertEquals
 class SpeakTextTest {
 
     @Test
-    fun markupIsSaidByItsReadings() {
+    fun markupIsSaidAsWritten() {
         val text = speakTextOfMarkup("私[わたし]は学生[がくせい]です。")
-        assertEquals("わたしわがくせいです。", text.kana)
+        // The voice gets the kanji, so it can find each word and its pitch.
+        assertEquals("私は学生です。", text.kana)
+        assertEquals("わたしわがくせいです。", text.reading)
         assertEquals("私は学生です。", text.display)
     }
 
     @Test
+    fun readingsVoicesGuessWrongAreGivenInKatakana() {
+        assertEquals("ジュウヨッカに会います。", speakTextOfMarkup("14日[じゅうよっか]に会[あ]います。").kana)
+        assertEquals("アスは休みです。", speakTextOfMarkup("明日[あす]は休[やす]みです。").kana)
+        assertEquals("明日は休みです。", speakTextOfMarkup("明日[あした]は休[やす]みです。").kana)
+    }
+
+    @Test
+    fun aSentenceWithNoKanjiIsGivenAsItSounds() {
+        assertEquals("わたしわがくせいです。", speakTextOfMarkup("わたしはがくせいです。").kana)
+    }
+
+    @Test
     fun particlesAreGivenAsTheySound() {
-        fun said(markup: String) = speakTextOfMarkup(markup).kana
+        fun said(markup: String) = speakTextOfMarkup(markup).reading
         assertEquals("わたしわたなかです。", said("わたしは田中[たなか]です。"))
         assertEquals("これわほんです。", said("これは本[ほん]です。"))
         assertEquals("テレビわたかいです。", said("テレビは高[たか]いです。"))
@@ -29,7 +43,7 @@ class SpeakTextTest {
 
     @Test
     fun digitsWithCountersUseTheirReading() {
-        assertEquals("じゅうよっかにあいます。", speakTextOfMarkup("14日[じゅうよっか]に会[あ]います。").kana)
+        assertEquals("じゅうよっかにあいます。", speakTextOfMarkup("14日[じゅうよっか]に会[あ]います。").reading)
     }
 
     @Test
@@ -45,7 +59,7 @@ class SpeakTextTest {
     @Test
     fun aPassageIsSaidSentenceBySentence() {
         val passage = speakTextOfMarkup("今日[きょう]は雨[あめ]です。\n出[で]かけますか？ いいえ")
-        assertEquals(listOf("きょうわあめです。", "でかけますか？", "いいえ"), passage.sentences())
+        assertEquals(listOf("今日は雨です。", "出かけますか？", "いいえ"), passage.sentences())
     }
 
     @Test

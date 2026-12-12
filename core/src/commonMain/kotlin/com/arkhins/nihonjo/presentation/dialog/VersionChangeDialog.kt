@@ -80,7 +80,16 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.1.4", LocalDate(2026, 12, 9), latest = true) {
+                version("1.0.1.5", LocalDate(2026, 12, 12), latest = true) {
+                    """
+                    Improvements
+                    - The voice reads each sentence as written, kanji and all, so words keep their own rise and fall instead of running together
+
+                    Bug fixes
+                    - The day's dialogue counts as done only once you answer it, not when you open it
+                    """
+                }
+                version("1.0.1.4", LocalDate(2026, 12, 9)) {
                     """
                     Improvements
                     - Vibration: a page of its own with Light, Normal and Strong, and switches for taps, answers, writing strokes, page turns, milestones and the league

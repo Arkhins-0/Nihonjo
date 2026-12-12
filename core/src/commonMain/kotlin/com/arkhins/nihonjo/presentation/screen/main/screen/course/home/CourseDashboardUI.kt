@@ -267,7 +267,8 @@ fun CourseDashboardUI(
                 detail = if (dialogue.doneToday) "Done for today" else dialogue.about,
                 hasWork = !dialogue.doneToday,
                 tint = StudyTint.Dialogue,
-                start = { scope.launch { courseManager.markDialogueDone(); onOpenDialogue(dialogue) } }
+                // It counts as done once its questions are answered, not when it is opened.
+                start = { onOpenDialogue(dialogue) }
             )
         }
     )

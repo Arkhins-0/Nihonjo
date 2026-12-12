@@ -86,7 +86,7 @@ fun ShadowPill(
                                     levelRate = levelRate
                                 )
                                 speech.speakAndWait(text)
-                                delay(shadowPauseMillis(text.kana.length, levelRate))
+                                delay(shadowPauseMillis(text.reading.length, levelRate))
                             }
                         } finally {
                             onLine(null)

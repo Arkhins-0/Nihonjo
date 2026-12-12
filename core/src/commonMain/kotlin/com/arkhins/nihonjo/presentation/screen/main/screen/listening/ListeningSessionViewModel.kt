@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.listening
 
+import com.arkhins.nihonjo.core.course.CourseManager
 import com.arkhins.nihonjo.core.course.markStudiedToday
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -130,7 +131,8 @@ class ListeningSessionViewModel(
     private val builder: ListeningBuilder,
     private val speech: JapaneseSpeech,
     private val mistakes: ExamMistakes,
-    private val appPreferences: PreferencesContract.AppPreferences
+    private val appPreferences: PreferencesContract.AppPreferences,
+    private val courseManager: CourseManager
 ) : ListeningSessionScreenContract.ViewModel {
 
     private val _state = MutableStateFlow<ListeningSessionScreenContract.ScreenState>(ListeningSessionScreenContract.ScreenState.Loading)
@@ -252,7 +254,11 @@ class ListeningSessionViewModel(
         speech.stop()
         if (asking.isLast) {
             // A finished session (the day's dialogue too) counts as a day studied.
-            viewModelScope.launch { appPreferences.markStudiedToday() }
+            viewModelScope.launch {
+                appPreferences.markStudiedToday()
+                // The day's dialogue (opened from the course by its id) is done once it is answered through.
+                if (asking.config.itemId != null) courseManager.markDialogueDone()
+            }
             _state.value = ListeningSessionScreenContract.ScreenState.Finished(
                 config = asking.config,
                 questions = asking.questions,

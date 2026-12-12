@@ -271,19 +271,10 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
         engine.setSpeechRate(rate)
         // A speaker in a voice of their own is said at its own pitch; one sharing a voice at theirs.
         engine.setPitch(casting?.pitch ?: pitch)
-        // Said piece by piece with a short silence after each 、 and 。: some voices run through them.
-        // Only the last piece carries the line's id, so the caller hears when all of it has been said.
-        val pieces = speechPieces(text, rate).ifEmpty { listOf(SpeechPiece(text, 0)) }
-        pieces.forEachIndexed { index, piece ->
-            val last = index == pieces.lastIndex
-            val queue = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-            val pieceId = if (last) id else "$id-$index"
-            if (engine.speak(piece.text, queue, null, pieceId) != TextToSpeech.SUCCESS) {
-                finish(id)
-                return
-            }
-            if (piece.pauseMillis > 0) engine.playSilentUtterance(piece.pauseMillis, TextToSpeech.QUEUE_ADD, "$id-$index-pause")
-        }
+        // The line is given whole, as Google Translate does: the voice reads the sentence as one,
+        // with its own pauses at 、 and its own rise and fall. Cut into pieces, each piece was read
+        // on its own and the sentence lost its tune.
+        if (engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.SUCCESS) finish(id)
     }
 
     override fun stop() {

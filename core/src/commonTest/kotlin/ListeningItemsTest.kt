@@ -67,11 +67,11 @@ class ListeningItemsTest {
     )
 
     @Test
-    fun aKeyPointIsHeardInKanaWithItsSpeakers() {
+    fun aKeyPointIsHeardAsWrittenWithItsSpeakers() {
         val question = point.toQuestions().single()
         val audio = question.audio!!
         assertEquals(listOf("N", "F", "M", "N"), audio.voices)
-        assertEquals("あした、さんじにえきでどう？", audio.lines[1])
+        assertEquals("あした、サンジに駅でどう？", audio.lines[1])
         assertEquals("", question.prompt)
         assertFalse(question.choicesSpoken)
         assertEquals(1, question.answer)
@@ -86,9 +86,9 @@ class ListeningItemsTest {
         val audio = question.audio!!
         assertTrue(question.choicesSpoken)
         assertEquals(listOf("M", "F", "F", "F"), audio.voices)
-        assertEquals("いち。おつかれさまでした。", audio.lines[1])
+        assertEquals("いち。お疲れ様でした。", audio.lines[1])
         // a number said by itself is read by its reading, and shown without it
-        assertEquals("さん。ごです。", audio.lines[3])
+        assertEquals("さん。ゴです。", audio.lines[3])
         assertEquals("5です。", stripFuriganaMarkup(reply.asks.single().choices[2]))
     }
 
@@ -111,7 +111,7 @@ class ListeningItemsTest {
         val audio = question.audio!!
         assertTrue(question.choicesSpoken)
         assertEquals(listOf("N", "M", "M", "M"), audio.voices)
-        assertEquals("に。ペンをかしてくれませんか。", audio.lines[2])
+        assertEquals("に。ペンを貸してくれませんか。", audio.lines[2])
         assertEquals(ListeningType.Utterance.kind, question.kind)
     }
 
@@ -128,8 +128,8 @@ class ListeningItemsTest {
 
     @Test
     fun aNumberBeforeItsCounterStillTakesOneReading() {
-        assertEquals("せんえんです。", speakTextOfMarkup("1,000円[せんえん]です。").kana)
-        assertEquals("1．しゅし", speakTextOfMarkup("1．趣旨[しゅし]").kana)
+        assertEquals("せんえんです。", speakTextOfMarkup("1,000円[せんえん]です。").reading)
+        assertEquals("1．しゅし", speakTextOfMarkup("1．趣旨[しゅし]").reading)
     }
 
 }

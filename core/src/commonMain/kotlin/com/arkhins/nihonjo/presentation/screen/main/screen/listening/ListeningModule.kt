@@ -33,7 +33,8 @@ val listeningModule = module {
             builder = get(),
             speech = get(),
             mistakes = get(),
-            appPreferences = get()
+            appPreferences = get(),
+            courseManager = get()
         )
     }
 
