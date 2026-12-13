@@ -171,6 +171,9 @@ def build(ci: bool = False, log=print) -> dict:
         if current_hash != info["edits_hash"]:
             raise BuildError("Dictionary edits changed since the last build. "
                              "Run `python dictionary/dictionary.py build` locally and commit the result.")
+        if info.get("base", 1) != paths.BASE_VERSION:
+            raise BuildError(f"dictionary/build-info.json was built on base v{info.get('base', 1)}, not v{paths.BASE_VERSION}. "
+                             "Run `python dictionary/dictionary.py build` locally and commit the result.")
         if info["schema"] != schema:
             raise BuildError(f"AppAssets.kt says schema {schema} but dictionary/build-info.json says "
                              f"{info['schema']}. Run `python dictionary/dictionary.py build` locally and commit the result.")
@@ -179,8 +182,8 @@ def build(ci: bool = False, log=print) -> dict:
         version = info["version"]
     else:
         version = info["version"]
-        # New edits or a new table layout: installed apps must replace their copy.
-        if current_hash != info["edits_hash"] or info["schema"] != schema:
+        # New edits, a new table layout or a new base: installed apps must replace their copy.
+        if current_hash != info["edits_hash"] or info["schema"] != schema or info.get("base", 1) != paths.BASE_VERSION:
             version = max(info["version"], app_version) + 1
 
     output = paths.app_db_file(version)
@@ -207,7 +210,7 @@ def build(ci: bool = False, log=print) -> dict:
     if not ci:
         if app_version != version:
             _write_app_version(version)
-        _write_build_info({"version": version, "schema": schema, "edits_hash": current_hash})
+        _write_build_info({"version": version, "schema": schema, "base": paths.BASE_VERSION, "edits_hash": current_hash})
 
     size_mb = output.stat().st_size / 1_000_000
     shown = _display(output)

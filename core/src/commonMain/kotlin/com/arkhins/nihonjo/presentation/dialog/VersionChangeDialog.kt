@@ -80,7 +80,19 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.1.5", LocalDate(2026, 12, 12), latest = true) {
+                version("1.0.1.6", LocalDate(2026, 12, 13), latest = true) {
+                    """
+                    Improvements
+                    - Anime style: a switch under the women's voice makes it brighter and a little quicker
+                    - The Windows app looks and works like the Android app
+                    - A fresh dictionary from this month's JMdict, KANJIDIC2 and KanjiVG: more meanings and example sentences
+                    - N1 and N2 exam questions checked again, with a few readings and wordings fixed
+
+                    Bug fixes
+                    - The Windows app opens again
+                    """
+                }
+                version("1.0.1.5", LocalDate(2026, 12, 12)) {
                     """
                     Improvements
                     - The voice reads each sentence as written, kanji and all, so words keep their own rise and fall instead of running together

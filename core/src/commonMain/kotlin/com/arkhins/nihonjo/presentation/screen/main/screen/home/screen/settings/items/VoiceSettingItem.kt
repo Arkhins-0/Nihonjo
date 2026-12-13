@@ -165,6 +165,22 @@ class VoiceSettingItem(
         }
 
         pickRow(woman = true)
+        if (choices.any { it.woman }) {
+            SettingsSwitchRow(
+                title = "Anime style",
+                message = if (voices.value.animeStyle) "The women speak higher and a little quicker, like an adult woman in an anime"
+                else "The women speak in the voice's own calm tone",
+                isEnabled = voices.value.animeStyle,
+                onToggled = {
+                    voices.value = voices.value.copy(animeStyle = !voices.value.animeStyle)
+                    scope.launch {
+                        speech.chooseVoices(voices.value)
+                        speech.speak(WomanSample)
+                    }
+                },
+                glyph = "萌"
+            )
+        }
         pickRow(woman = false)
         if (choices.any { it.hasOnline }) {
             SettingsSwitchRow(

@@ -22,9 +22,9 @@ fun main(args: Array<String>) = application {
     val koinModuleList = appModules
     startKoin { loadKoinModules(koinModuleList) }
 
-    // Big enough on a laptop for the sidebar and two columns; the user can resize from there.
+    // Phone-shaped, like the Android app; the user can resize from there.
     val windowState = rememberWindowState(
-        size = DpSize(1280.dp, 820.dp),
+        size = DpSize(440.dp, 840.dp),
         position = WindowPosition(Alignment.Center)
     )
 
@@ -36,10 +36,12 @@ fun main(args: Array<String>) = application {
     ) {
 
         // Below this the pages stop fitting even in their phone layout.
-        window.minimumSize = java.awt.Dimension(720, 520)
+        window.minimumSize = java.awt.Dimension(360, 560)
 
+        // The same look as the Android app: its phone layout, however wide the window gets.
         NihonjoApp(
-            windowSizeClass = calculateWindowSizeClass()
+            windowSizeClass = calculateWindowSizeClass(),
+            phoneWidth = 480.dp
         )
 
     }

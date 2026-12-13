@@ -2,7 +2,7 @@
 
 Everything the app knows about kanji, kana, words and example sentences comes from one
 SQLite file, `core/src/commonMain/composeResources/files/nihonjo-data-base-vN.sql`.
-This folder builds that file from the base database (release `data-v1` of this repository) plus **your edits**.
+This folder builds that file from the base database (release `data-v2` of this repository; `data-v1` keeps the kana audio) plus **your edits**.
 Only Python 3.10+ is needed.
 
 ```
@@ -15,7 +15,7 @@ dictionary/
   build-info.json   last built version + fingerprint of the edits. Commit this.
   tool/             the Python code
   web/              the editing website
-  base/             base database nihonjo-base-v1.sql (git-ignored, fetched automatically)
+  base/             base database nihonjo-base-v2.sql (git-ignored, fetched automatically)
   .work/            scratch copies (git-ignored)
 ```
 

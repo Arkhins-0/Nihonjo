@@ -5,15 +5,17 @@ from pathlib import Path
 DICT_DIR = Path(__file__).resolve().parent.parent          # <repo>/dictionary
 REPO_DIR = DICT_DIR.parent                                 # <repo>
 
-# The base database everything is built on: release "data-v1" of github.com/Arkhins-0/Nihonjo
+# The base database everything is built on: release "data-v2" of github.com/Arkhins-0/Nihonjo
 # (git-ignored here, downloaded on demand and checked against BASE_SHA256).
-BASE_VERSION = 1
+BASE_VERSION = 2
 BASE_FILE = DICT_DIR / "base" / f"nihonjo-base-v{BASE_VERSION}.sql"
 BASE_URL = (
     "https://github.com/Arkhins-0/Nihonjo/releases/download/"
     f"data-v{BASE_VERSION}/nihonjo-base-v{BASE_VERSION}.sql"
 )
-BASE_SHA256 = "95971d78a2d0cd395f29bdaa2bed707dee2e2bea7f66dc4756c121be3bbb2732"
+# v1: Kanji Dojo's data of July 2025. v2: rebuilt 2026-12-13 from that day's JMdict, KANJIDIC2 and
+# RADKFILE, KanjiVG r20260714 and JmdictFurigana 2.3.1 (Nihonjo-Data, 15 words JMdict removed dropped).
+BASE_SHA256 = "1cd27ee7e7abcafb5c84a719fb626c321f42d01b252609c3bebe096362a1c33e"
 
 # Your changes, committed to git.
 EDITS_DIR = DICT_DIR / "edits"

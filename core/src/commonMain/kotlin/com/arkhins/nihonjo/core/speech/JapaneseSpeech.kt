@@ -254,14 +254,16 @@ enum class SpeechRate(val factor: Float) {
 
 /**
  * The voices the learner picked in settings: the women's and the men's, by [VoiceChoice.id]
- * (null for the app's own pick), and whether Google's online voices are used when there is
- * internet.
+ * (null for the app's own pick), whether Google's online voices are used when there is
+ * internet, and whether the women speak in the brighter "anime style": a higher, a little
+ * quicker voice, closer to an adult woman in an anime than Google's calm reader.
  */
 @Serializable
 data class SpeechVoices(
     val woman: String? = null,
     val man: String? = null,
-    val online: Boolean = false
+    val online: Boolean = false,
+    val animeStyle: Boolean = false
 )
 
 /** A Japanese voice on the device the learner can pick, for the women or for the men. */

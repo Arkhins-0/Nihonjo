@@ -268,9 +268,11 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
             // A voice removed since it was cast is turned down, and the engine keeps the one it had.
             if (runCatching { engine.setVoice(voice) }.getOrNull() == TextToSpeech.SUCCESS) voiceInUse = voice
         }
-        engine.setSpeechRate(rate)
+        // In anime style a woman's voice is set higher and a little quicker; a man sharing it is left alone.
+        val anime = animeFor(casting?.voice) && speaker != "M" && speaker != "M2"
+        engine.setSpeechRate(rate * if (anime) AnimeRate else 1f)
         // A speaker in a voice of their own is said at its own pitch; one sharing a voice at theirs.
-        engine.setPitch(casting?.pitch ?: pitch)
+        engine.setPitch((casting?.pitch ?: pitch) * if (anime) AnimePitch else 1f)
         // The line is given whole, as Google Translate does: the voice reads the sentence as one,
         // with its own pauses at 、 and its own rise and fall. Cut into pieces, each piece was read
         // on its own and the sentence lost its tune.
@@ -297,8 +299,9 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
         if (voice != null && voice != voiceInUse) {
             if (runCatching { engine.setVoice(voice) }.getOrNull() == TextToSpeech.SUCCESS) voiceInUse = voice
         }
-        engine.setSpeechRate(rate)
-        engine.setPitch(cast[null]?.pitch ?: 1f)
+        val anime = animeFor(cast[null]?.voice)
+        engine.setSpeechRate(rate * if (anime) AnimeRate else 1f)
+        engine.setPitch((cast[null]?.pitch ?: 1f) * if (anime) AnimePitch else 1f)
         if (engine.synthesizeToFile(text, Bundle(), file, id) != TextToSpeech.SUCCESS) finish(id)
     }
 
@@ -318,6 +321,10 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
     }
 
     private fun finishAll() = pending.keys.toList().forEach(::finish)
+
+    /** Whether [voice] is said in anime style: the learner turned it on and it is a woman's voice. */
+    private fun animeFor(voice: Voice?): Boolean =
+        chosen.animeStyle && voice != null && genderOf(voice) == Gender.Female
 
     /** The voice a speaker is given, and the pitch; a null [pitch] keeps the one asked for, which tells speakers apart in a shared voice. */
     private class Casting(val voice: Voice?, val pitch: Float?)
@@ -364,6 +371,11 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
         const val NarratorPitch = 0.95f
         const val SecondWomanPitch = 1.12f
         const val SecondManPitch = 0.88f
+
+        // Anime style: about a sixth higher and a twentieth quicker. Much higher and the voice
+        // starts to sound like a child or a machine.
+        const val AnimePitch = 1.17f
+        const val AnimeRate = 1.05f
     }
 
 }

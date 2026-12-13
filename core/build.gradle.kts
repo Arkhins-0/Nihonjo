@@ -91,6 +91,9 @@ kotlin {
         val jvmMain by getting {
             dependencies {
                 implementation(compose.desktop.currentOs)
+                // Dispatchers.Main on desktop (the Swing event thread); without it the app stops on start.
+                // Same version as kotlinx-coroutines-core, or it is ignored.
+                implementation("org.jetbrains.kotlinx:kotlinx-coroutines-swing:1.10.1")
                 implementation(libs.sqldelight.jvm.sqlite.driver)
                 implementation(libs.ktor.server.netty)
             }

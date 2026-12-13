@@ -428,15 +428,15 @@
           "choices": [
             "それゆえ",
             "ひいては",
-            "かと思[おも]えば",
+            "そうかと思[おも]えば",
             "すなわち"
           ],
           "answer": 2,
-          "explanation": "One case, and then the opposite case: かと思えば.",
+          "explanation": "One case, and then the opposite case: そうかと思えば.",
           "reasons": [
             "それゆえ shows a result, but this is an opposite example.",
             "ひいては means \"and by extension\"; it does not introduce an opposite case.",
-            "かと思えば introduces the opposite case: 70% and no rain.",
+            "そうかと思えば introduces the opposite case: 70% and no rain.",
             "すなわち rephrases, but this is a different example."
           ]
         },
@@ -575,7 +575,7 @@
       "id": "n1-tg07",
       "title": "機械[きかい]翻訳[ほんやく]と外国語[がいこくご]学習[がくしゅう]",
       "kind": "text-grammar",
-      "text": "機械[きかい]翻訳[ほんやく]の精度[せいど]は、ここ数年[すうねん]で飛躍的[ひやくてき]に向上[こうじょう]した。旅行先[りょこうさき]で看板[かんばん]を読[よ]むことはもとより、外国語[がいこくご]の論文[ろんぶん]を読[よ]む（１）、もはや翻訳[ほんやく]ソフトなしには考[かんが]えられないという人[ひと]も多[おお]いだろう。\nこうした状況[じょうきょう]を受[う]けて、「もう外国語[がいこくご]を学[まな]ぶ必要[ひつよう]はない」という声[こえ]も聞[き]かれる。確[たし]かに、意味[いみ]を理解[りかい]するという目的[もくてき]（２）、機械[きかい]翻訳[ほんやく]で事足[ことた]りる場面[ばめん]は増[ふ]えている。\nしかし、言葉[ことば]を学[まな]ぶことの意義[いぎ]は、単[たん]に情報[じょうほう]をやりとりすることにとどまらない。ある言語[げんご]を学[まな]ぶことは、その言語[げんご]を話[はな]す人々[ひとびと]の物[もの]の見方[みかた]や感[かん]じ方[かた]に触[ふ]れることでもある。日本語[にほんご]の「もったいない」や「よろしく」に相当[そうとう]する言葉[ことば]が他[た]の言語[げんご]に見当[みあ]たらないように、言葉[ことば]には、その文化[ぶんか]（３）発想[はっそう]が刻[きざ]み込[こ]まれている。\n加[くわ]えて、相手[あいて]の言葉[ことば]で直接[ちょくせつ]語[かた]りかけることには、翻訳[ほんやく]では代[か]えがたい力[ちから]がある。たどたどしくても自分[じぶん]の国[くに]の言葉[ことば]で話[はな]そうとする外国人[がいこくじん]に、心[こころ]を開[ひら]か（４）人[ひと]はいないだろう。\n機械[きかい]翻訳[ほんやく]は便利[べんり]な道具[どうぐ]であり、使[つか]わない手[て]はない。だが、道具[どうぐ]が便利[べんり]になればなるほど、人[ひと]が自[みずか]ら言葉[ことば]を学[まな]ぶことの価値[かち]は、（５）際立[きわだ]ってくるのではないだろうか。",
+      "text": "機械[きかい]翻訳[ほんやく]の精度[せいど]は、ここ数年[すうねん]で飛躍的[ひやくてき]に向上[こうじょう]した。旅行先[りょこうさき]で看板[かんばん]を読[よ]むことはもとより、外国語[がいこくご]の論文[ろんぶん]を読[よ]むこと（１）、もはや翻訳[ほんやく]ソフトなしには考[かんが]えられないという人[ひと]も多[おお]いだろう。\nこうした状況[じょうきょう]を受[う]けて、「もう外国語[がいこくご]を学[まな]ぶ必要[ひつよう]はない」という声[こえ]も聞[き]かれる。確[たし]かに、意味[いみ]を理解[りかい]するという目的[もくてき]（２）、機械[きかい]翻訳[ほんやく]で事足[ことた]りる場面[ばめん]は増[ふ]えている。\nしかし、言葉[ことば]を学[まな]ぶことの意義[いぎ]は、単[たん]に情報[じょうほう]をやりとりすることにとどまらない。ある言語[げんご]を学[まな]ぶことは、その言語[げんご]を話[はな]す人々[ひとびと]の物[もの]の見方[みかた]や感[かん]じ方[かた]に触[ふ]れることでもある。日本語[にほんご]の「もったいない」や「よろしく」に相当[そうとう]する言葉[ことば]が他[た]の言語[げんご]に見当[みあ]たらないように、言葉[ことば]には、その文化[ぶんか]（３）発想[はっそう]が刻[きざ]み込[こ]まれている。\n加[くわ]えて、相手[あいて]の言葉[ことば]で直接[ちょくせつ]語[かた]りかけることには、翻訳[ほんやく]では代[か]えがたい力[ちから]がある。たどたどしくても自分[じぶん]の国[くに]の言葉[ことば]で話[はな]そうとする外国人[がいこくじん]に、心[こころ]を開[ひら]か（４）人[ひと]はいないだろう。\n機械[きかい]翻訳[ほんやく]は便利[べんり]な道具[どうぐ]であり、使[つか]わない手[て]はない。だが、道具[どうぐ]が便利[べんり]になればなるほど、人[ひと]が自[みずか]ら言葉[ことば]を学[まな]ぶことの価値[かち]は、（５）際立[きわだ]ってくるのではないだろうか。",
       "translation": "The accuracy of machine translation has improved dramatically in the past few years. Not only reading signs at travel destinations, but even reading foreign-language papers is something many people can no longer imagine doing without translation software.\nIn response to this situation, some say, \"There's no longer any need to learn foreign languages.\" Certainly, if we limit ourselves to the purpose of understanding meaning, the situations in which machine translation is enough are increasing.\nHowever, the significance of learning a language does not stop at simply exchanging information. Learning a language also means touching the way its speakers see and feel things. Just as words equivalent to Japanese \"mottainai\" or \"yoroshiku\" cannot be found in other languages, words carry ideas unique to their culture.\nIn addition, speaking directly to people in their own language has a power that translation can hardly replace. There is probably nobody who would not open their heart to a foreigner trying to speak their language, however haltingly.\nMachine translation is a convenient tool, and it would be foolish not to use it. But the more convenient the tool becomes, won't the value of people learning languages themselves stand out all the more?",
       "vocab": [],
       "questions": [

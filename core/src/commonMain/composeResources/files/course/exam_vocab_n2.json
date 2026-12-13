@@ -281,7 +281,7 @@
     "うっとり"
    ],
    "answer": 2,
-   "en": "The manager flatly turned down my proposal.",
+   "en": "The manager turned down my proposal without a second thought.",
    "reasons": [
     "こっそり = secretly; refusing a proposal isn't done in secret.",
     "ぴったり = exactly, perfectly fitting; doesn't describe refusing.",
@@ -661,7 +661,7 @@
     "黙[だま]って"
    ],
    "answer": 0,
-   "en": "Ms. Suzuki went home ages ago.",
+   "en": "Suzuki went home ages ago.",
    "reasons": [
     "とっくに = long ago, already well before now; same as ずっと前に.",
     "さっき = a moment ago; too recent for とっくに.",
