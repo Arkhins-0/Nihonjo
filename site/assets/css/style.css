@@ -568,6 +568,81 @@ code {
   .page-hero .band-glyph { color: rgba(255, 255, 255, 0.06); font-size: 300px; right: -40px; }
 }
 
+/* ---------- Desktop: wider pages, a full-height hero, and sections laid out side by side ---------- */
+
+@media (min-width: 1100px) {
+  .container { max-width: 1320px; padding: 0 48px; }
+  .nav { height: 80px; }
+  html { scroll-padding-top: 96px; }
+  .nav-links { gap: 6px; }
+  .nav-links a { font-size: 16px; padding: 10px 16px; }
+  .nav-links a.nav-cta { padding: 12px 22px; }
+
+  /* The hero fills the first screen, with the writing board as large as the headline. */
+  .hero { min-height: calc(100vh - 80px - 40px); display: flex; align-items: center; padding: 72px 0 150px; }
+  .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 72px; width: 100%; }
+  .hero h1 { font-size: clamp(72px, 6.6vw, 108px); }
+  .hero .lead { font-size: 22px; max-width: 30em; }
+  .band-jp { font-size: 34px; }
+  .board { padding: 28px; border-radius: 36px; max-width: 560px; justify-self: end; width: 100%; }
+  .board-tiles { gap: 16px; }
+  .board-caption { font-size: 16px; }
+  .band-svg { width: 820px; height: 820px; right: -120px; }
+
+  .stat { padding: 22px 26px; }
+  .stat b { font-size: 32px; }
+  .stat span { font-size: 15px; }
+
+  /* Home sections: the heading stays on the left while its content scrolls past on the right. */
+  .section { padding-top: 128px; }
+  .home .section > .container {
+    display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 24px 80px; align-items: start;
+  }
+  .home .section > .container > .section-head {
+    grid-column: 1; grid-row: 1 / span 4; position: sticky; top: 120px; margin-bottom: 0;
+  }
+  .home .section > .container > :not(.section-head) { grid-column: 2; }
+  .section-head h2 { font-size: clamp(40px, 3.6vw, 54px); }
+  .section-head p { font-size: 18px; }
+
+  .vignette { padding: 26px 28px 30px; }
+  .vignette-ui { min-height: 176px; }
+  .parts { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .part { padding: 20px; }
+  .levels { grid-template-columns: repeat(5, 1fr); }
+  .level { min-height: 200px; }
+  .level::after { font-size: 46px; top: 12px; right: 12px; }
+  .platforms { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .platform { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 24px 26px; }
+  .platform strong { flex: 1; }
+  .platform > span:not(.os-icon) { flex-basis: 100%; }
+  .platform .os-icon { flex: none; }
+  .faq summary { font-size: 19px; padding: 20px 26px; }
+  .faq .answer { padding: 0 26px 22px; }
+  .support-card { max-width: none; }
+
+  .closing { padding: 120px 0; }
+  .closing .band-glyph { font-size: 520px; right: 6%; }
+  .closing-inner { max-width: 760px; }
+
+  /* Inner pages: wider cards, the four computer downloads side by side. */
+  .page-hero { padding: 88px 0 128px; }
+  .page-hero .band-glyph { font-size: 440px; right: 6%; }
+  .dl-list { grid-template-columns: repeat(4, 1fr); }
+  .dl-row:not(.featured) { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; align-items: start; }
+  .dl-row .os-icon { margin-bottom: 2px; }
+  .card { padding: 44px; }
+
+  /* Footer: the brand on the left, the links in columns on the right. */
+  .footer-grid { grid-template-columns: 1.4fr 1fr; gap: 80px; }
+  .footer-links { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1600px) {
+  body { font-size: 18px; }
+  .container { max-width: 1440px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .tile .stroke { animation: none; stroke-dashoffset: 0; }
