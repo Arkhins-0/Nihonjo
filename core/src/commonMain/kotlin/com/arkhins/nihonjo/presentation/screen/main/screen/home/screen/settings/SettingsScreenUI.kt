@@ -464,6 +464,7 @@ fun settingsTint(glyph: String): Color = when (glyph) {
     "字", "案", "読" -> StudyTint.Sentences.light
     "家" -> SettingsOrange
     "記", "落" -> StudyTint.Words.light
+    "歴" -> StudyTint.Dialogue.light
     "人" -> StudyTint.Dialogue.light
     "網" -> StudyTint.Kanji.light
     // The Vibration page's moments.

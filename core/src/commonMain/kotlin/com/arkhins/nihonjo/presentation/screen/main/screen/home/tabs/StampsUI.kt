@@ -1,6 +1,11 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import com.arkhins.nihonjo.presentation.common.share.rememberImageSharer
+import com.arkhins.nihonjo.presentation.common.editorial.softCard
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.SharePictureSheet
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ShareTemplate
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -105,6 +110,9 @@ fun StampsSection(dashboard: CourseDashboard, margin: Dp) {
     // Stamps earned since they were last shown: marked "New" and greeted with a burst, once.
     val preferences = koinInject<PreferencesContract.AppPreferences>()
     var fresh by remember { mutableStateOf(emptySet<String>()) }
+    // An earned stamp tapped: shown as a picture to share.
+    var sharing by remember { mutableStateOf<Stamp?>(null) }
+    val canShare = rememberImageSharer().available
     val haptic = rememberHaptic()
     LaunchedEffect(stamps) {
         val seen = preferences.seenStamps.get().toSet()
@@ -145,7 +153,10 @@ fun StampsSection(dashboard: CourseDashboard, margin: Dp) {
                             stamp = stamp,
                             seed = stamps.indexOf(stamp),
                             new = stamp.caption in fresh,
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier.weight(1f),
+                            onClick = if (stamp.earned && canShare) {
+                                { haptic(Haptic.Tick); sharing = stamp }
+                            } else null
                         )
                     }
                     repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -155,23 +166,58 @@ fun StampsSection(dashboard: CourseDashboard, margin: Dp) {
     }
     if (fresh.isNotEmpty()) ColorBurst(key = fresh, originY = 0.2f, waves = 2)
     }
+    sharing?.let { stamp ->
+        val seed = stamps.indexOf(stamp)
+        SharePictureSheet(
+            fileName = "nihonjo-stamp-" + stamp.caption.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-'),
+            onDismiss = { sharing = null }
+        ) {
+            ShareTemplate(
+                eyebrow = "Stamp earned",
+                eyebrowJapanese = "印",
+                title = stamp.caption,
+                glyph = stamp.glyph.take(1),
+                summary = "One of ${stamps.size} stamps in the JLPT course · $earned earned so far"
+            ) {
+                Box(
+                    Modifier.fillMaxWidth().softCard(stamp.tint, RoundedCornerShape(22.dp)).padding(vertical = 28.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    StampSeal(stamp = stamp, seed = seed, new = false, sealSize = 150.dp, showCaption = false)
+                }
+            }
+        }
+    }
 }
 
 /** One seal: a double ring with the glyph inside, like an ink stamp on paper. */
 @Composable
-private fun StampSeal(stamp: Stamp, seed: Int, new: Boolean, modifier: Modifier = Modifier) {
+private fun StampSeal(
+    stamp: Stamp,
+    seed: Int,
+    new: Boolean,
+    modifier: Modifier = Modifier,
+    sealSize: Dp = 64.dp,
+    showCaption: Boolean = true,
+    onClick: (() -> Unit)? = null
+) {
     val color = if (stamp.earned) stamp.tint.color else MaterialTheme.colorScheme.outlineVariant
     // Each earned stamp leans its own way, as stamps pressed by hand do.
     val tilt = if (stamp.earned) listOf(-9f, 6f, -4f, 10f, -7f, 3f)[seed % 6] else 0f
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(64.dp).rotate(tilt), contentAlignment = Alignment.Center) {
+    // The seal is drawn for 64 dp and scaled with it, so a shared stamp looks the same, only bigger.
+    val scale = sealSize.value / 64f
+    Column(
+        modifier.then(if (onClick != null) Modifier.clip(RoundedCornerShape(14.dp)).clickable(onClick = onClick) else Modifier),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Box(Modifier.size(sealSize).rotate(tilt), contentAlignment = Alignment.Center) {
             Canvas(Modifier.fillMaxSize()) {
                 val radius = size.minDimension / 2
                 val center = Offset(size.width / 2, size.height / 2)
                 if (stamp.earned) {
                     drawCircle(color.copy(alpha = 0.12f), radius, center)
-                    drawCircle(color, radius - 2.dp.toPx(), center, style = Stroke(3.dp.toPx()))
-                    drawCircle(color, radius - 7.dp.toPx(), center, style = Stroke(1.2.dp.toPx()))
+                    drawCircle(color, radius - 2.dp.toPx() * scale, center, style = Stroke(3.dp.toPx() * scale))
+                    drawCircle(color, radius - 7.dp.toPx() * scale, center, style = Stroke(1.2.dp.toPx() * scale))
                 } else {
                     drawCircle(
                         color, radius - 2.dp.toPx(), center,
@@ -183,11 +229,12 @@ private fun StampSeal(stamp: Stamp, seed: Int, new: Boolean, modifier: Modifier 
                 text = stamp.glyph,
                 fontFamily = MaterialTheme.japaneseFontFamily,
                 fontWeight = FontWeight.Black,
-                fontSize = when (stamp.glyph.length) { 1 -> 26.sp; 2 -> 19.sp; else -> 14.sp },
+                fontSize = when (stamp.glyph.length) { 1 -> 26.sp; 2 -> 19.sp; else -> 14.sp } * scale,
                 color = color,
                 modifier = Modifier.alpha(if (stamp.earned) 1f else 0.8f)
             )
         }
+        if (!showCaption) return@Column
         if (new) {
             Text(
                 text = "New",

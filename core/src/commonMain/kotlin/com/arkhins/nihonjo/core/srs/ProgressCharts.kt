@@ -1,0 +1,234 @@
+package com.arkhins.nihonjo.core.srs
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.withContext
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.minus
+import kotlinx.datetime.toLocalDateTime
+import com.arkhins.nihonjo.core.exam.ExamSection
+import com.arkhins.nihonjo.core.srs.fsrs.retrievability
+import com.arkhins.nihonjo.core.time.TimeUtils
+import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryRepository
+import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
+import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.minutes
+import com.arkhins.nihonjo.core.course.studyDate
+
+/** The kinds of card the charts tell apart. */
+enum class ChartPart(val label: String, val japanese: String) {
+    Kanji("Kanji", "漢字"),
+    Words("Words", "語彙"),
+    Grammar("Grammar", "文法");
+
+    companion object {
+        fun of(practiceType: Long): ChartPart? = when (practiceType) {
+            SrsPracticeType.LetterWriting.value, SrsPracticeType.LetterReading.value -> Kanji
+            SrsPracticeType.VocabFlashcard.value, SrsPracticeType.VocabReadingPicker.value,
+            SrsPracticeType.VocabWriting.value -> Words
+            SrsPracticeType.Grammar.value -> Grammar
+            else -> null
+        }
+    }
+}
+
+/** How firmly an item is held: the chance it is still remembered a month from now without reviews. */
+enum class MemoryBand(val label: String, val detail: String) {
+    Strong("Strong", "90 % or more"),
+    Good("Good", "75 to 89 %"),
+    Fading("Fading", "50 to 74 %"),
+    Weak("Weak", "under 50 %");
+
+    companion object {
+        fun of(percent: Int): MemoryBand = when {
+            percent >= 90 -> Strong
+            percent >= 75 -> Good
+            percent >= 50 -> Fading
+            else -> Weak
+        }
+    }
+}
+
+/** One axis of the strength chart: 0 to 100, or null when there is nothing to measure yet. */
+data class PartStrength(val label: String, val japanese: String, val percent: Int?, val from: String)
+
+/** One finished test on the score chart. */
+data class ExamPoint(val date: LocalDate, val percent: Int, val passed: Boolean, val levelLabel: String)
+
+data class ProgressChartsData(
+    /** Items (a kanji, a word card, a grammar point) in each band, for each part. */
+    val memory: Map<ChartPart, Map<MemoryBand, Int>>,
+    val strength: List<PartStrength>,
+    /** The days on the growth chart: from just before the first study day (at most [GrowthDays] back) to today. */
+    val growth: List<LocalDate>,
+    /** Items started up to each of [growth]'s days, per part. */
+    val growthByPart: Map<ChartPart, List<Int>>,
+    /** Reviews on each weekday, Monday first, over the last [HabitDays] days. */
+    val weekdays: List<Int>,
+    /** Minutes studied on each of the last [StudyTimeDays] study days, oldest first, today last. */
+    val studyMinutes: List<Int>,
+    /** Reviews due on each of the next [AheadDays] days, today first (anything overdue counts as today), per part. */
+    val upcoming: Map<ChartPart, List<Int>>,
+    val exams: List<ExamPoint>
+) {
+    val memoryTotal: Int get() = memory.values.sumOf { it.values.sum() }
+}
+
+/**
+ * Works out the Progress tab's charts from the cards, the review history and the tests. Every
+ * number comes from what is already kept on the device; nothing new is stored.
+ */
+class ProgressCharts(
+    private val srsCardRepository: SrsCardRepository,
+    private val reviewHistory: ReviewHistoryRepository,
+    private val appPreferences: PreferencesContract.AppPreferences,
+    private val timeUtils: TimeUtils
+) {
+
+    suspend fun load(): ProgressChartsData = withContext(Dispatchers.IO) {
+        val now = timeUtils.now()
+        val zone = TimeZone.currentSystemDefault()
+        val today = timeUtils.getCurrentDate()
+
+        // Memory: how likely each item is to be remembered a month from now with no more reviews. Measured
+        // now it would always read about 90 %, because reviews are scheduled to keep it there; a month out
+        // tells a word met last week from one that has settled. An item with several cards (reading and
+        // writing) is as strong as its weakest one.
+        val cards = srsCardRepository.getAll()
+        val later = now + MemoryHorizonDays.days
+        val itemStrength = cards.entries
+            .mapNotNull { (key, card) ->
+                val part = ChartPart.of(key.practiceType) ?: return@mapNotNull null
+                val strength = card.fsrsCard.retrievability(later) ?: return@mapNotNull null
+                Triple(part, key.itemKey, strength)
+            }
+            .groupBy { it.first to it.second }
+            .mapValues { (_, list) -> list.minOf { it.third } }
+        val memory = ChartPart.entries.associateWith { part ->
+            val bands = itemStrength.filterKeys { it.first == part }.values
+                .groupingBy { MemoryBand.of((it * 100).roundToInt()) }.eachCount()
+            MemoryBand.entries.associateWith { bands[it] ?: 0 }
+        }
+        val memoryPercent = ChartPart.entries.associateWith { part ->
+            itemStrength.filterKeys { it.first == part }.values
+                .takeIf { it.isNotEmpty() }?.let { (it.average() * 100).roundToInt() }
+        }
+
+        // The tests: each part's average over the last few tests that had it.
+        val attempts = appPreferences.examHistory.get().attempts
+        fun testPercent(section: ExamSection): Int? = attempts
+            .mapNotNull { attempt -> attempt.sections.firstOrNull { it.section == section && it.total > 0 } }
+            .take(RecentTests)
+            .takeIf { it.isNotEmpty() }
+            ?.let { scores -> scores.sumOf { it.correct } * 100 / scores.sumOf { it.total } }
+
+        // Words and grammar blend what the cards say with the test's vocabulary and grammar sections.
+        fun blend(vararg parts: Int?): Int? = parts.filterNotNull().takeIf { it.isNotEmpty() }?.average()?.roundToInt()
+        val strength = listOf(
+            PartStrength("Kanji", "漢字", memoryPercent[ChartPart.Kanji], "memory"),
+            PartStrength(
+                "Words", "語彙",
+                blend(memoryPercent[ChartPart.Words], testPercent(ExamSection.Vocabulary)),
+                "memory and tests"
+            ),
+            PartStrength(
+                "Grammar", "文法",
+                blend(memoryPercent[ChartPart.Grammar], testPercent(ExamSection.Grammar)),
+                "memory and tests"
+            ),
+            PartStrength("Reading", "読解", testPercent(ExamSection.Reading), "tests"),
+            PartStrength("Listening", "聴解", testPercent(ExamSection.Listening), "tests")
+        )
+
+        // Growth: when each item was first reviewed, counted up to each of the last days.
+        val all = reviewHistory.getReviews(Instant.fromEpochMilliseconds(0), now)
+        val firstDay = all
+            .mapNotNull { review -> ChartPart.of(review.practiceType)?.let { (it to review.key) to review.timestamp } }
+            .groupBy({ it.first }, { it.second })
+            .mapValues { (_, times) -> times.min().toLocalDateTime(zone).date }
+        // Start the day before the first study day, so the line rises from nothing, but show at least two weeks.
+        val firstStudy = firstDay.values.minOrNull()
+        val span = firstStudy?.let { (today.toEpochDays() - it.toEpochDays() + 1).coerceAtLeast(MinGrowthDays - 1) }
+            ?: (MinGrowthDays - 1)
+        val days = (span.coerceAtMost(GrowthDays - 1) downTo 0).map { today.minus(it, DateTimeUnit.DAY) }
+        val growthByPart = ChartPart.entries.associateWith { part ->
+            val starts = firstDay.filterKeys { it.first == part }.values.sorted()
+            days.map { day -> starts.count { it <= day } }
+        }
+
+        // Habits over the last weeks.
+        val since = today.minus(HabitDays - 1, DateTimeUnit.DAY)
+        val recent = all.filter { it.timestamp.toLocalDateTime(zone).date >= since }
+        val weekdays = IntArray(7)
+        recent.forEach { review ->
+            weekdays[review.timestamp.toLocalDateTime(zone).dayOfWeek.ordinalFromMonday()]++
+        }
+
+        // Study time: each review counted up to a minute (a card left open does not count as study), by
+        // study day, so a late night session belongs to the day it started in.
+        val resetTime = appPreferences.dailyResetTime.get()
+        val studyToday = now.studyDate(resetTime)
+        val millis = LongArray(StudyTimeDays)
+        all.forEach { review ->
+            val offset = studyToday.toEpochDays() - review.timestamp.studyDate(resetTime).toEpochDays()
+            if (offset in 0 until StudyTimeDays) {
+                millis[StudyTimeDays - 1 - offset] += review.duration.coerceAtMost(ReviewTimeLimit).inWholeMilliseconds
+            }
+        }
+        val studyMinutes = millis.map { ((it + 30_000) / 60_000).toInt() }
+
+        // Coming up: when each card is next due, by day, from today.
+        val dueDays = cards.entries.mapNotNull { (key, card) ->
+            val part = ChartPart.of(key.practiceType) ?: return@mapNotNull null
+            val due = card.expectedReview ?: return@mapNotNull null
+            val offset = (due.toLocalDateTime(zone).date.toEpochDays() - today.toEpochDays()).coerceAtLeast(0)
+            if (offset >= AheadDays) null else part to offset
+        }
+        val upcoming = ChartPart.entries.associateWith { part ->
+            val counts = IntArray(AheadDays)
+            dueDays.forEach { (p, offset) -> if (p == part) counts[offset]++ }
+            counts.toList()
+        }
+
+        val exams = attempts.take(MaxExamPoints).reversed().map { attempt ->
+            ExamPoint(
+                date = Instant.fromEpochMilliseconds(attempt.finishedAt).toLocalDateTime(zone).date,
+                percent = attempt.percent,
+                passed = attempt.passed,
+                levelLabel = "N${attempt.levelNumber}"
+            )
+        }
+
+        ProgressChartsData(
+            memory = memory,
+            strength = strength,
+            growth = days,
+            growthByPart = growthByPart,
+            weekdays = weekdays.toList(),
+            studyMinutes = studyMinutes,
+            upcoming = upcoming,
+            exams = exams
+        )
+    }
+
+    private fun DayOfWeek.ordinalFromMonday(): Int = ordinal // kotlinx DayOfWeek starts on Monday
+
+    companion object {
+        const val GrowthDays = 60
+        const val MinGrowthDays = 14
+        const val MemoryHorizonDays = 30
+        const val AheadDays = 14
+        const val HabitDays = 90
+        const val StudyTimeDays = 14
+        /** The most one review counts for in study time, as on the Today figures. */
+        val ReviewTimeLimit = 1.minutes
+        const val RecentTests = 5
+        const val MaxExamPoints = 20
+    }
+
+}

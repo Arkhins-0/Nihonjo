@@ -572,7 +572,10 @@ class CourseManager(
         val readingHeld = kanaStage || readingKanjiToGo != null
         val nextReading = candidateReading.takeUnless { readingHeld }
 
-        val sentencesDone = appPreferences.courseProgress.get().sentencesDate == today.toString()
+        val courseProgress = appPreferences.courseProgress.get()
+        val sentencesDone = courseProgress.sentencesDate == today.toString()
+        // Each "Study more" today moves on to other sentences for the same kanji.
+        val sentenceRound = if (courseProgress.extraDate == today.toString()) courseProgress.extraBatches else 0
 
         // What one more press would add: a day of the current level, as far as it still has new material.
         val nextExtraBatch = currentProgress?.let { progress ->
@@ -624,7 +627,7 @@ class CourseManager(
                     if (written.hasUnmetKanji(metKanji)) wordKanaCache[cardId] ?: written else written
                 }
             }.distinct(), // 一日 is two words (いちにち, ついたち) but one to read
-            unitSentences = if (holdNew || sentencesDone) emptyList() else unitSentences(kanjiOrder, readableKanji),
+            unitSentences = if (holdNew || sentencesDone) emptyList() else unitSentences(kanjiOrder, readableKanji, sentenceRound),
             sentencesDoneToday = sentencesDone,
             dialogue = if (holdNew) null else dayDialogue(currentLevel, today)
         )
@@ -635,14 +638,15 @@ class CourseManager(
      * newest kanji the learner can read and no kanji they haven't met. The same all day, before
      * and after the lessons, as they depend only on which kanji are met or new today.
      */
-    private suspend fun unitSentences(kanjiOrder: Map<Char, Int>, readable: Set<Char>): List<Sentence> {
+    private suspend fun unitSentences(kanjiOrder: Map<Char, Int>, readable: Set<Char>, round: Int = 0): List<Sentence> {
         val newest = readable.filter { it in kanjiOrder }.sortedByDescending { kanjiOrder[it] }.take(UnitSentenceCount)
         val picked = mutableListOf<Sentence>()
         for (kanji in newest) {
-            appDataRepository.getSentencesWithText(kanji.toString(), 0, 80)
+            // The shortest first; in a later round the next one, going round when a kanji has few.
+            val fitting = appDataRepository.getSentencesWithText(kanji.toString(), 0, 80)
                 .filter { it.value.length in 5..26 && !it.value.hasUnmetKanji(readable) && picked.none { p -> p.value == it.value } }
-                .minByOrNull { it.value.length }
-                ?.let(picked::add)
+                .sortedBy { it.value.length }
+            if (fitting.isNotEmpty()) picked += fitting[round % fitting.size]
         }
         return picked
     }
@@ -764,7 +768,11 @@ class CourseManager(
         val readingGoal = maxOf(readingProgress.readsToday(), readingGoalToday()) + 1
         val dialogueGoal = maxOf(dialoguesToday(progress, today), dialogueGoalToday(progress, today)) + 1
         appPreferences.courseProgress.set(
-            progress.copy(extraDate = today, extraBatches = count, readingGoal = readingGoal, dialogueGoal = dialogueGoal)
+            progress.copy(
+                extraDate = today, extraBatches = count, readingGoal = readingGoal, dialogueGoal = dialogueGoal,
+                // The extra kanji bring sentences of their own: Sentences opens again, as Reading and Dialogue do.
+                sentencesDate = progress.sentencesDate.takeIf { it != today }
+            )
         )
         courseChanges.notifyChanged()
     }

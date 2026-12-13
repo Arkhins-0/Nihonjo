@@ -240,6 +240,11 @@ fun YouScreen(
                     }
 
                     YouPage.Data -> SettingsGroup {
+                        SettingsTextButton(
+                            glyph = "歴",
+                            title = "Your history",
+                            subtitle = "Everything you have studied since your first day, to look back on or share"
+                        ) { mainNavigationState.navigate(MainDestination.History) }
                         SettingsBackupButton { mainNavigationState.navigate(MainDestination.Backup) }
                         // Account, sync and feedback stay; they will use Nihonjo's own server once it exists.
                         SettingsAccountButton { mainNavigationState.navigate(MainDestination.Account()) }
@@ -388,6 +393,7 @@ private val YouFindables = listOf(
     YouFindable("When the day starts", YouPage.Look, "day start reset time midnight"),
     YouFindable("Font", YouPage.Look, "system font text typeface"),
     YouFindable("First tab", YouPage.Look, "home tab start opening"),
+    YouFindable("Your history", YouPage.Data, "history archive all time stats records milestones activity share"),
     YouFindable("Backup", YouPage.Data, "backup restore export import file save"),
     YouFindable("Account", YouPage.Data, "sign in login account"),
     YouFindable("Sync", YouPage.Data, "sync devices cloud"),
@@ -523,7 +529,7 @@ private enum class YouPage(
     Course("講", "Course", "Your JLPT course", "Your JLPT goal, the exam date, or stopping", StudyTint.Kanji),
     Study("設", "Study", "How studying works for you", "Voice, writing, vibration, reminders and daily limits", StudyTint.Words),
     Look("表", "Look", "How Nihonjo looks", "Theme, when the day starts, font and the first tab", StudyTint.Dialogue),
-    Data("記", "Data and account", "Your data", "Backup, account and sync", StudyTint.Sentences),
+    Data("記", "Data and account", "Your data", "Your history, backup, account and sync", StudyTint.Sentences),
     Help("案", "Help and links", "Help, feedback and links", "Tutorial, everything in Nihonjo, feedback and links", StudyTint.Grammar)
 }
 

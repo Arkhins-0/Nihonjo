@@ -49,6 +49,23 @@ fun Module.applySrsDefinitions() {
         )
     }
 
+    factory {
+        ProgressArchive(
+            reviewHistory = get(),
+            appPreferences = get(),
+            timeUtils = get()
+        )
+    }
+
+    factory {
+        ProgressCharts(
+            srsCardRepository = get(),
+            reviewHistory = get(),
+            appPreferences = get(),
+            timeUtils = get()
+        )
+    }
+
     factory<SrsScheduler> { DefaultSrsScheduler(fsrsScheduler = get()) }
     factory<FsrsScheduler> { DefaultFsrsScheduler(Fsrs5()) }
 

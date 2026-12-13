@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs
 
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ChartsSection
+
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -89,6 +91,7 @@ fun ProgressScreen(mainNavigationState: MainNavigationState) {
                                 }
                             }
                             StampsSection(course, margin = 0.dp)
+                            ChartsSection(course, margin = 0.dp)
                             WeeksSection(margin = 0.dp)
                             LeagueEntryRow(margin = 0.dp, onClick = openLeague)
                         }
@@ -124,6 +127,9 @@ fun ProgressScreen(mainNavigationState: MainNavigationState) {
                         }
                         item(span = StaggeredGridItemSpan.FullLine) {
                             StampsSection(course, margin = 4.dp)
+                        }
+                        item(span = StaggeredGridItemSpan.FullLine) {
+                            ChartsSection(course, margin = 4.dp)
                         }
                         item(span = StaggeredGridItemSpan.FullLine) {
                             WeeksSection(margin = 4.dp)

@@ -80,7 +80,19 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.1.6", LocalDate(2026, 12, 13), latest = true) {
+                version("1.0.1.7", LocalDate(2026, 12, 13), latest = true) {
+                    """
+                    Improvements
+                    - Charts on Progress: memory, strength by part, completed, growth as a share of your course, reviews coming up, your week, study time and test scores
+                    - Your history (You > Data and account): everything since your first day, with a square for every day, each month, records and milestones
+                    - Share any chart, history card or earned stamp as a picture
+
+                    Bug fixes
+                    - Study more opens Sentences again, with new sentences
+                    - The update sheet shows the release notes neatly formatted
+                    """
+                }
+                version("1.0.1.6", LocalDate(2026, 12, 13)) {
                     """
                     Improvements
                     - Anime style: a switch under the women's voice makes it brighter and a little quicker

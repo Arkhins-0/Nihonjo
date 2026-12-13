@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Read anything: the photo the camera app takes for Photo text. -->
+<!-- Read anything: the photo the camera app takes for Photo text. Shared: chart and stamp pictures. -->
 <paths>
     <cache-path name="photo_text" path="photo_text/" />
+    <cache-path name="shared_images" path="shared/" />
 </paths>

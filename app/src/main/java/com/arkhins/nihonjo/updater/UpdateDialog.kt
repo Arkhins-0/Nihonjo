@@ -87,10 +87,9 @@ fun UpdateDialog(controller: UpdateController) {
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(top = 4.dp)
                     )
-                    Text(
-                        text = notes,
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.heightIn(max = 260.dp).verticalScroll(rememberScrollState())
+                    UpdateNotes(
+                        markdown = notes,
+                        modifier = Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())
                     )
                 }
             }

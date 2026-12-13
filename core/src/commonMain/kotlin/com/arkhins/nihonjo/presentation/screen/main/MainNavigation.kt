@@ -18,6 +18,7 @@ import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
 import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
 import com.arkhins.nihonjo.presentation.screen.main.screen.about.AboutScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.haptics.HapticsScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.history.HistoryScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.account.AccountScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.backup.BackupScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.grammar_list.GrammarListScreen
@@ -483,6 +484,19 @@ interface MainDestination {
 
     }
 
+    /** Your history: everything studied since the first day, opened from You > Data and account. */
+    @Serializable
+    data object History : MainDestination {
+
+        override val analyticsName: String = "history"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            HistoryScreen(mainNavigationState = state)
+        }
+
+    }
+
     /** Vibration: its strength and which moments vibrate, opened from You > Vibration on touch. */
     @Serializable
     data object Haptics : MainDestination {
@@ -601,4 +615,5 @@ val defaultMainDestinations: List<MainDestinationConfiguration<*>> = listOf(
     MainDestination.ListeningSession::class.configuration(),
     MainDestination.Reader.configuration(),
     MainDestination.Haptics.configuration(),
+    MainDestination.History.configuration(),
 )
