@@ -71,7 +71,7 @@ Vercel turns `api/` into serverless functions next to the pages; `api/_lib/` is 
 
 - `FIREBASE_SERVICE_ACCOUNT`: the whole JSON from Firebase → Project settings → Service accounts →
   **Generate new private key** (checks sign-ins, deletes accounts). Never commit it.
-- `DATABASE_URL`: the Neon pooled connection string. Tables (`sync_backups`, `feedback`, `league_members`, `league_entries`) are created on first use.
+- `DATABASE_URL_POOLED`: the Neon pooled connection string (`DATABASE_URL` is read too, for older setups). Tables (`sync_backups`, `feedback`, `league_members`, `league_entries`) are created on first use.
 
 Tests (no Firebase or database needed): `npm install && npm test`.
 

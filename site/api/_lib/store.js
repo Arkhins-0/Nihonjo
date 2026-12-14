@@ -1,4 +1,4 @@
-// Where user data lives: Neon Postgres (DATABASE_URL). Tables are created on first use.
+// Where user data lives: Neon Postgres (DATABASE_URL_POOLED). Tables are created on first use.
 //
 //   sync_backups  one row per user: the backup file (data.zip) and its version info
 //   feedback      messages sent from the app
@@ -16,8 +16,9 @@ let pool;
 let ready;
 
 function db() {
-  const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
-  if (!url) throw new Error("DATABASE_URL is not set");
+  // DATABASE_URL_POOLED is the name on the hosting; the older names still work, so a local .env needs no change.
+  const url = process.env.DATABASE_URL_POOLED || process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  if (!url) throw new Error("DATABASE_URL_POOLED is not set");
   // One connection per function instance; Neon's pooled endpoint handles the fan-out.
   // SSL comes from the connection string (Neon adds sslmode=require).
   pool ??= new pg.Pool({ connectionString: url, max: 1 });
