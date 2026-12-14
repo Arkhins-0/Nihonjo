@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,6 +53,7 @@ import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.exam.ExamQuestion
 import com.arkhins.nihonjo.core.exam.QuestionKind
+import com.arkhins.nihonjo.core.exam.ListeningAudio
 import com.arkhins.nihonjo.core.listening.ListeningConfig
 import com.arkhins.nihonjo.core.listening.ListeningResponse
 import com.arkhins.nihonjo.core.listening.ListeningSkill
@@ -82,6 +84,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseJ
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseMessage
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.FuriganaToggle
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.courseChipColors
 import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningSessionScreenContract.MistakesState
 import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningSessionScreenContract.ScreenState
 import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningSessionScreenContract.WorkedExample
@@ -142,6 +145,8 @@ private fun AskingUI(
 
     var confirmLeave by remember { mutableStateOf(false) }
     var showFurigana by remember { mutableStateOf(true) }
+    // Read along: the words on screen while they are said, before answering. Stays on for the drill.
+    var readAlong by remember { mutableStateOf(false) }
 
     // Back asks first once something has been answered: the session isn't kept.
     val leave = { if (state.responses.isEmpty()) onLeave() else confirmLeave = true }
@@ -171,6 +176,12 @@ private fun AskingUI(
             IconButton(onClick = leave) { Icon(Icons.Rounded.Close, "Leave the drill") }
             Spacer(Modifier.weight(1f))
             if (state.hasExample) TextButton(onClick = viewModel::showExample) { Text("Example", fontWeight = FontWeight.Bold) }
+            FilterChip(
+                selected = readAlong,
+                onClick = { readAlong = !readAlong },
+                label = { Text("Read along") },
+                colors = courseChipColors(StudyTint.Dialogue)
+            )
             FuriganaToggle(showFurigana) { showFurigana = !showFurigana }
         }
 
@@ -230,6 +241,12 @@ private fun AskingUI(
                     onPlaySlowly = { viewModel.play(slow = true) }
                 )
 
+                // Typing what you hear can't be read along: the words would be the answer.
+                val audio = question.audio
+                if (readAlong && response == null && audio != null && question.kind != QuestionKind.ListenDictation) {
+                    ReadAlong(audio, showFurigana, playingLine = speakingLine.takeIf { isPlaying })
+                }
+
                 // A passage's question is read, like its choices; everything else is only heard.
                 if (question.prompt.isNotBlank()) {
                     CourseJapaneseText(
@@ -274,6 +291,32 @@ private fun AskingUI(
 }
 
 private const val NoChoice = -1
+
+/**
+ * What is being said, on screen while it plays: a conversation as its bubbles with the line being
+ * said lit up, anything else as its lines. No English: working out the meaning is still the drill.
+ */
+@Composable
+private fun ReadAlong(audio: ListeningAudio, showFurigana: Boolean, playingLine: Int?) {
+    val conversation = remember(audio) { audio.conversation() }
+    CourseCard {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(
+                text = "READ ALONG",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = StudyTint.Dialogue.color
+            )
+            if (conversation != null) {
+                Conversation(conversation, showFurigana = showFurigana, playingLine = playingLine, showTranslation = false)
+            } else {
+                audio.script.split("\n").filter { it.isNotBlank() }.forEach { line ->
+                    CourseJapaneseText(markup = line, showFurigana = showFurigana)
+                }
+            }
+        }
+    }
+}
 
 /**
  * A question type worked through before its first question, as each part of the real paper

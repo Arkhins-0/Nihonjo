@@ -8,6 +8,7 @@ import com.arkhins.nihonjo.core.course.CourseSettings
 import com.arkhins.nihonjo.core.exam.ExamHistory
 import com.arkhins.nihonjo.core.file.PlatformFileHandler
 import com.arkhins.nihonjo.core.logger.Logger
+import com.arkhins.nihonjo.core.reader.ReaderSentenceBook
 import com.arkhins.nihonjo.core.srs.SrsPracticeType
 import com.arkhins.nihonjo.core.sync.SyncBackupFileProvider
 import com.arkhins.nihonjo.core.user_data.database.UserDataDatabaseContract
@@ -61,7 +62,8 @@ class DefaultMergeSyncDataUseCase(
         val courseSettings: CourseSettings?,
         val courseProgress: CourseProgress,
         val examHistory: ExamHistory,
-        val confusionNotes: ConfusionNotes
+        val confusionNotes: ConfusionNotes,
+        val readerSentences: ReaderSentenceBook
     )
 
     override suspend fun invoke(): MergeSyncResult {
@@ -128,7 +130,8 @@ class DefaultMergeSyncDataUseCase(
             courseSettings = appPreferences.courseSettings.get(),
             courseProgress = appPreferences.courseProgress.get(),
             examHistory = appPreferences.examHistory.get(),
-            confusionNotes = appPreferences.confusionNotes.get()
+            confusionNotes = appPreferences.confusionNotes.get(),
+            readerSentences = appPreferences.readerSentences.get()
         )
     }
 
@@ -246,6 +249,9 @@ class DefaultMergeSyncDataUseCase(
             )
         }
         appPreferences.confusionNotes.set(ConfusionNotes(notes.values.sortedByDescending { it.lastAt }))
+
+        // Sentences saved in Read anything: both sides', the later one for a word saved on both.
+        appPreferences.readerSentences.set(appPreferences.readerSentences.get().mergedWith(local.readerSentences))
     }
 
     private companion object {

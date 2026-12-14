@@ -62,6 +62,7 @@ interface PreferencesContract {
         val courseProgress: SuspendedProperty<com.arkhins.nihonjo.core.course.CourseProgress>
         val examHistory: SuspendedProperty<com.arkhins.nihonjo.core.exam.ExamHistory>
         val confusionNotes: SuspendedProperty<com.arkhins.nihonjo.core.course.ConfusionNotes>
+        val readerSentences: SuspendedProperty<com.arkhins.nihonjo.core.reader.ReaderSentenceBook>
         val examInProgress: SuspendedProperty<com.arkhins.nihonjo.core.exam.SavedExam?>
         val examInProgressAnswers: SuspendedProperty<com.arkhins.nihonjo.core.exam.SavedAnswers?>
         val examMistakes: SuspendedProperty<com.arkhins.nihonjo.core.exam.MistakeBank>

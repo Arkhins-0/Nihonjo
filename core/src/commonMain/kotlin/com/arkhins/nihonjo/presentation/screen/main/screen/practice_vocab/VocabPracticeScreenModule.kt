@@ -26,7 +26,7 @@ val vocabPracticeScreenModule = module {
     }
 
     // Sentences words were saved from in Read anything, shown as their cards' examples.
-    factory { ReaderSentences(dataStore = get()) }
+    factory { ReaderSentences(appPreferences = get(), dataStore = get()) }
 
     factory<GetVocabPracticeQueueDataUseCase> {
         DefaultGetVocabPracticeQueueDataUseCase(

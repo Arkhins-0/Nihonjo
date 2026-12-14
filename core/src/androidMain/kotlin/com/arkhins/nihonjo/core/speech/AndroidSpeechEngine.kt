@@ -52,6 +52,12 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
     private val _voiceChoices = MutableStateFlow<List<VoiceChoice>>(emptyList())
     override val voiceChoices: StateFlow<List<VoiceChoice>> = _voiceChoices
 
+    // A word heard again comes in the other voice (a woman's, then a man's): hearing a word from
+    // more than one speaker helps it stick (Barcroft and Sommers 2005). The last word said, and
+    // how many times in a row.
+    private var lastWord: String? = null
+    private var wordRepeats = 0
+
     // The voice the engine was last set to, so it is only set again when the speaker changes.
     private var voiceInUse: Voice? = null
 
@@ -262,14 +268,15 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
         finishAll()
         val id = "nihonjo-${utterances++}"
         pending[id] = onDone
-        val casting = cast[speaker] ?: cast[null]
+        val who = speaker ?: otherVoiceOnRepeat(text)
+        val casting = cast[who] ?: cast[null]
         val voice = withOnline(casting?.voice)
         if (voice != null && voice != voiceInUse) {
             // A voice removed since it was cast is turned down, and the engine keeps the one it had.
             if (runCatching { engine.setVoice(voice) }.getOrNull() == TextToSpeech.SUCCESS) voiceInUse = voice
         }
         // In anime style a woman's voice is set higher and a little quicker; a man sharing it is left alone.
-        val anime = animeFor(casting?.voice) && speaker != "M" && speaker != "M2"
+        val anime = animeFor(casting?.voice) && who != "M" && who != "M2"
         engine.setSpeechRate(rate * if (anime) AnimeRate else 1f)
         // A speaker in a voice of their own is said at its own pitch; one sharing a voice at theirs.
         engine.setPitch((casting?.pitch ?: pitch) * if (anime) AnimePitch else 1f)
@@ -282,6 +289,20 @@ class AndroidSpeechEngine(context: Context) : SpeechEngine {
     override fun stop() {
         tts?.stop()
         finishAll()
+    }
+
+    /**
+     * The speaker for a word or sentence ([text] with no speaker): the usual voice the first time,
+     * and every other time it is played again in a row, the voice of the other sex. Null is the usual one.
+     */
+    private fun otherVoiceOnRepeat(text: String): String? {
+        wordRepeats = if (text == lastWord) wordRepeats + 1 else 0
+        lastWord = text
+        if (wordRepeats % 2 == 0) return null
+        val usual = cast[null]?.voice
+        val other = if (usual != null && usual == cast["M"]?.voice) "F" else "M"
+        // Only when the other one really is another voice; one voice for all keeps its own pitch.
+        return other.takeIf { cast[it]?.voice != null && cast[it]?.voice != usual }
     }
 
     override fun synthesizeToFile(text: String, rate: Float, path: String, onDone: (Boolean) -> Unit) {

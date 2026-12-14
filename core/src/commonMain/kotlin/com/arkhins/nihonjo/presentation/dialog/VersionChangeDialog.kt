@@ -80,7 +80,15 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.1.7", LocalDate(2026, 12, 13), latest = true) {
+                version("1.0.1.8", LocalDate(2026, 12, 14), latest = true) {
+                    """
+                    Improvements
+                    - Read along: in a listening drill, see the words while they are said, with the line being said lit up
+                    - Hear a word again and it comes in the other voice, a woman's then a man's
+                    - Sentences you save words from in Read anything now go with your backups and sync
+                    """
+                }
+                version("1.0.1.7", LocalDate(2026, 12, 13)) {
                     """
                     Improvements
                     - Charts on Progress: memory, strength by part, completed, growth as a share of your course, reviews coming up, your week, study time and test scores

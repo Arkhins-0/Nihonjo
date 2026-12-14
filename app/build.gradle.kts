@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     kotlin("android")
@@ -68,13 +70,28 @@ android {
         compose = true
     }
 
-    // Release key (git-ignored). Passwords come from the environment, never from files in the repo:
+    // Release key (git-ignored). Passwords come from the environment (CI) or, on this PC, from
+    // local.properties (git-ignored), never from files in the repo:
     //   NIHONJO_KEYSTORE_PATH      keystore file, relative to the repo root; defaults to nihonjo-release.jks
     //   NIHONJO_KEYSTORE_PASSWORD  keystore password
     //   NIHONJO_KEY_ALIAS          key alias, defaults to nihonjo-key
     //   NIHONJO_KEY_PASSWORD       key password, defaults to the keystore password (PKCS12 uses one password)
     // CI passes an unset secret as "", so empty is treated the same as missing.
+    val localProperties = Properties().apply {
+        val file = rootProject.file("local.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+    }
+    // local.properties uses the RELEASE_* names (RELEASE_STORE_FILE, RELEASE_STORE_PASSWORD,
+    // RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD); the NIHONJO_* names work there too.
+    val localNames = mapOf(
+        "NIHONJO_KEYSTORE_PATH" to "RELEASE_STORE_FILE",
+        "NIHONJO_KEYSTORE_PASSWORD" to "RELEASE_STORE_PASSWORD",
+        "NIHONJO_KEY_ALIAS" to "RELEASE_KEY_ALIAS",
+        "NIHONJO_KEY_PASSWORD" to "RELEASE_KEY_PASSWORD"
+    )
+    fun local(name: String): String? = localProperties.getProperty(name)?.trim()?.takeIf { it.isNotEmpty() }
     fun env(name: String): String? = System.getenv(name)?.takeIf { it.isNotEmpty() }
+        ?: local(name) ?: localNames[name]?.let { local(it) }
 
     val keystoreFile = rootProject.file(env("NIHONJO_KEYSTORE_PATH") ?: "nihonjo-release.jks")
     val keystorePass = env("NIHONJO_KEYSTORE_PASSWORD")
@@ -92,7 +109,9 @@ android {
     val canSignWithReleaseKey = keystoreFile.exists() && !keystorePass.isNullOrEmpty()
 
     buildTypes.forEach {
-        it.signingConfig = if (canSignWithReleaseKey) {
+        // The alpha (debug) keeps the debug key: the alpha on the phone is signed with it, and a
+        // build signed with another key can't be installed over it without wiping its data.
+        it.signingConfig = if (canSignWithReleaseKey && it.name != "debug") {
             signedBuildSigningConfig
         } else {
             debugSigningConfig

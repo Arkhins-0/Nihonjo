@@ -264,6 +264,14 @@ class AppPreferences(
         affectSync = true
     )
 
+    // The sentences words were saved from in Read anything, kept with backups and sync.
+    override val readerSentences: SuspendedProperty<com.arkhins.nihonjo.core.reader.ReaderSentenceBook> = createProperty(
+        type = jsonPojoSuspendedPropertyType(),
+        key = "reader_sentences",
+        initialValue = { com.arkhins.nihonjo.core.reader.ReaderSentenceBook() },
+        affectSync = true
+    )
+
     // A test being taken right now, so it survives Android closing the app. It belongs to this
     // device only: never backed up or synced. The questions are written once when the test starts;
     // the small answers record is what each tap writes.
