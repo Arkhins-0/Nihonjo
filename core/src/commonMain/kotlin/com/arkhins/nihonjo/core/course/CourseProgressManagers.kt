@@ -154,14 +154,12 @@ class ReadingProgressManager(
         changes.notifyChanged()
     }
 
-    /** The easiest unread passage at or below the level being studied now. */
-    suspend fun next(levels: List<LevelProgress>, current: JlptLevel): Pair<JlptLevel, ReadingPassage>? {
+    /** The unread passages at or below the level being studied now, easiest first. */
+    suspend fun unread(levels: List<LevelProgress>, current: JlptLevel): List<Pair<JlptLevel, ReadingPassage>> {
         val read = scores()
         return levels.map { it.level }
             .filter { it.number >= current.number }
-            .firstNotNullOfOrNull { level ->
-                content.reading(level).firstOrNull { it.id !in read }?.let { level to it }
-            }
+            .flatMap { level -> content.reading(level).filter { it.id !in read }.map { level to it } }
     }
 
 }

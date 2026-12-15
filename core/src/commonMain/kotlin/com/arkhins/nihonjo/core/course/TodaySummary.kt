@@ -71,8 +71,8 @@ fun CourseDashboard.toTodaySummary(): TodaySummary {
     if (kanaStage) return TodaySummary(listOfNotNull(kanaPart, kanaReviewPart), courseRunning = true)
     // Learning by writing: new kanji are written, and flashcards review them.
     val kanjiParts = if (kanjiWriting != null) listOf(
-        cards("書", "Kanji", kanjiWriting),
-        cards("字", "Kanji review", kanjiRecognition)
+        TodaySummary.Part("書", "Write kanji", writingDetail(kanjiWriting.new.size, kanjiWriting.due.size), kanjiWriting.all.isNotEmpty()),
+        TodaySummary.Part("字", "Kanji flashcards", flashcardsDetail(kanjiRecognition.due.size), kanjiRecognition.all.isNotEmpty())
     ) else listOf(cards("字", "Kanji", kanjiRecognition))
     val parts = listOfNotNull(
         kanaPart,
@@ -112,3 +112,18 @@ private fun countsDetail(new: Int, due: Int): String = when {
 /** What a reading passage still waiting needs: the kanji to meet before it can be read with ease. */
 fun readingWaitsFor(kanjiToGo: Int): String =
     if (kanjiToGo == 1) "Opens after 1 more kanji" else "Opens after $kanjiToGo more kanji"
+
+/** Kanji learned by writing: "2 new · 3 to write again". */
+fun writingDetail(new: Int, due: Int): String = when {
+    new == 0 && due == 0 -> "Done for today"
+    due == 0 -> "$new new"
+    new == 0 -> "$due to write again"
+    else -> "$new new · $due to write again"
+}
+
+/** The flashcards for kanji already written: what each one means and how it is read. */
+fun flashcardsDetail(cards: Int): String = when (cards) {
+    0 -> "Nothing to review now"
+    1 -> "1 card · kanji you have written"
+    else -> "$cards cards · kanji you have written"
+}

@@ -80,7 +80,18 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.1.8", LocalDate(2026, 12, 14), latest = true) {
+                version("1.0.1.9", LocalDate(2026, 12, 15), latest = true) {
+                    """
+                    Improvements
+                    - Words show their kanji once you know at least half of them, with the reading over the rest (月曜日 once 月 and 日 are learned)
+                    - Words you learned in kana come back the next day to be taught with their kanji, up to 10 a day
+                    - The kanji parts on Study are named for what they do: Write kanji, and Kanji flashcards for the ones you have written
+                    Bug fixes
+                    - Reading no longer waits on one passage: the easiest one you can read opens
+                    - Words and sentences are always said in the women's voice, and start sooner
+                    """
+                }
+                version("1.0.1.8", LocalDate(2026, 12, 14)) {
                     """
                     Improvements
                     - Read along: in a listening drill, see the words while they are said, with the line being said lit up

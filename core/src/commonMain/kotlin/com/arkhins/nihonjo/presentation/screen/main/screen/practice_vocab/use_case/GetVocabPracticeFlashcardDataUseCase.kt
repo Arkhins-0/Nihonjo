@@ -40,8 +40,8 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
         val card = vocabCardResolver.resolveUserCard(descriptor.cardId)
 
         // While the course runs, kanji not met yet keep their furigana on the question side,
-        // so the word and its sentence can always be read. A course word with such a kanji is
-        // taught and asked in kana until its kanji are met; then it is taught again with them.
+        // so the word and its sentence can always be read. A course word with fewer than half of
+        // its kanji met is taught and asked in kana; once half are met, it is taught again with them.
         val view = courseWordForms.load()
         val known = view?.known
         val kanaForNow = view?.isKanaForNow(descriptor.deckId, card.kanjiReading) == true

@@ -5,9 +5,13 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /**
- * How a course word is written while it is studied. A word with a kanji the learner hasn't
- * met yet is taught and asked in kana (午後 as ごご). Once every kanji of it is met, it is
- * taught once more with them ("Now with its kanji"), and from then on shown in kanji.
+ * How a course word is written while it is studied. A word with fewer than half of its kanji met
+ * is taught and asked in kana (午後 as ごご, 火曜日 as かようび with only 日 met). Once at least
+ * half are met, it is taught once more with them ("Now with its kanji") and from then on shown
+ * in kanji, with the reading over any kanji still to come (月曜日 with よう over 曜). Many N5
+ * words use kanji of harder levels (私, 曜, 週), and waiting for all of them kept learned kanji
+ * out of sight for months.
+ * Writing a word still waits for all of its kanji: a kanji not taught can't be written.
  *
  * "Met" is [KnownKanji]: the same kanji the furigana help and every course screen go by.
  * Words of the learner's own decks, and any word while no course runs, are left as written.
@@ -65,13 +69,17 @@ data class CourseWordView(
     val kanjiRetaught: Set<String>
 ) {
 
-    /** A course word written with a kanji not met yet: taught and asked in kana for now. */
+    /** A course word with fewer than half of its kanji met: taught and asked in kana for now. */
     fun isKanaForNow(deckId: Long, kanji: String?): Boolean =
+        deckId in courseDeckIds && kanji != null && kanji.hasKanji() && !kanji.mostKanjiMet(known)
+
+    /** A course word to write in kana: one of its kanji isn't met yet, so it can't be written. */
+    fun writesInKana(deckId: Long, kanji: String?): Boolean =
         deckId in courseDeckIds && kanji != null && kanji.hasUnmetKanji(known)
 
-    /** A word taught in kana whose kanji are all met now, and not yet taught again with them. */
+    /** A word taught in kana with most of its kanji met now, and not yet taught again with them. */
     fun needsKanjiLesson(deckId: Long, kanji: String?, kana: String): Boolean {
-        if (deckId !in courseDeckIds || kanji == null || !kanji.hasKanji() || kanji.hasUnmetKanji(known)) return false
+        if (deckId !in courseDeckIds || kanji == null || !kanji.mostKanjiMet(known)) return false
         val key = courseWordKey(kanji, kana)
         return key in kanaTaught && key !in kanjiRetaught
     }

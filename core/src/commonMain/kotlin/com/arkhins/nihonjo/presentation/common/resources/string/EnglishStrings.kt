@@ -165,7 +165,7 @@ object EnglishTutorialDialogStrings : TutorialDialogStrings {
 
     override val page2Top: String = """
         • New kanji and kana are learned by writing: Learn this kanji shows the strokes, then you write it yourself.
-        • Kanji review and Kana review are flashcards for the ones you've already written, so there's no lesson first.
+        • Kanji flashcards and Kana review are flashcards for the ones you've already written, so there's no lesson first.
         • A new word starts with a lesson card: its reading, meaning and examples. Tap Got it and it's asked from then on.
         • Each card comes back as a review, spaced further apart each time you remember it.
         • Prefer flashcards only? Turn off Learn kanji by writing when you set up the course.

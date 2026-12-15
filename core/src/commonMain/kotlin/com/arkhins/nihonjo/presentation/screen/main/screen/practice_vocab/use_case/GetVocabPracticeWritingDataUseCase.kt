@@ -37,7 +37,7 @@ class DefaultGetVocabPracticeWritingDataUseCase(
         val summaryReading: FuriganaString
 
         // A course word whose kanji aren't all met yet is written in kana until they are.
-        val kanaForNow = courseWordForms.load()?.isKanaForNow(descriptor.deckId, card.kanjiReading) == true
+        val kanaForNow = courseWordForms.load()?.writesInKana(descriptor.deckId, card.kanjiReading) == true
 
         when {
             kanaForNow -> {

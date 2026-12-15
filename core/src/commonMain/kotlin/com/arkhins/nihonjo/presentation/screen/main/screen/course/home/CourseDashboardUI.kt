@@ -64,6 +64,8 @@ import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.course.HeavyDayMinutes
 import com.arkhins.nihonjo.core.course.dailyMinutes
 import com.arkhins.nihonjo.core.course.readingWaitsFor
+import com.arkhins.nihonjo.core.course.writingDetail
+import com.arkhins.nihonjo.core.course.flashcardsDetail
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
@@ -175,15 +177,17 @@ fun CourseDashboardUI(
     }
     val kanjiParts = dashboard.kanjiWriting?.let { writing ->
         listOf(
+            // Named for what each does, so the two don't read as the same thing twice: new kanji
+            // and those due again are written; the flashcards ask what kanji already written mean.
             StudyPart(
-                glyph = "書", title = "Kanji",
-                detail = cardsDetail(writing),
+                glyph = "書", title = "Write kanji",
+                detail = writingDetail(writing.new.size, writing.due.size),
                 hasWork = writing.all.isNotEmpty(),
                 start = { onStudyKanjiWriting(writing) }
             ),
             StudyPart(
-                glyph = "字", title = "Kanji review",
-                detail = dashboard.kanjiRecognition.due.size.let { if (it == 0) "Nothing to review now" else "${it} to review" },
+                glyph = "字", title = "Kanji flashcards",
+                detail = flashcardsDetail(dashboard.kanjiRecognition.due.size),
                 hasWork = dashboard.kanjiRecognition.all.isNotEmpty(),
                 reviewOnly = true,
                 start = { onStudyKanji(dashboard.kanjiRecognition) }

@@ -161,7 +161,7 @@ object JapaneseTutorialDialogStrings : TutorialDialogStrings {
 
     override val page2Top: String = """
         • 新しい漢字とかなは、書いて覚えます。「Learn this kanji」で書き順を見てから、自分で書きます。
-        • 「Kanji review」と「Kana review」は、もう書いた字をフラッシュカードで復習します。レッスンはありません。
+        • 「Kanji flashcards」と「Kana review」は、もう書いた字をフラッシュカードで復習します。レッスンはありません。
         • 新しい単語は、まずレッスンカードで読み方・意味・例を見ます。「Got it」を押すと、その後は問題として出ます。
         • どのカードも復習として出てきます。思い出せるたびに、次までの間隔が長くなります。
         • フラッシュカードだけにしたいときは、コースの設定で「Learn kanji by writing」をオフにしてください。

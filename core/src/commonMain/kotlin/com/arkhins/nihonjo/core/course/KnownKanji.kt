@@ -44,6 +44,15 @@ class KnownKanji(
 /** True when the text has a kanji that is not in [known]. */
 fun String.hasUnmetKanji(known: Set<Char>): Boolean = any { it.isKanji() && it !in known }
 
+/**
+ * True when at least half of the text's kanji are in [known]: 月曜日 with 月 and 日 met, but not
+ * 火曜日 with only 日. A course word is written in kanji from then on (see CourseWordForms).
+ */
+fun String.mostKanjiMet(known: Set<Char>): Boolean {
+    val kanji = filter { it.isKanji() }
+    return kanji.isNotEmpty() && kanji.count { it in known } * 2 >= kanji.length
+}
+
 /** True when the text has any kanji at all. */
 fun String.hasKanji(): Boolean = any { it.isKanji() }
 
