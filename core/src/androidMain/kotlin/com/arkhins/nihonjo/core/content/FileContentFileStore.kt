@@ -12,8 +12,8 @@ class FileContentFileStore(private val directory: File) : ContentFileStore {
     }
 
     override suspend fun write(name: String, text: String) = withContext(Dispatchers.IO) {
-        directory.mkdirs()
         val target = File(directory, name)
+        target.parentFile?.mkdirs()
         val temporary = File(directory, "$name.part")
         temporary.writeText(text)
         if (!temporary.renameTo(target)) {

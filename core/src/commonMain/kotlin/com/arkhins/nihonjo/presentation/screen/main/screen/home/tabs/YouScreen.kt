@@ -2,9 +2,6 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs
 
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
-import com.arkhins.nihonjo.core.content.message
-import com.arkhins.nihonjo.core.content.ContentUpdateResult
-import com.arkhins.nihonjo.core.content.ContentUpdater
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.platform.LocalFocusManager
@@ -135,17 +132,14 @@ fun YouScreen(
     LaunchedEffect(pageMessage) {
         if (pageMessage != null) { delay(4.seconds); pageMessage = null }
     }
-    val contentUpdater = koinInject<ContentUpdater>()
+    val dataUpdater = koinInject<com.arkhins.nihonjo.core.data.DataUpdater>()
     val scope = rememberCoroutineScope()
     fun say(message: String) {
         if (toast != null) toast(message) else pageMessage = message
     }
     fun checkForUpdates(fromButton: Boolean = false) {
-        // Lessons are checked too; only a download is worth its own message.
-        scope.launch {
-            val result = contentUpdater.check(force = true)
-            if (result is ContentUpdateResult.Updated) say(result.message())
-        }
+        // Study data is checked too: a newer release opens its own sheet.
+        scope.launch { dataUpdater.check() }
         val checker = AppUpdates.checker
         if (checker == null) {
             // Desktop and iOS don't update themselves: new versions are on the downloads page.

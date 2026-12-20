@@ -66,6 +66,7 @@ import com.arkhins.nihonjo.core.course.dailyMinutes
 import com.arkhins.nihonjo.core.course.readingWaitsFor
 import com.arkhins.nihonjo.core.course.writingDetail
 import com.arkhins.nihonjo.core.course.flashcardsDetail
+import com.arkhins.nihonjo.core.course.wordQuizDetail
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
@@ -121,6 +122,7 @@ fun CourseDashboardUI(
     onStudyKanji: (TodayCards<String>) -> Unit,
     onStudyKanjiWriting: (TodayCards<String>) -> Unit,
     onStudyVocab: (TodayCards<Long>) -> Unit,
+    onStudyVocabReview: (TodayCards<Long>) -> Unit,
     onStudyGrammar: () -> Unit,
     onOpenReading: (passageId: String) -> Unit,
     onOpenGrammarList: (JlptLevel) -> Unit,
@@ -214,6 +216,14 @@ fun CourseDashboardUI(
             hasWork = dashboard.vocab.all.isNotEmpty(),
             start = { onStudyVocab(dashboard.vocab) }
         ),
+        // Words learned on flashcards are reviewed by picking their reading.
+        StudyPart(
+            glyph = "問", title = "Word quiz",
+            detail = wordQuizDetail(dashboard.vocabReview.due.size),
+            hasWork = dashboard.vocabReview.all.isNotEmpty(),
+            reviewOnly = true,
+            start = { onStudyVocabReview(dashboard.vocabReview) }
+        ),
         StudyPart(
             glyph = "文", title = "Grammar",
             detail = when {
@@ -258,6 +268,9 @@ fun CourseDashboardUI(
                 dashboard.readingDoneToday -> "Done for today"
                 dashboard.readingKanjiToGo != null -> readingWaitsFor(dashboard.readingKanjiToGo)
                 reading == null -> "All passages read"
+                // More than one today: how many, so "Done" doesn't come after the first.
+                dashboard.readingLeftToday > 1 -> "${dashboard.readingLeftToday} passages today · ${reading.first.label} · " +
+                        stripFuriganaMarkup(reading.second.title)
                 else -> "${reading.first.label} · ${stripFuriganaMarkup(reading.second.title)}"
             },
             hasWork = !dashboard.readingDoneToday && reading != null,

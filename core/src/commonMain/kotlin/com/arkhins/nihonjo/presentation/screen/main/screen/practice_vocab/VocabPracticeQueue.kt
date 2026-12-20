@@ -135,6 +135,8 @@ class DefaultVocabPracticeQueue(
      * once, the first time it comes up: the lesson, then its question as usual.
      */
     override suspend fun teachesAgain(item: VocabPracticeQueueItem): Boolean {
+        // Learning words again: each is taught first, whatever it is.
+        if (refresher) return true
         val view = courseWords() ?: return false
         if (item.deckId !in view.courseDeckIds) return false
         val (kanji, kana) = kanjiAndKana(item.descriptor.cardId) ?: return false

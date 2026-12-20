@@ -97,16 +97,35 @@ class DefaultGetVocabPracticeFlashcardDataUseCase(
             showMeaningInFront = descriptor.translationInFont,
             vocabReference = card.toInfoScreenData(),
             // What each kanji means, so a new word can be worked out from them (電 + 車).
-            kanjiMeanings = if (kanaForNow) emptyMap() else card.kanjiReading.orEmpty().filter { it.isKanji() }
-                .map { it.toString() }.distinct()
-                .associateWith { kanji ->
-                    appDataRepository.getMeanings(kanji).firstOrNull { "radical (no" !in it }.orEmpty()
-                }.filterValues { it.isNotEmpty() },
+            kanjiMeanings = if (kanaForNow) emptyList() else kanjiMeanings(card.kanjiReading.orEmpty(), card.meaning),
             writtenLater = card.kanjiReading.takeIf { kanaForNow },
             withKanjiAgain = withKanjiAgain
         )
     }
 
+
+    /**
+     * What each kanji of [word] means, in order and repeats included: its main meaning, but a
+     * kanji written twice takes, the first time, the meaning that starts a word of [gloss] when it
+     * has one. So 日曜日 (Sunday) is sun + weekday + day, not day + weekday + day.
+     */
+    private suspend fun kanjiMeanings(word: String, gloss: String?): List<String> {
+        val kanji = word.filter { it.isKanji() }.map { it.toString() }
+        val glossWords = gloss.orEmpty().lowercase().split(Regex("[^a-z]+")).filter { it.isNotEmpty() }
+        val meanings = kanji.distinct().associateWith { k ->
+            appDataRepository.getMeanings(k).filter { "radical (no" !in it }
+        }
+        val seen = mutableSetOf<String>()
+        return kanji.map { k ->
+            val options = meanings[k].orEmpty()
+            val repeated = kanji.count { it == k } > 1
+            val fromGloss = options.drop(1).firstOrNull { meaning ->
+                val m = meaning.lowercase()
+                m.length >= 3 && glossWords.any { it.startsWith(m) }
+            }
+            if (repeated && seen.add(k) && fromGloss != null) fromGloss else options.firstOrNull().orEmpty()
+        }
+    }
 }
 
 private const val SentenceCandidates = 30

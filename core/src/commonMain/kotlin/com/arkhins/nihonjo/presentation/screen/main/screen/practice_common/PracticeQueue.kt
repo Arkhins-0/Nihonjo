@@ -10,7 +10,19 @@ import kotlinx.coroutines.flow.consumeAsFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.plus
+import kotlinx.datetime.toInstant
+import com.arkhins.nihonjo.core.course.studyDate
+import com.arkhins.nihonjo.core.srs.fsrs.FsrsCardParams
+import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 import com.arkhins.nihonjo.core.analytics.AnalyticsManager
 import com.arkhins.nihonjo.core.debounceFirst
 import com.arkhins.nihonjo.core.srs.SrsAnswers
@@ -30,7 +42,11 @@ interface PracticeQueue<State, Descriptor> {
 
     val state: StateFlow<State>
 
-    suspend fun initialize(items: List<Descriptor>)
+    /**
+     * [refresher]: learning cards again that were already learned. Each one is taught first, and
+     * nothing is saved, so their review schedule stays as it was.
+     */
+    suspend fun initialize(items: List<Descriptor>, refresher: Boolean = false)
     suspend fun submitAnswer(answer: PracticeAnswer)
 
     /** "Got it" on a lesson card: the card comes back as a question a few cards later. */
@@ -73,7 +89,7 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
     protected val srsCardRepository: SrsCardRepository,
     private val reviewHistoryRepository: ReviewHistoryRepository,
     analyticsManager: AnalyticsManager
-) : PracticeQueue<State, Descriptor>
+) : PracticeQueue<State, Descriptor>, KoinComponent
         where QueueItem : PracticeQueueItem<QueueItem>,
               SummaryItem : PracticeSummaryItem {
 
@@ -92,6 +108,20 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
      * only the answer to the question that follows schedules the card.
      */
     private val lessonsPending = mutableSetOf<SrsCardKey>()
+
+    private val appPreferences: PreferencesContract.AppPreferences by inject()
+
+    /**
+     * The daily reset that ends the study day this session began on. A session that runs past
+     * it (begun at 3:55, finished at 4:10) still counts wholly for the day it began: answers
+     * after the reset are saved just before it, so they don't use up the new day's cards.
+     */
+    private var sessionDayEnd: Instant? = null
+    private var answersMovedBack = 0
+
+    /** Learning cards again: every card is taught first and no answer is saved. See [initialize]. */
+    protected var refresher = false
+        private set
 
     private val _state: MutableStateFlow<State> = MutableStateFlow(value = this.getLoadingState())
     override val state: StateFlow<State> = _state
@@ -131,8 +161,15 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
     ): State
     protected abstract fun getSummaryState(): State
 
-    override suspend fun initialize(items: List<Descriptor>) {
+    override suspend fun initialize(items: List<Descriptor>, refresher: Boolean) {
+        this.refresher = refresher
         practiceStartInstant = timeUtils.now()
+        sessionDayEnd = runCatching {
+            val reset = appPreferences.dailyResetTime.get()
+            val timeZone = TimeZone.currentSystemDefault()
+            val day = practiceStartInstant.studyDate(reset, timeZone)
+            LocalDateTime(day.plus(1, DateTimeUnit.DAY), reset).toInstant(timeZone)
+        }.getOrNull()
         queue = items.map { it.toQueueItem() }.toMutableList()
         queue.filter { (it.srsCard.lastReview == null && teachesFirst(it)) || teachesAgain(it) }
             .forEach { lessonsPending.add(it.srsCardKey) }
@@ -205,9 +242,31 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
 
         updateState()
 
-        srsCardRepository.update(item.srsCardKey, answer.srsAnswer.card)
-        saveReviewHistory(item, answer, instant, reviewDuration)
+        // A refresher leaves the schedule and the history as they were.
+        if (refresher) return
+        val countedAt = countedTime(instant)
+        val card = if (countedAt == instant) answer.srsAnswer.card else answer.srsAnswer.card.reviewedAt(countedAt)
+        srsCardRepository.update(item.srsCardKey, card)
+        saveReviewHistory(item, answer, countedAt, reviewDuration)
         reviewReporter.reportReview(updatedItem, answer, reviewDuration)
+    }
+
+    /**
+     * When an answer is counted: its own time, or, past the reset that ended the session's
+     * study day, just before that reset (each a moment apart, as history keeps one answer per
+     * card and moment). The schedule moves back by as much, which is only minutes.
+     */
+    private fun countedTime(instant: Instant): Instant {
+        val end = sessionDayEnd ?: return instant
+        if (instant < end) return instant
+        answersMovedBack++
+        return end - 1.minutes + (answersMovedBack % 59_000).milliseconds
+    }
+
+    /** The same answer, as if it were given at [time]. */
+    private fun SrsCard.reviewedAt(time: Instant): SrsCard {
+        val params = fsrsCard.params as? FsrsCardParams.Existing ?: return this
+        return copy(fsrsCard = fsrsCard.copy(params = params.copy(reviewTime = time)))
     }
 
     private suspend fun updateState() {

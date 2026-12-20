@@ -74,7 +74,34 @@ the version too.
 The `.sql` file itself is git-ignored: GitHub Actions rebuilds it with
 `python dictionary/dictionary.py build --ci`, which fails if you edited without building.
 
-## Dictionary updates without an app update
+## Study data releases (data-vN)
+
+Everything the app studies from ships as one release per change, `data-vN` on this repository, with one zip
+per category, each holding one SQLite file and a `manifest.json`:
+
+| Zip | Holds |
+|---|---|
+| `dictionary.zip` | this dictionary (`dictionary.sql`) |
+| `course.zip` | every file of `files/course` and `files/kanji`, one row each (`course.sql`) |
+| `audio.zip` | the kana voice (`audio.sql`) |
+| `pictures.zip` | the kanji pictures and stories (`pictures.sql`), used with their owners' permission |
+
+```
+python dictionary/dictionary.py build                       # after editing
+python -X utf8 scripts/data/build_data.py --notes "..."      # -> ../data-vN (outside git)
+gh release create data-vN ... --prerelease --latest=false   # the command build_data prints
+```
+
+A category whose content didn't change keeps its version (phones skip it). Removed items are listed in its
+manifest, and renamed ones come from `scripts/data/renames.json` (`{"dictionary": {"kanji": {"old": "new"}}}`),
+so the app moves a learner's cards, reviews and deck places to the new id and takes removed items out of decks.
+
+GitHub Actions builds beta and main with the newest `data-vN` (`scripts/data/fetch_latest.py`), so publish the
+data release before tagging an app release. Phones check for a newer `data-vN` at every start and must download
+it before going on (they can go on offline when the download fails). Kanji pictures are not built into the app:
+they come with the first data download.
+
+## Dictionary updates without an app update (dict-vN, before 1.0.1.10)
 
 ```
 python dictionary/dictionary.py publish --notes "Fixed the reading of 四日"

@@ -56,7 +56,12 @@ data class ContentState(
     /** Items shown with a New or Updated tag until opened. */
     val newIds: Set<String> = emptySet(),
     val updatedIds: Set<String> = emptySet(),
-    val lastCheckMillis: Long = 0
+    val lastCheckMillis: Long = 0,
+    /**
+     * The course data (`course` of a data-vN release) downloaded into data/, read instead of the
+     * built-in files when newer than them (0: none).
+     */
+    val dataCourseVersion: Int = 0
 )
 
 enum class ContentBadge(val label: String) { New("New"), Updated("Updated") }

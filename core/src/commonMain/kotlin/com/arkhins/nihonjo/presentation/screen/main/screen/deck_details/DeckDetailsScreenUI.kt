@@ -168,6 +168,11 @@ fun DeckDetailsScreenUI(
                     val selecting = (state.value as? ScreenState.Loaded)?.isSelectionModeEnabled?.value == true
                     if (studyToday != null && !selecting) {
                         DeckStudyTodayButton(studyToday, startStudyToday)
+                        DeckLearnAgainButton(
+                            today = studyToday,
+                            isVocab = state.value is ScreenState.Loaded.Vocab,
+                            onClick = { (state.value as? ScreenState.Loaded)?.isSelectionModeEnabled?.value = true }
+                        )
                         // Sideways there is too little height to keep the summary above the list.
                         if (LocalOrientation.current == ScreenOrientation.Portrait) {
                             val loaded = state.value as? ScreenState.Loaded
@@ -359,11 +364,11 @@ fun DeckDetailsConfigurationRow(
         modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val titles = ScreenLetterPracticeType.entries.associateWith { resolveString(it.titleResolver) }
+        // Learn (by writing, as in the course) and Review (on flashcards).
         EditorialTabs(
-            options = ScreenLetterPracticeType.entries.toList(),
+            options = listOf(ScreenLetterPracticeType.Writing, ScreenLetterPracticeType.Reading),
             selected = configuration.practiceType,
-            label = { titles.getValue(it) },
+            label = { it.deckStudyMode.title },
             onSelect = { onConfigurationUpdate(configuration.copy(practiceType = it)) },
             modifier = Modifier.weight(1f)
         )
@@ -476,11 +481,12 @@ fun DeckDetailsConfigurationRow(
         modifier = Modifier.fillMaxWidth().padding(end = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val titles = ScreenVocabPracticeType.entries.associateWith { resolveString(it.titleResolver) }
+        // Learn (on flashcards, as in the course) and Review (in the reading quiz).
         EditorialTabs(
-            options = ScreenVocabPracticeType.entries.toList(),
-            selected = configuration.practiceType,
-            label = { titles.getValue(it) },
+            options = listOf(ScreenVocabPracticeType.Flashcard, ScreenVocabPracticeType.ReadingPicker),
+            selected = configuration.practiceType.takeIf { it != ScreenVocabPracticeType.Writing }
+                ?: ScreenVocabPracticeType.Flashcard,
+            label = { it.deckStudyMode.title },
             onSelect = { onConfigurationUpdate(configuration.copy(practiceType = it)) },
             modifier = Modifier.weight(1f)
         )
@@ -492,6 +498,12 @@ fun DeckDetailsConfigurationRow(
         }
     }
 
+}
+
+/** The tab picked on the deck page: Learn or Review. */
+fun ScreenState.Loaded.studyMode(): DeckStudyMode = when (this) {
+    is ScreenState.Loaded.Letters -> configuration.value.practiceType.deckStudyMode
+    is ScreenState.Loaded.Vocab -> configuration.value.practiceType.deckStudyMode
 }
 
 /** The list's filter as it's kept for a letter deck or a word deck. */
@@ -518,6 +530,7 @@ private fun PickedBar(state: State<ScreenState>, startPractice: () -> Unit) {
     val items = loaded.visibleDataState.value.items
     val picked = items.count { it.selected.value }
     val noun = if (loaded is ScreenState.Loaded.Vocab) "word" else "kanji"
+    val relearn = loaded.studyMode() == DeckStudyMode.Learn
     Column(
         modifier = Modifier.fillMaxWidth()
             .background(MaterialTheme.colorScheme.background)
@@ -526,15 +539,21 @@ private fun PickedBar(state: State<ScreenState>, startPractice: () -> Unit) {
     ) {
         if (picked == 0) {
             EditorialNote(
-                text = if (loaded is ScreenState.Loaded.Vocab) "Tap the words you want to practise."
-                else "Tap the groups or kanji you want to practise.",
+                text = when {
+                    relearn && loaded is ScreenState.Loaded.Vocab -> "Tap the words you want to learn again."
+                    relearn -> "Tap the groups or kanji you want to learn again."
+                    loaded is ScreenState.Loaded.Vocab -> "Tap the words you want to practise."
+                    else -> "Tap the groups or kanji you want to practise."
+                },
                 modifier = Modifier.padding(horizontal = EditorialMargin)
             )
         } else {
+            val count = if (loaded is ScreenState.Loaded.Vocab) "$picked ${if (picked == 1) noun else noun + "s"} picked"
+            else "$picked picked"
             EditorialStartButton(
-                title = "Practise these",
-                detail = if (loaded is ScreenState.Loaded.Vocab) "$picked ${if (picked == 1) noun else noun + "s"} picked"
-                else "$picked picked",
+                title = if (relearn) "Learn these again" else "Practise these",
+                // A refresher: the lessons again, their reviews stay as they are.
+                detail = if (relearn) "$count · reviews stay as they are" else count,
                 onClick = startPractice
             )
         }

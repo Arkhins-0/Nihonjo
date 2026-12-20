@@ -121,3 +121,6 @@ replay_pid*.log
 
 # Plans
 docs/
+
+# The owner's own kanji-book pictures: for the alpha on their phone only, never in git or a release.
+app/src/debug/assets/kanji_book/

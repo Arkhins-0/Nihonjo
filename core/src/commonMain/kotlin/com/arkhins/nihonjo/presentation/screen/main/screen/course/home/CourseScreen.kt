@@ -72,6 +72,14 @@ fun CourseScreen(
             )
             mainNavigationState.navigate(MainDestination.VocabPractice(configuration))
         },
+        onStudyVocabReview = { cards ->
+            val configuration = VocabPracticeScreenConfiguration(
+                cards = cards.all.map { (id, deck) -> VocabPracticeScreenConfiguration.Card(id, deck) },
+                practiceType = ScreenVocabPracticeType.ReadingPicker,
+                startAtOnce = true
+            )
+            mainNavigationState.navigate(MainDestination.VocabPractice(configuration))
+        },
         onStudyGrammar = { mainNavigationState.navigate(MainDestination.GrammarStudy()) },
         onOpenReading = { passageId -> mainNavigationState.navigate(MainDestination.ReadingPassage(passageId)) },
         onOpenGrammarList = { level -> mainNavigationState.navigate(MainDestination.GrammarList(level.number)) },

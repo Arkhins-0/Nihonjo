@@ -2,6 +2,11 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui
 
 import androidx.compose.foundation.pager.PagerDefaults
 import com.arkhins.nihonjo.core.app_data.data.kanjiParts
+import com.arkhins.nihonjo.core.kanji.KanjiPicture
+import com.arkhins.nihonjo.core.kanji.KanjiPictures
+import com.arkhins.nihonjo.core.kanji.BookPicture
+import com.arkhins.nihonjo.core.kanji.KanjiBookPictures
+import androidx.compose.runtime.produceState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -61,6 +66,7 @@ import com.arkhins.nihonjo.core.japanese.KanaReading
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.speakTextOfReadings
 import com.arkhins.nihonjo.presentation.common.PaginateableState
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
@@ -200,7 +206,34 @@ fun LetterPracticeLessonUI(
 @Composable
 private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) {
 
-    Box(
+    // The strokes, for a kanji's picture and for the stroke order below.
+    val strokes = when (data) {
+        is LetterPracticeItemData.WritingData -> data.strokes
+        is LetterPracticeItemData.ReadingData -> data.strokes
+        else -> emptyList()
+    }
+    val parts = remember(data) {
+        (data as? LetterPracticeItemData.KanjiData)?.radicals?.kanjiParts(data.character).orEmpty()
+    }
+    val picture by produceState<KanjiPicture?>(null, data.character) {
+        value = KanjiPictures.picture(data.character)
+    }
+    val partNames by produceState(emptyMap<String, String>()) { value = KanjiPictures.partNames() }
+    // The alpha's own picture pack; empty in every other build.
+    val bookPictures by produceState(emptyList<BookPicture>(), data.character) {
+        value = KanjiBookPictures.of(data.character)
+    }
+    // One picture: SonnaKanji's when there is one, otherwise one from the books. With the pack and
+    // no picture, the plain kanji and a "Picture coming soon" tag. Builds without the pack keep
+    // their drawn card.
+    val hasPicturePack = KanjiBookPictures.reader != null
+    val sideBySide = bookPictures.firstOrNull { it.source == SideBySideSource } ?: bookPictures.firstOrNull()
+
+    if (data is LetterPracticeItemData.KanjiData && strokes.isNotEmpty() && sideBySide != null) {
+        SideBySidePictureCard(data.character, sideBySide, strokes, parts, tint)
+    } else if (data is LetterPracticeItemData.KanjiData && strokes.isNotEmpty() && !hasPicturePack) {
+        KanjiPictureCard(strokes = strokes, parts = parts, picture = picture, tint = tint)
+    } else Box(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(tint.soft)
             .padding(vertical = 8.dp),
         contentAlignment = Alignment.Center
@@ -213,10 +246,15 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
             fontWeight = FontWeight.Bold,
             color = tint.color
         )
+        if (hasPicturePack && data is LetterPracticeItemData.KanjiData) {
+            EditorialChip("Picture coming soon", Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 12.dp))
+        }
     }
 
     when (data) {
         is LetterPracticeItemData.KanjiData -> {
+            if (!hasPicturePack) picture?.hint?.takeIf { it.isNotBlank() }?.let { KanjiPictureHint(it, parts) }
+
             val meanings = remember(data) { data.meanings.withoutDictionaryNotes() }
             if (meanings.isNotEmpty()) {
                 Text(
@@ -230,17 +268,15 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
                 )
             }
 
-            // The parts it's made of, as small cards.
-            val parts = remember(data) {
-                data.radicals.kanjiParts(data.character)
-            }
+            // The parts it's made of, as small cards, each in its colour in the picture.
             if (parts.isNotEmpty()) {
+                val colors = partColors()
                 SmallLabel("Made of")
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    parts.forEach { part ->
+                    parts.forEachIndexed { index, part ->
                         val shape = RoundedCornerShape(14.dp)
                         Column(
                             modifier = Modifier.clip(shape)
@@ -254,10 +290,11 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
                                 fontSize = 24.sp,
                                 fontFamily = MaterialTheme.japaneseFontFamily,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
+                                color = colors[index % colors.size]
                             )
+                            val strokesText = if (part.strokes == 1) "1 stroke" else "${part.strokes} strokes"
                             Text(
-                                text = if (part.strokes == 1) "1 stroke" else "${part.strokes} strokes",
+                                text = partNames[part.radical]?.let { "$it · $strokesText" } ?: strokesText,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -275,11 +312,6 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
     }
 
     // How it is written: plays once, and again on a tap.
-    val strokes = when (data) {
-        is LetterPracticeItemData.WritingData -> data.strokes
-        is LetterPracticeItemData.ReadingData -> data.strokes
-        else -> emptyList()
-    }
     if (strokes.isNotEmpty()) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,

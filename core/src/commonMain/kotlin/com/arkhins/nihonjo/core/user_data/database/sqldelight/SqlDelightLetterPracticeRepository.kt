@@ -17,7 +17,7 @@ class SqlDelightLetterPracticeRepository(
         insertLetterDeck(name = title)
 
         val practiceId = getLastInsertRowId().executeAsOne()
-        characters.forEach { insertOrIgnoreLetterDeckEntry(it, practiceId) }
+        characters.forEach { insertOrIgnoreLetterDeckEntry(it.clean(), practiceId) }
     }
 
     override suspend fun createDeckAndMerge(
@@ -54,11 +54,24 @@ class SqlDelightLetterPracticeRepository(
         charactersToRemove: List<String>,
     ) = writeTransaction {
         updateLetterDeckTitle(title, id)
-        charactersToAdd.forEach { insertOrIgnoreLetterDeckEntry(it, id) }
+        charactersToAdd.forEach { insertOrIgnoreLetterDeckEntry(it.clean(), id) }
         charactersToRemove.forEach { deleteLetterDeckEntry(id, it) }
     }
 
-    override suspend fun getDecks(): List<LetterDeck> = readTransaction {
+    /** Whether decks saved with stray line breaks ("日\r") were cleaned since the app started. */
+    private var repaired = false
+
+    private suspend fun repairOnce() {
+        if (repaired) return
+        repaired = true
+        writeTransaction { repairLetterDeckEntries() }
+    }
+
+    private fun String.clean() = trimEnd('\r', '\n')
+
+    override suspend fun getDecks(): List<LetterDeck> = repairOnce().let { getDeckList() }
+
+    private suspend fun getDeckList(): List<LetterDeck> = readTransaction {
         getAllLetterDecks().executeAsList().map {
             LetterDeck(it.id, it.name, it.position.toInt())
         }
@@ -72,8 +85,8 @@ class SqlDelightLetterPracticeRepository(
 
     override suspend fun getDeckCharacters(
         id: Long,
-    ): List<String> = readTransaction {
-        getEntriesForLetterDeck(id).executeAsList().map { it.character }
+    ): List<String> = repairOnce().let {
+        readTransaction { getEntriesForLetterDeck(id).executeAsList().map { it.character } }
     }
 
 }

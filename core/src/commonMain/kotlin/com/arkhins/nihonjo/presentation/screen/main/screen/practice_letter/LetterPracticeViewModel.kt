@@ -20,6 +20,7 @@ import com.arkhins.nihonjo.core.tts.KanaTtsManager
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeAnswer
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.LetterPracticeScreenContract.ScreenState
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeItemData
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeQueueItemDescriptor
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeQueueState
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeReviewState
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeScreenConfiguration
@@ -66,8 +67,13 @@ class LetterPracticeViewModel(
 
             updateConfigurationUseCase(configurationState.configuration)
 
+            val items = getQueueDataUseCase(configurationState.configuration)
             practiceQueue.initialize(
-                items = getQueueDataUseCase(configurationState.configuration)
+                // Learning kanji again: each one through its lesson steps, with its strokes shown.
+                items = if (!configuration.relearn) items else items.map {
+                    if (it is LetterPracticeQueueItemDescriptor.Writing) it.copy(isNew = true, shouldStudy = true) else it
+                },
+                refresher = configuration.relearn
             )
 
             practiceQueue.state

@@ -172,6 +172,9 @@ buildConfig {
     buildConfigField("appDataAssetName", AppAssets.AppDataAssetFileName)
     buildConfigField("appDataDatabaseVersion", AppAssets.AppDataDatabaseVersion)
     buildConfigField("appDataSchemaVersion", AppAssets.AppDataSchemaVersion)
+    buildConfigField("bundledCourseDataVersion", AppAssets.BundledCourseDataVersion)
+    buildConfigField("bundledAudioDataVersion", AppAssets.BundledAudioDataVersion)
+    buildConfigField("bundledPicturesDataVersion", AppAssets.BundledPicturesDataVersion)
 
     // Firebase Web API key used for auth token refresh, read from the git-ignored app/google-services.json
     // so it never lands in the repo. Empty when the file is missing (sign-in refresh then fails).

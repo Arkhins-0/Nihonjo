@@ -78,6 +78,14 @@ def apply_all_edits(conn: sqlite3.Connection, all_edits: dict) -> None:
             records.apply_edit(conn, kind, key, record)
 
 
+def clean_base(conn: sqlite3.Connection) -> None:
+    """The base data came from files with Windows line ends: most kanji in kanji_classification end in "\r",
+    so a lookup of "日" misses its levels. Cleaned before the edits, which then see every deck."""
+    conn.execute("UPDATE OR IGNORE kanji_classification SET kanji = replace(replace(kanji, char(13), ''), char(10), '') "
+                 "WHERE instr(kanji, char(13)) > 0 OR instr(kanji, char(10)) > 0")
+    conn.execute("DELETE FROM kanji_classification WHERE instr(kanji, char(13)) > 0 OR instr(kanji, char(10)) > 0")
+
+
 def _copy_and_apply(target, all_edits: dict) -> None:
     ensure_base()
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -85,6 +93,7 @@ def _copy_and_apply(target, all_edits: dict) -> None:
     conn = sqlite3.connect(target)
     try:
         with conn:
+            clean_base(conn)
             add_tool_indexes(conn)
             apply_all_edits(conn, all_edits)
     finally:

@@ -14,10 +14,12 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Build dictionary database
+      - name: Fetch the latest study data
         shell: bash
-        # Base data + dictionary/edits -> core/.../nihonjo-data-base-vN.sql (fails if a local build was not committed)
-        run: python dictionary/dictionary.py build --ci
+        # The newest data-vN release (dictionary, course files, kana voice) -> the app's files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/data/fetch_latest.py
 
       - name: Setup build environment
         uses: actions/setup-java@v4
@@ -92,10 +94,12 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Build dictionary database
+      - name: Fetch the latest study data
         shell: bash
-        # Base data + dictionary/edits -> core/.../nihonjo-data-base-vN.sql (fails if a local build was not committed)
-        run: python dictionary/dictionary.py build --ci
+        # The newest data-vN release (dictionary, course files, kana voice) -> the app's files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/data/fetch_latest.py
 
       - name: Setup build environment
         uses: actions/setup-java@v4
@@ -140,10 +144,12 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Build dictionary database
+      - name: Fetch the latest study data
         shell: bash
-        # Base data + dictionary/edits -> core/.../nihonjo-data-base-vN.sql (fails if a local build was not committed)
-        run: python dictionary/dictionary.py build --ci
+        # The newest data-vN release (dictionary, course files, kana voice) -> the app's files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/data/fetch_latest.py
 
       - name: Setup build environment
         uses: actions/setup-java@v4
@@ -193,10 +199,12 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Build dictionary database
+      - name: Fetch the latest study data
         shell: bash
-        # Base data + dictionary/edits -> core/.../nihonjo-data-base-vN.sql (fails if a local build was not committed)
-        run: python dictionary/dictionary.py build --ci
+        # The newest data-vN release (dictionary, course files, kana voice) -> the app's files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/data/fetch_latest.py
 
       - name: Setup build environment
         uses: actions/setup-java@v4

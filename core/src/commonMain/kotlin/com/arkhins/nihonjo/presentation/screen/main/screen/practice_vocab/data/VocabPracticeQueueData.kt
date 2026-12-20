@@ -109,7 +109,7 @@ sealed interface VocabPracticeItemData {
         val showMeaningInFront: Boolean,
         val vocabReference: InfoScreenData.Vocab,
         val readingHelp: Set<Int> = emptySet(),
-        val kanjiMeanings: Map<String, String> = emptyMap(),
+        val kanjiMeanings: List<String> = emptyList(),
         val writtenLater: String? = null,
         val withKanjiAgain: Boolean = false
     ) : VocabPracticeItemData {
@@ -209,7 +209,7 @@ sealed interface MutableVocabReviewState {
         override val showMeaningInFront: Boolean,
         override val vocabReference: InfoScreenData.Vocab,
         override val readingHelp: Set<Int> = emptySet(),
-        override val kanjiMeanings: Map<String, String> = emptyMap(),
+        override val kanjiMeanings: List<String> = emptyList(),
         override val writtenLater: String? = null,
         override val withKanjiAgain: Boolean = false,
     ) : MutableVocabReviewState, VocabReviewState.Flashcard {

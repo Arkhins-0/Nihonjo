@@ -55,6 +55,7 @@ actual val platformComponentsModule: Module = module {
 
     // iOS keeps the built-in dictionary for now.
     single<DictionaryUpdater> { NoDictionaryUpdater }
+    single<com.arkhins.nihonjo.core.data.DataUpdater> { com.arkhins.nihonjo.core.data.NoDataUpdater }
 
     single<SpeechEngine> { IosSpeechEngine() }
     single<SpeechListener> { NoSpeechListener }

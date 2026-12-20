@@ -79,6 +79,7 @@ fun CourseDashboard.toTodaySummary(): TodaySummary {
         kanaReviewPart,
         *kanjiParts.toTypedArray(),
         cards("語", "Words", vocab),
+        TodaySummary.Part("問", "Word quiz", wordQuizDetail(vocabReview.due.size), vocabReview.all.isNotEmpty()),
         TodaySummary.Part(
             glyph = "文",
             title = "Grammar",
@@ -122,6 +123,13 @@ fun writingDetail(new: Int, due: Int): String = when {
 }
 
 /** The flashcards for kanji already written: what each one means and how it is read. */
+/** The word reviews: learned words, each asked by picking its reading. */
+fun wordQuizDetail(cards: Int): String = when (cards) {
+    0 -> "Nothing to review now"
+    1 -> "1 word · pick its reading"
+    else -> "$cards words · pick their reading"
+}
+
 fun flashcardsDetail(cards: Int): String = when (cards) {
     0 -> "Nothing to review now"
     1 -> "1 card · kanji you have written"

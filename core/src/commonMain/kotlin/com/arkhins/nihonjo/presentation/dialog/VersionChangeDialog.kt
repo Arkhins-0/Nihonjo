@@ -80,7 +80,21 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.1.9", LocalDate(2026, 12, 15), latest = true) {
+                version("1.0.1.10", LocalDate(2026, 12, 20), latest = true) {
+                    """
+                    Improvements
+                    - Kanji lessons open with a picture and its story
+                    - Decks have Learn and Review tabs: learn a deck again like the course, without moving its reviews
+                    - Word quiz: pick the reading of a word, in deck reviews and in the course
+                    - Reading is part of each level: its passages are paced with the level before the next one starts
+                    - New study data comes as one download, asked for when it's out: dictionary, course, voice and pictures
+                    Bug fixes
+                    - Kanji decks are grouped by theme again
+                    - A session counts for the day it began, even if it ends after midnight
+                    - 日曜日 is broken down into all three of its kanji
+                    """
+                }
+                version("1.0.1.9", LocalDate(2026, 12, 15)) {
                     """
                     Improvements
                     - Words show their kanji once you know at least half of them, with the reading over the rest (月曜日 once 月 and 日 are learned)

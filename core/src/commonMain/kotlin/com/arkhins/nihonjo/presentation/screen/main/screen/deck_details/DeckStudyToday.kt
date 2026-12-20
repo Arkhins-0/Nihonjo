@@ -5,6 +5,10 @@ import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -36,6 +40,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.CourseManager
+import com.arkhins.nihonjo.core.course.currentStudyDate
+import com.arkhins.nihonjo.core.srs.LetterPracticeType
+import com.arkhins.nihonjo.core.srs.VocabPracticeType
+import com.arkhins.nihonjo.core.time.TimeUtils
+import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
 import com.arkhins.nihonjo.core.srs.LetterSrsManager
 import com.arkhins.nihonjo.core.srs.SrsDeckProgress
 import com.arkhins.nihonjo.core.srs.VocabSrsManager
@@ -52,9 +61,27 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.data.V
 import org.koin.compose.koinInject
 import kotlin.math.roundToInt
 
-/** One deck today, for the practice type picked on the deck page. */
+/** The deck page's two tabs: learn new cards (as in the course), or review the ones learned. */
+enum class DeckStudyMode(val title: String) { Learn("Learn"), Review("Review") }
+
+/** Kanji are learned by writing them and reviewed on flashcards. */
+val ScreenLetterPracticeType.deckStudyMode: DeckStudyMode
+    get() = when (this) {
+        ScreenLetterPracticeType.Writing -> DeckStudyMode.Learn
+        ScreenLetterPracticeType.Reading -> DeckStudyMode.Review
+    }
+
+/** Words are learned on flashcards and reviewed in the reading quiz. */
+val ScreenVocabPracticeType.deckStudyMode: DeckStudyMode
+    get() = when (this) {
+        ScreenVocabPracticeType.ReadingPicker -> DeckStudyMode.Review
+        else -> DeckStudyMode.Learn
+    }
+
+/** One deck today, for the tab picked on the deck page. */
 data class DeckStudyToday(
-    /** Today's share: new cards and reviews still allowed by the daily limits. */
+    val mode: DeckStudyMode,
+    /** Today's share: new cards (Learn) or reviews (Review) still allowed by the daily limits. */
     val new: Int,
     val due: Int,
     val practiceName: String,
@@ -69,10 +96,13 @@ data class DeckStudyToday(
 )
 
 /**
- * Works out what one deck has for today and overall. The deck's own daily
- * lists already stop at the day's limit for the practice type, so nothing
- * else is capped here. Decks of course levels you haven't reached yet get no
- * new cards, like everywhere else.
+ * Works out what one deck has for today and overall, the way the course studies:
+ * - Learn: the day's new cards, kanji by writing them and words on flashcards, each taught first.
+ *   Kanji already learned on flashcards aren't handed out again.
+ * - Review: the cards due, kanji on flashcards and words in the reading quiz, plus the first
+ *   review of each one learned on an earlier day (one learned today waits until tomorrow:
+ *   asking straight after the lesson tests nothing).
+ * Decks of course levels you haven't reached yet get no new cards, like everywhere else.
  */
 @Composable
 fun rememberDeckStudyToday(
@@ -82,38 +112,68 @@ fun rememberDeckStudyToday(
     val letterSrsManager = koinInject<LetterSrsManager>()
     val vocabSrsManager = koinInject<VocabSrsManager>()
     val courseManager = koinInject<CourseManager>()
+    val appPreferences = koinInject<PreferencesContract.AppPreferences>()
+    val timeUtils = koinInject<TimeUtils>()
 
     val loaded = state.value as? ScreenState.Loaded ?: return null
     val deckConfiguration = loaded.configuration.value
-    // Recalculated when the practice type changes and when the deck data refreshes (after a practice).
+    // Recalculated when the tab changes and when the deck data refreshes (after a practice).
     val refreshKey = loaded.visibleDataState.value
 
     val result by produceState<DeckStudyToday?>(null, deckConfiguration, refreshKey) {
         val locked = courseManager.lockedDecks()
+        val today = currentStudyDate(appPreferences, timeUtils)
 
-        fun <T> today(
+        /** New cards to learn: those not learned yet in either way. */
+        fun <T> learn(
             progress: SrsDeckProgress<T>?,
+            learnedElsewhere: Set<T>,
             isLocked: Boolean,
             practiceName: String,
             batchSize: Int,
             destination: (List<T>) -> MainDestination
         ): DeckStudyToday {
-            val new = if (isLocked) emptyList() else progress?.dailyNew.orEmpty()
-            val due = progress?.dailyDue.orEmpty()
-            val cards = (new + due).distinct()
+            val notLearned = progress?.new.orEmpty().filterNot { it in learnedElsewhere }
+            val new = if (isLocked) emptyList() else progress?.dailyNew.orEmpty().filterNot { it in learnedElsewhere }
             // Past today's limit: the next batch of cards never seen, in deck order.
             val more = if (isLocked) emptyList()
-            else progress?.new.orEmpty().filterNot { it in new }.take(batchSize.coerceAtLeast(1))
+            else notLearned.filterNot { it in new }.take(batchSize.coerceAtLeast(1))
+            val total = progress?.itemsData?.size ?: 0
             return DeckStudyToday(
+                mode = DeckStudyMode.Learn,
                 new = new.size,
-                due = due.size,
+                due = 0,
                 practiceName = practiceName,
-                destination = cards.takeIf { it.isNotEmpty() }?.let(destination),
-                totalNew = progress?.new?.size ?: 0,
-                totalDue = progress?.due?.size ?: 0,
-                totalDone = progress?.done?.size ?: 0,
+                destination = new.takeIf { it.isNotEmpty() }?.let(destination),
+                totalNew = notLearned.size,
+                totalDue = 0,
+                totalDone = (total - notLearned.size).coerceAtLeast(0),
                 moreNew = more.size,
                 moreDestination = more.takeIf { it.isNotEmpty() }?.let(destination)
+            )
+        }
+
+        /** Reviews: due cards, and the first review of those learned on an earlier day. */
+        fun <T> review(
+            progress: SrsDeckProgress<T>?,
+            learned: SrsDeckProgress<T>?,
+            practiceName: String,
+            destination: (List<T>) -> MainDestination
+        ): DeckStudyToday {
+            val met = learned?.let { l ->
+                (l.done + l.due).filter { l.itemsData[it]?.firstReviewSrsDate != today }.toSet()
+            }.orEmpty()
+            val firstReviews = progress?.new.orEmpty().filter { it in met }
+            val due = (progress?.dailyDue.orEmpty() + firstReviews).distinct()
+            return DeckStudyToday(
+                mode = DeckStudyMode.Review,
+                new = 0,
+                due = due.size,
+                practiceName = practiceName,
+                destination = due.takeIf { it.isNotEmpty() }?.let(destination),
+                totalNew = progress?.new.orEmpty().size - firstReviews.size,
+                totalDue = (progress?.due.orEmpty() + firstReviews).distinct().size,
+                totalDone = progress?.done?.size ?: 0
             )
         }
 
@@ -125,21 +185,33 @@ fun rememberDeckStudyToday(
                 val deck = data.decks.firstOrNull { it.id == configuration.deckId }
                     ?: return@produceState
                 val limits = data.dailyLimitConfiguration
-                today(
-                    progress = deck.progressMap[practiceType.dataType],
-                    isLocked = deck.id in locked.letterDeckIds,
-                    batchSize = if (limits.isLetterLimitCombined) limits.letterCombinedLimit.new
-                    else limits.letterSeparatedLimit[practiceType.dataType]?.new ?: 4,
-                    practiceName = when (practiceType) {
-                        ScreenLetterPracticeType.Writing -> "writing"
-                        ScreenLetterPracticeType.Reading -> "reading"
-                    }
-                ) { letters ->
+                val writing = deck.progressMap[LetterPracticeType.Writing]
+                val reading = deck.progressMap[LetterPracticeType.Reading]
+                fun practise(type: ScreenLetterPracticeType) = { letters: List<String> ->
                     MainDestination.LetterPractice(
                         LetterPracticeScreenConfiguration(
                             cards = letters.map { LetterPracticeScreenConfiguration.Card(it, deck.id) },
-                            practiceType = practiceType
+                            practiceType = type
                         )
+                    )
+                }
+                when (practiceType.deckStudyMode) {
+                    DeckStudyMode.Learn -> learn(
+                        progress = writing,
+                        // Learned on flashcards (before writing came in) counts as learned.
+                        learnedElsewhere = reading?.let { (it.done + it.due).toSet() }.orEmpty(),
+                        isLocked = deck.id in locked.letterDeckIds,
+                        practiceName = "writing",
+                        batchSize = if (limits.isLetterLimitCombined) limits.letterCombinedLimit.new
+                        else limits.letterSeparatedLimit[LetterPracticeType.Writing]?.new ?: 4,
+                        destination = practise(ScreenLetterPracticeType.Writing)
+                    )
+
+                    DeckStudyMode.Review -> review(
+                        progress = reading,
+                        learned = writing,
+                        practiceName = "flashcards",
+                        destination = practise(ScreenLetterPracticeType.Reading)
                     )
                 }
             }
@@ -151,22 +223,32 @@ fun rememberDeckStudyToday(
                 val deck = data.decks.firstOrNull { it.id == configuration.deckId }
                     ?: return@produceState
                 val limits = data.dailyLimitConfiguration
-                today(
-                    progress = deck.progressMap[practiceType.dataType],
-                    isLocked = deck.id in locked.vocabDeckIds,
-                    batchSize = if (limits.isVocabLimitCombined) limits.vocabCombinedLimit.new
-                    else limits.vocabSeparatedLimit[practiceType.dataType]?.new ?: 4,
-                    practiceName = when (practiceType) {
-                        ScreenVocabPracticeType.Flashcard -> "flashcards"
-                        ScreenVocabPracticeType.ReadingPicker -> "reading quiz"
-                        ScreenVocabPracticeType.Writing -> "writing"
-                    }
-                ) { cardIds ->
+                val flashcard = deck.progressMap[VocabPracticeType.Flashcard]
+                val picker = deck.progressMap[VocabPracticeType.ReadingPicker]
+                fun practise(type: ScreenVocabPracticeType) = { cardIds: List<Long> ->
                     MainDestination.VocabPractice(
                         VocabPracticeScreenConfiguration(
                             cards = cardIds.map { VocabPracticeScreenConfiguration.Card(it, deck.id) },
-                            practiceType = practiceType
+                            practiceType = type
                         )
+                    )
+                }
+                when (practiceType.deckStudyMode) {
+                    DeckStudyMode.Learn -> learn(
+                        progress = flashcard,
+                        learnedElsewhere = emptySet(),
+                        isLocked = deck.id in locked.vocabDeckIds,
+                        practiceName = "flashcards",
+                        batchSize = if (limits.isVocabLimitCombined) limits.vocabCombinedLimit.new
+                        else limits.vocabSeparatedLimit[VocabPracticeType.Flashcard]?.new ?: 4,
+                        destination = practise(ScreenVocabPracticeType.Flashcard)
+                    )
+
+                    DeckStudyMode.Review -> review(
+                        progress = picker,
+                        learned = flashcard,
+                        practiceName = "reading quiz",
+                        destination = practise(ScreenVocabPracticeType.ReadingPicker)
                     )
                 }
             }
@@ -175,37 +257,69 @@ fun rememberDeckStudyToday(
     return result
 }
 
-/** The deck page's main action: study today's new cards and reviews in this deck. */
+/** The deck page's main action: learn today's new cards, or do today's reviews, in this deck. */
 @Composable
 fun DeckStudyTodayButton(today: DeckStudyToday, onStart: (MainDestination) -> Unit) {
     val destination = today.destination
     val more = today.moreDestination
     when {
         destination != null -> EditorialStartButton(
-            title = "Study today",
-            detail = when {
-                today.due == 0 -> "${today.new} new · ${today.practiceName}"
-                today.new == 0 -> "${today.due} to review · ${today.practiceName}"
-                else -> "${today.new} new · ${today.due} to review · ${today.practiceName}"
-            },
+            title = if (today.mode == DeckStudyMode.Learn) "Learn today" else "Review today",
+            detail = if (today.mode == DeckStudyMode.Learn) "${today.new} new · ${today.practiceName}"
+            else "${today.due} to review · ${today.practiceName}",
             onClick = { onStart(destination) },
             modifier = Modifier.padding(bottom = 12.dp)
         )
 
         // Today's cards are done; get ahead with the next new ones. They come back as reviews.
         more != null -> EditorialStartButton(
-            title = "Study more",
+            title = "Learn more",
             detail = "+${today.moreNew} new · about ${today.moreNew * 2} more reviews this week",
             onClick = { onStart(more) },
             modifier = Modifier.padding(bottom = 12.dp)
         )
 
-        else -> EditorialStartButton(
-            title = "All done for today",
-            detail = "Come back tomorrow for more ${today.practiceName}",
+        today.mode == DeckStudyMode.Review -> EditorialStartButton(
+            title = "No reviews waiting",
+            detail = if (today.totalDue + today.totalDone == 0) "What you learn comes back here to review"
+            else "Come back tomorrow for more ${today.practiceName}",
             onClick = {},
             enabled = false,
             modifier = Modifier.padding(bottom = 12.dp)
+        )
+
+        else -> EditorialStartButton(
+            title = "All learned",
+            detail = "Every card in this deck is learned · reviews are on the Review tab",
+            onClick = {},
+            enabled = false,
+            modifier = Modifier.padding(bottom = 12.dp)
+        )
+    }
+}
+
+/**
+ * On the Learn tab, once something is learned: pick cards to learn again, as a refresher.
+ * Outlined in the deck's colour, under the main action.
+ */
+@Composable
+fun DeckLearnAgainButton(today: DeckStudyToday, isVocab: Boolean, onClick: () -> Unit) {
+    if (today.mode != DeckStudyMode.Learn || today.totalDone == 0) return
+    val haptic = rememberHaptic()
+    val tint = if (isVocab) StudyTint.Words else StudyTint.Kanji
+    OutlinedButton(
+        onClick = { haptic(Haptic.Tick); onClick() },
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp)
+            .padding(bottom = 12.dp)
+            .heightIn(min = 48.dp),
+        shape = CircleShape,
+        border = BorderStroke(1.dp, tint.color.copy(alpha = 0.45f))
+    ) {
+        Text(
+            text = if (isVocab) "Learn words again" else "Learn kanji again",
+            fontWeight = FontWeight.Bold,
+            color = tint.color
         )
     }
 }

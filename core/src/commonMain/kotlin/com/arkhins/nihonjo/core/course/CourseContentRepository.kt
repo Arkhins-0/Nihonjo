@@ -15,6 +15,8 @@ import com.arkhins.nihonjo.core.content.ContentFileStore
 import com.arkhins.nihonjo.core.content.ContentManifest
 import com.arkhins.nihonjo.core.content.ContentState
 import com.arkhins.nihonjo.core.content.NoContentFileStore
+import com.arkhins.nihonjo.core.data.DataCategories
+import com.arkhins.nihonjo.core.kanji.KanjiPictures
 
 /**
  * The grammar points, lessons, reading passages and listening items, read once and kept. Each
@@ -163,8 +165,27 @@ class CourseContentRepository(
     @OptIn(ExperimentalResourceApi::class)
     private suspend fun bundledText(name: String): String = Res.readBytes("files/course/$name").decodeToString()
 
+    init {
+        // The kanji pictures' own files (files/kanji) come with the course data too.
+        KanjiPictures.downloaded = { name -> dataText("kanji/$name") }
+    }
+
+    /** A file of the downloaded course data (data-vN), when it is newer than the built-in files. */
+    private suspend fun dataText(path: String): String? {
+        if (contentState().dataCourseVersion <= DataCategories.bundled.getValue(DataCategories.Course)) return null
+        return store.read("$DataFolder/$path")
+    }
+
+    /** Puts the course data of a data-vN release in place of the built-in files ([files]: path to text). */
+    suspend fun installCourseData(version: Int, files: Map<String, String>) {
+        files.forEach { (path, text) -> store.write("$DataFolder/$path", text) }
+        saveContentState(contentState().copy(dataCourseVersion = version))
+        clearCaches()
+    }
+
     /** The downloaded copy of [name] when it is newer than the built-in one. */
     private suspend fun downloadedText(name: String): String? {
+        dataText("course/$name")?.let { return it }
         val installed = contentState().installed[name] ?: return null
         val bundled = bundledManifest().files.find { it.name == name }?.version ?: 0
         if (installed <= bundled) return null
@@ -210,6 +231,7 @@ class CourseContentRepository(
 
     private companion object {
         const val ContentStateFile = "state.json"
+        const val DataFolder = "data"
     }
 
     private fun patternKey(pattern: String): String = stripFuriganaMarkup(pattern)

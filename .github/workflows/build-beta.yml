@@ -21,9 +21,11 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Build dictionary database
+      - name: Fetch the latest study data
         shell: bash
-        run: python dictionary/dictionary.py build --ci
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/data/fetch_latest.py
 
       - name: Setup build environment
         uses: actions/setup-java@v4

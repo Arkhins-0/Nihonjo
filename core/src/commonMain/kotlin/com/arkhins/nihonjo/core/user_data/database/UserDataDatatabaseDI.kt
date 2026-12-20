@@ -55,6 +55,8 @@ fun Module.addUserDataDatabaseDefinitions() {
         )
     }
 
+    single { com.arkhins.nihonjo.core.data.DataFixRepository(databaseManager = get()) }
+
     single<ReviewHistoryRepository> {
         SqlDelightReviewHistoryRepository(
             userDataDatabaseManager = get()

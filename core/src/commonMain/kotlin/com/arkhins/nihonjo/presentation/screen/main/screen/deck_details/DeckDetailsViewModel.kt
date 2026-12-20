@@ -119,7 +119,9 @@ class DeckDetailsViewModel(
                         practiceType = when (configuration.practiceType) {
                             ScreenLetterPracticeType.Writing -> ScreenLetterPracticeType.Writing
                             ScreenLetterPracticeType.Reading -> ScreenLetterPracticeType.Reading
-                        }
+                        },
+                        // Picked on the Learn tab: learned again as a refresher.
+                        relearn = configuration.practiceType.deckStudyMode == DeckStudyMode.Learn
                     )
                 )
             }
@@ -137,9 +139,9 @@ class DeckDetailsViewModel(
                             )
                         }
                         .toList(),
-                    practiceType = loadedState.configuration.value
-                        .let { it as DeckDetailsConfiguration.VocabDeckConfiguration }
-                        .practiceType
+                    practiceType = configuration.practiceType,
+                    // Picked on the Learn tab: learned again as a refresher.
+                    relearn = configuration.practiceType.deckStudyMode == DeckStudyMode.Learn
                 )
                 MainDestination.VocabPractice(vocabPracticeScreenConfiguration)
             }

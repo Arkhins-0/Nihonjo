@@ -265,6 +265,9 @@ class CourseManager(
 
         /** Example sentences in a day's unit. */
         const val UnitSentenceCount = 3
+
+        /** Passages a day, on top of the level's own, read from levels already learned. */
+        const val ReadingCatchUpPerDay = 2
     }
 
     /** Set while a missing course deck is being recreated, so the repair runs once. */
@@ -384,6 +387,14 @@ class CourseManager(
             .sortedByDescending { it.position }
         val vocabCourseDecks = levels.mapNotNull { settings.vocabDeckIds[it.number]?.let(vocabDecks::get) }
             .sortedByDescending { it.position }
+
+        // Words are learned on flashcards and reviewed in the reading quiz. A word learned on a
+        // flashcard gets its first quiz when that flashcard comes due (a day after the lesson),
+        // so words learned before the quiz took over come over at the pace they were due anyway.
+        fun SrsDeckData<VocabPracticeType, Long>.firstWordQuizzes(): List<Long> {
+            val learned = progressMap[VocabPracticeType.Flashcard]?.due.orEmpty().toSet()
+            return progressMap[VocabPracticeType.ReadingPicker]?.new.orEmpty().filter { it in learned }
+        }
         val letterCurrentDeck = settings.letterDeckIds[currentLevel.number]?.let(letterDecks::get)
         val vocabCurrentDeck = settings.vocabDeckIds[currentLevel.number]?.let(vocabDecks::get)
 
@@ -417,7 +428,9 @@ class CourseManager(
         val reviewsWaiting = letterCourseDecks.sumOf { deck ->
             deck.progressMap[LetterPracticeType.Reading]?.due.orEmpty().size +
                     (if (settings.writes) deck.progressMap[LetterPracticeType.Writing]?.due.orEmpty().size else 0)
-        } + vocabCourseDecks.sumOf { it.progressMap[VocabPracticeType.Flashcard]?.due.orEmpty().size } + dueGrammar
+        } + vocabCourseDecks.sumOf { deck ->
+            (deck.progressMap[VocabPracticeType.ReadingPicker]?.due.orEmpty() + deck.firstWordQuizzes()).distinct().size
+        } + dueGrammar
         val newPerDay = plan.kanjiPerDay * (if (settings.writes) 2 else 1) + plan.vocabPerDay + plan.grammarPerDay
         val resumesBelow = catchUpAt(newPerDay)
         val catchUp = !holdNew && reviewsWaiting >= resumesBelow
@@ -512,8 +525,19 @@ class CourseManager(
                     courseVocabBudget
                 )
                     .map { it to vocabCurrentDeck!!.id },
-                due = (vocabCourseDecks.flatMap { deck -> deck.progressMap[type]?.dailyDue.orEmpty().map { it to deck.id } }
-                    .take(left?.due ?: Int.MAX_VALUE) + kanjiAgain).distinctBy { it.first }
+                // Reviews are in the reading quiz (below); here only the words taught again with their kanji.
+                due = kanjiAgain
+            )
+        }
+
+        // Word reviews, in the reading quiz: those due, and each learned word's first quiz.
+        val vocabReview = VocabPracticeType.ReadingPicker.let { type ->
+            val left = vocabData.dailyProgress.leftoversByPracticeTypeMap[type]
+            TodayCards(
+                new = emptyList(),
+                due = vocabCourseDecks.flatMap { deck ->
+                    (deck.progressMap[type]?.dailyDue.orEmpty() + deck.firstWordQuizzes()).map { it to deck.id }
+                }.distinctBy { it.first }.take(left?.due ?: Int.MAX_VALUE)
             )
         }
 
@@ -614,6 +638,16 @@ class CourseManager(
         val streaks = reviewHistory.getStreaks(resetTime).withDays(appPreferences.otherStudyDates())
             .withRestDays(today)
 
+        // Reading keeps pace with the level: its passages are spread over the days the level has
+        // left, as kanji and words are, so they're read by the time it is learned. Passages left
+        // from levels already learned come on top, a couple a day, until they're read.
+        val readingLeft = currentProgress?.let { it.readingTotal - it.readingDone }?.coerceAtLeast(0) ?: 0
+        val readingBacklog = levelProgress.filter { it.level.number > currentLevel.number }
+            .sumOf { (it.readingTotal - it.readingDone).coerceAtLeast(0) }
+        val levelDays = plan.levelDaysLeft.coerceAtLeast(1)
+        pacedReadingGoal = ((readingLeft + levelDays - 1) / levelDays + min(ReadingCatchUpPerDay, readingBacklog))
+            .coerceAtLeast(1)
+
         CourseDashboard(
             settings = settings,
             target = target,
@@ -623,12 +657,14 @@ class CourseManager(
             kanjiRecognition = kanjiRecognition,
             kanjiWriting = kanjiWriting,
             vocab = vocabToday,
+            vocabReview = vocabReview,
             grammarNewLeft = if (holdNewCards) 0 else (plan.grammarPerDay * dayShare - grammarNewToday).coerceAtLeast(0)
                 .coerceAtMost(currentGrammarLeft),
             grammarDue = dueGrammar,
             nextReading = nextReading,
-            // One passage a day, plus one for each extra day studied.
+            // The day's paced passages, plus one for each extra day studied.
             readingDoneToday = readingProgress.readsToday() >= readingGoalToday(),
+            readingLeftToday = (readingGoalToday() - readingProgress.readsToday()).coerceAtLeast(0),
             levels = levelProgress,
             ownKanji = ownKanji,
             ownVocab = ownVocab,
@@ -691,14 +727,17 @@ class CourseManager(
     private fun dialogueGoalToday(progress: CourseProgress, today: String): Int =
         if (progress.extraDate == today && progress.dialogueGoal > 0) progress.dialogueGoal else 1
 
-    /** One passage a day, or as many as "Study more" asked for today. */
+    /** Today's passages, paced to the level (worked out in [dashboard]); at least one. */
+    private var pacedReadingGoal = 1
+
+    /** The day's paced passages, or as many as "Study more" asked for today. */
     private suspend fun readingGoalToday(): Int {
         val progress = appPreferences.courseProgress.get()
         val today = currentStudyDate(appPreferences, timeUtils).toString()
         return when {
-            progress.extraDate != today -> 1
-            progress.readingGoal > 0 -> progress.readingGoal
-            else -> 1 + progress.extraBatches // asked for before goals were kept
+            progress.extraDate != today -> pacedReadingGoal
+            progress.readingGoal > 0 -> maxOf(progress.readingGoal, pacedReadingGoal)
+            else -> pacedReadingGoal + progress.extraBatches // asked for before goals were kept
         }
     }
 

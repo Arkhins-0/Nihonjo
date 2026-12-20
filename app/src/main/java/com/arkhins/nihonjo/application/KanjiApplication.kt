@@ -8,6 +8,10 @@ import com.arkhins.nihonjo.di.appComponentsModule
 import com.arkhins.nihonjo.di.appModules
 import com.arkhins.nihonjo.androidModule
 import com.arkhins.nihonjo.core.update.AppChannel
+import com.arkhins.nihonjo.core.kanji.KanjiBookPictures
+import com.arkhins.nihonjo.core.data.DownloadedPictures
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 
 class KanjiApplication : Application() {
@@ -20,6 +24,12 @@ class KanjiApplication : Application() {
         super.onCreate()
         // The alpha and the beta show a mark after their version (1.0.1.2-α, 1.0.1.2-β).
         AppChannel.current = AppChannel.fromPackageName(packageName)
+        // Kanji pictures: those of the study data release (downloaded to data/pictures.sql), else the
+        // pack built into the alpha (app/src/debug/assets/kanji_book, kept out of git). Without either,
+        // a lesson shows the kanji with "Picture coming soon".
+        KanjiBookPictures.reader = DownloadedPictures.reader(filesDir) ?: { name ->
+            withContext(Dispatchers.IO) { runCatching { assets.open("kanji_book/$name").use { it.readBytes() } }.getOrNull() }
+        }
         startKoin {
             androidContext(this@KanjiApplication)
             loadKoinModules(modules)

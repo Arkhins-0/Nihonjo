@@ -319,7 +319,8 @@ private fun WordLesson(
 ) {
     val wordTint = StudyTint.Words
     val written = remember(reviewState) { reviewState.reading.compounds.joinToString("") { it.text } }
-    val kanji = remember(written) { written.filter { it.isKanji() }.map { it.toString() }.distinct() }
+    // Every kanji in order, a repeated one too: 日曜日 is 日 + 曜 + 日.
+    val kanji = remember(written) { written.filter { it.isKanji() }.map { it.toString() } }
     val kana = remember(reviewState) {
         reviewState.vocabReference.kanaReading
             ?: reviewState.reading.compounds.joinToString("") { it.annotation ?: it.text }
@@ -382,7 +383,7 @@ private fun WordLesson(
                                 )
                             }
                         }
-                        reviewState.kanjiMeanings[character]?.let { meaning ->
+                        reviewState.kanjiMeanings.getOrNull(index)?.takeIf { it.isNotEmpty() && reviewState.kanjiMeanings.size == kanji.size }?.let { meaning ->
                             Text(
                                 text = meaning,
                                 style = MaterialTheme.typography.labelMedium,

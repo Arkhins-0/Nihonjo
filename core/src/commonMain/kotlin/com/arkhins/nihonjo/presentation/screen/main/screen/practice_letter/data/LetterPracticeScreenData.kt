@@ -27,7 +27,9 @@ data class LetterPracticeScreenConfiguration(
     val practiceType: ScreenLetterPracticeType,
     val cards: List<Card>,
     /** Skip the options page (card count, shuffle) and begin: the course has already picked the day's cards. */
-    val startAtOnce: Boolean = false
+    val startAtOnce: Boolean = false,
+    /** Learn cards again, as a refresher: each is taught first and their review schedule isn't changed. */
+    val relearn: Boolean = false
 ) {
 
     @Serializable

@@ -58,6 +58,7 @@ actual val platformComponentsModule: Module = module {
 
     // Desktop keeps the built-in dictionary.
     single<DictionaryUpdater> { NoDictionaryUpdater }
+    single<com.arkhins.nihonjo.core.data.DataUpdater> { com.arkhins.nihonjo.core.data.NoDataUpdater }
 
     // Desktop has no Japanese voice in this release: play buttons stay hidden, and so does Listening.
     single<SpeechEngine> { NoSpeechEngine }

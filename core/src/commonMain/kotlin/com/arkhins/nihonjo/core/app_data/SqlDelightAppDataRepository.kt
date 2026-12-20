@@ -92,7 +92,9 @@ class SqlDelightAppDataRepository(
     override suspend fun getKanjiForClassification(
         classification: String
     ): List<String> = lettersQuery {
-        getKanjiWithClassification(classification).executeAsList()
+        // Most rows of the base data end in a stray carriage return: dropped, or a deck made
+        // from them holds "日\r" and no theme, lesson order or picture finds its kanji.
+        getKanjiWithClassification(classification).executeAsList().map { it.trimEnd('\r', '\n') }
     }
 
     override suspend fun getCharacterReadingsOfLength(

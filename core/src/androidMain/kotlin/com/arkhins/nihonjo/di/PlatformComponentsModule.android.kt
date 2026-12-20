@@ -24,6 +24,8 @@ import com.arkhins.nihonjo.core.app_data.AppDataDatabaseProvider
 import com.arkhins.nihonjo.core.app_data.AndroidAppDataDatabaseProvider
 import com.arkhins.nihonjo.core.app_data.AndroidDictionaryUpdater
 import com.arkhins.nihonjo.core.app_data.DictionaryUpdater
+import com.arkhins.nihonjo.core.data.AndroidDataUpdater
+import com.arkhins.nihonjo.core.data.DataUpdater
 import com.arkhins.nihonjo.core.backup.AndroidBackupArchiveHandler
 import com.arkhins.nihonjo.core.backup.BackupArchiveHandler
 import com.arkhins.nihonjo.core.file.AndroidPlatformFileHandler
@@ -83,6 +85,9 @@ actual val platformComponentsModule: Module = module {
 
     // Dictionary updates from the dict-vN releases, switched to at the next start.
     single<DictionaryUpdater> { AndroidDictionaryUpdater(context = androidContext()) }
+
+    // Study data (data-vN releases): asked for at the start when a newer release is out.
+    single<DataUpdater> { AndroidDataUpdater(context = androidContext(), courseContent = get()) }
 
     single<UserDataDatabaseContract.PlatformHandler> {
         AndroidUserDataDatabasePlatformHandler(

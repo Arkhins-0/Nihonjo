@@ -55,6 +55,13 @@ UPDATE OR REPLACE letter_deck_entry
 SET deck_id = :deckId
 WHERE deck_id IN :deckIdToMigrate;
 
+-- Decks made from base data with stray carriage returns ("日\r"): cleaned, duplicates dropped.
+repairLetterDeckEntries {
+    UPDATE OR IGNORE letter_deck_entry SET character = replace(replace(character, char(13), ''), char(10), '')
+    WHERE instr(character, char(13)) > 0 OR instr(character, char(10)) > 0;
+    DELETE FROM letter_deck_entry WHERE instr(character, char(13)) > 0 OR instr(character, char(10)) > 0;
+}
+
 getEntriesForLetterDeck:
 SELECT * FROM letter_deck_entry WHERE deck_id=?;
 
@@ -282,3 +289,31 @@ SELECT id, text, timestamp, translation, annotatedTextJson
 FROM text_analysis
 ORDER BY timestamp DESC
 LIMIT :offset, :limit;
+
+------- STUDY DATA UPDATES -------
+
+-- New study data gave an item a new id: its cards, reviews and deck places follow it. Where both ids
+-- already have a card of a kind, the one reviewed last is kept.
+renameItemKey {
+    DELETE FROM fsrs_card WHERE key = :newKey AND EXISTS (
+        SELECT 1 FROM fsrs_card AS previous
+        WHERE previous.key = :oldKey AND previous.practice_type = fsrs_card.practice_type
+            AND previous.last_review >= fsrs_card.last_review
+    );
+    UPDATE OR IGNORE fsrs_card SET key = :newKey WHERE key = :oldKey;
+    DELETE FROM fsrs_card WHERE key = :oldKey;
+    UPDATE OR IGNORE review_history SET key = :newKey WHERE key = :oldKey;
+    DELETE FROM review_history WHERE key = :oldKey;
+    UPDATE OR IGNORE letter_deck_entry SET character = :newKey WHERE character = :oldKey;
+    DELETE FROM letter_deck_entry WHERE character = :oldKey;
+}
+
+renameWordInDecks:
+UPDATE vocab_deck_entry SET word_id = :newId WHERE word_id = :oldId;
+
+-- An item the study data no longer has leaves the decks; its cards and reviews stay, unseen.
+removeLetterFromDecks:
+DELETE FROM letter_deck_entry WHERE character = ?;
+
+removeWordFromDecks:
+DELETE FROM vocab_deck_entry WHERE word_id = ?;

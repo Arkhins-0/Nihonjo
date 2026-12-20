@@ -51,10 +51,11 @@ FROM letter_vocab_example
 WHERE letter = ?
 ORDER BY rowid;
 
+-- Most rows of the base data end in a stray carriage return (CRLF source): match both.
 getClassificationsForKanji:
 SELECT class
 FROM kanji_classification
-WHERE kanji = ?;
+WHERE kanji IN (:kanji, :kanji || char(13));
 
 getKanjiWithClassification:
 SELECT kanji

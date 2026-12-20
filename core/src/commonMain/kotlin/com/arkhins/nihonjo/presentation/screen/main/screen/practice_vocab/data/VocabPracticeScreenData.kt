@@ -20,7 +20,9 @@ data class VocabPracticeScreenConfiguration(
     val cards: List<Card>,
     val practiceType: ScreenVocabPracticeType,
     /** Skip the options page (card count, shuffle) and begin: the course has already picked the day's cards. */
-    val startAtOnce: Boolean = false
+    val startAtOnce: Boolean = false,
+    /** Learn cards again, as a refresher: each is taught first and their review schedule isn't changed. */
+    val relearn: Boolean = false
 ) {
 
     @Serializable
@@ -69,8 +71,11 @@ sealed interface VocabReviewState {
         val isLesson: Boolean
         /** Parts of [reading] holding a kanji not met yet: their furigana shows on the question too. */
         val readingHelp: Set<Int>
-        /** Each kanji of the word and its main meaning, shown under its tile in a lesson. */
-        val kanjiMeanings: Map<String, String>
+        /**
+         * What each kanji of the word means, in order and repeats included (日曜日 is sun,
+         * weekday, day), shown under its tile in a lesson; empty where it has none.
+         */
+        val kanjiMeanings: List<String>
         /**
          * A course word whose kanji aren't all met yet is shown in kana ([reading] is its kana):
          * this is how it is written, and it is learned so once its kanji are. Null otherwise.

@@ -87,7 +87,8 @@ class VocabPracticeViewModel(
             }
 
             practiceQueue.initialize(
-                items = getQueueDataUseCase(configuration, configurationState)
+                items = getQueueDataUseCase(configuration, configurationState),
+                refresher = configuration.relearn
             )
 
             practiceQueue.state

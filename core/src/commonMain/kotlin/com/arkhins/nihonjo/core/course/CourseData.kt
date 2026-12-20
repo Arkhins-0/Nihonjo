@@ -433,12 +433,17 @@ data class CourseDashboard(
     val kanjiRecognition: TodayCards<String>,
     /** Kanji writing: new kanji and writing reviews. Null when the course doesn't write. */
     val kanjiWriting: TodayCards<String>?,
+    /** Words on flashcards: new words, and words taught again with their kanji. */
     val vocab: TodayCards<Long>,
+    /** Word reviews, in the reading quiz. */
+    val vocabReview: TodayCards<Long> = TodayCards(emptyList(), emptyList()),
     val grammarNewLeft: Int,
     val grammarDue: Int,
     val nextReading: Pair<JlptLevel, ReadingPassage>?,
     /** A passage was finished today, so reading counts as done for the day. */
     val readingDoneToday: Boolean,
+    /** Passages still to read today: the level's pace, plus any left from learned levels. */
+    val readingLeftToday: Int = 0,
     val levels: List<LevelProgress>,
     /** Today's cards from the decks you made yourself; null when you have none. */
     val ownKanji: TodayCards<String>? = null,

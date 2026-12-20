@@ -3,10 +3,14 @@ package com.arkhins.nihonjo.presentation.screen.main
 import com.arkhins.nihonjo.core.course.CourseContentRepository
 import com.arkhins.nihonjo.core.app_data.DictionaryUpdater
 import com.arkhins.nihonjo.core.app_data.message as dictionaryMessage
-import com.arkhins.nihonjo.core.content.message
 import com.arkhins.nihonjo.presentation.common.ui.rememberToast
-import com.arkhins.nihonjo.core.content.ContentUpdateResult
 import com.arkhins.nihonjo.core.content.ContentUpdater
+import com.arkhins.nihonjo.core.data.DataFixRepository
+import com.arkhins.nihonjo.core.data.DataUpdater
+import com.arkhins.nihonjo.core.update.AppUpdates
+import com.arkhins.nihonjo.presentation.screen.main.features.DataUpdateSheet
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import com.arkhins.nihonjo.core.league.LeagueManager
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.ui.TutorialDialog
 import androidx.compose.material3.MaterialTheme
@@ -59,24 +63,24 @@ fun MainScreen(
 
     deepLinkHandler.HandleDeepLinksLaunchedEffect(navigationState)
 
-    // New and updated lessons from the content releases: at most every 12 hours, quietly.
+    // Study data (data-vN releases: dictionary, lessons, voice, kanji pictures) is checked at every
+    // start; a newer release has to be downloaded before going on (see DataUpdateSheet).
     val contentUpdater = koinInject<ContentUpdater>()
     val courseContent = koinInject<CourseContentRepository>()
     val dictionaryUpdater = koinInject<DictionaryUpdater>()
+    val dataUpdater = koinInject<DataUpdater>()
+    val dataFixes = koinInject<DataFixRepository>()
     val toast = rememberToast()
+    val scope = rememberCoroutineScope()
     LaunchedEffect(Unit) {
+        // Progress follows items the last study data renamed, and decks drop removed ones.
+        runCatching { dataFixes.apply(dataUpdater.takePendingFixes()) }
         // The kanji teaching order is course content: read it before any deck sorts its kanji.
         courseContent.kanjiOrder()
         contentUpdater.loadBadges()
-        val result = contentUpdater.check(force = false)
-        if (result is ContentUpdateResult.Updated) toast?.invoke(result.message())
-
-        // Dictionary updates (dict-vN releases): one downloaded last time is in use from this start;
-        // a newer one downloads quietly (at most once a day, on Wi-Fi) for the next.
-        runCatching {
-            dictionaryUpdater.takeAppliedUpdate()?.let { toast?.invoke(it.dictionaryMessage()) }
-            dictionaryUpdater.check(force = false)
-        }
+        // A dictionary downloaded last time is in use from this start.
+        runCatching { dictionaryUpdater.takeAppliedUpdate()?.let { toast?.invoke(it.dictionaryMessage()) } }
+        dataUpdater.check()
     }
 
     // The weekly league, if joined: this week's points go up when the app opens. Quiet on failure.
@@ -110,6 +114,15 @@ fun MainScreen(
         notifications = viewModel.notifications,
         snackbarHostState = snackbarHostState,
         navigationState = navigationState
+    )
+
+    val dataState = dataUpdater.state.collectAsState()
+    DataUpdateSheet(
+        state = dataState.value,
+        onDownload = { scope.launch { dataUpdater.download() } },
+        onContinueOffline = dataUpdater::continueOffline,
+        onRestart = dataUpdater::restart,
+        onUpdateApp = { AppUpdates.checker?.checkNow { } }
     )
 
     SyncDialog(
