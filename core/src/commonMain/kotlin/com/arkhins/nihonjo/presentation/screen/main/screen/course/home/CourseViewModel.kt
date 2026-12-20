@@ -16,6 +16,7 @@ import com.arkhins.nihonjo.core.course.CourseManager
 import com.arkhins.nihonjo.core.course.CoursePace
 import com.arkhins.nihonjo.core.course.CoursePlanner
 import com.arkhins.nihonjo.core.course.DefaultReviewDays
+import com.arkhins.nihonjo.core.course.DailyMost
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.LearnByWritingDefault
 import com.arkhins.nihonjo.presentation.LifecycleAwareViewModel
@@ -66,7 +67,9 @@ class CourseViewModel(
 
     private fun showSetup(existing: CourseDashboard?) {
         val upcoming = planner.upcomingExamDates()
-        val dates = (upcoming + listOfNotNull(existing?.examDate)).distinct().sorted()
+        val ownDeadline = existing?.settings?.ownDeadline == true
+        // An own date isn't a JLPT day: it has its own chip.
+        val dates = (upcoming + listOfNotNull(existing?.examDate?.takeUnless { ownDeadline })).distinct().sorted()
         _state.value = ScreenState.Setup(
             // A first course starts at the first level; someone aiming higher picks it.
             target = existing?.target ?: JlptLevel.N5,
@@ -76,6 +79,8 @@ class CourseViewModel(
             pace = existing?.settings?.pace,
             kanjiWriting = existing?.settings?.writes ?: LearnByWritingDefault,
             reviewDays = existing?.settings?.reviewDaysOrDefault ?: DefaultReviewDays,
+            ownDeadline = ownDeadline,
+            dailyMost = existing?.settings?.dailyMost ?: DailyMost(),
             // Asked once, when the course is first set up; editing keeps the earlier answer.
             knowsKana = existing?.settings?.let { !it.kanaFirst },
             plan = null,
@@ -94,10 +99,13 @@ class CourseViewModel(
         val setup = _state.value as? ScreenState.Setup ?: return
         previewJob?.cancel()
         previewJob = viewModelScope.launch {
-            val plan = courseManager.preview(setup.target, setup.examDate, setup.reviewDays, setup.startLevel, setup.pace)
+            val plan = courseManager.preview(
+                setup.target, setup.examDate, setup.reviewDays, setup.startLevel, setup.pace, setup.dailyMost
+            )
             updateSetup {
                 if (it.target == setup.target && it.examDate == setup.examDate &&
-                    it.reviewDays == setup.reviewDays && it.startLevel == setup.startLevel && it.pace == setup.pace
+                    it.reviewDays == setup.reviewDays && it.startLevel == setup.startLevel && it.pace == setup.pace &&
+                    it.dailyMost == setup.dailyMost
                 ) {
                     it.copy(plan = plan)
                 } else it
@@ -120,7 +128,22 @@ class CourseViewModel(
 
     override fun selectExamDate(date: LocalDate) {
         // Picking a date goes back to a course paced to the exam.
-        updateSetup { it.copy(examDate = date, pace = null, plan = null) }
+        updateSetup {
+            // Back from an own date, whose course ran right up to it: keep the usual review time again.
+            val reviewDays = if (it.ownDeadline && it.reviewDays == 0) DefaultReviewDays else it.reviewDays
+            it.copy(examDate = date, pace = null, ownDeadline = false, reviewDays = reviewDays, plan = null)
+        }
+        updatePlanPreview()
+    }
+
+    override fun selectOwnDeadline(date: LocalDate) {
+        // The learner's own date is the finish line: no review days are kept before it unless chosen.
+        updateSetup { it.copy(examDate = date, pace = null, ownDeadline = true, reviewDays = 0, plan = null) }
+        updatePlanPreview()
+    }
+
+    override fun setDailyMost(most: DailyMost) {
+        updateSetup { it.copy(dailyMost = most, plan = null) }
         updatePlanPreview()
     }
 
@@ -155,7 +178,9 @@ class CourseViewModel(
                 reviewDays = setup.reviewDays,
                 kanaFirst = !knowsKana,
                 startLevel = setup.startLevel,
-                pace = setup.pace
+                pace = setup.pace,
+                ownDeadline = setup.ownDeadline,
+                most = setup.dailyMost
             )
             _state.value = ScreenState.Loading
             refresh()

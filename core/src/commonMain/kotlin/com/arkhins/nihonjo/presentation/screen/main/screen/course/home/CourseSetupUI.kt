@@ -8,6 +8,20 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.todayIn
 import com.arkhins.nihonjo.core.course.CoursePace
+import com.arkhins.nihonjo.core.course.DailyMost
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SelectableDates
+import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.fillMaxWidth
+import kotlinx.datetime.Instant
+import kotlinx.datetime.atStartOfDayIn
+import kotlinx.datetime.toLocalDateTime
+import com.arkhins.nihonjo.presentation.common.InvertedButton
+import com.arkhins.nihonjo.presentation.common.MultiplatformDialog
 import com.arkhins.nihonjo.core.course.KanaPerDay
 import com.arkhins.nihonjo.core.course.ReviewDaysChoices
 import androidx.compose.foundation.background
@@ -61,6 +75,8 @@ fun CourseSetupUI(
     onTargetSelected: (JlptLevel) -> Unit,
     onStartLevelSelected: (JlptLevel) -> Unit,
     onExamDateSelected: (LocalDate) -> Unit,
+    onOwnDeadlineSelected: (LocalDate) -> Unit,
+    onDailyMostChanged: (DailyMost) -> Unit,
     onOwnPaceSelected: (CoursePace) -> Unit,
     onKanjiWritingChanged: (Boolean) -> Unit,
     onReviewDaysSelected: (Int) -> Unit,
@@ -68,6 +84,14 @@ fun CourseSetupUI(
     onSave: () -> Unit,
     onCancel: () -> Unit
 ) {
+    var pickingDate by remember { mutableStateOf(false) }
+    if (pickingDate) {
+        OwnDatePicker(
+            initial = state.examDate.takeIf { state.ownDeadline },
+            onPicked = { pickingDate = false; onOwnDeadlineSelected(it) },
+            onDismiss = { pickingDate = false }
+        )
+    }
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             modifier = Modifier.fillMaxHeight().widthIn(max = CourseContentMaxWidth),
@@ -157,14 +181,25 @@ fun CourseSetupUI(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     state.examDates.forEach { date ->
-                        DateChoice(date.courseFormat(), state.pace == null && date == state.examDate) { onExamDateSelected(date) }
+                        DateChoice(
+                            date.courseFormat(),
+                            state.pace == null && !state.ownDeadline && date == state.examDate
+                        ) { onExamDateSelected(date) }
                     }
+                    // A date of your own to finish by.
+                    DateChoice(
+                        if (state.ownDeadline && state.pace == null) "Your date · ${state.examDate.courseFormat()}" else "Pick a date",
+                        state.ownDeadline && state.pace == null
+                    ) { pickingDate = true }
                     // Not sitting an exam: study at a pace of your own instead.
                     DateChoice("No exam date", state.pace != null) { onOwnPaceSelected(state.pace ?: CoursePace.Steady) }
                 }
                 EditorialNote(
-                    text = if (state.pace == null) "The JLPT is held on the first Sunday of July and December."
-                    else "No date to work towards: you choose how much to study each day.",
+                    text = when {
+                        state.pace != null -> "No date to work towards: you choose how much to study each day."
+                        state.ownDeadline -> "Your own date: everything is paced to be learned by then."
+                        else -> "The JLPT is held on the first Sunday of July and December."
+                    },
                     modifier = Modifier.padding(top = 4.dp)
                 )
             }
@@ -189,9 +224,9 @@ fun CourseSetupUI(
                 }
             }
 
-            // Review time is counted back from the exam, so it only applies with a date.
-            if (state.pace == null) item { EditorialSection("Review time", "復習") }
-            if (state.pace == null) item {
+            // Review time is counted back from the exam, so it only applies with an exam date.
+            if (state.pace == null && !state.ownDeadline) item { EditorialSection("Review time", "復習") }
+            if (state.pace == null && !state.ownDeadline) item {
                 val daysToExam = remember(state.examDate) {
                     Clock.System.todayIn(TimeZone.currentSystemDefault()).daysUntil(state.examDate)
                 }
@@ -219,6 +254,29 @@ fun CourseSetupUI(
                 )
             }
 
+            item { EditorialSection("Daily most", "上限") }
+            item {
+                Column(
+                    modifier = Modifier.padding(horizontal = EditorialMargin),
+                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    DailyMostRow("New kanji", KanjiMostChoices, state.dailyMost.kanji) {
+                        onDailyMostChanged(state.dailyMost.copy(kanji = it))
+                    }
+                    DailyMostRow("New words", WordsMostChoices, state.dailyMost.words) {
+                        onDailyMostChanged(state.dailyMost.copy(words = it))
+                    }
+                    DailyMostRow("Reading passages", ReadingMostChoices, state.dailyMost.reading) {
+                        onDailyMostChanged(state.dailyMost.copy(reading = it))
+                    }
+                }
+                EditorialNote(
+                    text = "The most you want a day, whatever the date asks. The plan below shows when you finish at it. " +
+                            "Changing it keeps everything you have learned and your streak.",
+                    modifier = Modifier.padding(top = 4.dp)
+                )
+            }
+
             item { EditorialSection("Writing", "書") }
             item {
                 PartCard(
@@ -232,7 +290,7 @@ fun CourseSetupUI(
             }
 
             item { EditorialSection("The plan", "計画") }
-            item { PlanSummary(state.startLevel, state.target, state.plan) }
+            item { PlanSummary(state.startLevel, state.target, state.plan, state.ownDeadline) }
 
             item {
                 Spacer(Modifier.height(24.dp))
@@ -303,7 +361,7 @@ private fun DateChoice(label: String, selected: Boolean, enabled: Boolean = true
 }
 
 @Composable
-private fun PlanSummary(start: JlptLevel, target: JlptLevel, plan: CoursePlan?) {
+private fun PlanSummary(start: JlptLevel, target: JlptLevel, plan: CoursePlan?, ownDeadline: Boolean) {
     val levels = JlptLevel.between(start, target)
     Column(
         modifier = Modifier.padding(horizontal = EditorialMargin),
@@ -337,6 +395,13 @@ private fun PlanSummary(start: JlptLevel, target: JlptLevel, plan: CoursePlan?) 
 
                         plan.ownPace -> ""
 
+                        plan.heldByDailyMost && plan.projectedFinish != null ->
+                            " At your daily most everything is learned by ${plan.projectedFinish.courseFormat()}, " +
+                                    "after ${if (ownDeadline) "your date" else "the planned finish"}."
+
+                        ownDeadline && plan.finishDate != null ->
+                            " Everything is learned by ${plan.finishDate.courseFormat()}."
+
                         plan.reviewDays > 0 && plan.finishDate != null ->
                             " New material finishes by ${plan.finishDate.courseFormat()}, and the last " +
                                     "${countOf(plan.reviewDays, "day")} before the exam are for review."
@@ -345,12 +410,77 @@ private fun PlanSummary(start: JlptLevel, target: JlptLevel, plan: CoursePlan?) 
                     },
             style = MaterialTheme.typography.bodyLarge
         )
+        if (plan.heldByDailyMost) {
+            Text(
+                text = "To finish by the date, raise the daily most or choose a later date.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error
+            )
+        }
         if (plan.vocabPerDay > 40) {
             Text(
                 text = "That is a heavy pace: three hours or more a day. A later exam date or a lower level makes it lighter.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.error
             )
+        }
+    }
+}
+
+private val KanjiMostChoices = listOf(3, 5, 8, 10, 15)
+private val WordsMostChoices = listOf(10, 15, 20, 30, 40)
+private val ReadingMostChoices = listOf(1, 2, 3, 5)
+
+/** One kind of new material and its daily most: no limit, or one of [choices]. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DailyMostRow(title: String, choices: List<Int>, value: Int?, onChange: (Int?) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            DateChoice("No limit", value == null) { onChange(null) }
+            choices.forEach { n -> DateChoice("$n", value == n) { onChange(n) } }
+        }
+    }
+}
+
+/** A date of the learner's own, in a pull-up calendar: any day from tomorrow on. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun OwnDatePicker(initial: LocalDate?, onPicked: (LocalDate) -> Unit, onDismiss: () -> Unit) {
+    val zone = TimeZone.UTC
+    val today = remember { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
+    val pickerState = rememberDatePickerState(
+        initialSelectedDateMillis = initial?.atStartOfDayIn(zone)?.toEpochMilliseconds(),
+        selectableDates = object : SelectableDates {
+            override fun isSelectableDate(utcTimeMillis: Long): Boolean =
+                Instant.fromEpochMilliseconds(utcTimeMillis).toLocalDateTime(zone).date > today
+        }
+    )
+    MultiplatformDialog(onDismissRequest = onDismiss) {
+        Column(Modifier.fillMaxWidth().padding(bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = "Your date",
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp)
+            )
+            DatePicker(state = pickerState, title = null, headline = null, showModeToggle = false)
+            val picked = pickerState.selectedDateMillis?.let { Instant.fromEpochMilliseconds(it).toLocalDateTime(zone).date }
+            Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
+                InvertedButton(
+                    onClick = { picked?.let(onPicked) },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = picked?.let { "Finish by ${it.courseFormat()}" } ?: "Choose a day",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+            TextButton(onClick = onDismiss, modifier = Modifier.padding(top = 8.dp)) {
+                Text("Cancel", fontWeight = FontWeight.Bold)
+            }
         }
     }
 }

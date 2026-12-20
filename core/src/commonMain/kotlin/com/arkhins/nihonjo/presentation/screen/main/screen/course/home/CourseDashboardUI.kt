@@ -395,6 +395,7 @@ fun CourseDashboardUI(
             Text(
                 text = when {
                     plan.ownPace -> if (plan.daysLeft == 1) " day left at your pace" else " days left at your pace"
+                    dashboard.settings.ownDeadline -> if (plan.daysLeft == 1) " day to your date" else " days to your date"
                     plan.daysLeft == 1 -> " day to the exam"
                     else -> " days to the exam"
                 },
@@ -487,6 +488,8 @@ fun CourseDashboardUI(
         )
     }
 
+    val readingLeft = dashboard.levels.firstOrNull { it.level == level }
+        ?.let { it.readingTotal - it.readingDone }?.coerceAtLeast(0) ?: 0
     val paceNote: @Composable () -> Unit = {
         Spacer(Modifier.height(4.dp))
         EditorialNote(
@@ -509,6 +512,14 @@ fun CourseDashboardUI(
             } else if (dashboard.extraBatchesToday > 0) {
                 "You studied ${countOf(dashboard.extraBatchesToday, "extra day")} today. The pace is worked out " +
                         "again tomorrow from what is left, so the days after get lighter."
+            } else if (plan.heldByDailyMost && plan.projectedFinish != null) {
+                "Your daily most holds the pace: at it, everything is learned by " +
+                        "${plan.projectedFinish.courseFormat()}, after " +
+                        "${if (dashboard.settings.ownDeadline) "your date" else "the planned finish"}. " +
+                        "A higher daily most or a later date in Change level or date catches up."
+            } else if (plan.kanjiPerDay + plan.vocabPerDay + plan.grammarPerDay == 0 && readingLeft > 0) {
+                "${level.label} is learned apart from ${countOf(readingLeft, "reading passage")}. " +
+                        "Read them, a few a day: the next level starts once every one is read."
             } else {
                 // Each new card brings reviews: say what the pace costs a day once they build up.
                 val minutes = dailyMinutes(plan.kanjiPerDay * (if (writes) 2 else 1) + plan.vocabPerDay + plan.grammarPerDay)
@@ -536,7 +547,8 @@ fun CourseDashboardUI(
             } else {
                 "${progress.kanjiStarted}/${progress.kanjiTotal} kanji · " +
                         "${progress.vocabStarted}/${progress.vocabTotal} words · " +
-                        "${progress.grammarLearned}/${progress.grammarTotal} grammar"
+                        "${progress.grammarLearned}/${progress.grammarTotal} grammar · " +
+                        "${progress.readingDone}/${progress.readingTotal} reading"
             },
             state = when (node.state) {
                 LevelNodeState.Done -> TileState.Done
@@ -612,13 +624,14 @@ private fun ExtraBatch.describe(): String {
 }
 
 private fun LevelProgress.toNode(current: JlptLevel): LevelNode {
-    val total = kanjiTotal + vocabTotal + grammarTotal
-    val started = kanjiLearned + vocabLearned + grammarLearned
+    // Reading is part of the level, as on Progress: a level is done once its passages are read too.
+    val total = kanjiTotal + vocabTotal + grammarTotal + readingTotal
+    val started = kanjiLearned + vocabLearned + grammarLearned + readingDone
     val fraction = if (total == 0) 0f else started.toFloat() / total
     val state = when {
-        level == current && fraction < 1f -> LevelNodeState.Current
-        // Easier levels than the current one are finished; harder ones wait.
-        level.number > current.number || fraction >= 1f -> LevelNodeState.Done
+        fraction >= 1f -> LevelNodeState.Done
+        // The current level, and an easier one with passages still to read, show how far they are.
+        level == current || level.number > current.number -> LevelNodeState.Current
         else -> LevelNodeState.Locked
     }
     return LevelNode(level.label, state, fraction)

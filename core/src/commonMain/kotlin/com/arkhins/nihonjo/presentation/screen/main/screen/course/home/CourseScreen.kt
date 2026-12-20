@@ -49,6 +49,8 @@ fun CourseScreen(
         onTargetSelected = { viewModel.selectTarget(it) },
         onStartLevelSelected = { viewModel.selectStartLevel(it) },
         onExamDateSelected = { viewModel.selectExamDate(it) },
+        onOwnDeadlineSelected = { viewModel.selectOwnDeadline(it) },
+        onDailyMostChanged = { viewModel.setDailyMost(it) },
         onOwnPaceSelected = { viewModel.selectOwnPace(it) },
         onKanjiWritingChanged = { viewModel.setKanjiWriting(it) },
         onReviewDaysSelected = { viewModel.setReviewDays(it) },

@@ -5,6 +5,7 @@ import kotlinx.datetime.LocalDate
 import com.arkhins.nihonjo.core.course.CourseDashboard
 import com.arkhins.nihonjo.core.course.CoursePace
 import com.arkhins.nihonjo.core.course.CoursePlan
+import com.arkhins.nihonjo.core.course.DailyMost
 import com.arkhins.nihonjo.core.course.JlptLevel
 
 interface CourseScreenContract {
@@ -17,6 +18,12 @@ interface CourseScreenContract {
         /** The level to begin at, for a learner who has already done the easier ones. */
         fun selectStartLevel(level: JlptLevel)
         fun selectExamDate(date: LocalDate)
+
+        /** A date of the learner's own to finish by, instead of a JLPT exam day. */
+        fun selectOwnDeadline(date: LocalDate)
+
+        /** The most new kanji, words and reading passages a day, whatever the date asks. */
+        fun setDailyMost(most: DailyMost)
 
         /** Study without an exam date, at this pace. */
         fun selectOwnPace(pace: CoursePace)
@@ -53,6 +60,9 @@ interface CourseScreenContract {
             val kanjiWriting: Boolean,
             /** Days kept free before the exam for review. */
             val reviewDays: Int,
+            /** [examDate] is the learner's own date, not a JLPT exam day. */
+            val ownDeadline: Boolean = false,
+            val dailyMost: DailyMost = DailyMost(),
             /** Can the learner read kana? Null until answered; the course can't start before that. */
             val knowsKana: Boolean?,
             /** Null while it is being counted. */

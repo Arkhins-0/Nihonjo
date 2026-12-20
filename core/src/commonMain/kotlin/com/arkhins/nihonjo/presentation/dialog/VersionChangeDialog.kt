@@ -80,7 +80,20 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.1.10", LocalDate(2026, 12, 20), latest = true) {
+                version("1.0.2.0", LocalDate(2026, 12, 20), latest = true) {
+                    """
+                    Improvements
+                    - A level is finished only when everything in it is done, its reading passages included: the next level starts after that
+                    - When only reading is left in a level, up to 5 passages a day so it's finished soon
+                    - Pick a date of your own to finish by, instead of a JLPT exam day
+                    - Daily most: the most new kanji, words and reading passages you want a day, whatever the date asks. The plan shows when you finish at it
+                    - Changing your plan keeps everything you have learned and your streak
+                    Bug fixes
+                    - The level path on Study counts reading, as Progress does, so a level no longer shows Done with passages unread
+                    - Saving your plan in a course that began with kana keeps its kana decks instead of making new ones
+                    """
+                }
+                version("1.0.1.10", LocalDate(2026, 12, 20)) {
                     """
                     Improvements
                     - Kanji lessons open with a picture and its story

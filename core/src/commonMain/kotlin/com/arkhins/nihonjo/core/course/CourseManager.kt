@@ -78,17 +78,19 @@ class CourseManager(
         examDate: LocalDate,
         reviewDays: Int = DefaultReviewDays,
         startLevel: JlptLevel = JlptLevel.N5,
-        pace: CoursePace? = null
+        pace: CoursePace? = null,
+        most: DailyMost = DailyMost()
     ): CoursePlan = withContext(Dispatchers.IO) {
         val work = JlptLevel.between(startLevel, target).map {
             LevelWork(
                 level = it,
                 kanji = appDataRepository.getKanjiForClassification(it.dbValue).size,
                 vocab = appDataRepository.getImportDeckWordsCount(it.dbValue),
-                grammar = content.grammar(it).size
+                grammar = content.grammar(it).size,
+                reading = content.reading(it).size
             )
         }
-        if (pace != null) planner.planOwnPace(work, pace) else planner.plan(examDate, work, reviewDays)
+        if (pace != null) planner.planOwnPace(work, pace, most) else planner.plan(examDate, work, reviewDays, most)
     }
 
     /**
@@ -103,7 +105,9 @@ class CourseManager(
         reviewDays: Int = DefaultReviewDays,
         kanaFirst: Boolean = false,
         startLevel: JlptLevel = JlptLevel.N5,
-        pace: CoursePace? = null
+        pace: CoursePace? = null,
+        ownDeadline: Boolean = false,
+        most: DailyMost = DailyMost()
     ) =
         withContext(Dispatchers.IO) {
             val previous = appPreferences.courseSettings.get()
@@ -129,7 +133,10 @@ class CourseManager(
                     .toMap()
             )
             // Kana first: a hiragana and a katakana deck, kept above the kanji decks.
-            val kanaIds = if (!kanaFirst) emptyList() else listOf(
+            // Saving the course again keeps the kana decks it already has, with their progress.
+            val existingKana = previous?.kanaDeckIds.orEmpty()
+                .takeIf { ids -> ids.size == 2 && ids.all { id -> letterRepository.getDecks().any { it.id == id } } }
+            val kanaIds = if (!kanaFirst) emptyList() else existingKana ?: listOf(
                 createKanaDeck("Hiragana", CharacterClassification.Kana.Hiragana.characters),
                 createKanaDeck("Katakana", CharacterClassification.Kana.Katakana.characters)
             ).also { ids ->
@@ -171,7 +178,11 @@ class CourseManager(
                 kanaFirst = kanaFirst,
                 kanaDeckIds = kanaIds,
                 startLevel = first.number,
-                ownPace = pace?.id
+                ownPace = pace?.id,
+                ownDeadline = ownDeadline && pace == null,
+                maxKanjiPerDay = most.kanji,
+                maxWordsPerDay = most.words,
+                maxReadingPerDay = most.reading
             )
             appPreferences.courseSettings.set(settings)
 
@@ -364,10 +375,12 @@ class CourseManager(
         fun vocabNewToday(level: JlptLevel): Int = settings.vocabDeckIds[level.number]?.let { vocabDecks[it] }
             ?.progressMap?.get(VocabPracticeType.Flashcard)?.newStartedToday ?: 0
 
-        // The level being learned today: the first one with anything not yet started.
+        // The level being learned today: the first one with anything not yet started, its reading
+        // passages included: the next level starts only once everything in this one is done.
         // What was started today still counts towards it, so the level and pace hold through the day.
         val todayLevel = levelProgress.firstOrNull {
-            it.kanjiLearned < it.kanjiTotal || it.vocabLearned < it.vocabTotal || it.grammarLearned < it.grammarTotal
+            it.kanjiLearned < it.kanjiTotal || it.vocabLearned < it.vocabTotal || it.grammarLearned < it.grammarTotal ||
+                    it.readingDone < it.readingTotal
         }?.level
         val remainingWork = levelProgress.map {
                 val startedToday = it.level == todayLevel
@@ -375,12 +388,16 @@ class CourseManager(
                     level = it.level,
                     kanji = it.kanjiTotal - it.kanjiLearned + if (startedToday) kanjiNewToday(it.level) else 0,
                     vocab = it.vocabTotal - it.vocabLearned + if (startedToday) vocabNewToday(it.level) else 0,
-                    grammar = it.grammarTotal - it.grammarLearned + if (startedToday) grammarNewToday else 0
+                    grammar = it.grammarTotal - it.grammarLearned + if (startedToday) grammarNewToday else 0,
+                    reading = it.readingTotal - it.readingDone
                 )
             }
         // No exam date: the learner's own pace. Otherwise paced to finish before the exam.
-        val plan = settings.pace?.let { planner.planOwnPace(remainingWork, it) }
-            ?: planner.plan(examDate = examDate, remaining = remainingWork, reviewDays = settings.reviewDaysOrDefault)
+        val plan = settings.pace?.let { planner.planOwnPace(remainingWork, it, settings.dailyMost) }
+            ?: planner.plan(
+                examDate = examDate, remaining = remainingWork, reviewDays = settings.reviewDaysOrDefault,
+                most = settings.dailyMost
+            )
         val currentLevel = plan.currentLevel
 
         val letterCourseDecks = levels.mapNotNull { settings.letterDeckIds[it.number]?.let(letterDecks::get) }
@@ -641,12 +658,10 @@ class CourseManager(
         // Reading keeps pace with the level: its passages are spread over the days the level has
         // left, as kanji and words are, so they're read by the time it is learned. Passages left
         // from levels already learned come on top, a couple a day, until they're read.
-        val readingLeft = currentProgress?.let { it.readingTotal - it.readingDone }?.coerceAtLeast(0) ?: 0
         val readingBacklog = levelProgress.filter { it.level.number > currentLevel.number }
             .sumOf { (it.readingTotal - it.readingDone).coerceAtLeast(0) }
-        val levelDays = plan.levelDaysLeft.coerceAtLeast(1)
-        pacedReadingGoal = ((readingLeft + levelDays - 1) / levelDays + min(ReadingCatchUpPerDay, readingBacklog))
-            .coerceAtLeast(1)
+        pacedReadingGoal = (plan.readingPerDay + min(ReadingCatchUpPerDay, readingBacklog))
+            .coerceAtMost(settings.maxReadingPerDay ?: Int.MAX_VALUE).coerceAtLeast(1)
 
         CourseDashboard(
             settings = settings,

@@ -276,9 +276,17 @@ data class CourseSettings(
      * ([LearnByWritingDefault], on for phones, off on desktop). Off: flashcards only, each new
      * one taught on a lesson card.
      */
-    val learnByWriting: Boolean? = null
+    val learnByWriting: Boolean? = null,
+    /** [examDate] is a date the learner chose for themselves, not a JLPT exam day. */
+    val ownDeadline: Boolean = false,
+    /** The most new kanji, words and reading passages a day, whatever the date asks. Null: no limit. */
+    val maxKanjiPerDay: Int? = null,
+    val maxWordsPerDay: Int? = null,
+    val maxReadingPerDay: Int? = null
 ) {
     val reviewDaysOrDefault: Int get() = reviewDays ?: DefaultReviewDays
+
+    val dailyMost: DailyMost get() = DailyMost(maxKanjiPerDay, maxWordsPerDay, maxReadingPerDay)
 
     val writes: Boolean get() = learnByWriting ?: LearnByWritingDefault
 
@@ -292,6 +300,14 @@ data class CourseSettings(
 
     /** Levels skipped as already known: their kanji count as met. */
     val skippedLevels: List<JlptLevel> get() = JlptLevel.entries.filter { it.number > start.number }
+}
+
+/**
+ * The most new material a day the learner wants, whatever the date asks for. The course never
+ * goes over it; when that means finishing after the date, the plan says so. Null: no limit.
+ */
+data class DailyMost(val kanji: Int? = null, val words: Int? = null, val reading: Int? = null) {
+    val isSet: Boolean get() = kanji != null || words != null || reading != null
 }
 
 /** A daily amount of new material for a learner with no exam date. */
@@ -358,9 +374,11 @@ data class LevelWork(
     val level: JlptLevel,
     val kanji: Int,
     val vocab: Int,
-    val grammar: Int
+    val grammar: Int,
+    /** Reading passages still to read: a level isn't finished, and the next doesn't start, until they are. */
+    val reading: Int = 0
 ) {
-    val isEmpty: Boolean get() = kanji <= 0 && vocab <= 0 && grammar <= 0
+    val isEmpty: Boolean get() = kanji <= 0 && vocab <= 0 && grammar <= 0 && reading <= 0
 }
 
 /**
@@ -389,7 +407,13 @@ data class CoursePlan(
     /** The finish date has passed with material left, so new material now runs up to the exam. */
     val behindSchedule: Boolean = false,
     /** No exam date: the learner set the pace, and [daysLeft] is the days left to finish at it. */
-    val ownPace: Boolean = false
+    val ownPace: Boolean = false,
+    /** The reading passages a day for the current level. */
+    val readingPerDay: Int = 0,
+    /** When every level is learned at this plan's amounts a day, daily most included. */
+    val projectedFinish: LocalDate? = null,
+    /** The daily most holds the pace below what the date needs: [projectedFinish] is after [finishDate]. */
+    val heldByDailyMost: Boolean = false
 ) {
     /** Days kept free before the exam for review. */
     val reviewDays: Int get() = daysLeft - studyDaysLeft
