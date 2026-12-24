@@ -164,7 +164,7 @@ const val SideBySideSource = "SonnaKanji"
 /**
  * The first page's card when the alpha has a picture with a story for the kanji: the picture on
  * the left, the kanji on the right drawn from its strokes with each part in its colour, and the
- * picture's story in a bar under them, beside the kanji's tile.
+ * picture's story in a line under them, across the card and centred.
  */
 @Composable
 fun SideBySidePictureCard(
@@ -189,7 +189,7 @@ fun SideBySidePictureCard(
         Row(verticalAlignment = Alignment.CenterVertically) {
             // A book's picture is grey on white: kept on its white, with round corners.
             Box(Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(18.dp)), contentAlignment = Alignment.Center) {
-                if (bitmap != null) Image(bitmap, null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+                if (bitmap != null) Image(bitmap, "Picture of $character", contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
             }
             Canvas(Modifier.weight(1f).aspectRatio(1f).padding(6.dp)) {
                 val s = size.minDimension / KanjiSize
@@ -202,26 +202,15 @@ fun SideBySidePictureCard(
                 }
             }
         }
+        // The picture's story as a line under both, across the card and centred.
         picture.hint?.takeIf { it.isNotBlank() }?.let { story ->
-            Row(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-                    .background(MaterialTheme.colorScheme.surfaceContainerLowest).padding(10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(tint.color),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(character, color = Color.White, fontFamily = MaterialTheme.japaneseFontFamily, fontWeight = FontWeight.Bold, fontSize = 19.sp)
-                }
-                Text(
-                    text = story,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(start = 12.dp)
-                )
-            }
+            Text(
+                text = story,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp)
+            )
         }
     }
 }

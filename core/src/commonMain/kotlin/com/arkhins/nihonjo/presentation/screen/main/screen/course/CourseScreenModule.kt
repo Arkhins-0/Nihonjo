@@ -55,7 +55,8 @@ val courseScreenModule = module {
             viewModelScope = it.component1(),
             content = get(),
             readingProgress = get(),
-            knownWords = get()
+            knownWords = get(),
+            courseManager = get()
         )
     }
 

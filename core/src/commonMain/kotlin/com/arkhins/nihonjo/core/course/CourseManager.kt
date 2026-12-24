@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDate
 import com.arkhins.nihonjo.core.app_data.AppDataRepository
-import com.arkhins.nihonjo.core.app_data.Sentence
 import com.arkhins.nihonjo.core.japanese.CharacterClassification
 import com.arkhins.nihonjo.core.japanese.isKanji
 import com.arkhins.nihonjo.core.srs.DailyLeftover
@@ -477,12 +476,43 @@ class CourseManager(
         fun <T> budgeted(progress: SrsDeckProgress<T>?, budget: Int): List<T> =
             progress?.let { it.new.take((budget - it.newStartedToday).coerceAtLeast(0)) }.orEmpty()
 
+        // Kanji met so far. Met kanji include those marked as known, as KnownKanji has them, so
+        // this agrees with the word cards and the furigana help.
+        val metKanji: Set<Char> = letterData.decks.asSequence()
+            .flatMap { deck -> deck.progressMap.values.asSequence().flatMap { it.done.asSequence() + it.due.asSequence() } }
+            .mapNotNull { it.singleOrNull() }
+            .toSet() + skippedLevelKanji(settings) + knownKanji.get().orEmpty()
+
+        // A passage opens once 95% of its kanji are met (see kanjiToGoBeforeReading). Only the
+        // kanji of this level and the easier ones count; harder ones are read from their furigana.
+        val levelKanji: Set<Char> = levels.filter { it.number >= currentLevel.number }
+            .mapNotNull { settings.letterDeckIds[it.number]?.let(letterDecks::get) }
+            .flatMap { deck -> deck.items.mapNotNull { it.singleOrNull() } }
+            .toSet()
+        val unreadReadingList = readingProgress.unread(levelProgress, currentLevel)
+        // When no unread passage can be read yet, the kanji that open the one closest to opening
+        // are taught first. The kanji come by theme (seasons, times of day...), and those themes
+        // often aren't in the passages: "Opens after 3 more kanji" then stayed at 3 however many
+        // kanji were studied.
+        val readingFirst: List<String> = if (
+            unreadReadingList.any { (level, passage) ->
+                level != currentLevel || kanjiThatOpenReading(passage.text, metKanji, levelKanji + metKanji).isEmpty()
+            }
+        ) emptyList() else unreadReadingList
+            .map { kanjiThatOpenReading(it.second.text, metKanji, levelKanji + metKanji) }
+            .minByOrNull { it.size }.orEmpty().map { it.toString() }
+        fun SrsDeckData<LetterPracticeType, String>.courseNew(): List<String> {
+            val new = learnNew()
+            val first = readingFirst.filter { it in new }
+            return first + new.filterNot { it in first }
+        }
+
         // New cards come from the current level only; reviews from every course level.
         fun kanjiToday(type: LetterPracticeType): TodayCards<String> {
             val left = letterData.dailyProgress.leftoversByPracticeTypeMap[type]
             return TodayCards(
                 new = budgeted(
-                    letterCurrentDeck?.let { deck -> deck.progressMap[type]?.copy(new = deck.learnNew()) },
+                    letterCurrentDeck?.let { deck -> deck.progressMap[type]?.copy(new = deck.courseNew()) },
                     courseKanjiBudget
                 )
                     .map { it to letterCurrentDeck!!.id },
@@ -495,12 +525,7 @@ class CourseManager(
         // today, those with the newest kanji first. Then words written in kana only, then the rest:
         // those are taught and asked in kana until their kanji are met, then taught once more with
         // them (CourseWordForms). Today's kanji count as met whether or not they have been studied
-        // yet, so the order stays the same all day. Met kanji include those marked as known, as
-        // KnownKanji has them, so this agrees with the word cards and the furigana help.
-        val metKanji: Set<Char> = letterData.decks.asSequence()
-            .flatMap { deck -> deck.progressMap.values.asSequence().flatMap { it.done.asSequence() + it.due.asSequence() } }
-            .mapNotNull { it.singleOrNull() }
-            .toSet() + skippedLevelKanji(settings) + knownKanji.get().orEmpty()
+        // yet, so the order stays the same all day.
         // The unit: today's new kanji, studied first.
         val unitKanji: List<String> = if (holdNewCards) emptyList() else kanjiToday(learnType).new.map { it.first }
         val readableKanji = metKanji + unitKanji.mapNotNull { it.singleOrNull() }
@@ -618,17 +643,14 @@ class CourseManager(
         // count), as reading with ease needs about 95% of a text known. Only the kanji of this
         // level and the easier ones count; harder ones are read from their furigana. Short
         // passages open early in a level, long ones later. Passages of finished levels stay open.
-        val taughtKanji: Set<Char> = levels.filter { it.number >= currentLevel.number }
-            .mapNotNull { settings.letterDeckIds[it.number]?.let(letterDecks::get) }
-            .flatMap { deck -> deck.items.mapNotNull { it.singleOrNull() } }
-            .toSet() + readableKanji
+        val taughtKanji: Set<Char> = levelKanji + readableKanji
         fun kanjiToGo(reading: Pair<JlptLevel, ReadingPassage>): Int =
             if (reading.first != currentLevel) 0
             else kanjiToGoBeforeReading(reading.second.text, readableKanji, taughtKanji)
         // The easiest unread passage that can be read now. One passage using kanji still to come
         // used to hold back all the others behind it; it now waits its turn while they are read.
         // When none can be read yet, the one closest to opening is shown with what it waits for.
-        val unreadReadings = readingProgress.unread(levelProgress, currentLevel).map { it to kanjiToGo(it) }
+        val unreadReadings = unreadReadingList.map { it to kanjiToGo(it) }
         val candidateReading = (unreadReadings.firstOrNull { it.second == 0 } ?: unreadReadings.minByOrNull { it.second })
         val readingKanjiToGo = candidateReading?.second?.takeIf { it > 0 }
         val readingHeld = kanaStage || readingKanjiToGo != null
@@ -689,6 +711,7 @@ class CourseManager(
             kanaReview = kanaReview,
             kanaStage = kanaStage,
             readingKanjiToGo = readingKanjiToGo.takeUnless { kanaStage },
+            passageKanjiToGo = unreadReadings.filter { it.second > 0 }.associate { it.first.second.id to it.second },
             catchUp = if (catchUp) CatchUp(reviews = reviewsWaiting, resumesBelow = resumesBelow) else null,
             streak = streaks.currentStreak(today),
             longestStreak = streaks.maxOfOrNull { it.length } ?: 0,
@@ -710,15 +733,24 @@ class CourseManager(
      * newest kanji the learner can read and no kanji they haven't met. The same all day, before
      * and after the lessons, as they depend only on which kanji are met or new today.
      */
-    private suspend fun unitSentences(kanjiOrder: Map<Char, Int>, readable: Set<Char>, round: Int = 0): List<Sentence> {
+    private suspend fun unitSentences(kanjiOrder: Map<Char, Int>, readable: Set<Char>, round: Int = 0): List<UnitSentence> {
         val newest = readable.filter { it in kanjiOrder }.sortedByDescending { kanjiOrder[it] }.take(UnitSentenceCount)
-        val picked = mutableListOf<Sentence>()
+        val picked = mutableListOf<UnitSentence>()
         for (kanji in newest) {
             // The shortest first; in a later round the next one, going round when a kanji has few.
             val fitting = appDataRepository.getSentencesWithText(kanji.toString(), 0, 80)
-                .filter { it.value.length in 5..26 && !it.value.hasUnmetKanji(readable) && picked.none { p -> p.value == it.value } }
+                .filter { it.value.length in 5..26 && !it.value.hasUnmetKanji(readable) && picked.none { p -> p.sentence.value == it.value } }
                 .sortedBy { it.value.length }
-            if (fitting.isNotEmpty()) picked += fitting[round % fitting.size]
+            if (fitting.isEmpty()) continue
+            // Each is asked as on the test: the word with the kanji underlined, its reading picked
+            // from four. Reading them alone taught little. Sentences whose word can't be asked
+            // (a reading the dictionary doesn't agree with) give way to the next that can.
+            val start = round % fitting.size
+            val tried = (fitting.indices).map { fitting[(start + it) % fitting.size] }.take(8)
+            val asked = tried.firstNotNullOfOrNull { sentence ->
+                readingQuestion(sentence, kanji, appDataRepository)?.let { UnitSentence(sentence, it) }
+            }
+            picked += asked ?: UnitSentence(fitting[start])
         }
         return picked
     }

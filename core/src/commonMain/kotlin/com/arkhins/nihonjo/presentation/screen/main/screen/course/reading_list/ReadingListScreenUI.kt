@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.ui.draw.alpha
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,7 +38,11 @@ fun ReadingListScreenUI(
 
     CoursePage(
         title = "${level.label} reading",
-        subtitle = loaded?.let { "${it.readCount} of ${it.items.size} read · unread first, fewest new words on top" },
+        subtitle = loaded?.let { state ->
+            val locked = state.items.count { it.locked != null }
+            "${state.readCount} of ${state.items.size} read" +
+                    if (locked > 0) " · $locked open as you learn their kanji" else " · unread first, fewest new words on top"
+        },
         glyph = "読",
         onBack = navigateBack
     ) {
@@ -53,24 +59,34 @@ fun ReadingListScreenUI(
             }
 
             else -> items(loaded.items, key = { it.id }) { passage ->
+                val locked = passage.locked
                 CourseRow(
                     title = passage.title,
-                    description = readingKindLabel(passage.kind) + when (passage.newWords) {
+                    // A passage the course hasn't opened says what it waits for, and stays shut:
+                    // its questions are the test of the kanji still to come.
+                    description = locked ?: (readingKindLabel(passage.kind) + when (passage.newWords) {
                         null -> ""
                         0 -> " · every word studied"
                         1 -> " · 1 new word"
                         else -> " · ${passage.newWords} new words"
-                    },
-                    modifier = Modifier.padding(horizontal = 16.dp),
+                    }),
+                    modifier = Modifier.padding(horizontal = 16.dp).alpha(if (locked != null) 0.55f else 1f),
                     // Reading is the sentences green: a 読 tile, or 知 for a notice to search.
                     glyph = if (passage.kind == "notice") "知" else "読",
                     tint = StudyTint.Sentences,
-                    onClick = { onPassageClick(passage) },
+                    onClick = if (locked != null) null else ({ onPassageClick(passage) }),
                     trailing = {
                       Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         // New or Updated after a lesson download, until opened.
-                        ContentBadgeChip(passage.id)
-                        if (passage.bestScore != null) {
+                        if (locked == null) ContentBadgeChip(passage.id)
+                        if (locked != null) {
+                            Icon(
+                                imageVector = Icons.Rounded.Lock,
+                                contentDescription = "Locked",
+                                modifier = Modifier.size(18.dp),
+                                tint = MaterialTheme.colorScheme.outline
+                            )
+                        } else if (passage.bestScore != null) {
                             Text(
                                 text = "${passage.bestScore} / ${passage.questions}",
                                 style = MaterialTheme.typography.titleSmall,

@@ -227,7 +227,8 @@ private fun CourseSection(navigation: MainNavigationState, wide: Boolean) {
         }
         fullLine {
             EditorialNote(
-                "Everything here can be opened and read. New cards for practice only come from the level you are learning now.",
+                "Decks and grammar can be looked through any time. A reading passage opens when the course opens it, " +
+                        "once you know its kanji, so its questions stay a real test. New cards only come from the level you are learning now.",
                 Modifier.padding(top = 8.dp)
             )
         }

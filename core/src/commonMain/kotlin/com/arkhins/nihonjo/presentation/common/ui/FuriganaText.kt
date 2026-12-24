@@ -29,6 +29,9 @@ import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import com.arkhins.nihonjo.core.app_data.data.FuriganaString
@@ -51,7 +54,9 @@ fun FuriganaText(
      * Parts (indices into the string's compounds) whose furigana always shows in [color],
      * whatever [annotationColor] is: the readings of kanji the learner hasn't met yet.
      */
-    alwaysShownParts: Set<Int> = emptySet()
+    alwaysShownParts: Set<Int> = emptySet(),
+    /** Parts without a reading drawn underlined, as the test underlines the word it asks about. */
+    underlinedParts: Set<Int> = emptySet()
 ) {
 
     val coloredTextStyle = textStyle.copy(color)
@@ -59,7 +64,7 @@ fun FuriganaText(
     val shownAnnotationStyle = annotationTextStyle.copy(color)
 
     BasicText(
-        text = getFuriganaAnnotatedString(furiganaString),
+        text = getFuriganaAnnotatedString(furiganaString, underlinedParts),
         inlineContent = getInlineContent(
             furiganaString = furiganaString,
             contentTextStyle = coloredTextStyle,
@@ -133,10 +138,12 @@ private fun FuriganaString.joinedReadings(): FuriganaString {
     return FuriganaString(out)
 }
 
-private fun getFuriganaAnnotatedString(furiganaString: FuriganaString): AnnotatedString {
+private fun getFuriganaAnnotatedString(furiganaString: FuriganaString, underlined: Set<Int> = emptySet()): AnnotatedString {
     return buildAnnotatedString {
         furiganaString.compounds.forEachIndexed { index, furigana ->
-            if (furigana.annotation == null) {
+            if (furigana.annotation == null && index in underlined) {
+                withStyle(SpanStyle(textDecoration = TextDecoration.Underline)) { append(furigana.text) }
+            } else if (furigana.annotation == null) {
                 append(furigana.text)
             } else {
                 /*

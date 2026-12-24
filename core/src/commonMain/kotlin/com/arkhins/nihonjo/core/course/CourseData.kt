@@ -8,7 +8,6 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
-import com.arkhins.nihonjo.core.app_data.Sentence
 
 /** JLPT levels from the easiest; [number] is the N in "N5". */
 enum class JlptLevel(val number: Int) {
@@ -484,6 +483,8 @@ data class CourseDashboard(
     val kanaStage: Boolean = false,
     /** Reading waits until this many more kanji of its passage are met; null when it is open. */
     val readingKanjiToGo: Int? = null,
+    /** The level's unread passages still waiting for kanji, by id: how many more kanji each needs. */
+    val passageKanjiToGo: Map<String, Int> = emptyMap(),
     /** Reviews have piled up, so no new cards today; null on a normal day. */
     val catchUp: CatchUp? = null,
     /** Days in a row with reviews, counting today or up to yesterday. */
@@ -495,7 +496,7 @@ data class CourseDashboard(
     /** Today's new words that the kanji open: written with kanji, every one of them met. */
     val unlockedWords: List<String> = emptyList(),
     /** Today's sentences, built from kanji already met; empty once read or when there are none. */
-    val unitSentences: List<Sentence> = emptyList(),
+    val unitSentences: List<UnitSentence> = emptyList(),
     val sentencesDoneToday: Boolean = false,
     /** Today's conversation, from the level being learned; null in the kana stage. */
     val dialogue: DayDialogue? = null

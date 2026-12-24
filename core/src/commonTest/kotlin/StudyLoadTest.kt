@@ -1,6 +1,7 @@
 import com.arkhins.nihonjo.core.course.CatchUpMinimum
 import com.arkhins.nihonjo.core.course.catchUpAt
 import com.arkhins.nihonjo.core.course.dailyMinutes
+import com.arkhins.nihonjo.core.course.kanjiThatOpenReading
 import com.arkhins.nihonjo.core.course.kanjiToGoBeforeReading
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -18,6 +19,14 @@ class StudyLoadTest {
         // 朝 is written twice, so meeting it opens the most.
         assertEquals(1, kanjiToGoBeforeReading(text, "私毎六時飯食".toSet(), taught))
         assertEquals(3, kanjiToGoBeforeReading(text, "私毎六時".toSet(), taught))
+    }
+
+    @Test
+    fun theKanjiThatOpenAPassageAreNamedMostWrittenFirst() {
+        // These are what the course teaches first while no passage can be read.
+        assertEquals(listOf('朝'), kanjiThatOpenReading(text, "私毎六時飯食".toSet(), taught))
+        assertEquals(listOf('朝', '飯', '食'), kanjiThatOpenReading(text, "私毎六時".toSet(), taught))
+        assertEquals(emptyList(), kanjiThatOpenReading(text, taught, taught))
     }
 
     @Test

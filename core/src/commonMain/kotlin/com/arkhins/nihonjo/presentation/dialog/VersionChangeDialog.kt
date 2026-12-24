@@ -80,7 +80,17 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.2.0", LocalDate(2026, 12, 20), latest = true) {
+                version("1.0.2.1", LocalDate(2026, 12, 24), latest = true) {
+                    """
+                    Improvements
+                    - The course's sentences are asked as on the test: a word is underlined and you pick how it's read
+                    - In Library, a course reading passage stays locked until the course opens it, and says what it waits for
+                    - The kanji picture page has the picture's story in one centred line under the picture
+                    Bug fixes
+                    - Reading no longer stays at "Opens after 3 more kanji": the kanji that open the next passage are taught first
+                    """
+                }
+                version("1.0.2.0", LocalDate(2026, 12, 20)) {
                     """
                     Improvements
                     - A level is finished only when everything in it is done, its reading passages included: the next level starts after that

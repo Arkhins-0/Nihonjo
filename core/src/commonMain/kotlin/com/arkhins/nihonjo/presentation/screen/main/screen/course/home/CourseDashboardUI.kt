@@ -253,10 +253,13 @@ fun CourseDashboardUI(
             )
         },
         // Then the day's reading and listening: input last, once the new words are met.
-        // A few sentences made only of kanji already met: the unit's words in use.
+        // A few sentences made only of kanji already met, each asked as the test's first question:
+        // how the underlined word with a new kanji is read.
         StudyPart(
             glyph = "句", title = "Sentences",
             detail = if (dashboard.sentencesDoneToday) "Done for today"
+            else if (dashboard.unitSentences.any { it.question != null })
+                "${countOf(dashboard.unitSentences.size, "sentence")} · read the underlined word"
             else "${countOf(dashboard.unitSentences.size, "sentence")} with your kanji",
             hasWork = dashboard.unitSentences.isNotEmpty(),
             tint = StudyTint.Sentences,

@@ -14,20 +14,27 @@ const val ReadableShare = 0.95
  * the kanji of harder levels are read from their furigana, as on the test papers. The kanji
  * written most often are counted first, so this is the fewest that would open it.
  */
-fun kanjiToGoBeforeReading(text: String, met: Set<Char>, taught: Set<Char>): Int {
+fun kanjiToGoBeforeReading(text: String, met: Set<Char>, taught: Set<Char>): Int =
+    kanjiThatOpenReading(text, met, taught).size
+
+/**
+ * The kanji [kanjiToGoBeforeReading] counts: the fewest unmet kanji that open [text], the one
+ * written most often first. Empty when it can be read already.
+ */
+fun kanjiThatOpenReading(text: String, met: Set<Char>, taught: Set<Char>): List<Char> {
     val counted = stripFuriganaMarkup(text).filter { it in taught }
-    if (counted.isEmpty()) return 0
+    if (counted.isEmpty()) return emptyList()
     val needed = ceil(counted.length * ReadableShare).toInt()
     var known = counted.count { it in met }
-    if (known >= needed) return 0
-    val unmet = counted.filter { it !in met }.groupingBy { it }.eachCount().values.sortedDescending()
-    var toGo = 0
-    for (times in unmet) {
+    if (known >= needed) return emptyList()
+    val unmet = counted.filter { it !in met }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }
+    val opening = mutableListOf<Char>()
+    for ((kanji, times) in unmet) {
         known += times
-        toGo++
+        opening += kanji
         if (known >= needed) break
     }
-    return toGo
+    return opening
 }
 
 /**
