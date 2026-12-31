@@ -829,7 +829,7 @@ private fun ResultsUI(
             when (val mistakes = state.mistakes) {
                 MistakesState.Idle -> {
                     EditorialNote(
-                        "Send the words and grammar you got wrong back to today's reviews. " +
+                        "Send the words you got wrong back to today's reviews. " +
                                 "Only items you've already started are sent; new ones keep their place."
                     )
                     InvertedButton(

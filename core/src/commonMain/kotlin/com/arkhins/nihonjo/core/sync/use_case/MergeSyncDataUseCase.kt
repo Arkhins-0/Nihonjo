@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.core.sync.use_case
 
+import com.arkhins.nihonjo.core.course.KeptStudyDays
 import com.arkhins.nihonjo.core.ApiRequestIssue
 import com.arkhins.nihonjo.core.backup.BackupManager
 import com.arkhins.nihonjo.core.course.ConfusionNotes
@@ -27,7 +28,8 @@ import com.arkhins.nihonjo.core.userdata.db.Vocab_deck_entry
  *
  * Decks with the same name become one deck holding the cards of both; every review from each side
  * is kept, and each card keeps the memory state of its latest review. Reading scores, exam results,
- * confusion notes and the words taught in kana are joined too. Other settings come from the account.
+ * confusion notes, the words taught in kana, saved sentences, days studied without reviews and kanji
+ * marked as known are joined too. Other settings come from the account.
  *
  * This device's data is saved to a file first and put back if any step fails, so a failed merge
  * leaves the device as it was.
@@ -63,7 +65,9 @@ class DefaultMergeSyncDataUseCase(
         val courseProgress: CourseProgress,
         val examHistory: ExamHistory,
         val confusionNotes: ConfusionNotes,
-        val readerSentences: ReaderSentenceBook
+        val readerSentences: ReaderSentenceBook,
+        val otherStudyDays: List<String>,
+        val knownLetters: Set<String>
     )
 
     override suspend fun invoke(): MergeSyncResult {
@@ -131,7 +135,9 @@ class DefaultMergeSyncDataUseCase(
             courseProgress = appPreferences.courseProgress.get(),
             examHistory = appPreferences.examHistory.get(),
             confusionNotes = appPreferences.confusionNotes.get(),
-            readerSentences = appPreferences.readerSentences.get()
+            readerSentences = appPreferences.readerSentences.get(),
+            otherStudyDays = appPreferences.otherStudyDays.get(),
+            knownLetters = appPreferences.knownItems.get().letters
         )
     }
 
@@ -252,6 +258,15 @@ class DefaultMergeSyncDataUseCase(
 
         // Sentences saved in Read anything: both sides', the later one for a word saved on both.
         appPreferences.readerSentences.set(appPreferences.readerSentences.get().mergedWith(local.readerSentences))
+
+        // Days studied without card reviews (tests, listening) on either side, so no streak breaks.
+        appPreferences.otherStudyDays.set(
+            (appPreferences.otherStudyDays.get() + local.otherStudyDays).distinct().sorted().takeLast(KeptStudyDays)
+        )
+        // Kanji marked as known on either side. Words marked known are kept by card id, which a merge
+        // renumbers, so those stay as the account has them.
+        val known = appPreferences.knownItems.get()
+        appPreferences.knownItems.set(known.copy(letters = known.letters + local.knownLetters))
     }
 
     private companion object {

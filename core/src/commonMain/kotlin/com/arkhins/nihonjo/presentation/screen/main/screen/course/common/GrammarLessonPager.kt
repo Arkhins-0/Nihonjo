@@ -330,7 +330,8 @@ private fun SentenceCard(
     label: String? = null
 ) {
     val known = LocalKnownKanji.current
-    val pieces = remember(ja, keys, known) { scenePieces(ja, keys, known) }
+    val met = LocalMetKanji.current
+    val pieces = remember(ja, keys, known, met) { scenePieces(ja, keys, known, met) }
     val speech = koinInject<JapaneseSpeech>()
     val speakText = remember(ja) { speakTextOfMarkup(ja) }
     val shape = RoundedCornerShape(20.dp)

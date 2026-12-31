@@ -6,14 +6,12 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
-import com.arkhins.nihonjo.core.course.GrammarReviewManager
 import com.arkhins.nihonjo.core.srs.LetterPracticeType
 import com.arkhins.nihonjo.core.srs.SrsCardRepository
 import com.arkhins.nihonjo.core.srs.SrsScheduler
 import com.arkhins.nihonjo.core.srs.VocabPracticeType
 import com.arkhins.nihonjo.core.time.TimeUtils
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
-import kotlin.time.Duration
 
 /** Finished tests, stored with the settings so they go into backups and sync. */
 class ExamHistoryManager(
@@ -118,22 +116,21 @@ class ExamHistoryManager(
 data class MistakesSent(val sent: Int, val notStudied: Int)
 
 /**
- * Sends wrong answers back to review, the way practice does with "Again": the card goes into
- * relearning and shows in today's reviews. Only items already studied are touched; new items
+ * Sends wrong kanji and words back to review, the way practice does with "Again": the card goes
+ * into relearning and shows in today's reviews. Only items already studied are touched; new items
  * keep their place in the new-card flow and don't count against today's limits. No review
- * history is added for kanji and words, since a test isn't a practice session.
+ * history is added, since a test isn't a practice session. Grammar is learned once and never
+ * reviewed, so a grammar mistake isn't sent anywhere.
  */
 class ExamMistakes(
     private val srsCards: SrsCardRepository,
     private val srsScheduler: SrsScheduler,
-    private val grammarReviews: GrammarReviewManager,
     private val timeUtils: TimeUtils
 ) {
 
     suspend fun sendToReview(sources: List<ExamSource>): MistakesSent = withContext(Dispatchers.IO) {
         var sent = 0
         var notStudied = 0
-        var grammarIds: Set<String>? = null
 
         sources.distinct().forEach { source ->
             val done = when (source) {
@@ -141,20 +138,13 @@ class ExamMistakes(
                     listOf(LetterPracticeType.Reading, LetterPracticeType.Writing).map { it.toSrsKey(source.character) }
                 )
 
+                // The reading quiz first: once a word has one, its flashcard is no longer asked.
                 is ExamSource.Word -> again(
-                    listOf(VocabPracticeType.Flashcard, VocabPracticeType.ReadingPicker, VocabPracticeType.Writing)
+                    listOf(VocabPracticeType.ReadingPicker, VocabPracticeType.Flashcard, VocabPracticeType.Writing)
                         .map { it.toSrsKey(source.id) }
                 )
 
-                is ExamSource.Grammar -> {
-                    val ids = grammarIds ?: grammarReviews.learnedIds().also { grammarIds = it }
-                    if (source.pointId in ids) {
-                        grammarReviews.record(source.pointId, correct = false, mistakes = 1, duration = Duration.ZERO)
-                        true
-                    } else false
-                }
-
-                ExamSource.None -> null
+                is ExamSource.Grammar, ExamSource.None -> null
             }
             when (done) {
                 true -> sent++

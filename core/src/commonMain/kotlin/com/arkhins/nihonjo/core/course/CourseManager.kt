@@ -276,6 +276,9 @@ class CourseManager(
         /** Example sentences in a day's unit. */
         const val UnitSentenceCount = 3
 
+        /** Of those, how many are for the newest kanji; the rest are for older ones, different each day. */
+        const val NewestSentenceKanji = 2
+
         /** Passages a day, on top of the level's own, read from levels already learned. */
         const val ReadingCatchUpPerDay = 2
     }
@@ -307,9 +310,10 @@ class CourseManager(
         if (deckMissing && !repairingDecks) {
             repairingDecks = true
             try {
+                // Everything the learner chose is kept, the daily maximums and own deadline too.
                 start(
                     target, examDate, settings.writes, settings.reviewDaysOrDefault, settings.kanaFirst,
-                    settings.start, settings.pace
+                    settings.start, settings.pace, ownDeadline = settings.ownDeadline, most = settings.dailyMost
                 )
             } finally {
                 repairingDecks = false
@@ -392,10 +396,11 @@ class CourseManager(
                 )
             }
         // No exam date: the learner's own pace. Otherwise paced to finish before the exam.
-        val plan = settings.pace?.let { planner.planOwnPace(remainingWork, it, settings.dailyMost) }
+        // Days counted from the study day, so the pace doesn't jump at midnight before the reset.
+        val plan = settings.pace?.let { planner.planOwnPace(remainingWork, it, settings.dailyMost, today) }
             ?: planner.plan(
                 examDate = examDate, remaining = remainingWork, reviewDays = settings.reviewDaysOrDefault,
-                most = settings.dailyMost
+                most = settings.dailyMost, today = today
             )
         val currentLevel = plan.currentLevel
 
@@ -438,16 +443,14 @@ class CourseManager(
         // Reviews before new cards: when reviews have piled up (back after days away, or a pace
         // too fast to keep), new cards wait until the pile is down. Each new card brings about
         // ten reviews a day once it is going, so adding more to a backlog only makes it grow.
-        val dueGrammar = grammarCards.count { (id, card) ->
-            grammarReviews.isDue(card, today, resetTime) && content.levelOfId(id) in levels
-        }
         val reviewsWaiting = letterCourseDecks.sumOf { deck ->
             deck.progressMap[LetterPracticeType.Reading]?.due.orEmpty().size +
                     (if (settings.writes) deck.progressMap[LetterPracticeType.Writing]?.due.orEmpty().size else 0)
         } + vocabCourseDecks.sumOf { deck ->
             (deck.progressMap[VocabPracticeType.ReadingPicker]?.due.orEmpty() + deck.firstWordQuizzes()).distinct().size
-        } + dueGrammar
-        val newPerDay = plan.kanjiPerDay * (if (settings.writes) 2 else 1) + plan.vocabPerDay + plan.grammarPerDay
+        }
+        // Grammar is learned once and never reviewed, so new grammar adds no reviews.
+        val newPerDay = plan.kanjiPerDay * (if (settings.writes) 2 else 1) + plan.vocabPerDay
         val resumesBelow = catchUpAt(newPerDay)
         val catchUp = !holdNew && reviewsWaiting >= resumesBelow
         // New cards held: on exam day, in the kana stage, and on a catch-up day.
@@ -545,7 +548,7 @@ class CourseManager(
         fun newestKanji(cardId: Long): Int =
             wordWriting[cardId]?.takeIf { it.isOpened() }?.maxOfOrNull { kanjiOrder[it] ?: -1 } ?: -1
 
-        // Words first learned in kana whose kanji are mostly met now come back without waiting for
+        // Words first learned in kana whose kanji are all learned now come back without waiting for
         // their next review, which can be weeks off for a word already known: they are taught once
         // more with their kanji ("Now with its kanji") and from then on shown in kanji.
         val wordProgress = appPreferences.courseProgress.get()
@@ -553,7 +556,7 @@ class CourseManager(
             val written = wordWriting[cardId] ?: return false
             val kana = wordKanaCache[cardId] ?: return false
             val key = courseWordKey(written, kana)
-            return written.mostKanjiMet(metKanji) && key in wordProgress.kanaTaughtWords && key !in wordProgress.kanjiRetaughtWords
+            return written.allKanjiMet(metKanji) && key in wordProgress.kanaTaughtWords && key !in wordProgress.kanjiRetaughtWords
         }
 
         val vocabToday = VocabPracticeType.Flashcard.let { type ->
@@ -572,15 +575,18 @@ class CourseManager(
             )
         }
 
-        // Word reviews, in the reading quiz: those due, and each learned word's first quiz.
+        // Word reviews, in the reading quiz: those due, up to the day's limit, and each learned word's
+        // first quiz. The limit counts only quiz cards already due, so the first quizzes come on top
+        // of it: cut to it, a word learned yesterday never got its quiz while nothing else was due.
         val vocabReview = VocabPracticeType.ReadingPicker.let { type ->
             val left = vocabData.dailyProgress.leftoversByPracticeTypeMap[type]
-            TodayCards(
-                new = emptyList(),
-                due = vocabCourseDecks.flatMap { deck ->
-                    (deck.progressMap[type]?.dailyDue.orEmpty() + deck.firstWordQuizzes()).map { it to deck.id }
-                }.distinctBy { it.first }.take(left?.due ?: Int.MAX_VALUE)
-            )
+            val reviews = vocabCourseDecks.flatMap { deck ->
+                deck.progressMap[type]?.dailyDue.orEmpty().map { it to deck.id }
+            }.distinctBy { it.first }.take(left?.due ?: Int.MAX_VALUE)
+            val reviewed = reviews.map { it.first }.toSet()
+            val firstQuizzes = vocabCourseDecks.flatMap { deck -> deck.firstWordQuizzes().map { it to deck.id } }
+                .filter { it.first !in reviewed }.distinctBy { it.first }
+            TodayCards(new = emptyList(), due = reviews + firstQuizzes)
         }
 
         // Your own decks: each has its own daily new cards, shown without repeating the course's.
@@ -667,8 +673,8 @@ class CourseManager(
             val words = min(plan.vocabPerDay, progress.vocabTotal - progress.vocabLearned).coerceAtLeast(0)
             val grammar = min(plan.grammarPerDay, currentGrammarLeft - (plan.grammarPerDay * dayShare - grammarNewToday)
                 .coerceAtLeast(0)).coerceAtLeast(0)
-            // A kanji learned by writing also comes back on a flashcard.
-            val cards = kanji * (if (settings.writes) 2 else 1) + words + grammar
+            // A kanji learned by writing also comes back on a flashcard. Grammar is never reviewed.
+            val cards = kanji * (if (settings.writes) 2 else 1) + words
             val reviewsPerCard = srsScheduler.reviewsInFirstDays(timeUtils.now())
             ExtraBatch(kanji = kanji, words = words, grammar = grammar, reviewsThisWeek = cards * reviewsPerCard)
                 .takeIf { kanji + words + grammar > 0 || nextReading != null }
@@ -697,7 +703,6 @@ class CourseManager(
             vocabReview = vocabReview,
             grammarNewLeft = if (holdNewCards) 0 else (plan.grammarPerDay * dayShare - grammarNewToday).coerceAtLeast(0)
                 .coerceAtMost(currentGrammarLeft),
-            grammarDue = dueGrammar,
             nextReading = nextReading,
             // The day's paced passages, plus one for each extra day studied.
             readingDoneToday = readingProgress.readsToday() >= readingGoalToday(),
@@ -719,25 +724,34 @@ class CourseManager(
             // Named as the lesson will show them now: in kana while today's kanji aren't studied yet.
             unlockedWords = vocabToday.new.mapNotNull { (cardId, _) ->
                 wordWriting[cardId]?.takeIf { it.isOpened() }?.let { written ->
-                    if (!written.mostKanjiMet(metKanji)) wordKanaCache[cardId] ?: written else written
+                    if (!written.allKanjiMet(metKanji)) wordKanaCache[cardId] ?: written else written
                 }
             }.distinct(), // 一日 is two words (いちにち, ついたち) but one to read
-            unitSentences = if (holdNew || sentencesDone) emptyList() else unitSentences(kanjiOrder, readableKanji, sentenceRound),
+            unitSentences = if (holdNew || sentencesDone) emptyList() else unitSentences(kanjiOrder, readableKanji, today, sentenceRound),
             sentencesDoneToday = sentencesDone,
             dialogue = if (holdNew) null else dayDialogue(currentLevel, today)
         )
     }
 
     /**
-     * The unit's sentences: up to [UnitSentenceCount] short example sentences, each with one of the
-     * newest kanji the learner can read and no kanji they haven't met. The same all day, before
-     * and after the lessons, as they depend only on which kanji are met or new today.
+     * The unit's sentences: up to [UnitSentenceCount] short example sentences, each with one kanji the
+     * learner can read and no kanji they haven't met. A few are for the newest kanji; the rest for kanji
+     * learned before, a different few each day, so older kanji keep coming up. Each kanji's sentence
+     * changes from day to day too ([today]), going round all it has. The same all day, before and after
+     * the lessons; a "Study more" [round] moves on to the next ones.
      */
-    private suspend fun unitSentences(kanjiOrder: Map<Char, Int>, readable: Set<Char>, round: Int = 0): List<UnitSentence> {
-        val newest = readable.filter { it in kanjiOrder }.sortedByDescending { kanjiOrder[it] }.take(UnitSentenceCount)
+    private suspend fun unitSentences(kanjiOrder: Map<Char, Int>, readable: Set<Char>, today: LocalDate, round: Int = 0): List<UnitSentence> {
+        val learned = readable.filter { it in kanjiOrder }.sortedByDescending { kanjiOrder[it] }
+        val newest = learned.take(NewestSentenceKanji)
+        val older = learned.drop(NewestSentenceKanji)
+        val day = today.toEpochDays().toInt()
+        val others = if (older.isEmpty()) emptyList()
+        else (0 until minOf(UnitSentenceCount - newest.size, older.size)).map { i ->
+            older[((day + round) * (UnitSentenceCount - NewestSentenceKanji) + i).mod(older.size)]
+        }
         val picked = mutableListOf<UnitSentence>()
-        for (kanji in newest) {
-            // The shortest first; in a later round the next one, going round when a kanji has few.
+        for (kanji in (newest + others).distinct()) {
+            // Short ones, a different one each day, going round when a kanji has few.
             val fitting = appDataRepository.getSentencesWithText(kanji.toString(), 0, 80)
                 .filter { it.value.length in 5..26 && !it.value.hasUnmetKanji(readable) && picked.none { p -> p.sentence.value == it.value } }
                 .sortedBy { it.value.length }
@@ -745,7 +759,7 @@ class CourseManager(
             // Each is asked as on the test: the word with the kanji underlined, its reading picked
             // from four. Reading them alone taught little. Sentences whose word can't be asked
             // (a reading the dictionary doesn't agree with) give way to the next that can.
-            val start = round % fitting.size
+            val start = (day + round).mod(fitting.size)
             val tried = (fitting.indices).map { fitting[(start + it) % fitting.size] }.take(8)
             val asked = tried.firstNotNullOfOrNull { sentence ->
                 readingQuestion(sentence, kanji, appDataRepository)?.let { UnitSentence(sentence, it) }
@@ -889,8 +903,8 @@ class CourseManager(
     // region Grammar session
 
     /**
-     * Today's grammar: due points first, then new points in course order up
-     * to the day's quota. With [pointIds], exactly those points instead.
+     * Today's grammar: new points in course order up to the day's quota. Grammar is learned once
+     * and never comes back as a review. With [pointIds], exactly those points instead.
      */
     suspend fun grammarSession(pointIds: List<String>? = null): List<GrammarSessionItem> =
         withContext(Dispatchers.IO) {
@@ -901,15 +915,9 @@ class CourseManager(
                 }
             }
             val dashboard = dashboard() ?: return@withContext emptyList()
-            val today = currentStudyDate(appPreferences, timeUtils)
-            val resetTime = appPreferences.dailyResetTime.get()
             val levels = dashboard.settings.levels
             val all = levels.flatMap { level -> content.grammar(level).map { level to it } }
-            val due = all
-                .filter { (_, point) -> cards[point.id]?.let { grammarReviews.isDue(it, today, resetTime) } == true }
-                .sortedBy { (_, point) -> cards[point.id]?.expectedReview }
-                .map { (level, point) -> GrammarSessionItem(level, point, isNew = false) }
-            // New points only from the level being learned; due points from every level. Of the
+            // New points only from the level being learned. Of the
             // next few in course order, those whose examples hold the fewest kanji not met yet
             // come first, so a grammar lesson shows words the learner can read.
             // Words not studied yet count the same way: a lesson should use words the learner knows.
@@ -926,7 +934,7 @@ class CourseManager(
                 .sortedBy { (_, point) -> unmet[point.id] }
                 .take(dashboard.grammarNewLeft)
                 .map { (level, point) -> GrammarSessionItem(level, point.withEasiestQuizFirst(), isNew = true) }
-            due + new
+            new
         }
 
     /** The point with its quiz items ordered by how many words in them are new, fewest first. */

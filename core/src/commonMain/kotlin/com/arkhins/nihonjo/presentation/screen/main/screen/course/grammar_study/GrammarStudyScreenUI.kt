@@ -104,7 +104,7 @@ fun GrammarStudyScreenUI(
 
                     ScreenState.NothingToStudy -> CourseMessage(
                         title = "Nothing to study right now",
-                        body = "No grammar is due and today's new points are done. The grammar list on the Course tab lets you read ahead.",
+                        body = "Today's new grammar points are done. The grammar list on the Course tab lets you read ahead.",
                         action = "Back",
                         onAction = navigateBack
                     )

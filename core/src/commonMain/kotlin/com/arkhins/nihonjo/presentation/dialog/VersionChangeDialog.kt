@@ -80,7 +80,28 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.2.1", LocalDate(2026, 12, 24), latest = true) {
+                version("1.0.2.2", LocalDate(2026, 12, 31), latest = true) {
+                    """
+                    Improvements
+                    - Grammar is learned once and no longer comes back as reviews
+                    - Reviews are spread out: a big study day no longer comes back as one big review day
+                    - A word is shown in kanji only once all of its kanji are learned; until then it's in kana
+                    - Reading passages and grammar examples write words with kanji not learned yet in kana
+                    - The kanji lesson shows the book's picture and hint, or the app's own picture when the book has none
+                    - The memory ring is one whole ring, with thin lines between its parts
+                    - The day's sentences change every day, and one is for a kanji learned earlier
+                    Bug fixes
+                    - "Coming up" counted cards that are never asked (grammar, a word's old flashcard), so today showed far too many reviews
+                    - The memory chart counted those cards too, so words looked like they were fading
+                    - A word learned yesterday now always gets its first word quiz, even on days with no other quiz cards due
+                    - A word sent back from a test now really comes back in your reviews
+                    - The home screen widget counts the word quiz in its words due
+                    - Repairing a missing course deck no longer resets your daily maximums
+                    - Charts, the home dashboard and the course pace follow your daily reset time instead of midnight
+                    - "Keep both" on a sync conflict keeps the days you studied without reviews and the kanji you marked as known
+                    """
+                }
+                version("1.0.2.1", LocalDate(2026, 12, 24)) {
                     """
                     Improvements
                     - The course's sentences are asked as on the test: a word is underlined and you pick how it's read

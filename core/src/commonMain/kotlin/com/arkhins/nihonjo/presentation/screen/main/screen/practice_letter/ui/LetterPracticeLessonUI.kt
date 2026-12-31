@@ -66,7 +66,6 @@ import com.arkhins.nihonjo.core.japanese.KanaReading
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.speakTextOfReadings
 import com.arkhins.nihonjo.presentation.common.PaginateableState
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
@@ -223,15 +222,13 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
     val bookPictures by produceState(emptyList<BookPicture>(), data.character) {
         value = KanjiBookPictures.of(data.character)
     }
-    // One picture: SonnaKanji's when there is one, otherwise one from the books. With the pack and
-    // no picture, the plain kanji and a "Picture coming soon" tag. Builds without the pack keep
-    // their drawn card.
-    val hasPicturePack = KanjiBookPictures.reader != null
-    val sideBySide = bookPictures.firstOrNull { it.source == SideBySideSource } ?: bookPictures.firstOrNull()
+    // One picture: the book's picture with its hint when the book has the kanji, otherwise the
+    // app's own drawn picture with its hint.
+    val bookPicture = bookPictures.firstOrNull()
 
-    if (data is LetterPracticeItemData.KanjiData && strokes.isNotEmpty() && sideBySide != null) {
-        SideBySidePictureCard(data.character, sideBySide, strokes, parts, tint)
-    } else if (data is LetterPracticeItemData.KanjiData && strokes.isNotEmpty() && !hasPicturePack) {
+    if (data is LetterPracticeItemData.KanjiData && strokes.isNotEmpty() && bookPicture != null) {
+        SideBySidePictureCard(data.character, bookPicture, strokes, parts, tint)
+    } else if (data is LetterPracticeItemData.KanjiData && strokes.isNotEmpty()) {
         KanjiPictureCard(strokes = strokes, parts = parts, picture = picture, tint = tint)
     } else Box(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(tint.soft)
@@ -246,14 +243,12 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
             fontWeight = FontWeight.Bold,
             color = tint.color
         )
-        if (hasPicturePack && data is LetterPracticeItemData.KanjiData) {
-            EditorialChip("Picture coming soon", Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 12.dp))
-        }
     }
 
     when (data) {
         is LetterPracticeItemData.KanjiData -> {
-            if (!hasPicturePack) picture?.hint?.takeIf { it.isNotBlank() }?.let { KanjiPictureHint(it, parts) }
+            // The book's hint is on its picture card; the drawn picture's goes under it.
+            if (bookPicture == null) picture?.hint?.takeIf { it.isNotBlank() }?.let { KanjiPictureHint(it, parts) }
 
             val meanings = remember(data) { data.meanings.withoutDictionaryNotes() }
             if (meanings.isNotEmpty()) {

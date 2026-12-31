@@ -67,9 +67,13 @@ internal fun rememberGrow(key: Any?): Float {
 /** One slice of a donut or one bar, with its colour. */
 data class ChartValue(val label: String, val value: Float, val color: Color)
 
+/** Degrees of the line between two slices of a donut, and the least a slice is drawn. */
+private const val DonutGap = 2.5f
+private const val DonutMinSweep = 4f
+
 /**
- * A ring cut into slices with round ends and small gaps, as Arkhime's story ring is: the gaps
- * never take more than a third of the ring, so many slices stay readable. The total sits inside.
+ * A ring cut into slices with a thin line between each, so it reads as one whole; a slice of only a
+ * few items still shows as a sliver. The total sits inside.
  */
 @Composable
 fun DonutChart(
@@ -91,19 +95,19 @@ fun DonutChart(
             val shown = values.filter { it.value > 0f }
             val total = shown.sumOf { it.value.toDouble() }.toFloat()
             if (total <= 0f) return@Canvas
-            // Round caps reach past the arc's ends, so the gap also leaves room for them.
-            val capAngle = (stroke / (arcSize.width / 2f)) * (180f / PI.toFloat())
-            val gap = if (shown.size > 1) minOf(capAngle + 4f, 120f / shown.size) else 0f
-            val sweepTotal = (360f - gap * shown.size) * grow
-            var start = -90f + gap / 2
-            shown.forEach { slice ->
-                val sweep = sweepTotal * slice.value / total
-                val drawn = (sweep - if (shown.size > 1) capAngle else 0f).coerceAtLeast(0.1f)
-                drawArc(
-                    slice.color, start + (sweep - drawn) / 2, drawn, false, topLeft, arcSize,
-                    style = Stroke(stroke, cap = if (shown.size > 1) StrokeCap.Round else StrokeCap.Butt)
-                )
-                start += sweep + gap
+            // Slices meet with a thin line between them and flat ends, so the ring stays whole: round
+            // ends took a wide bite out of it at every join, and turned a small slice into a lone dot.
+            // Every slice gets at least a sliver, so a band of a few items still shows.
+            val gap = if (shown.size > 1) DonutGap else 0f
+            val free = 360f - gap * shown.size
+            val wanted = shown.map { maxOf(free * it.value / total, DonutMinSweep) }
+            val scale = free / wanted.sum()
+            // While it grows in, the whole ring opens from the top: each slice and its place scale together.
+            var along = gap / 2
+            shown.forEachIndexed { index, slice ->
+                val sweep = wanted[index] * scale
+                drawArc(slice.color, -90f + along * grow, sweep * grow, false, topLeft, arcSize, style = Stroke(stroke, cap = StrokeCap.Butt))
+                along += sweep + gap
             }
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {

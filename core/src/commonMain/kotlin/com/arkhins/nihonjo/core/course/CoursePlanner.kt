@@ -25,9 +25,10 @@ class CoursePlanner(
         examDate: LocalDate,
         remaining: List<LevelWork>,
         reviewDays: Int = DefaultReviewDays,
-        most: DailyMost = DailyMost()
+        most: DailyMost = DailyMost(),
+        /** The study day (by the reset time) the plan is for; the calendar date when not given. */
+        today: LocalDate = timeUtils.getCurrentDate()
     ): CoursePlan {
-        val today = timeUtils.getCurrentDate()
         val daysLeft = today.daysUntil(examDate).coerceAtLeast(0)
         // New material is planned to end on a fixed date, [reviewDays] before the exam. It used
         // to be worked out again each day from the days left, so the finish line kept moving
@@ -97,7 +98,12 @@ class CoursePlanner(
      * The plan for a learner with no exam date: a fixed amount a day, one level at a time.
      * [CoursePlan.daysLeft] is how long the rest takes at that pace.
      */
-    fun planOwnPace(remaining: List<LevelWork>, pace: CoursePace, most: DailyMost = DailyMost()): CoursePlan {
+    fun planOwnPace(
+        remaining: List<LevelWork>,
+        pace: CoursePace,
+        most: DailyMost = DailyMost(),
+        today: LocalDate = timeUtils.getCurrentDate()
+    ): CoursePlan {
         val kanjiADay = most.kanji ?: pace.kanji
         val wordsADay = most.words ?: pace.words
         val readingADay = most.reading ?: OwnPaceReadingPerDay
@@ -126,8 +132,8 @@ class CoursePlanner(
             grammarPerDay = perDay(current?.grammar ?: 0, pace.grammar),
             readingPerDay = perDay(current?.reading ?: 0, readingADay),
             allStarted = current == null,
-            finishDate = timeUtils.getCurrentDate().plus(daysLeft, DateTimeUnit.DAY),
-            projectedFinish = timeUtils.getCurrentDate().plus(daysLeft, DateTimeUnit.DAY).takeIf { open.isNotEmpty() },
+            finishDate = today.plus(daysLeft, DateTimeUnit.DAY),
+            projectedFinish = today.plus(daysLeft, DateTimeUnit.DAY).takeIf { open.isNotEmpty() },
             ownPace = true
         )
     }

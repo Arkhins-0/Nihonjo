@@ -226,13 +226,8 @@ fun CourseDashboardUI(
         ),
         StudyPart(
             glyph = "文", title = "Grammar",
-            detail = when {
-                dashboard.grammarNewLeft + dashboard.grammarDue == 0 -> "Done for today"
-                dashboard.grammarDue == 0 -> "${dashboard.grammarNewLeft} new"
-                dashboard.grammarNewLeft == 0 -> "${dashboard.grammarDue} to review"
-                else -> "${dashboard.grammarNewLeft} new · ${dashboard.grammarDue} to review"
-            },
-            hasWork = dashboard.grammarNewLeft + dashboard.grammarDue > 0,
+            detail = if (dashboard.grammarNewLeft == 0) "Done for today" else "${dashboard.grammarNewLeft} new",
+            hasWork = dashboard.grammarNewLeft > 0,
             start = onStudyGrammar
         ),
         // Decks you made yourself (Library > My decks) come after the course's study.

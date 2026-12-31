@@ -28,7 +28,6 @@ val examModule = module {
         ExamMistakes(
             srsCards = get(),
             srsScheduler = get(),
-            grammarReviews = get(),
             timeUtils = get()
         )
     }

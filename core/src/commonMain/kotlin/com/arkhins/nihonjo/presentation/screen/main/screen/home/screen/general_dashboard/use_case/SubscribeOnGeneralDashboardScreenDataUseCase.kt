@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.use_case
 
+import kotlin.time.Duration.Companion.milliseconds
+import com.arkhins.nihonjo.core.course.studyDate
 import com.arkhins.nihonjo.core.course.otherStudyDates
 import com.arkhins.nihonjo.core.user_data.database.withDays
 import com.arkhins.nihonjo.core.user_data.database.withRestDays
@@ -241,7 +243,9 @@ class DefaultSubscribeOnGeneralDashboardScreenDataUseCase(
 
         val resetTime = preferencesRepository.dailyResetTime.get()
         val streaks = reviewHistoryRepository.getStreaks(resetTime).withDays(preferencesRepository.otherStudyDates())
-        val currentDate = timeUtils.getCurrentDate()
+        // The study day, by the reset time, as the streak and the Stats tab count it.
+        val zone = TimeZone.currentSystemDefault()
+        val currentDate = timeUtils.now().studyDate(resetTime, zone)
         // The streak counts rest days; the calendar shows only the days studied.
         val rested = streaks.withRestDays(currentDate)
         val longestStreak = rested.maxByOrNull { it.length }
@@ -268,8 +272,9 @@ class DefaultSubscribeOnGeneralDashboardScreenDataUseCase(
             currentStreakSearchDates.any { streak.includesDate(it) }
         }
 
-        val reviewsToday = timeUtils.getCurrentDate()
-            .atStartOfDayIn(TimeZone.currentSystemDefault())
+        val reviewsToday = currentDate
+            .atStartOfDayIn(zone)
+            .plus(resetTime.toMillisecondOfDay().milliseconds)
             .let {
                 reviewHistoryRepository.getReviews(
                     start = it,

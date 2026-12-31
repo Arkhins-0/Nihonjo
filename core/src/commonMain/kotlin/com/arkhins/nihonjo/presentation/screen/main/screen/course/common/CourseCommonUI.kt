@@ -74,8 +74,8 @@ import androidx.compose.runtime.produceState
 import org.koin.compose.koinInject
 import com.arkhins.nihonjo.core.course.KnownKanji
 import com.arkhins.nihonjo.core.course.unmetKanjiParts
+import com.arkhins.nihonjo.core.course.unmetKanjiAsKana
 import com.arkhins.nihonjo.core.course.parseFuriganaMarkup
-import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.common.ui.FuriganaText
 
@@ -513,10 +513,13 @@ fun CourseJapaneseText(
     fontFamily: FontFamily? = MaterialTheme.japaneseFontFamily
 ) {
     val textStyle = if (fontFamily != null) style.copy(fontFamily = fontFamily) else style
+    // Inside ProvideKnownKanji, a word with a kanji not learned yet is written in kana: the
+    // course shows only kanji it has taught.
+    val met = LocalMetKanji.current
+    val furigana = remember(markup, met) { parseFuriganaMarkup(markup).unmetKanjiAsKana(met) }
     if (showFurigana) {
-        val furigana = remember(markup) { parseFuriganaMarkup(markup) }
-        // Inside ProvideKnownKanji, readings show only over kanji not met yet: the ones
-        // already learned are left for the learner to read.
+        // Readings show only over kanji not met yet (none are left after the line above, unless
+        // the learner picked readings over every kanji): the ones learned are left to read.
         val known = LocalKnownKanji.current
         if (known == null) {
             FuriganaText(
@@ -537,7 +540,7 @@ fun CourseJapaneseText(
         }
     } else {
         Text(
-            text = remember(markup) { stripFuriganaMarkup(markup) },
+            text = remember(furigana) { furigana.compounds.joinToString("") { it.text } },
             style = textStyle,
             color = color,
             modifier = modifier
@@ -552,6 +555,12 @@ fun CourseJapaneseText(
 val LocalKnownKanji = compositionLocalOf<Set<Char>?> { null }
 
 /**
+ * The kanji the course has taught, whatever the furigana setting: a word with any other kanji is
+ * written in kana. Null (the default, and when no course runs) leaves the text as written.
+ */
+val LocalMetKanji = compositionLocalOf<Set<Char>?> { null }
+
+/**
  * Course text inside [content] shows furigana as You › Look › Readings over kanji says: over every
  * kanji, only over kanji the learner hasn't met yet, or over none (the room for them is kept, so
  * the per-page furigana switch still lines up).
@@ -560,14 +569,19 @@ val LocalKnownKanji = compositionLocalOf<Set<Char>?> { null }
 fun ProvideKnownKanji(content: @Composable () -> Unit) {
     val source = koinInject<KnownKanji>()
     val preferences = koinInject<PreferencesContract.AppPreferences>()
-    val known by produceState<Set<Char>?>(null) {
-        value = when (preferences.furiganaMode.get()) {
+    val kanji by produceState<Pair<Set<Char>?, Set<Char>?>>(null to null) {
+        val met = source.get()
+        value = met to when (preferences.furiganaMode.get()) {
             "always" -> null
             "never" -> EveryKanji
-            else -> source.get()
+            else -> met
         }
     }
-    CompositionLocalProvider(LocalKnownKanji provides known, content = content)
+    CompositionLocalProvider(
+        LocalMetKanji provides kanji.first,
+        LocalKnownKanji provides kanji.second,
+        content = content
+    )
 }
 
 /** "Known" for every kanji: no reading is shown. Only asked whether it holds a kanji. */

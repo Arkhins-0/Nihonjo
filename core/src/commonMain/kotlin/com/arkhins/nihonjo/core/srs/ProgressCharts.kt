@@ -61,7 +61,7 @@ data class PartStrength(val label: String, val japanese: String, val percent: In
 data class ExamPoint(val date: LocalDate, val percent: Int, val passed: Boolean, val levelLabel: String)
 
 data class ProgressChartsData(
-    /** Items (a kanji, a word card, a grammar point) in each band, for each part. */
+    /** Items still reviewed (a kanji, a word) in each band, for each part. Grammar is never reviewed, so it has none. */
     val memory: Map<ChartPart, Map<MemoryBand, Int>>,
     val strength: List<PartStrength>,
     /** The days on the growth chart: from just before the first study day (at most [GrowthDays] back) to today. */
@@ -93,13 +93,17 @@ class ProgressCharts(
     suspend fun load(): ProgressChartsData = withContext(Dispatchers.IO) {
         val now = timeUtils.now()
         val zone = TimeZone.currentSystemDefault()
-        val today = timeUtils.getCurrentDate()
+        // Days are study days, by the reset time, as everywhere else in the app.
+        val resetTime = appPreferences.dailyResetTime.get()
+        val today = now.studyDate(resetTime, zone)
 
         // Memory: how likely each item is to be remembered a month from now with no more reviews. Measured
         // now it would always read about 90 %, because reviews are scheduled to keep it there; a month out
         // tells a word met last week from one that has settled. An item with several cards (reading and
-        // writing) is as strong as its weakest one.
-        val cards = srsCardRepository.getAll()
+        // writing) is as strong as its weakest one. Only cards still reviewed count: a card left
+        // behind (grammar, a word's flashcard once its quiz took over) fades without telling anything.
+        val settings = appPreferences.courseSettings.get()
+        val cards = srsCardRepository.getAll().reviewed(settings)
         val later = now + MemoryHorizonDays.days
         val itemStrength = cards.entries
             .mapNotNull { (key, card) ->
@@ -127,7 +131,8 @@ class ProgressCharts(
             .takeIf { it.isNotEmpty() }
             ?.let { scores -> scores.sumOf { it.correct } * 100 / scores.sumOf { it.total } }
 
-        // Words and grammar blend what the cards say with the test's vocabulary and grammar sections.
+        // Words blend what the cards say with the test's vocabulary section. Grammar is learned once
+        // and never reviewed, so its strength is the tests' grammar section alone.
         fun blend(vararg parts: Int?): Int? = parts.filterNotNull().takeIf { it.isNotEmpty() }?.average()?.roundToInt()
         val strength = listOf(
             PartStrength("Kanji", "漢字", memoryPercent[ChartPart.Kanji], "memory"),
@@ -136,11 +141,7 @@ class ProgressCharts(
                 blend(memoryPercent[ChartPart.Words], testPercent(ExamSection.Vocabulary)),
                 "memory and tests"
             ),
-            PartStrength(
-                "Grammar", "文法",
-                blend(memoryPercent[ChartPart.Grammar], testPercent(ExamSection.Grammar)),
-                "memory and tests"
-            ),
+            PartStrength("Grammar", "文法", testPercent(ExamSection.Grammar), "tests"),
             PartStrength("Reading", "読解", testPercent(ExamSection.Reading), "tests"),
             PartStrength("Listening", "聴解", testPercent(ExamSection.Listening), "tests")
         )
@@ -150,7 +151,7 @@ class ProgressCharts(
         val firstDay = all
             .mapNotNull { review -> ChartPart.of(review.practiceType)?.let { (it to review.key) to review.timestamp } }
             .groupBy({ it.first }, { it.second })
-            .mapValues { (_, times) -> times.min().toLocalDateTime(zone).date }
+            .mapValues { (_, times) -> times.min().studyDate(resetTime, zone) }
         // Start the day before the first study day, so the line rises from nothing, but show at least two weeks.
         val firstStudy = firstDay.values.minOrNull()
         val span = firstStudy?.let { (today.toEpochDays() - it.toEpochDays() + 1).coerceAtLeast(MinGrowthDays - 1) }
@@ -163,16 +164,15 @@ class ProgressCharts(
 
         // Habits over the last weeks.
         val since = today.minus(HabitDays - 1, DateTimeUnit.DAY)
-        val recent = all.filter { it.timestamp.toLocalDateTime(zone).date >= since }
+        val recent = all.filter { it.timestamp.studyDate(resetTime, zone) >= since }
         val weekdays = IntArray(7)
         recent.forEach { review ->
-            weekdays[review.timestamp.toLocalDateTime(zone).dayOfWeek.ordinalFromMonday()]++
+            weekdays[review.timestamp.studyDate(resetTime, zone).dayOfWeek.ordinalFromMonday()]++
         }
 
         // Study time: each review counted up to a minute (a card left open does not count as study), by
         // study day, so a late night session belongs to the day it started in.
-        val resetTime = appPreferences.dailyResetTime.get()
-        val studyToday = now.studyDate(resetTime)
+        val studyToday = today
         val millis = LongArray(StudyTimeDays)
         all.forEach { review ->
             val offset = studyToday.toEpochDays() - review.timestamp.studyDate(resetTime).toEpochDays()
@@ -182,11 +182,11 @@ class ProgressCharts(
         }
         val studyMinutes = millis.map { ((it + 30_000) / 60_000).toInt() }
 
-        // Coming up: when each card is next due, by day, from today.
+        // Coming up: when each card still reviewed is next due, by study day, from today.
         val dueDays = cards.entries.mapNotNull { (key, card) ->
             val part = ChartPart.of(key.practiceType) ?: return@mapNotNull null
             val due = card.expectedReview ?: return@mapNotNull null
-            val offset = (due.toLocalDateTime(zone).date.toEpochDays() - today.toEpochDays()).coerceAtLeast(0)
+            val offset = (due.studyDate(resetTime).toEpochDays() - studyToday.toEpochDays()).coerceAtLeast(0)
             if (offset >= AheadDays) null else part to offset
         }
         val upcoming = ChartPart.entries.associateWith { part ->

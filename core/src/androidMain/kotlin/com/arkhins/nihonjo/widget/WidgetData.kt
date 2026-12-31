@@ -115,7 +115,8 @@ object WidgetDataLoader : KoinComponent {
             kanjiDue = dashboard.kanjiRecognition.due.size +
                     (dashboard.kanjiWriting?.due?.size ?: 0) +
                     (dashboard.ownKanji?.due?.size ?: 0)
-            wordsDue = dashboard.vocab.due.size + (dashboard.ownVocab?.due?.size ?: 0)
+            // Word reviews are in the word quiz; vocab.due holds only words taught again with their kanji.
+            wordsDue = dashboard.vocab.due.size + dashboard.vocabReview.due.size + (dashboard.ownVocab?.due?.size ?: 0)
             kanaDue = (dashboard.kana?.due?.size ?: 0) + (dashboard.kanaReview?.due?.size ?: 0)
         } else {
             kanjiDue = letterSrsManager.getDecks().dailyProgress.totalLeftover.due

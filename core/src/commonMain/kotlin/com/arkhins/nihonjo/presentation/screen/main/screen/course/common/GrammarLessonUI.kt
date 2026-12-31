@@ -36,6 +36,7 @@ import com.arkhins.nihonjo.core.course.GrammarPoint
 import com.arkhins.nihonjo.core.course.GrammarUsage
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.parseFuriganaMarkup
+import com.arkhins.nihonjo.core.course.hasUnmetKanji
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.course.unmetKanjiParts
 import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
@@ -323,7 +324,8 @@ fun GrammarSentence(
     blankColor: Color? = null
 ) {
     val known = LocalKnownKanji.current
-    val pieces = remember(markup, highlights, known) { sentencePieces(markup, highlights, known) }
+    val met = LocalMetKanji.current
+    val pieces = remember(markup, highlights, known, met) { sentencePieces(markup, highlights, known, met) }
     if (pieces.none { it.marked || it.isBlank }) {
         CourseJapaneseText(markup, showFurigana, modifier, style = style)
         return
@@ -439,8 +441,11 @@ private fun sentenceUnits(pieces: List<SentencePiece>): List<List<Pair<SentenceP
     return units
 }
 
-/** Splits course text into pieces to draw, marking the first place of each highlight. */
-private fun sentencePieces(markup: String, highlights: List<String>, known: Set<Char>?): List<SentencePiece> {
+/**
+ * Splits course text into pieces to draw, marking the first place of each highlight. A word with
+ * a kanji not in [met] is written in its reading (see LocalMetKanji).
+ */
+private fun sentencePieces(markup: String, highlights: List<String>, known: Set<Char>?, met: Set<Char>?): List<SentencePiece> {
     val pieces = mutableListOf<SentencePiece>()
     val segments = markup.split(Regex("＿+"))
     // Each highlight is marked once, at its first place in the sentence.
@@ -466,6 +471,11 @@ private fun sentencePieces(markup: String, highlights: List<String>, known: Set<
             val text = compound.text
             if (compound.annotation == null) {
                 text.forEachIndexed { i, c -> pieces += SentencePiece(c.toString(), marked = marked[offset + i]) }
+            } else if (met != null && text.hasUnmetKanji(met)) {
+                pieces += SentencePiece(
+                    text = compound.annotation,
+                    marked = (offset until offset + text.length).any { marked[it] }
+                )
             } else {
                 pieces += SentencePiece(
                     text = text,

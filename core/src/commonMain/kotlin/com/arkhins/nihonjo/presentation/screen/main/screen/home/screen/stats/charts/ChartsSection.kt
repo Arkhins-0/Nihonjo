@@ -220,8 +220,8 @@ private fun strengthSpec(data: ProgressChartsData): ChartSpec {
         val missing = data.strength.filter { it.percent == null }.map { it.label.lowercase() }
         Text(
             buildString {
-                append("Kanji: how much you would still remember in a month. Words and grammar: that, with your mock test scores. ")
-                val fromTests = listOf("reading", "listening").filter { it !in missing }
+                append("Kanji: how much you would still remember in a month. Words: that, with your mock test scores. ")
+                val fromTests = listOf("grammar", "reading", "listening").filter { it !in missing }
                 if (fromTests.isNotEmpty()) append("${fromTests.joinToString(" and ").replaceFirstChar { it.uppercase() }}: your last mock tests. ")
                 if (missing.isNotEmpty()) {
                     append(missing.joinToString(" and ").replaceFirstChar { it.uppercase() })

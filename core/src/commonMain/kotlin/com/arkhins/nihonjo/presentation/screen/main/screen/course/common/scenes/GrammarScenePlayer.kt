@@ -50,6 +50,7 @@ import com.arkhins.nihonjo.core.course.GrammarExample
 import com.arkhins.nihonjo.core.course.GrammarPoint
 import com.arkhins.nihonjo.core.course.GrammarScene
 import com.arkhins.nihonjo.core.course.parseFuriganaMarkup
+import com.arkhins.nihonjo.core.course.hasUnmetKanji
 import com.arkhins.nihonjo.core.course.unmetKanjiParts
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
@@ -62,6 +63,7 @@ import com.arkhins.nihonjo.presentation.common.ui.FuriganaPart
 import com.arkhins.nihonjo.presentation.common.ui.furiganaLayout
 import androidx.compose.ui.text.rememberTextMeasurer
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.LocalKnownKanji
+import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.LocalMetKanji
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.grammarKeys
 
 /** How long one beat of a scene lasts: one thing moving. */
@@ -159,9 +161,10 @@ fun GrammarScenePlayer(
 ) {
     val example = point.examples.getOrNull(point.scene?.example ?: 0) ?: point.examples.firstOrNull() ?: return
     val known = LocalKnownKanji.current
-    val input = remember(point, example, known) {
+    val met = LocalMetKanji.current
+    val input = remember(point, example, known, met) {
         val keys = grammarKeys(point.pattern)
-        SceneInput(point, point.scene, example, keys, scenePieces(example.ja, keys, known))
+        SceneInput(point, point.scene, example, keys, scenePieces(example.ja, keys, known, met))
     }
     val spec = remember(point.scene) { sceneSpec(point.scene) }
 
@@ -265,9 +268,10 @@ class ScenePiece(
 
 /**
  * The example cut into pieces to build one by one: each word with a reading on its own, kana runs
- * split where the grammar starts and ends; punctuation is never marked.
+ * split where the grammar starts and ends; punctuation is never marked. A word with a kanji not in
+ * [met] is written in its reading (see LocalMetKanji).
  */
-internal fun scenePieces(markup: String, keys: List<String>, known: Set<Char>?): List<ScenePiece> {
+internal fun scenePieces(markup: String, keys: List<String>, known: Set<Char>?, met: Set<Char>? = null): List<ScenePiece> {
     val furigana = parseFuriganaMarkup(markup)
     val plain = furigana.compounds.joinToString("") { it.text }
     val marked = BooleanArray(plain.length)
@@ -281,7 +285,14 @@ internal fun scenePieces(markup: String, keys: List<String>, known: Set<Char>?):
     var offset = 0
     furigana.compounds.forEachIndexed { part, compound ->
         val text = compound.text
-        if (compound.annotation != null) {
+        if (compound.annotation != null && met != null && text.hasUnmetKanji(met)) {
+            pieces += ScenePiece(
+                text = compound.annotation,
+                reading = null,
+                showReading = false,
+                marked = (offset until offset + text.length).any { marked[it] }
+            )
+        } else if (compound.annotation != null) {
             pieces += ScenePiece(
                 text = text,
                 reading = compound.annotation,

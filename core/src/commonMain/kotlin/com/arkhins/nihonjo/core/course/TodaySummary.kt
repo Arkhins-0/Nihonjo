@@ -83,8 +83,8 @@ fun CourseDashboard.toTodaySummary(): TodaySummary {
         TodaySummary.Part(
             glyph = "文",
             title = "Grammar",
-            detail = countsDetail(grammarNewLeft, grammarDue),
-            hasWork = grammarNewLeft + grammarDue > 0
+            detail = countsDetail(grammarNewLeft, 0),
+            hasWork = grammarNewLeft > 0
         ),
         ownKanji?.let { cards("自", "Your kanji decks", it) },
         ownVocab?.let { cards("単", "Your word decks", it) },

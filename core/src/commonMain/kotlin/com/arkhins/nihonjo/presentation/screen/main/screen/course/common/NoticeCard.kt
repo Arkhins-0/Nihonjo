@@ -32,7 +32,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.parseFuriganaMarkup
-import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
+import com.arkhins.nihonjo.core.course.unmetKanjiAsKana
 
 /** A piece of a notice, as it is drawn. */
 sealed interface NoticeBlock {
@@ -121,26 +121,27 @@ private fun charsWide(text: String): Float = text.fold(0f) { sum, char -> sum + 
 
 /**
  * How wide [markup] is drawn, counted in full-width characters. Latin letters and digits take
- * about half of one, and a reading longer than its kanji widens them.
+ * about half of one, and a reading longer than its kanji widens them. A word with a kanji not in
+ * [met] is written in its reading (see LocalMetKanji), so it takes the reading's width.
  */
-internal fun noticeTextWidth(markup: String, showFurigana: Boolean): Float {
-    if (!showFurigana) return charsWide(stripFuriganaMarkup(markup))
-    return parseFuriganaMarkup(markup).compounds.fold(0f) { sum, part ->
+internal fun noticeTextWidth(markup: String, showFurigana: Boolean, met: Set<Char>? = null): Float =
+    parseFuriganaMarkup(markup).unmetKanjiAsKana(met).compounds.fold(0f) { sum, part ->
         val reading = part.annotation
-        sum + if (reading == null) charsWide(part.text)
-        else maxOf(charsWide(part.text), charsWide(reading) * ReadingScale) * ReadingBoxSlack
+        sum + when {
+            reading == null || !showFurigana -> charsWide(part.text)
+            else -> maxOf(charsWide(part.text), charsWide(reading) * ReadingScale) * ReadingBoxSlack
+        }
     }
-}
 
 /**
  * The width each column asks for, in full-width characters: that of its widest cell. The last
  * cell of a row shorter than the others spreads over the columns left, so it is not counted.
  */
-internal fun noticeColumnWidths(rows: List<List<String>>, showFurigana: Boolean): List<Float> {
+internal fun noticeColumnWidths(rows: List<List<String>>, showFurigana: Boolean, met: Set<Char>? = null): List<Float> {
     val columns = rows.maxOf { it.size }
     return List(columns) { column ->
         rows.filter { it.size == columns || column < it.lastIndex }
-            .maxOfOrNull { noticeTextWidth(it.getOrNull(column).orEmpty(), showFurigana) } ?: 0f
+            .maxOfOrNull { noticeTextWidth(it.getOrNull(column).orEmpty(), showFurigana, met) } ?: 0f
     }
 }
 
@@ -222,8 +223,9 @@ private fun NoticeTable(table: NoticeBlock.Table, showFurigana: Boolean, style: 
     val shape = RoundedCornerShape(8.dp)
     val character = with(LocalDensity.current) { style.fontSize.toDp() }
     val widest = if (showFurigana) WidestColumnWithReadings else WidestColumn
-    val asked = remember(table, showFurigana, character) {
-        noticeColumnWidths(table.rows, showFurigana).map {
+    val met = LocalMetKanji.current
+    val asked = remember(table, showFurigana, character, met) {
+        noticeColumnWidths(table.rows, showFurigana, met).map {
             (character * (it * 1.06f) + CellPadding * 2).coerceIn(NarrowestColumn, widest)
         }
     }

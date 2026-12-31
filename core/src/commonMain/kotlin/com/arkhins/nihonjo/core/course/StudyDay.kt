@@ -25,7 +25,7 @@ suspend fun currentStudyDate(appPreferences: PreferencesContract.AppPreferences,
     timeUtils.now().studyDate(appPreferences.dailyResetTime.get())
 
 /** How many of the other study days are kept: well over a year, for the longest streak. */
-private const val KeptStudyDays = 800
+const val KeptStudyDays = 800
 
 /**
  * Notes today as studied: listening, a test and reading keep the streak going as card

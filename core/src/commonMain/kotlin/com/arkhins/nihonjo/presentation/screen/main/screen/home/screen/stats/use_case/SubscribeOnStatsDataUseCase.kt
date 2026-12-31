@@ -27,6 +27,7 @@ import com.arkhins.nihonjo.core.course.studyDate
 import com.arkhins.nihonjo.core.srs.LetterSrsManager
 import com.arkhins.nihonjo.core.srs.SrsCardRepository
 import com.arkhins.nihonjo.core.srs.VocabPracticeType
+import com.arkhins.nihonjo.core.srs.reviewed
 import com.arkhins.nihonjo.core.time.TimeUtils
 import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryRepository
 import com.arkhins.nihonjo.core.user_data.database.currentStreak
@@ -116,10 +117,13 @@ class DefaultSubscribeOnStatsDataUseCase(
         )
     }
 
-    /** Every card's next review, by study day; anything already overdue is due today. */
+    /**
+     * The next review of every card still reviewed, by study day; anything already overdue is due
+     * today. Cards left behind (grammar, a word's flashcard once its quiz took over) never come up.
+     */
     private suspend fun getForecast(today: LocalDate, resetTime: LocalTime): List<ForecastDay> {
         val days = (0 until ForecastDays).map { today.plus(it, DateTimeUnit.DAY) }
-        val counts = srsCardRepository.getAll().values
+        val counts = srsCardRepository.getAll().reviewed(appPreferences.courseSettings.get()).values
             .mapNotNull { it.expectedReview }
             .map { it.studyDate(resetTime).coerceAtLeast(today) }
             .groupingBy { it }

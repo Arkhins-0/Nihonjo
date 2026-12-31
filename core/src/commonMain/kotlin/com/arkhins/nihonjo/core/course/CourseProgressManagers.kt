@@ -35,8 +35,9 @@ class CourseChanges {
 }
 
 /**
- * Grammar points are reviewed with the same FSRS scheduler as cards,
- * under [SrsPracticeType.Grammar]; the item key is the grammar point id.
+ * Grammar points are learned once and never reviewed. A point's card (under
+ * [SrsPracticeType.Grammar], keyed by the grammar point id) marks it learned and keeps its history;
+ * its next-review date is never used.
  */
 class GrammarReviewManager(
     private val appPreferences: PreferencesContract.AppPreferences,
@@ -54,19 +55,13 @@ class GrammarReviewManager(
 
     suspend fun learnedIds(): Set<String> = cards().keys
 
-    /** Due on or before [today], both counted in study days (see [studyDate]). */
-    fun isDue(card: SrsCard, today: LocalDate, resetTime: LocalTime): Boolean {
-        val expected = card.expectedReview ?: return true
-        return expected.studyDate(resetTime) <= today
-    }
-
     /** New points started today, which count against the day's quota. */
     suspend fun newStartedToday(): Int {
         val progress = appPreferences.courseProgress.get()
         return if (progress.grammarNewDate == currentStudyDate(appPreferences, timeUtils).toString()) progress.grammarNewCount else 0
     }
 
-    /** Record an answer: right moves the point on, wrong brings it back soon. */
+    /** Record an answer: the point counts as learned from its first answer. */
     suspend fun record(
         pointId: String,
         correct: Boolean,

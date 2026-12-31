@@ -152,9 +152,10 @@ interface ExamSessionScreenContract {
             val spent: Map<String, Long> = emptyMap()
         ) : ScreenState {
             val percent: Int get() = if (total == 0) 0 else correct * 100 / total
+            /** The kanji and words answered wrong: grammar is never reviewed, so it isn't sent back. */
             val wrongSources: List<ExamSource>
                 get() = exam.questions.filter { !it.isCorrect(answers[it.id]) }.map { it.source }
-                    .filter { it != ExamSource.None }.distinct()
+                    .filter { it is ExamSource.Kanji || it is ExamSource.Word }.distinct()
         }
     }
 

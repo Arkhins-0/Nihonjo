@@ -461,7 +461,6 @@ data class CourseDashboard(
     /** Word reviews, in the reading quiz. */
     val vocabReview: TodayCards<Long> = TodayCards(emptyList(), emptyList()),
     val grammarNewLeft: Int,
-    val grammarDue: Int,
     val nextReading: Pair<JlptLevel, ReadingPassage>?,
     /** A passage was finished today, so reading counts as done for the day. */
     val readingDoneToday: Boolean,

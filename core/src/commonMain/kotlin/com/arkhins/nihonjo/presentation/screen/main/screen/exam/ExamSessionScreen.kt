@@ -1096,10 +1096,12 @@ private fun ResultsUI(
 
         EditorialSection("Mistakes", "復習")
         val wrong = state.total - state.correct
-        if (wrong == 0) EditorialNote("No mistakes to review. Well done.") else when (val mistakes = state.mistakes) {
+        if (wrong == 0) EditorialNote("No mistakes to review. Well done.")
+        else if (state.wrongSources.isEmpty()) EditorialNote("Your mistakes were all grammar. Grammar isn't reviewed: the grammar list on the Course tab lets you read a point again.")
+        else when (val mistakes = state.mistakes) {
             MistakesState.Idle -> {
                 EditorialNote(
-                    "Send the kanji, words and grammar you got wrong back to today's reviews. " +
+                    "Send the kanji and words you got wrong back to today's reviews. " +
                             "Only items you've already started are sent; new ones keep their place."
                 )
                 InvertedButton(

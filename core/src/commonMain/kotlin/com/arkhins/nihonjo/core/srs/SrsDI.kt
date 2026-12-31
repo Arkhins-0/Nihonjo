@@ -34,6 +34,8 @@ fun Module.applySrsDefinitions() {
         DefaultGetSrsStatusUseCase(timeUtils = get())
     }
 
+    factory { ReviewSpreader(srsCardRepository = get(), appPreferences = get()) }
+
     single<SrsCardRepository> {
         DefaultSrsCardRepository(fsrsCardRepository = get())
     }

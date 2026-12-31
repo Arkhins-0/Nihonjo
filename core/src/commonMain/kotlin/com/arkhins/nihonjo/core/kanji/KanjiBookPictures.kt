@@ -24,6 +24,9 @@ object KanjiBookPictures {
     /** Reads a file of the pack ("index.json", "kme/4f11.webp"), or null where there is none. */
     var reader: (suspend (String) -> ByteArray?)? = null
 
+    /** Books no longer shown, though a pack downloaded before may still hold their pictures. */
+    private val RetiredSources = setOf("SonnaKanji")
+
     private val json = Json { ignoreUnknownKeys = true }
     private val mutex = Mutex()
     private var index: BookPicturesIndex? = null
@@ -33,7 +36,7 @@ object KanjiBookPictures {
         val entries = mutex.withLock {
             index ?: (read("index.json")?.let { runCatching { json.decodeFromString<BookPicturesIndex>(it.decodeToString()) }.getOrNull() }
                 ?: BookPicturesIndex()).also { index = it }
-        }.kanji[kanji].orEmpty()
+        }.kanji[kanji].orEmpty().filter { it.source !in RetiredSources }
         return entries.mapNotNull { entry -> read(entry.file)?.let { BookPicture(entry.source, it, entry.hint) } }
     }
 }

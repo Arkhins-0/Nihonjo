@@ -102,9 +102,10 @@ interface ListeningSessionScreenContract {
         ) : ScreenState {
             val total: Int get() = questions.size
             val correct: Int get() = questions.count { responses[it.id]?.correct == true }
+            /** The kanji and words answered wrong: grammar is never reviewed, so it isn't sent back. */
             val wrongSources: List<ExamSource>
                 get() = questions.filter { responses[it.id]?.correct != true }.map { it.source }
-                    .filter { it != ExamSource.None }.distinct()
+                    .filter { it is ExamSource.Kanji || it is ExamSource.Word }.distinct()
 
             /** Right answers out of those asked for each skill the session touched, the weakest first. */
             val bySkill: List<SkillScore>

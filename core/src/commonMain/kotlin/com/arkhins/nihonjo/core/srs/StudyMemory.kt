@@ -82,7 +82,7 @@ class StudyMemory(
 
     /** The state of a kanji or kana, or null when it is in no deck and was never studied. */
     suspend fun letter(letter: String): MemoryState? = withContext(Dispatchers.IO) {
-        val cards = LetterPracticeType.entries.mapNotNull { srsCardRepository.get(it.toSrsKey(letter)) }
+        val cards = reviewedOf(LetterPracticeType.entries.map { it.toSrsKey(letter) })
         val known = letter in appPreferences.knownItems.get().letters
         if (cards.isEmpty() && !known && letterSrsManager.getDecks().decks.none { letter in it.items }) return@withContext null
         state(cards, known)
@@ -92,7 +92,7 @@ class StudyMemory(
     suspend fun word(dictionaryId: Long): MemoryState? = withContext(Dispatchers.IO) {
         val ids = cardsOf(dictionaryId)
         if (ids.isEmpty()) return@withContext null
-        val cards = ids.flatMap { id -> VocabPracticeType.entries.mapNotNull { srsCardRepository.get(it.toSrsKey(id)) } }
+        val cards = reviewedOf(ids.flatMap { id -> VocabPracticeType.entries.map { it.toSrsKey(id) } })
         state(cards, appPreferences.knownItems.get().wordCards.containsAll(ids))
     }
 
@@ -107,6 +107,14 @@ class StudyMemory(
         val items = appPreferences.knownItems.get()
         appPreferences.knownItems.set(items.copy(wordCards = if (known) items.wordCards + ids else items.wordCards - ids))
     }
+
+    /**
+     * The cards among [keys] that are still reviewed: one left behind (a word's flashcard once its quiz
+     * took over) would show a weak memory and a next review long past that never comes.
+     */
+    private suspend fun reviewedOf(keys: List<SrsCardKey>): List<SrsCard> =
+        keys.mapNotNull { key -> srsCardRepository.get(key)?.let { key to it } }.toMap()
+            .reviewed(appPreferences.courseSettings.get()).values.toList()
 
     private suspend fun cardsOf(dictionaryId: Long): Set<Long> =
         vocabRepository.getAllCards().filter { it.data.dictionaryId == dictionaryId }.map { it.cardId }.toSet()

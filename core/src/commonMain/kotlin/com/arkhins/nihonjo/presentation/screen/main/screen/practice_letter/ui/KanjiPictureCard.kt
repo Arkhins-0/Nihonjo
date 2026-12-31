@@ -158,9 +158,6 @@ private fun lerpColor(from: Color, to: Color, f: Float): Color = Color(
     alpha = from.alpha + (to.alpha - from.alpha) * f
 )
 
-/** Where the alpha's side-by-side pictures come from; its pictures lead the lesson's first page. */
-const val SideBySideSource = "SonnaKanji"
-
 /**
  * The first page's card when the alpha has a picture with a story for the kanji: the picture on
  * the left, the kanji on the right drawn from its strokes with each part in its colour, and the

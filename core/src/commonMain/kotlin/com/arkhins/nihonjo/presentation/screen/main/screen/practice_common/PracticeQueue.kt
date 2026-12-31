@@ -30,6 +30,7 @@ import com.arkhins.nihonjo.core.srs.SrsCard
 import com.arkhins.nihonjo.core.srs.SrsCardKey
 import com.arkhins.nihonjo.core.srs.SrsCardRepository
 import com.arkhins.nihonjo.core.srs.SrsScheduler
+import com.arkhins.nihonjo.core.srs.ReviewSpreader
 import com.arkhins.nihonjo.core.time.TimeUtils
 import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryItem
 import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryRepository
@@ -110,6 +111,9 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
     private val lessonsPending = mutableSetOf<SrsCardKey>()
 
     private val appPreferences: PreferencesContract.AppPreferences by inject()
+
+    /** Moves each review a little to a quieter day near it, so busy days don't pile up (one per session). */
+    private val reviewSpreader: ReviewSpreader by inject()
 
     /**
      * The daily reset that ends the study day this session began on. A session that runs past
@@ -245,7 +249,8 @@ abstract class BasePracticeQueue<State, Descriptor, QueueItem, SummaryItem>(
         // A refresher leaves the schedule and the history as they were.
         if (refresher) return
         val countedAt = countedTime(instant)
-        val card = if (countedAt == instant) answer.srsAnswer.card else answer.srsAnswer.card.reviewedAt(countedAt)
+        val answered = if (countedAt == instant) answer.srsAnswer.card else answer.srsAnswer.card.reviewedAt(countedAt)
+        val card = reviewSpreader.spread(item.srsCardKey, answered, countedAt)
         srsCardRepository.update(item.srsCardKey, card)
         saveReviewHistory(item, answer, countedAt, reviewDuration)
         reviewReporter.reportReview(updatedItem, answer, reviewDuration)

@@ -10,8 +10,8 @@ Categories (each is <category>.zip = <category>.sql + manifest.json):
                  with stray line breaks cleaned out of the kanji lists
     course       every file of files/course and files/kanji, as rows of one table
     audio        the kana voice
-    pictures     kanji pictures and stories (SonnaKanji and Kanji Pict-O-Graphix,
-                 with their owners' permission), from app/src/debug/assets/kanji_book
+    pictures     kanji pictures and hints (Kanji Pict-O-Graphix, with its owner's
+                 permission), from app/src/debug/assets/kanji_book
 
 Beside the zips, data.json lists every category with its version, file, size and SHA-256. Phones read
 data.json first and download only the categories whose version went up.
@@ -53,9 +53,9 @@ DATA_REPO = "Arkhins-0/Nihonjo"
 SCHEMAS = {"dictionary": 2, "course": 1, "audio": 1, "pictures": 1}
 # The first app version code that reads data releases; raise it with the schemas.
 MIN_APP_VERSION_CODE = 14
-# Picture sources the app ships (their owners gave permission by email on 20 Dec 2026). The credits are
-# on the website only, never in the app.
-PUBLIC_PICTURE_SOURCES = {"SonnaKanji", "Kanji Pict-O-Graphix"}
+# Picture sources the app ships (its owner gave permission by email on 20 Dec 2026). The credits are
+# on the website only, never in the app. SonnaKanji's pictures were taken out on 31 Dec 2026.
+PUBLIC_PICTURE_SOURCES = {"Kanji Pict-O-Graphix"}
 
 CATEGORIES = ["dictionary", "course", "audio", "pictures"]
 

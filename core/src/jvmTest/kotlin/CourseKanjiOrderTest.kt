@@ -48,7 +48,7 @@ class CourseKanjiOrderTest {
 
     @Test
     fun everyLevelHasAllItsKanjiOnce() {
-        assertEquals(listOf(84, 169, 387, 398, 1344), levelKanji.map { it.size })
+        assertEquals(listOf(84, 169, 387, 398, 1345), levelKanji.map { it.size })
         val all = levelKanji.flatten()
         assertEquals(all.size, all.toSet().size, "a kanji is in two themes")
         assertEquals(n5ByFrequency.toSet(), levelKanji[0].toSet())
