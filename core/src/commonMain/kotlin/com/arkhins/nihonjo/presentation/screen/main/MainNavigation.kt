@@ -3,6 +3,8 @@ package com.arkhins.nihonjo.presentation.screen.main
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.numbers.NumbersScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.league.LeagueScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.charts.ChartsScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.memory.MemoryScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.memory.ReviewsAheadScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamSessionScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamHomeScreen
 import com.arkhins.nihonjo.core.exam.ExamConfig
@@ -499,6 +501,34 @@ interface MainDestination {
 
     }
 
+    /** Memory: every kanji and word by how firmly it is held, opened from the Memory chart, at a band or all. */
+    @Serializable
+    data class Memory(
+        val band: String? = null
+    ) : MainDestination {
+
+        override val analyticsName: String = "memory"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            MemoryScreen(bandName = band, mainNavigationState = state)
+        }
+
+    }
+
+    /** Reviews ahead: what comes back on each day, opened from the Coming up chart. */
+    @Serializable
+    data object ReviewsAhead : MainDestination {
+
+        override val analyticsName: String = "reviews_ahead"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            ReviewsAheadScreen(mainNavigationState = state)
+        }
+
+    }
+
     /** Your history: everything studied since the first day, opened from You > Data and account. */
     @Serializable
     data object History : MainDestination {
@@ -648,4 +678,6 @@ val defaultMainDestinations: List<MainDestinationConfiguration<*>> = listOf(
     MainDestination.Haptics.configuration(),
     MainDestination.History.configuration(),
     MainDestination.Charts.configuration(),
+    MainDestination.Memory::class.configuration(),
+    MainDestination.ReviewsAhead.configuration(),
 )

@@ -5,6 +5,8 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -49,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.presentation.common.ui.rememberReducedMotion
 import kotlinx.coroutines.flow.first
+import kotlinx.datetime.plus
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
@@ -68,61 +71,6 @@ internal fun rememberGrow(key: Any?): Float {
 
 /** One slice of a donut or one bar, with its colour. */
 data class ChartValue(val label: String, val value: Float, val color: Color)
-
-/** Degrees of the line between two slices of a donut, and the least a slice is drawn. */
-private const val DonutGap = 2.5f
-private const val DonutMinSweep = 4f
-
-/**
- * A ring cut into slices with a thin line between each, so it reads as one whole; a slice of only a
- * few items still shows as a sliver. The total sits inside.
- */
-@Composable
-fun DonutChart(
-    values: List<ChartValue>,
-    centre: String,
-    centreLabel: String,
-    modifier: Modifier = Modifier,
-    size: Dp = 168.dp
-) {
-    val grow = rememberGrow(values)
-    val track = MaterialTheme.colorScheme.surfaceContainerHighest
-    Box(modifier.size(size), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.size(size)) {
-            val stroke = 20.dp.toPx()
-            val inset = stroke / 2
-            val arcSize = Size(this.size.width - stroke, this.size.height - stroke)
-            val topLeft = Offset(inset, inset)
-            drawArc(track, 0f, 360f, false, topLeft, arcSize, style = Stroke(stroke))
-            val shown = values.filter { it.value > 0f }
-            val total = shown.sumOf { it.value.toDouble() }.toFloat()
-            if (total <= 0f) return@Canvas
-            // Slices meet with a thin line between them and flat ends, so the ring stays whole: round
-            // ends took a wide bite out of it at every join, and turned a small slice into a lone dot.
-            // Every slice gets at least a sliver, so a band of a few items still shows.
-            val gap = if (shown.size > 1) DonutGap else 0f
-            val free = 360f - gap * shown.size
-            val wanted = shown.map { maxOf(free * it.value / total, DonutMinSweep) }
-            val scale = free / wanted.sum()
-            // While it grows in, the whole ring opens from the top: each slice and its place scale together.
-            var along = gap / 2
-            shown.forEachIndexed { index, slice ->
-                val sweep = wanted[index] * scale
-                drawArc(slice.color, -90f + along * grow, sweep * grow, false, topLeft, arcSize, style = Stroke(stroke, cap = StrokeCap.Butt))
-                along += sweep + gap
-            }
-        }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(centre, fontSize = 30.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp, color = MaterialTheme.colorScheme.onSurface)
-            Text(
-                centreLabel.uppercase(),
-                style = MaterialTheme.typography.labelSmall,
-                letterSpacing = 1.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-    }
-}
 
 /** The colour dot, name and figure of each slice, beside or under a donut. */
 @Composable
@@ -149,152 +97,6 @@ fun ChartLegend(values: List<ChartValue>, modifier: Modifier = Modifier, suffix:
     }
 }
 
-/**
- * A spider web with one spoke per part, each 0 to 100, so parts measured on different scales
- * (memory, test scores) can sit side by side, as Arkhime's normalised genre chart does. A part
- * with nothing to measure shows "–" and pulls its corner to the middle.
- */
-@Composable
-fun RadarChart(
-    labels: List<String>,
-    values: List<Int?>,
-    color: Color,
-    modifier: Modifier = Modifier
-) {
-    val grow = rememberGrow(values)
-    val measurer = rememberTextMeasurer()
-    val web = MaterialTheme.colorScheme.outlineVariant
-    val text = MaterialTheme.colorScheme.onSurface
-    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    val labelStyle = MaterialTheme.typography.labelMedium.copy(color = text, fontWeight = FontWeight.Bold)
-    val valueStyle = MaterialTheme.typography.labelSmall.copy(color = quiet)
-    Canvas(modifier.fillMaxWidth().aspectRatio(if (labels.size == 3) 1.35f else 1.15f)) {
-        val n = labels.size
-        if (n < 3) return@Canvas
-        // Fit the web's real outline (a triangle reaches higher than it reaches down), not a circle.
-        val sines = (0 until n).map { sin(-PI / 2 + 2 * PI * it / n).toFloat() }
-        val cosines = (0 until n).map { cos(-PI / 2 + 2 * PI * it / n).toFloat() }
-        val margin = 52.dp.toPx()
-        val radius = minOf(
-            (size.width - 2 * margin) / (cosines.max() - cosines.min()),
-            (size.height - 2 * margin) / (sines.max() - sines.min())
-        )
-        val centre = Offset(
-            size.width / 2 - radius * (cosines.max() + cosines.min()) / 2,
-            size.height / 2 - radius * (sines.max() + sines.min()) / 2
-        )
-        fun point(i: Int, fraction: Float): Offset {
-            val angle = -PI / 2 + 2 * PI * i / n
-            return Offset(centre.x + (radius * fraction * cos(angle)).toFloat(), centre.y + (radius * fraction * sin(angle)).toFloat())
-        }
-        // The web: rings at 25, 50, 75 and 100, and the spokes.
-        listOf(0.25f, 0.5f, 0.75f, 1f).forEach { ring ->
-            val path = Path().apply {
-                (0 until n).forEach { i -> point(i, ring).let { if (i == 0) moveTo(it.x, it.y) else lineTo(it.x, it.y) } }
-                close()
-            }
-            drawPath(
-                path, web,
-                style = Stroke(1.dp.toPx(), pathEffect = if (ring < 1f) PathEffect.dashPathEffect(floatArrayOf(6f, 6f)) else null)
-            )
-        }
-        (0 until n).forEach { i -> drawLine(web, centre, point(i, 1f), 1.dp.toPx()) }
-        // The shape.
-        val shape = Path().apply {
-            (0 until n).forEach { i ->
-                val p = point(i, ((values[i] ?: 0) / 100f) * grow)
-                if (i == 0) moveTo(p.x, p.y) else lineTo(p.x, p.y)
-            }
-            close()
-        }
-        drawPath(shape, color.copy(alpha = 0.22f))
-        drawPath(shape, color, style = Stroke(2.5.dp.toPx(), join = StrokeJoin.Round))
-        (0 until n).forEach { i ->
-            if (values[i] != null) drawCircle(color, 4.dp.toPx(), point(i, (values[i]!! / 100f) * grow))
-        }
-        // The names and figures outside the web.
-        (0 until n).forEach { i ->
-            val name = measurer.measure(labels[i], labelStyle)
-            val figure = measurer.measure(values[i]?.let { "$it%" } ?: "–", valueStyle)
-            // Each label sits just outside its corner and leans away from the web, so it never covers a dot.
-            val angle = -PI / 2 + 2 * PI * i / n
-            val anchor = point(i, 1f + 10.dp.toPx() / radius)
-            val blockWidth = maxOf(name.size.width, figure.size.width)
-            val blockHeight = name.size.height + figure.size.height
-            val centreX = (anchor.x + cos(angle).toFloat() * blockWidth / 2f)
-                .coerceIn(blockWidth / 2f, size.width - blockWidth / 2f)
-            val top = (anchor.y - blockHeight / 2f + sin(angle).toFloat() * blockHeight / 2f)
-                .coerceIn(0f, size.height - blockHeight)
-            drawText(name, topLeft = Offset(centreX - name.size.width / 2f, top))
-            drawText(figure, topLeft = Offset(centreX - figure.size.width / 2f, top + name.size.height))
-        }
-    }
-}
-
-/**
- * Rounded columns with their names under them, the tallest marked with its figure. With more
- * columns than fit (24 hours), the chart scrolls sideways instead of squeezing them, as
- * Arkhime's long charts do.
- */
-@Composable
-fun ColumnChart(
-    labels: List<String>,
-    values: List<Int>,
-    color: Color,
-    modifier: Modifier = Modifier,
-    columnWidth: Dp = 0.dp,
-    height: Dp = 150.dp,
-    highlight: Int? = values.indices.maxByOrNull { values[it] }?.takeIf { values[it] > 0 },
-    /** A sideways-scrolling chart opens at its right end, so the newest days are the ones in sight. */
-    startAtEnd: Boolean = false
-) {
-    val grow = rememberGrow(values)
-    val track = MaterialTheme.colorScheme.surfaceContainerHighest
-    val measurer = rememberTextMeasurer()
-    val labelStyle = MaterialTheme.typography.labelSmall.copy(
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center
-    )
-    val peakStyle = MaterialTheme.typography.labelSmall.copy(color = color, fontWeight = FontWeight.Bold)
-    val max = max(1, values.maxOrNull() ?: 0)
-    val scrolling = columnWidth > 0.dp
-    val canvasModifier = if (scrolling) Modifier.width(columnWidth * values.size).height(height) else Modifier.fillMaxWidth().height(height)
-    val scroll = rememberScrollState()
-    if (scrolling && startAtEnd) {
-        LaunchedEffect(values.size) {
-            // The width is only known after the first layout, so wait for it.
-            snapshotFlow { scroll.maxValue }.first { it > 0 }.let { scroll.scrollTo(it) }
-        }
-    }
-    Box(modifier.then(if (scrolling) Modifier.horizontalScroll(scroll) else Modifier)) {
-        Canvas(canvasModifier) {
-            val labelSpace = 20.dp.toPx()
-            val peakSpace = 16.dp.toPx()
-            val slot = size.width / values.size
-            val barWidth = (slot * 0.62f).coerceAtMost(28.dp.toPx())
-            val chartHeight = size.height - labelSpace - peakSpace
-            values.forEachIndexed { i, value ->
-                val x = slot * i + (slot - barWidth) / 2
-                val radius = CornerRadius(barWidth / 2.6f)
-                drawRoundRect(track, Offset(x, peakSpace), Size(barWidth, chartHeight), radius)
-                val h = chartHeight * value / max * grow
-                if (h > 0f) {
-                    drawRoundRect(
-                        if (i == highlight) color else color.copy(alpha = 0.55f),
-                        Offset(x, peakSpace + chartHeight - h), Size(barWidth, h), radius
-                    )
-                }
-                val label = measurer.measure(labels[i], labelStyle)
-                drawText(label, topLeft = Offset(slot * i + (slot - label.size.width) / 2, size.height - label.size.height))
-                if (i == highlight) {
-                    val peak = measurer.measure(value.toString(), peakStyle)
-                    drawText(peak, topLeft = Offset(slot * i + (slot - peak.size.width) / 2, peakSpace + chartHeight - h - peak.size.height))
-                }
-            }
-        }
-    }
-}
-
 /** One line on an area chart. */
 data class ChartLine(val label: String, val values: List<Int>, val color: Color)
 
@@ -313,14 +115,19 @@ fun AreaChart(
     guideColor: Color = MaterialTheme.colorScheme.outline,
     dots: Boolean = false,
     /** When set, the top and middle lines are named with the value they stand for. */
-    valueLabel: ((Int) -> String)? = null
+    valueLabel: ((Int) -> String)? = null,
+    /** The value at the foot of the chart, and at its top (else the highest value). */
+    floor: Int = 0,
+    ceiling: Int? = null
 ) {
     val grow = rememberGrow(lines.map { it.values })
     val web = MaterialTheme.colorScheme.outlineVariant
     val measurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
     val count = lines.maxOfOrNull { it.values.size } ?: 0
-    val max = max(1, lines.maxOfOrNull { it.values.maxOrNull() ?: 0 } ?: 0).let { if (guide != null) max(it, guide) else it }
+    val max = (ceiling ?: max(1, lines.maxOfOrNull { it.values.maxOrNull() ?: 0 } ?: 0).let { if (guide != null) max(it, guide) else it })
+        .coerceAtLeast(floor + 1)
+    fun share(v: Int): Float = (v - floor).toFloat() / (max - floor)
     Column(modifier) {
         Canvas(Modifier.fillMaxWidth().height(height)) {
             val top = if (valueLabel != null) 18.dp.toPx() else 8.dp.toPx()
@@ -329,20 +136,20 @@ fun AreaChart(
                 val y = top + chartHeight * (1 - f)
                 drawLine(web, Offset(0f, y), Offset(size.width, y), 1.dp.toPx(), pathEffect = if (f > 0f) PathEffect.dashPathEffect(floatArrayOf(6f, 6f)) else null)
                 if (valueLabel != null && f > 0f) {
-                    val name = measurer.measure(valueLabel((max * f).roundToInt()), labelStyle)
+                    val name = measurer.measure(valueLabel(floor + ((max - floor) * f).roundToInt()), labelStyle)
                     drawText(name, topLeft = Offset(0f, y - name.size.height - 2.dp.toPx()))
                 }
             }
             if (count < 2) return@Canvas
             if (guide != null) {
-                val y = top + chartHeight * (1 - guide.toFloat() / max)
+                val y = top + chartHeight * (1 - share(guide))
                 drawLine(guideColor, Offset(0f, y), Offset(size.width, y), 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f)))
             }
             val step = size.width / (count - 1)
             // Drawn up to where the growing animation has reached.
             val reach = (count - 1) * grow
             lines.forEach { line ->
-                val points = line.values.mapIndexed { i, v -> Offset(step * i, top + chartHeight * (1 - v.toFloat() / max)) }
+                val points = line.values.mapIndexed { i, v -> Offset(step * i, top + chartHeight * (1 - share(v))) }
                     .filterIndexed { i, _ -> i <= reach.toInt() + 1 }
                 if (points.size < 2) return@forEach
                 val curve = Path().apply {
@@ -363,7 +170,10 @@ fun AreaChart(
                 drawPath(area, Brush.verticalGradient(listOf(line.color.copy(alpha = 0.28f), line.color.copy(alpha = 0.02f)), startY = top, endY = top + chartHeight))
                 drawPath(curve, line.color, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
                 if (dots) points.forEach { drawCircle(line.color, 3.5.dp.toPx(), it) }
-                else drawCircle(line.color, 4.dp.toPx(), points.last())
+                else {
+                    drawCircle(line.color.copy(alpha = 0.18f), 10.dp.toPx(), points.last())
+                    drawCircle(line.color, 4.5.dp.toPx(), points.last())
+                }
             }
         }
         Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
@@ -389,3 +199,345 @@ fun ProgressRowBar(fraction: Float, color: Color, modifier: Modifier = Modifier)
 
 /** The shapes used by the charts' cards. */
 internal val ChartCardShape = RoundedCornerShape(22.dp)
+
+// ---- Newer chart shapes: rings, dials, fields and waves. None of them scrolls, so a shared
+// picture always holds the whole chart.
+
+/** One ring of a [RingsChart]: how full it is (0 to 1) and its colour. */
+data class RingValue(val label: String, val fraction: Float, val color: Color)
+
+/**
+ * Rings inside each other, one per part, each filled round from the top as far as its share:
+ * the outer ring first. [centre] and [centreLabel] sit in the middle.
+ */
+@Composable
+fun RingsChart(
+    rings: List<RingValue>,
+    modifier: Modifier = Modifier,
+    centre: String? = null,
+    centreLabel: String? = null,
+    centreColor: Color = MaterialTheme.colorScheme.onSurface,
+    centreSize: androidx.compose.ui.unit.TextUnit = 26.sp,
+    maxStroke: Dp = 14.dp
+) {
+    val grow = rememberGrow(rings.map { it.fraction })
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.aspectRatio(1f), contentAlignment = Alignment.Center) {
+        // The space inside the innermost ring, worked out as the canvas does, so the figure in the
+        // middle is sized to fit it and never touches a ring.
+        val n = rings.size.coerceAtLeast(1)
+        val outer = minOf(maxWidth, maxHeight) / 2
+        val ringStroke = minOf(maxStroke, outer * 0.62f / (n * 1.35f))
+        val inner = (outer - ringStroke * 1.35f * n).coerceAtLeast(0.dp)
+        // Wide enough for its letters across two thirds of the inner circle, and short enough to sit in it.
+        val letters = (centre?.length ?: 1).coerceAtLeast(2)
+        val fitted = minOf(centreSize.value, inner.value * 2 * 0.66f / (letters * 0.62f), inner.value * 0.9f).sp
+        val labelSize = minOf(11f, inner.value * 0.34f).sp
+        Canvas(Modifier.fillMaxWidth().aspectRatio(1f)) {
+            val n = rings.size.coerceAtLeast(1)
+            val radius = size.minDimension / 2
+            // The rings and the gaps between them share the outer half of the radius.
+            val stroke = minOf(maxStroke.toPx(), radius * 0.62f / (n * 1.35f))
+            val gap = stroke * 0.35f
+            rings.forEachIndexed { i, ring ->
+                val r = radius - stroke / 2 - i * (stroke + gap)
+                if (r <= stroke / 2) return@forEachIndexed
+                val topLeft = Offset(center.x - r, center.y - r)
+                val arc = Size(r * 2, r * 2)
+                drawArc(ring.color.copy(alpha = 0.16f), 0f, 360f, false, topLeft, arc, style = Stroke(stroke))
+                val sweep = 360f * ring.fraction.coerceIn(0f, 1f) * grow
+                if (sweep > 0f) drawArc(ring.color, -90f, sweep, false, topLeft, arc, style = Stroke(stroke, cap = StrokeCap.Round))
+            }
+        }
+        if (centre != null) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(centre, fontSize = fitted, lineHeight = fitted * 1.1f, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp, color = centreColor, maxLines = 1)
+                if (centreLabel != null) {
+                    Text(
+                        centreLabel.uppercase(),
+                        style = MaterialTheme.typography.labelSmall,
+                        fontSize = labelSize,
+                        lineHeight = labelSize * 1.2f,
+                        letterSpacing = 0.6.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * A dial of seven wedges, Monday at the top and on round the clock, each reaching out as far as
+ * that day's share of the busiest day. The busiest day is solid, the rest lighter; its name sits
+ * in the middle.
+ */
+@Composable
+fun RadialWeekChart(
+    labels: List<String>,
+    values: List<Int>,
+    color: Color,
+    modifier: Modifier = Modifier,
+    centre: String? = null,
+    centreLabel: String? = null
+) {
+    val grow = rememberGrow(values)
+    val track = color.copy(alpha = 0.12f)
+    val measurer = rememberTextMeasurer()
+    val labelStyle = MaterialTheme.typography.labelMedium.copy(color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
+    val best = values.indices.maxByOrNull { values[it] }?.takeIf { values[it] > 0 }
+    val max = max(1, values.maxOrNull() ?: 0)
+    Box(modifier.aspectRatio(1f), contentAlignment = Alignment.Center) {
+        Canvas(Modifier.fillMaxWidth().aspectRatio(1f)) {
+            val n = values.size
+            if (n == 0) return@Canvas
+            val labelSpace = 22.dp.toPx()
+            val outer = size.minDimension / 2 - labelSpace
+            val inner = outer * 0.36f
+            val slice = 360f / n
+            val gap = 5f
+            values.forEachIndexed { i, value ->
+                val start = -90f + i * slice - slice / 2 + gap / 2
+                val sweep = slice - gap
+                fun band(from: Float, to: Float, c: Color) {
+                    val r = (from + to) / 2
+                    drawArc(
+                        c, start, sweep, false,
+                        Offset(center.x - r, center.y - r), Size(r * 2, r * 2),
+                        style = Stroke(to - from, cap = StrokeCap.Butt)
+                    )
+                }
+                band(inner, outer, track)
+                val reach = (outer - inner) * value / max * grow
+                if (reach > 0f) band(inner, inner + reach, if (i == best) color else color.copy(alpha = 0.5f))
+                val angle = (-90.0 + i * slice) * PI / 180
+                val label = measurer.measure(labels[i], labelStyle.copy(color = if (i == best) color else labelStyle.color))
+                val at = Offset(
+                    center.x + ((outer + labelSpace / 2) * cos(angle)).toFloat(),
+                    center.y + ((outer + labelSpace / 2) * sin(angle)).toFloat()
+                )
+                drawText(label, topLeft = Offset(at.x - label.size.width / 2f, at.y - label.size.height / 2f))
+            }
+        }
+        if (centre != null) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(centre, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = color, maxLines = 1)
+                if (centreLabel != null) {
+                    Text(centreLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * One dot per item, the strongest first, each in the colour of how firmly it is held, so the
+ * whole of what you know shows at a glance. With more items than fit, a dot stands for a few
+ * ([itemsPerDot]), taking the colour of the middle one.
+ */
+@Composable
+fun MemoryField(
+    colors: List<Color>,
+    modifier: Modifier = Modifier,
+    maxDots: Int = MemoryFieldMaxDots
+) {
+    val grow = rememberGrow(colors.size)
+    val per = itemsPerDot(colors.size, maxDots)
+    val dots = colors.chunked(per).map { it[it.size / 2] }
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth()) {
+        val slot = 12.dp
+        val columns = (maxWidth / slot).toInt().coerceAtLeast(1)
+        val rows = (dots.size + columns - 1) / columns
+        Canvas(Modifier.fillMaxWidth().height(slot * rows.coerceAtLeast(1))) {
+            val step = size.width / columns
+            val radius = step * 0.34f
+            val shown = dots.size * grow
+            dots.forEachIndexed { i, c ->
+                val alpha = (shown - i).coerceIn(0f, 1f)
+                if (alpha <= 0f) return@forEachIndexed
+                val x = step * (i % columns) + step / 2
+                val y = step * (i / columns) + step / 2
+                drawCircle(c.copy(alpha = c.alpha * alpha), radius, Offset(x, y))
+            }
+        }
+    }
+}
+
+const val MemoryFieldMaxDots = 300
+
+/** How many items each dot of a [MemoryField] stands for. */
+fun itemsPerDot(items: Int, maxDots: Int = MemoryFieldMaxDots): Int = ((items + maxDots - 1) / maxDots).coerceAtLeast(1)
+
+/**
+ * Days as a small calendar: a row of seven from [start], each day a rounded square filled deeper
+ * the more is on it, with its count. [today] gets a ring. Used for the reviews coming up.
+ */
+@Composable
+fun HeatCalendar(
+    start: kotlinx.datetime.LocalDate,
+    values: List<Int>,
+    color: Color,
+    modifier: Modifier = Modifier,
+    today: kotlinx.datetime.LocalDate? = null
+) {
+    val grow = rememberGrow(values)
+    val max = max(1, values.maxOrNull() ?: 0)
+    val empty = MaterialTheme.colorScheme.surfaceContainerHighest
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    val ink = MaterialTheme.colorScheme.onSurface
+    val weekdayNames = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            (0 until 7).forEach { i ->
+                Text(
+                    weekdayNames[start.plus(i, kotlinx.datetime.DateTimeUnit.DAY).dayOfWeek.ordinal],
+                    style = MaterialTheme.typography.labelSmall,
+                    color = quiet,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+        values.chunked(7).forEachIndexed { week, days ->
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                (0 until 7).forEach { d ->
+                    val index = week * 7 + d
+                    val value = days.getOrNull(d)
+                    Box(Modifier.weight(1f).aspectRatio(1f)) {
+                        if (value == null) return@Box
+                        val date = start.plus(index, kotlinx.datetime.DateTimeUnit.DAY)
+                        val depth = if (value == 0) 0f else (0.2f + 0.8f * value / max) * grow
+                        val fill = if (value == 0) empty else color.copy(alpha = depth.coerceAtLeast(0.08f))
+                        val shape = RoundedCornerShape(10.dp)
+                        Box(
+                            Modifier.fillMaxSize().clip(shape).background(fill)
+                                .then(if (date == today) Modifier.border(1.5.dp, ink.copy(alpha = 0.7f), shape) else Modifier),
+                        ) {
+                            val onFill = if (depth > 0.55f) Color.White else ink
+                            Text(
+                                date.dayOfMonth.toString(),
+                                style = MaterialTheme.typography.labelSmall,
+                                fontSize = 9.sp,
+                                color = onFill.copy(alpha = 0.75f),
+                                modifier = Modifier.padding(start = 5.dp, top = 3.dp)
+                            )
+                            if (value > 0) {
+                                Text(
+                                    value.toString(),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = onFill,
+                                    maxLines = 1,
+                                    modifier = Modifier.align(Alignment.Center).padding(top = 6.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // The scale, lightest to deepest.
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+            Text("Fewer", style = MaterialTheme.typography.labelSmall, color = quiet)
+            listOf(0.2f, 0.45f, 0.7f, 1f).forEach { a ->
+                Box(Modifier.padding(start = 4.dp).size(10.dp).clip(RoundedCornerShape(3.dp)).background(color.copy(alpha = a)))
+            }
+            Text("More", style = MaterialTheme.typography.labelSmall, color = quiet, modifier = Modifier.padding(start = 4.dp))
+        }
+    }
+}
+
+/**
+ * A smooth line through each day (or week, or month) with its area softly filled, a small ring
+ * on every point while they are few, and the highest point lit with its figure. All points fit
+ * the width, however many there are: names under it are thinned out so they never touch.
+ */
+@Composable
+fun WaveChart(
+    labels: List<String>,
+    values: List<Int>,
+    color: Color,
+    modifier: Modifier = Modifier,
+    height: Dp = 160.dp,
+    highlight: Int? = values.indices.maxByOrNull { values[it] }?.takeIf { values[it] > 0 },
+    valueLabel: (Int) -> String = { it.toString() }
+) {
+    val grow = rememberGrow(values)
+    val web = MaterialTheme.colorScheme.outlineVariant
+    val page = MaterialTheme.colorScheme.surface
+    val measurer = rememberTextMeasurer()
+    val labelStyle = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val peakStyle = MaterialTheme.typography.labelMedium.copy(color = Color.White, fontWeight = FontWeight.Bold)
+    val max = max(1, values.maxOrNull() ?: 0)
+    Canvas(modifier.fillMaxWidth().height(height)) {
+        val n = values.size
+        if (n == 0) return@Canvas
+        val top = 30.dp.toPx()
+        val bottom = 20.dp.toPx()
+        val side = 10.dp.toPx()
+        val chartHeight = size.height - top - bottom
+        val baseY = top + chartHeight
+        listOf(0.5f, 1f).forEach { f ->
+            val y = top + chartHeight * (1 - f)
+            drawLine(web.copy(alpha = 0.6f), Offset(0f, y), Offset(size.width, y), 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)))
+        }
+        drawLine(web, Offset(0f, baseY), Offset(size.width, baseY), 1.dp.toPx())
+        val step = if (n == 1) 0f else (size.width - 2 * side) / (n - 1)
+        val points = values.mapIndexed { i, v ->
+            Offset(if (n == 1) size.width / 2 else side + step * i, top + chartHeight * (1 - v.toFloat() / max * grow))
+        }
+        val curve = Path().apply {
+            moveTo(points[0].x, points[0].y)
+            for (i in 1 until points.size) {
+                val a = points[i - 1]
+                val b = points[i]
+                val midX = (a.x + b.x) / 2
+                cubicTo(midX, a.y, midX, b.y, b.x, b.y)
+            }
+        }
+        val area = Path().apply {
+            addPath(curve)
+            lineTo(points.last().x, baseY)
+            lineTo(points.first().x, baseY)
+            close()
+        }
+        drawPath(area, Brush.verticalGradient(listOf(color.copy(alpha = 0.34f), color.copy(alpha = 0.02f)), startY = top, endY = baseY))
+        drawPath(curve, color, style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+        if (n <= 31) points.forEachIndexed { i, p ->
+            if (i == highlight) return@forEachIndexed
+            drawCircle(color, 3.5.dp.toPx(), p)
+            drawCircle(page, 1.6.dp.toPx(), p)
+        }
+        highlight?.let { i ->
+            val p = points[i]
+            drawCircle(color.copy(alpha = 0.18f), 11.dp.toPx(), p)
+            drawCircle(color, 5.dp.toPx(), p)
+            drawCircle(Color.White, 2.dp.toPx(), p)
+            val text = measurer.measure(valueLabel(values[i]), peakStyle)
+            val padX = 7.dp.toPx()
+            val w = text.size.width + padX * 2
+            val h = text.size.height + 4.dp.toPx()
+            val x = (p.x - w / 2).coerceIn(0f, size.width - w)
+            val y = (p.y - h - 10.dp.toPx()).coerceAtLeast(0f)
+            drawRoundRect(color, Offset(x, y), Size(w, h), CornerRadius(h / 2))
+            drawText(text, topLeft = Offset(x + padX, y + 2.dp.toPx()))
+        }
+        // Names under the line, thinned so they never touch; the last one always shows.
+        val measured = labels.map { measurer.measure(it, labelStyle) }
+        val widest = measured.maxOfOrNull { it.size.width } ?: 0
+        val every = if (n <= 1 || step <= 0f) 1 else kotlin.math.ceil((widest + 8.dp.toPx()) / step).toInt().coerceAtLeast(1)
+        var lastRight = -1f
+        val shownIndices = (0 until n).filter { it % every == 0 }.toMutableList()
+        if ((n - 1) !in shownIndices) {
+            shownIndices.removeLastOrNull()?.let { if (n - 1 - it < every / 2 && shownIndices.isNotEmpty()) Unit else shownIndices += it }
+            shownIndices += n - 1
+        }
+        shownIndices.forEach { i ->
+            val label = measured.getOrNull(i) ?: return@forEach
+            val x = (points[i].x - label.size.width / 2f).coerceIn(0f, size.width - label.size.width)
+            if (x < lastRight + 4.dp.toPx()) return@forEach
+            drawText(label, topLeft = Offset(x, size.height - label.size.height))
+            lastRight = x + label.size.width
+        }
+    }
+}

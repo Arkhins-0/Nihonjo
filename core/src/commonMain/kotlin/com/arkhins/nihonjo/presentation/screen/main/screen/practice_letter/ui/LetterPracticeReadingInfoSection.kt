@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.arkhins.nihonjo.core.japanese.KanaReading
 import com.arkhins.nihonjo.core.speech.speakTextOfReadings
+import com.arkhins.nihonjo.presentation.common.AutoPlaySpeech
 import com.arkhins.nihonjo.presentation.common.PlayPill
 import com.arkhins.nihonjo.presentation.common.textDp
 import com.arkhins.nihonjo.presentation.common.ui.kanji.KanjiReadingsContainer
@@ -166,10 +167,13 @@ private fun ColumnScope.KanjiDetails(
         modifier = Modifier.fillMaxWidth().alpha(alpha.value)
     )
 
-    // The readings said aloud belong to the answer: there only once it shows.
+    // The readings said aloud belong to the answer: there only once it shows, and said by themselves
+    // as it shows when "Play words in practice" is on, as word cards are.
+    val readingsSpeech = remember(data) { speakTextOfReadings(data.on, data.kun) }
+    AutoPlaySpeech(readingsSpeech, active = clickable)
     if (clickable) {
         PlayPill(
-            text = remember(data) { speakTextOfReadings(data.on, data.kun) },
+            text = readingsSpeech,
             label = "Hear the readings",
             modifier = Modifier.align(Alignment.CenterHorizontally).alpha(alpha.value)
         )

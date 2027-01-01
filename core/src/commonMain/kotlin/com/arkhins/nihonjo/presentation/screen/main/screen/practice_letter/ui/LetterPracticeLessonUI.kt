@@ -49,6 +49,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -86,8 +87,9 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.
 private const val LessonWordsShown = 12
 
 /**
- * A new kanji or kana, taught in steps the learner swipes up through: meet it, how it's
- * read (said aloud as the step comes up), then the words it opens, with "Got it" at the end.
+ * A new kanji or kana, taught in steps the learner swipes up through. A kanji: meet it with its
+ * readings under its card (said aloud as the page comes up), then the words it opens. A kana: meet
+ * it, how it sounds, then words with it. "Got it" is at the end.
  * Kanji are in the kanji red, kana in the skills teal.
  */
 @Composable
@@ -108,10 +110,13 @@ fun LetterPracticeLessonUI(
 
         val isKana = data is LetterPracticeItemData.KanaData
         val tint = if (isKana) StudyTint.Skill else StudyTint.Kanji
+        // A kanji is two pages: the kanji with its readings under it, then the words it opens. A kana
+        // keeps its own page for how it sounds.
         val steps = if (isKana) listOf("Meet it", "How it sounds", "Words with it")
-        else listOf("Meet it", "How it's read", "Words it opens")
+        else listOf("Meet it and its readings", "Words it opens")
         val hints = if (isKana) listOf("its sound", "words with it")
-        else listOf("its readings", "the words it opens")
+        else listOf("the words it opens")
+        val readingsPage = if (isKana) 1 else 0
 
         val pager = rememberPagerState { steps.size }
         val scope = rememberCoroutineScope()
@@ -122,12 +127,12 @@ fun LetterPracticeLessonUI(
             snapshotFlow { pager.currentPage }.drop(1).collect { haptic(Haptic.Step) }
         }
 
-        // A kanji's readings are said aloud the first time their step comes up, when practice
-        // plays words aloud. A kana is already said by the practice itself as it's shown.
+        // A kanji's readings are said aloud the first time their page comes up (the first page), when
+        // practice plays words aloud. A kana is already said by the practice itself as it's shown.
         val speech = koinInject<JapaneseSpeech>()
         var readingsSaid by remember(data) { mutableStateOf(false) }
         LaunchedEffect(pager.settledPage, data) {
-            if (pager.settledPage != 1 || readingsSaid) return@LaunchedEffect
+            if (pager.settledPage != readingsPage || readingsSaid) return@LaunchedEffect
             if (data is LetterPracticeItemData.KanjiData) {
                 readingsSaid = true
                 speech.autoPlay(speakTextOfReadings(data.on, data.kun))
@@ -156,25 +161,46 @@ fun LetterPracticeLessonUI(
                 flingBehavior = PagerDefaults.flingBehavior(state = pager, snapPositionalThreshold = 0.2f),
                 modifier = Modifier.weight(1f).fillMaxWidth()
             ) { page ->
-                Column(
+                if (page == 0 && data is LetterPracticeItemData.KanjiData) {
+                    // The kanji's card stays in place; only its readings (and what it is made of) scroll under it.
+                    Column(Modifier.fillMaxSize()) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin).padding(top = 12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            MeetCard(data, tint, compact = true)
+                        }
+                        Column(
+                            modifier = Modifier.weight(1f).fillMaxWidth()
+                                .verticalScroll(rememberScrollState())
+                                .padding(horizontal = EditorialMargin, vertical = 12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            KanjiReadStep(data, examples.list, tint, showCharacter = false)
+                            MeetDetails(data)
+                        }
+                    }
+                } else Column(
                     modifier = Modifier.fillMaxSize()
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = EditorialMargin, vertical = 12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    when (page) {
-                        0 -> MeetStep(data, tint)
-                        1 -> when (data) {
-                            is LetterPracticeItemData.KanjiData -> KanjiReadStep(data, examples.list, tint)
-                            is LetterPracticeItemData.KanaData -> KanaSoundStep(
-                                data = data,
-                                tint = tint,
-                                autoPlay = kanaAutoPlay,
-                                toggleAutoPlay = { kanaAutoPlay.value = !kanaAutoPlay.value },
-                                speakKana = speakKana
-                            )
+                    when {
+                        page == 0 -> {
+                            MeetCard(data, tint)
+                            MeetDetails(data)
                         }
+                        page == 1 && data is LetterPracticeItemData.KanaData -> KanaSoundStep(
+                            data = data,
+                            tint = tint,
+                            autoPlay = kanaAutoPlay,
+                            toggleAutoPlay = { kanaAutoPlay.value = !kanaAutoPlay.value },
+                            speakKana = speakKana
+                        )
 
                         else -> WordsStep(examples, tint, onWordClick, addWordToDeck)
                     }
@@ -200,24 +226,28 @@ fun LetterPracticeLessonUI(
     }
 }
 
-/** Step 1: the character big on its soft panel, its meaning, the parts it's made of, its strokes. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) {
+/** The strokes of a kanji or kana, for its picture and its stroke order. */
+private fun LetterPracticeItemData.lessonStrokes(): List<Path> = when (this) {
+    is LetterPracticeItemData.WritingData -> strokes
+    is LetterPracticeItemData.ReadingData -> strokes
+    else -> emptyList()
+}
 
-    // The strokes, for a kanji's picture and for the stroke order below.
-    val strokes = when (data) {
-        is LetterPracticeItemData.WritingData -> data.strokes
-        is LetterPracticeItemData.ReadingData -> data.strokes
-        else -> emptyList()
-    }
+/**
+ * The top of the first page: the character big on its soft panel (a kanji with its book picture
+ * beside it and the book's words under them, or the app's drawn picture) and its meaning. [compact]
+ * keeps the meaning to two lines, for the card that stays in place over the readings.
+ */
+@Composable
+private fun ColumnScope.MeetCard(data: LetterPracticeItemData, tint: StudyTint, compact: Boolean = false) {
+
+    val strokes = data.lessonStrokes()
     val parts = remember(data) {
         (data as? LetterPracticeItemData.KanjiData)?.radicals?.kanjiParts(data.character).orEmpty()
     }
     val picture by produceState<KanjiPicture?>(null, data.character) {
         value = KanjiPictures.picture(data.character)
     }
-    val partNames by produceState(emptyMap<String, String>()) { value = KanjiPictures.partNames() }
     // The alpha's own picture pack; empty in every other build.
     val bookPictures by produceState(emptyList<BookPicture>(), data.character) {
         value = KanjiBookPictures.of(data.character)
@@ -229,7 +259,11 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
     if (data is LetterPracticeItemData.KanjiData && strokes.isNotEmpty() && bookPicture != null) {
         SideBySidePictureCard(data.character, bookPicture, strokes, parts, tint)
     } else if (data is LetterPracticeItemData.KanjiData && strokes.isNotEmpty()) {
-        KanjiPictureCard(strokes = strokes, parts = parts, picture = picture, tint = tint)
+        KanjiPictureCard(
+            strokes = strokes, parts = parts, picture = picture, tint = tint,
+            // Over the readings the drawn picture is kept smaller, so the readings have room.
+            modifier = if (compact) Modifier.widthIn(max = 220.dp) else Modifier
+        )
     } else Box(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(tint.soft)
             .padding(vertical = 8.dp),
@@ -245,24 +279,40 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
         )
     }
 
+    if (data is LetterPracticeItemData.KanjiData) {
+        // The book's hint is on its picture card; the drawn picture's goes under it.
+        if (bookPicture == null) picture?.hint?.takeIf { it.isNotBlank() }?.let { KanjiPictureHint(it, parts) }
+
+        val meanings = remember(data) { data.meanings.withoutDictionaryNotes() }
+        if (meanings.isNotEmpty()) {
+            Text(
+                text = meanings.joinToString(", "),
+                fontSize = if (compact) 22.sp else 26.sp,
+                lineHeight = if (compact) 27.sp else 32.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.5).sp,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = if (compact) 2 else Int.MAX_VALUE,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+/** The rest of the first page: the parts a kanji is made of (or a kana's kind), variants, the stroke order. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ColumnScope.MeetDetails(data: LetterPracticeItemData) {
+
+    val strokes = data.lessonStrokes()
+    val parts = remember(data) {
+        (data as? LetterPracticeItemData.KanjiData)?.radicals?.kanjiParts(data.character).orEmpty()
+    }
+    val partNames by produceState(emptyMap<String, String>()) { value = KanjiPictures.partNames() }
+
     when (data) {
         is LetterPracticeItemData.KanjiData -> {
-            // The book's hint is on its picture card; the drawn picture's goes under it.
-            if (bookPicture == null) picture?.hint?.takeIf { it.isNotBlank() }?.let { KanjiPictureHint(it, parts) }
-
-            val meanings = remember(data) { data.meanings.withoutDictionaryNotes() }
-            if (meanings.isNotEmpty()) {
-                Text(
-                    text = meanings.joinToString(", "),
-                    fontSize = 26.sp,
-                    lineHeight = 32.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-0.5).sp,
-                    textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            }
-
             // The parts it's made of, as small cards, each in its colour in the picture.
             if (parts.isNotEmpty()) {
                 val colors = partColors()
@@ -332,21 +382,27 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
     }
 }
 
-/** Step 2 for a kanji: each reading on its own card, with a play button and words that use it. */
+/**
+ * A kanji's readings: each on its own card, with a play button and words that use it. Under the
+ * kanji's card on the first page, so [showCharacter] is off there.
+ */
 @Composable
 private fun ColumnScope.KanjiReadStep(
     data: LetterPracticeItemData.KanjiData,
     examples: List<LetterPracticeExampleWord>,
-    tint: StudyTint
+    tint: StudyTint,
+    showCharacter: Boolean = true
 ) {
-    Text(
-        text = data.character,
-        fontSize = 84.textDp,
-        lineHeight = 100.textDp,
-        fontFamily = MaterialTheme.japaneseFontFamily,
-        fontWeight = FontWeight.Bold,
-        color = tint.color
-    )
+    if (showCharacter) {
+        Text(
+            text = data.character,
+            fontSize = 84.textDp,
+            lineHeight = 100.textDp,
+            fontFamily = MaterialTheme.japaneseFontFamily,
+            fontWeight = FontWeight.Bold,
+            color = tint.color
+        )
+    } else SmallLabel("How it's read")
 
     // The reading of the most basic words first: 日 is ニチ in 毎日 before ジツ in 同日.
     val on = remember(data, examples) { data.on.sortedBy { firstUse(data.character, it, examples) } }
@@ -468,7 +524,7 @@ private fun ColumnScope.KanaSoundStep(
     )
 }
 
-/** Step 3: the words it opens, with readings and meanings; a tap opens the word. */
+/** The last page: the words it opens, with readings and meanings; a tap opens the word. */
 @Composable
 private fun ColumnScope.WordsStep(
     examples: PaginateableState<LetterPracticeExampleWord>,

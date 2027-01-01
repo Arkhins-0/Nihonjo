@@ -1,6 +1,14 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.unit.sp
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,7 +58,7 @@ internal val ChartPart.tint: StudyTint
         ChartPart.Grammar -> StudyTint.Grammar
     }
 
-private val MemoryBand.tint: StudyTint
+internal val MemoryBand.tint: StudyTint
     get() = when (this) {
         MemoryBand.Strong -> StudyTint.Sentences
         MemoryBand.Good -> StudyTint.Words
@@ -64,7 +72,15 @@ private val MemoryBand.tint: StudyTint
  * every practice, as the rest of the tab is.
  */
 @Composable
-fun ChartsSection(course: CourseDashboard, margin: Dp, onOpenAll: (() -> Unit)? = null) {
+fun ChartsSection(
+    course: CourseDashboard,
+    margin: Dp,
+    onOpenAll: (() -> Unit)? = null,
+    /** Opens the Memory page, at a band or (null) at every item. */
+    onOpenMemory: ((MemoryBand?) -> Unit)? = null,
+    /** Opens Reviews ahead: what comes back on each day. */
+    onOpenReviews: (() -> Unit)? = null
+) {
     val loader = koinInject<ProgressCharts>()
     val courseManager = koinInject<CourseManager>()
     val data by produceState<ProgressChartsData?>(null) {
@@ -89,18 +105,23 @@ fun ChartsSection(course: CourseDashboard, margin: Dp, onOpenAll: (() -> Unit)? 
             Modifier.padding(horizontal = (margin - 4.dp).coerceAtLeast(0.dp)),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            chartSpecs(loaded, course).forEach { ChartCard(it) }
+            chartSpecs(loaded, course, onOpenMemory, onOpenReviews).forEach { ChartCard(it) }
         }
     }
 }
 
 @Composable
-private fun chartSpecs(data: ProgressChartsData, course: CourseDashboard): List<ChartSpec> = buildList {
-    add(memorySpec(data))
+private fun chartSpecs(
+    data: ProgressChartsData,
+    course: CourseDashboard,
+    onOpenMemory: ((MemoryBand?) -> Unit)?,
+    onOpenReviews: (() -> Unit)?
+): List<ChartSpec> = buildList {
+    add(memorySpec(data, onOpenMemory))
     add(strengthSpec(data))
     add(completedSpec(course))
     add(growthSpec(data, course))
-    add(upcomingSpec(data))
+    add(upcomingSpec(data, onOpenReviews))
     add(weekdaySpec(data))
     add(studyTimeSpec(data))
     if (data.exams.isNotEmpty()) add(examSpec(data))
@@ -120,7 +141,52 @@ internal fun EmptyChart(text: String) {
 
 // ---- Memory
 
-private fun memorySpec(data: ProgressChartsData): ChartSpec {
+/** The short range of a band, as on its tile. */
+internal val MemoryBand.range: String
+    get() = when (this) {
+        MemoryBand.Strong -> "90%+"
+        MemoryBand.Good -> "75–89%"
+        MemoryBand.Fading -> "50–74%"
+        MemoryBand.Weak -> "below 50%"
+    }
+
+/**
+ * One memory band as a small tile: its colour, count, name and range. It opens the Memory page at
+ * that band where [onClick] is given; [selected] rings it, on the Memory page.
+ */
+@Composable
+internal fun MemoryBandTile(
+    band: MemoryBand,
+    count: Int,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    onClick: (() -> Unit)? = null
+) {
+    val haptic = rememberHaptic()
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        modifier.clip(shape)
+            .background(if (selected) band.tint.soft else MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.7f))
+            .border(if (selected) 1.5.dp else 1.dp, if (selected) band.tint.color else band.tint.color.copy(alpha = 0.18f), shape)
+            .then(if (onClick != null) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
+            .padding(horizontal = 10.dp, vertical = 10.dp)
+    ) {
+        Box(Modifier.size(8.dp).clip(CircleShape).background(band.tint.color))
+        Text(
+            count.toString(),
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.4).sp,
+            color = band.tint.color,
+            maxLines = 1,
+            modifier = Modifier.padding(top = 4.dp)
+        )
+        Text(band.label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
+        Text(band.range, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+    }
+}
+
+private fun memorySpec(data: ProgressChartsData, onOpen: ((MemoryBand?) -> Unit)?): ChartSpec {
     val total = data.memoryTotal
     val bands = MemoryBand.entries.associateWith { band -> data.memory.values.sumOf { it[band] ?: 0 } }
     val held = (bands[MemoryBand.Strong] ?: 0) + (bands[MemoryBand.Good] ?: 0)
@@ -136,40 +202,56 @@ private fun memorySpec(data: ProgressChartsData): ChartSpec {
             EmptyChart("Review a few cards and your memory shows here.")
             return@ChartSpec
         }
-        val values = MemoryBand.entries.map { ChartValue(it.label, (bands[it] ?: 0).toFloat(), it.tint.color) }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            DonutChart(values, centre = total.toString(), centreLabel = "items", size = 150.dp)
-            Spacer(Modifier.width(18.dp))
-            ChartLegend(values, Modifier.weight(1f))
-        }
-        Spacer(Modifier.height(16.dp))
-        // Each part as one bar split by bands.
-        ChartPart.entries.forEach { part ->
-            val counts = data.memory[part].orEmpty()
-            val partTotal = counts.values.sum()
-            if (partTotal == 0) return@forEach
-            Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    part.label,
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.width(80.dp)
-                )
-                Row(Modifier.weight(1f).height(10.dp).clip(RoundedCornerShape(5.dp))) {
-                    MemoryBand.entries.forEach { band ->
-                        val n = counts[band] ?: 0
-                        if (n > 0) Box(Modifier.weight(n.toFloat()).height(10.dp).background(band.tint.color))
-                    }
-                }
-                Text(
-                    partTotal.toString(),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = part.tint.color,
-                    textAlign = TextAlign.End,
-                    modifier = Modifier.width(44.dp)
+        // Every item as a dot, the strongest first: the whole of what you know at a glance.
+        MemoryField(data.memoryItems.asReversed().map { (_, percent) -> MemoryBand.of(percent).tint.color })
+        val open = onOpen?.takeIf { LocalChartInteractive.current }
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MemoryBand.entries.forEach { band ->
+                MemoryBandTile(
+                    band, bands[band] ?: 0,
+                    modifier = Modifier.weight(1f),
+                    onClick = open?.let { { it(band) } }
                 )
             }
+        }
+
+        // The forgetting curve: what would be left, day by day, with no more reviews.
+        val lines = ChartPart.entries.mapNotNull { part ->
+            data.memoryCurve[part]?.let { ChartLine(part.label, it, part.tint.color) }
+        }
+        if (lines.isNotEmpty()) {
+            Text(
+                "If you stopped reviewing today",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(top = 18.dp)
+            )
+            Text(
+                "How much you would still remember on each of the next 30 days",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
+            // The curve is kept in tenths of a percent, so it falls smoothly rather than in steps.
+            val low = lines.minOf { it.values.minOrNull() ?: 0 } / 10
+            AreaChart(
+                lines,
+                startLabel = "Today",
+                endLabel = "In a month",
+                height = 140.dp,
+                valueLabel = { "${(it + 5) / 10}%" },
+                floor = ((low - 10) / 10 * 10).coerceIn(0, 80) * 10,
+                ceiling = 1000
+            )
+            Spacer(Modifier.height(10.dp))
+            ChartLegend(
+                lines.map { ChartValue(it.label, (it.values.lastOrNull() ?: 0).toFloat(), it.color) },
+                suffix = { value ->
+                    val line = lines.first { it.label == value.label }.values
+                    "${(line.getOrElse(7) { line.last() } + 5) / 10}% in a week · ${(line.last() + 5) / 10}% in a month"
+                }
+            )
         }
         Text(
             "The chance you would still remember each item a month from now if you stopped reviewing. " +
@@ -178,10 +260,28 @@ private fun memorySpec(data: ProgressChartsData): ChartSpec {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 12.dp)
         )
+        if (open != null) {
+            PartRow(
+                glyph = "覧",
+                title = "See every kanji and word",
+                detail = "Sorted by how firmly each is held, with the weakest ready to review",
+                tint = StudyTint.Skill,
+                modifier = Modifier.padding(top = 14.dp),
+                onClick = { open(null) }
+            )
+        }
     }
 }
 
 // ---- Strength per part
+
+private fun strengthTint(label: String): StudyTint = when (label) {
+    "Kanji" -> StudyTint.Kanji
+    "Words" -> StudyTint.Words
+    "Grammar" -> StudyTint.Grammar
+    "Reading" -> StudyTint.Sentences
+    else -> StudyTint.Dialogue
+}
 
 private fun strengthSpec(data: ProgressChartsData): ChartSpec {
     val measured = data.strength.filter { it.percent != null }
@@ -201,35 +301,23 @@ private fun strengthSpec(data: ProgressChartsData): ChartSpec {
             EmptyChart("Study some cards or take a test to see your strengths.")
             return@ChartSpec
         }
-        if (measured.size >= 3) {
-            // Only parts with a figure go on the web, so a missing part never pulls the shape to the centre.
-            RadarChart(
-                labels = measured.map { it.label },
-                values = measured.map { it.percent },
-                color = StudyTint.Dialogue.color
+        // One ring per part, the outer one first: a full ring is 100 %.
+        val average = measured.sumOf { it.percent!! } / measured.size
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            RingsChart(
+                rings = measured.map { RingValue(it.label, it.percent!! / 100f, strengthTint(it.label).color) },
+                modifier = Modifier.width(150.dp),
+                centre = "$average%",
+                centreLabel = "overall"
             )
-        } else {
-            measured.forEach { part ->
-                Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        part.label,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.width(80.dp)
-                    )
-                    ProgressRowBar(part.percent!! / 100f, StudyTint.Dialogue.color, Modifier.weight(1f))
-                    Text(
-                        "${part.percent}%",
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = StudyTint.Dialogue.color,
-                        textAlign = TextAlign.End,
-                        modifier = Modifier.width(48.dp)
-                    )
-                }
-            }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.width(18.dp))
+            ChartLegend(
+                measured.map { ChartValue(it.label, it.percent!!.toFloat(), strengthTint(it.label).color) },
+                Modifier.weight(1f),
+                suffix = { "${it.value.toInt()}%" }
+            )
         }
+        Spacer(Modifier.height(12.dp))
         val missing = data.strength.filter { it.percent == null }.map { it.label.lowercase() }
         Text(
             buildString {
@@ -260,45 +348,97 @@ private fun completedSpec(course: CourseDashboard): ChartSpec {
         summary = if (total == 0) "What you have covered of each level" else "${done * 100 / total}% of the ${course.target.label} course · $done of $total",
         fileName = "nihonjo-completed"
     ) {
-        course.levels.forEachIndexed { index, level ->
-            if (index > 0) Spacer(Modifier.height(14.dp))
-            val parts = listOf(
-                Triple("Kanji", level.kanjiStarted.coerceAtMost(level.kanjiTotal) to level.kanjiTotal, StudyTint.Kanji),
-                Triple("Words", level.vocabStarted.coerceAtMost(level.vocabTotal) to level.vocabTotal, StudyTint.Words),
-                Triple("Grammar", level.grammarLearned to level.grammarTotal, StudyTint.Grammar),
-                Triple("Reading", level.readingDone to level.readingTotal, StudyTint.Sentences)
-            )
-            val levelDone = parts.sumOf { it.second.first }
-            val levelTotal = parts.sumOf { it.second.second }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                GlyphTile(level.level.label, levelTint(level.level.label).color, 30.dp)
-                Text(
-                    level.level.label,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(start = 10.dp).weight(1f)
-                )
-                Text(
-                    if (levelTotal == 0) "–" else "${levelDone * 100 / levelTotal}%",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = levelTint(level.level.label).color
-                )
-            }
-            parts.forEach { (name, counts, tint) ->
-                Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(name, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(64.dp))
-                    ProgressRowBar(if (counts.second == 0) 0f else counts.first.toFloat() / counts.second, tint.color, Modifier.weight(1f))
+        fun partsOf(level: com.arkhins.nihonjo.core.course.LevelProgress) = listOf(
+            Triple("Kanji", level.kanjiStarted.coerceAtMost(level.kanjiTotal) to level.kanjiTotal, StudyTint.Kanji),
+            Triple("Words", level.vocabStarted.coerceAtMost(level.vocabTotal) to level.vocabTotal, StudyTint.Words),
+            Triple("Grammar", level.grammarLearned to level.grammarTotal, StudyTint.Grammar),
+            Triple("Reading", level.readingDone to level.readingTotal, StudyTint.Sentences)
+        )
+        // A dial per level: four rings, kanji outside to reading inside, the level in the middle.
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+            course.levels.forEach { level ->
+                val parts = partsOf(level)
+                val levelDone = parts.sumOf { it.second.first }
+                val levelTotal = parts.sumOf { it.second.second }
+                val levelColor = levelTint(level.level.label).color
+                Column(Modifier.weight(1f).widthIn(max = 110.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    RingsChart(
+                        rings = parts.map { (name, counts, tint) ->
+                            RingValue(name, if (counts.second == 0) 0f else counts.first.toFloat() / counts.second, tint.color)
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        centre = level.level.label,
+                        centreColor = levelColor,
+                        centreSize = 15.sp,
+                        maxStroke = 7.dp
+                    )
                     Text(
-                        "${counts.first}/${counts.second}",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.End,
-                        modifier = Modifier.width(72.dp)
+                        if (levelTotal == 0) "–" else "${levelDone * 100 / levelTotal}%",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = levelColor,
+                        modifier = Modifier.padding(top = 6.dp)
                     )
                 }
             }
         }
+        // Each level's own counts: a row per part, a column per level, done over the level's total.
+        Column(Modifier.fillMaxWidth().padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Spacer(Modifier.width(72.dp))
+                course.levels.forEach { level ->
+                    Text(
+                        level.level.label,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = levelTint(level.level.label).color,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+            listOf("Kanji" to StudyTint.Kanji, "Words" to StudyTint.Words, "Grammar" to StudyTint.Grammar, "Reading" to StudyTint.Sentences)
+                .forEachIndexed { row, (name, tint) ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.width(72.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.size(8.dp).clip(CircleShape).background(tint.color))
+                            Text(
+                                name,
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                modifier = Modifier.padding(start = 6.dp)
+                            )
+                        }
+                        course.levels.forEach { level ->
+                            val (done, of) = partsOf(level)[row].second
+                            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(
+                                    done.toString(),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (of > 0 && done >= of) tint.color else MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1
+                                )
+                                Text(
+                                    "of $of",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontSize = 10.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
+                }
+        }
+        Text(
+            "Each dial is a level: kanji on the outer ring, then words, grammar and reading. Under them, what is done of each level.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 10.dp)
+        )
     }
 }
 
@@ -361,7 +501,7 @@ internal fun percentLabel(tenths: Int): String =
 
 // ---- Coming up
 
-private fun upcomingSpec(data: ProgressChartsData): ChartSpec {
+private fun upcomingSpec(data: ProgressChartsData, onOpen: (() -> Unit)?): ChartSpec {
     val perDay = (0 until ProgressCharts.AheadDays).map { day -> data.upcoming.values.sumOf { it.getOrElse(day) { 0 } } }
     val today = perDay.firstOrNull() ?: 0
     val all = perDay.sum()
@@ -379,11 +519,8 @@ private fun upcomingSpec(data: ProgressChartsData): ChartSpec {
             return@ChartSpec
         }
         val start = data.growth.last()
-        val labels = (0 until ProgressCharts.AheadDays).map { day ->
-            "${start.plus(day, DateTimeUnit.DAY).dayOfMonth}"
-        }
-        // All two weeks fit across, so the busiest day is always in sight (and in a shared picture).
-        ColumnChart(labels, perDay, StudyTint.Sentences.color, highlight = busiest ?: 0)
+        // Two weeks as a small calendar, each day filled deeper the more is due.
+        HeatCalendar(start = start, values = perDay, color = StudyTint.Sentences.color, today = start)
         Spacer(Modifier.height(12.dp))
         ChartLegend(
             ChartPart.entries.mapNotNull { part ->
@@ -398,6 +535,16 @@ private fun upcomingSpec(data: ProgressChartsData): ChartSpec {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 10.dp)
         )
+        if (onOpen != null && LocalChartInteractive.current) {
+            PartRow(
+                glyph = "暦",
+                title = "See each day",
+                detail = "Every kanji and word that comes back on a day you pick",
+                tint = StudyTint.Sentences,
+                modifier = Modifier.padding(top = 14.dp),
+                onClick = onOpen
+            )
+        }
     }
 }
 
@@ -419,7 +566,20 @@ private fun weekdaySpec(data: ProgressChartsData): ChartSpec {
             EmptyChart("Your study days show here after a few reviews.")
             return@ChartSpec
         }
-        ColumnChart(WeekdayNames, data.weekdays, StudyTint.Grammar.color)
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            RadialWeekChart(
+                WeekdayNames, data.weekdays, StudyTint.Grammar.color,
+                modifier = Modifier.fillMaxWidth(0.8f).widthIn(max = 280.dp),
+                centre = WeekdayNames[best],
+                centreLabel = "${data.weekdays[best]} reviews"
+            )
+        }
+        Text(
+            "Reviews on each day of the week over the last ${ProgressCharts.HabitDays} days. The busiest day is solid.",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 8.dp)
+        )
     }
 }
 
@@ -451,7 +611,7 @@ private fun studyTimeSpec(data: ProgressChartsData): ChartSpec {
         val labels = minutes.indices.map { i ->
             "${today.minus(minutes.size - 1 - i, DateTimeUnit.DAY).dayOfMonth}"
         }
-        ColumnChart(labels, minutes, StudyTint.Skill.color)
+        WaveChart(labels, minutes, StudyTint.Skill.color, valueLabel = ::minutesLabel)
         val best = minutes.indices.maxByOrNull { minutes[it] }!!
         Text(
             "Your longest day in the last two weeks: ${today.minus(minutes.size - 1 - best, DateTimeUnit.DAY).short()}, " +

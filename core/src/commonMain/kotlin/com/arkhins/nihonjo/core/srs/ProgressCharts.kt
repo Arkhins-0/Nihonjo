@@ -63,6 +63,10 @@ data class ExamPoint(val date: LocalDate, val percent: Int, val passed: Boolean,
 data class ProgressChartsData(
     /** Items still reviewed (a kanji, a word) in each band, for each part. Grammar is never reviewed, so it has none. */
     val memory: Map<ChartPart, Map<MemoryBand, Int>>,
+    /** Each item's part and percent held in a month, the weakest first: one dot each on the memory field. */
+    val memoryItems: List<Pair<ChartPart, Int>>,
+    /** The forgetting curve per part: see [MemoryReport.curve]. */
+    val memoryCurve: Map<ChartPart, List<Int>>,
     val strength: List<PartStrength>,
     /** The days on the growth chart: from just before the first study day (at most [GrowthDays] back) to today. */
     val growth: List<LocalDate>,
@@ -104,6 +108,7 @@ data class ChartTimeline(
  * number comes from what is already kept on the device; nothing new is stored.
  */
 class ProgressCharts(
+    private val studyMemory: StudyMemory,
     private val srsCardRepository: SrsCardRepository,
     private val reviewHistory: ReviewHistoryRepository,
     private val appPreferences: PreferencesContract.AppPreferences,
@@ -122,25 +127,17 @@ class ProgressCharts(
         // tells a word met last week from one that has settled. An item with several cards (reading and
         // writing) is as strong as its weakest one. Only cards still reviewed count: a card left
         // behind (grammar, a word's flashcard once its quiz took over) fades without telling anything.
+        // The Memory page reads the very same list (StudyMemory.memoryReport), so the counts agree.
         val settings = appPreferences.courseSettings.get()
         val cards = srsCardRepository.getAll().reviewed(settings)
-        val later = now + MemoryHorizonDays.days
-        val itemStrength = cards.entries
-            .mapNotNull { (key, card) ->
-                val part = ChartPart.of(key.practiceType) ?: return@mapNotNull null
-                val strength = card.fsrsCard.retrievability(later) ?: return@mapNotNull null
-                Triple(part, key.itemKey, strength)
-            }
-            .groupBy { it.first to it.second }
-            .mapValues { (_, list) -> list.minOf { it.third } }
+        val report = studyMemory.memoryReport()
         val memory = ChartPart.entries.associateWith { part ->
-            val bands = itemStrength.filterKeys { it.first == part }.values
-                .groupingBy { MemoryBand.of((it * 100).roundToInt()) }.eachCount()
+            val bands = report.items.filter { it.part == part }.groupingBy { it.band }.eachCount()
             MemoryBand.entries.associateWith { bands[it] ?: 0 }
         }
         val memoryPercent = ChartPart.entries.associateWith { part ->
-            itemStrength.filterKeys { it.first == part }.values
-                .takeIf { it.isNotEmpty() }?.let { (it.average() * 100).roundToInt() }
+            report.items.filter { it.part == part }.map { it.percent }
+                .takeIf { it.isNotEmpty() }?.average()?.roundToInt()
         }
 
         // The tests: each part's average over the last few tests that had it.
@@ -226,6 +223,8 @@ class ProgressCharts(
 
         ProgressChartsData(
             memory = memory,
+            memoryItems = report.items.map { it.part to it.percent },
+            memoryCurve = report.curve,
             strength = strength,
             growth = days,
             growthByPart = growthByPart,
@@ -293,7 +292,7 @@ class ProgressCharts(
     companion object {
         const val GrowthDays = 60
         const val MinGrowthDays = 14
-        const val MemoryHorizonDays = 30
+        const val MemoryHorizonDays = StudyMemory.MemoryHorizonDays
         const val AheadDays = 14
         const val HabitDays = 90
         const val StudyTimeDays = 14

@@ -80,7 +80,20 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.2.4", LocalDate(2027, 1, 1), latest = true) {
+                version("1.0.2.5", LocalDate(2027, 1, 1), latest = true) {
+                    """
+                    Improvements
+                    - New Memory page: every kanji and word by how firmly you hold it, the weakest first, with a button to review them
+                    - New Reviews ahead page: pick a day, or swipe, to see every kanji and word that comes back on it
+                    - Fresh charts: a dot for every item you know, a forgetting curve, rings, a week dial, a review calendar and a study-time wave
+                    - Charts fit the card, so a shared picture always shows the whole chart
+                    - A kanji's page shows the book's picture beside the kanji, with the book's description under them
+                    - The kanji lesson is two pages: the kanji stays at the top while its readings scroll under it
+                    - Kanji flashcards read the readings aloud as the answer shows, when Play words in practice is on
+                    - Reading passages scroll down to your score after Check
+                    """
+                }
+                version("1.0.2.4", LocalDate(2027, 1, 1)) {
                     """
                     Improvements
                     - The kanji lesson shows the book's picture beside the kanji written in colour, with the book's description as text and its key word highlighted

@@ -23,6 +23,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,6 +57,12 @@ import com.arkhins.nihonjo.presentation.common.share.rememberImageSharer
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.common.ui.AppIconMark
 import org.jetbrains.compose.resources.painterResource
+
+/**
+ * True inside a chart card on screen, false in the shared picture: taps that open a page (a memory
+ * band, the Memory page) only work on screen.
+ */
+internal val LocalChartInteractive = staticCompositionLocalOf { false }
 
 /** What a chart card shows, kept so the same chart can be drawn again in the share picture. */
 class ChartSpec(
@@ -110,7 +118,7 @@ fun ChartCard(spec: ChartSpec, modifier: Modifier = Modifier) {
             }
         }
         Spacer(Modifier.height(14.dp))
-        spec.chart(this)
+        CompositionLocalProvider(LocalChartInteractive provides true) { spec.chart(this) }
     }
     if (sharing) ShareChartSheet(spec, onDismiss = { sharing = false })
 }

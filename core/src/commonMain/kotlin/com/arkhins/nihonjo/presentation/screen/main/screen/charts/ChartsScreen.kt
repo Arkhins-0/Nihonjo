@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -57,7 +58,9 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.cha
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ChartLine
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ChartSpec
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ChartValue
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ColumnChart
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.HeatCalendar
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.RadialWeekChart
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.WaveChart
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.EmptyChart
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.Months
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.courseTotals
@@ -322,16 +325,8 @@ private fun bucketsOf(from: LocalDate, to: LocalDate): Pair<Grain, List<Bucket>>
     return Grain.Month to months
 }
 
-/** Few bars fill the width; more scroll sideways, so labels never run into each other. */
-private fun columnWidthFor(grain: Grain, count: Int): Dp = when {
-    grain == Grain.Day && count <= 14 -> 0.dp
-    count <= 7 -> 0.dp
-    grain == Grain.Day -> 28.dp
-    else -> 44.dp
-}
-
-private fun grainNote(grain: Grain, count: Int): String =
-    "Each bar is one ${grain.noun}" + if (count > 7 && columnWidthFor(grain, count) > 0.dp) "; swipe sideways for the rest." else "."
+/** Every point of a range fits the width, so the whole range is in sight and in a shared picture. */
+private fun grainNote(grain: Grain): String = "Each point is one ${grain.noun}."
 
 private fun LocalDate.endLabel(today: LocalDate): String = if (this == today) "Today" else full()
 
@@ -430,7 +425,14 @@ private fun weekSpec(t: ChartTimeline, from: LocalDate, to: LocalDate): ChartSpe
             EmptyChart("No reviews in this range. Pick a wider one.")
             return@ChartSpec
         }
-        ColumnChart(Weekdays, values, StudyTint.Grammar.color)
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            RadialWeekChart(
+                Weekdays, values, StudyTint.Grammar.color,
+                modifier = Modifier.fillMaxWidth(0.8f).widthIn(max = 280.dp),
+                centre = Weekdays[best],
+                centreLabel = "${values[best]} reviews"
+            )
+        }
         QuietNote("${values.sum()} reviews from ${from.full()} to ${to.full()}.")
     }
 }
@@ -457,11 +459,8 @@ private fun studyTimeSpec(t: ChartTimeline, from: LocalDate, to: LocalDate): Cha
             EmptyChart("No study time in this range. Pick a wider one.")
             return@ChartSpec
         }
-        ColumnChart(
-            buckets.map { it.label }, minutes, StudyTint.Skill.color,
-            columnWidth = columnWidthFor(grain, buckets.size), startAtEnd = true
-        )
-        QuietNote("${grainNote(grain, buckets.size)} Each review counts for up to a minute.")
+        WaveChart(buckets.map { it.label }, minutes, StudyTint.Skill.color, valueLabel = ::minutesLabel)
+        QuietNote("${grainNote(grain)} The highest is marked. Each review counts for up to a minute.")
     }
 }
 
@@ -485,10 +484,12 @@ private fun upcomingSpec(t: ChartTimeline, from: LocalDate, to: LocalDate): Char
             EmptyChart("Nothing is due in this range.")
             return@ChartSpec
         }
-        ColumnChart(
-            buckets.map { it.label }, perBucket, StudyTint.Sentences.color,
-            columnWidth = columnWidthFor(grain, buckets.size), highlight = busiest
-        )
+        // Up to five weeks a day at a time, as a small calendar; longer ranges as a line.
+        if (grain == Grain.Day) {
+            HeatCalendar(start = from, values = perBucket, color = StudyTint.Sentences.color, today = t.today)
+        } else {
+            WaveChart(buckets.map { it.label }, perBucket, StudyTint.Sentences.color, highlight = busiest)
+        }
         Spacer(Modifier.height(12.dp))
         ChartLegend(
             ChartPart.entries.mapNotNull { part ->
@@ -499,7 +500,7 @@ private fun upcomingSpec(t: ChartTimeline, from: LocalDate, to: LocalDate): Char
         QuietNote(
             buildString {
                 busiest?.let { append("Busiest ${grain.noun}: ${buckets[it].from.short()}, with ${perBucket[it]} reviews. ") }
-                append(grainNote(grain, buckets.size))
+                if (grain != Grain.Day) append(grainNote(grain))
                 if (from == t.today) append(" Anything overdue counts as today.")
             }
         )

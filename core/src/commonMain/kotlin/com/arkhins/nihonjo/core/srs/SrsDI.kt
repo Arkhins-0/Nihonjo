@@ -47,7 +47,9 @@ fun Module.applySrsDefinitions() {
             vocabRepository = get(),
             reviewHistory = get(),
             appPreferences = get(),
-            timeUtils = get()
+            timeUtils = get(),
+            appDataRepository = get(),
+            courseWordForms = get()
         )
     }
 
@@ -61,6 +63,7 @@ fun Module.applySrsDefinitions() {
 
     factory {
         ProgressCharts(
+            studyMemory = get(),
             srsCardRepository = get(),
             reviewHistory = get(),
             appPreferences = get(),

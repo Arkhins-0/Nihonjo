@@ -173,7 +173,6 @@ fun SideBySidePictureCard(
     tint: StudyTint,
     modifier: Modifier = Modifier
 ) {
-    val bitmap = remember(picture) { runCatching { picture.image.decodeToImageBitmap() }.getOrNull() }
     val colors = partColors()
     val ink = MaterialTheme.colorScheme.onSurface
     val strokeColors = remember(parts, colors) {
@@ -185,14 +184,8 @@ fun SideBySidePictureCard(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            // A book's picture is black on white: kept on its white, with round corners. The book's
-            // pictures are mostly wider than tall, so the picture has more of the row than the kanji.
-            Box(
-                Modifier.weight(1.3f).aspectRatio(1.3f).clip(RoundedCornerShape(18.dp)).background(Color.White).padding(8.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                if (bitmap != null) Image(bitmap, "Picture of $character", contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
-            }
+            // The book's pictures are mostly wider than tall, so the picture has more of the row than the kanji.
+            BookPictureImage(picture, character, Modifier.weight(1.3f))
             Canvas(Modifier.weight(1f).aspectRatio(1f).padding(6.dp)) {
                 val s = size.minDimension / KanjiSize
                 translate((size.width - KanjiSize * s) / 2f, (size.height - KanjiSize * s) / 2f) {
@@ -209,11 +202,26 @@ fun SideBySidePictureCard(
 }
 
 /**
+ * A book's picture, black on white as in the book: kept on its white, with round corners, at the
+ * book's own shape (mostly wider than tall). Used beside the kanji in a lesson and on the kanji's page.
+ */
+@Composable
+fun BookPictureImage(picture: BookPicture, character: String, modifier: Modifier = Modifier) {
+    val bitmap = remember(picture) { runCatching { picture.image.decodeToImageBitmap() }.getOrNull() }
+    Box(
+        modifier.aspectRatio(1.3f).clip(RoundedCornerShape(18.dp)).background(Color.White).padding(8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        if (bitmap != null) Image(bitmap, "Picture of $character", contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+    }
+}
+
+/**
  * The book's description: its first line the English, with the book's bold words between double
  * stars ("the shape of the **sun**"); the lines after it the Japanese.
  */
 @Composable
-private fun BookDescription(description: String, tint: StudyTint) {
+fun BookDescription(description: String, tint: StudyTint) {
     val lines = description.lines().map { it.trim() }.filter { it.isNotEmpty() }
     val english = lines.firstOrNull() ?: return
     val highlight = SpanStyle(fontWeight = FontWeight.Bold, color = tint.color)

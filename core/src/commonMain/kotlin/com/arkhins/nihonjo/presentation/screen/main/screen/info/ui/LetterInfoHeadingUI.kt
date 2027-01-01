@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -29,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -57,6 +59,10 @@ import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.common.ui.kanji.AnimatedKanji
 import com.arkhins.nihonjo.presentation.common.ui.kanji.KanjiBackground
 import com.arkhins.nihonjo.presentation.dialog.SaveLettersDialog
+import com.arkhins.nihonjo.core.kanji.BookPicture
+import com.arkhins.nihonjo.core.kanji.KanjiBookPictures
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui.BookDescription
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui.BookPictureImage
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.LetterInfoData
 
 /*
@@ -100,6 +106,11 @@ fun LetterInfoKanjiHeading(data: LetterInfoData.Kanji, onBack: () -> Unit) {
         data.frequency?.let { Pair<String, StudyTint?>(resolveString { info.frequencyMessage(it) }.toString(), null) }
     )
 
+    // The book's picture, where a book has the kanji (Look and Learn first, else Pict-O-Graphix), as in its lesson.
+    val bookPicture by produceState<BookPicture?>(null, data.character) {
+        value = KanjiBookPictures.of(data.character).firstOrNull()
+    }
+
     Column {
         HeroLayout(
             tint = StudyTint.Kanji,
@@ -107,7 +118,8 @@ fun LetterInfoKanjiHeading(data: LetterInfoData.Kanji, onBack: () -> Unit) {
             strokes = data.strokes,
             onBack = onBack,
             title = data.meanings.joinToString(", ").ifEmpty { null },
-            facts = facts
+            facts = facts,
+            picture = bookPicture
         )
         KanjiReadingBoxes(on = data.on, kun = data.kun)
     }
@@ -122,7 +134,9 @@ private fun HeroLayout(
     strokes: List<Path>,
     onBack: () -> Unit,
     title: String?,
-    facts: List<Pair<String, StudyTint?>>
+    facts: List<Pair<String, StudyTint?>>,
+    /** A book's picture of the kanji: shown on the left with the drawn kanji on the right, the book's words under them. */
+    picture: BookPicture? = null
 ) {
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
     if (showAddDialog) {
@@ -141,7 +155,19 @@ private fun HeroLayout(
             HeroPill(text = "+ Add", onClick = { showAddDialog = true })
         }
     ) {
-        AnimatableCharacter(strokes, tint)
+        if (picture != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                BookPictureImage(picture, character, Modifier.weight(1.3f))
+                AnimatableCharacter(strokes, tint, Modifier.weight(1f).aspectRatio(1f))
+            }
+            picture.hint?.takeIf { it.isNotBlank() }?.let { BookDescription(it, tint) }
+        } else {
+            AnimatableCharacter(strokes, tint, Modifier.padding(top = 4.dp).size(150.dp))
+        }
         if (title != null) {
             Text(
                 text = title,
@@ -169,11 +195,9 @@ private fun HeroLayout(
 
 /** The character drawing itself stroke by stroke in the part's colour; tap to draw it again. */
 @Composable
-private fun AnimatableCharacter(strokes: List<Path>, tint: StudyTint) {
+private fun AnimatableCharacter(strokes: List<Path>, tint: StudyTint, modifier: Modifier) {
     Box(
-        modifier = Modifier
-            .padding(top = 4.dp)
-            .size(150.dp)
+        modifier = modifier
             .clip(RoundedCornerShape(28.dp))
             .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.55f))
     ) {

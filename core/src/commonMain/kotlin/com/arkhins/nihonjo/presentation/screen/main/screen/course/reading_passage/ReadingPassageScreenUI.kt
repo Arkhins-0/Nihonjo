@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.reading_passage
 
+import androidx.compose.runtime.LaunchedEffect
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.NewWordsRow
 import com.arkhins.nihonjo.core.course.SentenceWord
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.AnswerWhy
@@ -269,6 +270,19 @@ fun ReadingPassageScreenUI(
     }
     // Answers checked with most of them right: a burst.
     val loaded = state.value as? ScreenState.Loaded
+    // On Check, down to the score at the foot, so the result shows without scrolling. Only when it is
+    // pressed, not when a passage already checked opens again.
+    val checkedNow = loaded?.checked?.value == true
+    var wasChecked by remember { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(checkedNow) {
+        if (wasChecked == false && checkedNow) {
+            // Let the explanations lay out first, then go to the last item: the score and Done.
+            kotlinx.coroutines.delay(120)
+            val last = listState.layoutInfo.totalItemsCount - 1
+            if (last >= 0) listState.animateScrollToItem(last)
+        }
+        if (loaded != null) wasChecked = checkedNow
+    }
     if (loaded != null && loaded.checked.value &&
         loaded.correctCount * 10 >= loaded.passage.questions.size * 6
     ) ColorBurst(originY = 0.6f, waves = 2)

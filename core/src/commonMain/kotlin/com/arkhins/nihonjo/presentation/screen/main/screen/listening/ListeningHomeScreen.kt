@@ -229,6 +229,20 @@ fun ListeningHomeScreen(
             )
         }
 
+        // The level's items one by one, ticked as they are finished, like the grammar list. First on the
+        // page, so it is found without scrolling; the level below changes which list it opens.
+        if (listProgress.second > 0) {
+            EditorialSection("Your list", "一覧")
+            PartRow(
+                glyph = level.label,
+                title = "All ${level.label} listening",
+                detail = "${listProgress.first} of ${listProgress.second} done · change the level under Set up",
+                tint = StudyTint.Dialogue,
+                modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp),
+                onClick = { mainNavigationState.navigate(MainDestination.ListeningList(level.number)) }
+            )
+        }
+
         EditorialSection("Set up", "設定")
         Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin),
@@ -287,19 +301,6 @@ fun ListeningHomeScreen(
             )
         }
         val open: (ListeningDrill) -> Unit = { drill -> start(drill, null) }
-
-        // The level's items one by one, ticked as they are finished, like the grammar list.
-        if (listProgress.second > 0) {
-            EditorialSection("Your list", "一覧")
-            PartRow(
-                glyph = level.label,
-                title = "All ${level.label} listening",
-                detail = "${listProgress.first} of ${listProgress.second} done",
-                tint = StudyTint.Dialogue,
-                modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp),
-                onClick = { mainNavigationState.navigate(MainDestination.ListeningList(level.number)) }
-            )
-        }
 
         if (jlptTypes.isNotEmpty()) {
             EditorialSection("JLPT questions", "聴解")
