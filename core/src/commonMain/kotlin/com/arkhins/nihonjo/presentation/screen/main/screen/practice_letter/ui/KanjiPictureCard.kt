@@ -159,47 +159,33 @@ private fun lerpColor(from: Color, to: Color, f: Float): Color = Color(
 )
 
 /**
- * The first page's card when the alpha has a picture with a story for the kanji: the picture on
- * the left, the kanji on the right drawn from its strokes with each part in its colour, and the
- * picture's story in a line under them, across the card and centred.
+ * The first page's card when a book has the kanji: the book's own panel (the kanji, its picture and
+ * the book's description of it) on white like the page it came from, as wide as the card and as
+ * tall as the panel. Any hint the data adds goes under it.
  */
 @Composable
-fun SideBySidePictureCard(
+fun BookPageCard(
     character: String,
     picture: BookPicture,
-    strokes: List<Path>,
-    parts: List<KanjiPart>,
     tint: StudyTint,
     modifier: Modifier = Modifier
 ) {
     val bitmap = remember(picture) { runCatching { picture.image.decodeToImageBitmap() }.getOrNull() }
-    val colors = partColors()
-    val ink = MaterialTheme.colorScheme.onSurface
-    val strokeColors = remember(parts, colors) {
-        buildMap { parts.forEachIndexed { i, part -> part.strokeIndices.forEach { put(it, colors[i % colors.size]) } } }
-    }
     val shape = RoundedCornerShape(28.dp)
     Column(
-        modifier = modifier.fillMaxWidth().clip(shape).softCardBorder(tint, shape).background(tint.soft).padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        modifier = modifier.fillMaxWidth().clip(shape).softCardBorder(tint, shape).background(tint.soft).padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            // A book's picture is grey on white: kept on its white, with round corners.
-            Box(Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(18.dp)), contentAlignment = Alignment.Center) {
-                if (bitmap != null) Image(bitmap, "Picture of $character", contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
-            }
-            Canvas(Modifier.weight(1f).aspectRatio(1f).padding(6.dp)) {
-                val s = size.minDimension / KanjiSize
-                translate((size.width - KanjiSize * s) / 2f, (size.height - KanjiSize * s) / 2f) {
-                    scale(s, s, pivot = Offset.Zero) {
-                        strokes.forEachIndexed { index, path ->
-                            drawPath(path, strokeColors[index] ?: ink, style = Stroke(5f, cap = StrokeCap.Round, join = StrokeJoin.Round))
-                        }
-                    }
-                }
-            }
+        if (bitmap != null) {
+            Image(
+                bitmap = bitmap,
+                contentDescription = "Picture of $character from the book",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxWidth()
+                    .aspectRatio(bitmap.width.toFloat() / bitmap.height.coerceAtLeast(1))
+                    .clip(RoundedCornerShape(20.dp)).background(Color.White).padding(6.dp)
+            )
         }
-        // The picture's story as a line under both, across the card and centred.
         picture.hint?.takeIf { it.isNotBlank() }?.let { story ->
             Text(
                 text = story,

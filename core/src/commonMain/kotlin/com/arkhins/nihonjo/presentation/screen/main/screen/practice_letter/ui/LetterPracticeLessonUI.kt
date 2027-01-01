@@ -222,12 +222,12 @@ private fun ColumnScope.MeetStep(data: LetterPracticeItemData, tint: StudyTint) 
     val bookPictures by produceState(emptyList<BookPicture>(), data.character) {
         value = KanjiBookPictures.of(data.character)
     }
-    // One picture: the book's picture with its hint when the book has the kanji, otherwise the
-    // app's own drawn picture with its hint.
+    // One picture: the book's page for the kanji (Look and Learn, else Pict-O-Graphix) with the
+    // book's own description in it, otherwise the app's own drawn picture with its hint.
     val bookPicture = bookPictures.firstOrNull()
 
-    if (data is LetterPracticeItemData.KanjiData && strokes.isNotEmpty() && bookPicture != null) {
-        SideBySidePictureCard(data.character, bookPicture, strokes, parts, tint)
+    if (data is LetterPracticeItemData.KanjiData && bookPicture != null) {
+        BookPageCard(data.character, bookPicture, tint)
     } else if (data is LetterPracticeItemData.KanjiData && strokes.isNotEmpty()) {
         KanjiPictureCard(strokes = strokes, parts = parts, picture = picture, tint = tint)
     } else Box(

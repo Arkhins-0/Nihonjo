@@ -53,9 +53,12 @@ DATA_REPO = "Arkhins-0/Nihonjo"
 SCHEMAS = {"dictionary": 2, "course": 1, "audio": 1, "pictures": 1}
 # The first app version code that reads data releases; raise it with the schemas.
 MIN_APP_VERSION_CODE = 14
-# Picture sources the app ships (its owner gave permission by email on 20 Dec 2026). The credits are
-# on the website only, never in the app. SonnaKanji's pictures were taken out on 31 Dec 2026.
-PUBLIC_PICTURE_SOURCES = {"Kanji Pict-O-Graphix"}
+# Picture sources the app ships, one picture per kanji: Kanji Look and Learn first, else Kanji
+# Pict-O-Graphix (scripts/data/build_book_pack.py makes the pack). Pict-O-Graphix's owner gave
+# permission by email on 20 Dec 2026; Look and Learn was added on 1 Jan 2027 at the app owner's
+# request. The credits are on the website only, never in the app. SonnaKanji's pictures were taken
+# out on 31 Dec 2026.
+PUBLIC_PICTURE_SOURCES = {"Kanji Look and Learn", "Kanji Pict-O-Graphix"}
 
 CATEGORIES = ["dictionary", "course", "audio", "pictures"]
 

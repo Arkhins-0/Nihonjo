@@ -80,7 +80,14 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.2.2", LocalDate(2026, 12, 31), latest = true) {
+                version("1.0.2.3", LocalDate(2027, 1, 1), latest = true) {
+                    """
+                    Improvements
+                    - The kanji lesson shows the book's own page for the kanji, as wide as the screen: the kanji, its picture and the book's description of it
+                    - Kanji Look and Learn's page comes first, and Kanji Pict-O-Graphix's where Look and Learn has none, so nearly every N5 and N4 kanji has one
+                    """
+                }
+                version("1.0.2.2", LocalDate(2026, 12, 31)) {
                     """
                     Improvements
                     - Grammar is learned once and no longer comes back as reviews
