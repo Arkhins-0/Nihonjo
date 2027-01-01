@@ -80,6 +80,26 @@ data class ProgressChartsData(
 }
 
 /**
+ * The whole record for the Charts page, kept per study day so any range can be cut from it. Days
+ * with nothing on them are simply missing from the maps.
+ */
+data class ChartTimeline(
+    val today: LocalDate,
+    /** The first day with a review, or null before the first one. */
+    val firstDay: LocalDate?,
+    /** The last day a review is due: today or later. */
+    val lastDueDay: LocalDate,
+    /** Reviews on each day. */
+    val reviews: Map<LocalDate, Int>,
+    /** Study time on each day, each review counted up to a minute. */
+    val millis: Map<LocalDate, Long>,
+    /** Items first reviewed on each day, per part. */
+    val started: Map<ChartPart, Map<LocalDate, Int>>,
+    /** Reviews due on each day from today on, per part. */
+    val due: Map<ChartPart, Map<LocalDate, Int>>
+)
+
+/**
  * Works out the Progress tab's charts from the cards, the review history and the tests. Every
  * number comes from what is already kept on the device; nothing new is stored.
  */
@@ -213,6 +233,58 @@ class ProgressCharts(
             studyMinutes = studyMinutes,
             upcoming = upcoming,
             exams = exams
+        )
+    }
+
+    /**
+     * The whole record, day by day, for the Charts page: no fixed window, so any range can be cut from it
+     * without reading the database again. The review history is read from the very start, and days are
+     * study days by the reset time, exactly as in [load].
+     */
+    suspend fun loadTimeline(): ChartTimeline = withContext(Dispatchers.IO) {
+        val now = timeUtils.now()
+        val zone = TimeZone.currentSystemDefault()
+        val resetTime = appPreferences.dailyResetTime.get()
+        val today = now.studyDate(resetTime, zone)
+
+        val all = reviewHistory.getReviews(Instant.fromEpochMilliseconds(0), now)
+        val reviews = HashMap<LocalDate, Int>()
+        val millis = HashMap<LocalDate, Long>()
+        val firstMet = HashMap<Pair<ChartPart, String>, LocalDate>()
+        // Oldest first, so the first time an item shows up is the day it was started.
+        all.sortedBy { it.timestamp }.forEach { review ->
+            val day = review.timestamp.studyDate(resetTime, zone)
+            reviews[day] = (reviews[day] ?: 0) + 1
+            millis[day] = (millis[day] ?: 0L) + review.duration.coerceAtMost(ReviewTimeLimit).inWholeMilliseconds
+            ChartPart.of(review.practiceType)?.let { part -> firstMet.getOrPut(part to review.key) { day } }
+        }
+        val started = ChartPart.entries.associateWith { part ->
+            val perDay = HashMap<LocalDate, Int>()
+            firstMet.forEach { (key, day) -> if (key.first == part) perDay[day] = (perDay[day] ?: 0) + 1 }
+            perDay
+        }
+
+        // Coming up: every card still reviewed, on the study day it is next due (overdue counts as today).
+        val cards = srsCardRepository.getAll().reviewed(appPreferences.courseSettings.get())
+        val due = ChartPart.entries.associateWith { HashMap<LocalDate, Int>() }
+        var lastDue = today
+        cards.entries.forEach { (key, card) ->
+            val part = ChartPart.of(key.practiceType) ?: return@forEach
+            val expected = card.expectedReview ?: return@forEach
+            val day = expected.studyDate(resetTime, zone).let { if (it < today) today else it }
+            val perDay = due.getValue(part)
+            perDay[day] = (perDay[day] ?: 0) + 1
+            if (day > lastDue) lastDue = day
+        }
+
+        ChartTimeline(
+            today = today,
+            firstDay = reviews.keys.minOrNull(),
+            lastDueDay = lastDue,
+            reviews = reviews,
+            millis = millis,
+            started = started,
+            due = due
         )
     }
 

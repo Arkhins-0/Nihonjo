@@ -80,7 +80,18 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.2.3", LocalDate(2027, 1, 1), latest = true) {
+                version("1.0.2.4", LocalDate(2027, 1, 1), latest = true) {
+                    """
+                    Improvements
+                    - The kanji lesson shows the book's picture beside the kanji written in colour, with the book's description as text and its key word highlighted
+                    - Every book description was checked against the page, with its Japanese
+                    - Reading passages read notices aloud too
+                    - Dialogues and sentences: pick an answer, then Check, as in reading passages
+                    - Listening has a list for each level showing which items you have done
+                    - Progress has a Charts page: see your whole record or any range of days
+                    """
+                }
+                version("1.0.2.3", LocalDate(2027, 1, 1)) {
                     """
                     Improvements
                     - The kanji lesson shows the book's own page for the kanji, as wide as the screen: the kanji, its picture and the book's description of it

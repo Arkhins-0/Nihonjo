@@ -1,0 +1,507 @@
+package com.arkhins.nihonjo.presentation.screen.main.screen.charts
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RangeSlider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+import org.koin.compose.koinInject
+import kotlin.math.roundToInt
+import com.arkhins.nihonjo.core.course.CourseDashboard
+import com.arkhins.nihonjo.core.course.CourseManager
+import com.arkhins.nihonjo.core.srs.ChartPart
+import com.arkhins.nihonjo.core.srs.ChartTimeline
+import com.arkhins.nihonjo.core.srs.ProgressCharts
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.softCard
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
+import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.AreaChart
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ChartCard
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ChartLegend
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ChartLine
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ChartSpec
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ChartValue
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ColumnChart
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.EmptyChart
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.Months
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.courseTotals
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.minutesLabel
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.percentLabel
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.short
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.tint
+
+private val Weekdays = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+
+/** "9 Dec 2026". */
+private fun LocalDate.full(): String = "$dayOfMonth ${Months[monthNumber - 1]} $year"
+
+private fun LocalDate.plusDays(days: Int): LocalDate = plus(days, DateTimeUnit.DAY)
+
+/**
+ * The Progress charts that run over time, opened from the Progress tab: growth, reviews coming up,
+ * your week and study time. Each can show the whole record or any range picked with a slider.
+ *
+ * Two range controls drive them, because time runs two ways: one over everything from the first
+ * day to today (growth, your week and study time share it, so they always describe the same days),
+ * and one over everything due from today to the last review waiting (coming up).
+ */
+@Composable
+fun ChartsScreen(mainNavigationState: MainNavigationState) {
+    val loader = koinInject<ProgressCharts>()
+    val courseManager = koinInject<CourseManager>()
+    val timeline by produceState<ChartTimeline?>(null) { value = loader.loadTimeline() }
+    val course by produceState<CourseDashboard?>(null) { value = courseManager.dashboard() }
+    val loaded = timeline
+
+    EditorialPage(
+        title = "Charts",
+        glyph = "図",
+        eyebrow = loaded?.firstDay?.let { "Since ${it.full()}" } ?: "Progress",
+        onBack = { mainNavigationState.navigateBack() }
+    ) {
+        Text(
+            "Pick the whole record or any stretch of it. Long ranges are grouped by week or month.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = EditorialMargin)
+        )
+        if (loaded == null) return@EditorialPage
+        val firstDay = loaded.firstDay
+        if (firstDay == null) {
+            Text(
+                "Your charts start with your first review.",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(vertical = 48.dp, horizontal = EditorialMargin)
+            )
+            return@EditorialPage
+        }
+        val cards = Modifier.padding(horizontal = EditorialMargin - 4.dp)
+
+        // ---- Looking back: the first day to today
+        val backSpan = firstDay.daysUntil(loaded.today) + 1
+        var back by remember(backSpan) { mutableStateOf(defaultRange(backSpan, fromEnd = true, days = 30)) }
+        val backFrom = firstDay.plusDays(back.first)
+        val backTo = firstDay.plusDays(back.last)
+
+        EditorialSection("Looking back", "過去")
+        RangeControl(
+            span = backSpan,
+            range = back,
+            dateAt = { firstDay.plusDays(it) },
+            fromEnd = true,
+            onChange = { back = it },
+            modifier = cards
+        )
+        Spacer(Modifier.height(12.dp))
+        Column(cards, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            course?.let { dashboard ->
+                val growth = remember(loaded, dashboard, back) { growthSpec(loaded, backFrom, backTo, dashboard) }
+                ChartCard(growth)
+            }
+            val week = remember(loaded, back) { weekSpec(loaded, backFrom, backTo) }
+            ChartCard(week)
+            val time = remember(loaded, back) { studyTimeSpec(loaded, backFrom, backTo) }
+            ChartCard(time)
+        }
+
+        // ---- Looking ahead: today to the last review waiting
+        val aheadSpan = loaded.today.daysUntil(loaded.lastDueDay) + 1
+        var ahead by remember(aheadSpan) { mutableStateOf(defaultRange(aheadSpan, fromEnd = false, days = 14)) }
+        val aheadFrom = loaded.today.plusDays(ahead.first)
+        val aheadTo = loaded.today.plusDays(ahead.last)
+
+        EditorialSection("Looking ahead", "先")
+        if (aheadSpan > 1) {
+            RangeControl(
+                span = aheadSpan,
+                range = ahead,
+                dateAt = { loaded.today.plusDays(it) },
+                fromEnd = false,
+                onChange = { ahead = it },
+                modifier = cards
+            )
+            Spacer(Modifier.height(12.dp))
+        }
+        Column(cards) {
+            val upcoming = remember(loaded, ahead) { upcomingSpec(loaded, aheadFrom, aheadTo) }
+            ChartCard(upcoming)
+        }
+
+        Spacer(Modifier.height(32.dp))
+    }
+}
+
+/** The range shown first: the last [days] days (back) or the next [days] days (ahead), or all of it if shorter. */
+private fun defaultRange(span: Int, fromEnd: Boolean, days: Int): IntRange = when {
+    span <= days -> 0..(span - 1)
+    fromEnd -> (span - days)..(span - 1)
+    else -> 0..(days - 1)
+}
+
+// ---- Range control
+
+/**
+ * Quick choices (7, 30 and 90 days, and all) and a two-thumb slider over the whole span. The range
+ * is taken on release, so the charts redraw once instead of on every step of a drag.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun RangeControl(
+    span: Int,
+    range: IntRange,
+    dateAt: (Int) -> LocalDate,
+    fromEnd: Boolean,
+    onChange: (IntRange) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val tint = StudyTint.Skill
+    val haptic = rememberHaptic()
+    var drag by remember(range, span) { mutableStateOf<IntRange?>(null) }
+    val shown = drag ?: range
+
+    fun quick(days: Int): IntRange = if (fromEnd) (span - days)..(span - 1) else 0..(days - 1)
+    val choices = buildList<Pair<String, IntRange>> {
+        listOf(7, 30, 90).filter { it < span }.forEach { add("$it days" to quick(it)) }
+        add("All" to (0..(span - 1)))
+    }
+
+    Column(modifier.fillMaxWidth().softCard(tint, RoundedCornerShape(20.dp)).padding(14.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            choices.forEach { (label, choice) ->
+                RangeChip(label, selected = shown == choice, tint = tint) {
+                    haptic(Haptic.Tick)
+                    onChange(choice)
+                }
+            }
+        }
+        Text(
+            "${dateAt(shown.first).full()} to ${dateAt(shown.last).full()}",
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(top = 12.dp)
+        )
+        val count = shown.last - shown.first + 1
+        Text(
+            if (count == 1) "1 day" else "$count days",
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        if (span > 1) {
+            RangeSlider(
+                value = shown.first.toFloat()..shown.last.toFloat(),
+                onValueChange = { value ->
+                    val start = value.start.roundToInt().coerceIn(0, span - 1)
+                    val end = value.endInclusive.roundToInt().coerceIn(0, span - 1)
+                    drag = start..end
+                },
+                onValueChangeFinished = {
+                    drag?.let { if (it != range) onChange(it) }
+                    drag = null
+                },
+                valueRange = 0f..(span - 1).toFloat(),
+                colors = SliderDefaults.colors(
+                    thumbColor = tint.color,
+                    activeTrackColor = tint.color,
+                    inactiveTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                )
+            )
+            Row(Modifier.fillMaxWidth()) {
+                Text(
+                    dateAt(0).full(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    dateAt(span - 1).full(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RangeChip(text: String, selected: Boolean, tint: StudyTint, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(10.dp)
+    Box(
+        Modifier.heightIn(min = 40.dp)
+            .clip(shape)
+            .background(if (selected) tint.soft else MaterialTheme.colorScheme.surfaceContainerHigh)
+            .then(if (selected) Modifier.border(1.dp, tint.color.copy(alpha = 0.45f), shape) else Modifier)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = if (selected) tint.color else MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
+// ---- Grouping
+
+private enum class Grain(val noun: String) { Day("day"), Week("week"), Month("month") }
+
+/** A run of days drawn as one bar or one step of a line. */
+private class Bucket(val label: String, val from: LocalDate, val to: LocalDate) {
+    fun days(): List<LocalDate> = (0..from.daysUntil(to)).map { from.plusDays(it) }
+}
+
+/**
+ * Up to a month a bar is a day, up to about half a year a week (counted from the first day of the
+ * range), and beyond that a calendar month, so a whole record of years stays readable.
+ */
+private fun bucketsOf(from: LocalDate, to: LocalDate): Pair<Grain, List<Bucket>> {
+    val n = from.daysUntil(to) + 1
+    if (n <= 31) {
+        return Grain.Day to (0 until n).map { i ->
+            val day = from.plusDays(i)
+            Bucket(day.dayOfMonth.toString(), day, day)
+        }
+    }
+    if (n <= 180) {
+        return Grain.Week to (0 until (n + 6) / 7).map { w ->
+            val start = from.plusDays(w * 7)
+            val end = start.plusDays(6).let { if (it > to) to else it }
+            Bucket(start.short(), start, end)
+        }
+    }
+    val manyYears = from.year != to.year
+    val months = mutableListOf<Bucket>()
+    var cursor = from
+    while (cursor <= to) {
+        val monthEnd = LocalDate(cursor.year, cursor.monthNumber, 1).plus(1, DateTimeUnit.MONTH).minus(1, DateTimeUnit.DAY)
+        val end = if (monthEnd > to) to else monthEnd
+        val name = Months[cursor.monthNumber - 1]
+        months += Bucket(if (manyYears) "$name ${cursor.year % 100}" else name, cursor, end)
+        cursor = end.plusDays(1)
+    }
+    return Grain.Month to months
+}
+
+/** Few bars fill the width; more scroll sideways, so labels never run into each other. */
+private fun columnWidthFor(grain: Grain, count: Int): Dp = when {
+    grain == Grain.Day && count <= 14 -> 0.dp
+    count <= 7 -> 0.dp
+    grain == Grain.Day -> 28.dp
+    else -> 44.dp
+}
+
+private fun grainNote(grain: Grain, count: Int): String =
+    "Each bar is one ${grain.noun}" + if (count > 7 && columnWidthFor(grain, count) > 0.dp) "; swipe sideways for the rest." else "."
+
+private fun LocalDate.endLabel(today: LocalDate): String = if (this == today) "Today" else full()
+
+private fun List<Bucket>.sumOver(count: (LocalDate) -> Int): List<Int> = map { bucket -> bucket.days().sumOf(count) }
+
+private val notePadding = Modifier.padding(top = 10.dp)
+
+@Composable
+private fun QuietNote(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = notePadding
+    )
+}
+
+// ---- Growth
+
+private fun growthSpec(t: ChartTimeline, from: LocalDate, to: LocalDate, course: CourseDashboard): ChartSpec {
+    val (_, buckets) = bucketsOf(from, to)
+    val totals = courseTotals(course)
+    // Items already started before the range open the line, so it starts where you stood, not at nothing.
+    val counts = ChartPart.entries.associateWith { part ->
+        val perDay = t.started[part].orEmpty()
+        var running = perDay.entries.sumOf { if (it.key < from) it.value else 0 }
+        val points = mutableListOf(running)
+        buckets.forEach { bucket ->
+            running += bucket.days().sumOf { perDay[it] ?: 0 }
+            points += running
+        }
+        points.toList()
+    }
+    val total = counts.values.sumOf { it.last() }
+    val started = counts.values.sumOf { it.last() - it.first() }
+    return ChartSpec(
+        title = "Growth",
+        glyph = "伸",
+        tint = StudyTint.Words,
+        summary = if (total == 0) "How much of each part of your course you have started"
+        else "+$started started in this range · share of your ${course.target.label} course",
+        fileName = "nihonjo-growth-range"
+    ) {
+        if (total == 0) {
+            EmptyChart("Start a few kanji or words and your growth draws here.")
+            return@ChartSpec
+        }
+        // Tenths of a percent, so a small part still draws a smooth line.
+        val lines = ChartPart.entries.mapNotNull { part ->
+            val size = totals[part]?.takeIf { it > 0 } ?: return@mapNotNull null
+            counts.getValue(part).takeIf { it.last() > 0 }?.let { points ->
+                ChartLine(part.label, points.map { (it.coerceAtMost(size) * 1000L / size).toInt() }, part.tint.color)
+            }
+        }
+        AreaChart(
+            lines,
+            startLabel = from.full(),
+            endLabel = to.endLabel(t.today),
+            valueLabel = { tenths -> percentLabel(tenths) }
+        )
+        Spacer(Modifier.height(12.dp))
+        ChartLegend(
+            lines.map { line ->
+                val part = ChartPart.entries.first { it.label == line.label }
+                ChartValue(line.label, counts.getValue(part).last().toFloat(), line.color)
+            },
+            suffix = { value ->
+                val part = ChartPart.entries.first { it.label == value.label }
+                val size = totals[part] ?: 0
+                "${value.value.toInt()} of $size · ${percentLabel(if (size == 0) 0 else (value.value.toInt().coerceAtMost(size) * 1000 / size))}"
+            }
+        )
+        QuietNote("Started means reviewed at least once. The line ends where the range ends.")
+    }
+}
+
+// ---- Your week
+
+private fun weekSpec(t: ChartTimeline, from: LocalDate, to: LocalDate): ChartSpec {
+    val perWeekday = IntArray(7)
+    (0..from.daysUntil(to)).forEach { i ->
+        val day = from.plusDays(i)
+        perWeekday[day.dayOfWeek.ordinal] += t.reviews[day] ?: 0
+    }
+    val values = perWeekday.toList()
+    val best = values.indices.maxByOrNull { values[it] }?.takeIf { values[it] > 0 }
+    val names = listOf("Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays")
+    return ChartSpec(
+        title = "Your week",
+        glyph = "週",
+        tint = StudyTint.Grammar,
+        summary = best?.let { "You review most on ${names[it]} in this range" } ?: "Reviews on each day of the week",
+        fileName = "nihonjo-week-range"
+    ) {
+        if (best == null) {
+            EmptyChart("No reviews in this range. Pick a wider one.")
+            return@ChartSpec
+        }
+        ColumnChart(Weekdays, values, StudyTint.Grammar.color)
+        QuietNote("${values.sum()} reviews from ${from.full()} to ${to.full()}.")
+    }
+}
+
+// ---- Study time
+
+private fun studyTimeSpec(t: ChartTimeline, from: LocalDate, to: LocalDate): ChartSpec {
+    val (grain, buckets) = bucketsOf(from, to)
+    val millis = buckets.map { bucket -> bucket.days().sumOf { t.millis[it] ?: 0L } }
+    val minutes = millis.map { ((it + 30_000) / 60_000).toInt() }
+    val totalMillis = millis.sum()
+    val totalMinutes = ((totalMillis + 30_000) / 60_000).toInt()
+    val dayCount = from.daysUntil(to) + 1
+    val average = ((totalMillis / dayCount + 30_000) / 60_000).toInt()
+    return ChartSpec(
+        title = "Study time",
+        glyph = "時",
+        tint = StudyTint.Skill,
+        summary = if (totalMinutes == 0) "Minutes studied in this range"
+        else "${minutesLabel(average)} a day on average · ${minutesLabel(totalMinutes)} in all",
+        fileName = "nihonjo-study-time-range"
+    ) {
+        if (totalMinutes == 0) {
+            EmptyChart("No study time in this range. Pick a wider one.")
+            return@ChartSpec
+        }
+        ColumnChart(
+            buckets.map { it.label }, minutes, StudyTint.Skill.color,
+            columnWidth = columnWidthFor(grain, buckets.size), startAtEnd = true
+        )
+        QuietNote("${grainNote(grain, buckets.size)} Each review counts for up to a minute.")
+    }
+}
+
+// ---- Coming up
+
+private fun upcomingSpec(t: ChartTimeline, from: LocalDate, to: LocalDate): ChartSpec {
+    val (grain, buckets) = bucketsOf(from, to)
+    val perBucket = buckets.sumOver { day -> ChartPart.entries.sumOf { part -> t.due[part]?.get(day) ?: 0 } }
+    val all = perBucket.sum()
+    val busiest = perBucket.indices.maxByOrNull { perBucket[it] }?.takeIf { perBucket[it] > 0 }
+    val days = from.daysUntil(to) + 1
+    return ChartSpec(
+        title = "Coming up",
+        glyph = "先",
+        tint = StudyTint.Sentences,
+        summary = if (all == 0) "Reviews due in this range"
+        else "$all reviews due in ${if (days == 1) "this day" else "these $days days"}",
+        fileName = "nihonjo-coming-up-range"
+    ) {
+        if (all == 0) {
+            EmptyChart("Nothing is due in this range.")
+            return@ChartSpec
+        }
+        ColumnChart(
+            buckets.map { it.label }, perBucket, StudyTint.Sentences.color,
+            columnWidth = columnWidthFor(grain, buckets.size), highlight = busiest
+        )
+        Spacer(Modifier.height(12.dp))
+        ChartLegend(
+            ChartPart.entries.mapNotNull { part ->
+                val n = buckets.sumOf { b -> b.days().sumOf { t.due[part]?.get(it) ?: 0 } }
+                if (n == 0) null else ChartValue(part.label, n.toFloat(), part.tint.color)
+            }
+        )
+        QuietNote(
+            buildString {
+                busiest?.let { append("Busiest ${grain.noun}: ${buckets[it].from.short()}, with ${perBucket[it]} reviews. ") }
+                append(grainNote(grain, buckets.size))
+                if (from == t.today) append(" Anything overdue counts as today.")
+            }
+        )
+    }
+}

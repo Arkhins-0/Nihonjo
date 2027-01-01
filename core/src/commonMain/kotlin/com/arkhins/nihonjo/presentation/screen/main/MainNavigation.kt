@@ -2,11 +2,13 @@ package com.arkhins.nihonjo.presentation.screen.main
 
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.numbers.NumbersScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.league.LeagueScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.charts.ChartsScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamSessionScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamHomeScreen
 import com.arkhins.nihonjo.core.exam.ExamConfig
 import com.arkhins.nihonjo.core.listening.ListeningConfig
 import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningHomeScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningListScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.listening.ListeningSessionScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.reader.ReaderScreen
 import androidx.compose.runtime.Composable
@@ -484,6 +486,19 @@ interface MainDestination {
 
     }
 
+    /** The Progress charts over the whole record or any range, opened from Progress. */
+    @Serializable
+    data object Charts : MainDestination {
+
+        override val analyticsName: String = "charts"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            ChartsScreen(mainNavigationState = state)
+        }
+
+    }
+
     /** Your history: everything studied since the first day, opened from You > Data and account. */
     @Serializable
     data object History : MainDestination {
@@ -506,6 +521,21 @@ interface MainDestination {
         @Composable
         override fun Content(state: MainNavigationState) {
             HapticsScreen(mainNavigationState = state)
+        }
+
+    }
+
+    /** Every listening item of a level, ticked once finished. */
+    @Serializable
+    data class ListeningList(
+        val level: Int
+    ) : MainDestination {
+
+        override val analyticsName: String = "listening_list"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            ListeningListScreen(levelNumber = level, mainNavigationState = state)
         }
 
     }
@@ -612,8 +642,10 @@ val defaultMainDestinations: List<MainDestinationConfiguration<*>> = listOf(
     MainDestination.LookalikeGroup::class.configuration(),
     MainDestination.ExamSession::class.configuration(),
     MainDestination.Listening.configuration(),
+    MainDestination.ListeningList::class.configuration(),
     MainDestination.ListeningSession::class.configuration(),
     MainDestination.Reader.configuration(),
     MainDestination.Haptics.configuration(),
     MainDestination.History.configuration(),
+    MainDestination.Charts.configuration(),
 )

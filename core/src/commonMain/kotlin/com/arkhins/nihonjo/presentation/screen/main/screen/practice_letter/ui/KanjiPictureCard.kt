@@ -159,42 +159,89 @@ private fun lerpColor(from: Color, to: Color, f: Float): Color = Color(
 )
 
 /**
- * The first page's card when a book has the kanji: the book's own panel (the kanji, its picture and
- * the book's description of it) on white like the page it came from, as wide as the card and as
- * tall as the panel. Any hint the data adds goes under it.
+ * The first page's card when a book has the kanji: the book's picture on the left, on white as in
+ * the book, and the kanji on the right drawn from its strokes with each part in its colour. Under
+ * them the book's description as text: the English with the word the book prints in bold in bold
+ * and the kanji's colour, and the Japanese under it.
  */
 @Composable
-fun BookPageCard(
+fun SideBySidePictureCard(
     character: String,
     picture: BookPicture,
+    strokes: List<Path>,
+    parts: List<KanjiPart>,
     tint: StudyTint,
     modifier: Modifier = Modifier
 ) {
     val bitmap = remember(picture) { runCatching { picture.image.decodeToImageBitmap() }.getOrNull() }
+    val colors = partColors()
+    val ink = MaterialTheme.colorScheme.onSurface
+    val strokeColors = remember(parts, colors) {
+        buildMap { parts.forEachIndexed { i, part -> part.strokeIndices.forEach { put(it, colors[i % colors.size]) } } }
+    }
     val shape = RoundedCornerShape(28.dp)
     Column(
-        modifier = modifier.fillMaxWidth().clip(shape).softCardBorder(tint, shape).background(tint.soft).padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        modifier = modifier.fillMaxWidth().clip(shape).softCardBorder(tint, shape).background(tint.soft).padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        if (bitmap != null) {
-            Image(
-                bitmap = bitmap,
-                contentDescription = "Picture of $character from the book",
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.fillMaxWidth()
-                    .aspectRatio(bitmap.width.toFloat() / bitmap.height.coerceAtLeast(1))
-                    .clip(RoundedCornerShape(20.dp)).background(Color.White).padding(6.dp)
-            )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            // A book's picture is black on white: kept on its white, with round corners. The book's
+            // pictures are mostly wider than tall, so the picture has more of the row than the kanji.
+            Box(
+                Modifier.weight(1.3f).aspectRatio(1.3f).clip(RoundedCornerShape(18.dp)).background(Color.White).padding(8.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                if (bitmap != null) Image(bitmap, "Picture of $character", contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+            }
+            Canvas(Modifier.weight(1f).aspectRatio(1f).padding(6.dp)) {
+                val s = size.minDimension / KanjiSize
+                translate((size.width - KanjiSize * s) / 2f, (size.height - KanjiSize * s) / 2f) {
+                    scale(s, s, pivot = Offset.Zero) {
+                        strokes.forEachIndexed { index, path ->
+                            drawPath(path, strokeColors[index] ?: ink, style = Stroke(5f, cap = StrokeCap.Round, join = StrokeJoin.Round))
+                        }
+                    }
+                }
+            }
         }
-        picture.hint?.takeIf { it.isNotBlank() }?.let { story ->
+        picture.hint?.takeIf { it.isNotBlank() }?.let { BookDescription(it, tint) }
+    }
+}
+
+/**
+ * The book's description: its first line the English, with the book's bold words between double
+ * stars ("the shape of the **sun**"); the lines after it the Japanese.
+ */
+@Composable
+private fun BookDescription(description: String, tint: StudyTint) {
+    val lines = description.lines().map { it.trim() }.filter { it.isNotEmpty() }
+    val english = lines.firstOrNull() ?: return
+    val highlight = SpanStyle(fontWeight = FontWeight.Bold, color = tint.color)
+    Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(
+            text = remember(english, highlight) { boldMarked(english, highlight) },
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
+        lines.drop(1).forEach { japanese ->
             Text(
-                text = story,
+                text = japanese,
                 style = MaterialTheme.typography.bodyMedium,
+                fontFamily = MaterialTheme.japaneseFontFamily,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp)
+                modifier = Modifier.fillMaxWidth()
             )
         }
+    }
+}
+
+/** "a **bold** word" as text with the starred words in [style]. */
+internal fun boldMarked(text: String, style: SpanStyle): AnnotatedString = buildAnnotatedString {
+    text.split("**").forEachIndexed { i, piece ->
+        if (i % 2 == 1) withStyle(style) { append(piece) } else append(piece)
     }
 }
 

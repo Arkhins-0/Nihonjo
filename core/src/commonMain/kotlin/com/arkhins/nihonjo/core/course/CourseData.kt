@@ -352,7 +352,9 @@ data class CourseProgress(
     /** Course words seen in kana while their kanji weren't met yet, as [courseWordKey] ("午後|ごご"). */
     val kanaTaughtWords: Set<String> = emptySet(),
     /** Of [kanaTaughtWords], those taught again with their kanji once every one was met. */
-    val kanjiRetaughtWords: Set<String> = emptySet()
+    val kanjiRetaughtWords: Set<String> = emptySet(),
+    /** Listening items whose questions were all asked (right or wrong), by [com.arkhins.nihonjo.core.listening.ListeningItem.id]. */
+    val listeningDone: Set<String> = emptySet()
 )
 
 /** What one press of "Study more" adds today: one more day's worth of the current level. */

@@ -43,6 +43,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import com.arkhins.nihonjo.core.course.CourseContentRepository
+import com.arkhins.nihonjo.core.course.CourseManager
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.exam.ExamPool
 import com.arkhins.nihonjo.core.listening.ListeningConfig
@@ -89,6 +90,9 @@ interface ListeningHomeScreenContract {
         /** The skills the level's items train, with how many items each has. */
         val skills: StateFlow<List<Pair<ListeningSkill, Int>>>
 
+        /** How many of the level's listening items there are, and how many of them are done. */
+        val listProgress: StateFlow<Pair<Int, Int>>
+
         fun load()
         fun change(setup: ListeningSetup)
         fun installVoice()
@@ -99,7 +103,8 @@ class ListeningHomeViewModel(
     private val viewModelScope: CoroutineScope,
     private val appPreferences: PreferencesContract.AppPreferences,
     private val speech: JapaneseSpeech,
-    private val content: CourseContentRepository
+    private val content: CourseContentRepository,
+    private val courseManager: CourseManager
 ) : ListeningHomeScreenContract.ViewModel {
 
     private val _setup = MutableStateFlow<ListeningSetup?>(null)
@@ -116,9 +121,14 @@ class ListeningHomeViewModel(
     private val _skills = MutableStateFlow<List<Pair<ListeningSkill, Int>>>(emptyList())
     override val skills: StateFlow<List<Pair<ListeningSkill, Int>>> = _skills
 
+    private val _listProgress = MutableStateFlow(0 to 0)
+    override val listProgress: StateFlow<Pair<Int, Int>> = _listProgress
+
     override fun load() {
         // Coming back from the system's voice settings may have changed what the device can say.
         speech.refresh()
+        // Coming back from the level's list, or from a session, may have ticked more items.
+        _setup.value?.let { setup -> viewModelScope.launch { loadListProgress(setup.levelNumber) } }
         if (_setup.value != null) return
         viewModelScope.launch {
             val setup = appPreferences.listeningSetup.get()
@@ -135,7 +145,14 @@ class ListeningHomeViewModel(
         }
     }
 
+    private suspend fun loadListProgress(levelNumber: Int) {
+        val done = courseManager.listeningDoneIds()
+        val items = content.listeningItems(JlptLevel.of(levelNumber))
+        _listProgress.value = items.count { it.id in done } to items.size
+    }
+
     private suspend fun loadTypes(levelNumber: Int) {
+        loadListProgress(levelNumber)
         val items = content.listeningItems(JlptLevel.of(levelNumber))
         // Picture items are counted twice: under their type, and under [PictureItemsKey] for the Pictures drill.
         _jlptTypes.value = items.map { it.type }.toSet() + if (items.any { it.hasPictures }) setOf(PictureItemsKey) else emptySet()
@@ -167,6 +184,7 @@ fun ListeningHomeScreen(
     val jlptTypes by viewModel.jlptTypes.collectAsState()
     val jlptCounts by viewModel.jlptCounts.collectAsState()
     val skills by viewModel.skills.collectAsState()
+    val listProgress by viewModel.listProgress.collectAsState()
     var showSkills by rememberSaveable { mutableStateOf(false) }
 
     val current = setup
@@ -269,6 +287,19 @@ fun ListeningHomeScreen(
             )
         }
         val open: (ListeningDrill) -> Unit = { drill -> start(drill, null) }
+
+        // The level's items one by one, ticked as they are finished, like the grammar list.
+        if (listProgress.second > 0) {
+            EditorialSection("Your list", "一覧")
+            PartRow(
+                glyph = level.label,
+                title = "All ${level.label} listening",
+                detail = "${listProgress.first} of ${listProgress.second} done",
+                tint = StudyTint.Dialogue,
+                modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp),
+                onClick = { mainNavigationState.navigate(MainDestination.ListeningList(level.number)) }
+            )
+        }
 
         if (jlptTypes.isNotEmpty()) {
             EditorialSection("JLPT questions", "聴解")

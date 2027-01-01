@@ -67,6 +67,8 @@ fun UnitSentencesDialog(sentences: List<UnitSentence>, onClose: () -> Unit, onDo
     val scope = rememberCoroutineScope()
     // The reading picked on each card, or "" for a card read without a question once revealed.
     val picked = remember { mutableStateMapOf<Int, String>() }
+    // The reading chosen on a card and not checked yet: like a reading passage, it is checked on "Check".
+    val selected = remember { mutableStateMapOf<Int, String>() }
     val speech = koinInject<JapaneseSpeech>()
     val green = StudyTint.Sentences.color
 
@@ -120,23 +122,30 @@ fun UnitSentencesDialog(sentences: List<UnitSentence>, onClose: () -> Unit, onDo
                     number = page + 1,
                     count = sentences.size,
                     picked = picked[page],
-                    onPick = { choice ->
-                        val right = choice == item.question?.answer
-                        haptic(if (right) Haptic.Confirm else Haptic.Reject)
-                        picked[page] = choice
-                        scope.launch { speech.autoPlay(item.sentence.furigana.toSpeakText()) }
-                    },
+                    selected = selected[page],
+                    onPick = { choice -> haptic(Haptic.Tick); selected[page] = choice },
                     onReveal = { haptic(Haptic.Tick); if (answered(page)) picked.remove(page) else picked[page] = "" }
                 )
             }
             val last = pager.currentPage >= sentences.size
+            val choice = selected[pager.currentPage]
+            val canCheck = !canMove && choice != null
             Box(
                 modifier = Modifier.padding(horizontal = 18.dp).fillMaxWidth().heightIn(min = 58.dp).clip(CircleShape)
                     .background(green)
-                    .alpha(if (canMove) 1f else 0.45f)
-                    .clickable(enabled = canMove) {
-                        if (last) { haptic(Haptic.Success); onDone() }
-                        else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
+                    .alpha(if (canMove || canCheck) 1f else 0.45f)
+                    .clickable(enabled = canMove || canCheck) {
+                        when {
+                            canCheck -> {
+                                val page = pager.currentPage
+                                val right = choice == current?.question?.answer
+                                haptic(if (right) Haptic.Confirm else Haptic.Reject)
+                                picked[page] = choice!!
+                                current?.let { scope.launch { speech.autoPlay(it.sentence.furigana.toSpeakText()) } }
+                            }
+                            last -> { haptic(Haptic.Success); onDone() }
+                            else -> scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
+                        }
                     },
                 contentAlignment = Alignment.Center
             ) {
@@ -144,6 +153,7 @@ fun UnitSentencesDialog(sentences: List<UnitSentence>, onClose: () -> Unit, onDo
                     when {
                         last -> "Done"
                         canMove -> "Next"
+                        canCheck -> "Check"
                         else -> "Pick a reading"
                     },
                     fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Color.White
@@ -159,6 +169,7 @@ private fun SentenceCard(
     number: Int,
     count: Int,
     picked: String?,
+    selected: String?,
     onPick: (String) -> Unit,
     onReveal: () -> Unit
 ) {
@@ -217,7 +228,7 @@ private fun SentenceCard(
             }
         }
         if (question != null) {
-            ReadingChoices(question, picked, onPick)
+            ReadingChoices(question, picked, selected, onPick)
             if (answered) {
                 val right = picked == question.answer
                 Text(
@@ -245,13 +256,14 @@ private fun SentenceCard(
 
 /** The four readings in two rows, as the reading quiz sets them out. */
 @Composable
-private fun ReadingChoices(question: WordReadingQuestion, picked: String?, onPick: (String) -> Unit) {
+private fun ReadingChoices(question: WordReadingQuestion, picked: String?, selected: String?, onPick: (String) -> Unit) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         question.choices.chunked(2).forEach { row ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEachIndexed { i, choice ->
+                    // Chosen and not checked: in the page's green; checked: right green, a wrong pick red.
                     val tint: StudyTint? = when {
-                        picked == null -> null
+                        picked == null -> if (choice == selected) StudyTint.Sentences else null
                         choice == question.answer -> StudyTint.Sentences
                         choice == picked -> StudyTint.Kanji
                         else -> null

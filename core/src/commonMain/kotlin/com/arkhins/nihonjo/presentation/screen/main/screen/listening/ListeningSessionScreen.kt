@@ -138,6 +138,10 @@ private fun AskingUI(
 ) {
     val question = state.question
     val response = state.response
+    // The choice picked and not checked yet: like a reading passage, it is checked on "Check".
+    var selected by remember(state.current) { mutableStateOf<Int?>(null) }
+    // A right answer is felt as it is checked; a wrong one is felt by the choice itself.
+    val checkHaptic = rememberHaptic()
     val speaking by viewModel.speaking.collectAsState()
     val speakingLine by viewModel.speakingLine.collectAsState()
     val level = state.config.level
@@ -262,7 +266,7 @@ private fun AskingUI(
                 if (question.kind == QuestionKind.ListenDictation) {
                     Dictation(question, response, onCheck = viewModel::answerTyped)
                 } else {
-                    Choices(question, response, showFurigana, onPick = viewModel::answer)
+                    Choices(question, response, selected, showFurigana, onSelect = { selected = it })
                 }
 
                 if (response != null) Feedback(question, response, showFurigana, playingLine = speakingLine.takeIf { isPlaying }, level = level)
@@ -281,6 +285,18 @@ private fun AskingUI(
                     shape = CircleShape,
                     modifier = Modifier.weight(1f).heightIn(min = 52.dp)
                 ) { Text("I don't know", fontWeight = FontWeight.Bold) }
+                if (question.kind != QuestionKind.ListenDictation) {
+                    InvertedButton(
+                        onClick = {
+                            selected?.let { choice ->
+                                if (choice == question.answer) checkHaptic(Haptic.Confirm)
+                                viewModel.answer(choice)
+                            }
+                        },
+                        enabled = selected != null,
+                        modifier = Modifier.weight(1f)
+                    ) { Text("Check") }
+                }
             } else {
                 InvertedButton(onClick = viewModel::next, modifier = Modifier.weight(1f)) {
                     Text(if (state.isLast) "See results" else "Next")
@@ -401,7 +417,7 @@ private fun ExampleUI(example: WorkedExample, level: JlptLevel, viewModel: Liste
                         )
                     }
                     question.scene?.let { ListeningSceneCard(it) }
-                    Choices(question, answered, showFurigana, onPick = {})
+                    Choices(question, answered, selected = null, showFurigana = showFurigana, onSelect = {})
                     // Two questions on one recording: what is said is written out once.
                     Feedback(
                         question, answered, showFurigana,
@@ -473,22 +489,24 @@ private fun Player(
 private fun Choices(
     question: ExamQuestion,
     response: ListeningResponse?,
+    selected: Int?,
     showFurigana: Boolean,
-    onPick: (Int) -> Unit
+    onSelect: (Int) -> Unit
 ) {
-    // A right pick is felt here; a wrong one is felt by the choice itself.
+    // Picking only selects (a tick); it is marked right or wrong once checked.
     val haptic = rememberHaptic()
     val pick: (Int) -> Unit = { index ->
-        if (index == question.answer) haptic(Haptic.Confirm)
-        onPick(index)
+        haptic(Haptic.Tick)
+        onSelect(index)
     }
+    val idle: (Int) -> ChoiceState = { index -> if (index == selected) ChoiceState.Selected else ChoiceState.Idle }
     // A task asked with pictures: four picture tiles in place of the written choices.
     if (question.choicePictures.isNotEmpty()) {
         PictureChoices(
             question = question,
             stateOf = { index ->
                 when {
-                    response == null -> ChoiceState.Idle
+                    response == null -> idle(index)
                     index == question.answer -> ChoiceState.Right
                     index == response.choice -> ChoiceState.Wrong
                     else -> ChoiceState.Dimmed
@@ -503,7 +521,7 @@ private fun Choices(
         question.choices.forEachIndexed { index, choice ->
             CourseChoice(
                 state = when {
-                    response == null -> ChoiceState.Idle
+                    response == null -> idle(index)
                     index == question.answer -> ChoiceState.Right
                     index == response.choice -> ChoiceState.Wrong
                     else -> ChoiceState.Dimmed

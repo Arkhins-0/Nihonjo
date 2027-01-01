@@ -57,6 +57,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.Sta
 @Composable
 fun ProgressScreen(mainNavigationState: MainNavigationState) {
     val openLeague = { mainNavigationState.navigate(MainDestination.League) }
+    val openCharts = { mainNavigationState.navigate(MainDestination.Charts) }
     val courseManager = koinInject<CourseManager>()
     // Recounted after every practice; it used to load once and then show old numbers.
     val dashboard by produceState<CourseDashboard?>(null) {
@@ -91,7 +92,7 @@ fun ProgressScreen(mainNavigationState: MainNavigationState) {
                                 }
                             }
                             StampsSection(course, margin = 0.dp)
-                            ChartsSection(course, margin = 0.dp)
+                            ChartsSection(course, margin = 0.dp, onOpenAll = openCharts)
                             WeeksSection(margin = 0.dp)
                             LeagueEntryRow(margin = 0.dp, onClick = openLeague)
                         }
@@ -129,7 +130,7 @@ fun ProgressScreen(mainNavigationState: MainNavigationState) {
                             StampsSection(course, margin = 4.dp)
                         }
                         item(span = StaggeredGridItemSpan.FullLine) {
-                            ChartsSection(course, margin = 4.dp)
+                            ChartsSection(course, margin = 4.dp, onOpenAll = openCharts)
                         }
                         item(span = StaggeredGridItemSpan.FullLine) {
                             WeeksSection(margin = 4.dp)

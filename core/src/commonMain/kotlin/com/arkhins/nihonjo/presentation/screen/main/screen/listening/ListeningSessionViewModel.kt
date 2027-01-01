@@ -162,7 +162,7 @@ class ListeningSessionViewModel(
 
     override fun train(skill: ListeningSkill) {
         val config = config ?: return
-        this.config = config.copy(drill = ListeningDrill.JlptMix, skill = skill.key, itemId = null)
+        this.config = config.copy(drill = ListeningDrill.JlptMix, skill = skill.key, itemId = null, dayDialogue = false)
         again()
     }
 
@@ -257,8 +257,10 @@ class ListeningSessionViewModel(
             // A finished session (the day's dialogue too) counts as a day studied.
             viewModelScope.launch {
                 appPreferences.markStudiedToday()
+                // Every question was asked, so the items they came from show as done on the level's list.
+                courseManager.markListeningDone(asking.questions.mapNotNull { it.itemId }.distinct())
                 // The day's dialogue (opened from the course by its id) is done once it is answered through.
-                if (asking.config.itemId != null) courseManager.markDialogueDone()
+                if (asking.config.dayDialogue) courseManager.markDialogueDone()
             }
             _state.value = ListeningSessionScreenContract.ScreenState.Finished(
                 config = asking.config,

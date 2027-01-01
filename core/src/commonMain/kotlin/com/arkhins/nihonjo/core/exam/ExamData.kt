@@ -369,7 +369,9 @@ data class ExamQuestion(
     val reasons: List<String> = emptyList(),
     val skill: String? = null,
     val scene: ListeningPicture? = null,
-    val choicePictures: List<ListeningPicture> = emptyList()
+    val choicePictures: List<ListeningPicture> = emptyList(),
+    /** The listening item ([com.arkhins.nihonjo.core.listening.ListeningItem.id]) this question was made from, if any. */
+    val itemId: String? = null
 ) {
     val isOrdering: Boolean get() = kind == QuestionKind.GrammarOrder
 

@@ -816,6 +816,18 @@ class CourseManager(
         courseChanges.notifyChanged()
     }
 
+    /** Every question of these listening items was asked, so they show as done on the level's listening list. */
+    suspend fun markListeningDone(itemIds: Collection<String>) = withContext(Dispatchers.IO) {
+        if (itemIds.isEmpty()) return@withContext
+        val progress = appPreferences.courseProgress.get()
+        if (progress.listeningDone.containsAll(itemIds)) return@withContext
+        appPreferences.courseProgress.set(progress.copy(listeningDone = progress.listeningDone + itemIds))
+        courseChanges.notifyChanged()
+    }
+
+    /** Ids of the listening items finished so far. */
+    suspend fun listeningDoneIds(): Set<String> = withContext(Dispatchers.IO) { appPreferences.courseProgress.get().listeningDone }
+
     /** The unit's sentences were read: they count as done for today. */
     suspend fun markSentencesDone() = withContext(Dispatchers.IO) {
         val progress = appPreferences.courseProgress.get()

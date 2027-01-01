@@ -35,6 +35,7 @@ import com.arkhins.nihonjo.core.srs.MemoryBand
 import com.arkhins.nihonjo.core.srs.ProgressCharts
 import com.arkhins.nihonjo.core.srs.ProgressChartsData
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.PartRow
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.levelTint
 import org.koin.compose.koinInject
@@ -42,7 +43,7 @@ import org.koin.compose.koinInject
 internal val Months = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 internal fun LocalDate.short(): String = "$dayOfMonth ${Months[monthNumber - 1]}"
 
-private val ChartPart.tint: StudyTint
+internal val ChartPart.tint: StudyTint
     get() = when (this) {
         ChartPart.Kanji -> StudyTint.Kanji
         ChartPart.Words -> StudyTint.Words
@@ -63,7 +64,7 @@ private val MemoryBand.tint: StudyTint
  * every practice, as the rest of the tab is.
  */
 @Composable
-fun ChartsSection(course: CourseDashboard, margin: Dp) {
+fun ChartsSection(course: CourseDashboard, margin: Dp, onOpenAll: (() -> Unit)? = null) {
     val loader = koinInject<ProgressCharts>()
     val courseManager = koinInject<CourseManager>()
     val data by produceState<ProgressChartsData?>(null) {
@@ -71,6 +72,18 @@ fun ChartsSection(course: CourseDashboard, margin: Dp) {
     }
     Column {
         EditorialSection("Charts", "図表", margin = margin)
+        // One way in to the Charts page, where growth, reviews ahead, your week and study time can be
+        // stretched over the whole record or any range.
+        if (onOpenAll != null) {
+            PartRow(
+                glyph = "全",
+                title = "See every day",
+                detail = "Growth, reviews ahead, your week and study time over any range",
+                tint = StudyTint.Words,
+                modifier = Modifier.padding(start = (margin - 4.dp).coerceAtLeast(0.dp), end = (margin - 4.dp).coerceAtLeast(0.dp), bottom = 12.dp),
+                onClick = onOpenAll
+            )
+        }
         val loaded = data ?: return@Column
         Column(
             Modifier.padding(horizontal = (margin - 4.dp).coerceAtLeast(0.dp)),
@@ -95,7 +108,7 @@ private fun chartSpecs(data: ProgressChartsData, course: CourseDashboard): List<
 
 /** The line shown in place of a chart that has nothing to draw yet. */
 @Composable
-private fun EmptyChart(text: String) {
+internal fun EmptyChart(text: String) {
     Text(
         text,
         style = MaterialTheme.typography.bodyMedium,
@@ -292,7 +305,7 @@ private fun completedSpec(course: CourseDashboard): ChartSpec {
 // ---- Growth
 
 /** Each part's size in the course, so parts of very different sizes share one chart as a share of their own. */
-private fun courseTotals(course: CourseDashboard): Map<ChartPart, Int> = mapOf(
+internal fun courseTotals(course: CourseDashboard): Map<ChartPart, Int> = mapOf(
     ChartPart.Kanji to course.levels.sumOf { it.kanjiTotal },
     ChartPart.Words to course.levels.sumOf { it.vocabTotal },
     ChartPart.Grammar to course.levels.sumOf { it.grammarTotal }
@@ -343,7 +356,7 @@ private fun growthSpec(data: ProgressChartsData, course: CourseDashboard): Chart
 }
 
 /** Tenths of a percent as "4.8%", or "12%" from ten up. */
-private fun percentLabel(tenths: Int): String =
+internal fun percentLabel(tenths: Int): String =
     if (tenths >= 100 || tenths % 10 == 0) "${tenths / 10}%" else "${tenths / 10}.${tenths % 10}%"
 
 // ---- Coming up

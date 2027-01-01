@@ -25,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,6 +48,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.presentation.common.ui.rememberReducedMotion
+import kotlinx.coroutines.flow.first
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
@@ -242,7 +244,9 @@ fun ColumnChart(
     modifier: Modifier = Modifier,
     columnWidth: Dp = 0.dp,
     height: Dp = 150.dp,
-    highlight: Int? = values.indices.maxByOrNull { values[it] }?.takeIf { values[it] > 0 }
+    highlight: Int? = values.indices.maxByOrNull { values[it] }?.takeIf { values[it] > 0 },
+    /** A sideways-scrolling chart opens at its right end, so the newest days are the ones in sight. */
+    startAtEnd: Boolean = false
 ) {
     val grow = rememberGrow(values)
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -255,7 +259,14 @@ fun ColumnChart(
     val max = max(1, values.maxOrNull() ?: 0)
     val scrolling = columnWidth > 0.dp
     val canvasModifier = if (scrolling) Modifier.width(columnWidth * values.size).height(height) else Modifier.fillMaxWidth().height(height)
-    Box(modifier.then(if (scrolling) Modifier.horizontalScroll(rememberScrollState()) else Modifier)) {
+    val scroll = rememberScrollState()
+    if (scrolling && startAtEnd) {
+        LaunchedEffect(values.size) {
+            // The width is only known after the first layout, so wait for it.
+            snapshotFlow { scroll.maxValue }.first { it > 0 }.let { scroll.scrollTo(it) }
+        }
+    }
+    Box(modifier.then(if (scrolling) Modifier.horizontalScroll(scroll) else Modifier)) {
         Canvas(canvasModifier) {
             val labelSpace = 20.dp.toPx()
             val peakSpace = 16.dp.toPx()

@@ -232,7 +232,8 @@ class DefaultMergeSyncDataUseCase(
             progress.copy(
                 readingScores = scores,
                 kanaTaughtWords = progress.kanaTaughtWords + local.courseProgress.kanaTaughtWords,
-                kanjiRetaughtWords = progress.kanjiRetaughtWords + local.courseProgress.kanjiRetaughtWords
+                kanjiRetaughtWords = progress.kanjiRetaughtWords + local.courseProgress.kanjiRetaughtWords,
+                listeningDone = progress.listeningDone + local.courseProgress.listeningDone
             )
         )
 

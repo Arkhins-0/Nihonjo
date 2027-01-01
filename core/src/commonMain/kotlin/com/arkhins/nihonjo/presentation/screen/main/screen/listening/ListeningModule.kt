@@ -23,7 +23,16 @@ val listeningModule = module {
             viewModelScope = it.component1(),
             appPreferences = get(),
             speech = get(),
-            content = get()
+            content = get(),
+            courseManager = get()
+        )
+    }
+
+    multiplatformViewModel<ListeningListScreenContract.ViewModel> {
+        ListeningListViewModel(
+            viewModelScope = it.component1(),
+            content = get(),
+            courseManager = get()
         )
     }
 

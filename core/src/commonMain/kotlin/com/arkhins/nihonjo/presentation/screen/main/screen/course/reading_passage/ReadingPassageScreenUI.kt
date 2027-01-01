@@ -140,11 +140,11 @@ fun ReadingPassageScreenUI(
                             NoticeCard(text = passage.text, showFurigana = showFurigana)
                         }
                         // Read aloud paragraph by paragraph, each as one line, so the one being said
-                        // lights up: reading along while listening.
+                        // lights up: reading along while listening. A notice too, line by line.
                         val readAloud = remember(passage) {
                             speakTextOfMarkup(paragraphs.joinToString("\n")).copy(voices = List(paragraphs.size) { "N" })
                         }
-                        if (!isNotice) ReadAloudPlayer(text = readAloud, tint = green)
+                        ReadAloudPlayer(text = readAloud, tint = green)
                         val speech = koinInject<JapaneseSpeech>()
                         val readingAloud = speech.speaking.collectAsState().value == readAloud
                         val lineBeingRead = speech.speakingLine.collectAsState().value.takeIf { readingAloud }

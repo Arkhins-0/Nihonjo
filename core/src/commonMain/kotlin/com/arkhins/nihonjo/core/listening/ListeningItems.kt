@@ -271,6 +271,7 @@ fun ListeningItem.toQuestions(): List<ExamQuestion> {
             choicesEn = ask.choicesEn,
             reasons = ask.why.map { it.en },
             skill = skill,
+            itemId = id,
             scene = scene,
             // Pictures only where every choice has one.
             choicePictures = ask.pictures.takeIf { it.size == ask.choices.size }.orEmpty()

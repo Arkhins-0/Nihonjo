@@ -96,7 +96,8 @@ fun CourseScreen(
                         levelNumber = dialogue.level.number,
                         questionCount = 1,
                         pool = ExamPool.Studied,
-                        itemId = dialogue.itemId
+                        itemId = dialogue.itemId,
+                        dayDialogue = true
                     )
                 )
             )

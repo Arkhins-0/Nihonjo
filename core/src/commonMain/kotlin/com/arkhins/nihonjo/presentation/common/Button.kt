@@ -32,11 +32,13 @@ import androidx.compose.ui.text.font.FontWeight
 fun InvertedButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit
 ) {
     // The page's main action: a full-width rose pill, the same as everywhere else in the app.
     Button(
         onClick = onClick,
+        enabled = enabled,
         modifier = modifier.heightIn(min = 56.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = MaterialTheme.colorScheme.primary,
