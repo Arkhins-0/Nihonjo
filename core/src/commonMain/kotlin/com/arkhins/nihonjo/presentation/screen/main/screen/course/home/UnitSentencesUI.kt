@@ -49,6 +49,8 @@ import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.toSpeakText
 import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
@@ -132,7 +134,7 @@ fun UnitSentencesDialog(sentences: List<UnitSentence>, onClose: () -> Unit, onDo
             val canCheck = !canMove && choice != null
             Box(
                 modifier = Modifier.padding(horizontal = 18.dp).fillMaxWidth().heightIn(min = 58.dp).clip(CircleShape)
-                    .background(green)
+                    .background(StudyTint.Sentences.block)
                     .alpha(if (canMove || canCheck) 1f else 0.45f)
                     .clickable(enabled = canMove || canCheck) {
                         when {
@@ -183,8 +185,7 @@ private fun SentenceCard(
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(30.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(30.dp))
+                .background(plainCardColor())
                 .then(if (question == null) Modifier.clickable(onClick = onReveal) else Modifier)
                 .padding(22.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -268,13 +269,14 @@ private fun ReadingChoices(question: WordReadingQuestion, picked: String?, selec
                         choice == picked -> StudyTint.Kanji
                         else -> null
                     }
-                    val shape = RoundedCornerShape(18.dp)
+                    val shape = RoundedCornerShape(22.dp)
                     Box(
                         Modifier.weight(1f).fillMaxSize().heightIn(min = 64.dp)
                             .alpha(if (picked != null && tint == null) 0.45f else 1f)
                             .clip(shape)
-                            .background(tint?.soft ?: MaterialTheme.colorScheme.surfaceContainerLow)
-                            .border(if (tint != null) 2.dp else 1.dp, tint?.color ?: MaterialTheme.colorScheme.outlineVariant, shape)
+                            .background(tint?.soft ?: plainCardColor())
+                            // A line only marks a picked, right or wrong reading.
+                            .border(2.dp, tint?.color ?: Color.Transparent, shape)
                             .clickable(enabled = picked == null) { onPick(choice) }
                             .padding(horizontal = 12.dp, vertical = 14.dp),
                         contentAlignment = Alignment.Center

@@ -1,8 +1,15 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.daily_limit
 
+import com.arkhins.nihonjo.presentation.common.editorial.tintCard
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.sp
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -108,6 +115,8 @@ fun DailyLimitScreenUI(
         loadingStateContent = { FancyLoading(Modifier.fillMaxSize().wrapContentSize()) },
         loadedStateContent = { screenState, containerColor ->
 
+            LimitsHero(screenState)
+
             SwitchRow(
                 title = strings.enableSwitchTitle,
                 detail = strings.enableSwitchDescription,
@@ -175,7 +184,7 @@ fun DailyLimitScreenUI(
                 onClick = saveChanges,
                 text = { Text(text = strings.button, fontWeight = FontWeight.Bold) },
                 icon = { Icon(Icons.Default.Save, null) },
-                shape = RoundedCornerShape(18.dp),
+                shape = CircleShape,
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             )
@@ -273,7 +282,7 @@ private fun ScreenLayout(
                             } else {
                                 containerColor = MaterialTheme.colorScheme.background
                                 columnModifier = Modifier.fillMaxWidth()
-                                    .padding(horizontal = EditorialMargin)
+                                    .padding(horizontal = EditorialMargin - 8.dp)
                             }
 
                             Column(
@@ -352,9 +361,9 @@ private fun SwitchRow(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
+            .plainCard()
             .clickable { checked.value = !checked.value }
-            .padding(vertical = 10.dp),
+            .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -387,7 +396,7 @@ private fun CategoryContainer(
         EditorialSection(
             english = title,
             japanese = if (title.contains("Vocab", ignoreCase = true) || title.contains("Word", ignoreCase = true)) "語" else "字",
-            margin = 0.dp
+            margin = 8.dp
         )
 
         SwitchRow(
@@ -412,6 +421,26 @@ private fun CategoryContainer(
     }
 }
 
+/** The state of the page: today's limits as big numbers, for kanji and for words. */
+@Composable
+private fun LimitsHero(state: ScreenState.Loaded) {
+    fun Collection<LimitItem>.total(pick: (LimitItem) -> Int?): Int = sumOf { pick(it) ?: 0 }
+    val letters = if (state.isLetterLimitCombined.value) listOf(state.letterCombined) else state.letterSeparate.values.toList()
+    val vocab = if (state.isVocabLimitCombined.value) listOf(state.vocabCombined) else state.vocabSeparate.values.toList()
+    val soft = Color.White.copy(alpha = 0.82f)
+    HeroBlock(color = accentBlockColor(), art = "限") {
+        BlockEyebrow(if (state.enabled.value) "Limits are on" else "Limits are off")
+        Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Figure(letters.total { it.new.validated.value }.toString(), "new kanji", Modifier.weight(1f), Color.White, soft, 30.sp)
+            Figure(letters.total { it.due.validated.value }.toString(), "kanji reviews", Modifier.weight(1f), Color.White, soft, 30.sp)
+        }
+        Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Figure(vocab.total { it.new.validated.value }.toString(), "new words", Modifier.weight(1f), Color.White, soft, 30.sp)
+            Figure(vocab.total { it.due.validated.value }.toString(), "word reviews", Modifier.weight(1f), Color.White, soft, 30.sp)
+        }
+    }
+}
+
 /** One practice type's limits on a soft card: new cards, then reviews. */
 @Composable
 private fun InputColumn(
@@ -424,9 +453,7 @@ private fun InputColumn(
     val shape = RoundedCornerShape(22.dp)
     Column(
         modifier = Modifier.fillMaxWidth()
-            .clip(shape)
-            .background(tint.soft)
-            .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
+            .tintCard(tint.color, shape)
             .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {

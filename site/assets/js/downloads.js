@@ -7,7 +7,7 @@
 
   // Which release file each button wants. Names come from .github/workflows/build-all.yml.
   var MATCHERS = {
-    "apk": function (n) { return /\.apk$/i.test(n); },
+    "apk": function (n) { return /\.apk$/i.test(n) && !/debug/i.test(n); },
     "msi": function (n) { return /\.msi$/i.test(n); },
     "dmg-arm": function (n) { return /-arm.*\.dmg$/i.test(n); },
     "dmg-intel": function (n) { return /-intel.*\.dmg$/i.test(n); },

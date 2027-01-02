@@ -34,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -464,7 +465,7 @@ fun WaveChart(
 ) {
     val grow = rememberGrow(values)
     val web = MaterialTheme.colorScheme.outlineVariant
-    val page = MaterialTheme.colorScheme.surface
+    val page = plainCardColor()
     val measurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
     val peakStyle = MaterialTheme.typography.labelMedium.copy(color = Color.White, fontWeight = FontWeight.Bold)

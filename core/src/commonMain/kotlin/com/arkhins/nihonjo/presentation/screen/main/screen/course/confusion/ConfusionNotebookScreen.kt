@@ -24,6 +24,13 @@ import com.arkhins.nihonjo.core.course.ConfusionNotebook
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
@@ -66,20 +73,31 @@ fun ConfusionNotebookScreen(mainNavigationState: MainNavigationState) {
         }
 
         val drillIds = remember(list) { list.map { it.pointId }.distinct().take(DrillSize) }
-        EditorialNote(
-            if (list.size == 1) "1 mix-up. A drill goes through its grammar with fresh questions."
-            else "${list.size} mix-ups, the most repeated first. A drill goes through the grammar of the top " +
-                    "${drillIds.size} with fresh questions."
-        )
-        CoursePrimaryButton(
-            text = if (drillIds.size == 1) "Drill it" else "Drill these",
-            onClick = { mainNavigationState.navigate(MainDestination.GrammarStudy(pointIds = drillIds)) },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 8.dp)
-        )
+        HeroBlock(
+            color = StudyTint.Grammar.block,
+            art = "迷",
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
+        ) {
+            BlockEyebrow("Your mix-ups")
+            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                Figure("${list.size}", if (list.size == 1) "mix-up" else "mix-ups", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f), size = 38.sp)
+                Figure("${drillIds.size}", if (drillIds.size == 1) "point to drill" else "points to drill", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f), size = 38.sp)
+            }
+            Text(
+                text = if (list.size == 1) "A drill goes through its grammar with fresh questions."
+                else "The most repeated first. A drill goes through the grammar of the top ${drillIds.size} with fresh questions.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.White.copy(alpha = 0.9f),
+                modifier = Modifier.padding(top = 12.dp)
+            )
+            HeroPill(if (drillIds.size == 1) "Drill it" else "Drill these", Modifier.padding(top = 16.dp)) {
+                mainNavigationState.navigate(MainDestination.GrammarStudy(pointIds = drillIds))
+            }
+        }
 
         EditorialSection("Most repeated", "混同")
         Column(
-            modifier = Modifier.padding(horizontal = EditorialMargin),
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             list.forEach { entry ->
@@ -91,7 +109,7 @@ fun ConfusionNotebookScreen(mainNavigationState: MainNavigationState) {
 
 @Composable
 private fun ConfusionCard(entry: Confusion, onSorted: () -> Unit) {
-    CourseCard(tint = StudyTint.Dialogue) {
+    CourseCard {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(

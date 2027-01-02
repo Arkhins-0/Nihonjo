@@ -139,17 +139,17 @@ object EnglishCommonDashboardStrings : CommonDashboardStrings {
 }
 
 object EnglishDailyLimitStrings : DailyLimitStrings {
-    override val enableSwitchTitle: String = "Daily Limit"
+    override val enableSwitchTitle: String = "Limit per day"
     override val enableSwitchDescription: String =
-        "Limit the number of daily reviews prompted by the app"
-    override val lettersSectionTitle: String = "Letters"
-    override val vocabSectionTitle: String = "Vocab"
-    override val combinedLimitSwitchTitle: String = "Combined Limit"
-    override val combinedLimitSwitchDescription: String = "Share limit across all practice types"
+        "Stop new cards and reviews at the numbers below"
+    override val lettersSectionTitle: String = "Kanji and kana"
+    override val vocabSectionTitle: String = "Words"
+    override val combinedLimitSwitchTitle: String = "One shared limit"
+    override val combinedLimitSwitchDescription: String = "Use the same numbers for every practice type"
     override val newLabel: String = "New"
-    override val dueLabel: String = "Due"
+    override val dueLabel: String = "Reviews"
     override val noteMessage: String =
-        "Note: Writing and reading reviews are counted separately towards the limit"
+        "Writing and reading reviews count separately towards the limit"
     override val button: String = "Save"
     override val changesSavedMessage: String = "Done"
 }
@@ -261,26 +261,26 @@ object EnglishSettingsStrings : SettingsStrings {
     override val themeLight: String = "Light"
     override val themeDark: String = "Dark"
     override val themeAmoled: String = "AMOLED"
-    override val reminderTitle: String = "Reminder Notification"
-    override val reminderEnabled: String = "Enabled"
-    override val reminderDisabled: String = "Disabled"
+    override val reminderTitle: String = "Daily reminder"
+    override val reminderEnabled: String = "On"
+    override val reminderDisabled: String = "Off"
     override val defaultTab: String = "First tab"
     override val feedbackTitle: String = "Feedback"
     override val account: String = "Account"
     override val sync: String = "Sync"
-    override val backupTitle: String = "Export and import progress"
+    override val backupTitle: String = "Backup"
     override val aboutTitle: String = "About"
     override val pickerDialogCancel: String = "Cancel"
     override val pickerDialogApply: String = "Apply"
 }
 
 object EnglishReminderDialogStrings : ReminderDialogStrings {
-    override val title: String = "Reminder Notification"
-    override val noPermissionLabel: String = "Missing notification permission"
+    override val title: String = "Daily reminder"
+    override val noPermissionLabel: String = "Notifications are off for Nihonjo"
     override val noPermissionButton: String = "Grant"
-    override val enabledLabel: String = "Enabled"
+    override val enabledLabel: String = "Remind me every day"
     override val timeLabel: String = "Time"
-    override val cancelButton: String = "Close"
+    override val cancelButton: String = "Cancel"
     override val applyButton: String = "Apply"
 }
 
@@ -288,16 +288,16 @@ object EnglishAboutStrings : AboutStrings {
     override val title: String = "About"
     override val version: (versionName: String) -> String = { "Version: $it" }
     override val versionChangesTitle: String = "What's new"
-    override val versionChangesDescription: String = "App changes history"
+    override val versionChangesDescription: String = "What changed in each version"
     override val versionChangesButton: String = "Close"
     override val githubTitle: String = "GitHub"
     override val githubDescription: String = "Source code, bug reports, discussions"
     override val creditsTitle: String = "Credits"
-    override val creditsDescription: String = "Used libraries and data sources"
+    override val creditsDescription: String = "Libraries and data sources we use"
 }
 
 object EnglishBackupStrings : BackupStrings {
-    override val title: String = "Your progress"
+    override val title: String = "Backup"
     override val backupButton: String = "Export to a .nihonjo file"
     override val restoreButton: String = "Import a .nihonjo file"
     override val unknownError: String = "Unknown error"
@@ -327,7 +327,7 @@ object EnglishFeedbackStrings : FeedbackStrings {
         }
         "$screenName, expression $id"
     }
-    override val messageLabel: String = "Enter feedback here"
+    override val messageLabel: String = "Your message"
     override val button: String = "Send"
     override val successMessage: String = "Feedback sent"
     override val errorMessage: (String?) -> String = { "Error: $it" }
@@ -700,44 +700,44 @@ object EnglishReminderNotificationStrings : ReminderNotificationStrings {
 
 object EnglishAccountScreenStrings : AccountScreenStrings {
     override val title = "Account"
-    override val loggedOutMessage = "Logged out"
+    override val loggedOutMessage = "Signed out"
     override val signInButton = "Sign in"
     override val signOutButton = "Sign out"
-    override val emailTitle = "E-mail"
-    override val issueNoConnectionTitle = "No Connection"
-    override val issueNoConnectionMessage = "Showing cached data"
-    override val issueSessionExpiredTitle = "Session Expired"
-    override val issueSessionExpiredMessage = "Click to sign in again"
+    override val emailTitle = "Email"
+    override val issueNoConnectionTitle = "No connection"
+    override val issueNoConnectionMessage = "Showing the last saved details"
+    override val issueSessionExpiredTitle = "Session expired"
+    override val issueSessionExpiredMessage = "Tap to sign in again"
     override val issueOtherTitle = "Error"
     override val issueOtherMessageFallback = "Unknown error"
 }
 
 object EnglishSyncScreenStrings : SyncScreenStrings {
     override val title = "Sync"
-    override val guideTitle: String = "Sync Your Progress Across Devices"
+    override val guideTitle: String = "Keep your progress on every device"
     override val guideMessage =
-        "Automatically upload your data to the cloud, keep it as a backup and stay in sync across all your devices"
-    override val guideStepAccountTitle = "Create account and sign in"
-    override val guideStepAccountMessage: String = "Go to account"
-    override val accountErrorMessage: String = "There's an error with your account"
+        "Your progress is uploaded to the cloud as a backup, and every device you sign in on stays in step"
+    override val guideStepAccountTitle = "Sign in to your account"
+    override val guideStepAccountMessage: String = "Open Account"
+    override val accountErrorMessage: String = "Something is wrong with your account"
     override val syncButton = "Sync now"
     override val statusTitle = "Status"
-    override val statusMessageLoading = "Checking server for updates..."
-    override val statusMessageDataDiffer = "Local and remote data differs"
-    override val statusMessageLocalNewer = "Can upload updated data"
-    override val statusMessageUpToDate = "Up to date with the server"
+    override val statusMessageLoading = "Checking the server for changes"
+    override val statusMessageDataDiffer = "This device and the cloud differ"
+    override val statusMessageLocalNewer = "This device has newer progress to upload"
+    override val statusMessageUpToDate = "Up to date with the cloud"
     override val statusMessageError = "Error"
     override val statusMessageUploading = "Uploading"
     override val statusMessageDownloading = "Downloading"
-    override val statusMessageCanceled = "Canceled, click on sync button to restart"
-    override val localDataTitle = "Local Data"
+    override val statusMessageCanceled = "Canceled. Tap Sync now to start again"
+    override val localDataTitle = "On this device"
     override val localDataIdTemplate = "ID: %s"
     override val localDataTimestampTemplate = "Timestamp: %s"
 
-    override val errorNoConnectionTitle = "No Connection"
-    override val errorNoConnectionMessage = "Couldn't access the server"
-    override val errorSessionExpiredTitle = "Session Expired"
-    override val errorSessionExpiredMessage = "Click to sign in again"
+    override val errorNoConnectionTitle = "No connection"
+    override val errorNoConnectionMessage = "Couldn't reach the server"
+    override val errorSessionExpiredTitle = "Session expired"
+    override val errorSessionExpiredMessage = "Tap to sign in again"
     override val errorOtherTitle = "Error"
     override val errorOtherMessageFallback = "Unknown error"
 }

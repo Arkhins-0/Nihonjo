@@ -81,6 +81,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.Pract
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticeToolbarState
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.LetterPracticeScreenContract.ScreenState
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeConfiguration
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeItemData
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeReviewState
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.LetterPracticeSummaryItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.data.WritingPracticeHintMode
@@ -130,6 +131,7 @@ fun LetterPracticeScreenUI(
             PracticeToolbar(
                 state = state.toToolbarState(),
                 celebrate = state.value is ScreenState.Summary,
+                tint = StudyTint.Accent,
                 onUpButtonClick = {
                     if (shouldShowLeaveConfirmationOnBackClick.value) {
                         showEarlyFinishDialog = true
@@ -374,14 +376,7 @@ private fun SummaryState(
         summaryItemsCount = screenState.items.size,
         onFinishClick = onFinishClick,
         comeBack = remember(screenState) { screenState.items.map { it.letter to it.nextInterval } },
-        extraHeaderContent = {
-            if (screenState.accuracy != null) {
-                PracticeSummaryInfoLabel(
-                    title = stringResource(Res.string.practice_summary_header_accuracy),
-                    data = "${screenState.accuracy.roundToInt()}%"
-                )
-            }
-        }
+        accuracy = screenState.accuracy
     ) {
 
         screenState.items.takeIf { it.isNotEmpty() }

@@ -5,7 +5,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -80,11 +80,9 @@ class IosReminderSettingListItem(
         SettingsTextButton(
             title = strings.reminderTitle,
             subtitle = when {
-                permissionDenied.value -> "Off · allow notifications for Nihonjo in the iOS Settings app"
-                else -> listOf(
-                    if (current.enabled) strings.reminderEnabled else strings.reminderDisabled,
-                    current.time.formatted()
-                ).joinToString()
+                permissionDenied.value -> "Off: allow notifications for Nihonjo in the Settings app"
+                current.enabled -> "Every day at ${current.time.formatted()}"
+                else -> "Off"
             },
             onClick = { showDialog = true }
         )
@@ -118,8 +116,9 @@ private fun ReminderDialog(
             TimeInput(state = timePickerState)
         },
         buttons = {
-            TextButton(onDismissRequest) { Text(strings.cancelButton) }
-            TextButton(
+            SheetButton(false, onDismissRequest) { Text(strings.cancelButton) }
+            SheetButton(
+                true,
                 onClick = {
                     onChanged(
                         ReminderNotificationConfiguration(

@@ -48,6 +48,12 @@ import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
 import com.arkhins.nihonjo.core.speech.speakTextOfWord
 import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.ChoiceState
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseCard
@@ -106,8 +112,8 @@ fun ReadingPassageScreenUI(
 
                 item {
                     Column(
-                        modifier = Modifier.padding(horizontal = 32.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                        modifier = Modifier.padding(horizontal = 24.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -123,7 +129,7 @@ fun ReadingPassageScreenUI(
                         CourseJapaneseText(
                             markup = passage.title,
                             showFurigana = showFurigana,
-                            style = MaterialTheme.typography.headlineSmall
+                            style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.Bold)
                         )
                         // The words not studied yet, before the text: reading at your level teaches them first.
                         NewWordsRow(remember(passage) {
@@ -156,7 +162,7 @@ fun ReadingPassageScreenUI(
                             Row(
                                 verticalAlignment = Alignment.Top,
                                 // Not clipped: a reading at the start of a line may hang a little to the left.
-                                modifier = Modifier.background(if (lit) green.soft else Color.Transparent, RoundedCornerShape(12.dp))
+                                modifier = Modifier.background(if (lit) green.soft else Color.Transparent, RoundedCornerShape(16.dp))
                             ) {
                                 CourseJapaneseText(paragraph, showFurigana, Modifier.weight(1f), style = passageStyle)
                                 // One paragraph alone, when the passage has more than one.
@@ -213,11 +219,11 @@ fun ReadingPassageScreenUI(
                         text = "Questions (${passage.questions.size})",
                         onClick = { scope.launch { listState.animateScrollToItem(questionsIndex) } },
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp),
-                        color = green.light
+                        color = green.block
                     )
                 }
 
-                item { CourseSectionTitle("Questions", Modifier.padding(start = 16.dp, top = 16.dp)) }
+                item { EditorialSection("Questions", "問題") }
 
                 passage.questions.forEachIndexed { index, question ->
                     item(key = "question-$index") {
@@ -239,29 +245,49 @@ fun ReadingPassageScreenUI(
                     ) {
                         if (!checked) {
                             CoursePrimaryButton(
-                                "Check answers", onCheckAnswers, enabled = current.allAnswered, color = green.light
+                                "Check answers", onCheckAnswers, enabled = current.allAnswered, color = green.block
                             )
                         } else {
                             val total = passage.questions.size
                             val correct = current.correctCount
-                            CourseCard {
-                                Text(
-                                    text = "$correct of $total right",
-                                    style = MaterialTheme.typography.titleLarge,
-                                    color = if (correct == total) green.color
-                                    else MaterialTheme.colorScheme.onSurface
-                                )
+                            HeroBlock(color = green.block, art = "読") {
+                                BlockEyebrow("Your score")
+                                Row(
+                                    modifier = Modifier.padding(top = 4.dp),
+                                    verticalAlignment = Alignment.Bottom,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Text(
+                                        text = "$correct",
+                                        fontSize = 56.sp,
+                                        lineHeight = 60.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = (-1.5).sp,
+                                        color = Color.White
+                                    )
+                                    Text(
+                                        text = "of $total right",
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White.copy(alpha = 0.9f),
+                                        modifier = Modifier.padding(bottom = 10.dp)
+                                    )
+                                }
                                 TextButton(
                                     onClick = { showTranslation = !showTranslation },
                                     modifier = Modifier.padding(top = 4.dp)
                                 ) {
-                                    Text(if (showTranslation) "Hide translation" else "Show translation")
+                                    Text(
+                                        if (showTranslation) "Hide translation" else "Show translation",
+                                        color = Color.White,
+                                        fontWeight = FontWeight.Bold
+                                    )
                                 }
                                 if (showTranslation) {
-                                    Text(passage.translation, style = MaterialTheme.typography.bodyLarge)
+                                    Text(passage.translation, style = MaterialTheme.typography.bodyLarge, color = Color.White)
                                 }
                             }
-                            CoursePrimaryButton("Done", navigateBack, color = green.light)
+                            CoursePrimaryButton("Done", navigateBack, color = green.block)
                         }
                     }
                 }
@@ -303,11 +329,18 @@ private fun QuestionBlock(
         modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 20.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        CourseJapaneseText(
-            markup = "$number. ${question.question}",
-            showFurigana = showFurigana,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
-        )
+        Row(
+            modifier = Modifier.padding(start = 4.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.Top,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            GlyphTile("$number", StudyTint.Sentences.block, 34.dp)
+            CourseJapaneseText(
+                markup = question.question,
+                showFurigana = showFurigana,
+                modifier = Modifier.weight(1f).padding(top = 4.dp)
+            )
+        }
         question.choices.forEachIndexed { index, choice ->
             CourseChoice(
                 state = when {
@@ -344,7 +377,8 @@ private fun QuestionBlock(
                 reasons = question.reasons,
                 why = question.explanation,
                 wrongColor = MaterialTheme.colorScheme.error,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+                showFurigana = showFurigana
             )
         }
     }
@@ -362,8 +396,7 @@ private fun ReadAloudPlayer(text: SpeakText, tint: StudyTint) {
     val shape = RoundedCornerShape(20.dp)
     Row(
         modifier = Modifier.fillMaxWidth().clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
+            .background(plainCardColor())
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)

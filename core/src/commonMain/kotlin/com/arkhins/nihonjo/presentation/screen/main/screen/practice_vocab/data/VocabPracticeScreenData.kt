@@ -92,6 +92,15 @@ sealed interface VocabReviewState {
         val answers: List<String>
         val correctAnswer: String
         val selectedAnswer: State<SelectedReadingAnswer?>
+
+        /** The kana and the meaning are shown and the word's kanji is picked, not its reading. */
+        val pickKanji: Boolean
+
+        /** With [pickKanji]: the word is only said aloud, its kana and meaning come after the pick. */
+        val heard: Boolean
+
+        /** Fill the chat: the sentence the word is missing from; the word is picked to fill it. */
+        val chat: VocabChatGap?
     }
 
     interface Writing : VocabReviewState {
@@ -117,6 +126,15 @@ sealed interface VocabCharacterWritingData {
     ) : VocabCharacterWritingData
 
 }
+
+/** A sentence with the word taken out ([question]), whole again once the word is picked ([full]). */
+data class VocabChatGap(
+    val question: FuriganaString,
+    val full: FuriganaString,
+    /** [full] all in kana, for reading it aloud. */
+    val reading: String,
+    val translation: String
+)
 
 data class SelectedReadingAnswer(
     val selected: String,

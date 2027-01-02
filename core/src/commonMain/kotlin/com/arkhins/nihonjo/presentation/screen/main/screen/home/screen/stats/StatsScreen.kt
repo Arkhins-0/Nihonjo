@@ -7,8 +7,8 @@ import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
 @Composable
 fun StatsScreen(
     viewModel: StatsScreenContract.ViewModel = getMultiplatformViewModel(),
-    title: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope.() -> Unit = {},
-    header: androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope.() -> Unit = {}
+    title: @Composable () -> Unit = {},
+    header: @Composable () -> Unit = {}
 ) {
 
     StatsScreenUI(state = viewModel.state.collectAsState(), title = title, header = header)

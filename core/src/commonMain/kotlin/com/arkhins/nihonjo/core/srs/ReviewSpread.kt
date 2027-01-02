@@ -59,8 +59,8 @@ object ReviewSpread {
  * session's own answers spread out too. One per practice session.
  */
 class ReviewSpreader(
-    private val srsCardRepository: SrsCardRepository,
-    private val appPreferences: PreferencesContract.AppPreferences
+    private val appPreferences: PreferencesContract.AppPreferences,
+    private val comingUp: ComingUp
 ) {
 
     private var counts: MutableMap<LocalDate, Int>? = null
@@ -77,8 +77,9 @@ class ReviewSpreader(
 
         val settings = appPreferences.courseSettings.get()
         if (!key.isReviewed(settings, quizzed = emptySet())) return card
-        val load = counts ?: srsCardRepository.getAll().reviewed(settings).values
-            .mapNotNull { it.expectedReview?.studyDate(reset) }
+        // The load of each day is what comes up on it (see ComingUp): words waiting for a kanji are
+        // no load on any day, and first quizzes count on the day they are paced to.
+        val load = counts ?: comingUp.cards().map { it.day }
             .groupingBy { it }.eachCount()
             .toMutableMap()
             .also { counts = it }

@@ -1,11 +1,13 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_common
 
+import com.arkhins.nihonjo.presentation.common.editorial.solid
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
 import androidx.compose.ui.zIndex
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,6 +37,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowBackIosNew
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.UnfoldMore
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -61,7 +64,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -90,7 +92,16 @@ import com.arkhins.nihonjo.practice_summary_item_insights
 import com.arkhins.nihonjo.presentation.common.AppDropdownMenu
 import com.arkhins.nihonjo.presentation.common.AppDropdownMenuItem
 import com.arkhins.nihonjo.presentation.common.MultiplatformDialog
+import com.arkhins.nihonjo.practice_summary_header_accuracy
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ProgressRing
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
@@ -135,43 +146,85 @@ sealed interface PracticeToolbarState {
 fun PracticeToolbar(
     state: State<PracticeToolbarState>,
     onUpButtonClick: () -> Unit,
-    /** Over the end-of-practice page: green, so the celebration runs to the top. */
-    celebrate: Boolean = false
+    /** Kept for callers: the end-of-practice page no longer paints the bar. */
+    celebrate: Boolean = false,
+    /** The colour of the part being practised: the progress bar fills in it. */
+    tint: StudyTint = StudyTint.Accent
 ) {
-    // The setup page and the summary carry their own big title, so the bar only holds
-    // the back button, plus the queue counts while practising.
+    val haptic = rememberHaptic()
+    val review = state.value as? PracticeToolbarState.Review
+    // A close tile, then while practising a bar that fills as cards are done and the count.
+    // The setup page and the summary carry their own big title, so they only have the tile.
     TopAppBar(
         navigationIcon = {
-            IconButton(onClick = onUpButtonClick) {
+            Box(
+                modifier = Modifier.padding(start = 12.dp).size(44.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(plainCardColor())
+                    .clickable { haptic(Haptic.Tick); onUpButtonClick() },
+                contentAlignment = Alignment.Center
+            ) {
                 Icon(
-                    Icons.Rounded.ArrowBackIosNew, "Back", Modifier.size(22.dp),
-                    tint = if (celebrate) Color.White else MaterialTheme.colorScheme.onSurface
+                    imageVector = if (review != null) Icons.Rounded.Close else Icons.Rounded.ArrowBackIosNew,
+                    contentDescription = if (review != null) "Close" else "Back",
+                    modifier = Modifier.size(20.dp),
+                    tint = MaterialTheme.colorScheme.onSurface
                 )
             }
         },
-        title = {},
+        title = {
+            if (review != null) {
+                val progress = review.practiceQueueProgress
+                val total = progress.completed + progress.pending
+                val fraction by animateFloatAsState(
+                    targetValue = if (total <= 0) 0f else progress.completed.toFloat() / total,
+                    label = "practice progress"
+                )
+                Box(
+                    modifier = Modifier.padding(horizontal = 12.dp).fillMaxWidth().height(10.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                ) {
+                    Box(
+                        Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).fillMaxHeight()
+                            .clip(CircleShape).background(tint.color)
+                    )
+                }
+            }
+        },
         actions = {
-            AnimatedContent(
-                targetState = state.value,
-                transitionSpec = snapToBiggerContainerCrossfadeTransitionSpec(),
-                contentKey = { it is PracticeToolbarState.Review }
-            ) {
-                when (it) {
-                    is PracticeToolbarState.Review -> {
-                        val progress = it.practiceQueueProgress
-                        PracticeProgressCounter(
-                            pending = progress.pending,
-                            repeat = progress.repeats,
-                            completed = progress.completed
+            if (review != null) {
+                val progress = review.practiceQueueProgress
+                val total = progress.completed + progress.pending
+                Row(
+                    modifier = Modifier.padding(end = 16.dp)
+                        .clearAndSetSemantics {
+                            contentDescription = "Left: ${progress.pending}, Again: ${progress.repeats}, Done: ${progress.completed}"
+                        },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (progress.repeats > 0) {
+                        Text(
+                            text = "${progress.repeats} again",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.extraColorScheme.due
                         )
                     }
-
-                    else -> {}
+                    Text(
+                        text = "${progress.completed} / $total",
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.3).sp,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1
+                    )
                 }
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = if (celebrate) CelebrationTop else MaterialTheme.colorScheme.background
+            containerColor = MaterialTheme.colorScheme.background
         )
     )
 }
@@ -284,46 +337,46 @@ class PracticeConfigurationCardsSelectorState(
 }
 
 /**
- * How many cards, in one card: a big number with fine steps and a slider, and the cards
- * themselves as small red tiles ([preview]), faint for the ones not picked. Under it one
- * grouped card of options: shuffle, where new cards go, then the practice's own [options].
+ * How many cards, on the hero block of the page: a big number with fine steps and a slider, and
+ * the cards themselves as small tiles ([preview]), faint for the ones not picked. Under it one
+ * plain card of grouped options: shuffle, where new cards go, then the practice's own [options].
+ * [tint] is the colour of the part being practised.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun PracticeConfigurationItemsSelector(
     state: PracticeConfigurationCardsSelectorState,
     preview: List<String>? = null,
+    tint: StudyTint = StudyTint.Accent,
     options: @Composable ColumnScope.() -> Unit = {}
 ) {
 
     val selected = state.selectedCountIntState.value
 
-    Column(Modifier.padding(top = 8.dp).practiceCard().padding(16.dp)) {
+    HeroBlock(
+        color = tint.solid,
+        art = preview?.firstOrNull(),
+        modifier = Modifier.padding(top = 8.dp).padding(horizontal = EditorialMargin - 8.dp)
+    ) {
 
-        Text(
-            text = "CARDS",
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 1.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        BlockEyebrow("Cards")
 
         Row(verticalAlignment = Alignment.CenterVertically) {
             Row(Modifier.weight(1f), verticalAlignment = Alignment.Bottom) {
                 Text(
                     text = selected.toString(),
-                    fontSize = 52.sp,
-                    lineHeight = 56.sp,
+                    fontSize = 64.sp,
+                    lineHeight = 68.sp,
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-2).sp,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = Color.White
                 )
                 Text(
                     text = "  of ${state.cardsCount}",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(bottom = 9.dp)
+                    color = Color.White.copy(alpha = 0.86f),
+                    modifier = Modifier.padding(bottom = 12.dp)
                 )
             }
             StepButton(Icons.Rounded.Remove, "Fewer", enabled = selected > 1) { state.select(selected - 1) }
@@ -332,9 +385,6 @@ fun PracticeConfigurationItemsSelector(
         }
 
         if (state.cardsCount > 1) {
-            val primary = MaterialTheme.colorScheme.primary
-            val track = MaterialTheme.colorScheme.surfaceContainerHighest
-            val background = MaterialTheme.colorScheme.surfaceContainerLowest
             Slider(
                 value = state.selectedCountFloatState.value,
                 onValueChange = {
@@ -342,32 +392,22 @@ fun PracticeConfigurationItemsSelector(
                     state.selectedCountTextState.value = it.roundToInt().toString()
                 },
                 valueRange = state.range,
-                // A thin rounded track with a round rose dot to drag, instead of Material's tall bar.
+                // A thin rounded white track with a round white dot to drag, on the block.
                 thumb = {
-                    Box(
-                        Modifier.size(24.dp)
-                            .clip(CircleShape)
-                            .background(primary)
-                            .padding(4.dp)
-                            .clip(CircleShape)
-                            .background(background)
-                            .padding(3.dp)
-                            .clip(CircleShape)
-                            .background(primary)
-                    )
+                    Box(Modifier.size(24.dp).clip(CircleShape).background(Color.White))
                 },
                 track = { sliderState ->
                     val fraction = (sliderState.value - sliderState.valueRange.start) /
                             (sliderState.valueRange.endInclusive - sliderState.valueRange.start).coerceAtLeast(1f)
-                    Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(track)) {
-                        Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(6.dp).clip(CircleShape).background(primary))
+                    Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.28f))) {
+                        Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(6.dp).clip(CircleShape).background(Color.White))
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
             )
         }
 
-        // The cards in practice order: picked ones as red tiles, the rest faint.
+        // The cards in practice order: picked ones bright, the rest faint.
         if (!preview.isNullOrEmpty()) {
             val shown = preview.take(PreviewTilesShown)
             FlowRow(
@@ -378,8 +418,8 @@ fun PracticeConfigurationItemsSelector(
                 shown.forEachIndexed { index, character ->
                     val picked = index < selected
                     Box(
-                        modifier = Modifier.size(36.dp).clip(RoundedCornerShape(10.dp))
-                            .background(if (picked) StudyTint.Kanji.soft else MaterialTheme.colorScheme.surfaceContainerHigh),
+                        modifier = Modifier.size(36.dp).clip(RoundedCornerShape(11.dp))
+                            .background(Color.White.copy(alpha = if (picked) 0.24f else 0.08f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -387,7 +427,7 @@ fun PracticeConfigurationItemsSelector(
                             fontSize = 17.sp,
                             fontFamily = MaterialTheme.japaneseFontFamily,
                             fontWeight = FontWeight.Bold,
-                            color = if (picked) StudyTint.Kanji.color else MaterialTheme.colorScheme.outline,
+                            color = Color.White.copy(alpha = if (picked) 1f else 0.45f),
                             maxLines = 1
                         )
                     }
@@ -397,7 +437,7 @@ fun PracticeConfigurationItemsSelector(
                         text = "+${preview.size - shown.size}",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = Color.White.copy(alpha = 0.86f),
                         modifier = Modifier.align(Alignment.CenterVertically).padding(start = 4.dp)
                     )
                 }
@@ -405,7 +445,7 @@ fun PracticeConfigurationItemsSelector(
         }
     }
 
-    Column(Modifier.padding(top = 12.dp).practiceCard().padding(vertical = 4.dp)) {
+    Column(Modifier.padding(top = 10.dp).practiceCard().padding(vertical = 6.dp)) {
 
         PracticeConfigurationOption(
             title = resolveString { commonPractice.shuffleConfigurationTitle },
@@ -434,17 +474,14 @@ fun PracticeConfigurationItemsSelector(
 /** How many cards the setup page shows as tiles; the rest are counted. */
 private const val PreviewTilesShown = 40
 
-/** A white card on the page, as the setup page's two cards are. */
+/** A plain card on the page, as the setup page's options card is. */
 @Composable
-private fun Modifier.practiceCard(): Modifier {
-    val shape = RoundedCornerShape(24.dp)
-    return this.padding(horizontal = 16.dp)
+private fun Modifier.practiceCard(): Modifier =
+    this.padding(horizontal = EditorialMargin - 8.dp)
         .fillMaxWidth()
-        .clip(shape)
-        .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-        .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
-}
+        .plainCard(RoundedCornerShape(26.dp))
 
+/** A round step button on the hero block: white on a faint white disc. */
 @Composable
 private fun StepButton(
     icon: ImageVector,
@@ -452,17 +489,18 @@ private fun StepButton(
     enabled: Boolean,
     onClick: () -> Unit
 ) {
+    val haptic = rememberHaptic()
     Box(
         modifier = Modifier.size(44.dp).clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .clickable(enabled = enabled, onClick = onClick),
+            .background(Color.White.copy(alpha = 0.22f))
+            .clickable(enabled = enabled) { haptic(Haptic.Tick); onClick() },
         contentAlignment = Alignment.Center
     ) {
         Icon(
             imageVector = icon,
             contentDescription = description,
             modifier = Modifier.size(22.dp),
-            tint = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline
+            tint = Color.White.copy(alpha = if (enabled) 1f else 0.4f)
         )
     }
 }
@@ -496,6 +534,7 @@ fun PracticeConfigurationOption(
     tint: StudyTint = StudyTint.Neutral
 ) {
 
+    val haptic = rememberHaptic()
     PracticeConfigurationItem(
         title = title,
         subtitle = subtitle,
@@ -506,7 +545,7 @@ fun PracticeConfigurationOption(
 
         Switch(
             checked = checked,
-            onCheckedChange = { onChange(it) },
+            onCheckedChange = { haptic(Haptic.Tick); onChange(it) },
             colors = SwitchDefaults.colors(
                 uncheckedTrackColor = MaterialTheme.colorScheme.background
             ),
@@ -528,28 +567,18 @@ private fun PracticeConfigurationItem(
     content: @Composable RowScope.() -> Unit
 ) {
 
+    val haptic = rememberHaptic()
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .run { if (onClick != null) clickable(onClick = onClick) else this }
-            .padding(horizontal = 14.dp, vertical = 11.dp),
+            .run { if (onClick != null) clickable { haptic(Haptic.Tick); onClick() } else this }
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
 
         if (glyph != null) {
-            Box(
-                modifier = Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(tint.light),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = glyph,
-                    fontSize = 15.sp,
-                    fontFamily = MaterialTheme.japaneseFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White
-                )
-            }
+            GlyphTile(glyph, tint.solid, 40.dp, fontSize = 18.sp)
         }
 
         Column(
@@ -583,11 +612,12 @@ private fun PracticeConfigurationDropDownButton(
     modifier: Modifier = Modifier
 ) {
 
+    val haptic = rememberHaptic()
     Row(
         modifier = modifier
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .clickable(onClick = onClick)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+            .clickable { haptic(Haptic.Tick); onClick() }
             .padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)
             .widthIn(max = 150.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -667,8 +697,9 @@ fun <T> PracticeConfigurationEnumSelector(
 }
 
 /**
- * The page after a practice, a green celebration: a big 完, how many cards were done, the
- * figures as tiles, a line saying when the cards come back, then every card, and a white Done.
+ * The page after a practice: one green hero block with how many cards were done, the accuracy as
+ * a ring and the time, then a line saying when the cards come back on a plain card, every card as
+ * a grouped list, and one Done button.
  */
 @Composable
 fun PracticeSummaryContainer(
@@ -676,8 +707,10 @@ fun PracticeSummaryContainer(
     summaryItemsCount: Int,
     onFinishClick: () -> Unit,
     extraHeaderContent: @Composable RowScope.() -> Unit = {},
-    /** Each card's label and when it comes back, for the tiles and the line under them. */
+    /** Each card's label and when it comes back, for the tile and the line under the hero. */
     comeBack: List<Pair<String, Duration>> = emptyList(),
+    /** How right the answers were, 0 to 100: a ring on the hero. */
+    accuracy: Float? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
 
@@ -685,9 +718,10 @@ fun PracticeSummaryContainer(
     // The end of a practice is felt as well as seen.
     LaunchedEffect(Unit) { haptic(Haptic.Success) }
 
+    val green = StudyTint.Sentences
+
     Box(
-        modifier = Modifier.fillMaxSize()
-            .background(Brush.verticalGradient(listOf(CelebrationTop, CelebrationBottom))),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.TopCenter
     ) {
 
@@ -702,94 +736,109 @@ fun PracticeSummaryContainer(
 
             Column(
                 modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())
-                    .padding(horizontal = 22.dp)
             ) {
 
-                Text(
-                    text = "完",
-                    fontSize = 110.sp,
-                    lineHeight = 120.sp,
-                    fontFamily = MaterialTheme.japaneseFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
-
-                Text(
-                    text = if (summaryItemsCount == 1) "1 card done" else "$summaryItemsCount cards done",
-                    fontSize = 32.sp,
-                    lineHeight = 38.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-1).sp,
-                    color = Color.White,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
-
-                Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 22.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                HeroBlock(
+                    color = green.block,
+                    art = "完",
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp).padding(top = 8.dp)
                 ) {
-                    PracticeSummaryInfoLabel(
-                        title = stringResource(Res.string.practice_summary_header_time),
-                        data = resolveString { commonPractice.summaryTimeSpentValue(practiceDuration) }
-                    )
-                    extraHeaderContent()
-                    if (comeBack.isNotEmpty()) {
-                        PracticeSummaryInfoLabel(
-                            title = "come back soon",
-                            data = comeBack.count { it.second < 1.days }.toString()
+                    BlockEyebrow("Summary")
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Figure(
+                            value = summaryItemsCount.toString(),
+                            label = if (summaryItemsCount == 1) "card done" else "cards done",
+                            modifier = Modifier.weight(1f),
+                            color = Color.White,
+                            labelColor = Color.White.copy(alpha = 0.9f),
+                            size = 60.sp
                         )
+                        if (accuracy != null) {
+                            ProgressRing(
+                                fraction = accuracy / 100f,
+                                color = Color.White,
+                                track = Color.White.copy(alpha = 0.26f),
+                                size = 96.dp,
+                                stroke = 9.dp
+                            ) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Text(
+                                        text = "${accuracy.roundToInt()}%",
+                                        fontSize = 22.sp,
+                                        lineHeight = 24.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White,
+                                        maxLines = 1
+                                    )
+                                    Text(
+                                        text = stringResource(Res.string.practice_summary_header_accuracy).lowercase(),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = Color.White.copy(alpha = 0.9f),
+                                        maxLines = 1
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(top = 18.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        PracticeSummaryInfoLabel(
+                            title = stringResource(Res.string.practice_summary_header_time),
+                            data = resolveString { commonPractice.summaryTimeSpentValue(practiceDuration) }
+                        )
+                        extraHeaderContent()
+                        if (comeBack.isNotEmpty()) {
+                            PracticeSummaryInfoLabel(
+                                title = "come back soon",
+                                data = comeBack.count { it.second < 1.days }.toString()
+                            )
+                        }
                     }
                 }
 
                 val line = remember(comeBack) { comeBackLine(comeBack) }
                 if (line != null) {
-                    Text(
-                        text = line,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color.White,
-                        modifier = Modifier.padding(top = 14.dp).fillMaxWidth()
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(Color.White.copy(alpha = 0.16f))
-                            .padding(horizontal = 14.dp, vertical = 12.dp)
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp).padding(top = 10.dp)
+                            .fillMaxWidth()
+                            .plainCard(RoundedCornerShape(24.dp))
+                            .padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        GlyphTile("再", green.block, 38.dp, fontSize = 18.sp)
+                        Text(
+                            text = line,
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
                 }
 
-                // Every card, with when it is back, on a card of its own.
-                Column(
-                    modifier = Modifier.padding(top = 18.dp).fillMaxWidth()
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-                        .padding(vertical = 6.dp),
-                    content = content
-                )
+                // Every card, with when it is back, as one grouped list.
+                ListGroup(modifier = Modifier.padding(top = 10.dp), content = content)
 
                 Spacer(Modifier.height(16.dp))
             }
 
-            // A white Done pill with green writing, as on the unit-done page.
-            Text(
-                text = stringResource(Res.string.practice_summary_button),
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold,
-                color = CelebrationBottom,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = 22.dp).fillMaxWidth()
-                    .heightIn(min = 58.dp)
-                    .clip(CircleShape)
-                    .background(Color.White)
-                    .clickable { haptic(Haptic.Press); onFinishClick() }
-                    .wrapContentSize()
+            EditorialStartButton(
+                title = stringResource(Res.string.practice_summary_button),
+                detail = null,
+                onClick = onFinishClick
             )
         }
     }
 
 }
-
-/** The green of the end-of-practice page, top and bottom of its gradient. */
-private val CelebrationTop = StudyTint.Sentences.light
-private val CelebrationBottom = Color(0xFF138A45)
 
 /** "駅 and 電 come back tomorrow. The rest in 3 days or later." Null when there are no cards. */
 private fun comeBackLine(cards: List<Pair<String, Duration>>): String? {
@@ -839,7 +888,7 @@ fun PracticeSummaryEmptyList() {
 
 }
 
-/** One figure on the green summary page: a light tile, the number big, its name small under it. */
+/** One figure on the hero block of the summary: a faint white tile, the number big, its name small under it. */
 @Composable
 fun RowScope.PracticeSummaryInfoLabel(
     title: String,
@@ -847,7 +896,7 @@ fun RowScope.PracticeSummaryInfoLabel(
 ) {
     Column(
         modifier = Modifier.weight(1f)
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(20.dp))
             .background(Color.White.copy(alpha = 0.16f))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -871,7 +920,7 @@ fun RowScope.PracticeSummaryInfoLabel(
 }
 
 
-/** One card of the practice: the card itself, then how often it was reviewed and when it is back. */
+/** One card of the practice, a row of the summary list: its number, the card, how often it was reviewed and when it is back. */
 @OptIn(ExperimentalCoroutinesApi::class)
 @Composable
 fun PracticeSummaryItem(
@@ -881,19 +930,28 @@ fun PracticeSummaryItem(
     nextInterval: Duration,
     onClick: () -> Unit
 ) {
+    val haptic = rememberHaptic()
     Row(
         modifier = Modifier.fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .clickable { haptic(Haptic.Tick); onClick() }
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Text(
-            text = (index + 1).toString(),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.outline,
-            modifier = Modifier.width(22.dp)
-        )
+        Box(
+            modifier = Modifier.size(30.dp).clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = (index + 1).toString(),
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1
+            )
+        }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             header()
             Text(

@@ -1,5 +1,16 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.exam
 
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.ProgressRing
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.wrapContentHeight
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
@@ -284,9 +295,9 @@ private fun TakingUI(
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             IconButton(onClick = askToLeave) { Icon(Icons.Rounded.Close, "Leave the test") }
+            state.secondsLeft?.let { TimerPill(it) }
             Spacer(Modifier.weight(1f))
             FuriganaToggle(showFurigana) { showFurigana = !showFurigana }
-            state.secondsLeft?.let { TimerPill(it) }
             CountsPill(
                 answered = state.answeredCount,
                 unanswered = questions.size - state.answeredCount,
@@ -294,6 +305,29 @@ private fun TakingUI(
                 // Listening on exam day goes one way, so its questions can't be picked from a list.
                 onClick = { if (!state.oneWay) showNavigator = true }
             )
+        }
+
+        // The parts of the test as pill tabs, the one being asked filled in its colour.
+        val testSections = remember(questions) { questions.map { it.section }.distinct() }
+        if (testSections.size > 1) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp, vertical = 2.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                testSections.forEach { section ->
+                    val here = section == question.section
+                    Text(
+                        text = section.label,
+                        fontSize = 14.sp,
+                        fontWeight = if (here) FontWeight.Bold else FontWeight.SemiBold,
+                        color = if (here) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        modifier = Modifier.clip(CircleShape)
+                            .background(if (here) section.tint.block else plainCardColor())
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                    )
+                }
+            }
         }
 
         // The part in its colour: its pill and the progress bar.
@@ -321,7 +355,7 @@ private fun TakingUI(
                 )
             }
             Spacer(Modifier.size(8.dp))
-            TintedProgressBar(state.answeredCount.toFloat() / questions.size, color = sectionTint)
+            TintedProgressBar(state.answeredCount.toFloat() / questions.size, color = question.section.tint.block, height = 8)
         }
 
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
@@ -354,12 +388,16 @@ private fun TakingUI(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            OutlinedButton(
-                onClick = { viewModel.goTo(state.current - 1) },
-                enabled = state.current > state.reachable.first && !state.oneWay,
-                shape = CircleShape,
-                modifier = Modifier.heightIn(min = 52.dp)
-            ) { Text("Back", fontWeight = FontWeight.Bold) }
+            val canGoBack = state.current > state.reachable.first && !state.oneWay
+            val backHaptic = rememberHaptic()
+            Box(
+                modifier = Modifier.heightIn(min = 52.dp).clip(CircleShape)
+                    .background(plainCardColor())
+                    .alpha(if (canGoBack) 1f else 0.4f)
+                    .then(if (canGoBack) Modifier.clickable { backHaptic(Haptic.Tick); viewModel.goTo(state.current - 1) } else Modifier)
+                    .padding(horizontal = 28.dp),
+                contentAlignment = Alignment.Center
+            ) { Text("Back", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface) }
 
             val flagged = question.id in state.flagged
             IconButton(onClick = { viewModel.toggleFlag(question.id) }) {
@@ -488,9 +526,8 @@ private fun BreakUI(state: ScreenState.Taking, onStart: () -> Unit, onLeave: () 
         Column(
             modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp)
                 .wrapContentHeight()
-                .clip(RoundedCornerShape(28.dp))
-                .background(tint.soft)
-                .border(1.dp, tint.color.copy(alpha = 0.22f), RoundedCornerShape(28.dp))
+                .clip(RoundedCornerShape(32.dp))
+                .background(tint.block)
                 .padding(horizontal = 20.dp, vertical = 28.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -500,13 +537,13 @@ private fun BreakUI(state: ScreenState.Taking, onStart: () -> Unit, onLeave: () 
                 style = MaterialTheme.typography.displaySmall,
                 fontFamily = MaterialTheme.japaneseFontFamily,
                 fontWeight = FontWeight.Bold,
-                color = tint.color
+                color = Color.White
             )
-            Text("Break", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            Text("Break", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = Color.White)
             Text(
                 "Part ${state.period + 1} is done: $answered of ${done.count()} answered. It's closed now, as on the day.",
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = Color.White.copy(alpha = 0.88f),
                 textAlign = TextAlign.Center
             )
             if (next != null) {
@@ -515,13 +552,14 @@ private fun BreakUI(state: ScreenState.Taking, onStart: () -> Unit, onLeave: () 
                             (next.minutes?.let { ", $it minutes." } ?: "."),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
+                    color = Color.White,
                     textAlign = TextAlign.Center
                 )
             }
             Text(
                 "The next part starts by itself when the break ends.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = Color.White.copy(alpha = 0.88f),
                 textAlign = TextAlign.Center
             )
         }
@@ -551,15 +589,16 @@ private fun SheetButtons(
             onClick = onPrimary,
             modifier = Modifier.fillMaxWidth()
         ) { Text(primary) }
-        OutlinedButton(
-            onClick = onSecondary,
-            shape = CircleShape,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+        Box(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                .clickable(onClick = onSecondary),
+            contentAlignment = Alignment.Center
         ) {
             Text(
                 secondary,
                 fontWeight = FontWeight.Bold,
-                color = if (secondaryIsDestructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                color = if (secondaryIsDestructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
             )
         }
         if (tertiary != null) {
@@ -577,12 +616,15 @@ private fun TimerPill(secondsLeft: Int) {
     val low = secondsLeft < 120
     Text(
         text = "${secondsLeft / 60}:${(secondsLeft % 60).toString().padStart(2, '0')}",
-        style = MaterialTheme.typography.labelLarge,
+        fontSize = 26.sp,
+        lineHeight = 30.sp,
+        letterSpacing = (-0.5).sp,
         fontWeight = FontWeight.Bold,
-        color = if (low) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+        color = if (low) MaterialTheme.colorScheme.onError else MaterialTheme.colorScheme.onSurface,
+        maxLines = 1,
         modifier = Modifier.clip(CircleShape)
-            .background(if (low) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh)
-            .padding(horizontal = 14.dp, vertical = 8.dp)
+            .background(if (low) MaterialTheme.colorScheme.error else plainCardColor())
+            .padding(horizontal = 16.dp, vertical = 6.dp)
     )
 }
 
@@ -591,7 +633,7 @@ private fun TimerPill(secondsLeft: Int) {
 private fun CountsPill(answered: Int, unanswered: Int, flagged: Int, onClick: () -> Unit) {
     Row(
         modifier = Modifier.clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(plainCardColor())
             .clickable(onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -719,9 +761,9 @@ private fun QuestionBody(
         )
 
         stripFuriganaMarkup(prompt).length <= 8 && question.passage == null && question.audio == null -> Box(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
-                .background(question.section.tint.soft)
-                .padding(vertical = 28.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
+                .background(question.section.tint.block)
+                .padding(vertical = 32.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
@@ -729,15 +771,18 @@ private fun QuestionBody(
                 fontSize = 44.sp,
                 fontWeight = FontWeight.Medium,
                 fontFamily = MaterialTheme.japaneseFontFamily,
+                color = Color.White,
                 textAlign = TextAlign.Center
             )
         }
 
-        else -> CourseJapaneseText(
-            markup = prompt,
-            showFurigana = showFurigana,
-            style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal)
-        )
+        else -> Box(Modifier.fillMaxWidth().plainCard(RoundedCornerShape(24.dp)).padding(horizontal = 18.dp, vertical = 16.dp)) {
+            CourseJapaneseText(
+                markup = prompt,
+                showFurigana = showFurigana,
+                style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal)
+            )
+        }
     }
 
     notice?.let { NoticeCard(text = it.text, showFurigana = showFurigana) }
@@ -804,17 +849,16 @@ private fun QuestionBody(
 private fun ListeningPlayer(isPlaying: Boolean, playsLeft: Int, once: Boolean, onPlay: () -> Unit) {
     val canPlay = !isPlaying && playsLeft > 0
     Row(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(horizontal = 20.dp, vertical = 18.dp),
+        modifier = Modifier.fillMaxWidth().plainCard(RoundedCornerShape(28.dp))
+            .padding(horizontal = 20.dp, vertical = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Box(
-            modifier = Modifier.size(64.dp).clip(CircleShape)
+            modifier = Modifier.size(72.dp).clip(CircleShape)
                 .background(
                     // Listening's own violet.
-                    if (canPlay || isPlaying) ExamSection.Listening.tint.color
+                    if (canPlay || isPlaying) ExamSection.Listening.tint.block
                     else MaterialTheme.colorScheme.surfaceContainerHighest
                 )
                 .then(if (canPlay) Modifier.clickable(onClick = onPlay) else Modifier),
@@ -825,7 +869,7 @@ private fun ListeningPlayer(isPlaying: Boolean, playsLeft: Int, once: Boolean, o
                 contentDescription = if (canPlay) "Play" else null,
                 tint = if (canPlay || isPlaying) Color.White
                 else MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(36.dp)
+                modifier = Modifier.size(40.dp)
             )
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -900,8 +944,8 @@ private fun OrderingInput(
             PartChip(
                 text = question.parts[index],
                 showFurigana = showFurigana,
-                border = MaterialTheme.colorScheme.primary,
-                container = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+                border = null,
+                container = MaterialTheme.colorScheme.surfaceContainerHighest,
                 onClick = { onRespond(order + index) }
             )
         }
@@ -916,7 +960,7 @@ private fun OrderingInput(
 private fun PartChip(
     text: String,
     showFurigana: Boolean,
-    border: Color,
+    border: Color?,
     container: Color = Color.Transparent,
     onClick: () -> Unit
 ) {
@@ -924,7 +968,7 @@ private fun PartChip(
         shape = MaterialTheme.shapes.small,
         color = container,
         modifier = Modifier.clip(MaterialTheme.shapes.small)
-            .border(1.5.dp, border, MaterialTheme.shapes.small)
+            .then(if (border != null) Modifier.border(1.5.dp, border, MaterialTheme.shapes.small) else Modifier)
             .clickable(onClick = onClick)
     ) {
         // Parts may carry furigana markup; it follows the Furigana switch.
@@ -967,43 +1011,45 @@ private fun ResultsUI(
         onBack = onDone
     ) {
 
-        // The score: right answers, the percentage, and pass or fail.
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 8.dp)
-                .clip(RoundedCornerShape(24.dp))
-                .background(if (state.passed) StudyTint.Sentences.soft else StudyTint.Kanji.soft)
-                .padding(24.dp),
-            verticalAlignment = Alignment.CenterVertically
+        // The score: right answers, the percentage as a ring, and pass or fail.
+        val share = state.correct.toFloat() / state.total.coerceAtLeast(1)
+        HeroBlock(
+            color = if (config.redo) accentBlockColor() else if (state.passed) StudyTint.Sentences.block else StudyTint.Kanji.block,
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 8.dp)
         ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = "${state.correct}/${state.total}",
-                    fontSize = 52.sp,
-                    lineHeight = 56.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
-                Text(
-                    text = "correct",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = "${state.percent}%",
-                    fontSize = 34.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                if (!config.redo) Text(
-                    text = if (state.passed) "PASS" else "FAIL",
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.ExtraBold,
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = if (config.redo) "MISTAKES" else if (state.passed) "PASS" else "FAIL",
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 1.4.sp,
+                        color = Color.White.copy(alpha = 0.9f)
+                    )
+                    Text(
+                        text = "${state.correct}/${state.total}",
+                        fontSize = 56.sp,
+                        lineHeight = 60.sp,
+                        letterSpacing = (-1.5).sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        maxLines = 1
+                    )
+                    Text(
+                        text = "correct",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White.copy(alpha = 0.88f)
+                    )
+                }
+                ProgressRing(
+                    fraction = share,
                     color = Color.White,
-                    modifier = Modifier.clip(CircleShape)
-                        .background(if (state.passed) success else error)
-                        .padding(horizontal = 16.dp, vertical = 6.dp)
-                )
+                    track = Color.White.copy(alpha = 0.25f),
+                    size = 96.dp,
+                    stroke = 10.dp
+                ) {
+                    Text("${state.percent}%", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                }
             }
         }
 
@@ -1028,30 +1074,39 @@ private fun ResultsUI(
 
         EditorialSection("By part", "内訳")
         val underMinimum = remember(state.sections) { PassMark.underMinimum(config.level, state.sections) }
-        state.sections.forEach { score ->
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
+        state.sections.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp).padding(bottom = 10.dp)
+                    .height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "${score.label}  ${score.japanese}",
-                        style = MaterialTheme.typography.titleMedium,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                        "${score.correct}/${score.total} · ${score.percent}%",
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = if (config.mock && score.section?.let { it in underMinimum } == true) error
-                        else MaterialTheme.colorScheme.onSurface
-                    )
+                pair.forEach { score ->
+                    val low = config.mock && score.section?.let { it in underMinimum } == true
+                    val tint = score.section?.tint?.block ?: accentBlockColor()
+                    Column(
+                        modifier = Modifier.weight(1f).fillMaxHeight().plainCard(RoundedCornerShape(24.dp)).padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text(
+                            "${score.label}  ${score.japanese}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 2
+                        )
+                        Figure(
+                            value = "${score.percent}%",
+                            label = "${score.correct}/${score.total}",
+                            color = if (low) error else MaterialTheme.colorScheme.onSurface,
+                            size = 34.sp
+                        )
+                        TintedProgressBar(
+                            fraction = score.correct.toFloat() / score.total.coerceAtLeast(1),
+                            color = if (low) error else tint,
+                            height = 8
+                        )
+                    }
                 }
-                TintedProgressBar(
-                    fraction = score.correct.toFloat() / score.total.coerceAtLeast(1),
-                    color = score.section?.tint?.color ?: MaterialTheme.colorScheme.primary,
-                    height = 6
-                )
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
         }
 
@@ -1064,10 +1119,11 @@ private fun ResultsUI(
         if (byType.size > 1) {
             EditorialSection("By question type", "参考")
             EditorialNote("Graded as on the real score report: A is 67% or more right, B is 34 to 66%, C is less.")
+            Column(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp).plainCard().padding(vertical = 8.dp)) {
             byType.forEach { (name, correct, total) ->
                 val grade = typeGrade(correct, total)
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 6.dp),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -1089,6 +1145,7 @@ private fun ResultsUI(
                         Text(grade, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.ExtraBold, color = gradeColor)
                     }
                 }
+            }
             }
         }
 
@@ -1171,12 +1228,13 @@ private fun PaceSection(state: ScreenState.Finished) {
             else -> "Every part kept to its share of the time."
         }
     )
+    Column(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp).plainCard().padding(vertical = 8.dp)) {
     ExamSection.entries.forEach { section ->
         val used = spent[section] ?: return@forEach
         val count = state.exam.questions.count { it.section == section }
         val share = budget[section]
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 6.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -1206,6 +1264,7 @@ private fun PaceSection(state: ScreenState.Finished) {
             }
         }
     }
+    }
 }
 
 @Composable
@@ -1218,7 +1277,8 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
     val verdictColor = if (right) success else error
 
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp)
+            .plainCard(RoundedCornerShape(24.dp)).padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         // Number, what was asked, and right / wrong / not answered.
@@ -1358,8 +1418,7 @@ private fun AnswerReview(index: Int, question: ExamQuestion, response: List<Int>
 private fun ReviewLine(label: String, text: String, color: Color) {
     Column(
         modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-            .background(color.copy(alpha = 0.12f))
-            .border(1.5.dp, color, RoundedCornerShape(16.dp))
+            .background(color.copy(alpha = 0.14f))
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
@@ -1374,9 +1433,9 @@ private fun FilterPill(text: String, selected: Boolean, onClick: () -> Unit) {
         text = text,
         style = MaterialTheme.typography.labelLarge,
         fontWeight = FontWeight.Bold,
-        color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+        color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
         modifier = Modifier.clip(CircleShape)
-            .background(if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh)
+            .background(if (selected) accentBlockColor() else plainCardColor())
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 8.dp)
     )

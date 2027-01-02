@@ -1,5 +1,13 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.solid
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
+import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.TintedPlayButton
+import androidx.compose.ui.graphics.Color
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.ui.unit.sp
@@ -210,24 +218,21 @@ private fun Progress(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
 
-        // What to write, on the blue word card the other word practices use: the meaning, its
-        // reading when shown, the word said aloud, and Details once it's written.
-        val wordTint = StudyTint.Words
-        val cardShape = RoundedCornerShape(28.dp)
-        Column(
-            modifier = Modifier.fillMaxWidth().widthIn(max = 480.dp)
-                .clip(cardShape)
-                .background(wordTint.soft)
-                .border(1.dp, wordTint.color.copy(alpha = 0.22f), cardShape)
-                .padding(horizontal = 20.dp, vertical = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+        // What to write, on one solid word-blue block: the meaning big, its reading when shown, the
+        // word said aloud, and Details once it's written.
+        val wordTint = StudyTint.Accent
+        val haptic = rememberHaptic()
+        HeroBlock(
+            color = wordTint.solid,
+            modifier = Modifier.widthIn(max = 480.dp)
         ) {
             Text(
                 text = reviewState.meaning,
-                style = MaterialTheme.typography.headlineSmall,
+                fontSize = 30.sp,
+                lineHeight = 36.sp,
                 fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
+                letterSpacing = (-0.5).sp,
+                color = Color.White,
                 maxLines = 4,
                 overflow = TextOverflow.Ellipsis
             )
@@ -237,27 +242,39 @@ private fun Progress(
                     text = reviewState.kanaReading,
                     fontFamily = MaterialTheme.japaneseFontFamily,
                     fontSize = 20.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
+                    color = Color.White.copy(alpha = 0.86f),
+                    modifier = Modifier.padding(top = 4.dp)
                 )
             }
 
             // Hearing the word names it, so it is offered with the reading or once the word is written.
-            if (reviewState.showKanaReading || revealAnswer.value) {
-                PlayButton(remember(reviewState) { speakTextOfWord(reviewState.kanaReading, reviewState.vocabReference.kanjiReading) })
-            }
-
-            if (revealAnswer.value) {
+            val showListen = reviewState.showKanaReading || revealAnswer.value
+            if (showListen || revealAnswer.value) {
                 Row(
-                    modifier = Modifier.padding(top = 4.dp)
-                        .clip(CircleShape)
-                        .background(wordTint.color.copy(alpha = 0.14f))
-                        .clickable(onClick = onInfoClick)
-                        .padding(start = 14.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    modifier = Modifier.padding(top = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Text("Details", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = wordTint.color)
-                    Icon(Icons.Default.ArrowOutward, null, Modifier.padding(start = 4.dp).size(16.dp), wordTint.color)
+                    if (showListen) {
+                        TintedPlayButton(
+                            text = remember(reviewState) { speakTextOfWord(reviewState.kanaReading, reviewState.vocabReference.kanjiReading) },
+                            color = Color.White,
+                            iconColor = wordTint.solid
+                        )
+                    }
+                    if (revealAnswer.value) {
+                        Row(
+                            modifier = Modifier
+                                .clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.22f))
+                                .clickable { haptic(Haptic.Tick); onInfoClick() }
+                                .padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("Details", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Color.White)
+                            Icon(Icons.Default.ArrowOutward, null, Modifier.padding(start = 4.dp).size(16.dp), Color.White)
+                        }
+                    }
                 }
             }
         }
@@ -356,7 +373,7 @@ private fun CharacterStateIndicator(
         CharacterWritingDisplayState.NoWritingData -> MaterialTheme.colorScheme
             .onSurface.copy(alpha = 0.6f)
 
-        CharacterWritingDisplayState.Writing -> MaterialTheme.colorScheme.surfaceVariant
+        CharacterWritingDisplayState.Writing -> MaterialTheme.colorScheme.onSurfaceVariant
         CharacterWritingDisplayState.Correct,
         CharacterWritingDisplayState.Failed -> MaterialTheme.colorScheme.onSurface
     }
@@ -375,8 +392,12 @@ private fun CharacterStateIndicator(
                 .clickable(
                     enabled = state != CharacterWritingDisplayState.NoWritingData
                 ) { selectedState.value = characterData }
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .border(2.dp, borderColor, RoundedCornerShape(14.dp))
+                .background(plainCardColor())
+                // The edge only says how the character went: right or wrong.
+                .then(
+                    if (state == CharacterWritingDisplayState.Correct || state == CharacterWritingDisplayState.Failed)
+                        Modifier.border(2.dp, borderColor, RoundedCornerShape(14.dp)) else Modifier
+                )
                 .wrapContentSize()
         )
 

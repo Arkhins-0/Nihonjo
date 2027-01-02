@@ -1,39 +1,34 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -46,9 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -64,18 +57,28 @@ import com.arkhins.nihonjo.core.srs.LetterPracticeType
 import com.arkhins.nihonjo.core.srs.LetterSrsManager
 import com.arkhins.nihonjo.core.srs.VocabPracticeType
 import com.arkhins.nihonjo.core.srs.VocabSrsManager
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBlock
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialTabs
-import com.arkhins.nihonjo.presentation.common.editorial.PartCard
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.ProgressRing
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.TileState
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.presentation.common.editorial.levelTint
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
-import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.common.ui.WideColumnGap
 import com.arkhins.nihonjo.presentation.common.ui.WideLayout
 import com.arkhins.nihonjo.presentation.screen.main.MainDestination
@@ -83,8 +86,8 @@ import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseContentMaxWidth
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.DeckDetailsScreenConfiguration
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_picker.data.DeckPickerScreenConfiguration
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.DeckCardHeader
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.DeckCardSurface
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.DeckRow
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.deckGlyph
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.deckTint
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.lastStudiedSince
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.search.SearchScreen
@@ -104,12 +107,13 @@ enum class LibrarySection(val label: String) {
 fun LibraryScreen(mainNavigationState: MainNavigationState) {
     var section by rememberSaveable { mutableStateOf(LibrarySection.Course) }
     val stateHolder = rememberSaveableStateHolder()
+    val openDictionary = { section = LibrarySection.Dictionary }
 
     // Header, tabs and content share one frame, so on a wide window they line up
     // instead of a left-hand header over a centred strip.
     WideLayout { wide ->
         Column(Modifier.fillMaxSize()) {
-            EditorialHeader(title = "Library", glyph = "書", eyebrow = "Course, your decks, dictionary")
+            EditorialHeader(title = "Library", glyph = "書庫", eyebrow = "Course, your decks, dictionary")
             EditorialTabs(
                 options = LibrarySection.entries,
                 selected = section,
@@ -119,8 +123,8 @@ fun LibraryScreen(mainNavigationState: MainNavigationState) {
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 stateHolder.SaveableStateProvider(section.name) {
                     when (section) {
-                        LibrarySection.Course -> CourseSection(mainNavigationState, wide)
-                        LibrarySection.MyDecks -> MyDecksSection(mainNavigationState, wide)
+                        LibrarySection.Course -> CourseSection(mainNavigationState, wide, openDictionary)
+                        LibrarySection.MyDecks -> MyDecksSection(mainNavigationState, wide, openDictionary)
                         LibrarySection.Dictionary -> SearchScreen(mainNavigationState = mainNavigationState)
                     }
                 }
@@ -129,23 +133,55 @@ fun LibraryScreen(mainNavigationState: MainNavigationState) {
     }
 }
 
-/** One column on a phone; two on a wide window, where each level or deck takes a cell. */
+/** One column on a phone; on a wide window the blocks sit in a column of the usual reading width. */
 @Composable
-private fun LibraryList(wide: Boolean, content: LazyGridScope.() -> Unit) {
+private fun LibraryList(content: LazyGridScope.() -> Unit) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyVerticalGrid(
-            columns = GridCells.Fixed(if (wide) 2 else 1),
-            modifier = Modifier.fillMaxHeight().then(if (wide) Modifier else Modifier.widthIn(max = CourseContentMaxWidth)),
+            columns = GridCells.Fixed(1),
+            modifier = Modifier.fillMaxHeight().widthIn(max = CourseContentMaxWidth),
             contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
-            horizontalArrangement = Arrangement.spacedBy(if (wide) WideColumnGap / 2 else 0.dp),
             content = content
         )
     }
 }
 
-/** An item that runs across every column: notes, section titles, buttons. */
+/** An item that runs across the list: blocks, section titles, notes. */
 private fun LazyGridScope.fullLine(key: Any? = null, content: @Composable () -> Unit) {
     item(key = key, span = { GridItemSpan(maxLineSpan) }) { content() }
+}
+
+/** The hero of the Library's first two tabs: look something up. */
+@Composable
+private fun LookUpHero(onOpen: () -> Unit) {
+    HeroBlock(
+        color = accentBlockColor(),
+        art = "辞",
+        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
+        onClick = onOpen
+    ) {
+        BlockEyebrow("Dictionary")
+        Spacer(Modifier.height(6.dp))
+        Text(
+            text = "Look up a word or kanji",
+            fontSize = 28.sp,
+            lineHeight = 32.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.8).sp,
+            color = Color.White,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+        Text(
+            text = "Search in English, romaji or Japanese",
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = Color.White.copy(alpha = 0.88f),
+            modifier = Modifier.padding(top = 4.dp)
+        )
+        Spacer(Modifier.height(18.dp))
+        HeroPill("Open dictionary")
+    }
 }
 
 // region Course
@@ -171,9 +207,12 @@ private data class CourseLevelBlock(
         }
 }
 
-/** One card per JLPT level: its kanji and word decks, its grammar and its reading. */
+/**
+ * The course: a hero to look something up, a pick of level, where that level stands as a ring,
+ * and its four kinds of material as colour blocks, each with how many you have started as its figure.
+ */
 @Composable
-private fun CourseSection(navigation: MainNavigationState, wide: Boolean) {
+private fun CourseSection(navigation: MainNavigationState, wide: Boolean, onOpenDictionary: () -> Unit) {
     val courseManager = koinInject<CourseManager>()
     val content = koinInject<CourseContentRepository>()
     val grammarReviews = koinInject<GrammarReviewManager>()
@@ -211,8 +250,17 @@ private fun CourseSection(navigation: MainNavigationState, wide: Boolean) {
         }
     }
 
-    LibraryList(wide) {
+    // The level shown: the one picked, else the one being learned, else the first.
+    var pickedLevel by rememberSaveable { mutableStateOf<Int?>(null) }
+
+    LibraryList {
         val list = blocks ?: return@LibraryList
+        val shown = list.firstOrNull { it.level.number == pickedLevel }
+            ?: list.firstOrNull { it.isCurrent }
+            ?: list.firstOrNull()
+
+        fullLine(key = "look-up") { LookUpHero(onOpenDictionary) }
+
         if (list.none { it.letterDeckId != null }) {
             fullLine {
                 EditorialNote(
@@ -221,9 +269,18 @@ private fun CourseSection(navigation: MainNavigationState, wide: Boolean) {
                 )
             }
         }
-        list.forEach { block ->
-            // A level is one cell: two levels side by side on a wide window.
-            item(key = "level-${block.level.number}") { LevelCard(block, navigation) }
+
+        fullLine(key = "levels-title") { EditorialSection("Course material", "教材") }
+        fullLine(key = "levels") {
+            LevelPicker(
+                levels = list,
+                selected = shown?.level?.number,
+                onPick = { pickedLevel = it }
+            )
+        }
+        if (shown != null) {
+            fullLine(key = "level-status-${shown.level.number}") { LevelStatus(shown) }
+            fullLine(key = "level-blocks-${shown.level.number}") { LevelBlocks(shown, navigation) }
         }
         fullLine {
             EditorialNote(
@@ -235,19 +292,40 @@ private fun CourseSection(navigation: MainNavigationState, wide: Boolean) {
     }
 }
 
-/**
- * A level as a card: a strip in the level's colour with its name and where you are,
- * then its four parts as soft tiles. Levels you are not on start folded to the strip;
- * tapping the strip opens them, since everything can still be read.
- */
+/** The levels as pills, the shown one solid in its own colour; every level can be opened. */
 @Composable
-private fun LevelCard(block: CourseLevelBlock, navigation: MainNavigationState) {
+private fun LevelPicker(levels: List<CourseLevelBlock>, selected: Int?, onPick: (Int) -> Unit) {
     val haptic = rememberHaptic()
-    val foldable = block.state != TileState.Open
-    var expanded by rememberSaveable(block.level.number) { mutableStateOf(!foldable) }
-    val shape = RoundedCornerShape(24.dp)
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
+            .padding(horizontal = EditorialMargin - 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        levels.forEach { block ->
+            val isSelected = block.level.number == selected
+            val tint = levelTint(block.level.label)
+            Text(
+                text = block.level.label,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
+                color = if (isSelected) Color.White else MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                modifier = Modifier
+                    .alpha(if (isSelected || block.state != TileState.Locked) 1f else 0.65f)
+                    .clip(CircleShape)
+                    .background(if (isSelected) tint.block else plainCardColor())
+                    .clickable { haptic(Haptic.Tick); onPick(block.level.number) }
+                    .padding(horizontal = 22.dp, vertical = 11.dp)
+            )
+        }
+    }
+}
+
+/** Where a level stands: its ring with the share started, its name and the status line. */
+@Composable
+private fun LevelStatus(block: CourseLevelBlock) {
     val level = block.level
-    val color = levelTint(level.label).color
+    val tint = levelTint(level.label)
     val percent = (block.fraction * 100).roundToInt()
     val status = when (block.state) {
         TileState.Locked -> if (block.isGoal) {
@@ -257,116 +335,106 @@ private fun LevelCard(block: CourseLevelBlock, navigation: MainNavigationState) 
 
         TileState.Done -> "Finished"
         TileState.Open -> when {
-            block.isCurrent -> "Learning now · $percent%"
-            percent > 0 -> "$percent% started"
+            block.isCurrent -> "Learning now"
+            percent > 0 -> "Started"
             else -> "Open to read"
         }
     }
-    val dim = when {
-        expanded -> 1f
-        block.state == TileState.Locked -> if (block.isGoal) 0.8f else 0.6f
-        else -> 0.85f
-    }
-
-    Column(
+    Row(
         modifier = Modifier.fillMaxWidth()
-            .padding(horizontal = EditorialMargin - 8.dp, vertical = 6.dp)
-            .alpha(dim)
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
+            .padding(horizontal = EditorialMargin - 8.dp)
+            .padding(top = 10.dp)
+            .plainCard(RoundedCornerShape(28.dp))
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth()
-                .background(color)
-                .then(
-                    if (foldable) Modifier.clickable { haptic(Haptic.Tick); expanded = !expanded }
-                    else Modifier
-                )
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ProgressRing(
+            fraction = block.fraction,
+            color = tint.block,
+            track = MaterialTheme.colorScheme.surfaceContainerHighest,
+            size = 72.dp
         ) {
             Text(
-                text = level.label,
-                fontSize = 22.sp,
+                text = "$percent%",
+                fontSize = 17.sp,
                 fontWeight = FontWeight.Bold,
-                letterSpacing = (-0.4).sp,
-                color = Color.White
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = "JLPT ${level.label}",
+                fontSize = 24.sp,
+                lineHeight = 28.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.5).sp,
+                color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = status,
-                fontSize = 12.sp,
+                style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
-                color = Color.White.copy(alpha = 0.9f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.End,
-                modifier = Modifier.weight(1f)
+                color = tint.color
             )
-            if (foldable) {
-                val rotation = animateFloatAsState(if (expanded) 180f else 0f).value
-                Icon(
-                    imageVector = Icons.Rounded.KeyboardArrowDown,
-                    contentDescription = if (expanded) "Fold" else "Open",
-                    tint = Color.White,
-                    modifier = Modifier.size(20.dp).graphicsLayer { rotationZ = rotation }
-                )
-            }
-        }
-        AnimatedVisibility(visible = expanded, enter = expandVertically(), exit = shrinkVertically()) {
-            Column(
-                modifier = Modifier.padding(12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LevelTile(
-                        glyph = "字", title = "Kanji", tint = StudyTint.Kanji,
-                        counts = block.kanji, noDeck = block.letterDeckId == null,
-                        onClick = block.letterDeckId?.let { deckId ->
-                            {
-                                navigation.navigate(
-                                    MainDestination.DeckDetails(DeckDetailsScreenConfiguration.LetterDeck(deckId))
-                                )
-                            }
-                        },
-                        modifier = Modifier.weight(1f)
-                    )
-                    LevelTile(
-                        glyph = "語", title = "Words", tint = StudyTint.Words,
-                        counts = block.words, noDeck = block.vocabDeckId == null,
-                        onClick = block.vocabDeckId?.let { deckId ->
-                            {
-                                navigation.navigate(
-                                    MainDestination.DeckDetails(DeckDetailsScreenConfiguration.VocabDeck(deckId))
-                                )
-                            }
-                        },
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LevelTile(
-                        glyph = "法", title = "Grammar", tint = StudyTint.Grammar,
-                        counts = block.grammar, noDeck = false,
-                        onClick = { navigation.navigate(MainDestination.GrammarList(level.number)) },
-                        modifier = Modifier.weight(1f)
-                    )
-                    LevelTile(
-                        glyph = "読", title = "Reading", tint = StudyTint.Sentences,
-                        counts = block.reading, noDeck = false,
-                        onClick = { navigation.navigate(MainDestination.ReadingList(level.number)) },
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
         }
     }
 }
 
-/** One part of a level: its kanji, name, "x of y" and a thin bar in the part's colour. */
+/** A level's four kinds of material, two to a row: kanji red, words blue, grammar amber, reading green. */
 @Composable
-private fun LevelTile(
+private fun LevelBlocks(block: CourseLevelBlock, navigation: MainNavigationState) {
+    val level = block.level
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp).padding(top = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            MaterialBlock(
+                glyph = "字", title = "Kanji", tint = StudyTint.Kanji,
+                counts = block.kanji, noDeck = block.letterDeckId == null,
+                onClick = block.letterDeckId?.let { deckId ->
+                    {
+                        navigation.navigate(
+                            MainDestination.DeckDetails(DeckDetailsScreenConfiguration.LetterDeck(deckId))
+                        )
+                    }
+                },
+                modifier = Modifier.weight(1f).fillMaxHeight()
+            )
+            MaterialBlock(
+                glyph = "語", title = "Words", tint = StudyTint.Words,
+                counts = block.words, noDeck = block.vocabDeckId == null,
+                onClick = block.vocabDeckId?.let { deckId ->
+                    {
+                        navigation.navigate(
+                            MainDestination.DeckDetails(DeckDetailsScreenConfiguration.VocabDeck(deckId))
+                        )
+                    }
+                },
+                modifier = Modifier.weight(1f).fillMaxHeight()
+            )
+        }
+        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            MaterialBlock(
+                glyph = "法", title = "Grammar", tint = StudyTint.Grammar,
+                counts = block.grammar, noDeck = false,
+                onClick = { navigation.navigate(MainDestination.GrammarList(level.number)) },
+                modifier = Modifier.weight(1f).fillMaxHeight()
+            )
+            MaterialBlock(
+                glyph = "読", title = "Reading", tint = StudyTint.Sentences,
+                counts = block.reading, noDeck = false,
+                onClick = { navigation.navigate(MainDestination.ReadingList(level.number)) },
+                modifier = Modifier.weight(1f).fillMaxHeight()
+            )
+        }
+    }
+}
+
+/** One kind of material as a colour block: how many are started as the figure, "of" how many under the name. */
+@Composable
+private fun MaterialBlock(
     glyph: String,
     title: String,
     tint: StudyTint,
@@ -375,50 +443,19 @@ private fun LevelTile(
     onClick: (() -> Unit)?,
     modifier: Modifier = Modifier
 ) {
-    val haptic = rememberHaptic()
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        modifier = modifier.clip(shape)
-            .background(tint.soft)
-            .then(if (onClick != null) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
-            .padding(horizontal = 12.dp, vertical = 10.dp)
-    ) {
-        Text(
-            text = glyph,
-            fontFamily = MaterialTheme.japaneseFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 18.sp,
-            color = tint.color
-        )
-        Text(
-            text = title,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(top = 2.dp)
-        )
-        Text(
-            text = when {
-                counts != null -> "${counts.first} of ${counts.second}"
-                noDeck -> "Comes with the course"
-                else -> "—"
-            },
-            fontSize = 11.5.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        val fraction = counts?.let { (done, total) -> if (total == 0) 0f else done.toFloat() / total } ?: 0f
-        Box(
-            Modifier.padding(top = 6.dp).fillMaxWidth().height(4.dp).clip(CircleShape)
-                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.07f))
-        ) {
-            Box(
-                Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(4.dp).clip(CircleShape)
-                    .background(tint.color)
-            )
-        }
-    }
+    ColorBlock(
+        glyph = glyph,
+        title = title,
+        detail = when {
+            counts != null -> "of ${counts.second}"
+            noDeck -> "Comes with the course"
+            else -> "—"
+        },
+        color = tint.block,
+        modifier = modifier,
+        figure = counts?.first?.toString(),
+        onClick = onClick
+    )
 }
 
 // endregion
@@ -437,9 +474,13 @@ private data class OwnDeck(
     val lastReview: Instant?
 )
 
-/** Decks you make yourself. Course decks live under Course, so nothing shows twice. */
+/**
+ * Decks you make yourself. Course decks live under Course, so nothing shows twice. A hero holds the
+ * totals and the new deck action; the decks follow in one grouped list per kind, then every deck's
+ * lists, then the dictionary.
+ */
 @Composable
-private fun MyDecksSection(navigation: MainNavigationState, wide: Boolean) {
+private fun MyDecksSection(navigation: MainNavigationState, wide: Boolean, onOpenDictionary: () -> Unit) {
     val courseManager = koinInject<CourseManager>()
     val letterSrsManager = koinInject<LetterSrsManager>()
     val vocabSrsManager = koinInject<VocabSrsManager>()
@@ -482,144 +523,137 @@ private fun MyDecksSection(navigation: MainNavigationState, wide: Boolean) {
 
     var choosingNewDeck by rememberSaveable { mutableStateOf(false) }
 
-    LibraryList(wide) {
+    LibraryList {
         val list = decks ?: return@LibraryList
         val kanjiDecks = list.filter { it.isKanji }
         val wordDecks = list.filterNot { it.isKanji }
 
+        // The hero: what your own decks hold today, and the way to make another.
+        fullLine(key = "summary") {
+            HeroBlock(
+                color = accentBlockColor(),
+                art = "帳",
+                modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
+                onClick = { choosingNewDeck = !choosingNewDeck }
+            ) {
+                BlockEyebrow("My decks")
+                Spacer(Modifier.height(10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                    val white = Color.White
+                    val soft = Color.White.copy(alpha = 0.82f)
+                    Figure(list.size.toString(), "decks", color = white, labelColor = soft, size = 38.sp)
+                    Figure(list.sumOf { it.due }.toString(), "to review", color = white, labelColor = soft, size = 38.sp)
+                    Figure(list.sumOf { it.new }.toString(), "new", color = white, labelColor = soft, size = 38.sp)
+                }
+                Spacer(Modifier.height(18.dp))
+                HeroPill(if (choosingNewDeck) "Close" else "New deck")
+            }
+        }
+
+        // The choice of a kanji or a word deck, two blocks that open under the hero.
+        fullLine(key = "new-deck") {
+            AnimatedVisibility(visible = choosingNewDeck, enter = expandVertically(), exit = shrinkVertically()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)
+                        .padding(horizontal = EditorialMargin - 8.dp).padding(top = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    ColorBlock(
+                        glyph = "字", title = "Kanji deck", detail = "From a ready list, or kanji you pick",
+                        color = StudyTint.Kanji.block, minHeight = 132.dp,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        onClick = {
+                            choosingNewDeck = false
+                            navigation.navigate(MainDestination.DeckPicker(DeckPickerScreenConfiguration.Letters))
+                        }
+                    )
+                    ColorBlock(
+                        glyph = "語", title = "Word deck", detail = "From a ready list, or words you pick",
+                        color = StudyTint.Words.block, minHeight = 132.dp,
+                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                        onClick = {
+                            choosingNewDeck = false
+                            navigation.navigate(MainDestination.DeckPicker(DeckPickerScreenConfiguration.Vocab))
+                        }
+                    )
+                }
+            }
+        }
+
         if (kanjiDecks.isNotEmpty()) {
             fullLine { EditorialSection("Kanji decks", "字") }
-            kanjiDecks.forEach { deck -> item(key = "l${deck.id}") { OwnDeckCard(deck, navigation) } }
+            fullLine(key = "kanji-decks") {
+                ListGroup { kanjiDecks.forEach { deck -> OwnDeckRow(deck, navigation) } }
+            }
         }
         if (wordDecks.isNotEmpty()) {
             fullLine { EditorialSection("Word decks", "語") }
-            wordDecks.forEach { deck -> item(key = "v${deck.id}") { OwnDeckCard(deck, navigation) } }
-        }
-
-        // One dark pill for a new deck; it opens the choice of a kanji or a word deck.
-        fullLine(key = "new-deck") {
-            Column(
-                modifier = Modifier
-                    .then(if (wide) Modifier.widthIn(max = CourseContentMaxWidth) else Modifier)
-                    .fillMaxWidth()
-                    .padding(top = 14.dp)
-            ) {
-                NewDeckPill(open = choosingNewDeck, onClick = { choosingNewDeck = !choosingNewDeck })
-                AnimatedVisibility(visible = choosingNewDeck, enter = expandVertically(), exit = shrinkVertically()) {
-                    Column(Modifier.padding(top = 8.dp)) {
-                        PartCard(
-                            glyph = "字",
-                            title = "Kanji deck",
-                            detail = "From a ready list, or kanji you pick",
-                            tint = StudyTint.Kanji,
-                            onClick = {
-                                choosingNewDeck = false
-                                navigation.navigate(MainDestination.DeckPicker(DeckPickerScreenConfiguration.Letters))
-                            }
-                        )
-                        PartCard(
-                            glyph = "語",
-                            title = "Word deck",
-                            detail = "From a ready list, or words you pick",
-                            tint = StudyTint.Words,
-                            onClick = {
-                                choosingNewDeck = false
-                                navigation.navigate(MainDestination.DeckPicker(DeckPickerScreenConfiguration.Vocab))
-                            }
-                        )
-                    }
-                }
+            fullLine(key = "word-decks") {
+                ListGroup { wordDecks.forEach { deck -> OwnDeckRow(deck, navigation) } }
             }
         }
 
         // Every kanji or word deck, the course's included, where they can be sorted and merged.
         fullLine(key = "all-decks") {
-            Column(
-                modifier = Modifier
-                    .then(if (wide) Modifier.widthIn(max = CourseContentMaxWidth) else Modifier)
-                    .fillMaxWidth()
-                    .padding(top = 18.dp)
-            ) {
+            Column {
                 EditorialSection("All decks", "全")
-                PartCard(
-                    glyph = "字",
-                    title = "Kanji decks",
-                    detail = "Every kanji deck: sort, merge, add",
-                    tint = StudyTint.Kanji,
-                    onClick = { navigation.navigate(MainDestination.ManageDecks(kanji = true)) }
-                )
-                PartCard(
-                    glyph = "語",
-                    title = "Word decks",
-                    detail = "Every word deck: sort, merge, add",
-                    tint = StudyTint.Words,
-                    onClick = { navigation.navigate(MainDestination.ManageDecks(kanji = false)) }
-                )
-            }
-        }
-    }
-}
-
-/** "New deck · From a list, or your own" as a dark pill, with + turning into × while the choice shows. */
-@Composable
-private fun NewDeckPill(open: Boolean, onClick: () -> Unit) {
-    val haptic = rememberHaptic()
-    val container = MaterialTheme.colorScheme.onBackground
-    val content = MaterialTheme.colorScheme.background
-    Row(
-        modifier = Modifier.fillMaxWidth()
-            .padding(horizontal = EditorialMargin)
-            .heightIn(min = 68.dp)
-            .clip(CircleShape)
-            .background(container)
-            .clickable { haptic(Haptic.Tick); onClick() }
-            .padding(start = 26.dp, end = 10.dp, top = 10.dp, bottom = 10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text("New deck", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = content)
-            Text(
-                text = "From a list, or your own",
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = content.copy(alpha = 0.8f)
-            )
-        }
-        Box(
-            modifier = Modifier.size(48.dp).clip(CircleShape).background(content.copy(alpha = 0.16f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = if (open) Icons.Rounded.Close else Icons.Rounded.Add,
-                contentDescription = if (open) "Close" else "New deck",
-                modifier = Modifier.size(24.dp),
-                tint = content
-            )
-        }
-    }
-}
-
-@Composable
-private fun OwnDeckCard(deck: OwnDeck, navigation: MainNavigationState) {
-    val tint = deckTint(deck.title, if (deck.isKanji) StudyTint.Kanji else StudyTint.Words)
-    DeckCardSurface(tint = tint) {
-        DeckCardHeader(
-            title = deck.title,
-            detail = "${deck.size} ${if (deck.isKanji) "kanji" else "words"} · ${lastStudiedSince(deck.lastReview)}",
-            fraction = deck.fraction,
-            tint = tint,
-            new = deck.new,
-            due = deck.due,
-            onClick = {
-                navigation.navigate(
-                    MainDestination.DeckDetails(
-                        if (deck.isKanji) DeckDetailsScreenConfiguration.LetterDeck(deck.id)
-                        else DeckDetailsScreenConfiguration.VocabDeck(deck.id)
+                ListGroup {
+                    ListRow(
+                        glyph = "字",
+                        title = "Kanji decks",
+                        detail = "Every kanji deck: sort, merge, add",
+                        color = StudyTint.Kanji.block,
+                        onClick = { navigation.navigate(MainDestination.ManageDecks(kanji = true)) }
                     )
-                )
+                    ListRow(
+                        glyph = "語",
+                        title = "Word decks",
+                        detail = "Every word deck: sort, merge, add",
+                        color = StudyTint.Words.block,
+                        onClick = { navigation.navigate(MainDestination.ManageDecks(kanji = false)) }
+                    )
+                }
             }
-        )
+        }
+
+        // The tool: the dictionary, where words are found and saved to a deck.
+        fullLine(key = "tools") {
+            Column {
+                EditorialSection("Look up", "辞")
+                ListGroup {
+                    ListRow(
+                        glyph = "辞",
+                        title = "Dictionary",
+                        detail = "Find a word or kanji and save it to a deck",
+                        color = StudyTint.Skill.block,
+                        onClick = onOpenDictionary
+                    )
+                }
+            }
+        }
     }
+}
+
+@Composable
+private fun OwnDeckRow(deck: OwnDeck, navigation: MainNavigationState) {
+    val tint = deckTint(deck.title, if (deck.isKanji) StudyTint.Kanji else StudyTint.Words)
+    DeckRow(
+        title = deck.title,
+        detail = "${deck.size} ${if (deck.isKanji) "kanji" else "words"} · ${lastStudiedSince(deck.lastReview)}",
+        glyph = deckGlyph(deck.title),
+        tint = tint,
+        fraction = deck.fraction,
+        new = deck.new,
+        due = deck.due,
+        onClick = {
+            navigation.navigate(
+                MainDestination.DeckDetails(
+                    if (deck.isKanji) DeckDetailsScreenConfiguration.LetterDeck(deck.id)
+                    else DeckDetailsScreenConfiguration.VocabDeck(deck.id)
+                )
+            )
+        }
+    )
 }
 
 // endregion

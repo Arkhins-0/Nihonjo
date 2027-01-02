@@ -117,13 +117,12 @@ private fun FilterRow(data: FilterCheckboxRowData) {
     val shown = data.valueState.value
     val shape = OptionShape
     // A shown state is a soft card in its own colour (new, due, done); a hidden one is only outlined.
-    val background by animateColorAsState(if (shown) data.dotColor.copy(alpha = 0.14f) else Color.Transparent)
+    val background by animateColorAsState(if (shown) data.dotColor.copy(alpha = 0.18f) else MaterialTheme.colorScheme.surfaceContainerHighest)
     Row(
         modifier = Modifier.fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 3.dp)
             .clip(shape)
             .background(background)
-            .border(1.dp, if (shown) data.dotColor.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant, shape)
             .clickable(onClick = { data.valueState.value = !data.valueState.value })
             .padding(horizontal = 14.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -261,17 +260,12 @@ fun DeckDetailsLayoutDialog(
 
         // Kana groups: an outlined row like the options above, a soft teal card while on.
         val kanaShape = OptionShape
-        val kanaBackground by animateColorAsState(if (selectedKanaGroups) StudyTint.Skill.soft else Color.Transparent)
+        val kanaBackground by animateColorAsState(if (selectedKanaGroups) StudyTint.Skill.soft else MaterialTheme.colorScheme.surfaceContainerHighest)
         Row(
             modifier = Modifier.fillMaxWidth()
                 .padding(horizontal = 10.dp, vertical = 3.dp)
                 .clip(kanaShape)
                 .background(kanaBackground)
-                .border(
-                    1.dp,
-                    if (selectedKanaGroups) StudyTint.Skill.color.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant,
-                    kanaShape
-                )
                 .clickable { selectedKanaGroups = !selectedKanaGroups }
                 .padding(start = 16.dp, end = 10.dp)
                 .padding(vertical = 8.dp),
@@ -336,7 +330,7 @@ private fun SelectableRow(
 ) {
 
     // The picked option: a soft teal card (settings are teal) with a teal tick, the others only outlined.
-    val rowColor by animateColorAsState(if (isSelected) StudyTint.Skill.soft else Color.Transparent)
+    val rowColor by animateColorAsState(if (isSelected) StudyTint.Skill.soft else MaterialTheme.colorScheme.surfaceContainerHighest)
 
     Row(
         modifier = Modifier
@@ -345,11 +339,6 @@ private fun SelectableRow(
             .heightIn(min = 52.dp)
             .clip(OptionShape)
             .background(rowColor)
-            .border(
-                1.dp,
-                if (isSelected) StudyTint.Skill.color.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant,
-                OptionShape
-            )
             .clickable(onClick = onClick)
             .padding(start = 14.dp),
         verticalAlignment = Alignment.CenterVertically

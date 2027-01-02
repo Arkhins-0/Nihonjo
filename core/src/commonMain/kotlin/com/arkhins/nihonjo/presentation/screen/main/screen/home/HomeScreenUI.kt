@@ -1,5 +1,7 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home
 
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import androidx.compose.foundation.border
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.animation.AnimatedContent
@@ -166,17 +168,14 @@ fun HomeScreenUI(
             bottomBar = {
                 // While typing (the dictionary search) the tabs step aside, so the results get the room.
                 val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
-                if (!typing) Column(Modifier.background(MaterialTheme.colorScheme.background)) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    Row(
-                        modifier = Modifier.fillMaxWidth()
-                            .windowInsetsPadding(NavigationBarDefaults.windowInsets)
-                            .padding(horizontal = 12.dp, vertical = 6.dp)
-                    ) {
-                        availableTabs.forEach { tab ->
-                            TabButton(tab, selectedTabState.value == tab, Modifier.weight(1f)) { onTabSelected(tab) }
-                        }
-                    }
+                // A dock that floats on the page: one rounded bar, the current tab filled with the accent.
+                if (!typing) Box(
+                    Modifier.fillMaxWidth()
+                        .background(MaterialTheme.colorScheme.background)
+                        .windowInsetsPadding(NavigationBarDefaults.windowInsets)
+                        .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 8.dp)
+                ) {
+                    HomeDock(availableTabs, selectedTabState.value, onTabSelected)
                 }
             }
         ) {
@@ -343,7 +342,23 @@ private fun SidebarSync(state: State<SyncIconState>, onClick: () -> Unit) {
     }
 }
 
-/** A tab drawn as its kanji over a small label; the current one is rose with a dot beneath. */
+/** The tabs in one rounded bar. */
+@Composable
+internal fun HomeDock(tabs: List<HomeScreenTab>, selected: HomeScreenTab, onSelect: (HomeScreenTab) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(30.dp))
+            .background(plainCardColor())
+            .padding(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        tabs.forEach { tab ->
+            TabButton(tab, selected == tab, Modifier.weight(1f)) { onSelect(tab) }
+        }
+    }
+}
+
+/** A tab drawn as its kanji over a small label; the current one is a solid block of the accent. */
 @Composable
 private fun TabButton(
     tab: HomeScreenTab,
@@ -351,14 +366,17 @@ private fun TabButton(
     modifier: Modifier,
     onClick: () -> Unit
 ) {
-    val color = animateColorAsState(
-        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+    val accent = MaterialTheme.colorScheme.primary
+    val fill = animateColorAsState(if (selected) accent else accent.copy(alpha = 0f))
+    val ink = animateColorAsState(
+        if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
     )
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(24.dp))
+            .background(fill.value)
             .clickable(onClick = onClick)
-            .padding(vertical = 8.dp)
+            .padding(vertical = 7.dp)
             .testTag(tab.buttonTestTag),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -366,20 +384,15 @@ private fun TabButton(
             text = tab.glyph,
             fontFamily = MaterialTheme.japaneseFontFamily,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            fontSize = 24.sp,
-            lineHeight = 28.sp,
-            color = color.value
+            fontSize = 22.sp,
+            lineHeight = 26.sp,
+            color = ink.value
         )
         Text(
             text = resolveString(tab.titleResolver),
             style = MaterialTheme.typography.labelMedium,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
-            color = color.value
-        )
-        Spacer(Modifier.height(4.dp))
-        Box(
-            Modifier.size(4.dp).clip(CircleShape)
-                .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
+            color = ink.value
         )
     }
 }

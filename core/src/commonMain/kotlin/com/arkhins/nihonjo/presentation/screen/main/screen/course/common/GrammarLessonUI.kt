@@ -42,6 +42,10 @@ import com.arkhins.nihonjo.core.course.unmetKanjiParts
 import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
 import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 
 /**
@@ -60,47 +64,34 @@ fun GrammarLessonContent(
     val amber = StudyTint.Grammar
     val keys = remember(point) { grammarKeys(point.pattern) }
 
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(14.dp)) {
 
-        Row(
-            modifier = Modifier.padding(horizontal = 24.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        // The pattern very large on a solid amber block, with its meaning and the level.
+        HeroBlock(
+            color = amber.block,
+            art = "文",
+            modifier = Modifier.padding(horizontal = 16.dp)
         ) {
-            CourseLevelBadge(level, tinted = true)
-            if (label != null) {
-                Text(
-                    text = label.uppercase(),
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.2.sp,
-                    color = amber.color
-                )
-            }
-        }
-
-        // The pattern on its soft amber card, and how it's formed.
-        Column(
-            modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth()
-                .clip(RoundedCornerShape(24.dp))
-                .background(amber.soft)
-                .padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
+            BlockEyebrow(if (label != null) "${level.label} · $label" else "${level.label} · grammar point")
             CourseJapaneseText(
                 markup = point.pattern,
                 showFurigana = showFurigana,
-                style = MaterialTheme.typography.headlineMedium.copy(fontSize = 30.sp, fontWeight = FontWeight.Bold),
-                color = amber.color
+                style = MaterialTheme.typography.headlineMedium.copy(fontSize = 36.sp, lineHeight = 44.sp, fontWeight = FontWeight.Bold),
+                color = Color.White,
+                modifier = Modifier.padding(top = 8.dp)
             )
             Text(
                 text = point.meaning,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = Color.White.copy(alpha = 0.92f),
+                modifier = Modifier.padding(top = 6.dp)
             )
-            if (point.formation.isNotEmpty()) {
-                Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        }
+
+        if (point.formation.isNotEmpty()) {
+            LessonCard("Formation") {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     point.formation.forEach { FormationLine(it, showFurigana, amber) }
                 }
             }
@@ -111,18 +102,20 @@ fun GrammarLessonContent(
 
         point.usage?.let { UsageRow(it) }
 
-        Column(Modifier.padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LessonCard("Explanation") {
             CourseJapaneseText(
                 markup = point.explanation,
                 showFurigana = showFurigana,
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 26.sp),
                 fontFamily = null
             )
-            point.notes?.takeIf { it.isNotBlank() }?.let {
+        }
+        point.notes?.takeIf { it.isNotBlank() }?.let {
+            LessonCard("Notes") {
                 CourseJapaneseText(
                     markup = it,
                     showFurigana = showFurigana,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 22.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontFamily = null
                 )
@@ -130,45 +123,50 @@ fun GrammarLessonContent(
         }
 
         if (point.examples.isNotEmpty()) {
-            Text(
-                text = "EXAMPLES",
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 24.dp)
-            )
-            Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                point.examples.forEach { example ->
-                    val shape = RoundedCornerShape(18.dp)
-                    Row(
-                        modifier = Modifier.fillMaxWidth().clip(shape)
-                            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
-                            .padding(start = 14.dp, end = 4.dp, top = 12.dp, bottom = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            GrammarSentence(
-                                markup = example.ja,
-                                showFurigana = showFurigana,
-                                tint = amber,
-                                highlights = keys
-                            )
-                            Text(
-                                text = example.en,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            NewWordsRow(example.words, Modifier.padding(top = 4.dp))
+            LessonCard("Examples") {
+                Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                    point.examples.forEach { example ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                GrammarSentence(
+                                    markup = example.ja,
+                                    showFurigana = showFurigana,
+                                    tint = amber,
+                                    highlights = keys
+                                )
+                                Text(
+                                    text = example.en,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                NewWordsRow(example.words, Modifier.padding(top = 4.dp))
+                            }
+                            PlayButton(remember(example) { speakTextOfMarkup(example.ja) }, tint = amber.color)
                         }
-                        PlayButton(remember(example) { speakTextOfMarkup(example.ja) }, tint = amber.color)
                     }
                 }
             }
         }
 
+    }
+}
+
+/** A plain card with a small label over its content: one part of a lesson. */
+@Composable
+private fun LessonCard(label: String, content: @Composable () -> Unit) {
+    Column(
+        modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth().plainCard().padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text(
+            text = label.uppercase(),
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.sp,
+            color = StudyTint.Grammar.color
+        )
+        content()
     }
 }
 
@@ -198,7 +196,6 @@ private fun UsageRow(usage: GrammarUsage) {
             color = tint.color,
             modifier = Modifier.clip(RoundedCornerShape(8.dp))
                 .background(tint.soft)
-                .border(1.dp, tint.color.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
                 .padding(horizontal = 8.dp, vertical = 3.dp)
         )
         Text(
@@ -243,7 +240,7 @@ private fun FormationLine(line: String, showFurigana: Boolean, tint: StudyTint) 
                 color = if (japanese) Color.White else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.align(Alignment.CenterVertically)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(if (japanese) tint.light else MaterialTheme.colorScheme.surfaceContainerLowest)
+                    .background(if (japanese) tint.block else MaterialTheme.colorScheme.surfaceContainerHighest)
                     .padding(horizontal = 10.dp, vertical = 6.dp)
             )
         }

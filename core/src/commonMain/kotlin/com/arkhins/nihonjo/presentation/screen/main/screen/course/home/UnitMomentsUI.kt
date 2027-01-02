@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
@@ -90,39 +91,35 @@ private fun popScale(): Float {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun UnlockedMoment(moment: UnitMoment.Unlocked, onDismiss: () -> Unit) {
-    val blue = StudyTint.Words.color
+    val blue = StudyTint.Words.block
     Box(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier.fillMaxSize()
-            .background(Brush.verticalGradient(listOf(StudyTint.Words.soft, MaterialTheme.colorScheme.background)))
+            .background(blue)
             .padding(horizontal = 28.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
             "UNLOCKED", style = MaterialTheme.typography.labelLarge, letterSpacing = 1.4.sp,
-            fontWeight = FontWeight.Bold, color = blue
+            fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.9f)
         )
         Spacer(Modifier.height(28.dp))
         Box(
-            modifier = Modifier.scale(popScale()).size(184.dp).clip(CircleShape).background(blue.copy(alpha = 0.09f)),
+            modifier = Modifier.scale(popScale()).size(160.dp).clip(CircleShape).background(Color.White),
             contentAlignment = Alignment.Center
         ) {
-            Box(
-                Modifier.size(150.dp).clip(CircleShape).background(blue),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("${moment.words.size}", fontSize = 72.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            }
+            Text("${moment.words.size}", fontSize = 72.sp, fontWeight = FontWeight.Bold, color = blue)
         }
         Spacer(Modifier.height(36.dp))
         Text(
             text = if (moment.words.size == 1) "1 word now open" else "${moment.words.size} words now open",
-            fontSize = 28.sp, letterSpacing = (-0.6).sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center
+            fontSize = 28.sp, letterSpacing = (-0.6).sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center,
+            color = Color.White
         )
         Text(
             "You can read them with the kanji you just learned.",
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = Color.White.copy(alpha = 0.9f),
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(top = 6.dp)
         )
@@ -138,15 +135,15 @@ private fun UnlockedMoment(moment: UnitMoment.Unlocked, onDismiss: () -> Unit) {
                     fontFamily = MaterialTheme.japaneseFontFamily,
                     fontWeight = FontWeight.Bold,
                     fontSize = 19.sp,
-                    modifier = Modifier.clip(RoundedCornerShape(16.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-                        .border(1.5.dp, blue, RoundedCornerShape(16.dp))
+                    color = Color.White,
+                    modifier = Modifier.clip(RoundedCornerShape(18.dp))
+                        .background(Color.White.copy(alpha = 0.2f))
                         .padding(horizontal = 14.dp, vertical = 8.dp)
                 )
             }
         }
         Spacer(Modifier.weight(1f))
-        MomentButton("Learn them", blue, Color.White, onDismiss)
+        MomentButton("Learn them", Color.White, blue, onDismiss)
     }
     ColorBurst(originY = 0.3f, waves = 2)
     }
@@ -154,11 +151,11 @@ private fun UnlockedMoment(moment: UnitMoment.Unlocked, onDismiss: () -> Unit) {
 
 @Composable
 private fun DayDoneMoment(moment: UnitMoment.DayDone, onDismiss: () -> Unit, onStudyMore: () -> Unit) {
-    val green = StudyTint.Sentences.light
+    val green = StudyTint.Sentences.block
     Box(Modifier.fillMaxSize()) {
     Column(
         modifier = Modifier.fillMaxSize()
-            .background(Brush.linearGradient(listOf(green, Color(0xFF138A45))))
+            .background(green)
             .padding(horizontal = 28.dp, vertical = 40.dp)
     ) {
         Spacer(Modifier.height(24.dp))
@@ -185,7 +182,7 @@ private fun DayDoneMoment(moment: UnitMoment.DayDone, onDismiss: () -> Unit, onS
             )
         }
         Spacer(Modifier.weight(1f))
-        MomentButton("See you tomorrow", Color.White, Color(0xFF138A45), onDismiss)
+        MomentButton("See you tomorrow", Color.White, green, onDismiss)
         if (moment.canStudyMore) {
             Text(
                 "Study more",
@@ -206,12 +203,12 @@ private fun DayDoneMoment(moment: UnitMoment.DayDone, onDismiss: () -> Unit, onS
  */
 @Composable
 private fun LevelDoneMoment(moment: UnitMoment.LevelDone, onDismiss: () -> Unit) {
-    val rose = StudyTint.Kanji.light
-    val deep = Color(0xFFB3132E)
+    val rose = StudyTint.Kanji.block
+    val deep = rose
     Box(Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier.fillMaxSize()
-                .background(Brush.linearGradient(listOf(rose, deep)))
+                .background(rose)
                 .padding(horizontal = 28.dp, vertical = 40.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

@@ -24,8 +24,8 @@ enum class DisplayableFuriganaMode(
     override val titleResolver: StringResolveScope<String>
 ) : DisplayableEnum {
 
-    Known("known", { "Only new kanji" }),
-    Always("always", { "Always" }),
+    Known("known", { "Learned kanji" }),
+    Always("always", { "Every kanji" }),
     Never("never", { "Never" });
 
     companion object {
@@ -53,11 +53,7 @@ class FuriganaSettingItem(
         var showPicker by rememberSaveable { mutableStateOf(false) }
         SettingsTextButton(
             title = "Readings over kanji",
-            subtitle = when (mode.value) {
-                DisplayableFuriganaMode.Known -> "Over kanji you haven't met yet; the rest are yours to read"
-                DisplayableFuriganaMode.Always -> "Over every kanji in lessons and reading"
-                DisplayableFuriganaMode.Never -> "None: read every kanji yourself"
-            },
+            subtitle = furiganaDetail(mode.value),
             glyph = "読",
             value = resolveString(mode.value.titleResolver),
             onClick = { showPicker = true }
@@ -69,8 +65,16 @@ class FuriganaSettingItem(
                 glyph = "読",
                 options = DisplayableFuriganaMode.entries,
                 defaultSelected = mode.value,
-                onSelected = { mode.value = it }
+                onSelected = { mode.value = it },
+                detailOf = { furiganaDetail(it) }
             )
         }
     }
+}
+
+/** What each choice does, under its name in the picker and on the row. */
+private fun furiganaDetail(mode: DisplayableFuriganaMode): String = when (mode) {
+    DisplayableFuriganaMode.Known -> "Words with a kanji you haven't learned are in kana; readings show over the rest"
+    DisplayableFuriganaMode.Always -> "Every word in its kanji, with the reading over it"
+    DisplayableFuriganaMode.Never -> "No readings: you read every kanji yourself"
 }

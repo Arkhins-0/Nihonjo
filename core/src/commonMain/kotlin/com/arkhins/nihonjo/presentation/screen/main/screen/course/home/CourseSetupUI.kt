@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -58,6 +59,19 @@ import kotlinx.datetime.LocalDate
 import com.arkhins.nihonjo.core.course.CoursePlan
 import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.levelTint
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.clickable as clickableBlock
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
@@ -118,13 +132,12 @@ fun CourseSetupUI(
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(horizontal = EditorialMargin).padding(bottom = 10.dp)
                 )
-                FlowRow(
-                    modifier = Modifier.padding(horizontal = EditorialMargin),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                Row(
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    DateChoice("Yes, I can", state.knowsKana == true) { onKnowsKanaSelected(true) }
-                    DateChoice("Not yet", state.knowsKana == false) { onKnowsKanaSelected(false) }
+                    PickBlock("Yes, I can", StudyTint.Skill, state.knowsKana == true, Modifier.weight(1f)) { onKnowsKanaSelected(true) }
+                    PickBlock("Not yet", StudyTint.Skill, state.knowsKana == false, Modifier.weight(1f)) { onKnowsKanaSelected(false) }
                 }
                 EditorialNote(
                     text = when (state.knowsKana) {
@@ -139,13 +152,14 @@ fun CourseSetupUI(
 
             item { EditorialSection("Level", "級") }
             item {
-                FlowRow(
-                    modifier = Modifier.padding(horizontal = EditorialMargin),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                Row(
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     JlptLevel.entries.forEach { level ->
-                        LevelChoice(level.label, level == state.target) { onTargetSelected(level) }
+                        PickBlock(level.label, levelTint(level.label), level == state.target, Modifier.weight(1f), big = true) {
+                            onTargetSelected(level)
+                        }
                     }
                 }
             }
@@ -207,13 +221,12 @@ fun CourseSetupUI(
             if (state.pace != null) {
                 item { EditorialSection("Pace", "速度") }
                 item {
-                    FlowRow(
-                        modifier = Modifier.padding(horizontal = EditorialMargin),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    Row(
+                        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         CoursePace.entries.forEach { pace ->
-                            DateChoice(pace.label, pace == state.pace) { onOwnPaceSelected(pace) }
+                            PickBlock(pace.label, StudyTint.Skill, pace == state.pace, Modifier.weight(1f)) { onOwnPaceSelected(pace) }
                         }
                     }
                     EditorialNote(
@@ -257,8 +270,9 @@ fun CourseSetupUI(
             item { EditorialSection("Daily most", "上限") }
             item {
                 Column(
-                    modifier = Modifier.padding(horizontal = EditorialMargin),
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp).fillMaxWidth()
+                        .plainCard().padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     DailyMostRow("New kanji", KanjiMostChoices, state.dailyMost.kanji) {
                         onDailyMostChanged(state.dailyMost.copy(kanji = it))
@@ -319,40 +333,50 @@ fun CourseSetupUI(
     }
 }
 
+/** A big choice as a block: solid in its colour when picked, a plain card with its colour in the words when not. */
 @Composable
-private fun LevelChoice(label: String, selected: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
+private fun PickBlock(
+    title: String,
+    tint: StudyTint,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    big: Boolean = false,
+    onClick: () -> Unit
+) {
+    val haptic = rememberHaptic()
     Box(
-        modifier = Modifier.size(64.dp).clip(shape)
-            .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
-            .border(1.5.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, shape)
-            .clickable(onClick = onClick),
+        modifier = modifier.clip(RoundedCornerShape(24.dp))
+            .background(if (selected) tint.block else plainCardColor())
+            .clickableBlock { haptic(Haptic.Tick); onClick() }
+            .heightIn(min = if (big) 68.dp else 64.dp)
+            .padding(horizontal = 8.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = label,
-            fontSize = 20.sp,
+            text = title,
+            fontSize = if (big) 20.sp else 16.sp,
             fontWeight = FontWeight.Bold,
-            color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+            color = if (selected) Color.White else tint.color,
+            maxLines = 1
         )
     }
 }
 
+/** A small pill choice: the picked one solid in the accent, the others quiet. */
 @Composable
 private fun DateChoice(label: String, selected: Boolean, enabled: Boolean = true, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(14.dp)
+    val haptic = rememberHaptic()
     Box(
-        modifier = Modifier.clip(shape)
-            .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f) else Color.Transparent)
-            .border(1.5.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, shape)
-            .then(if (enabled) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+        modifier = Modifier.clip(CircleShape)
+            .background(if (selected) MaterialTheme.colorScheme.primary else plainCardColor())
+            .then(if (enabled) Modifier.clickableBlock { haptic(Haptic.Tick); onClick() } else Modifier)
+            .padding(horizontal = 18.dp, vertical = 11.dp)
     ) {
         Text(
             text = label,
             fontWeight = FontWeight.Bold,
             color = when {
-                selected -> MaterialTheme.colorScheme.primary
+                selected -> MaterialTheme.colorScheme.onPrimary
                 !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
                 else -> MaterialTheme.colorScheme.onSurface
             }
@@ -360,29 +384,29 @@ private fun DateChoice(label: String, selected: Boolean, enabled: Boolean = true
     }
 }
 
+/** What the choices add up to: one accent hero with the totals, and any warning under it. */
 @Composable
 private fun PlanSummary(start: JlptLevel, target: JlptLevel, plan: CoursePlan?, ownDeadline: Boolean) {
     val levels = JlptLevel.between(start, target)
-    Column(
-        modifier = Modifier.padding(horizontal = EditorialMargin),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
+    HeroBlock(color = accentBlockColor(), art = "計", modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)) {
+        BlockEyebrow("Your plan")
         Text(
             text = if (levels.size == 1) "${target.label} only" else "${levels.first().label} to ${levels.last().label}, in order",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Bold
+            fontSize = 24.sp,
+            lineHeight = 28.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+            modifier = Modifier.padding(top = 4.dp)
         )
         if (plan == null) {
-            Text("Counting", color = MaterialTheme.colorScheme.onSurfaceVariant)
-            return@Column
+            Text("Counting", color = Color.White.copy(alpha = 0.86f), modifier = Modifier.padding(top = 8.dp))
+            return@HeroBlock
         }
-        Text(
-            text = "${plan.kanjiRemaining} kanji · ${countOf(plan.vocabRemaining, "word")} · " +
-                    countOf(plan.grammarRemaining, "grammar point"),
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        Row(Modifier.padding(top = 16.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+            Figure("${plan.kanjiRemaining}", "kanji", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f))
+            Figure("${plan.vocabRemaining}", "words", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f))
+            Figure("${plan.grammarRemaining}", "grammar", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f))
+        }
         Text(
             // A one-level course has no "next level" to open.
             text = (if (levels.size > 1) "${plan.currentLevel.label} comes first: about " else "About ") +
@@ -408,21 +432,30 @@ private fun PlanSummary(start: JlptLevel, target: JlptLevel, plan: CoursePlan?, 
 
                         else -> " New material runs up to the exam."
                     },
-            style = MaterialTheme.typography.bodyLarge
+            style = MaterialTheme.typography.bodyLarge,
+            color = Color.White,
+            modifier = Modifier.padding(top = 16.dp)
         )
-        if (plan.heldByDailyMost) {
-            Text(
-                text = "To finish by the date, raise the daily most or choose a later date.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.error
-            )
-        }
-        if (plan.vocabPerDay > 40) {
-            Text(
-                text = "That is a heavy pace: three hours or more a day. A later exam date or a lower level makes it lighter.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.error
-            )
+    }
+    if (plan != null && (plan.heldByDailyMost || plan.vocabPerDay > 40)) {
+        Column(
+            modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            if (plan.heldByDailyMost) {
+                Text(
+                    text = "To finish by the date, raise the daily most or choose a later date.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+            if (plan.vocabPerDay > 40) {
+                Text(
+                    text = "That is a heavy pace: three hours or more a day. A later exam date or a lower level makes it lighter.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
         }
     }
 }

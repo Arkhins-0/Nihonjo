@@ -37,15 +37,21 @@ public sealed class Dictionary : IDisposable
 
     public void Dispose() => _db.Dispose();
 
+    /// <summary>One reader at a time: a search runs beside the window while a page may be reading too.</summary>
+    private readonly object _gate = new();
+
     private List<T> Query<T>(string sql, Func<SqliteDataReader, T> row, params (string, object?)[] args)
     {
-        using var command = _db.CreateCommand();
-        command.CommandText = sql;
-        foreach (var (name, value) in args) command.Parameters.AddWithValue(name, value ?? DBNull.Value);
-        using var reader = command.ExecuteReader();
-        var list = new List<T>();
-        while (reader.Read()) list.Add(row(reader));
-        return list;
+        lock (_gate)
+        {
+            using var command = _db.CreateCommand();
+            command.CommandText = sql;
+            foreach (var (name, value) in args) command.Parameters.AddWithValue(name, value ?? DBNull.Value);
+            using var reader = command.ExecuteReader();
+            var list = new List<T>();
+            while (reader.Read()) list.Add(row(reader));
+            return list;
+        }
     }
 
     /// <summary>The kanji of a JLPT level (5 for N5 … 1 for N1), most used first.</summary>
@@ -55,6 +61,12 @@ public sealed class Dictionary : IDisposable
         WHERE c.class = $class ORDER BY d.frequency IS NULL, d.frequency
         """,
         r => r.GetString(0), ("$class", $"n{level}"));
+
+    /// <summary>How often each kanji is used: its rank, 1 the most used. Kanji without one are missing.</summary>
+    public Dictionary<string, int> KanjiFrequency() => Query(
+            "SELECT kanji, frequency FROM kanji_data WHERE frequency IS NOT NULL",
+            r => (r.GetString(0), r.GetInt32(1)))
+        .GroupBy(x => x.Item1).ToDictionary(g => g.Key, g => g.Min(x => x.Item2));
 
     /// <summary>The JLPT level of each kanji that has one.</summary>
     public Dictionary<string, int> KanjiLevels() => Query(
@@ -88,6 +100,19 @@ public sealed class Dictionary : IDisposable
             level == 0 ? null : level,
             examples);
     }
+
+    /// <summary>A word cut into its pieces, each kanji with its own reading; empty when the dictionary has none.</summary>
+    public List<Ruby> WordFurigana(string written, string reading)
+    {
+        var json = Query("SELECT furigana FROM vocab_furigana WHERE text = $t AND reading = $r", r => r.GetString(0),
+            ("$t", written), ("$r", reading)).FirstOrDefault();
+        return json == null ? [] : ParseRuby(json, written);
+    }
+
+    /// <summary>Readings of other words, [length] kana long, picked at random.</summary>
+    public List<string> KanaReadingsOfLength(int length, int limit) => Query(
+        "SELECT DISTINCT reading FROM vocab_kana_element WHERE LENGTH(reading) = $n ORDER BY RANDOM() LIMIT $limit",
+        r => r.GetString(0), ("$n", length), ("$limit", limit));
 
     /// <summary>The first few English meanings of a word's first sense.</summary>
     public string ShortMeaning(long entryId) => string.Join(", ", Query(
@@ -214,20 +239,151 @@ public sealed class Dictionary : IDisposable
         r => new Sentence(r.GetInt64(0), r.GetString(1), r.GetString(2), ParseRuby(r.IsDBNull(3) ? null : r.GetString(3), r.GetString(1))),
         ("$t", "%" + text + "%"), ("$limit", limit));
 
+    /// <summary>
+    /// Sentences with a kanji in them, in the order the phone's course asks for them (lowest score first);
+    /// [kanji] is searched through the per-character index first, so it is quick.
+    /// </summary>
+    public List<Sentence> SentencesOfKanji(string kanji, int limit = 80) => Query(
+        """
+        SELECT tatoeba_id, sentence, translation, furigana FROM sentence
+        WHERE tatoeba_id IN (SELECT tatoeba_id FROM sentence_character WHERE character = $c) AND sentence LIKE $t
+        ORDER BY score LIMIT $limit
+        """,
+        r => new Sentence(r.GetInt64(0), r.GetString(1), r.GetString(2), ParseRuby(r.IsDBNull(3) ? null : r.GetString(3), r.GetString(1))),
+        ("$c", kanji), ("$t", "%" + kanji + "%"), ("$limit", limit));
+
+    /// <summary>The readings of a kanji as the dictionary writes them: (type "on" or "kun", reading such as "ふる.い").</summary>
+    public List<(string Type, string Reading)> KanjiReadings(string kanji) => Query(
+        "SELECT reading_type, reading FROM kanji_reading WHERE kanji = $k",
+        r => (r.GetString(0), r.GetString(1)), ("$k", kanji));
+
+    /// <summary>The kana reading of each word written [written]: the first reading of the word that is not kept to other spellings.</summary>
+    public List<string> KanaFormsOf(string written) => Query(
+            """
+            SELECT k.entry_id, a.reading FROM vocab_kanji_element k JOIN vocab_kana_element a ON a.entry_id = k.entry_id
+            WHERE k.reading = $t
+              AND (NOT EXISTS (SELECT 1 FROM vocab_kana_restriction r WHERE r.element_id = a.element_id)
+                   OR EXISTS (SELECT 1 FROM vocab_kana_restriction r WHERE r.element_id = a.element_id AND r.restricted_kanji = $t))
+            ORDER BY k.entry_id, a.element_id
+            """,
+            r => (Entry: r.GetInt64(0), Kana: r.GetString(1)), ("$t", written))
+        .GroupBy(x => x.Entry).Select(g => g.First().Kana).ToList();
+
+    /// <summary>The dictionary entries written or read as each of [forms] (a kanji spelling or a kana reading).</summary>
+    public Dictionary<string, List<long>> WordIdsOf(IEnumerable<string> forms)
+    {
+        var result = new Dictionary<string, List<long>>();
+        foreach (var chunk in forms.Where(f => f.Length > 0).Distinct().Chunk(300))
+        {
+            var names = chunk.Select((_, i) => "$f" + i).ToList();
+            var args = chunk.Select((f, i) => ("$f" + i, (object?)f)).ToArray();
+            var list = string.Join(",", names);
+            var rows = Query(
+                $"SELECT reading, entry_id FROM vocab_kanji_element WHERE reading IN ({list}) UNION ALL SELECT reading, entry_id FROM vocab_kana_element WHERE reading IN ({list})",
+                r => (r.GetString(0), r.GetInt64(1)), args);
+            foreach (var (form, id) in rows)
+            {
+                if (!result.TryGetValue(form, out var ids)) result[form] = ids = [];
+                ids.Add(id);
+            }
+        }
+        return result;
+    }
+
+    /// <summary>
+    /// The words written or read as each of [forms], as the phone's reader finds them: the more common
+    /// spelling first, each kanji spelling read with the first reading of its word not kept to other spellings.
+    /// </summary>
+    public Dictionary<string, List<WordForm>> FindWordForms(IEnumerable<string> forms)
+    {
+        var found = new List<(string Form, long Rank, WordForm Word)>();
+        foreach (var chunk in forms.Where(f => f.Length > 0).Distinct().Chunk(300))
+        {
+            var names = chunk.Select((_, i) => "$f" + i).ToList();
+            var args = chunk.Select((f, i) => ("$f" + i, (object?)f)).ToArray();
+            var list = string.Join(",", names);
+            var kanji = Query($"SELECT entry_id, reading, priority FROM vocab_kanji_element WHERE reading IN ({list})",
+                r => (Entry: r.GetInt64(0), Form: r.GetString(1), Rank: r.IsDBNull(2) ? long.MaxValue : r.GetInt64(2)), args);
+            var kana = Query($"SELECT entry_id, reading, priority FROM vocab_kana_element WHERE reading IN ({list})",
+                r => (Entry: r.GetInt64(0), Form: r.GetString(1), Rank: r.IsDBNull(2) ? long.MaxValue : r.GetInt64(2)), args);
+            if (kanji.Count > 0)
+            {
+                var entries = kanji.Select(k => k.Entry).Distinct().ToList();
+                var kanaOf = new Dictionary<long, List<(long Element, string Reading)>>();
+                var restricted = new Dictionary<long, List<string>>();
+                foreach (var part in entries.Chunk(300))
+                {
+                    var ids = string.Join(",", part);
+                    foreach (var (entry, element, reading) in Query(
+                                 $"SELECT entry_id, element_id, reading FROM vocab_kana_element WHERE entry_id IN ({ids}) ORDER BY element_id",
+                                 r => (r.GetInt64(0), r.GetInt64(1), r.GetString(2))))
+                    {
+                        if (!kanaOf.TryGetValue(entry, out var readings)) kanaOf[entry] = readings = [];
+                        readings.Add((element, reading));
+                    }
+                    foreach (var (element, spelling) in Query(
+                                 $"SELECT r.element_id, r.restricted_kanji FROM vocab_kana_restriction r JOIN vocab_kana_element e ON e.element_id = r.element_id WHERE e.entry_id IN ({ids})",
+                                 r => (r.GetInt64(0), r.GetString(1))))
+                    {
+                        if (!restricted.TryGetValue(element, out var spellings)) restricted[element] = spellings = [];
+                        spellings.Add(spelling);
+                    }
+                }
+                foreach (var k in kanji)
+                {
+                    if (!kanaOf.TryGetValue(k.Entry, out var readings)) continue;
+                    var reading = readings.FirstOrDefault(e => !restricted.TryGetValue(e.Element, out var only) || only.Contains(k.Form));
+                    if (reading.Reading != null) found.Add((k.Form, k.Rank, new WordForm(k.Entry, k.Form, reading.Reading, false)));
+                }
+            }
+            foreach (var k in kana) found.Add((k.Form, k.Rank, new WordForm(k.Entry, k.Form, k.Form, true)));
+        }
+        return found.GroupBy(x => x.Form).ToDictionary(g => g.Key,
+            g => g.OrderBy(x => x.Rank).Select(x => x.Word).DistinctBy(w => w.EntryId).ToList());
+    }
+
     private static List<Ruby> ParseRuby(string? json, string plain)
     {
         if (string.IsNullOrEmpty(json)) return [new Ruby(plain, null)];
         try
         {
             using var doc = JsonDocument.Parse(json);
+            var quoteOpen = false;
             return doc.RootElement.EnumerateArray()
-                .Select(p => new Ruby(p.GetProperty("t").GetString() ?? "", p.TryGetProperty("a", out var a) ? a.GetString() : null))
+                .Select(p => (Text: p.GetProperty("t").GetString() ?? "", Reading: p.TryGetProperty("a", out var a) ? a.GetString() : null))
+                .Select(p => new Ruby(p.Reading == null ? Punctuated(p.Text, ref quoteOpen) : p.Text, p.Reading))
+                .Where(p => p.Text.Length > 0)
                 .ToList();
         }
         catch
         {
             return [new Ruby(plain, null)];
         }
+    }
+
+    /// <summary>
+    /// The sentence data writes its pieces with Western marks and spaces (". ", ", ", quotes); this puts
+    /// the Japanese ones back. A piece with Latin letters is left as it is.
+    /// </summary>
+    private static string Punctuated(string text, ref bool quoteOpen)
+    {
+        if (text.Any(c => c is >= 'A' and <= 'Z' or >= 'a' and <= 'z')) return text;
+        var result = new System.Text.StringBuilder(text.Length);
+        foreach (var c in text)
+            switch (c)
+            {
+                case ' ': break;
+                case '.': result.Append('。'); break;
+                case ',': result.Append('、'); break;
+                case '!': result.Append('！'); break;
+                case '?': result.Append('？'); break;
+                case '"':
+                    result.Append(quoteOpen ? '」' : '「');
+                    quoteOpen = !quoteOpen;
+                    break;
+                default: result.Append(c); break;
+            }
+        return result.ToString();
     }
 }
 
@@ -244,7 +400,16 @@ public static class Japanese
     public static string ToHiragana(string text) =>
         new(text.Select(c => c is >= '\u30A1' and <= '\u30F6' ? (char)(c - 0x60) : c).ToArray());
 
-    /// <summary>Course text "私[わたし]は" as pieces with their readings: the run of kanji before [ ] takes the reading.</summary>
+    private static bool IsMarkupKanji(char c) => IsKanji(c) || c is '〆' or 'ヶ';
+
+    private static bool IsDigit(char c) => c is >= '0' and <= '9' or >= '０' and <= '９';
+
+    /// <summary>
+    /// Course text "私[わたし]は" as pieces with their readings: the run of kanji before [ ] takes the
+    /// reading. A number written in digits right before the run goes with it, so the reading covers
+    /// number and counter together (14日[じゅうよっか], 1,000円[せんえん]); a number said by itself takes
+    /// a reading too (5[ご]). The same rules as the phone app.
+    /// </summary>
     public static List<Ruby> ParseMarkup(string markup)
     {
         var parts = new List<Ruby>();
@@ -257,7 +422,12 @@ public static class Japanese
             {
                 var end = markup.IndexOf(']', i);
                 var start = plain.Length;
-                while (start > 0 && (IsKanji(plain[start - 1]) || char.IsDigit(plain[start - 1]))) start--;
+                while (start > 0 && IsMarkupKanji(plain[start - 1])) start--;
+                // A separator only between digits: 1,000円 and 1.5倍, not "1．趣旨".
+                while (start > 0 && (IsDigit(plain[start - 1]) ||
+                           (",.，．".Contains(plain[start - 1]) && start > 1 && IsDigit(plain[start - 2]) &&
+                            start < plain.Length && IsDigit(plain[start]))))
+                    start--;
                 if (end > i && start < plain.Length)
                 {
                     var baseText = plain.ToString(start, plain.Length - start);

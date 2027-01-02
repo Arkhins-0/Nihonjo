@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.listening
 
+import com.arkhins.nihonjo.presentation.common.editorial.tintCard
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -79,9 +80,7 @@ private const val ChoiceRatio = 1.25f
 fun ListeningSceneCard(picture: ListeningPicture, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(24.dp)
     Column(
-        modifier = modifier.fillMaxWidth().clip(shape)
-            .background(StudyTint.Dialogue.soft)
-            .border(1.dp, StudyTint.Dialogue.color.copy(alpha = 0.22f), shape)
+        modifier = modifier.fillMaxWidth().tintCard(StudyTint.Dialogue.color, shape)
             .padding(10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -157,7 +156,7 @@ private fun PictureTile(
     Column(
         modifier = modifier.clip(shape)
             .background(colors.container)
-            .border(if (strong) 2.5.dp else 1.5.dp, colors.border, shape)
+            .then(if (strong) Modifier.border(2.5.dp, colors.border, shape) else Modifier)
             .clickable { haptic(Haptic.Tick); onClick() }
             .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

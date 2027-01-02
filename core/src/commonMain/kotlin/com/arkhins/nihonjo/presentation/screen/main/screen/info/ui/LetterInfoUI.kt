@@ -1,6 +1,12 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.info.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
@@ -22,7 +28,8 @@ import com.arkhins.nihonjo.presentation.common.collectAsState
 import com.arkhins.nihonjo.presentation.common.trackList
 import com.arkhins.nihonjo.presentation.common.ui.LocalOrientation
 import com.arkhins.nihonjo.presentation.common.ui.Orientation
-import com.arkhins.nihonjo.presentation.common.ui.kanji.KanjiRadicalUI
+import com.arkhins.nihonjo.presentation.common.ui.kanji.KanjiRadicalTile
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.dialog.SaveWordDialog
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.InfoScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.LetterInfoData
@@ -30,6 +37,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.info.infoScreenExpand
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.infoScreenExpandableSentenceSection
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.infoScreenExpandableVocabSection
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LetterInfoUI(
     letterData: LetterInfoData,
@@ -97,12 +105,25 @@ fun LetterInfoUI(
                     headerCount = radicalsData.radicals.size,
                     expanded = radicalsExpanded,
                     expandedContent = {
-                        items(radicalsData.radicals) {
-                            KanjiRadicalUI(
-                                strokes = radicalsData.strokes,
-                                radicalDetails = it,
-                                onRadicalClick = onFuriganaClick
-                            )
+                        item {
+                            // The parts as tiles, two to a row; a last odd one takes the whole row.
+                            FlowRow(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp),
+                                maxItemsInEachRow = 2
+                            ) {
+                                radicalsData.radicals.forEach {
+                                    KanjiRadicalTile(
+                                        strokes = radicalsData.strokes,
+                                        radicalDetails = it,
+                                        onRadicalClick = onFuriganaClick,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                            }
                         }
 
                     }

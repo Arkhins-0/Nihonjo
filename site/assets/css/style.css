@@ -1,6 +1,7 @@
 /* Nihonjo website.
-   The look of the app and its share card: deep red bands, a warm cream page, the app's
-   colours for each part (kanji red, words blue, grammar violet, listening green, amber),
+   The look of the app: flat colour. Solid rose bands, a warm cream page, solid blocks for the
+   numbers and the main choices, soft tinted cards for the rest, the app's colours for each part
+   (kanji red, words blue, grammar violet, listening green, amber). No shadows, no outlines,
    rounded corners everywhere, Plus Jakarta Sans with Noto Sans JP, and one word in marker. */
 
 :root {
@@ -11,10 +12,14 @@
   --faint: #8b8086;
   --line: #f0e4dd;
 
-  --red: #d7263d;
+  /* A plain card: one tone under the page, as the app's grouped lists are. */
+  --plain: #f8ece5;
+  --plain-deep: #f2e2d9;
+
+  /* The app's rose accent. The bands are one flat colour. */
+  --red: #c2102f;
   --red-deep: #9e0f28;
-  --red-band: linear-gradient(135deg, #b3132e, #8e0b24);
-  --red-glow: radial-gradient(700px 520px at 88% 30%, rgba(255, 107, 91, 0.5), transparent 70%);
+  --red-band: #c2102f;
   --pink: #ffd7d0;
 
   --kanji: #e8304f;   --kanji-soft: #fde8ec;
@@ -27,7 +32,6 @@
   --n5: #22a06b; --n4: #2f7bf6; --n3: #8a5cf6; --n2: #f2a516; --n1: #e8304f;
 
   --radius-sm: 12px;
-  --shadow: 0 1px 2px rgba(30, 26, 28, 0.04), 0 8px 24px rgba(30, 26, 28, 0.06);
 
   --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-jp: "Noto Sans JP", "Plus Jakarta Sans", system-ui, sans-serif;
@@ -81,13 +85,13 @@ code {
 }
 .btn:active { transform: translateY(1px); }
 .btn svg { width: 18px; height: 18px; }
-.btn-primary { background: var(--red); color: #fff; box-shadow: 0 6px 18px rgba(215, 38, 61, 0.28); }
+.btn-primary { background: var(--red); color: #fff; }
 .btn-primary:hover { background: var(--red-deep); color: #fff; }
-.btn-secondary { background: var(--surface); color: var(--ink); border: 2px solid var(--line); }
-.btn-secondary:hover { border-color: #e2d2c9; color: var(--ink); }
+.btn-secondary { background: var(--plain-deep); color: var(--ink); }
+.btn-secondary:hover { background: #ead7cc; color: var(--ink); }
 .btn-danger { background: #c0182f; color: #fff; }
 .btn-danger:hover { background: #9e0f28; color: #fff; }
-.btn-light { background: #fff; color: var(--red-deep); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22); }
+.btn-light { background: #fff; color: var(--red-deep); }
 .btn-light:hover { background: #fff3f0; color: var(--red-deep); }
 .btn-glass { background: rgba(0, 0, 0, 0.26); color: #fff; }
 .btn-glass:hover { background: rgba(0, 0, 0, 0.38); color: #fff; }
@@ -146,7 +150,7 @@ code {
 .nav-links a.nav-cta:hover { background: var(--red-deep); }
 .menu-toggle {
   display: none; width: 44px; height: 44px; border-radius: var(--radius-sm);
-  border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+  border: 0; background: var(--plain-deep); color: var(--ink);
   align-items: center; justify-content: center; cursor: pointer;
 }
 
@@ -154,7 +158,7 @@ code {
 
 .band {
   position: relative; overflow: hidden; isolation: isolate;
-  background: var(--red-glow), var(--red-band);
+  background: var(--red-band);
   color: #fff;
 }
 .band a:not(.btn) { color: #fff; }
@@ -166,7 +170,7 @@ code {
 .band-jp { color: var(--pink); font-family: var(--font-jp); font-weight: 700; font-size: 30px; letter-spacing: 0.08em; }
 
 /* Home hero */
-.hero { padding: 72px 0 128px; }
+.hero { padding: 72px 0 80px; }
 .band-svg { width: 640px; height: 640px; right: -60px; }
 .band-svg path { fill: none; stroke: rgba(255, 255, 255, 0.11); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .hero-grid { display: grid; grid-template-columns: 1.3fr 0.8fr; gap: 48px; align-items: center; }
@@ -180,11 +184,10 @@ code {
 .board {
   margin: 0; background: #fff; color: var(--ink);
   border-radius: 30px; padding: 22px;
-  box-shadow: 0 30px 60px rgba(60, 0, 12, 0.35);
   transform: rotate(1.5deg);
 }
 .board-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.tile { aspect-ratio: 1; border-radius: 18px; background: var(--bg); border: 2px solid var(--line); padding: 8px; }
+.tile { aspect-ratio: 1; border-radius: 18px; background: var(--plain); padding: 8px; }
 .tile svg { width: 100%; height: 100%; }
 .tile path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .tile .guide { stroke: #e7d6cc; stroke-width: 0.8; stroke-dasharray: 2 2.5; }
@@ -210,12 +213,15 @@ code {
 .replay:hover { background: #fbd5dd; }
 .replay svg { width: 16px; height: 16px; }
 
-/* The numbers under the hero, as coloured tiles over the band's edge. */
-.stats { position: relative; z-index: 2; margin-top: -64px; }
+/* The numbers under the hero: the figure first and big, each on a solid block of its colour,
+   as the app sets its counts. */
+.stats { margin-top: 14px; }
 .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-.stat { background: var(--surface); border-radius: 22px; padding: 18px 20px; box-shadow: var(--shadow); border-top: 5px solid var(--c); }
-.stat b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: var(--c); line-height: 1.15; }
-.stat span { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.stat { background: var(--c); color: #fff; border-radius: 22px; padding: 18px 20px 20px; }
+.stat b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+.stat span { display: block; font-size: 14px; font-weight: 700; color: rgba(255, 255, 255, 0.9); margin-top: 4px; line-height: 1.35; }
+/* A shade deeper than the tints elsewhere, so the small white line under each figure reads well. */
+.stat.k { --c: #cf1f3f; } .stat.w { --c: #2368d8; } .stat.g { --c: #7446e8; } .stat.l { --c: #178356; } .stat.a { --c: #a86a00; }
 
 /* ---------- Sections ---------- */
 
@@ -241,14 +247,14 @@ code {
 
 /* How a day goes: four tinted cards, each with a small piece of the app. */
 .vignettes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.vignette { background: var(--soft); border: 1.5px solid color-mix(in srgb, var(--c) 22%, transparent); border-radius: 28px; padding: 22px 24px 26px; }
+.vignette { background: var(--soft); border-radius: 28px; padding: 22px 24px 26px; }
 .vignette h3 { font-size: 23px; font-weight: 800; margin-top: 20px; }
 .vignette p { color: var(--muted); margin-top: 8px; }
-.vignette-ui { background: #fff; border-radius: 20px; padding: 18px; min-height: 152px; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 2px 10px rgba(30, 26, 28, 0.05); }
+.vignette-ui { background: #fff; border-radius: 20px; padding: 18px; min-height: 152px; display: flex; flex-direction: column; justify-content: center; }
 .ui-label { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c); }
 
 .ui-write { display: flex; align-items: center; gap: 18px; }
-.ui-tile { width: 112px; height: 112px; flex: none; background: var(--bg); border-radius: 16px; border: 2px solid var(--line); }
+.ui-tile { width: 112px; height: 112px; flex: none; background: var(--plain); border-radius: 16px; }
 .ui-tile path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ui-tile .guide { stroke: #e7d6cc; stroke-width: 0.8; stroke-dasharray: 2 2.5; }
 .ui-tile .done { stroke: var(--ink); stroke-width: 4.4; }
@@ -266,7 +272,7 @@ code {
 .pill.hard { color: #b56d00; }
 .pill.good { color: var(--green); }
 .pill.easy { color: var(--words); }
-.pill.is-picked { background: var(--green); color: #fff; box-shadow: 0 4px 12px rgba(34, 160, 107, 0.3); }
+.pill.is-picked { background: var(--green); color: #fff; }
 
 .ui-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .ui-path li { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--muted); }
@@ -280,14 +286,19 @@ code {
 .ui-path .bar i { display: block; height: 100%; background: var(--n4); border-radius: 4px; }
 .ui-foot { font-size: 13px; font-weight: 700; color: var(--faint); margin-top: 10px; }
 
-.ui-done { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--green); }
-.ui-done svg { width: 22px; height: 22px; }
+.ui-done { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--green); }
+/* The app stamps a finished part 済, "done". */
+.ui-stamp {
+  display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px;
+  background: var(--green); color: #fff; font-family: var(--font-jp); font-weight: 700; font-size: 18px;
+  transform: rotate(-8deg);
+}
 .ui-more-btn { display: block; margin-top: 14px; padding: 12px 16px; border-radius: 14px; background: var(--amber); color: #fff; font-weight: 800; }
 .ui-more-btn small { display: block; font-weight: 600; font-size: 13px; opacity: 0.92; }
 
 /* What's inside: the parts, as tiles in their colours. */
 .parts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.part { background: var(--soft); border: 1.5px solid color-mix(in srgb, var(--c) 22%, transparent); border-radius: 24px; padding: 20px; }
+.part { background: var(--soft); border-radius: 24px; padding: 20px; }
 .part .glyph-tile { width: 52px; height: 52px; font-size: 22px; border-radius: 15px; }
 .part h3 { font-size: 20px; font-weight: 800; margin-top: 16px; }
 .part p { font-size: 15px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
@@ -312,25 +323,25 @@ code {
 .platforms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .platform {
   display: flex; flex-direction: column; gap: 14px;
-  background: var(--surface); border: 2px solid var(--line); border-radius: 24px; padding: 22px;
+  background: var(--plain); border-radius: 24px; padding: 22px;
   color: var(--ink); text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease;
 }
-.platform:hover { border-color: var(--c); color: var(--ink); transform: translateY(-2px); }
+.platform:hover { background: var(--soft); color: var(--ink); }
 .os-icon { display: grid; place-items: center; flex: none; }
-.platform .os-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--soft); color: var(--c); }
+.platform .os-icon { width: 48px; height: 48px; flex: none; border-radius: 14px; background: var(--c); color: #fff; }
 .platform .os-icon svg { width: 26px; height: 26px; }
 .platform strong { font-size: 20px; font-weight: 800; }
 .platform span { color: var(--muted); font-size: 15px; line-height: 1.5; flex: 1; }
-.platform em { font-style: normal; align-self: flex-start; font-weight: 800; font-size: 13px; padding: 5px 10px; border-radius: 9px; background: var(--soft); color: var(--c); }
+.platform em { font-style: normal; align-self: flex-start; font-weight: 800; font-size: 13px; padding: 5px 10px; border-radius: 9px; background: var(--surface); color: var(--c); }
 .os-note { margin-top: 14px; color: var(--faint); font-size: 15px; }
 
 /* FAQ */
 .faq-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: start; }
 .faq-layout .section-head { margin-bottom: 0; position: sticky; top: 100px; }
 .faq { display: grid; gap: 10px; }
-.faq details { background: var(--surface); border: 2px solid var(--line); border-radius: 20px; }
-.faq details[open] { border-color: #f3c9c3; }
+.faq details { background: var(--plain); border-radius: 20px; }
+.faq details[open] { background: var(--kanji-soft); }
 .faq summary {
   list-style: none; cursor: pointer; padding: 18px 22px; font-weight: 800; font-size: 18px;
   display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -338,9 +349,9 @@ code {
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
   content: "+"; flex: none; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
-  background: var(--kanji-soft); color: var(--red); font-size: 20px; font-weight: 700;
+  background: var(--surface); color: var(--red); font-size: 20px; font-weight: 700;
 }
-.faq details[open] summary::after { content: "−"; }
+.faq details[open] summary::after { content: "−"; background: var(--red); color: #fff; }
 .faq .answer { padding: 0 22px 20px; color: var(--muted); }
 
 /* Closing band */
@@ -360,7 +371,7 @@ code {
 .page-hero .band-title { font-size: clamp(42px, 6vw, 68px); font-weight: 800; letter-spacing: -0.04em; margin-top: 8px; }
 .page-hero p { font-size: 19px; font-weight: 600; margin-top: 14px; max-width: 36em; }
 .page-body { position: relative; z-index: 2; margin-top: -64px; padding-bottom: 96px; }
-.card { background: var(--surface); border-radius: 28px; box-shadow: var(--shadow); padding: 32px; }
+.card { background: var(--surface); border-radius: 28px; padding: 32px; }
 
 .message { padding: 14px 18px; border-radius: 14px; font-weight: 600; font-size: 15px; margin: 0 0 16px; }
 .message.info { background: var(--words-soft); color: #1c56b5; }
@@ -368,26 +379,31 @@ code {
 
 /* Downloads */
 .dl-version { margin: 0 0 16px; }
-.chip { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border-radius: var(--radius-sm); padding: 9px 14px; font-weight: 700; font-size: 15px; box-shadow: var(--shadow); }
+.chip { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border-radius: var(--radius-sm); padding: 9px 14px; font-weight: 700; font-size: 15px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
 .dl-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
 .dl-row {
   display: grid; grid-template-columns: auto 1fr; gap: 16px 18px; align-items: center;
-  background: var(--surface); border-radius: 26px; padding: 24px; box-shadow: var(--shadow);
+  background: var(--plain); border-radius: 26px; padding: 24px;
 }
-.dl-row .os-icon { width: 56px; height: 56px; border-radius: 16px; background: var(--soft); color: var(--c); }
+.dl-row .os-icon { width: 56px; height: 56px; border-radius: 16px; background: var(--c); color: #fff; }
+.dl-row .btn-secondary { background: var(--surface); }
+.dl-row .btn-secondary:hover { background: var(--soft); }
 .dl-row .os-icon svg { width: 30px; height: 30px; }
 .dl-row h2 { font-size: 22px; font-weight: 800; }
 .dl-row p { color: var(--muted); font-size: 15px; margin-top: 4px; }
 .dl-row .btn { grid-column: 1 / -1; }
-.dl-row.featured { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; padding: 30px; box-shadow: 0 20px 44px rgba(60, 0, 12, 0.18); }
+/* The one solid block of the page: the download most people want. It sits over the band's edge,
+   so it is in the ink colour, not the band's rose. */
+.dl-row.featured { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; padding: 30px; background: var(--ink); color: #fff; }
+.dl-row.featured p { color: #d9d0d3; }
 .dl-row.featured .os-icon { background: var(--red); color: #fff; width: 68px; height: 68px; border-radius: 18px; }
 .dl-row.featured .os-icon svg { width: 36px; height: 36px; }
 .dl-row.featured h2 { font-size: 30px; }
 .dl-row.featured p { font-size: 17px; }
 .dl-row.featured .btn { grid-column: auto; }
 .notes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 40px; }
-.note { background: var(--soft); border-radius: 24px; padding: 24px; border: 1.5px solid color-mix(in srgb, var(--c) 20%, transparent); }
+.note { background: var(--soft); border-radius: 24px; padding: 24px; }
 .note h3 { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
 .note h3 .glyph-tile { width: 34px; height: 34px; font-size: 16px; border-radius: 10px; }
 .note ol { margin: 12px 0 0; padding-left: 22px; color: var(--muted); }
@@ -398,9 +414,9 @@ code {
 .credits-block h2 { font-size: 28px; font-weight: 800; display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
 .maker {
   display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center;
-  background: var(--bg); border-radius: 22px; padding: 20px; text-decoration: none; color: var(--ink);
+  background: var(--plain); border-radius: 22px; padding: 20px; text-decoration: none; color: var(--ink);
 }
-.maker:hover { color: var(--ink); background: #fbefe8; }
+.maker:hover { color: var(--ink); background: var(--plain-deep); }
 .maker-logo { width: 88px; height: 88px; border-radius: 22px; }
 .maker-text { display: grid; gap: 2px; }
 .maker-eyebrow { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
@@ -456,7 +472,7 @@ code {
 .link-btn:hover { color: var(--red-deep); text-decoration: underline; }
 .stack { display: grid; gap: 10px; }
 .auth-card .message { text-align: left; margin-top: 16px; margin-bottom: 0; }
-.account-row { display: flex; align-items: center; gap: 14px; text-align: left; background: var(--bg); border-radius: 18px; padding: 14px; }
+.account-row { display: flex; align-items: center; gap: 14px; text-align: left; background: var(--plain); border-radius: 18px; padding: 14px; }
 .account-row:empty { display: none; }
 .avatar { width: 44px; height: 44px; border-radius: 12px; flex: none; display: grid; place-items: center; overflow: hidden; background: var(--red); color: #fff; font-weight: 800; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -470,7 +486,7 @@ code {
 .inline-field .btn { flex: none; height: 50px; }
 .photo-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
 .photo-actions .btn { flex: 1; cursor: pointer; }
-.ways { margin-top: 26px; padding: 20px; border-radius: 22px; background: var(--bg); border: 2px solid var(--line); text-align: left; }
+.ways { margin-top: 26px; padding: 20px; border-radius: 22px; background: var(--plain); text-align: left; }
 .ways h2 { font-size: 20px; font-weight: 800; }
 .ways .sub { margin-top: 4px; font-size: 15px; }
 .way { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; min-height: 44px; }
@@ -507,7 +523,7 @@ code {
 .footer-coffee:hover { transform: translateY(-2px); }
 /* Support: one red card, like the closing band, with the GitHub Sponsors and coffee buttons */
 .support-card { position: relative; overflow: hidden; display: flex; align-items: center; flex-wrap: wrap; gap: 24px 28px;
-  max-width: 920px; padding: 32px 34px; border-radius: 28px; color: #fff; background: var(--red-glow), var(--red-band); }
+  max-width: 920px; padding: 32px 34px; border-radius: 28px; color: #fff; background: var(--red-band); }
 .support-glyph { position: absolute; right: -10px; top: -40px; font-family: var(--font-jp); font-weight: 700; font-size: 220px;
   line-height: 1; color: rgba(255, 255, 255, 0.08); pointer-events: none; }
 .support-who { display: flex; align-items: center; gap: 16px; flex: 1 1 340px; position: relative; }
@@ -541,12 +557,12 @@ code {
   .nav-links {
     display: none; position: absolute; top: 70px; left: 0; right: 0;
     flex-direction: column; align-items: stretch; gap: 2px;
-    background: var(--surface); border-radius: 20px; padding: 10px; box-shadow: 0 20px 40px rgba(30, 26, 28, 0.16);
+    background: var(--surface); border-radius: 20px; padding: 10px; border: 2px solid var(--plain-deep);
   }
   .nav-links.open { display: flex; }
   .nav-links a { padding: 12px 14px; }
   .nav-links a.nav-cta { margin: 6px 0 0; text-align: center; }
-  .hero { padding: 48px 0 104px; }
+  .hero { padding: 48px 0 56px; }
   .band-svg { width: 420px; height: 420px; right: -140px; top: 28%; }
   .band-jp { font-size: 22px; }
   .hero .lead { font-size: 17px; }
@@ -579,7 +595,7 @@ code {
   .nav-links a.nav-cta { padding: 12px 22px; }
 
   /* The hero fills the first screen, with the writing board as large as the headline. */
-  .hero { min-height: calc(100vh - 80px - 40px); display: flex; align-items: center; padding: 72px 0 150px; }
+  .hero { min-height: calc(100vh - 80px - 150px); display: flex; align-items: center; padding: 72px 0 88px; }
   .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 72px; width: 100%; }
   .hero h1 { font-size: clamp(72px, 6.6vw, 108px); }
   .hero .lead { font-size: 22px; max-width: 30em; }
@@ -589,8 +605,8 @@ code {
   .board-caption { font-size: 16px; }
   .band-svg { width: 820px; height: 820px; right: -120px; }
 
-  .stat { padding: 22px 26px; }
-  .stat b { font-size: 32px; }
+  .stat { padding: 20px 24px 22px; }
+  .stat b { font-size: 40px; }
   .stat span { font-size: 15px; }
 
   /* Home sections: the heading stays on the left while its content scrolls past on the right. */

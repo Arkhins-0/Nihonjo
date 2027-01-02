@@ -99,7 +99,12 @@ sealed interface LetterPracticeReviewState {
         val studyWriterState: CharacterWriterState?,
         val reviewWriterState: CharacterWriterState,
         /** A new character: taught in steps (meet it, its readings, its words) before it is written. */
-        val isLesson: Boolean = false
+        val isLesson: Boolean = false,
+        /**
+         * "Write from the picture": this review shows the kanji's picture, where it has one, beside
+         * its meaning, so the kanji is recalled from the picture it was learned with.
+         */
+        val fromPicture: Boolean = false
     ) : LetterPracticeReviewState {
         val lessonPending = mutableStateOf(isLesson)
         val isStudyMode = mutableStateOf(value = studyWriterState != null)
@@ -114,7 +119,13 @@ sealed interface LetterPracticeReviewState {
         val answers: PracticeAnswers,
         val revealed: MutableState<Boolean> = mutableStateOf(false),
         /** A new character being taught: everything is shown and "Got it" moves on; no grade yet. */
-        val isLesson: Boolean = false
+        val isLesson: Boolean = false,
+        /**
+         * "Spot the twin": the kanji and the ones it is mixed up with, in a mixed order. When not
+         * empty the card asks the other way round: the meaning and readings show, and the kanji is
+         * picked among these. It is graded with the same four buttons.
+         */
+        val twins: List<String> = emptyList()
     ) : LetterPracticeReviewState
 
 }

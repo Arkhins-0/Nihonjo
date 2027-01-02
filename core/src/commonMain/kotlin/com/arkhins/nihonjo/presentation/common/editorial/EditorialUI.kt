@@ -42,6 +42,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
@@ -64,8 +70,8 @@ import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 val EditorialMargin = 24.dp
 
 /**
- * Page opening: a small rose line above a large title, with [glyph] printed
- * big and faint behind the right side.
+ * Page opening: a small accent line over a large title, and the page's kanji on a solid tag of
+ * the accent at the right. Two kanji are set one under the other, like the label on a book's spine.
  */
 @Composable
 fun EditorialHeader(
@@ -79,41 +85,12 @@ fun EditorialHeader(
     badge: String? = null,
     trailing: @Composable RowScope.() -> Unit = {}
 ) {
-    Box(modifier.fillMaxWidth().clipToBounds()) {
-        // The glyph only decorates: it takes the header's size and never adds to it.
-        // It shrinks to fit, so wide labels like "N5" stay whole instead of running off the edge.
-        BoxWithConstraints(Modifier.matchParentSize()) {
-            val measurer = rememberTextMeasurer()
-            val density = LocalDensity.current
-            val family = MaterialTheme.japaneseFontFamily
-            val fullSize = 150.sp
-            val inset = 12.dp
-            val fontSize = remember(glyph, maxWidth, maxHeight, family) {
-                val style = TextStyle(fontSize = fullSize, lineHeight = fullSize, fontFamily = family, fontWeight = FontWeight.Bold)
-                val measured = measurer.measure(glyph, style, maxLines = 1, softWrap = false).size
-                with(density) {
-                    val widthScale = (maxWidth * 0.6f).toPx() / measured.width
-                    val heightScale = (maxHeight - 8.dp).toPx() / measured.height
-                    fullSize * minOf(1f, widthScale, heightScale).coerceAtLeast(0.3f)
-                }
-            }
-            Text(
-                text = glyph,
-                fontSize = fontSize,
-                lineHeight = fontSize,
-                fontFamily = family,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f),
-                maxLines = 1,
-                softWrap = false,
-                modifier = Modifier.align(Alignment.TopEnd)
-                    .wrapContentSize(align = Alignment.TopEnd, unbounded = true)
-                    .offset(x = -inset, y = 4.dp)
-            )
-        }
-        Column(
-            modifier = Modifier.padding(start = margin, end = 12.dp, top = topPadding, bottom = 16.dp)
-        ) {
+    Row(
+        modifier = modifier.fillMaxWidth()
+            .padding(start = margin, end = EditorialMargin - 4.dp, top = topPadding, bottom = 18.dp),
+        verticalAlignment = Alignment.Top
+    ) {
+        Column(Modifier.weight(1f)) {
             if (eyebrow != null) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -127,34 +104,72 @@ fun EditorialHeader(
                         Text(
                             text = badge,
                             style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
+                            fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier
-                                .clip(RoundedCornerShape(50))
-                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f))
-                                .padding(horizontal = 8.dp, vertical = 2.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+                                .padding(horizontal = 10.dp, vertical = 3.dp)
                         )
                     }
                 }
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(2.dp))
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = title,
-                    fontSize = 40.sp,
-                    lineHeight = 44.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-1.2).sp,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.weight(1f)
-                )
-                trailing()
-            }
+            Text(
+                text = title,
+                fontSize = 38.sp,
+                lineHeight = 42.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-1.2).sp,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+        }
+        trailing()
+        if (glyph.isNotBlank()) {
+            Spacer(Modifier.width(12.dp))
+            HeaderTag(glyph)
         }
     }
 }
 
-/** A section label: the Japanese word in rose, the English in quiet capitals, then a hairline. */
+/**
+ * The page's kanji on a solid tag of the accent. Kanji stand one under the other; a label in
+ * letters, like "N5", stays on one line.
+ */
+@Composable
+private fun HeaderTag(glyph: String) {
+    val kanji = glyph.none { it.code < 0x2E80 }
+    // The same deep accent as the page's hero block, so white sits on it in every theme.
+    val ink = Color.White
+    Column(
+        modifier = Modifier
+            .clip(RoundedCornerShape(18.dp))
+            .background(accentBlockColor())
+            .then(
+                if (kanji) Modifier.width(52.dp).heightIn(min = 52.dp).padding(vertical = 9.dp)
+                else Modifier.heightIn(min = 52.dp).padding(horizontal = 14.dp)
+            ),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        if (kanji) {
+            glyph.forEach { letter ->
+                Text(
+                    text = letter.toString(),
+                    fontFamily = MaterialTheme.japaneseFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 26.sp,
+                    lineHeight = 31.sp,
+                    color = ink
+                )
+            }
+        } else {
+            Text(text = glyph, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = ink, maxLines = 1)
+        }
+    }
+}
+
+/** A section label: its name set bold, with the Japanese word after it in the accent. */
 @Composable
 fun EditorialSection(
     english: String,
@@ -164,25 +179,41 @@ fun EditorialSection(
     trailing: @Composable RowScope.() -> Unit = {}
 ) {
     Row(
-        modifier = modifier.fillMaxWidth().padding(start = margin, end = margin, top = 24.dp, bottom = 10.dp),
+        modifier = modifier.fillMaxWidth().padding(start = margin, end = margin, top = 26.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(
-            text = japanese,
-            fontFamily = MaterialTheme.japaneseFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 15.sp,
-            color = MaterialTheme.colorScheme.primary
-        )
-        Text(
-            text = english.uppercase(),
-            style = MaterialTheme.typography.labelMedium,
-            letterSpacing = 1.4.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        HorizontalDivider(Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
+        SectionWords(english, japanese, Modifier.weight(1f))
         trailing()
+    }
+}
+
+/** The words of a section label, shared by the plain and the collapsible one. */
+@Composable
+private fun SectionWords(english: String, japanese: String, modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            text = english,
+            fontSize = 20.sp,
+            lineHeight = 26.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.3).sp,
+            color = MaterialTheme.colorScheme.onBackground,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f, fill = false)
+        )
+        if (japanese.isNotBlank()) {
+            Text(
+                text = japanese,
+                fontFamily = MaterialTheme.japaneseFontFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = 14.sp,
+                maxLines = 1,
+                softWrap = false,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
     }
 }
 
@@ -208,19 +239,7 @@ fun EditorialCollapsibleSection(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text(
-            text = japanese,
-            fontFamily = MaterialTheme.japaneseFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 15.sp,
-            color = MaterialTheme.colorScheme.primary
-        )
-        Text(
-            text = english.uppercase(),
-            style = MaterialTheme.typography.labelMedium,
-            letterSpacing = 1.4.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        SectionWords(english, japanese, Modifier.weight(1f, fill = false))
         if (count != null) {
             Text(
                 text = count.toString(),
@@ -232,7 +251,7 @@ fun EditorialCollapsibleSection(
                     .padding(horizontal = 8.dp, vertical = 2.dp)
             )
         }
-        HorizontalDivider(Modifier.weight(1f), color = MaterialTheme.colorScheme.outlineVariant)
+        Spacer(Modifier.weight(1f))
         Icon(
             imageVector = if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
             contentDescription = if (expanded) "Collapse" else "Expand",
@@ -261,20 +280,15 @@ fun EditorialChip(text: String, modifier: Modifier = Modifier, emphasis: Boolean
 
 enum class TileState { Open, Done, Locked }
 
-/** A kanji standing in for an icon: outlined while open, filled once done. */
+/** A kanji standing in for an icon: quiet while open, filled with the accent once done. */
 @Composable
 fun KanjiTile(glyph: String, state: TileState = TileState.Open, size: Int = 52) {
-    val primary = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape((size * 0.28f).dp)
+    if (state != TileState.Open) {
+        GlyphTile(glyph, accentBlockColor(), size.dp, locked = state == TileState.Locked)
+        return
+    }
     Box(
-        modifier = Modifier.size(size.dp).clip(shape)
-            .then(
-                when (state) {
-                    TileState.Done -> Modifier.background(primary.copy(alpha = 0.16f))
-                    TileState.Open -> Modifier.border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, shape)
-                    TileState.Locked -> Modifier.background(MaterialTheme.colorScheme.surfaceContainer)
-                }
-            ),
+        modifier = Modifier.size(size.dp).clip(RoundedCornerShape((size * 0.3f).dp)).background(plainCardColor()),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -282,11 +296,9 @@ fun KanjiTile(glyph: String, state: TileState = TileState.Open, size: Int = 52) 
             fontFamily = MaterialTheme.japaneseFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = (size * 0.5f).sp,
-            color = when (state) {
-                TileState.Done -> primary
-                TileState.Open -> MaterialTheme.colorScheme.onSurface
-                TileState.Locked -> MaterialTheme.colorScheme.outline
-            }
+            maxLines = 1,
+            softWrap = false,
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }
@@ -334,7 +346,7 @@ fun EditorialRow(
         }
         when {
             trailing != null -> trailing()
-            state == TileState.Done -> Icon(Icons.Rounded.Check, "Done", Modifier.size(22.dp), MaterialTheme.colorScheme.primary)
+            state == TileState.Done -> DoneStamp(MaterialTheme.colorScheme.primary, size = 26.dp)
             state == TileState.Locked -> Icon(Icons.Rounded.Lock, "Locked", Modifier.size(18.dp), MaterialTheme.colorScheme.outline)
             onClick != null -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), MaterialTheme.colorScheme.outline)
         }
@@ -394,7 +406,7 @@ fun EditorialStartButton(
     }
 }
 
-/** Section tabs set as words: the current one bold with a short rose underline. */
+/** Section tabs as pills: the current one solid in the accent, the others quiet. */
 @Composable
 fun <T> EditorialTabs(
     options: List<T>,
@@ -406,28 +418,22 @@ fun <T> EditorialTabs(
     val haptic = rememberHaptic()
     Row(
         modifier = modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
-            .padding(horizontal = EditorialMargin - 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         options.forEach { option ->
             val isSelected = option == selected
-            Column(
-                modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable { haptic(Haptic.Tick); onSelect(option) }
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
-                horizontalAlignment = Alignment.Start
-            ) {
-                Text(
-                    text = label(option),
-                    fontSize = 17.sp,
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-                    color = if (isSelected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(6.dp))
-                Box(
-                    Modifier.width(20.dp).height(3.dp).clip(CircleShape)
-                        .background(if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent)
-                )
-            }
+            Text(
+                text = label(option),
+                fontSize = 15.sp,
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
+                color = if (isSelected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                modifier = Modifier.clip(CircleShape)
+                    .background(if (isSelected) MaterialTheme.colorScheme.primary else plainCardColor())
+                    .clickable { haptic(Haptic.Tick); onSelect(option) }
+                    .padding(horizontal = 18.dp, vertical = 9.dp)
+            )
         }
     }
 }
@@ -496,10 +502,7 @@ fun LevelPath(
                     modifier = when (node.state) {
                         LevelNodeState.Done -> circle.background(primary)
                         LevelNodeState.Current -> circle.background(primary)
-                            .border(3.dp, primary.copy(alpha = 0.35f), CircleShape)
-
-                        LevelNodeState.Locked -> circle.background(primary.copy(alpha = 0.14f))
-                            .border(1.5.dp, primary.copy(alpha = 0.35f), CircleShape)
+                        LevelNodeState.Locked -> circle.background(primary.copy(alpha = 0.18f))
                     },
                     contentAlignment = Alignment.Center
                 ) {

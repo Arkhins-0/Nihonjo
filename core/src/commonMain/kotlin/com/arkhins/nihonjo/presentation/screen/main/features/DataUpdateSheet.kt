@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.features
 
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -138,80 +139,22 @@ fun DataUpdateSheet(
                 .padding(horizontal = EditorialMargin).padding(top = 8.dp, bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            val tint = content.tint
-            Column(
-                modifier = Modifier.fillMaxWidth()
-                    .softCard(tint, RoundedCornerShape(22.dp))
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    Box(
-                        modifier = Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(tint.color),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = content.glyph,
-                            fontFamily = MaterialTheme.japaneseFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 28.sp,
-                            color = Color.White
-                        )
-                    }
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = "STUDY DATA  データ",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.2.sp,
-                            color = tint.color
-                        )
-                        Text(
-                            text = content.title,
-                            fontSize = 22.sp,
-                            lineHeight = 26.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                }
-                Text(
-                    text = content.message,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                content.progress?.let { progress ->
-                    LinearProgressIndicator(
-                        progress = { progress },
-                        modifier = Modifier.fillMaxWidth().height(6.dp),
-                        color = tint.color,
-                        trackColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                        strokeCap = StrokeCap.Round
-                    )
-                    Text(
-                        text = "${(progress * 100).roundToInt()}%",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = tint.color
-                    )
-                }
-            }
+            SheetStatusBlock(
+                tint = content.tint,
+                glyph = content.glyph,
+                eyebrow = "Study data  データ",
+                title = content.title,
+                message = content.message,
+                progress = content.progress,
+                note = content.progress?.let { "${(it * 100).roundToInt()}%" }
+            )
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 content.primary?.let { (label, action) ->
                     InvertedButton(onClick = action, modifier = Modifier.fillMaxWidth()) { Text(label) }
                 }
                 content.secondary?.let { (label, action) ->
-                    OutlinedButton(
-                        onClick = action,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                        shape = CircleShape,
-                        border = BorderStroke(1.dp, tint.color.copy(alpha = 0.45f))
-                    ) {
-                        Text(label, fontWeight = FontWeight.Bold, color = tint.color)
-                    }
+                    SheetQuietButton(label, action)
                 }
             }
         }

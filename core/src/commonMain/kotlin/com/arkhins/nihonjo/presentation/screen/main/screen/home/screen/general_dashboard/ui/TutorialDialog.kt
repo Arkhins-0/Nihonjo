@@ -2,6 +2,20 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_
 
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.PartRow
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.ProgressRing
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.levelTint
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -174,8 +188,12 @@ private fun TutorialSection(
     content: @Composable ColumnScope.() -> Unit
 ) {
     EditorialSection(english, japanese)
+    // Each part on one plain card, so the page reads as a set of short topics.
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin),
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp)
+            .plainCard(RoundedCornerShape(26.dp))
+            .padding(horizontal = 18.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         content = content
     )
@@ -189,40 +207,76 @@ private fun TutorialSection(
 private fun StudyTabSample() {
     Column(
         modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin),
-            verticalAlignment = Alignment.Bottom
+        // Today in one solid block: what comes next, a ring for the day, and Start.
+        HeroBlock(
+            color = accentBlockColor(),
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
         ) {
-            Text(
-                "JLPT N4",
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f)
-            )
-            Text(
-                "120 days to the exam",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+            Row(verticalAlignment = Alignment.Top) {
+                Column(Modifier.weight(1f)) {
+                    BlockEyebrow("Today")
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = "Write kanji",
+                        fontSize = 30.sp,
+                        lineHeight = 34.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.8).sp,
+                        color = Color.White
+                    )
+                    Text(
+                        text = "3 new · 4 parts left",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White.copy(alpha = 0.88f),
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+                Spacer(Modifier.width(14.dp))
+                ProgressRing(fraction = 2f / 6f, color = Color.White, track = Color.White.copy(alpha = 0.24f)) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("2/6", fontSize = 18.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        Text("parts", style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.82f))
+                    }
+                }
+            }
+            Spacer(Modifier.height(18.dp))
+            HeroPill("Start")
+        }
+        // The goal: the level, the days left, and the path of levels.
+        Column(
+            modifier = Modifier.fillMaxWidth()
+                .padding(horizontal = EditorialMargin - 8.dp)
+                .plainCard(RoundedCornerShape(28.dp))
+                .padding(horizontal = 18.dp, vertical = 16.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    BlockEyebrow("Goal", MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("JLPT N4", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                }
+                Figure("120", "days to the exam", color = levelTint("N4").color)
+            }
+            Spacer(Modifier.height(16.dp))
+            LevelPath(
+                listOf(
+                    LevelNode("N5", LevelNodeState.Done, 1f),
+                    LevelNode("N4", LevelNodeState.Current, 0.4f),
+                    LevelNode("N3", LevelNodeState.Locked, 0f),
+                    LevelNode("N2", LevelNodeState.Locked, 0f),
+                    LevelNode("N1", LevelNodeState.Locked, 0f)
+                ),
+                margins = false
             )
         }
-        LevelPath(
-            listOf(
-                LevelNode("N5", LevelNodeState.Done, 1f),
-                LevelNode("N4", LevelNodeState.Current, 0.4f),
-                LevelNode("N3", LevelNodeState.Locked, 0f),
-                LevelNode("N2", LevelNodeState.Locked, 0f),
-                LevelNode("N1", LevelNodeState.Locked, 0f)
-            )
-        )
-        EditorialStartButton(title = "Start", detail = "Write kanji next · 4 parts left", onClick = { })
-        // The parts in their colours, as on the Study tab.
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PartRow(glyph = "書", title = "Write kanji", detail = "3 new", tint = StudyTint.Kanji, onClick = { })
-            PartRow(glyph = "字", title = "Kanji flashcards", detail = "19 cards · kanji you have written", tint = StudyTint.Kanji, onClick = { })
-            PartRow(glyph = "語", title = "Words", detail = "8 new · 25 to review", tint = StudyTint.Words, onClick = { })
-            PartRow(glyph = "文", title = "Grammar", detail = "Done for today", tint = StudyTint.Grammar, state = TileState.Done)
+        // The parts in their colours, as one grouped list, as on the Study tab.
+        ListGroup {
+            ListRow(glyph = "書", title = "Write kanji", detail = "3 new", color = StudyTint.Kanji.block, onClick = { })
+            ListRow(glyph = "字", title = "Kanji flashcards", detail = "19 cards · kanji you have written", color = StudyTint.Kanji.block, onClick = { })
+            ListRow(glyph = "語", title = "Words", detail = "8 new · 25 to review", color = StudyTint.Words.block, onClick = { })
+            ListRow(glyph = "文", title = "Grammar", detail = "Done for today", color = StudyTint.Grammar.block, state = TileState.Done)
         }
     }
 }

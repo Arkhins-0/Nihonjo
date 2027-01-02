@@ -45,6 +45,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.graphics.Color
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import org.jetbrains.compose.resources.painterResource
 import com.arkhins.nihonjo.Res
 import com.arkhins.nihonjo.baseline_open_in_new_24
@@ -68,9 +75,9 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.info.infoScreenExpand
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.infoScreenExpandableSentenceSection
 
 /*
- * A word's page: a blue hero with the reading, the word, its meaning, facts and
- * the voice; then its meanings numbered, its kanji as red cards, sentences in
- * green and how well you remember it.
+ * A word's page: one blue block with the word very large, its reading and meaning, and "Add to
+ * deck" as the main action; then how well you remember it, its meanings as a numbered list, its
+ * kanji as tiles that open their own page, and example sentences.
  */
 
 @Composable
@@ -204,34 +211,31 @@ private fun VocabHero(vocabData: VocabInfoData, onBack: () -> Unit) {
     val written = reading.kanjiReading ?: reading.kanaReading
     // Long words step down so they stay on one or two lines.
     val bigSize = when {
-        written.length <= 3 -> 60.sp
-        written.length <= 5 -> 48.sp
-        else -> 36.sp
+        written.length <= 3 -> 72.sp
+        written.length <= 5 -> 56.sp
+        else -> 40.sp
     }
 
     val accent = rememberPitchAccent(reading.kanjiReading, reading.kanaReading)
 
     InfoHero(
         tint = tint,
-        onBack = onBack,
-        actions = {
-            HeroPill(text = "+ Add", onClick = { showAddToDeckDialog = true })
-        }
+        onBack = onBack
     ) {
+        BlockEyebrow("Word")
         SelectionContainer {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.padding(top = 4.dp)) {
                 if (accent != null) {
                     // The reading with its pitch: a line over the high part.
-                    PitchKana(kana = reading.kanaReading, accent = accent, color = tint.color)
+                    PitchKana(kana = reading.kanaReading, accent = accent, color = Color.White)
                 } else if (reading.kanjiReading != null) {
                     Text(
                         text = reading.kanaReading,
                         fontFamily = MaterialTheme.japaneseFontFamily,
-                        fontSize = 15.sp,
+                        fontSize = 16.sp,
                         letterSpacing = 3.sp,
                         fontWeight = FontWeight.SemiBold,
-                        color = tint.color,
-                        textAlign = TextAlign.Center
+                        color = Color.White.copy(alpha = 0.9f)
                     )
                 }
                 Text(
@@ -240,8 +244,7 @@ private fun VocabHero(vocabData: VocabInfoData, onBack: () -> Unit) {
                     fontSize = bigSize,
                     lineHeight = bigSize * 1.2f,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.Center
+                    color = Color.White
                 )
             }
         }
@@ -250,13 +253,13 @@ private fun VocabHero(vocabData: VocabInfoData, onBack: () -> Unit) {
         if (meaning.isNotEmpty()) {
             Text(
                 text = meaning,
-                fontSize = 18.sp,
-                lineHeight = 24.sp,
+                fontSize = 20.sp,
+                lineHeight = 26.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                color = Color.White,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 6.dp)
             )
         }
 
@@ -267,8 +270,8 @@ private fun VocabHero(vocabData: VocabInfoData, onBack: () -> Unit) {
         )
         if (facts.isNotEmpty()) {
             FlowRow(
-                modifier = Modifier.padding(top = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                modifier = Modifier.padding(top = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 facts.forEach { HeroChip(it) }
@@ -276,15 +279,15 @@ private fun VocabHero(vocabData: VocabInfoData, onBack: () -> Unit) {
         }
 
         FlowRow(
-            modifier = Modifier.padding(top = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            modifier = Modifier.padding(top = 18.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
+            HeroPill(text = "Add to deck", onClick = { showAddToDeckDialog = true })
             ListenPill(
-                text = remember(reading) { speakTextOfWord(reading.kanaReading, reading.kanjiReading) },
-                tint = tint
+                text = remember(reading) { speakTextOfWord(reading.kanaReading, reading.kanjiReading) }
             )
-            HeroPill(
+            GhostPill(
                 text = "Jisho",
                 onClick = { uriHandler.openUri(InfoScreenContract.getJishoSearchUrl(written)) },
                 icon = { color ->
@@ -296,7 +299,7 @@ private fun VocabHero(vocabData: VocabInfoData, onBack: () -> Unit) {
 }
 
 
-/** The word's kanji as soft red cards (kana as teal ones); each opens its own page. */
+/** The word's kanji as tiles (kana as teal ones), two to a row; each opens its own page. */
 @OptIn(ExperimentalLayoutApi::class)
 private fun LazyListScope.expandableVocabLettersSection(
     letters: List<VocabInfoData.WordLetter>,
@@ -316,12 +319,12 @@ private fun LazyListScope.expandableVocabLettersSection(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
                     maxItemsInEachRow = 2
                 ) {
                     letters.forEach { letter ->
-                        WordLetterCard(letter, onLetterClick, Modifier.weight(1f))
+                        WordLetterTile(letter, onLetterClick, Modifier.weight(1f))
                     }
                 }
             }
@@ -330,7 +333,7 @@ private fun LazyListScope.expandableVocabLettersSection(
 }
 
 @Composable
-private fun WordLetterCard(
+private fun WordLetterTile(
     letter: VocabInfoData.WordLetter,
     onClick: (String) -> Unit,
     modifier: Modifier = Modifier
@@ -338,25 +341,19 @@ private fun WordLetterCard(
     val haptic = rememberHaptic()
     val tint = if (letter.isKana) StudyTint.Skill else StudyTint.Kanji
     Row(
-        modifier = modifier.clip(RoundedCornerShape(18.dp))
-            .background(tint.soft)
+        modifier = modifier
+            .plainCard(RoundedCornerShape(24.dp))
             .clickable { haptic(Haptic.Tick); onClick(letter.character) }
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Text(
-            text = letter.character,
-            fontFamily = MaterialTheme.japaneseFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 28.sp,
-            color = tint.color
-        )
+        GlyphTile(letter.character, tint.block, 56.dp, fontSize = 32.sp)
         Column(Modifier.weight(1f)) {
             Text(
                 text = letter.meaning ?: if (letter.isKana) "kana" else "kanji",
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
@@ -365,7 +362,7 @@ private fun WordLetterCard(
                 Text(
                     text = it,
                     fontFamily = MaterialTheme.japaneseFontFamily,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -375,7 +372,7 @@ private fun WordLetterCard(
     }
 }
 
-/** The meanings as numbered rows, the number in a small blue circle. */
+/** The meanings as one numbered list, the number on a blue disc. */
 private fun LazyListScope.expandableSenseSection(
     senseList: List<VocabInfoData.Sense>,
     expanded: MutableState<Boolean>
@@ -385,52 +382,51 @@ private fun LazyListScope.expandableSenseSection(
         headerCount = senseList.size,
         expanded = expanded,
         expandedContent = {
-            itemsIndexed(senseList) { i, sense ->
-                SenseRow(i, sense, last = i == senseList.lastIndex)
+            item {
+                ListGroup {
+                    senseList.forEachIndexed { i, sense -> SenseRow(i, sense) }
+                }
             }
         }
     )
 }
 
 @Composable
-private fun SenseRow(index: Int, sense: VocabInfoData.Sense, last: Boolean) {
-    val tint = StudyTint.Words
-    Column(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 4.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+private fun SenseRow(index: Int, sense: VocabInfoData.Sense) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Box(
+            modifier = Modifier.padding(top = 1.dp).size(30.dp).clip(CircleShape)
+                .background(StudyTint.Words.block),
+            contentAlignment = Alignment.Center
         ) {
-            Box(
-                modifier = Modifier.padding(top = 1.dp).size(24.dp).clip(CircleShape).background(tint.soft),
-                contentAlignment = Alignment.Center
-            ) {
+            Text(
+                text = (index + 1).toString(),
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+            )
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            SelectionContainer {
                 Text(
-                    text = (index + 1).toString(),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = tint.color
+                    text = sense.glossary,
+                    fontSize = 17.sp,
+                    lineHeight = 24.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
             }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                SelectionContainer {
-                    Text(
-                        text = sense.glossary,
-                        fontSize = 15.sp,
-                        lineHeight = 21.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-                sense.pos?.let {
-                    Text(
-                        text = it,
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+            sense.pos?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
-        if (!last) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     }
 }

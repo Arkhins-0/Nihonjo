@@ -1,6 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details
 
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.FilterConfiguration
+import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.deckItemStatus
+import com.arkhins.nihonjo.core.srs.SrsItemStatus
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import androidx.compose.foundation.clickable
@@ -40,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.CourseManager
+import com.arkhins.nihonjo.core.course.CourseWordForms
 import com.arkhins.nihonjo.core.course.currentStudyDate
 import com.arkhins.nihonjo.core.srs.LetterPracticeType
 import com.arkhins.nihonjo.core.srs.VocabPracticeType
@@ -51,8 +54,16 @@ import com.arkhins.nihonjo.core.srs.VocabSrsManager
 import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
 import com.arkhins.nihonjo.presentation.common.ScreenVocabPracticeType
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import com.arkhins.nihonjo.presentation.screen.main.MainDestination
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.DeckDetailsScreenContract.ScreenState
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.DeckDetailsScreenConfiguration
@@ -99,9 +110,12 @@ data class DeckStudyToday(
  * Works out what one deck has for today and overall, the way the course studies:
  * - Learn: the day's new cards, kanji by writing them and words on flashcards, each taught first.
  *   Kanji already learned on flashcards aren't handed out again.
- * - Review: the cards due, kanji on flashcards and words in the reading quiz, plus the first
- *   review of each one learned on an earlier day (one learned today waits until tomorrow:
- *   asking straight after the lesson tests nothing).
+ * - Review: the cards due, plus the first review of each one learned, when it is time for it:
+ *   a kanji from the day after it was written (asking straight after the lesson tests nothing),
+ *   a word once its flashcard has come due. The same as in the course. A course word waiting for a
+ *   kanji is not counted: the quiz leaves it out until that kanji is learned.
+ * The whole-deck counts are the same on both tabs: each card has one status ([deckItemStatus]),
+ * the one its row in the list shows.
  * Decks of course levels you haven't reached yet get no new cards, like everywhere else.
  */
 @Composable
@@ -112,6 +126,7 @@ fun rememberDeckStudyToday(
     val letterSrsManager = koinInject<LetterSrsManager>()
     val vocabSrsManager = koinInject<VocabSrsManager>()
     val courseManager = koinInject<CourseManager>()
+    val courseWordForms = koinInject<CourseWordForms>()
     val appPreferences = koinInject<PreferencesContract.AppPreferences>()
     val timeUtils = koinInject<TimeUtils>()
 
@@ -124,10 +139,32 @@ fun rememberDeckStudyToday(
         val locked = courseManager.lockedDecks()
         val today = currentStudyDate(appPreferences, timeUtils)
 
+        /** The whole deck by the status each card shows on this page: new, to review, done. */
+        fun <T> totals(
+            learn: SrsDeckProgress<T>?,
+            review: SrsDeckProgress<T>?,
+            firstReviews: Set<T>
+        ): Triple<Int, Int, Int> {
+            val items = review?.itemsData ?: learn?.itemsData ?: return Triple(0, 0, 0)
+            val counts = items.keys.groupingBy { item ->
+                deckItemStatus(
+                    learn = learn?.itemsData?.get(item)?.status ?: SrsItemStatus.New,
+                    review = review?.itemsData?.get(item)?.status ?: SrsItemStatus.New,
+                    firstReviewWaits = item in firstReviews
+                )
+            }.eachCount()
+            return Triple(
+                counts[SrsItemStatus.New] ?: 0,
+                counts[SrsItemStatus.Review] ?: 0,
+                counts[SrsItemStatus.Done] ?: 0
+            )
+        }
+
         /** New cards to learn: those not learned yet in either way. */
         fun <T> learn(
             progress: SrsDeckProgress<T>?,
             learnedElsewhere: Set<T>,
+            totals: Triple<Int, Int, Int>,
             isLocked: Boolean,
             practiceName: String,
             batchSize: Int,
@@ -138,42 +175,39 @@ fun rememberDeckStudyToday(
             // Past today's limit: the next batch of cards never seen, in deck order.
             val more = if (isLocked) emptyList()
             else notLearned.filterNot { it in new }.take(batchSize.coerceAtLeast(1))
-            val total = progress?.itemsData?.size ?: 0
             return DeckStudyToday(
                 mode = DeckStudyMode.Learn,
                 new = new.size,
                 due = 0,
                 practiceName = practiceName,
                 destination = new.takeIf { it.isNotEmpty() }?.let(destination),
-                totalNew = notLearned.size,
-                totalDue = 0,
-                totalDone = (total - notLearned.size).coerceAtLeast(0),
+                totalNew = totals.first,
+                totalDue = totals.second,
+                totalDone = totals.third,
                 moreNew = more.size,
                 moreDestination = more.takeIf { it.isNotEmpty() }?.let(destination)
             )
         }
 
-        /** Reviews: due cards, and the first review of those learned on an earlier day. */
+        /** Reviews: due cards, and the first review of the learned ones it is time for. */
         fun <T> review(
             progress: SrsDeckProgress<T>?,
-            learned: SrsDeckProgress<T>?,
+            firstReviews: List<T>,
+            totals: Triple<Int, Int, Int>,
             practiceName: String,
+            held: Set<T> = emptySet(),
             destination: (List<T>) -> MainDestination
         ): DeckStudyToday {
-            val met = learned?.let { l ->
-                (l.done + l.due).filter { l.itemsData[it]?.firstReviewSrsDate != today }.toSet()
-            }.orEmpty()
-            val firstReviews = progress?.new.orEmpty().filter { it in met }
-            val due = (progress?.dailyDue.orEmpty() + firstReviews).distinct()
+            val due = (progress?.dailyDue.orEmpty().filterNot { it in held } + firstReviews).distinct()
             return DeckStudyToday(
                 mode = DeckStudyMode.Review,
                 new = 0,
                 due = due.size,
                 practiceName = practiceName,
                 destination = due.takeIf { it.isNotEmpty() }?.let(destination),
-                totalNew = progress?.new.orEmpty().size - firstReviews.size,
-                totalDue = (progress?.due.orEmpty() + firstReviews).distinct().size,
-                totalDone = progress?.done?.size ?: 0
+                totalNew = totals.first,
+                totalDue = totals.second,
+                totalDone = totals.third
             )
         }
 
@@ -187,6 +221,12 @@ fun rememberDeckStudyToday(
                 val limits = data.dailyLimitConfiguration
                 val writing = deck.progressMap[LetterPracticeType.Writing]
                 val reading = deck.progressMap[LetterPracticeType.Reading]
+                // The first review card of a kanji written on an earlier day.
+                val written = writing?.let { w ->
+                    (w.done + w.due).filter { w.itemsData[it]?.firstReviewSrsDate != today }.toSet()
+                }.orEmpty()
+                val firstReviews = reading?.new.orEmpty().filter { it in written }
+                val counts = totals(writing, reading, firstReviews.toSet())
                 fun practise(type: ScreenLetterPracticeType) = { letters: List<String> ->
                     MainDestination.LetterPractice(
                         LetterPracticeScreenConfiguration(
@@ -200,6 +240,7 @@ fun rememberDeckStudyToday(
                         progress = writing,
                         // Learned on flashcards (before writing came in) counts as learned.
                         learnedElsewhere = reading?.let { (it.done + it.due).toSet() }.orEmpty(),
+                        totals = counts,
                         isLocked = deck.id in locked.letterDeckIds,
                         practiceName = "writing",
                         batchSize = if (limits.isLetterLimitCombined) limits.letterCombinedLimit.new
@@ -209,7 +250,8 @@ fun rememberDeckStudyToday(
 
                     DeckStudyMode.Review -> review(
                         progress = reading,
-                        learned = writing,
+                        firstReviews = firstReviews,
+                        totals = counts,
                         practiceName = "flashcards",
                         destination = practise(ScreenLetterPracticeType.Reading)
                     )
@@ -225,6 +267,12 @@ fun rememberDeckStudyToday(
                 val limits = data.dailyLimitConfiguration
                 val flashcard = deck.progressMap[VocabPracticeType.Flashcard]
                 val picker = deck.progressMap[VocabPracticeType.ReadingPicker]
+                // The first review of a word whose flashcard has come due. Not for a course word
+                // waiting for a kanji: the quiz leaves it out, so it isn't counted here either.
+                val held = courseWordForms.heldWords()
+                val flashcardDue = flashcard?.due.orEmpty().toSet()
+                val firstReviews = picker?.new.orEmpty().filter { it in flashcardDue && it !in held }
+                val counts = totals(flashcard, picker, firstReviews.toSet())
                 fun practise(type: ScreenVocabPracticeType) = { cardIds: List<Long> ->
                     MainDestination.VocabPractice(
                         VocabPracticeScreenConfiguration(
@@ -236,7 +284,9 @@ fun rememberDeckStudyToday(
                 when (practiceType.deckStudyMode) {
                     DeckStudyMode.Learn -> learn(
                         progress = flashcard,
-                        learnedElsewhere = emptySet(),
+                        // Already answered in a review counts as learned.
+                        learnedElsewhere = picker?.let { (it.done + it.due).toSet() }.orEmpty(),
+                        totals = counts,
                         isLocked = deck.id in locked.vocabDeckIds,
                         practiceName = "flashcards",
                         batchSize = if (limits.isVocabLimitCombined) limits.vocabCombinedLimit.new
@@ -246,8 +296,10 @@ fun rememberDeckStudyToday(
 
                     DeckStudyMode.Review -> review(
                         progress = picker,
-                        learned = flashcard,
+                        firstReviews = firstReviews,
+                        totals = counts,
                         practiceName = "reading quiz",
+                        held = held,
                         destination = practise(ScreenVocabPracticeType.ReadingPicker)
                     )
                 }
@@ -257,64 +309,91 @@ fun rememberDeckStudyToday(
     return result
 }
 
-/** The deck page's main action: learn today's new cards, or do today's reviews, in this deck. */
+/**
+ * The deck page's main action, as a hero block: what is waiting today in this deck as a big
+ * number, and the pill that starts it. With nothing to do it turns quiet and says why.
+ */
 @Composable
 fun DeckStudyTodayButton(today: DeckStudyToday, onStart: (MainDestination) -> Unit) {
     val destination = today.destination
     val more = today.moreDestination
-    when {
-        destination != null -> EditorialStartButton(
-            title = if (today.mode == DeckStudyMode.Learn) "Learn today" else "Review today",
-            detail = if (today.mode == DeckStudyMode.Learn) "${today.new} new · ${today.practiceName}"
-            else "${today.due} to review · ${today.practiceName}",
-            onClick = { onStart(destination) },
-            modifier = Modifier.padding(bottom = 12.dp)
-        )
+    // Today's cards first; once they are done, the next batch to get ahead (it comes back as reviews).
+    val action = destination ?: more
+    val learn = today.mode == DeckStudyMode.Learn
+    val active = action != null
 
-        // Today's cards are done; get ahead with the next new ones. They come back as reviews.
-        more != null -> EditorialStartButton(
-            title = "Learn more",
-            detail = "+${today.moreNew} new · about ${today.moreNew * 2} more reviews this week",
-            onClick = { onStart(more) },
-            modifier = Modifier.padding(bottom = 12.dp)
-        )
+    val eyebrow = when {
+        destination != null -> if (learn) "Learn today" else "Review today"
+        more != null -> "Learn more"
+        learn -> "Learn today"
+        else -> "Review today"
+    }
+    val figure = when {
+        destination != null -> if (learn) "${today.new} new" else "${today.due} to review"
+        more != null -> "+${today.moreNew} new"
+        learn -> "All learned"
+        else -> "No reviews waiting"
+    }
+    val line = when {
+        destination != null -> today.practiceName.replaceFirstChar { it.uppercase() }
+        more != null -> "About ${today.moreNew * 2} more reviews this week"
+        learn -> "Every card in this deck is learned · reviews are on the Review tab"
+        today.totalDue + today.totalDone == 0 -> "What you learn comes back here to review"
+        else -> "Come back tomorrow for more ${today.practiceName}"
+    }
 
-        today.mode == DeckStudyMode.Review -> EditorialStartButton(
-            title = "No reviews waiting",
-            detail = if (today.totalDue + today.totalDone == 0) "What you learn comes back here to review"
-            else "Come back tomorrow for more ${today.practiceName}",
-            onClick = {},
-            enabled = false,
-            modifier = Modifier.padding(bottom = 12.dp)
+    val ink = if (active) Color.White else MaterialTheme.colorScheme.onSurface
+    HeroBlock(
+        color = if (active) accentBlockColor() else plainCardColor(),
+        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp).padding(bottom = 12.dp),
+        onClick = action?.let { target -> { onStart(target) } }
+    ) {
+        BlockEyebrow(eyebrow, if (active) Color.White.copy(alpha = 0.82f) else MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            text = figure,
+            fontSize = 34.sp,
+            lineHeight = 38.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.8).sp,
+            color = ink,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 4.dp)
         )
-
-        else -> EditorialStartButton(
-            title = "All learned",
-            detail = "Every card in this deck is learned · reviews are on the Review tab",
-            onClick = {},
-            enabled = false,
-            modifier = Modifier.padding(bottom = 12.dp)
+        Text(
+            text = line,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = if (active) Color.White.copy(alpha = 0.88f) else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 2.dp)
         )
+        if (active) {
+            Spacer(Modifier.height(18.dp))
+            HeroPill(if (destination != null) eyebrow else "Learn more")
+        }
     }
 }
 
 /**
  * On the Learn tab, once something is learned: pick cards to learn again, as a refresher.
- * Outlined in the deck's colour, under the main action.
+ * A quiet pill in the deck's colour, under the main action.
  */
 @Composable
 fun DeckLearnAgainButton(today: DeckStudyToday, isVocab: Boolean, onClick: () -> Unit) {
-    if (today.mode != DeckStudyMode.Learn || today.totalDone == 0) return
+    if (today.mode != DeckStudyMode.Learn || today.totalDue + today.totalDone == 0) return
     val haptic = rememberHaptic()
     val tint = if (isVocab) StudyTint.Words else StudyTint.Kanji
-    OutlinedButton(
-        onClick = { haptic(Haptic.Tick); onClick() },
+    Box(
         modifier = Modifier.fillMaxWidth()
             .padding(horizontal = EditorialMargin - 8.dp)
             .padding(bottom = 12.dp)
+            .clip(CircleShape)
+            .background(plainCardColor())
+            .clickable { haptic(Haptic.Tick); onClick() }
             .heightIn(min = 48.dp),
-        shape = CircleShape,
-        border = BorderStroke(1.dp, tint.color.copy(alpha = 0.45f))
+        contentAlignment = Alignment.Center
     ) {
         Text(
             text = if (isVocab) "Learn words again" else "Learn kanji again",
@@ -325,10 +404,10 @@ fun DeckLearnAgainButton(today: DeckStudyToday, isVocab: Boolean, onClick: () ->
 }
 
 /**
- * Where the whole deck stands: a ring split into done, to review and new with the
- * share started in the middle, and the counts beside it as soft coloured tiles
- * (blue new, red to review, green done), as on the deck cards. A tile tapped shows
- * only those cards in the list; Total shows them all again.
+ * Where the whole deck stands, on one plain card: a ring split into done, to review and new with
+ * the share started in the middle, and the counts beside it as big numbers (blue new, red to
+ * review, green done). A count tapped shows only those cards in the list, and takes the colour
+ * of its kind while it does; Total shows them all again.
  */
 @Composable
 fun DeckProgressSummary(
@@ -341,9 +420,13 @@ fun DeckProgressSummary(
     val started = today.totalDone + today.totalDue
 
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp).padding(bottom = 12.dp),
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp)
+            .padding(bottom = 12.dp)
+            .plainCard(RoundedCornerShape(28.dp))
+            .padding(horizontal = 14.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) {
             ProgressRing(
@@ -352,7 +435,7 @@ fun DeckProgressSummary(
                     StudyTint.Kanji.color to today.totalDue,
                     StudyTint.Words.color to today.totalNew
                 ),
-                track = MaterialTheme.colorScheme.surfaceContainerHigh,
+                track = MaterialTheme.colorScheme.surfaceContainerHighest,
                 modifier = Modifier.fillMaxSize()
             )
             Text(
@@ -362,7 +445,7 @@ fun DeckProgressSummary(
                 color = MaterialTheme.colorScheme.onSurface
             )
         }
-        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
             val all = FilterConfiguration(showNew = true, showDue = true, showDone = true)
             val onlyNew = FilterConfiguration(showNew = true, showDue = false, showDone = false)
             val onlyDue = FilterConfiguration(showNew = false, showDue = true, showDone = false)
@@ -377,7 +460,7 @@ fun DeckProgressSummary(
     }
 }
 
-/** One count on a soft tile in its colour: the number big, its name small under it. Outlined when picked. */
+/** One count: the number big in its colour, its name small under it. Picked, it fills solid in its colour. */
 @Composable
 private fun Count(
     tint: StudyTint,
@@ -388,28 +471,29 @@ private fun Count(
     modifier: Modifier = Modifier
 ) {
     val haptic = rememberHaptic()
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = modifier.clip(shape)
-            .background(tint.soft)
-            .border(2.dp, if (selected) tint.color else Color.Transparent, shape)
+            .then(if (selected) Modifier.background(tint.block) else Modifier)
             .clickable { haptic(Haptic.Tick); onClick() }
-            .padding(horizontal = 6.dp, vertical = 8.dp),
+            .padding(horizontal = 4.dp, vertical = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(1.dp)
     ) {
         Text(
             text = value.toString(),
-            fontSize = 18.sp,
+            fontSize = 22.sp,
+            lineHeight = 24.sp,
             fontWeight = FontWeight.Bold,
-            color = tint.color,
+            letterSpacing = (-0.4).sp,
+            color = if (selected) Color.White else tint.color,
             maxLines = 1
         )
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (selected) Color.White.copy(alpha = 0.88f) else MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )

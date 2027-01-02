@@ -1,5 +1,8 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs
 
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.cardSide
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.course.CourseManager
 import com.arkhins.nihonjo.core.course.StudyWeek
 import com.arkhins.nihonjo.core.course.StudyWeeks
@@ -48,7 +52,7 @@ fun WeeksSection(margin: Dp) {
     val tint = StudyTint.Skill
     val thisWeek = data.thisWeek
     val best = data.previousBest
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(26.dp)
 
     Column {
         EditorialSection(
@@ -58,26 +62,22 @@ fun WeeksSection(margin: Dp) {
             trailing = { if (data.isPersonalBest) EditorialChip(text = "Personal best", emphasis = true) }
         )
         Column(
-            modifier = Modifier.padding(horizontal = margin).fillMaxWidth()
-                .clip(shape)
-                .background(tint.soft)
-                .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
-                .padding(16.dp),
+            modifier = Modifier.padding(horizontal = cardSide(margin)).fillMaxWidth()
+                .plainCard(shape)
+                .padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = "${thisWeek.reviews}",
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = tint.color
+            // The two numbers first: this week, and the best week to beat.
+            Row(horizontalArrangement = Arrangement.spacedBy(32.dp)) {
+                Figure(
+                    value = "${thisWeek.reviews}",
+                    label = if (thisWeek.reviews == 1) "review this week" else "reviews this week",
+                    color = tint.color,
+                    size = 44.sp
                 )
-                Text(
-                    text = if (thisWeek.reviews == 1) "review this week" else "reviews this week",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(bottom = 4.dp)
-                )
+                if (best != null) {
+                    Figure(value = "${best.reviews}", label = "best week", size = 44.sp)
+                }
             }
             Text(
                 text = when {

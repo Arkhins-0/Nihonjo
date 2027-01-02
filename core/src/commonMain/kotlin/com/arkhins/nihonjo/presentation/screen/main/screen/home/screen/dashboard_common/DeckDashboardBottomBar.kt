@@ -64,12 +64,11 @@ fun <T : ScreenPracticeType> AnimatedContentScope.DeckDashboardBottomBar(
             val item = selectedItem.value
             val haptic = rememberHaptic()
             Box {
-                // The practice kind as a soft teal pill (a setting) with a faint teal border and its arrow.
+                // The practice kind as a flat teal pill (a setting) with its arrow.
                 Row(
                     modifier = Modifier
                         .clip(CircleShape)
                         .background(StudyTint.Skill.soft)
-                        .border(1.dp, StudyTint.Skill.color.copy(alpha = 0.22f), CircleShape)
                         .clickable(onClick = { haptic(Haptic.Tick); dropdownExpanded = true })
                         .padding(start = 16.dp, end = 10.dp, top = 9.dp, bottom = 9.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -151,13 +150,7 @@ private fun DeckDashboardBottomBarLayout(
                     .fillMaxSize()
                     .background(MaterialTheme.colorScheme.surface)
                     .clickable(false) { } // Prevents clicks from passing through
-            ) {
-                // A faint line over the bar, the width of the page.
-                HorizontalDivider(
-                    modifier = Modifier.fillMaxWidth().align(Alignment.TopCenter),
-                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
-                )
-            }
+            )
         }
     ) { measurables, constraints ->
 

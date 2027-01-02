@@ -80,6 +80,16 @@ class VoiceSettingItem(
             .launchIn(coroutineScope)
     }
 
+    /**
+     * Whether the voice has any rows to show, so the page can leave out its label and card when
+     * the device has no Japanese voice. Also refreshes what the device offers.
+     */
+    @Composable
+    fun hasRows(): Boolean {
+        LaunchedEffect(Unit) { speech.refresh() }
+        return speech.availability.collectAsState().value != SpeechAvailability.Unavailable
+    }
+
     @Composable
     override fun content(mainNavigationState: MainNavigationState) {
         LaunchedEffect(Unit) { speech.refresh() }
@@ -89,39 +99,40 @@ class VoiceSettingItem(
 
             SpeechAvailability.NeedsInstall -> SettingsTextButton(
                 title = "Japanese voice",
-                subtitle = "Install the Japanese voice to listen to words and sentences",
+                subtitle = "Install it to hear words and sentences",
                 glyph = "音",
                 onClick = { speech.installVoice() }
             )
 
             SpeechAvailability.Ready -> {
+                // What changes most comes first: a sample, the speed, then when words play.
                 SettingsTextButton(
                     title = "Japanese voice",
-                    subtitle = "Ready. Tap to hear it",
+                    subtitle = "Ready. Tap to hear a sample",
                     glyph = "音",
                     onClick = { speech.toggle(Sample) }
                 )
-                VoicePicker()
                 SettingsSwitchRow(
                     title = "Speak slowly",
-                    message = if (slow.value) "The voice speaks at three quarters of its speed" else "The voice speaks at its normal speed",
+                    message = if (slow.value) "Three quarters of the normal speed" else "Normal speed",
                     isEnabled = slow.value,
                     onToggled = { slow.value = !slow.value },
                     glyph = "遅"
                 )
                 SettingsSwitchRow(
                     title = "Play words in practice",
-                    message = if (autoPlay.value) "A word is said when its answer shows" else "Words are said only when you tap ▶",
+                    message = if (autoPlay.value) "A word plays when its answer shows" else "Words play only when you tap ▶",
                     isEnabled = autoPlay.value,
                     onToggled = { autoPlay.value = !autoPlay.value },
                     glyph = "聞"
                 )
+                VoicePicker()
             }
         }
     }
 
     /**
-     * The women's and the men's voice, each a row with the phone's voices as chips under it:
+     * The women's and the men's voice, each a row with the device's voices as chips under it:
      * tapping one picks it and says a sample in it. Then Google's online voices where the phone
      * has them.
      */
@@ -139,7 +150,7 @@ class VoiceSettingItem(
             SettingsRow(
                 glyph = if (woman) "女" else "男",
                 title = if (woman) "Women's voice" else "Men's voice",
-                detail = (if (woman) "Hana and Yui" else "Ren and Sota") + " speak in it. Tap one to hear it",
+                detail = (if (woman) "For Hana and Yui" else "For Ren and Sota") + ". Tap a voice to hear it",
                 // The voice setting's violet, like the Japanese voice row above.
                 tint = StudyTint.Dialogue.light
             )
@@ -168,8 +179,8 @@ class VoiceSettingItem(
         if (choices.any { it.woman }) {
             SettingsSwitchRow(
                 title = "Anime style",
-                message = if (voices.value.animeStyle) "The women speak higher and a little quicker, like an adult woman in an anime"
-                else "The women speak in the voice's own calm tone",
+                message = if (voices.value.animeStyle) "Women speak higher and a little quicker, like in an anime"
+                else "Women speak in the voice's own calm tone",
                 isEnabled = voices.value.animeStyle,
                 onToggled = {
                     voices.value = voices.value.copy(animeStyle = !voices.value.animeStyle)
@@ -184,9 +195,9 @@ class VoiceSettingItem(
         pickRow(woman = false)
         if (choices.any { it.hasOnline }) {
             SettingsSwitchRow(
-                title = "Google's online voices",
-                message = if (voices.value.online) "Clearer voices while there is internet; the phone's own without it"
-                else "The voices on the phone, which work without internet",
+                title = "Online voices",
+                message = if (voices.value.online) "Clearer Google voices when online; the device's own offline"
+                else "Only the device's own voices, which work offline",
                 isEnabled = voices.value.online,
                 onToggled = {
                     voices.value = voices.value.copy(online = !voices.value.online)
@@ -209,12 +220,7 @@ class VoiceSettingItem(
         Row(
             modifier = Modifier
                 .clip(shape)
-                .background(if (selected) tint.soft else Color.Transparent)
-                .border(
-                    1.dp,
-                    if (selected) tint.color.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant,
-                    shape
-                )
+                .background(if (selected) tint.soft else com.arkhins.nihonjo.presentation.common.editorial.plainCardColor())
                 .clickable { haptic(Haptic.Tick); onClick() }
                 .padding(horizontal = 12.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically,

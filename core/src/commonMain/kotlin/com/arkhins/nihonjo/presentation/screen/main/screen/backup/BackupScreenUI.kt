@@ -1,9 +1,19 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.backup
 
+import com.arkhins.nihonjo.presentation.common.editorial.tintCard
 import com.arkhins.nihonjo.presentation.common.editorial.levelTint
 import com.arkhins.nihonjo.presentation.common.editorial.PartCard
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.ui.graphics.Color
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBlock
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -95,68 +105,53 @@ fun BackupScreenUI(
     }
 
     EditorialPage(
-        title = "Your progress",
+        title = "Backup",
         glyph = "歩",
-        eyebrow = "What you've learned, and a copy of it",
+        eyebrow = "A copy of your progress, in a file",
         onBack = onUpButtonClick
     ) {
 
-        EditorialSection("What you've learned", "学習")
-
+        // The hero: what you have learned so far, as big numbers.
         if (summary == null) {
             CircularProgressIndicator(Modifier.fillMaxWidth().padding(vertical = 24.dp).wrapContentSize())
         } else {
-            EditorialStatCard(
-                listOf(
-                    summary.kanjiStarted.toString() to "kanji",
-                    summary.wordsStarted.toString() to "words",
-                    summary.grammarStarted.toString() to "grammar",
-                    summary.passagesRead.toString() to "reading"
-                )
-            )
-            Spacer(Modifier.height(12.dp))
-            KnownLine("Kanji you know well", summary.kanjiKnown, summary.kanjiStarted)
-            KnownLine("Words you know well", summary.wordsKnown, summary.wordsStarted)
-
-            summary.course?.let { (name, fraction, daysLeft) ->
-                EditorialSection("Course", "級")
-                // The course on a card in its level's colour, its level on the tile and how far it has come.
-                val level = Regex("N[1-5]").find(name)?.value ?: "N5"
-                PartCard(
-                    glyph = level,
-                    title = name,
-                    detail = "${(fraction * 100).roundToInt()}% started · " +
-                        if (daysLeft == 1) "1 day to the exam" else "$daysLeft days to the exam",
-                    tint = levelTint(level),
-                    progress = fraction,
-                    trailing = {}
-                )
+            val soft = Color.White.copy(alpha = 0.82f)
+            HeroBlock(
+                color = accentBlockColor(),
+                art = "歩",
+                modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
+            ) {
+                BlockEyebrow("What you've learned")
+                Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Figure(summary.kanjiStarted.toString(), "kanji", Modifier.weight(1f), Color.White, soft, 30.sp)
+                    Figure(summary.wordsStarted.toString(), "words", Modifier.weight(1f), Color.White, soft, 30.sp)
+                    Figure(summary.grammarStarted.toString(), "grammar", Modifier.weight(1f), Color.White, soft, 30.sp)
+                    Figure(summary.passagesRead.toString(), "reading", Modifier.weight(1f), Color.White, soft, 30.sp)
+                }
             }
-
-            EditorialNote("${summary.decks} decks in your library.")
         }
 
         EditorialSection("Copy to a file", "保存")
 
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin).height(IntrinsicSize.Min),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp).height(IntrinsicSize.Max),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            BackupTile(
-                onClick = createBackup,
-                enabled = buttonsEnabled,
-                icon = Icons.Default.SaveAlt,
-                tint = StudyTint.Sentences,
+            ColorBlock(
+                glyph = "出",
                 title = "Export",
-                detail = "Save everything to a .nihonjo file"
+                detail = "Save everything to a .nihonjo file",
+                color = StudyTint.Sentences.block,
+                modifier = Modifier.weight(1f).fillMaxHeight().alpha(if (buttonsEnabled) 1f else 0.5f),
+                onClick = { if (buttonsEnabled) createBackup() }
             )
-            BackupTile(
-                onClick = readBackup,
-                enabled = buttonsEnabled,
-                icon = Icons.Default.Restore,
-                tint = StudyTint.Words,
+            ColorBlock(
+                glyph = "入",
                 title = "Import",
-                detail = "Load a .nihonjo file from another device"
+                detail = "Load a .nihonjo file from another device",
+                color = StudyTint.Words.block,
+                modifier = Modifier.weight(1f).fillMaxHeight().alpha(if (buttonsEnabled) 1f else 0.5f),
+                onClick = { if (buttonsEnabled) readBackup() }
             )
         }
 
@@ -184,7 +179,8 @@ fun BackupScreenUI(
             is ScreenState.RestoreConfirmation -> {
                 EditorialSection("Load this file?", "確認")
                 Column(
-                    modifier = Modifier.padding(horizontal = EditorialMargin),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp)
+                        .plainCard().padding(18.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     listOf(
@@ -211,6 +207,26 @@ fun BackupScreenUI(
             is ScreenState.ActionCompleted -> {
                 StatusLine(strings.completeMessage, isError = false)
             }
+        }
+
+        if (summary != null) {
+            EditorialSection("How well you know it", "学習")
+            ListGroup {
+                KnownLine("Kanji you know well", summary.kanjiKnown, summary.kanjiStarted)
+                KnownLine("Words you know well", summary.wordsKnown, summary.wordsStarted)
+                summary.course?.let { (name, fraction, daysLeft) ->
+                    // The course, its level on the tile and how far it has come.
+                    val level = Regex("N[1-5]").find(name)?.value ?: "N5"
+                    ListRow(
+                        glyph = level,
+                        title = name,
+                        detail = if (daysLeft == 1) "1 day to the exam" else "$daysLeft days to the exam",
+                        color = levelTint(level).block,
+                        value = "${(fraction * 100).roundToInt()}%"
+                    )
+                }
+            }
+            EditorialNote("${summary.decks} decks in your library.")
         }
 
     }
@@ -260,8 +276,8 @@ private fun rememberProgressSummary(): ProgressSummary? {
 @Composable
 private fun KnownLine(label: String, known: Int, started: Int) {
     Column(
-        modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+        modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Row {
             Text(
@@ -292,9 +308,7 @@ private fun RowScope.BackupTile(
     val shape = RoundedCornerShape(22.dp)
     Column(
         modifier = Modifier.weight(1f).fillMaxHeight()
-            .clip(shape)
-            .background(tint.soft)
-            .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
+            .tintCard(tint.color, shape)
             .clickable(enabled = enabled, onClick = onClick)
             .alpha(if (enabled) 1f else 0.5f)
             .padding(16.dp),
@@ -323,6 +337,7 @@ private fun StatusLine(text: String, isError: Boolean) {
         style = MaterialTheme.typography.bodyMedium,
         fontWeight = FontWeight.SemiBold,
         color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.extraColorScheme.success,
-        modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 16.dp)
+        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp, vertical = 12.dp)
+            .plainCard().padding(18.dp)
     )
 }

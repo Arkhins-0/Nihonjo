@@ -38,8 +38,6 @@ enum class ListeningCharacter(
     Sota("M2", "Sota", "蒼", Color(0xFF4FD8C8), Color(0xFF0E9C8F)),
     Narrator("N", "Narrator", "語", Color(0xFF8E8E9E), Color(0xFF55556A));
 
-    val gradient: Brush get() = Brush.linearGradient(listOf(top, bottom))
-
     /** The character's own colour, for their name and the edge of a bubble being played. */
     val accent: Color get() = bottom
 
@@ -54,13 +52,12 @@ enum class ListeningCharacter(
     }
 }
 
-/** A character's face: a gradient circle with their kanji. [ring] draws a white edge, for use on colour. */
+/** A character's face: a flat circle in their colour with their kanji. */
 @Composable
 fun CharacterAvatar(character: ListeningCharacter, size: Dp = 38.dp, ring: Boolean = false) {
     Box(
         modifier = Modifier.size(size).clip(CircleShape)
-            .background(character.gradient)
-            .then(if (ring) Modifier.border(2.5.dp, Color.White.copy(alpha = 0.9f), CircleShape) else Modifier),
+            .background(character.accent),
         contentAlignment = Alignment.Center
     ) {
         Text(

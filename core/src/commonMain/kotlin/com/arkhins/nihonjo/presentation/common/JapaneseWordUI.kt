@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.width
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -68,8 +69,7 @@ fun JapaneseWordUI(
         modifier = modifier.fillMaxWidth()
             .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
             .clip(shape)
-            .background(StudyTint.Words.soft)
-            .border(1.dp, StudyTint.Words.color.copy(alpha = 0.2f), shape)
+            .background(plainCardColor())
             .clickable(onClick)
             .padding(start = 14.dp, end = if (trailingContent != null) 4.dp else 14.dp)
             .padding(vertical = 10.dp),

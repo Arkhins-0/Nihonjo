@@ -90,7 +90,8 @@ fun NewWordsRow(
 
 /**
  * Why an answer is right, and when the pick was wrong, why that one doesn't fit: a line in red
- * for the pick, then a line in green for the answer.
+ * for the pick, then a line in green for the answer. Japanese quoted in them carries its readings
+ * as the rest of the page does ([showFurigana]): they used to be dropped, leaving bare kanji.
  */
 @Composable
 fun AnswerWhy(
@@ -100,7 +101,8 @@ fun AnswerWhy(
     reasons: List<String>,
     why: String?,
     wrongColor: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showFurigana: Boolean = true
 ) {
     val right = (why ?: reasons.getOrNull(answer))?.takeIf { it.isNotBlank() }
     val wrong = picked?.takeIf { it != answer }?.let { reasons.getOrNull(it) }?.takeIf { it.isNotBlank() }
@@ -110,17 +112,17 @@ fun AnswerWhy(
         fun named(index: Int, fallback: String): String =
             plain(choices.getOrNull(index)).takeIf { it.isNotEmpty() && it.length <= 10 } ?: fallback
         if (wrong != null && picked != null) {
-            WhyLine("Why not ${named(picked, "your answer")}", wrong, wrongColor)
+            WhyLine("Why not ${named(picked, "your answer")}", wrong, wrongColor, showFurigana)
         }
         if (right != null) {
             val label = if (choices.isEmpty()) "Why" else "Why ${named(answer, "this answer")}"
-            WhyLine(label, right, StudyTint.Sentences.color)
+            WhyLine(label, right, StudyTint.Sentences.color, showFurigana)
         }
     }
 }
 
 @Composable
-private fun WhyLine(label: String, text: String, color: Color) {
+private fun WhyLine(label: String, text: String, color: Color, showFurigana: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
             text = label,
@@ -128,10 +130,13 @@ private fun WhyLine(label: String, text: String, color: Color) {
             fontWeight = FontWeight.Bold,
             color = color
         )
-        Text(
-            text = stripFuriganaMarkup(text),
+        // English that quotes Japanese: the page's own font, with the readings over the kanji quoted.
+        CourseJapaneseText(
+            markup = text,
+            showFurigana = showFurigana,
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface
+            color = MaterialTheme.colorScheme.onSurface,
+            fontFamily = null
         )
     }
 }

@@ -3,6 +3,7 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.practice_common
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.CompositionLocalProvider
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.updateTransition
@@ -44,22 +45,21 @@ fun CharacterWriterDecorations(
     content: @Composable BoxScope.() -> Unit
 ) {
 
-    // A soft red practice square, like the stroke box on the writing review.
+    // A flat practice square on a plain card. Its edge in the kanji red is kept: it marks where strokes are drawn.
     val inputShape = RoundedCornerShape(28.dp)
 
     Box(
         modifier = modifier
             .fillMaxSize()
             .clip(inputShape)
-            // The kanji red, faint, as the stroke box on the review card.
-            .background(StudyTint.Kanji.soft, inputShape)
-            .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), inputShape)
+            .background(plainCardColor(), inputShape)
+            .border(1.5.dp, StudyTint.Accent.color.copy(alpha = 0.5f), inputShape)
             .padding(2.dp)
     ) {
         KanjiBackground(Modifier.fillMaxSize())
         content()
         // The hint, check, undo and play buttons in the kanji red.
-        CompositionLocalProvider(LocalContentColor provides StudyTint.Kanji.color) {
+        CompositionLocalProvider(LocalContentColor provides StudyTint.Accent.color) {
             SingleStrokeInputButtons(state)
             MultiStrokeInputButtons(state)
             SummaryButtons(state)
@@ -197,8 +197,7 @@ private fun BoxScope.SummaryButtons(state: State<CharacterWriterState?>) {
 }
 
 /**
- * A button in a corner of the practice square: the icon in the kanji red on a small white
- * circle with a faint red edge, like the count pill on the review card.
+ * A button in a corner of the practice square: the icon in the kanji red on a small flat disc.
  */
 @Composable
 private fun DecorationButton(onClick: () -> Unit, icon: @Composable () -> Unit) {
@@ -208,8 +207,7 @@ private fun DecorationButton(onClick: () -> Unit, icon: @Composable () -> Unit) 
             modifier = Modifier
                 .size(36.dp)
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
         ) {
             icon()
         }

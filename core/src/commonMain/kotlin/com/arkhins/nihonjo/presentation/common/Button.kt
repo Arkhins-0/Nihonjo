@@ -36,6 +36,7 @@ fun InvertedButton(
     content: @Composable RowScope.() -> Unit
 ) {
     // The page's main action: a full-width rose pill, the same as everywhere else in the app.
+    // Flat accent; off, it keeps the theme's quiet grey.
     Button(
         onClick = onClick,
         enabled = enabled,

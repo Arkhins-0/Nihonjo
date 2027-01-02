@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.presentation.common.editorial.softCard
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
@@ -212,7 +213,7 @@ private fun CandidateGrid(
                         modifier = Modifier
                             .size(tileSize)
                             .then(
-                                if (best) Modifier.clip(shape).background(StudyTint.Kanji.color)
+                                if (best) Modifier.clip(shape).background(StudyTint.Kanji.block)
                                 else Modifier.softCard(StudyTint.Kanji, shape)
                             )
                             .clickable { onClick(character) },

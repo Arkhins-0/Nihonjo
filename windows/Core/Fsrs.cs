@@ -16,6 +16,12 @@ public sealed record Card(
 {
     public static Card Fresh => new(CardState.New, 0, 0, TimeSpan.Zero, null, 0, 0);
 
+    /// <summary>
+    /// A card never answered, for something already learned another way (a word on its lesson card, a
+    /// kanji written in its lesson): it skips the first step a minute away, so Good sends it to another day.
+    /// </summary>
+    public static Card Started => Fresh with { State = CardState.Learning };
+
     public DateTimeOffset? Due => LastReview is { } last ? last + Interval : null;
 }
 

@@ -1,7 +1,9 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.common
 
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import com.arkhins.nihonjo.presentation.common.editorial.tintCard
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
-import androidx.compose.foundation.BorderStroke
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.runtime.LaunchedEffect
@@ -149,16 +151,22 @@ fun CoursePageHeader(
 
 @Composable
 fun CourseBackButton(onBack: () -> Unit) {
+    // The press area stays 64dp; what shows is a small rounded tile with the arrow.
     Box(
-        modifier = Modifier.size(64.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onBack),
+        modifier = Modifier.size(64.dp).clip(RoundedCornerShape(20.dp)).clickable(onClick = onBack),
         contentAlignment = Alignment.Center
     ) {
-        Icon(
-            imageVector = Icons.Rounded.ArrowBackIosNew,
-            contentDescription = "Back",
-            modifier = Modifier.size(24.dp),
-            tint = MaterialTheme.colorScheme.onBackground
-        )
+        Box(
+            modifier = Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(plainCardColor()),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.ArrowBackIosNew,
+                contentDescription = "Back",
+                modifier = Modifier.size(19.dp),
+                tint = MaterialTheme.colorScheme.onSurface
+            )
+        }
     }
 }
 
@@ -187,7 +195,7 @@ fun CourseMessage(title: String, body: String, action: String, onAction: () -> U
 
 // region Surfaces and rows
 
-/** Flat card: no shadow, set apart from the page by a slightly lighter tone. */
+/** Flat card: no shadow and no line, set apart from the page by a step of tone. */
 @Composable
 fun CourseCard(
     modifier: Modifier = Modifier,
@@ -198,9 +206,8 @@ fun CourseCard(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = tint?.soft ?: MaterialTheme.colorScheme.surfaceContainer,
-        border = tint?.let { BorderStroke(1.dp, it.color.copy(alpha = 0.22f)) }
+        shape = RoundedCornerShape(24.dp),
+        color = tint?.soft ?: plainCardColor()
     ) {
         Column(Modifier.padding(contentPadding), content = content)
     }
@@ -257,8 +264,7 @@ fun CourseRow(
     Row(
         modifier = modifier.fillMaxWidth()
             .then(
-                if (tint != null) Modifier.padding(vertical = 4.dp).clip(shape).background(tint.soft)
-                    .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
+                if (tint != null) Modifier.padding(vertical = 4.dp).tintCard(tint.color, shape)
                 else Modifier
             )
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
@@ -269,7 +275,7 @@ fun CourseRow(
         if (glyph != null) {
             if (tint != null) {
                 Box(
-                    modifier = Modifier.size(44.dp).background(tint.color, RoundedCornerShape(13.dp)),
+                    modifier = Modifier.size(44.dp).background(tint.block, RoundedCornerShape(13.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -306,7 +312,7 @@ fun CourseLevelBadge(level: JlptLevel, modifier: Modifier = Modifier, tinted: Bo
     Surface(
         modifier = modifier,
         shape = if (tinted) CircleShape else RoundedCornerShape(8.dp),
-        color = if (tinted) levelTint(level.label).light else MaterialTheme.colorScheme.primaryContainer,
+        color = if (tinted) levelTint(level.label).block else MaterialTheme.colorScheme.primaryContainer,
         contentColor = if (tinted) Color.White else MaterialTheme.colorScheme.onPrimaryContainer
     ) {
         Text(
@@ -367,11 +373,12 @@ fun CoursePrimaryButton(
     Button(
         onClick = onClick,
         enabled = enabled,
+        shape = CircleShape,
         colors = if (color != null) ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White)
         else ButtonDefaults.buttonColors(),
-        modifier = modifier.fillMaxWidth().heightIn(min = 52.dp)
+        modifier = modifier.fillMaxWidth().heightIn(min = 56.dp)
     ) {
-        Text(text, style = MaterialTheme.typography.titleMedium)
+        Text(text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -381,6 +388,7 @@ fun CourseTonalButton(text: String, onClick: () -> Unit, modifier: Modifier = Mo
     FilledTonalButton(
         onClick = onClick,
         modifier = modifier,
+        shape = CircleShape,
         colors = ButtonDefaults.filledTonalButtonColors(
             containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
             contentColor = MaterialTheme.colorScheme.primary
@@ -433,8 +441,8 @@ fun courseChoiceColors(state: ChoiceState, tint: StudyTint? = null, colourful: B
     val right = StudyTint.Sentences
     return when (state) {
         ChoiceState.Idle -> if (colourful && tint != null) {
-            CourseChoiceColors(tint.soft, scheme.onSurface, tint.color.copy(alpha = 0.3f))
-        } else CourseChoiceColors(scheme.surfaceContainer, scheme.onSurface, Color.Transparent)
+            CourseChoiceColors(tint.soft, scheme.onSurface, Color.Transparent)
+        } else CourseChoiceColors(plainCardColor(), scheme.onSurface, Color.Transparent)
 
         ChoiceState.Selected -> if (tint != null && colourful) {
             CourseChoiceColors(tint.color.copy(alpha = 0.3f).compositeOver(scheme.surface), scheme.onSurface, tint.color)
@@ -447,7 +455,7 @@ fun courseChoiceColors(state: ChoiceState, tint: StudyTint? = null, colourful: B
             WrongRed.copy(alpha = 0.13f).compositeOver(scheme.surface), WrongRed, WrongRed
         )
 
-        ChoiceState.Dimmed -> CourseChoiceColors(scheme.surfaceContainer, scheme.onSurface.copy(alpha = 0.5f), Color.Transparent)
+        ChoiceState.Dimmed -> CourseChoiceColors(plainCardColor(), scheme.onSurface.copy(alpha = 0.5f), Color.Transparent)
     }
 }
 
@@ -472,15 +480,15 @@ fun CourseChoice(
     val colors = courseChoiceColors(state, tint, colourful)
     Surface(
         modifier = modifier.fillMaxWidth()
-            .clip(MaterialTheme.shapes.small)
-            .border(1.5.dp, colors.border, MaterialTheme.shapes.small)
+            .clip(RoundedCornerShape(20.dp))
+            .border(1.5.dp, colors.border, RoundedCornerShape(20.dp))
             .clickable { haptic(Haptic.Tick); onClick() },
-        shape = MaterialTheme.shapes.small,
+        shape = RoundedCornerShape(20.dp),
         color = colors.container,
         contentColor = colors.content
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            modifier = Modifier.padding(horizontal = 18.dp, vertical = 15.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -518,8 +526,8 @@ fun CourseJapaneseText(
     val met = LocalMetKanji.current
     val furigana = remember(markup, met) { parseFuriganaMarkup(markup).unmetKanjiAsKana(met) }
     if (showFurigana) {
-        // Readings show only over kanji not met yet (none are left after the line above, unless
-        // the learner picked readings over every kanji): the ones learned are left to read.
+        // Readings show over the kanji left on the page, unless the learner turned them off
+        // everywhere (see ProvideKnownKanji).
         val known = LocalKnownKanji.current
         if (known == null) {
             FuriganaText(
@@ -561,9 +569,15 @@ val LocalKnownKanji = compositionLocalOf<Set<Char>?> { null }
 val LocalMetKanji = compositionLocalOf<Set<Char>?> { null }
 
 /**
- * Course text inside [content] shows furigana as You › Look › Readings over kanji says: over every
- * kanji, only over kanji the learner hasn't met yet, or over none (the room for them is kept, so
- * the per-page furigana switch still lines up).
+ * Course text inside [content] shows furigana as You › Look › Readings over kanji says: over the
+ * kanji on the page, or over none (the room for them is kept, so the per-page furigana switch
+ * still lines up).
+ *
+ * "Learned kanji" (the default) shows them too. A word with a kanji not learned yet is already written in kana
+ * here ([LocalMetKanji]), so the kanji left on the page are all learned ones; hiding their
+ * readings as well left course text with no reading anywhere and the page's switch doing nothing.
+ * Knowing a kanji is not knowing how it is read in each word, so the readings stay until the
+ * learner switches them off on the page. "Every kanji" writes those words in kanji as well.
  */
 @Composable
 fun ProvideKnownKanji(content: @Composable () -> Unit) {
@@ -571,10 +585,11 @@ fun ProvideKnownKanji(content: @Composable () -> Unit) {
     val preferences = koinInject<PreferencesContract.AppPreferences>()
     val kanji by produceState<Pair<Set<Char>?, Set<Char>?>>(null to null) {
         val met = source.get()
-        value = met to when (preferences.furiganaMode.get()) {
-            "always" -> null
-            "never" -> EveryKanji
-            else -> met
+        value = when (preferences.furiganaMode.get()) {
+            // Every word in its kanji, each with its reading.
+            "always" -> null to null
+            "never" -> met to EveryKanji
+            else -> met to null
         }
     }
     CompositionLocalProvider(

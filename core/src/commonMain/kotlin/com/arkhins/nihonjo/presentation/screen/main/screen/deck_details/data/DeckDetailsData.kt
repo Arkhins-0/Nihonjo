@@ -132,6 +132,21 @@ sealed interface DeckDetailsListItem {
 
 }
 
+/**
+ * One status for a card on the deck page, the same on both tabs and in the list. A card is
+ * learned in one practice and reviewed in another (a word on flashcards, then in its review;
+ * a kanji by writing it, then on its review card), so it has two review states. The one shown:
+ * - new while it has been met in neither;
+ * - its review card's state, once that card has been answered;
+ * - until then, to review when its first review is waiting ([firstReviewWaits]), done when not.
+ */
+fun deckItemStatus(learn: SrsItemStatus, review: SrsItemStatus, firstReviewWaits: Boolean): SrsItemStatus = when {
+    review != SrsItemStatus.New -> review
+    learn == SrsItemStatus.New -> SrsItemStatus.New
+    firstReviewWaits -> SrsItemStatus.Review
+    else -> SrsItemStatus.Done
+}
+
 data class PracticeGroupSummary(
     val firstReviewDate: LocalDateTime?,
     val lastReviewDate: LocalDateTime?,

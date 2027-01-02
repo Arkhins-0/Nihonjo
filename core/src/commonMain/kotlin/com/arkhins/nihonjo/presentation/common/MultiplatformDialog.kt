@@ -9,7 +9,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -131,18 +129,6 @@ fun ExperimentalMultiplatformDialog(
 
             val contentScrollState = rememberScrollState()
 
-            val visibleDividerColor = MaterialTheme.colorScheme.outlineVariant
-            val hiddenDividerColor = MaterialTheme.colorScheme.background
-
-            val topDividerColor = animateColorAsState(
-                targetValue = when {
-                    contentScrollState.canScrollBackward -> visibleDividerColor
-                    else -> hiddenDividerColor
-                }
-            )
-
-            HorizontalDivider(color = topDividerColor.value)
-
             Column(
                 modifier = Modifier
                     .padding(horizontal = if (paddedContent) 24.dp else 0.dp)
@@ -153,15 +139,6 @@ fun ExperimentalMultiplatformDialog(
             ) {
                 content()
             }
-
-            val bottomDividerColor = animateColorAsState(
-                targetValue = when {
-                    contentScrollState.canScrollForward -> visibleDividerColor
-                    else -> hiddenDividerColor
-                }
-            )
-
-            HorizontalDivider(color = bottomDividerColor.value)
 
             FlowRow(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -199,9 +176,9 @@ fun RowScope.SheetButton(
         onClick = { haptic(com.arkhins.nihonjo.presentation.common.haptics.Haptic.Tick); onClick() },
         enabled = enabled,
         modifier = modifier.weight(1f).heightIn(min = 52.dp),
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+        shape = androidx.compose.foundation.shape.CircleShape,
         colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-            containerColor = if (primary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
+            containerColor = if (primary) MaterialTheme.colorScheme.primary else com.arkhins.nihonjo.presentation.common.editorial.plainCardColor(),
             contentColor = if (primary) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
         )
     ) {

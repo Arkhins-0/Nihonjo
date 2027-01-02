@@ -140,6 +140,12 @@ sealed interface VocabPracticeItemData {
         val correctAnswer: String,
         val showMeaning: Boolean,
         val vocabReference: InfoScreenData.Vocab,
+        /** The question turned round: the kana and meaning are shown, and the kanji is picked. */
+        val pickKanji: Boolean = false,
+        /** Picking the kanji by ear: the word is only said, with no kana or meaning until it is picked. */
+        val heard: Boolean = false,
+        /** Fill the chat: a sentence with the word missing, and the word is picked among others. */
+        val chat: VocabChatGap? = null,
     ) : VocabPracticeItemData {
         override fun toReviewState(
             coroutineScope: CoroutineScope
@@ -151,7 +157,10 @@ sealed interface VocabPracticeItemData {
             answers = answers.shuffled(),
             correctAnswer = correctAnswer,
             showMeaning = showMeaning,
-            vocabReference = vocabReference
+            vocabReference = vocabReference,
+            pickKanji = pickKanji,
+            heard = heard,
+            chat = chat
         )
     }
 
@@ -233,6 +242,9 @@ sealed interface MutableVocabReviewState {
         override val correctAnswer: String,
         override val showMeaning: Boolean,
         override val vocabReference: InfoScreenData.Vocab,
+        override val pickKanji: Boolean = false,
+        override val heard: Boolean = false,
+        override val chat: VocabChatGap? = null,
     ) : MutableVocabReviewState, VocabReviewState.Reading {
 
         override val asImmutable: VocabReviewState.Reading = this

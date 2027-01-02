@@ -31,6 +31,8 @@ import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeakText
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 
 /*
  * Small pieces shared by the lesson cards: the step bar over a lesson, and play
@@ -69,8 +71,11 @@ fun TintedPlayButton(
     text: SpeakText,
     color: Color,
     modifier: Modifier = Modifier,
-    size: Dp = 44.dp
+    size: Dp = 44.dp,
+    /** The icon: white on a part's colour, or dark on a white disc over a solid block. */
+    iconColor: Color = Color.White
 ) {
+    val haptic = rememberHaptic()
     val speech = koinInject<JapaneseSpeech>()
     val availability = speech.availability.collectAsState()
     if (availability.value != SpeechAvailability.Ready || text.isBlank) return
@@ -84,13 +89,13 @@ fun TintedPlayButton(
 
     Box(
         modifier = modifier.size(size).clip(CircleShape).background(color)
-            .clickable { speech.toggle(text) },
+            .clickable { haptic(Haptic.Tick); speech.toggle(text) },
         contentAlignment = Alignment.Center
     ) {
         Icon(
             imageVector = if (isSpeaking) Icons.Default.Stop else Icons.Default.PlayArrow,
             contentDescription = if (isSpeaking) "Stop" else "Listen",
-            tint = Color.White,
+            tint = iconColor,
             modifier = Modifier.size(size * 0.5f)
         )
     }
@@ -104,6 +109,7 @@ fun TintedListenPill(
     modifier: Modifier = Modifier,
     label: String = "Listen"
 ) {
+    val haptic = rememberHaptic()
     val speech = koinInject<JapaneseSpeech>()
     val availability = speech.availability.collectAsState()
     if (availability.value != SpeechAvailability.Ready || text.isBlank) return
@@ -117,7 +123,7 @@ fun TintedListenPill(
     Row(
         modifier = modifier.clip(CircleShape)
             .background(color)
-            .clickable { speech.toggle(text) }
+            .clickable { haptic(Haptic.Tick); speech.toggle(text) }
             .padding(start = 12.dp, end = 18.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)

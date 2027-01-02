@@ -83,7 +83,8 @@ fun VocabPracticeScreenUI(
             PracticeToolbar(
                 state = state.toPracticeToolbarState(),
                 onUpButtonClick = tryNavigateBack,
-                celebrate = state.value is ScreenState.Summary
+                celebrate = state.value is ScreenState.Summary,
+                tint = StudyTint.Accent
             )
         },
         modifier = Modifier.fillMaxSize()
@@ -167,7 +168,8 @@ private fun ScreenConfiguration(
     ) {
 
         PracticeConfigurationItemsSelector(
-            state = screenState.cardsSelectorState
+            state = screenState.cardsSelectorState,
+            tint = StudyTint.Accent
         ) {
             when (screenState.practiceType) {
                 ScreenVocabPracticeType.Flashcard -> {

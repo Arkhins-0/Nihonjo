@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import com.arkhins.nihonjo.presentation.common.editorial.softCard
 import com.arkhins.nihonjo.presentation.common.editorial.SoftNote
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -83,7 +84,7 @@ private fun RowScope.DestructiveSheetButton(
         modifier = Modifier.weight(1f).heightIn(min = 52.dp),
         shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(
-            containerColor = StudyTint.Kanji.color,
+            containerColor = StudyTint.Kanji.block,
             contentColor = Color.White
         )
     ) {

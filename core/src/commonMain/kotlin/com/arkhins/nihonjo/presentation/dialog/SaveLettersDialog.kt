@@ -5,6 +5,11 @@ import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -119,7 +124,7 @@ private fun DialogContent(
         }
 
         is DialogState.SelectingDeck -> {
-            Column {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 AppListItem(
                     headlineContent = {
                         Text(stringResource(Res.string.save_word_dialog_create_deck_button))
@@ -127,6 +132,7 @@ private fun DialogContent(
                     trailingContent = { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null) },
                     onClick = createNewDeck,
                     modifier = Modifier.fillMaxWidth(),
+                    colors = ListItemDefaults.colors(containerColor = plainCardColor())
                 )
                 state.decks.forEach { deck ->
                     AppListItem(
@@ -147,14 +153,17 @@ private fun DialogContent(
                         },
                         trailingContent = {
                             if (deck.id == state.selectedDeck.value?.id)
-                                Icon(Icons.Default.Check, null, tint = StudyTint.Kanji.color)
+                                Box(
+                                    Modifier.size(26.dp).clip(CircleShape).background(StudyTint.Kanji.block),
+                                    contentAlignment = Alignment.Center
+                                ) { Icon(Icons.Default.Check, null, Modifier.size(16.dp), Color.White) }
                         },
                         onClick = { state.selectedDeck.value = deck },
                         modifier = Modifier.fillMaxWidth(),
                         // The picked deck in a soft kanji red.
                         colors = ListItemDefaults.colors(
                             containerColor = if (deck.id == state.selectedDeck.value?.id) StudyTint.Kanji.soft
-                            else MaterialTheme.colorScheme.background
+                            else plainCardColor()
                         )
                     )
                 }

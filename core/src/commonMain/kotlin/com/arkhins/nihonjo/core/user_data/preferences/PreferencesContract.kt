@@ -58,6 +58,9 @@ interface PreferencesContract {
 
         val useSystemFont: SuspendedProperty<Boolean>
 
+        /** The accent colour's key, see [com.arkhins.nihonjo.core.theme_manager.AccentColor]. */
+        val accentColor: SuspendedProperty<String>
+
         val courseSettings: SuspendedProperty<com.arkhins.nihonjo.core.course.CourseSettings?>
         val courseProgress: SuspendedProperty<com.arkhins.nihonjo.core.course.CourseProgress>
         val examHistory: SuspendedProperty<com.arkhins.nihonjo.core.exam.ExamHistory>

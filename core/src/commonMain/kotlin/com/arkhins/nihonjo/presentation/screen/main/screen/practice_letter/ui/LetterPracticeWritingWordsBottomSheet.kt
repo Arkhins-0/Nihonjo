@@ -197,8 +197,7 @@ fun LetterPracticeWritingWordsBottomSheet(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surface)
-                        .border(1.dp, wordColor.copy(alpha = 0.22f), CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                         .padding(horizontal = 8.dp, vertical = 2.dp)
                 )
             }
@@ -293,4 +292,4 @@ private fun WordExample(
             .takeIf { currentState.reveal },
         speakText = remember(example) { example.word.speakText() }
     )
-}
+}

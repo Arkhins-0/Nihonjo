@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_dashboard.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.tintCard
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -46,8 +47,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.presentation.common.InvertedButton
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
 import com.arkhins.nihonjo.presentation.common.editorial.PartRow
 import com.arkhins.nihonjo.presentation.common.editorial.PartTile
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material3.Icon
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.TileState
 import com.arkhins.nihonjo.presentation.common.editorial.levelTint
@@ -83,18 +91,24 @@ private class Feature(
 @Composable
 fun FeatureGuideRows(onOpen: ((FeatureLink) -> Unit)?, modifier: Modifier = Modifier) {
     var open by remember { mutableStateOf<String?>(null) }
-    Column(
-        modifier = modifier.fillMaxWidth().padding(horizontal = EditorialMargin),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
+    // One grouped list: each feature a row in its colour, the open one unfolding under its row.
+    ListGroup(modifier = modifier) {
         Features.forEach { feature ->
             val expanded = open == feature.title
-            PartRow(
+            ListRow(
                 glyph = feature.glyph,
                 title = feature.title,
                 detail = feature.line,
-                tint = feature.tint,
-                onClick = { open = if (expanded) null else feature.title }
+                color = feature.tint.block,
+                onClick = { open = if (expanded) null else feature.title },
+                trailing = {
+                    Icon(
+                        imageVector = if (expanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
+                        contentDescription = if (expanded) "Collapse" else "Expand",
+                        modifier = Modifier.size(22.dp),
+                        tint = MaterialTheme.colorScheme.outline
+                    )
+                }
             )
             AnimatedVisibility(
                 visible = expanded,
@@ -110,25 +124,17 @@ fun FeatureGuideRows(onOpen: ((FeatureLink) -> Unit)?, modifier: Modifier = Modi
 @Composable
 private fun FeatureDetail(feature: Feature, onOpen: ((FeatureLink) -> Unit)?) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp),
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // The preview: a small copy of the screen on a card in the feature's colour.
-        Box(
+        // The preview: a small copy of the screen, on the page's own colour.
+        Column(
             modifier = Modifier.fillMaxWidth()
-                .clip(RoundedCornerShape(24.dp))
-                .background(feature.tint.soft)
-                .border(1.dp, feature.tint.color.copy(alpha = 0.22f), RoundedCornerShape(24.dp))
-                .padding(14.dp)
-        ) {
-            Column(
-                modifier = Modifier.fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(MaterialTheme.colorScheme.background)
-                    .padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) { feature.preview() }
-        }
+                .clip(RoundedCornerShape(20.dp))
+                .background(MaterialTheme.colorScheme.background)
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) { feature.preview() }
         feature.points.forEach { point ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(
@@ -195,7 +201,7 @@ private fun GuideChip(text: String, tint: StudyTint, solid: Boolean = true) {
         fontSize = 14.sp,
         color = if (solid) Color.White else tint.color,
         modifier = Modifier.clip(RoundedCornerShape(10.dp))
-            .background(if (solid) tint.color else tint.soft)
+            .background(if (solid) tint.block else tint.soft)
             .padding(horizontal = 10.dp, vertical = 4.dp)
     )
 }
@@ -266,7 +272,7 @@ private val Features: List<Feature> = listOf(
         preview = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Box(
-                    Modifier.size(72.dp).clip(RoundedCornerShape(18.dp)).background(StudyTint.Kanji.color),
+                    Modifier.size(72.dp).clip(RoundedCornerShape(18.dp)).background(StudyTint.Kanji.block),
                     contentAlignment = Alignment.Center
                 ) {
                     Text("四", fontFamily = MaterialTheme.japaneseFontFamily, fontSize = 40.sp, fontWeight = FontWeight.Bold, color = Color.White)
@@ -392,7 +398,7 @@ private val Features: List<Feature> = listOf(
         link = FeatureLink.Screen(MainDestination.Listening),
         preview = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.size(40.dp).clip(CircleShape).background(StudyTint.Dialogue.color), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(40.dp).clip(CircleShape).background(StudyTint.Dialogue.block), contentAlignment = Alignment.Center) {
                     Text("▶", color = Color.White, fontWeight = FontWeight.Bold)
                 }
                 Small("What will the man do first?")

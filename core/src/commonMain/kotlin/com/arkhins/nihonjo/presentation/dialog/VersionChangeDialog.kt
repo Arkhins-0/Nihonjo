@@ -26,6 +26,8 @@ import com.arkhins.nihonjo.presentation.common.MultiplatformDialog
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -80,7 +82,51 @@ fun VersionChangeDialog(
                 dictionaries.forEachIndexed { index, record ->
                     dictionary(record, latest = index == 0)
                 }
-                version("1.0.2.5", LocalDate(2027, 1, 1), latest = true) {
+                version("1.1.0.0", LocalDate(2027, 1, 1), latest = true) {
+                    """
+                    Improvements
+                    - A new look on every page, in flat colour: one solid block at the top for what to do now, colour blocks for the main choices, and grouped lists for the rest
+                    - Numbers come first: counts, scores and percentages are set big on lists, decks, tests and results
+                    - Study: today's next part, a progress ring and Start in one block, then today's parts as a numbered path
+                    - Practice: the mock exam, then listening and reading as colour blocks, and your weak spots with their counts
+                    - Progress: your streak at the top, today's figures, each level with its ring, and every chart with its key figure
+                    - You: what you are studying, your streak and your exam date in one block, and the settings in six groups: Course, Lessons and practice, Sound and alerts, Look, Data and account, Help and links
+                    - Settings are named and described more plainly, and each choice opens a list with a line on what it does
+                    - Choose your accent colour under You, Look: ten colours named after Japanese ones, from rose to sakura
+                    - Reviews ahead: the calendar shows how many reviews fall on each day
+                    - Memory: each row names both figures, how firmly it is held today and a month from now
+                    - The tabs float in a dock, with the current tab filled in your accent colour
+                    - Grammar and reading lists start with how far you are and a button for the next one, and can be filtered
+                    - The mock exam picks its level, N5 to N1, in one block
+                    - A finished part is stamped 済
+                    - Data and account starts with your account and sync, then backup and history
+                    - The listening list is the first row on the Listening page
+                    - Finished shows kanji, words and grammar for each level
+                    - The Strength dial's figure fits inside its rings
+                    - New Waiting for kanji page on Progress: the words written in kana until their kanji are learned, and which kanji frees the most of them, with a button to learn it now
+                    - New kanji come in a better order: the ones that free the most waiting words are taught first
+                    - The first Word quiz of new words is spread out: at most 40 a day, the oldest first, so a long study day no longer lands as one huge quiz
+                    - Word quiz: the choices are in two columns, and some words are asked the other way round: pick the kanji from the reading and meaning, or from hearing the word
+                    - Kanji flashcards: some are asked as Spot the twin, the kanji picked among the ones it is mixed up with
+                    - Word quiz: some words are asked as Fill the chat, a line from Hana or Ren with the word left out, to pick from four
+                    - Write kanji: some reviews are asked as Write from the picture, with the kanji's picture beside its meaning
+                    - A new kanji: what it is made of is now above how it is read. A swipe stops at the end of the page, and the next one turns it
+                    - A new kanji's last page can be pulled up to go on: a circle fills with the pull, a vibration says letting go will go on, and pulling back lets it off
+                    - A stamp's share picture is a colour block with the stamp as a seal, what it was earned for, and how many stamps are earned
+                    - Explanations of answers show the readings over their kanji
+                    - A kanji with no picture of its own shows its oldest written form (oracle bone, bronze or seal script) beside it
+
+                    Fixes
+                    - A deck's Learn and Review tabs show the same counts, and its list and filter agree with them
+                    - Words waiting for a kanji you haven't learned are no longer counted as reviews: the Word quiz, Coming up and Reviews ahead show what a session really has
+                    - Course text shows the reading over every kanji you have learned; Readings over kanji is now Learned kanji, Every kanji or Never
+                    - Progress scrolls smoothly and no longer jumps back to the top
+                    - Kanji and word practice keep your accent colour all the way through
+                    - Stamps are no longer cut off at the top, and today's square in the year calendar keeps its whole outline
+                    - ボタン (button) was in the N5 words twice, one of them opening the dictionary's entry for a peony; it is there once now
+                    """
+                }
+                version("1.0.2.5", LocalDate(2027, 1, 1)) {
                     """
                     Improvements
                     - New Memory page: every kanji and word by how firmly you hold it, the weakest first, with a button to review them
@@ -467,7 +513,7 @@ private fun LazyListScope.version(
                 color = tagText,
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.background(tagColor, RoundedCornerShape(10.dp))
+                modifier = Modifier.background(tagColor, CircleShape)
                     .padding(horizontal = 12.dp, vertical = 6.dp)
             )
             Box(Modifier.weight(1f))
@@ -504,8 +550,8 @@ private fun LazyListScope.dictionary(record: DictionaryUpdateRecord, latest: Boo
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .background(
-                        if (latest) tint else MaterialTheme.colorScheme.surfaceContainerHigh,
-                        RoundedCornerShape(10.dp)
+                        if (latest) StudyTint.Words.block else MaterialTheme.colorScheme.surfaceContainerHigh,
+                        CircleShape
                     )
                     .padding(horizontal = 12.dp, vertical = 6.dp)
             )
@@ -527,7 +573,10 @@ private fun LazyListScope.dictionary(record: DictionaryUpdateRecord, latest: Boo
 @Composable
 private fun ChangeGroupBlock(group: ChangeGroup, color: Color) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 6.dp),
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp)
+            .plainCard()
+            .padding(horizontal = 18.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         group.title?.let {
@@ -536,7 +585,7 @@ private fun ChangeGroupBlock(group: ChangeGroup, color: Color) {
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = color,
-                modifier = Modifier.padding(top = 6.dp)
+                modifier = Modifier
             )
         }
         group.lines.forEach { line ->

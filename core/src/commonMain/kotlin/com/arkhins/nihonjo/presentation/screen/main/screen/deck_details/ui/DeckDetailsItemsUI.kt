@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -127,14 +128,12 @@ private fun LetterListItem(
 ) {
 
     val haptic = rememberHaptic()
-    // A soft card in the kanji colour, like the other deck layouts.
+    // A plain card, like the other deck layouts; the kanji's state is its box.
     val tint = StudyTint.Kanji
     val shape = RoundedCornerShape(20.dp)
     Row(
         modifier = Modifier.fillMaxWidth()
-            .clip(shape)
-            .background(tint.soft)
-            .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
+            .plainCard(shape)
             .combinedClickable(
                 onClick = { if (isSelectionModeEnabled.value) onSelectionToggled(item) },
                 // A long press starts picking, with this one picked.

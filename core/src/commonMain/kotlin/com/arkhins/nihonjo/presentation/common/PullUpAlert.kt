@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -53,12 +54,16 @@ fun PullUpAlert(
             ) {
                 Text(confirmLabel, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
-            TextButton(
+            Button(
                 onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                shape = CircleShape
+                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = plainCardColor(),
+                    contentColor = MaterialTheme.colorScheme.onSurface
+                )
             ) {
-                Text(dismissLabel, fontWeight = FontWeight.Bold)
+                Text(dismissLabel, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
         }
     }

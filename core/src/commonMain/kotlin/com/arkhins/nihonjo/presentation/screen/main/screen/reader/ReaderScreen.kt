@@ -8,7 +8,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,6 +26,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -76,6 +76,9 @@ import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
 import com.arkhins.nihonjo.presentation.common.editorial.SoftNote
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.speakText
@@ -294,6 +297,7 @@ private fun ReaderContent(
 }
 
 /** The box to paste or type into, with Paste, an example to try and, where there is one, Photo text. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun InputArea(
     text: String,
@@ -305,31 +309,48 @@ private fun InputArea(
 ) {
     val clipboard = LocalClipboardManager.current
     Column {
-        Column(Modifier.padding(horizontal = EditorialMargin), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            OutlinedTextField(
-                value = text,
-                onValueChange = onTextChange,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 220.dp),
-                textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = MaterialTheme.japaneseFontFamily),
-                placeholder = { Text("A news story, a message, song lyrics, a page of a book…") },
-                shape = RoundedCornerShape(20.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest
+        Column(Modifier.padding(horizontal = EditorialMargin - 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            // The writing area and its actions are one large plain card.
+            Column(Modifier.fillMaxWidth().plainCard(RoundedCornerShape(28.dp)).padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 16.dp)) {
+                OutlinedTextField(
+                    value = text,
+                    onValueChange = onTextChange,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp),
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(
+                        fontFamily = MaterialTheme.japaneseFontFamily,
+                        fontSize = 19.sp,
+                        lineHeight = 30.sp
+                    ),
+                    placeholder = { Text("A news story, a message, song lyrics, a page of a book…") },
+                    shape = RoundedCornerShape(20.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = Color.Transparent,
+                        unfocusedContainerColor = Color.Transparent,
+                        focusedBorderColor = Color.Transparent,
+                        unfocusedBorderColor = Color.Transparent
+                    )
                 )
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SmallAction("Paste", StudyTint.Words) { clipboard.getText()?.text?.let(onTextChange) }
-                SmallAction("Try an example", StudyTint.Sentences, onClick = onExample)
-                if (text.isNotEmpty()) SmallAction("Clear", StudyTint.Neutral) { onTextChange("") }
-            }
-            if (photoReader != null) {
-                // Text off a photo: one from the gallery or one taken now.
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    SmallAction("Photo", StudyTint.Skill, Icons.Rounded.PhotoLibrary, enabled = !photoBusy) { photoReader.pickPhoto() }
-                    SmallAction("Camera", StudyTint.Skill, Icons.Rounded.PhotoCamera, enabled = !photoBusy) { photoReader.takePhoto() }
-                    if (photoBusy) {
-                        CircularProgressIndicator(Modifier.padding(start = 4.dp).size(18.dp), color = StudyTint.Skill.color, strokeWidth = 2.dp)
+                FlowRow(
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    SmallAction("Paste", StudyTint.Words) { clipboard.getText()?.text?.let(onTextChange) }
+                    SmallAction("Try an example", StudyTint.Sentences, onClick = onExample)
+                    if (text.isNotEmpty()) SmallAction("Clear", StudyTint.Neutral) { onTextChange("") }
+                    if (photoReader != null) {
+                        // Text off a photo: one from the gallery or one taken now.
+                        SmallAction("Photo", StudyTint.Skill, Icons.Rounded.PhotoLibrary, enabled = !photoBusy) { photoReader.pickPhoto() }
+                        SmallAction("Camera", StudyTint.Skill, Icons.Rounded.PhotoCamera, enabled = !photoBusy) { photoReader.takePhoto() }
+                    }
+                }
+                if (photoReader != null && photoBusy) {
+                    Row(
+                        modifier = Modifier.padding(start = 16.dp, top = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        CircularProgressIndicator(Modifier.size(18.dp), color = StudyTint.Skill.color, strokeWidth = 2.dp)
                         Text(
                             text = "Reading the photo…",
                             style = MaterialTheme.typography.labelLarge,
@@ -337,8 +358,8 @@ private fun InputArea(
                         )
                     }
                 }
-                if (photoNote != null) SoftNote(photoNote, StudyTint.Kanji)
             }
+            if (photoReader != null && photoNote != null) SoftNote(photoNote, StudyTint.Kanji)
         }
         EditorialNote(
             "Furigana go over the kanji words and every word can be tapped for its meaning. " +
@@ -358,10 +379,10 @@ private fun SmallAction(
 ) {
     val haptic = rememberHaptic()
     Row(
-        modifier = Modifier.clip(RoundedCornerShape(12.dp))
-            .background(tint.soft)
+        modifier = Modifier.clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surfaceContainerHighest)
             .clickable(enabled = enabled) { haptic(Haptic.Tick); onClick() }
-            .padding(start = if (icon != null) 10.dp else 14.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
+            .padding(start = if (icon != null) 14.dp else 18.dp, end = 18.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) Icon(icon, null, Modifier.padding(end = 6.dp).size(18.dp), tint.color)
@@ -369,7 +390,7 @@ private fun SmallAction(
             text = label,
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
-            color = tint.color
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }
@@ -392,7 +413,7 @@ private fun ReadingText(
         fontFamily = MaterialTheme.japaneseFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 22.sp,
-        lineHeight = 30.sp
+        lineHeight = 34.sp
     )
     val annotationStyle = MaterialTheme.typography.labelSmall.copy(
         fontFamily = MaterialTheme.japaneseFontFamily,
@@ -435,7 +456,7 @@ private fun ReadingText(
 
     Column(
         modifier = Modifier.padding(horizontal = EditorialMargin),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         paragraphs.forEachIndexed { paragraphIndex, paragraph ->
             val paragraphPlaces = places[paragraphIndex]
@@ -451,7 +472,7 @@ private fun ReadingText(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         // A shaped background, not a clip: a reading may hang past its word.
                         modifier = Modifier
-                            .background(if (selected) highlight else Color.Transparent, RoundedCornerShape(4.dp))
+                            .background(if (selected) highlight else Color.Transparent, RoundedCornerShape(6.dp))
                             .clickable(enabled = cell.text.isNotBlank()) {
                                 haptic(Haptic.Tick)
                                 onPick(cell.start, cell.text.length, cell.piece)
@@ -507,8 +528,7 @@ private fun WordCard(
     Column(
         modifier = Modifier.fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, tint.color.copy(alpha = 0.25f), shape)
+            .background(plainCardColor())
             .navigationBarsPadding()
             .padding(start = 24.dp, end = 12.dp, top = 16.dp, bottom = 18.dp)
     ) {
@@ -554,15 +574,16 @@ private fun WordCard(
                 modifier = Modifier.padding(top = 6.dp, end = 12.dp)
             )
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                val haptic = rememberHaptic()
                 Row(
-                    modifier = Modifier.clip(RoundedCornerShape(12.dp))
-                        .background(tint.soft)
-                        .clickable { onDetails(word) }
-                        .padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+                    modifier = Modifier.clip(CircleShape)
+                        .background(tint.block)
+                        .clickable { haptic(Haptic.Tick); onDetails(word) }
+                        .padding(start = 18.dp, end = 14.dp, top = 10.dp, bottom = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Details", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = tint.color)
-                    Icon(Icons.Default.ArrowOutward, null, Modifier.padding(start = 4.dp).size(16.dp), tint.color)
+                    Text("Details", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Color.White)
+                    Icon(Icons.Default.ArrowOutward, null, Modifier.padding(start = 4.dp).size(16.dp), Color.White)
                 }
                 // Save as a card; a word already in a deck can still go into another.
                 SmallAction(

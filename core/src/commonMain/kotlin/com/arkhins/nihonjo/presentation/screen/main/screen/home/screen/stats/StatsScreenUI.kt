@@ -20,10 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridScope
-import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
-import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -33,6 +29,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,11 +48,14 @@ import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryItem
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import com.arkhins.nihonjo.presentation.common.ui.FancyLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.StatsScreenContract.ScreenState
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.StatTile
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.cardSide
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.StatTiles
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.StatsMonthCalendar
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.StreakCard
@@ -66,9 +67,9 @@ import kotlin.time.Duration.Companion.minutes
 fun StatsScreenUI(
     state: State<ScreenState>,
     /** The page title, above the streak card. */
-    title: LazyStaggeredGridScope.() -> Unit = {},
+    title: @Composable () -> Unit = {},
     /** Shown under the streak card, before the history. */
-    header: LazyStaggeredGridScope.() -> Unit = {}
+    header: @Composable () -> Unit = {}
 ) {
 
     AnimatedContent(
@@ -92,7 +93,10 @@ fun StatsScreenUI(
 }
 
 /** The page's sections sit on this margin, the same as the Progress header above them. */
-private val SectionMargin = 4.dp
+private val SectionMargin = 12.dp
+
+/** Plain cards sit 8 dp outside the text, on the same side space as the other pages' cards. */
+private val CardSide = cardSide(SectionMargin)
 
 /** One review never counts for more than this, so a card left open doesn't inflate the time. */
 private val SingleReviewLimit = 1.minutes
@@ -104,177 +108,160 @@ private val SingleReviewLimit = 1.minutes
 @Composable
 private fun LoadedState(
     screenState: ScreenState.Loaded,
-    title: LazyStaggeredGridScope.() -> Unit,
-    header: LazyStaggeredGridScope.() -> Unit
+    title: @Composable () -> Unit,
+    header: @Composable () -> Unit
 ) {
     val statsData = screenState.stats
     val strings = resolveString { stats }
     val today = statsData.todayStats.date
 
-    LazyVerticalStaggeredGrid(
-        columns = StaggeredGridCells.Fixed(1),
+    // One plain scrolling column. As a lazy grid the sections were built again each time they
+    // scrolled back in, at no height until their numbers loaded, and the page jumped.
+    Column(
         modifier = Modifier.fillMaxSize()
             .wrapContentWidth()
             // Wide enough for any phone, so the page lines up with the other tabs; a tablet keeps a column.
             .widthIn(max = 600.dp)
-            .padding(horizontal = 20.dp)
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 12.dp)
     ) {
 
         title()
 
         // ---- The streak, warm and first
-        item(span = StaggeredGridItemSpan.FullLine) {
-            StreakCard(
-                current = statsData.streak.current,
-                longest = statsData.streak.longest,
-                lastWeek = statsData.lastWeek,
-                margin = SectionMargin
-            )
-        }
-
-        header()
+        StreakCard(
+            current = statsData.streak.current,
+            longest = statsData.streak.longest,
+            lastWeek = statsData.lastWeek,
+            margin = CardSide
+        )
 
         // ---- Today
-        item(span = StaggeredGridItemSpan.FullLine) {
-            EditorialSection(strings.todayTitle, "今日", margin = SectionMargin)
-        }
-        item(span = StaggeredGridItemSpan.FullLine) {
-            Column {
-                StatTiles(
-                    tiles = listOf(
-                        StatTile(statsData.todayStats.reviews.grouped(), "Reviews", StudyTint.Words),
-                        StatTile(statsData.todayStats.timeSpent.short(), "Time", StudyTint.Skill),
-                        StatTile(statsData.streak.current.toString(), "Day streak", StudyTint.Grammar)
-                    ),
-                    margin = SectionMargin
+        EditorialSection(strings.todayTitle, "今日", margin = SectionMargin)
+        Column {
+            StatTiles(
+                tiles = listOf(
+                    StatTile(statsData.todayStats.reviews.grouped(), "Reviews", StudyTint.Words),
+                    StatTile(statsData.todayStats.timeSpent.short(), "Time", StudyTint.Skill),
+                    StatTile(statsData.streak.current.toString(), "Day streak", StudyTint.Grammar)
+                ),
+                margin = CardSide
+            )
+            if (statsData.todayStats.reviews == 0) {
+                QuietLine(
+                    when {
+                        // Listening, a test or reading today: no card reviews, but studied.
+                        statsData.lastWeek.lastOrNull() == true -> "No card reviews yet, but you studied today: the streak is kept."
+                        statsData.streak.current > 0 -> "Nothing yet today. Study to keep your streak going."
+                        else -> "Nothing yet today."
+                    }
                 )
-                if (statsData.todayStats.reviews == 0) {
-                    QuietLine(
-                        when {
-                            // Listening, a test or reading today: no card reviews, but studied.
-                            statsData.lastWeek.lastOrNull() == true -> "No card reviews yet, but you studied today: the streak is kept."
-                            statsData.streak.current > 0 -> "Nothing yet today. Study to keep your streak going."
-                            else -> "Nothing yet today."
-                        }
-                    )
-                }
             }
         }
+
+        // ---- The course: levels, charts, weeks, league and stamps, after today's figures
+        header()
 
         // ---- This month
         val monthStats = statsData.monthStats
         val selectedMonth = monthStats.selectedTimePeriodState.value
-        item(span = StaggeredGridItemSpan.FullLine) {
-            EditorialSection(
-                english = if (monthStats.currentTimePeriod == selectedMonth) strings.monthTitle
-                else strings.monthLabel(selectedMonth.monthStart),
-                japanese = "今月",
-                margin = SectionMargin,
-                trailing = {
-                    PeriodArrows(
-                        onPrevious = {
-                            monthStats.selectedTimePeriodState.value =
-                                YearMonth(selectedMonth.monthStart.minus(1, DateTimeUnit.MONTH))
-                        },
-                        onNext = {
-                            monthStats.selectedTimePeriodState.value =
-                                YearMonth(selectedMonth.monthStart.plus(1, DateTimeUnit.MONTH))
-                        }
-                    )
-                }
-            )
-        }
-        item(span = StaggeredGridItemSpan.FullLine) {
-            // The day tapped in the calendar; its numbers show on the line underneath.
-            var selectedDay by remember(selectedMonth) { mutableStateOf<LocalDate?>(null) }
-            val days = monthStats.statsState.value.dateToReviewsMap
-            Column(Modifier.padding(horizontal = SectionMargin)) {
-                StatsMonthCalendar(
-                    today = today,
-                    monthStats = monthStats,
-                    selectedDay = selectedDay,
-                    onDaySelected = { selectedDay = if (selectedDay == it) null else it }
-                )
-                val day = selectedDay
-                QuietLine(
-                    text = when {
-                        day != null -> {
-                            val reviews = days[day].orEmpty()
-                            "${day.dayOfMonth} ${day.month.name.lowercase().replaceFirstChar { it.uppercase() }.take(3)} · " +
-                                    if (reviews.isEmpty()) "no study" else "${reviews.size.grouped()} reviews · ${reviews.time().short()}"
-                        }
-
-                        days.isEmpty() -> "No study days in this month. Tap a day to see it."
-                        else -> "${days.size} ${if (days.size == 1) "day" else "days"} studied in this month. Tap a day to see it."
+        EditorialSection(
+            english = if (monthStats.currentTimePeriod == selectedMonth) strings.monthTitle
+            else strings.monthLabel(selectedMonth.monthStart),
+            japanese = "今月",
+            margin = SectionMargin,
+            trailing = {
+                PeriodArrows(
+                    onPrevious = {
+                        monthStats.selectedTimePeriodState.value =
+                            YearMonth(selectedMonth.monthStart.minus(1, DateTimeUnit.MONTH))
                     },
-                    margin = 0.dp
+                    onNext = {
+                        monthStats.selectedTimePeriodState.value =
+                            YearMonth(selectedMonth.monthStart.plus(1, DateTimeUnit.MONTH))
+                    }
                 )
-                if (day != null) DayParts(days[day].orEmpty())
             }
+        )
+        // The day tapped in the calendar; its numbers show on the line underneath.
+        var selectedDay by remember(selectedMonth) { mutableStateOf<LocalDate?>(null) }
+        val days = monthStats.statsState.value.dateToReviewsMap
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = CardSide).plainCard().padding(16.dp)
+        ) {
+            Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                Figure(days.size.grouped(), if (days.size == 1) "day studied" else "days studied", color = StudyTint.Sentences.color)
+                Figure(days.values.sumOf { it.size }.grouped(), "reviews")
+            }
+            StatsMonthCalendar(
+                today = today,
+                monthStats = monthStats,
+                selectedDay = selectedDay,
+                onDaySelected = { selectedDay = if (selectedDay == it) null else it }
+            )
+            val day = selectedDay
+            QuietLine(
+                text = when {
+                    day != null -> {
+                        val reviews = days[day].orEmpty()
+                        "${day.dayOfMonth} ${day.month.name.lowercase().replaceFirstChar { it.uppercase() }.take(3)} · " +
+                                if (reviews.isEmpty()) "no study" else "${reviews.size.grouped()} reviews · ${reviews.time().short()}"
+                    }
+
+                    days.isEmpty() -> "No study days in this month. Tap a day to see it."
+                    else -> "Tap a day to see it."
+                },
+                margin = 0.dp
+            )
+            if (day != null) DayParts(days[day].orEmpty())
         }
 
         // ---- This year
         val yearStats = statsData.yearStats
         val selectedYear = yearStats.selectedTimePeriodState.value
-        item(span = StaggeredGridItemSpan.FullLine) {
-            EditorialSection(
-                english = if (today.year == selectedYear) strings.yearTitle else selectedYear.toString(),
-                japanese = "今年",
-                margin = SectionMargin,
-                trailing = {
-                    PeriodArrows(
-                        onPrevious = { yearStats.selectedTimePeriodState.value = selectedYear - 1 },
-                        onNext = { yearStats.selectedTimePeriodState.value = selectedYear + 1 }
-                    )
-                }
-            )
-        }
-        item(span = StaggeredGridItemSpan.FullLine) {
-            val yearDays = LocalDate(selectedYear + 1, 1, 1).minus(1, DateTimeUnit.DAY).dayOfYear
-            val studied = yearStats.statsState.value.dateToReviewsMap.size
-            Column(Modifier.padding(horizontal = SectionMargin)) {
-                StatsYearCalendar(today = today, stats = yearStats)
-                QuietLine(
-                    text = "Studied $studied of $yearDays days" +
-                            if (statsData.streak.longest > 1) " · longest streak ${statsData.streak.longest} days" else "",
-                    margin = 0.dp
+        EditorialSection(
+            english = if (today.year == selectedYear) strings.yearTitle else selectedYear.toString(),
+            japanese = "今年",
+            margin = SectionMargin,
+            trailing = {
+                PeriodArrows(
+                    onPrevious = { yearStats.selectedTimePeriodState.value = selectedYear - 1 },
+                    onNext = { yearStats.selectedTimePeriodState.value = selectedYear + 1 }
                 )
             }
-        }
-
-        // ---- Coming up
-        if (statsData.forecast.isNotEmpty()) {
-            item(span = StaggeredGridItemSpan.FullLine) {
-                EditorialSection("Coming up", "予定", margin = SectionMargin)
-            }
-            item(span = StaggeredGridItemSpan.FullLine) {
-                Column {
-                    ForecastBars(statsData.forecast, Modifier.padding(horizontal = SectionMargin))
-                    QuietLine("Reviews due on each of the next seven days.")
+        )
+        val yearDays = LocalDate(selectedYear + 1, 1, 1).minus(1, DateTimeUnit.DAY).dayOfYear
+        val studied = yearStats.statsState.value.dateToReviewsMap.size
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = CardSide).plainCard().padding(16.dp)
+        ) {
+            Row(Modifier.fillMaxWidth().padding(bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                Figure(studied.grouped(), "of $yearDays days studied", color = StudyTint.Sentences.color)
+                if (statsData.streak.longest > 1) {
+                    Figure(statsData.streak.longest.toString(), "longest streak, days")
                 }
             }
+            StatsYearCalendar(today = today, stats = yearStats)
         }
+
+        // What is coming up has its own chart card above, with a page for each day.
 
         // ---- Total
-        item(span = StaggeredGridItemSpan.FullLine) {
-            EditorialSection(strings.totalTitle, "合計", margin = SectionMargin)
-        }
-        item(span = StaggeredGridItemSpan.FullLine) {
-            StatTiles(
-                tiles = listOf(
-                    StatTile(statsData.totalStats.timeSpent.short(), "Time", StudyTint.Skill),
-                    StatTile(statsData.totalStats.reviews.grouped(), "Reviews", StudyTint.Dialogue),
-                    StatTile(statsData.totalStats.uniqueLettersStudied.grouped(), "Kanji", StudyTint.Kanji),
-                    StatTile(statsData.totalStats.uniqueWordsStudied.grouped(), "Words", StudyTint.Words)
-                ),
-                columns = 2,
-                margin = SectionMargin
-            )
-        }
+        EditorialSection(strings.totalTitle, "合計", margin = SectionMargin)
+        StatTiles(
+            tiles = listOf(
+                StatTile(statsData.totalStats.timeSpent.short(), "Time", StudyTint.Skill),
+                StatTile(statsData.totalStats.reviews.grouped(), "Reviews", StudyTint.Dialogue),
+                StatTile(statsData.totalStats.uniqueLettersStudied.grouped(), "Kanji", StudyTint.Kanji),
+                StatTile(statsData.totalStats.uniqueWordsStudied.grouped(), "Words", StudyTint.Words)
+            ),
+            columns = 2,
+            margin = CardSide,
+            solid = false
+        )
 
-        item(span = StaggeredGridItemSpan.FullLine) {
-            Spacer(Modifier.height(24.dp))
-        }
+        Spacer(Modifier.height(24.dp))
 
     }
 }

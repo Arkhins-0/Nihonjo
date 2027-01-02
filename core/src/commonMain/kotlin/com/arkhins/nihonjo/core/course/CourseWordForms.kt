@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.core.course
 
+import com.arkhins.nihonjo.core.user_data.database.VocabPracticeRepository
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -15,7 +16,8 @@ import kotlinx.coroutines.sync.withLock
  */
 class CourseWordForms(
     private val appPreferences: PreferencesContract.AppPreferences,
-    private val knownKanji: KnownKanji
+    private val knownKanji: KnownKanji,
+    private val vocabRepository: VocabPracticeRepository
 ) {
 
     /** What is needed to decide how course words are written now, or null when no course runs. */
@@ -29,6 +31,20 @@ class CourseWordForms(
             kanaTaught = progress.kanaTaughtWords,
             kanjiRetaught = progress.kanjiRetaughtWords
         )
+    }
+
+    /**
+     * The course words waiting for a kanji, by card id: learned in kana, and left out of the word
+     * quiz until every kanji of theirs is learned ([CourseWordView.isKanaForNow]). Nothing can be
+     * asked of them until then, so no count of reviews includes them: counted, the Study page and
+     * the Coming up chart showed reviews that a session never had. Empty when no course runs.
+     */
+    suspend fun heldWords(): Set<Long> {
+        val view = load() ?: return emptySet()
+        return vocabRepository.getAllCards().asSequence()
+            .filter { view.isKanaForNow(it.deckId, it.data.kanjiReading) }
+            .map { it.cardId }
+            .toSet()
     }
 
     /** The word was shown in kana: once its kanji are met, it is taught again with them. */

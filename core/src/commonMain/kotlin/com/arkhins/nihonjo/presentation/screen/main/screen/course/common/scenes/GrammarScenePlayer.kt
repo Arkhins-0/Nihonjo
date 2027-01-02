@@ -201,8 +201,7 @@ fun GrammarScenePlayer(
     Column(
         modifier = modifier.fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.5.dp, tint.color.copy(alpha = 0.35f), shape)
+            .background(com.arkhins.nihonjo.presentation.common.editorial.plainCardColor())
             .clickable { plays++ }
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp)
     ) {

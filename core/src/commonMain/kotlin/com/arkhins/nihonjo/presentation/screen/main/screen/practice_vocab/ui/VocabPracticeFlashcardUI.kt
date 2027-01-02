@@ -1,12 +1,19 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_vocab.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.solid
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.ui.rememberPitchAccent
 import com.arkhins.nihonjo.presentation.common.ui.PitchKana
 import com.arkhins.nihonjo.presentation.common.ui.SayItButton
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.getValue
@@ -30,6 +37,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -106,10 +114,10 @@ fun VocabPracticeFlashcardUI(
         ),
         bottomOverlayContent = {
             if (reviewState.isLesson && guessing) {
-                FlashcardLessonButtonRow(onGotItClick = { guessing = false }, color = StudyTint.Words.color, text = "Show me")
+                FlashcardLessonButtonRow(onGotItClick = { guessing = false }, color = StudyTint.Accent.solid, text = "Show me")
             } else if (reviewState.isLesson) {
                 // A new word: taught first, so one button and no grades.
-                FlashcardLessonButtonRow(onGotItClick = onLessonDoneClick, color = StudyTint.Words.color)
+                FlashcardLessonButtonRow(onGotItClick = onLessonDoneClick, color = StudyTint.Accent.solid)
             } else {
                 FlashcardPracticeAnswerButtonsRow(
                     answers = answers,
@@ -124,6 +132,7 @@ fun VocabPracticeFlashcardUI(
         // A new card starts covered at once, instead of fading the last card's answer out.
         key(reviewState) {
 
+            val haptic = rememberHaptic()
             val shown = reviewState.showAnswer.value
             // 0 = question only, 1 = answer in view.
             val reveal by animateFloatAsState(if (shown) 1f else 0f, tween(220))
@@ -138,53 +147,44 @@ fun VocabPracticeFlashcardUI(
                 }
                 .then(if (shown) Modifier else Modifier.clearAndSetSemantics { })
 
-            val wordTint = StudyTint.Words
+            val wordTint = StudyTint.Accent
 
-            // The meaning in full (up to four lines), then a Details pill once the answer shows.
+            // The meaning in full (up to four lines).
             val meaningUI = @Composable { isAnswer: Boolean ->
-                Column(
-                    modifier = Modifier.widthIn(max = 420.dp).then(if (isAnswer) Modifier.answerPart() else Modifier),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = reviewState.meaning,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
-                        maxLines = 4,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Row(
-                        modifier = Modifier.padding(top = 12.dp)
-                            .graphicsLayer { alpha = reveal }
-                            .clip(CircleShape)
-                            .background(wordTint.color.copy(alpha = 0.14f))
-                            .clickable(enabled = shown, onClick = onInfoClick)
-                            .padding(start = 14.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("Details", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = wordTint.color)
-                        Icon(Icons.Default.ArrowOutward, null, Modifier.padding(start = 4.dp).size(16.dp), wordTint.color)
-                    }
-                }
-            }
-
-            // A thin line between the question and the answer on the card.
-            val dividerUI = @Composable {
-                Box(
-                    Modifier.padding(vertical = 18.dp).fillMaxWidth(0.35f).height(2.dp)
-                        .answerPart().clip(CircleShape).background(wordTint.color.copy(alpha = 0.3f))
+                Text(
+                    text = reviewState.meaning,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    maxLines = 4,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.widthIn(max = 420.dp).then(if (isAnswer) Modifier.answerPart() else Modifier)
                 )
             }
 
-            // The word with its furigana: as a question the furigana is there but clear.
+            // Details, once the answer shows.
+            val detailsUI = @Composable {
+                Row(
+                    modifier = Modifier.graphicsLayer { alpha = reveal }
+                        .clip(CircleShape)
+                        .background(wordTint.color.copy(alpha = 0.14f))
+                        .clickable(enabled = shown) { haptic(Haptic.Tick); onInfoClick() }
+                        .padding(start = 14.dp, end = 10.dp, top = 6.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Details", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = wordTint.color)
+                    Icon(Icons.Default.ArrowOutward, null, Modifier.padding(start = 4.dp).size(16.dp), wordTint.color)
+                }
+            }
+
+            // The word with its furigana: as a question the furigana is there but clear. Set very large.
             val wordUI = @Composable { isAnswer: Boolean ->
                 FuriganaText(
                     furiganaString = reviewState.reading,
                     color = textColor,
                     annotationColor = if (isAnswer) textColor else furiganaColor,
                     alwaysShownParts = reviewState.readingHelp,
-                    textStyle = MaterialTheme.typography.displayLarge,
+                    textStyle = MaterialTheme.typography.displayLarge.copy(fontSize = 64.sp, lineHeight = 72.sp),
                     annotationTextStyle = MaterialTheme.typography.bodyLarge,
                     modifier = if (isAnswer) Modifier.answerPart() else Modifier
                 )
@@ -203,32 +203,25 @@ fun VocabPracticeFlashcardUI(
 
             val sentenceUI = @Composable { isAnswer: Boolean ->
                 reviewState.exampleSentence?.let {
-                    Spacer(Modifier.height(Dimens.SpacingBig))
-                    val sentenceShape = RoundedCornerShape(24.dp)
                     Column(
                         modifier = Modifier.fillMaxWidth().widthIn(max = 480.dp)
                             .then(if (isAnswer) Modifier.answerPart() else Modifier)
-                            .clip(sentenceShape)
-                            .background(StudyTint.Sentences.soft)
-                            .border(1.dp, StudyTint.Sentences.color.copy(alpha = 0.22f), sentenceShape)
+                            .plainCard(RoundedCornerShape(28.dp))
                             .padding(16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         // 例 Example, as a small label over the sentence.
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            GlyphTile("例", StudyTint.Sentences.block, 24.dp, fontSize = 12.sp)
                             Text(
-                                text = "例",
-                                fontFamily = MaterialTheme.japaneseFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                color = StudyTint.Sentences.color,
-                                style = MaterialTheme.typography.labelLarge
-                            )
-                            Text(
-                                text = "  EXAMPLE",
+                                text = "EXAMPLE",
                                 style = MaterialTheme.typography.labelMedium,
                                 letterSpacing = 1.5.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                color = StudyTint.Sentences.color
                             )
                         }
                         SelectionContainer {
@@ -264,32 +257,54 @@ fun VocabPracticeFlashcardUI(
                 WordLesson(reviewState = reviewState, guessing = guessing, wordSpeech = wordSpeech, onInfoClick = onInfoClick)
             } else Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
 
-                // The card: question above the line, answer below, in the word blue.
-                val cardShape = RoundedCornerShape(28.dp)
+                // The question: one big plain card that takes the top of the page.
                 Column(
                     modifier = Modifier.fillMaxWidth().widthIn(max = 480.dp)
-                        .clip(cardShape)
-                        .background(wordTint.soft)
-                        .border(1.dp, wordTint.color.copy(alpha = 0.22f), cardShape)
+                        .plainCard(RoundedCornerShape(32.dp))
+                        .heightIn(min = 240.dp)
                         .padding(horizontal = 20.dp, vertical = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
                 ) {
                     if (reviewState.showMeaningInFront) {
-                        // Question: the meaning. Answer: the word.
+                        // Question: the meaning.
                         meaningUI(false)
-                        dividerUI()
+                    } else {
+                        // Question: the word as written.
+                        wordUI(false)
+                        listenUI()
+                    }
+                }
+
+                // The answer on a card of its own, laid out from the start so nothing jumps, shown when revealed.
+                Column(
+                    modifier = Modifier.fillMaxWidth().widthIn(max = 480.dp)
+                        .graphicsLayer { alpha = reveal }
+                        .plainCard(RoundedCornerShape(28.dp))
+                        .padding(horizontal = 20.dp, vertical = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = if (reviewState.showMeaningInFront) "READING" else "MEANING",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.sp,
+                        color = wordTint.color
+                    )
+                    if (reviewState.showMeaningInFront) {
+                        // Answer: how it is written and read.
                         wordUI(true)
                         listenUI()
                     } else {
-                        // Question: the word as written. Answer: how it is read and what it means.
-                        wordUI(false)
-                        listenUI()
-                        dividerUI()
+                        // Answer: what it means.
                         meaningUI(true)
                     }
+                    detailsUI()
                 }
 
                 // Its sentence on a card of its own: as written in the question, read and translated in the answer.
@@ -303,8 +318,8 @@ fun VocabPracticeFlashcardUI(
 }
 
 /**
- * A new word, shown built from its kanji (電 + 車 = 電車) in the word blue, then its reading,
- * meaning and a Listen pill, and its sentence on a soft green card.
+ * A new word, taught on one solid word-blue block that builds it from its kanji (電 + 車 = 電車),
+ * then a plain card with its reading, meaning and a Listen pill, and its sentence on a plain card.
  *
  * A course word with a kanji not met yet is taught in kana, with one line saying how it is
  * written; once its kanji are met it comes back here under "Now with its kanji".
@@ -317,7 +332,7 @@ private fun WordLesson(
     wordSpeech: SpeakText,
     onInfoClick: () -> Unit
 ) {
-    val wordTint = StudyTint.Words
+    val wordTint = StudyTint.Accent
     val written = remember(reviewState) { reviewState.reading.compounds.joinToString("") { it.text } }
     // Every kanji in order, a repeated one too: 日曜日 is 日 + 曜 + 日.
     val kanji = remember(written) { written.filter { it.isKanji() }.map { it.toString() } }
@@ -325,175 +340,195 @@ private fun WordLesson(
         reviewState.vocabReference.kanaReading
             ?: reviewState.reading.compounds.joinToString("") { it.annotation ?: it.text }
     }
+    val soft = Color.White.copy(alpha = 0.86f)
 
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
 
-        if (reviewState.withKanjiAgain) {
-            // The same small capitals as LessonPrompt: a word met in kana, now with its kanji.
-            Text(
-                text = "Now with its kanji".uppercase(),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.2.sp,
-                color = wordTint.color
-            )
-        } else LessonPrompt(
-            what = "word",
-            tint = wordTint,
-            detail = when {
-                kanji.isEmpty() -> null
-                // Kanji not met yet carry their reading on the card; then they aren't "known".
-                reviewState.readingHelp.isEmpty() -> "built from kanji you know"
-                else -> "built from its kanji"
+        // The one solid block: the word and what it is made of.
+        HeroBlock(color = wordTint.solid, modifier = Modifier.widthIn(max = 520.dp)) {
+
+            if (reviewState.withKanjiAgain) {
+                // A word met in kana, now with its kanji.
+                BlockEyebrow("Now with its kanji")
+            } else {
+                BlockEyebrow("New word")
+                val detail = when {
+                    kanji.isEmpty() -> null
+                    // Kanji not met yet carry their reading on the card; then they aren't "known".
+                    reviewState.readingHelp.isEmpty() -> "built from kanji you know"
+                    else -> "built from its kanji"
+                }
+                if (detail != null) {
+                    Text(
+                        text = detail,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = soft
+                    )
+                }
             }
-        )
 
-        Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
 
-        // The kanji adding up to the word. A word that is one kanji alone is just its tile.
-        // Everything sits on one 64dp line at the top, so the meanings under the kanji tiles
-        // don't push those tiles above the signs and the word.
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            if (kanji.isNotEmpty() && written != kanji.singleOrNull()) {
-                kanji.forEachIndexed { index, character ->
-                    if (index > 0) BuildSign("+", Modifier.align(Alignment.Top))
-                    // Each kanji with what it means under it: the word is worked out from them.
-                    Column(
-                        modifier = Modifier.align(Alignment.Top),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Box(Modifier.height(64.dp), contentAlignment = Alignment.Center) {
-                            Box(
-                                modifier = Modifier.size(60.dp)
-                                    .clip(RoundedCornerShape(18.dp)).background(StudyTint.Kanji.soft),
-                                contentAlignment = Alignment.Center
-                            ) {
+            // The kanji adding up to the word. A word that is one kanji alone is just its tile.
+            // Everything sits on one 64dp line at the top, so the meanings under the kanji tiles
+            // don't push those tiles above the signs and the word.
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (kanji.isNotEmpty() && written != kanji.singleOrNull()) {
+                    kanji.forEachIndexed { index, character ->
+                        if (index > 0) BuildSign("+", Modifier.align(Alignment.Top))
+                        // Each kanji with what it means under it: the word is worked out from them.
+                        Column(
+                            modifier = Modifier.align(Alignment.Top),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Box(Modifier.height(64.dp), contentAlignment = Alignment.Center) {
+                                Box(
+                                    modifier = Modifier.size(60.dp)
+                                        .clip(RoundedCornerShape(18.dp)).background(Color.White.copy(alpha = 0.22f)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = character,
+                                        fontSize = 32.sp,
+                                        fontFamily = MaterialTheme.japaneseFontFamily,
+                                        fontWeight = FontWeight.Bold,
+                                        color = Color.White
+                                    )
+                                }
+                            }
+                            reviewState.kanjiMeanings.getOrNull(index)?.takeIf { it.isNotEmpty() && reviewState.kanjiMeanings.size == kanji.size }?.let { meaning ->
                                 Text(
-                                    text = character,
-                                    fontSize = 32.sp,
-                                    fontFamily = MaterialTheme.japaneseFontFamily,
-                                    fontWeight = FontWeight.Bold,
-                                    color = StudyTint.Kanji.color
+                                    text = meaning,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = soft,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.widthIn(max = 84.dp).padding(top = 4.dp)
                                 )
                             }
                         }
-                        reviewState.kanjiMeanings.getOrNull(index)?.takeIf { it.isNotEmpty() && reviewState.kanjiMeanings.size == kanji.size }?.let { meaning ->
-                            Text(
-                                text = meaning,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = StudyTint.Kanji.color,
-                                textAlign = TextAlign.Center,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.widthIn(max = 84.dp).padding(top = 4.dp)
-                            )
-                        }
                     }
+                    BuildSign("=", Modifier.align(Alignment.Top))
                 }
-                BuildSign("=", Modifier.align(Alignment.Top))
+                Box(
+                    modifier = Modifier.align(Alignment.Top).height(64.dp)
+                        .clip(RoundedCornerShape(18.dp)).background(Color.White)
+                        .padding(horizontal = 16.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = written,
+                        fontSize = 32.sp,
+                        fontFamily = MaterialTheme.japaneseFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        color = wordTint.solid,
+                        maxLines = 1
+                    )
+                }
             }
-            Box(
-                modifier = Modifier.align(Alignment.Top).height(64.dp)
-                    .clip(RoundedCornerShape(18.dp)).background(wordTint.color)
-                    .padding(horizontal = 16.dp),
-                contentAlignment = Alignment.Center
-            ) {
+
+            // Taught in kana for now: how it is written, learned with its kanji later.
+            reviewState.writtenLater?.let { writtenForm ->
+                Spacer(Modifier.height(12.dp))
                 Text(
-                    text = written,
-                    fontSize = 32.sp,
-                    fontFamily = MaterialTheme.japaneseFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White,
-                    maxLines = 1
+                    text = "Written $writtenForm. You'll learn it with its kanji later.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = soft,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
         }
-
-        // Taught in kana for now: how it is written, learned with its kanji later.
-        reviewState.writtenLater?.let { writtenForm ->
-            Spacer(Modifier.height(10.dp))
-            Text(
-                text = "Written $writtenForm. You'll learn it with its kanji later.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-        }
-
-        Spacer(Modifier.height(18.dp))
 
         // While guessing, only the kanji and the word: the rest comes with Show me.
         if (guessing) {
-            Text(
-                text = "What might it mean?",
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text = "Guess from its kanji, then tap Show me. A wrong guess still helps it stick.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
+            Column(
+                modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp)
+                    .plainCard(RoundedCornerShape(28.dp))
+                    .padding(horizontal = 20.dp, vertical = 18.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = "What might it mean?",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = "Guess from its kanji, then tap Show me. A wrong guess still helps it stick.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+            }
             return@Column
         }
 
-        // The reading with its pitch where it's known: a line over the high part.
-        val accent = rememberPitchAccent(reviewState.vocabReference.kanjiReading, kana)
-        if (accent != null) {
-            PitchKana(
-                kana = kana,
-                accent = accent,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 17.sp,
-                letterSpacing = 1.sp
+        // Its reading and meaning on a plain card, with the word said aloud.
+        Column(
+            modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp)
+                .plainCard(RoundedCornerShape(28.dp))
+                .padding(horizontal = 20.dp, vertical = 18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            // The reading with its pitch where it's known: a line over the high part.
+            val accent = rememberPitchAccent(reviewState.vocabReference.kanjiReading, kana)
+            if (accent != null) {
+                PitchKana(
+                    kana = kana,
+                    accent = accent,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 17.sp,
+                    letterSpacing = 1.sp
+                )
+            } else if (kana != written) {
+                Text(
+                    text = kana,
+                    fontSize = 17.sp,
+                    fontFamily = MaterialTheme.japaneseFontFamily,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            CenteredBoxWithSide(
+                modifier = Modifier.widthIn(max = 400.dp),
+                placeSideContentAtStart = false,
+                centerContent = {
+                    Text(
+                        text = reviewState.meaning,
+                        fontSize = 26.sp,
+                        lineHeight = 32.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
+                sideContent = {
+                    IconButton(onClick = onInfoClick) { Icon(Icons.Default.ArrowOutward, "About this word") }
+                }
             )
-        } else if (kana != written) {
-            Text(
-                text = kana,
-                fontSize = 17.sp,
-                fontFamily = MaterialTheme.japaneseFontFamily,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+
+            Spacer(Modifier.height(10.dp))
+            TintedListenPill(text = wordSpeech, color = wordTint.solid)
         }
 
-        CenteredBoxWithSide(
-            modifier = Modifier.widthIn(max = 400.dp),
-            placeSideContentAtStart = false,
-            centerContent = {
-                Text(
-                    text = reviewState.meaning,
-                    fontSize = 26.sp,
-                    lineHeight = 32.sp,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            },
-            sideContent = {
-                IconButton(onClick = onInfoClick) { Icon(Icons.Default.ArrowOutward, "About this word") }
-            }
-        )
-
-        Spacer(Modifier.height(10.dp))
-        TintedListenPill(text = wordSpeech, color = wordTint.color)
-
-        // The word used in a sentence, on a soft green card with its own play button.
+        // The word used in a sentence, on a plain card with its own play button.
         reviewState.exampleSentence?.let { sentence ->
-            Spacer(Modifier.height(22.dp))
             Row(
                 modifier = Modifier.widthIn(max = 520.dp).fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(StudyTint.Sentences.soft)
+                    .plainCard(RoundedCornerShape(24.dp))
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -516,7 +551,7 @@ private fun WordLesson(
                 SayItButton(sentence.furigana, StudyTint.Sentences)
                 TintedPlayButton(
                     text = remember(sentence) { sentence.furigana.toSpeakText() },
-                    color = StudyTint.Sentences.color,
+                    color = StudyTint.Sentences.block,
                     size = 36.dp
                 )
             }
@@ -532,7 +567,7 @@ private fun BuildSign(sign: String, modifier: Modifier = Modifier) {
             text = sign,
             fontSize = 22.sp,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.outline
+            color = Color.White.copy(alpha = 0.7f)
         )
     }
 }

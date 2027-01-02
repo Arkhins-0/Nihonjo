@@ -83,8 +83,7 @@ fun PlayPill(
 
     Row(
         modifier = modifier.clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+            .background(com.arkhins.nihonjo.presentation.common.editorial.plainCardColor())
             .clickable { speech.toggle(text) }
             .padding(start = 12.dp, end = 18.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,

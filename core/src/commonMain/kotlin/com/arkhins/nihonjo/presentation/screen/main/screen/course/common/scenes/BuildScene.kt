@@ -101,8 +101,7 @@ internal fun SceneTile(
         fontFamily = if (text.firstOrNull()?.isSceneJapanese() == true) MaterialTheme.japaneseFontFamily else null,
         color = if (filled) Color.White else MaterialTheme.colorScheme.onSurface,
         modifier = modifier
-            .background(if (filled) tint.light else MaterialTheme.colorScheme.surfaceContainerLowest, shape)
-            .border(1.5.dp, if (filled) tint.light else MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(if (filled) tint.light else com.arkhins.nihonjo.presentation.common.editorial.plainCardColor(), shape)
             .padding(horizontal = 12.dp, vertical = 7.dp)
     )
 }

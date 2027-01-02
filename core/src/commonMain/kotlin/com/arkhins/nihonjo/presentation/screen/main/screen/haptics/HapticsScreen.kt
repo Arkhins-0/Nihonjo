@@ -28,7 +28,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
@@ -42,7 +46,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsSwitchRow
 
 /**
- * Vibration, opened from You > Vibration on touch: how strong it is, a few buttons to feel
+ * Vibration, opened from You > Sound and alerts > Vibration: how strong it is, a few buttons to feel
  * each kind, and a switch for each moment that vibrates.
  */
 @Composable
@@ -59,34 +63,47 @@ fun HapticsScreen(mainNavigationState: MainNavigationState) {
         eyebrow = "Settings",
         onBack = { mainNavigationState.navigateBack() }
     ) {
-        EditorialSection("Strength", "強さ")
-        Column(Modifier.padding(horizontal = EditorialMargin - 4.dp)) {
-            SettingsGroup {
-                StrengthPicker(
-                    selected = strength,
-                    onSelected = { picked ->
-                        scope.launch { haptics.setStrength(picked) }
-                        // Felt at once, at the new strength.
-                        preview(Haptic.Confirm, picked)
-                    }
+        // The state first: how strong, and how many moments vibrate.
+        val momentsOn = HapticMoment.entries.count { it !in momentsOff }
+        HeroBlock(
+            color = StudyTint.Words.block,
+            art = "振",
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
+        ) {
+            BlockEyebrow("Vibration now")
+            Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(36.dp)) {
+                Figure(strength.label, "strength", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f), size = 36.sp)
+                Figure(
+                    "$momentsOn/${HapticMoment.entries.size}", "moments on",
+                    color = Color.White, labelColor = Color.White.copy(alpha = 0.82f), size = 36.sp
                 )
-                FeelIt(onPlay = { preview(it, strength) }, off = strength == HapticStrength.Off)
             }
         }
 
-        EditorialSection("Moments", "場面")
-        Column(Modifier.padding(horizontal = EditorialMargin - 4.dp)) {
-            SettingsGroup {
-                HapticMoment.entries.forEach { moment ->
-                    val on = moment !in momentsOff
-                    SettingsSwitchRow(
-                        title = moment.title,
-                        message = moment.detail,
-                        isEnabled = on,
-                        onToggled = { scope.launch { haptics.setMoment(moment, !on) } },
-                        glyph = momentGlyph(moment)
-                    )
+        EditorialSection("Strength", "強さ")
+        SettingsGroup {
+            StrengthPicker(
+                selected = strength,
+                onSelected = { picked ->
+                    scope.launch { haptics.setStrength(picked) }
+                    // Felt at once, at the new strength.
+                    preview(Haptic.Confirm, picked)
                 }
+            )
+            FeelIt(onPlay = { preview(it, strength) }, off = strength == HapticStrength.Off)
+        }
+
+        EditorialSection("Moments", "場面")
+        SettingsGroup {
+            HapticMoment.entries.forEach { moment ->
+                val on = moment !in momentsOff
+                SettingsSwitchRow(
+                    title = moment.title,
+                    message = moment.detail,
+                    isEnabled = on,
+                    onToggled = { scope.launch { haptics.setMoment(moment, !on) } },
+                    glyph = momentGlyph(moment)
+                )
             }
         }
         Spacer(Modifier.height(24.dp))
@@ -134,10 +151,7 @@ private fun StrengthPicker(selected: HapticStrength, onSelected: (HapticStrength
 private fun FeelIt(onPlay: (Haptic) -> Unit, off: Boolean) {
     Column(
         modifier = Modifier.fillMaxWidth()
-            .padding(start = 14.dp, end = 14.dp, bottom = 14.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(start = 14.dp, end = 14.dp, top = 6.dp, bottom = 14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Text(
@@ -165,26 +179,21 @@ private val FeelItSamples = listOf(
     "Step" to Haptic.Step
 )
 
-/** A small rounded choice, as in the settings pickers: soft and bold when picked, outlined otherwise. */
+/** A small rounded choice: solid blue when picked, a flat chip otherwise. */
 @Composable
 private fun OptionBox(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val tint = StudyTint.Words
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(16.dp)
     Text(
         text = text,
         style = MaterialTheme.typography.labelLarge,
         fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
-        color = if (selected) tint.color else MaterialTheme.colorScheme.onSurface,
+        color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
         textAlign = TextAlign.Center,
         maxLines = 1,
         modifier = modifier
             .clip(shape)
-            .background(if (selected) tint.soft else Color.Transparent)
-            .border(
-                1.dp,
-                if (selected) tint.color.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant,
-                shape
-            )
+            .background(if (selected) tint.block else MaterialTheme.colorScheme.surfaceContainerHighest)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp)
     )

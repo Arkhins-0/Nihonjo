@@ -1,6 +1,22 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.sync
 
 import com.arkhins.nihonjo.presentation.common.editorial.PartCard
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.tintCard
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Arrangement
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.PartRow
 import com.arkhins.nihonjo.presentation.common.PullUpAlert
@@ -100,35 +116,39 @@ fun SyncScreenUI(
 
             ScrollableScreenContainer {
 
-                Text(
-                    text = strings.guideTitle,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = EditorialMargin)
-                        .padding(bottom = 6.dp)
-                )
-
-                Text(
-                    text = strings.guideMessage,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = EditorialMargin)
-                        .padding(bottom = 8.dp)
-                )
+                HeroBlock(
+                    color = StudyTint.Skill.block,
+                    art = "同",
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
+                ) {
+                    Text(
+                        text = strings.guideTitle,
+                        fontSize = 26.sp,
+                        lineHeight = 31.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.5).sp,
+                        color = Color.White
+                    )
+                    Text(
+                        text = strings.guideMessage,
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White.copy(alpha = 0.88f),
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
 
                 EditorialSection("Two steps", "手順")
 
-                GuideListItem(
-                    position = 1,
-                    headerText = strings.guideStepAccountTitle,
-                    supportText = strings.guideStepAccountMessage,
-                    isCompleted = screenState.isSignedIn,
-                    onClick = navigateToAccountScreen
-                )
+                ListGroup {
+                    GuideListItem(
+                        position = 1,
+                        headerText = strings.guideStepAccountTitle,
+                        supportText = strings.guideStepAccountMessage,
+                        isCompleted = screenState.isSignedIn,
+                        onClick = navigateToAccountScreen
+                    )
+                }
 
                 DeleteDataSection(
                     cloudAvailable = false,
@@ -145,7 +165,7 @@ fun SyncScreenUI(
             ScrollableScreenContainer {
 
                 val syncState = screenState.syncState.collectAsState().value
-                SyncStatusListItem(syncState)
+                SyncStatusListItem(syncState, sync)
 
                 if (syncState is SyncState.Error.Api) {
                     SyncErrorListItem(
@@ -166,26 +186,11 @@ fun SyncScreenUI(
                     dismissResult = dismissDeleteResult
                 )
 
-                Spacer(Modifier.weight(1f))
-
-                InvertedButton(
-                    onClick = sync,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)
-                ) {
-                    Text(strings.syncButton)
-                    Icon(Icons.Default.Sync, null)
-                }
-
             }
         },
         accountError = {
             ScrollableScreenContainer {
-                ListItem(
-                    leadingContent = { Icon(Icons.Default.Error, null) },
-                    headlineContent = { Text(strings.accountErrorMessage) },
-                    colors = ListItemDefaults.errorColors(),
-                    modifier = Modifier.padding(horizontal = EditorialMargin).clip(RoundedCornerShape(18.dp))
-                )
+                SyncNote(title = strings.accountErrorMessage, message = null)
             }
         }
     )
@@ -242,19 +247,51 @@ private fun GuideListItem(
     supportText: String,
     onClick: () -> Unit,
 ) {
-    PartRow(
+    ListRow(
         glyph = if (position == 1) "一" else "二",
         title = headerText,
         detail = supportText.takeIf { it != headerText },
-        tint = StudyTint.Skill,
-        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
+        color = StudyTint.Skill.block,
         state = if (isCompleted) TileState.Done else TileState.Open,
         onClick = onClick
     )
 }
 
+/** A problem on the page: a faint red card, flat, with an arrow when tapping it helps. */
 @Composable
-private fun SyncStatusListItem(syncState: SyncState) {
+private fun SyncNote(
+    title: String,
+    message: String?,
+    trailingIcon: ImageVector? = null,
+    onClick: (() -> Unit)? = null
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 6.dp)
+            .tintCard(StudyTint.Kanji.color, RoundedCornerShape(26.dp))
+            .then(if (onClick != null) Modifier.clickable(onClick) else Modifier)
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        GlyphTile("注", StudyTint.Kanji.block, 44.dp)
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            if (message != null) {
+                Text(
+                    text = message,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        if (trailingIcon != null) Icon(trailingIcon, null, tint = StudyTint.Kanji.color)
+    }
+}
+
+@Composable
+private fun SyncStatusListItem(syncState: SyncState, onSync: () -> Unit) {
 
     val strings = resolveString { sync }
     val statusMessage: String
@@ -329,13 +366,27 @@ private fun SyncStatusListItem(syncState: SyncState) {
         }
     }
 
-    PartCard(
-        glyph = "雲",
-        title = strings.statusTitle,
-        detail = statusMessage,
-        tint = StudyTint.Skill,
-        trailing = statusIndicator
-    )
+    // The state as the hero of the page, with its action on it.
+    HeroBlock(
+        color = StudyTint.Skill.block,
+        art = "雲",
+        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) { BlockEyebrow(strings.statusTitle) }
+            CompositionLocalProvider(LocalContentColor provides Color.White) { statusIndicator() }
+        }
+        Text(
+            text = statusMessage,
+            fontSize = 28.sp,
+            lineHeight = 33.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = (-0.6).sp,
+            color = Color.White,
+            modifier = Modifier.padding(top = 8.dp, bottom = 18.dp)
+        )
+        HeroPill(strings.syncButton, onClick = onSync)
+    }
 }
 
 
@@ -374,19 +425,7 @@ private fun SyncErrorListItem(
         }
     }
 
-    ListItem(
-        leadingContent = { Icon(Icons.Default.Error, null) },
-        headlineContent = { Text(title) },
-        supportingContent = { Text(message) },
-        trailingContent = trailingIcon?.let {
-            { Icon(it, null) }
-        },
-        colors = ListItemDefaults.errorColors(),
-        modifier = Modifier
-            .padding(horizontal = EditorialMargin, vertical = 6.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .clickable(onClick)
-    )
+    SyncNote(title = title, message = message, trailingIcon = trailingIcon, onClick = onClick)
 
 }
 
@@ -404,14 +443,15 @@ private fun LocalSyncDataListItem(
         ?: "-"
 
     // The full id is long; the first part is enough to tell two copies apart.
-    PartCard(
-        glyph = "端",
-        tint = StudyTint.Neutral,
-        title = strings.localDataTitle,
-        detail = strings.localDataTimestampTemplate.format(formattedTimestamp) + "\n" +
-                strings.localDataIdTemplate.format(localData.dataId.toString().take(8)),
-        trailing = {}
-    )
+    ListGroup(Modifier.padding(vertical = 6.dp)) {
+        ListRow(
+            glyph = "端",
+            title = strings.localDataTitle,
+            detail = strings.localDataTimestampTemplate.format(formattedTimestamp) + "\n" +
+                    strings.localDataIdTemplate.format(localData.dataId.toString().take(8)),
+            color = StudyTint.Neutral.block
+        )
+    }
 }
 
 
@@ -434,25 +474,25 @@ private fun DeleteDataSection(
 
     EditorialSection("Delete data", "削除")
 
-    if (cloudAvailable) {
-        PartRow(
-            glyph = "雲",
-            tint = StudyTint.Kanji,
-            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
-            title = "Delete cloud backup",
-            detail = "Removes the backup stored with your account. This device keeps its data.",
-            onClick = if (working) null else ({ confirm = "cloud" })
+    ListGroup {
+        if (cloudAvailable) {
+            ListRow(
+                glyph = "雲",
+                color = StudyTint.Kanji.block,
+                title = "Delete cloud backup",
+                detail = "Removes the backup stored with your account. This device keeps its data.",
+                onClick = if (working) null else ({ confirm = "cloud" })
+            )
+        }
+        ListRow(
+            glyph = "消",
+            color = StudyTint.Kanji.block,
+            title = "Delete data on this device",
+            detail = if (cloudAvailable) "Starts this device fresh. Your cloud backup and sign-in stay."
+            else "Starts this device fresh: progress, decks and course settings.",
+            onClick = if (working) null else ({ confirm = "local" })
         )
     }
-    PartRow(
-        glyph = "消",
-        tint = StudyTint.Kanji,
-        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
-        title = "Delete data on this device",
-        detail = if (cloudAvailable) "Starts this device fresh. Your cloud backup and sign-in stay."
-        else "Starts this device fresh: progress, decks and course settings.",
-        onClick = if (working) null else ({ confirm = "local" })
-    )
 
     when (deleteState) {
         is SyncScreenContract.DeleteState.Done -> DeleteResult(deleteState.message, isError = false, dismissResult)
@@ -496,14 +536,14 @@ private fun DeleteDataSection(
 
 @Composable
 private fun DeleteResult(message: String, isError: Boolean, dismiss: () -> Unit) {
-    ListItem(
-        headlineContent = { Text(message) },
-        trailingContent = {
-            androidx.compose.material3.TextButton(onClick = dismiss) { Text("OK") }
-        },
-        colors = if (isError) ListItemDefaults.errorColors() else ListItemDefaults.colors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
-        ),
-        modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 8.dp).clip(RoundedCornerShape(18.dp))
-    )
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 8.dp)
+            .then(if (isError) Modifier.tintCard(StudyTint.Kanji.color, RoundedCornerShape(22.dp)) else Modifier.plainCard(RoundedCornerShape(22.dp)))
+            .padding(start = 18.dp, top = 8.dp, bottom = 8.dp, end = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(message, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        androidx.compose.material3.TextButton(onClick = dismiss) { Text("OK", fontWeight = FontWeight.Bold) }
+    }
 }

@@ -8,14 +8,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
             </ResourceDictionary.MergedDictionaries>
-            <!-- Nihonjo's rose as the accent: buttons, selection, progress and focus take it. -->
-            <Color x:Key="SystemAccentColor">#E2456A</Color>
-            <Color x:Key="SystemAccentColorLight1">#EA6A88</Color>
-            <Color x:Key="SystemAccentColorLight2">#F08FA6</Color>
-            <Color x:Key="SystemAccentColorLight3">#F6B5C4</Color>
-            <Color x:Key="SystemAccentColorDark1">#C2325A</Color>
-            <Color x:Key="SystemAccentColorDark2">#A0244A</Color>
-            <Color x:Key="SystemAccentColorDark3">#7C1838</Color>
+            <!-- The app's own typeface for anything Windows draws itself: tooltips, menus, text boxes. -->
+            <FontFamily x:Key="ContentControlThemeFontFamily">ms-appx:///Assets/Fonts/jakarta.ttf#Plus Jakarta Sans, ms-appx:///Assets/Fonts/noto_sans_jp.ttf#Noto Sans JP, Yu Gothic UI, Segoe UI</FontFamily>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

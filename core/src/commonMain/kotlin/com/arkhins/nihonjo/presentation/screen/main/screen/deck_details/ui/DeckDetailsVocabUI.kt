@@ -38,6 +38,7 @@ import com.arkhins.nihonjo.presentation.common.ExtraListSpacerState
 import com.arkhins.nihonjo.presentation.common.ExtraSpacer
 import com.arkhins.nihonjo.presentation.common.ScreenVocabPracticeType
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.rememberCollapsibleContainerState
@@ -166,7 +167,7 @@ private fun WordItem(
     val status = vocab.data.srsStatus.getValue(practiceType)
     val tint = status.tint()
     val selected = selectionMode && vocab.selected.value
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(22.dp)
     val card = vocab.data.card.data
     val word = card.kanjiReading ?: card.kanaReading
     val reading = card.kanaReading.takeIf { card.kanjiReading != null && it != card.kanjiReading }
@@ -174,15 +175,9 @@ private fun WordItem(
     Row(
         modifier = Modifier.fillMaxWidth()
             .clip(shape)
-            .background(
-                if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
-                else MaterialTheme.colorScheme.surfaceContainerLow
-            )
-            .border(
-                width = if (selected) 1.5.dp else 1.dp,
-                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
-                shape = shape
-            )
+            .background(plainCardColor())
+            // A border only for the picked state: picked cards get an accent outline and a tick.
+            .then(if (selected) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, shape) else Modifier)
             .combinedClickable(
                 onClick = onClick,
                 onLongClick = { haptic(Haptic.Tick); onLongClick() }

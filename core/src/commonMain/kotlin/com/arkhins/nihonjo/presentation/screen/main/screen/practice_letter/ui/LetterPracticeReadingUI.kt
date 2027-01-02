@@ -122,7 +122,8 @@ fun LetterPracticeReadingUI(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)
                     )
                 }
-                addWordItems(
+                // Spotting the twin, the examples would show the kanji: they wait for the answer.
+                if (reviewState.twins.isEmpty() || reviewState.revealed.value) addWordItems(
                     examples = examples,
                     revealed = reviewState.revealed,
                     onWordClick = onWordClick,
@@ -148,7 +149,7 @@ fun LetterPracticeReadingUI(
                     modifier = Modifier.weight(1f).fillMaxHeight(),
                     state = listState
                 ) {
-                    addWordItems(
+                    if (reviewState.twins.isEmpty() || reviewState.revealed.value) addWordItems(
                         examples = examples,
                         revealed = reviewState.revealed,
                         onWordClick = onWordClick

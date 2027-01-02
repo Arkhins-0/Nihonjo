@@ -4,6 +4,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.deck_edit.DeckEditIte
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.border
@@ -190,13 +191,13 @@ private fun CharacterInputField(
     }
 
     val color = MaterialTheme.colorScheme.onSurface
-    // Rounded and outlined like the dictionary's search field.
+    // Rounded and outlined like the dictionary's search field (a text field keeps its outline).
     val shape = RoundedCornerShape(22.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surface)
+            .background(plainCardColor())
             .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, shape)
             .padding(horizontal = 4.dp, vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -262,7 +263,7 @@ private fun LazyGridItemScope.ListItem(
     val tint = when (item.action.value) {
         DeckEditItemAction.Add -> StudyTint.Sentences.soft
         DeckEditItemAction.Remove -> StudyTint.Kanji.soft
-        DeckEditItemAction.Nothing -> MaterialTheme.colorScheme.surfaceContainerLow
+        DeckEditItemAction.Nothing -> plainCardColor()
     }
     Box(
         modifier = Modifier.animateItem()

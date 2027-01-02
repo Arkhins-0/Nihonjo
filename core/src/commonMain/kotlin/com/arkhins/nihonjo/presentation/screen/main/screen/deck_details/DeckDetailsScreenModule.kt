@@ -36,7 +36,9 @@ val deckDetailsScreenModule = module {
     factory<SubscribeOnDeckDetailsDataUseCase> {
         DefaultSubscribeOnDeckDetailsDataUseCase(
             letterSrsManager = get(),
-            appDataRepository = get()
+            appDataRepository = get(),
+            appPreferences = get(),
+            timeUtils = get()
         )
     }
 
@@ -44,7 +46,8 @@ val deckDetailsScreenModule = module {
         DefaultSubscribeOnVocabDeckDetailsDataUseCase(
             vocabSrsManager = get(),
             vocabPracticeRepository = get(),
-            appDataRepository = get()
+            appDataRepository = get(),
+            courseWordForms = get()
         )
     }
 

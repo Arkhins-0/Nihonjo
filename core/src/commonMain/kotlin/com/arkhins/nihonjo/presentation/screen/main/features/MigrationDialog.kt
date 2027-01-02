@@ -4,10 +4,12 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import com.arkhins.nihonjo.Res
@@ -27,7 +29,7 @@ fun MigrationDialog(
         content = {
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.animateContentSize()
+                modifier = Modifier.fillMaxWidth().plainCard().padding(18.dp).animateContentSize()
             ) {
                 Text(currentState.message)
                 val progress = currentState.progress

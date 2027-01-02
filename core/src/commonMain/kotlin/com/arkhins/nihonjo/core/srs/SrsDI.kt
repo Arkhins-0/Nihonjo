@@ -34,7 +34,17 @@ fun Module.applySrsDefinitions() {
         DefaultGetSrsStatusUseCase(timeUtils = get())
     }
 
-    factory { ReviewSpreader(srsCardRepository = get(), appPreferences = get()) }
+    factory { ReviewSpreader(appPreferences = get(), comingUp = get()) }
+
+    factory {
+        ComingUp(
+            srsCardRepository = get(),
+            appPreferences = get(),
+            courseWordForms = get(),
+            vocabSrsManager = get(),
+            timeUtils = get()
+        )
+    }
 
     single<SrsCardRepository> {
         DefaultSrsCardRepository(fsrsCardRepository = get())
@@ -49,7 +59,8 @@ fun Module.applySrsDefinitions() {
             appPreferences = get(),
             timeUtils = get(),
             appDataRepository = get(),
-            courseWordForms = get()
+            courseWordForms = get(),
+            comingUp = get()
         )
     }
 
@@ -67,7 +78,8 @@ fun Module.applySrsDefinitions() {
             srsCardRepository = get(),
             reviewHistory = get(),
             appPreferences = get(),
-            timeUtils = get()
+            timeUtils = get(),
+            comingUp = get()
         )
     }
 

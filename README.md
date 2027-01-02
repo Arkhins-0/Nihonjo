@@ -41,4 +41,6 @@ The build also downloads the base dictionary and kana audio from the pre-release
 
 GPL-3.0, see [LICENSE](LICENSE). Dictionary data comes from JMdict, KANJIDIC2, RADKFILE, KanjiVG, JmdictFurigana,
 Tatoeba, the Leeds frequency list, Tanos JLPT lists, yomitan-jlpt-vocab, OpenJLPT and open-anki-jlpt-decks under
-their own licenses, credited at [nihonjo.arkhins.com/credits](https://nihonjo.arkhins.com/credits/).
+their own licenses, credited at [nihonjo.arkhins.com/credits](https://nihonjo.arkhins.com/credits/). The ancient
+forms of kanji (`core/src/commonMain/composeResources/files/kanji_ancient/`) are public-domain images from Wikimedia
+Commons' Ancient Chinese Characters project, after Richard Sears' collection.

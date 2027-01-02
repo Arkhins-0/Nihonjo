@@ -1,6 +1,5 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.listening
 
-import com.arkhins.nihonjo.presentation.common.editorial.PartCard
 import com.arkhins.nihonjo.presentation.common.editorial.ColorBurst
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -8,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -71,7 +71,15 @@ import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialProgressBar
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.ProgressRing
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
@@ -280,11 +288,11 @@ private fun AskingUI(
         ) {
             if (response == null) {
                 // Not knowing is an answer too: it shows what was said and counts as wrong.
-                OutlinedButton(
+                FlatPillButton(
+                    text = "I don't know",
                     onClick = { viewModel.answer(NoChoice) },
-                    shape = CircleShape,
-                    modifier = Modifier.weight(1f).heightIn(min = 52.dp)
-                ) { Text("I don't know", fontWeight = FontWeight.Bold) }
+                    modifier = Modifier.weight(1f)
+                )
                 if (question.kind != QuestionKind.ListenDictation) {
                     InvertedButton(
                         onClick = {
@@ -307,6 +315,19 @@ private fun AskingUI(
 }
 
 private const val NoChoice = -1
+
+/** A quiet second button: a flat pill on a plain fill, no outline. */
+@Composable
+private fun FlatPillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    val haptic = rememberHaptic()
+    Box(
+        modifier = modifier.heightIn(min = 52.dp).clip(CircleShape).background(plainCardColor())
+            .clickable { haptic(Haptic.Tick); onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+    }
+}
 
 /**
  * What is being said, on screen while it plays: a conversation as its bubbles with the line being
@@ -437,7 +458,7 @@ private fun ExampleUI(example: WorkedExample, level: JlptLevel, viewModel: Liste
     }
 }
 
-/** The play button, and a slower replay. The text of what is said stays hidden until the answer. */
+/** The play control, large, on a plain card in the speakers' violet; a slower replay under it. The text of what is said stays hidden until the answer. */
 @Composable
 private fun Player(
     isPlaying: Boolean,
@@ -445,43 +466,54 @@ private fun Player(
     onPlay: () -> Unit,
     onPlaySlowly: () -> Unit
 ) {
-    Row(
-        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(horizontal = 20.dp, vertical = 18.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    val haptic = rememberHaptic()
+    Column(
+        modifier = Modifier.fillMaxWidth().plainCard(RoundedCornerShape(28.dp))
+            .padding(horizontal = 20.dp, vertical = 24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Box(
-            modifier = Modifier.size(64.dp).clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary)
-                .clickable(onClick = onPlay),
+            modifier = Modifier.size(92.dp).clip(CircleShape)
+                .background(StudyTint.Dialogue.block)
+                .clickable { haptic(Haptic.Press); onPlay() },
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = if (isPlaying) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
                 contentDescription = if (isPlaying) "Stop" else "Play again",
-                tint = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(36.dp)
+                tint = Color.White,
+                modifier = Modifier.size(50.dp)
             )
         }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                text = when {
-                    isPlaying -> "Listening…"
-                    answered -> "Listen again"
-                    else -> "Listen, then answer"
-                },
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                text = if (answered) "What was said is below" else "You can replay as often as you like",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        TextButton(onClick = onPlaySlowly) { Text("Slow", fontWeight = FontWeight.Bold) }
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = when {
+                isPlaying -> "Listening…"
+                answered -> "Listen again"
+                else -> "Listen, then answer"
+            },
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
+        Text(
+            text = if (answered) "What was said is below" else "You can replay as often as you like",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = "Slow",
+            fontSize = 15.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.clip(CircleShape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                .clickable { haptic(Haptic.Tick); onPlaySlowly() }
+                .padding(horizontal = 22.dp, vertical = 9.dp)
+        )
     }
 }
 
@@ -686,8 +718,8 @@ private fun Dictation(question: ExamQuestion, response: ListeningResponse?, onCh
     }
 
     Box(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
+        modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).clip(RoundedCornerShape(24.dp))
+            .background(plainCardColor())
             .padding(horizontal = 16.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -795,7 +827,7 @@ private fun KanaKey(label: String, modifier: Modifier = Modifier, quiet: Boolean
         modifier = modifier.height(KanaKeyHeight).clip(RoundedCornerShape(10.dp))
             .background(
                 if (quiet) MaterialTheme.colorScheme.surfaceContainerHighest
-                else MaterialTheme.colorScheme.surfaceContainer
+                else plainCardColor()
             )
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
@@ -834,13 +866,27 @@ private fun ResultsUI(
         onBack = onDone
     ) {
 
-        EditorialProgressBar(
-            fraction = state.correct.toFloat() / state.total.coerceAtLeast(1),
-            modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 8.dp),
-            height = 6,
-            // What was got right is filled in green, as a right answer is.
-            color = MaterialTheme.extraColorScheme.success
-        )
+        val share = state.correct.toFloat() / state.total.coerceAtLeast(1)
+        HeroBlock(
+            color = StudyTint.Dialogue.block,
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                    Figure("${state.correct}", "Right", color = Color.White, labelColor = Color.White.copy(alpha = 0.85f), size = 44.sp)
+                    Figure("$wrong", "Wrong", color = Color.White, labelColor = Color.White.copy(alpha = 0.85f), size = 44.sp)
+                }
+                ProgressRing(
+                    fraction = share,
+                    color = Color.White,
+                    track = Color.White.copy(alpha = 0.25f),
+                    size = 92.dp,
+                    stroke = 9.dp
+                ) {
+                    Text("${(share * 100).toInt()}%", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                }
+            }
+        }
 
         if (state.wrongSources.isNotEmpty()) {
             EditorialSection("Mistakes", "復習")
@@ -874,22 +920,28 @@ private fun ResultsUI(
         if (bySkill.size > 1) {
             EditorialSection("By skill", "技能")
             EditorialNote("What each question turned on, weakest first. Tap one to practise only that.")
-            bySkill.forEach { score ->
-                PartCard(
-                    glyph = score.skill.glyph,
-                    title = score.skill.title,
-                    detail = score.skill.detail,
-                    // Weak skills (under two in three right) in red, the rest in the listening violet.
-                    tint = if (score.correct * 3 < score.total * 2) StudyTint.Kanji else StudyTint.Dialogue,
-                    onClick = { onTrain(score.skill) },
-                    trailing = { EditorialChip("${score.correct}/${score.total}", emphasis = score.correct * 3 < score.total * 2) }
-                )
+            ListGroup {
+                bySkill.forEach { score ->
+                    ListRow(
+                        glyph = score.skill.glyph,
+                        title = score.skill.title,
+                        detail = score.skill.detail,
+                        // Weak skills (under two in three right) in red, the rest in the listening violet.
+                        color = (if (score.correct * 3 < score.total * 2) StudyTint.Kanji else StudyTint.Dialogue).block,
+                        value = "${score.correct}/${score.total}",
+                        onClick = { onTrain(score.skill) }
+                    )
+                }
             }
         }
 
         EditorialSection("What you heard", "答え")
-        state.questions.forEachIndexed { index, question ->
-            AnswerRow(index, question, state.responses[question.id], state.config.level)
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp).plainCard().padding(vertical = 6.dp)
+        ) {
+            state.questions.forEachIndexed { index, question ->
+                AnswerRow(index, question, state.responses[question.id], state.config.level)
+            }
         }
 
         Spacer(Modifier.size(12.dp))
@@ -897,11 +949,11 @@ private fun ResultsUI(
             onClick = onAgain,
             modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 4.dp)
         ) { Text("Again, with new questions") }
-        OutlinedButton(
+        FlatPillButton(
+            text = "Done",
             onClick = onDone,
-            shape = CircleShape,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 4.dp).heightIn(min = 52.dp)
-        ) { Text("Done", fontWeight = FontWeight.Bold) }
+            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 4.dp)
+        )
         Spacer(Modifier.size(12.dp))
     }
     // Most right gets a burst.
@@ -917,7 +969,7 @@ private fun AnswerRow(index: Int, question: ExamQuestion, response: ListeningRes
     val audio = question.audio
 
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 10.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Box(

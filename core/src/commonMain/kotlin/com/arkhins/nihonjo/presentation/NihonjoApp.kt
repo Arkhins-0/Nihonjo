@@ -42,7 +42,8 @@ fun NihonjoApp(
         useDarkTheme = themeManager.isDarkTheme,
         useAmoledTheme = themeManager.isAmoledTheme,
         orientation = orientation,
-        useSystemFont = themeManager.useSystemFont.value
+        useSystemFont = themeManager.useSystemFont.value,
+        accent = themeManager.accent.value
     ) {
         Surface {
             if (phoneWidth != null) {

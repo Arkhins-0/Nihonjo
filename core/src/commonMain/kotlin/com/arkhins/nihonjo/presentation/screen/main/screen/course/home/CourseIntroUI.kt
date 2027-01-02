@@ -55,6 +55,12 @@ import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.levelTint
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material3.Icon
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
@@ -264,9 +270,7 @@ private fun planDetail(state: ScreenState.Setup): String {
 @Composable
 private fun WelcomePage() {
     Box(
-        modifier = Modifier.fillMaxSize().background(
-            Brush.linearGradient(listOf(Color(0xFFE8304F), Color(0xFFC2102F), Color(0xFF8A0E2E)))
-        )
+        modifier = Modifier.fillMaxSize().background(accentBlockColor())
     ) {
         // Kanji floating in the back.
         FloatingGlyph("語", 84, Alignment.TopEnd, 24, 90)
@@ -387,48 +391,51 @@ private fun IntroChoice(
     onClick: () -> Unit
 ) {
     val haptic = rememberHaptic()
-    val primary = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(24.dp)
     Row(
         modifier = Modifier.fillMaxWidth().clip(shape)
-            .background(if (selected) primary.copy(alpha = 0.1f) else MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.5.dp, if (selected) primary else MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(if (selected) accentBlockColor() else plainCardColor())
             .clickable { haptic(Haptic.Tick); onClick() }
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Box(
-            Modifier.size(46.dp).clip(RoundedCornerShape(14.dp)).background(tint.soft),
+            Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
+                .background(if (selected) Color.White.copy(alpha = 0.22f) else tint.block),
             contentAlignment = Alignment.Center
         ) {
-            Text(glyph, fontFamily = MaterialTheme.japaneseFontFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = tint.color)
+            Text(glyph, fontFamily = MaterialTheme.japaneseFontFamily, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = Color.White)
         }
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                detail, style = MaterialTheme.typography.bodyMedium,
+                color = if (selected) Color.White.copy(alpha = 0.86f) else MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
-        Box(
-            Modifier.size(22.dp).clip(CircleShape)
-                .border(if (selected) 7.dp else 2.dp, if (selected) primary else MaterialTheme.colorScheme.outlineVariant, CircleShape)
-        )
+        if (selected) {
+            Box(Modifier.size(24.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.Check, "Chosen", Modifier.size(16.dp), accentBlockColor())
+            }
+        }
     }
 }
 
 @Composable
 private fun PaceChip(label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val haptic = rememberHaptic()
-    val primary = MaterialTheme.colorScheme.primary
-    val shape = RoundedCornerShape(14.dp)
     Box(
-        modifier = modifier.clip(shape)
-            .background(if (selected) primary.copy(alpha = 0.14f) else Color.Transparent)
-            .border(1.5.dp, if (selected) primary else MaterialTheme.colorScheme.outlineVariant, shape)
+        modifier = modifier.clip(CircleShape)
+            .background(if (selected) accentBlockColor() else plainCardColor())
             .clickable { haptic(Haptic.Tick); onClick() }
-            .padding(vertical = 12.dp),
+            .padding(vertical = 13.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(label, fontWeight = FontWeight.Bold, color = if (selected) primary else MaterialTheme.colorScheme.onSurface)
+        Text(label, fontWeight = FontWeight.Bold, color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface)
     }
 }
 
@@ -443,7 +450,7 @@ private val LevelGlyphs = mapOf(
     JlptLevel.N5 to "五", JlptLevel.N4 to "四", JlptLevel.N3 to "三", JlptLevel.N2 to "二", JlptLevel.N1 to "一"
 )
 
-/** The levels as coloured tiles, two a row, N1 across the bottom. */
+/** The levels as colour blocks, two a row, N1 across the bottom; the picked one carries a tick. */
 @Composable
 private fun LevelGrid(selected: JlptLevel, onSelect: (JlptLevel) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -458,12 +465,10 @@ private fun LevelGrid(selected: JlptLevel, onSelect: (JlptLevel) -> Unit) {
 @Composable
 private fun LevelTile(level: JlptLevel, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val haptic = rememberHaptic()
-    val shape = RoundedCornerShape(20.dp)
     Box(
-        modifier = modifier.height(96.dp)
-            .then(if (selected) Modifier.border(3.dp, MaterialTheme.colorScheme.onSurface, shape).padding(5.dp) else Modifier)
-            .clip(if (selected) RoundedCornerShape(15.dp) else shape)
-            .background(levelTint(level.label).color)
+        modifier = modifier.height(100.dp)
+            .clip(RoundedCornerShape(28.dp))
+            .background(levelTint(level.label).block)
             .clickable { haptic(Haptic.Tick); onClick() }
             .padding(14.dp)
     ) {
@@ -476,7 +481,15 @@ private fun LevelTile(level: JlptLevel, selected: Boolean, modifier: Modifier, o
             modifier = Modifier.align(Alignment.BottomEnd)
         )
         Column(Modifier.fillMaxSize()) {
-            Text(level.label, fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(level.label, fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Color.White, modifier = Modifier.weight(1f))
+                // Picked: a white tick.
+                if (selected) {
+                    Box(Modifier.size(24.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Rounded.Check, "Chosen", Modifier.size(16.dp), levelTint(level.label).block)
+                    }
+                }
+            }
             Spacer(Modifier.weight(1f))
             Text(LevelLines.getValue(level), style = MaterialTheme.typography.labelMedium, color = Color.White.copy(alpha = 0.92f))
         }

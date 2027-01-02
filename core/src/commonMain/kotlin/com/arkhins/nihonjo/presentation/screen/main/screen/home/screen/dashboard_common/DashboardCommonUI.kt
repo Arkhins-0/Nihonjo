@@ -17,7 +17,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
@@ -176,16 +179,17 @@ fun DeckDashboardListState.addMergeItems(
         }
         Row(
             modifier = Modifier
-                .padding(horizontal = 20.dp)
-                .clip(MaterialTheme.shapes.large)
-                .clickable(onClick = onClick)
+                .padding(horizontal = 16.dp)
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 8.dp),
+                .plainCard(RoundedCornerShape(22.dp))
+                .clickable(onClick = onClick)
+                .padding(start = 18.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = it.title,
                 style = MaterialTheme.typography.titleMedium,
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                 modifier = Modifier.weight(1f)
             )
             RadioButton(
@@ -223,10 +227,11 @@ fun DeckDashboardListState.addSortItems(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier
-                .padding(horizontal = 20.dp)
-                .clip(MaterialTheme.shapes.large)
+                .padding(horizontal = 16.dp)
+                .fillMaxWidth()
+                .plainCard(RoundedCornerShape(22.dp))
                 .clickable(onClick = toggleSwitchValue)
-                .padding(start = 16.dp, end = 8.dp)
+                .padding(start = 18.dp, end = 12.dp)
         ) {
             Text(
                 text = resolveString { commonDashboard.sortByTimeTitle },
@@ -250,9 +255,10 @@ fun DeckDashboardListState.addSortItems(
         Row(
             modifier = Modifier
                 .animateItem()
-                .clip(MaterialTheme.shapes.large)
+                .padding(horizontal = 16.dp)
                 .fillMaxWidth()
-                .padding(start = 36.dp, end = 18.dp),
+                .plainCard(RoundedCornerShape(22.dp))
+                .padding(start = 18.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -313,8 +319,7 @@ fun LazyListScope.deckDashboardListModeButtons(
 
     Row(
         modifier = Modifier.fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .clip(MaterialTheme.shapes.large)
+            .padding(horizontal = 16.dp, vertical = 6.dp)
     ) {
         AnimatedContent(
             targetState = listState.mode.value,
@@ -325,7 +330,7 @@ fun LazyListScope.deckDashboardListModeButtons(
 
             Row(
                 modifier = Modifier.height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(2.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 when (it) {
                     is DeckDashboardListMode.Browsing -> {
@@ -349,7 +354,8 @@ fun LazyListScope.deckDashboardListModeButtons(
                                     sortByReviewTime = mutableStateOf(listState.sortByReviewTime)
                                 )
                             },
-                            alignment = Alignment.End
+                            alignment = Alignment.End,
+                            accent = false
                         )
                     }
 
@@ -411,37 +417,32 @@ fun LazyListScope.deckDashboardListModeButtons(
     }
 }
 
-private val modeButtonCornerRadius = 18.dp
-
 @Composable
 private fun RowScope.OptionButton(
     title: String,
     icon: ImageVector,
     onClick: () -> Unit,
     alignment: Alignment.Horizontal,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    accent: Boolean = alignment == Alignment.End
 ) {
-    val buttonShape = when (alignment) {
-        Alignment.End -> RoundedCornerShape(
-            topEnd = modeButtonCornerRadius,
-            bottomEnd = modeButtonCornerRadius
-        )
-
-        Alignment.Start -> RoundedCornerShape(
-            topStart = modeButtonCornerRadius,
-            bottomStart = modeButtonCornerRadius
-        )
-
-        else -> throw IllegalStateException("Unsupported alignment")
-    }
+    check(alignment == Alignment.End || alignment == Alignment.Start) { "Unsupported alignment" }
+    val isMain = accent
+    // Two separate pills: the left one quiet (cancel, or the first choice), the right one the
+    // accent (the main action).
     Button(
         onClick = onClick,
-        modifier = Modifier.weight(1f),
-        shape = buttonShape,
-        // The left button violet, the right teal, so the pair reads as two choices.
-        colors = (if (alignment == Alignment.Start) StudyTint.Dialogue else StudyTint.Skill).let { tint ->
-            ButtonDefaults.buttonColors(containerColor = tint.soft, contentColor = tint.color)
-        },
+        modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+        shape = CircleShape,
+        colors = if (isMain) ButtonDefaults.buttonColors(
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            disabledContainerColor = plainCardColor(),
+            disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        ) else ButtonDefaults.buttonColors(
+            containerColor = plainCardColor(),
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ),
         enabled = enabled
     ) {
         Icon(

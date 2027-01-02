@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.features
 
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
 import com.arkhins.nihonjo.presentation.common.editorial.softCard
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.foundation.BorderStroke
@@ -183,84 +184,24 @@ fun SyncDialog(
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
 
-            // The situation on a soft card in the sync teal (red for a problem), like the Sync
-            // page's status row: a solid tile with the kanji, the title, then what is happening.
-            Column(
-                modifier = Modifier.fillMaxWidth()
-                    .softCard(tint, RoundedCornerShape(22.dp))
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    Box(
-                        modifier = Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)).background(tint.color),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = content.glyph,
-                            fontFamily = MaterialTheme.japaneseFontFamily,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 28.sp,
-                            color = Color.White
-                        )
-                    }
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(
-                            text = "SYNC  同期",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.2.sp,
-                            color = tint.color
-                        )
-                        Text(
-                            text = content.title,
-                            fontSize = 22.sp,
-                            lineHeight = 26.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-                    }
-                }
-                Text(
-                    text = content.message,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                if (content.loading) {
-                    LinearProgressIndicator(
-                        modifier = Modifier.fillMaxWidth().height(6.dp),
-                        color = tint.color,
-                        trackColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                        strokeCap = StrokeCap.Round
-                    )
-                }
-            }
+            // The situation as one flat block in the sync teal (red for a problem).
+            SheetStatusBlock(
+                tint = tint,
+                glyph = content.glyph,
+                eyebrow = "Sync  同期",
+                title = content.title,
+                message = content.message,
+                progress = if (content.loading) -1f else null
+            )
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 content.primary?.let { (label, action) ->
                     InvertedButton(onClick = action, modifier = Modifier.fillMaxWidth()) { Text(label) }
                 }
                 listOfNotNull(content.secondary, content.tertiary).forEach { (label, action) ->
-                    // The other choice outlined in the sheet's colour.
-                    OutlinedButton(
-                        onClick = action,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                        shape = CircleShape,
-                        border = BorderStroke(1.dp, tint.color.copy(alpha = 0.45f))
-                    ) {
-                        Text(label, fontWeight = FontWeight.Bold, color = tint.color)
-                    }
+                    SheetQuietButton(label, action)
                 }
-                if (!content.loading) TextButton(
-                    onClick = cancelSync,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    shape = CircleShape
-                ) {
-                    Text(content.closeLabel, fontWeight = FontWeight.Bold)
-                }
+                if (!content.loading) SheetQuietButton(content.closeLabel, cancelSync)
             }
         }
     }

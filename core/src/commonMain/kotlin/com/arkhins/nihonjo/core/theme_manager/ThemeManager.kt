@@ -32,6 +32,11 @@ open class ThemeManager(
     /** The phone's own font instead of the bundled Noto Sans JP. */
     val useSystemFont: State<Boolean> = _useSystemFont
 
+    private val _accent = mutableStateOf(value = AccentColor.from(runBlocking { appPreferences.accentColor.get() }))
+
+    /** The colour of the main button, the current tab and progress. */
+    val accent: State<AccentColor> = _accent
+
     init {
         appPreferences.theme
             .onModified
@@ -41,11 +46,20 @@ open class ThemeManager(
             .onModified
             .onEach { _useSystemFont.value = it }
             .launchIn(coroutineScope)
+        appPreferences.accentColor
+            .onModified
+            .onEach { _accent.value = AccentColor.from(it) }
+            .launchIn(coroutineScope)
     }
 
     fun changeUseSystemFont(useSystemFont: Boolean) {
         _useSystemFont.value = useSystemFont
         coroutineScope.launch { appPreferences.useSystemFont.set(useSystemFont) }
+    }
+
+    fun changeAccent(accent: AccentColor) {
+        _accent.value = accent
+        coroutineScope.launch { appPreferences.accentColor.set(accent.key) }
     }
 
     fun changeTheme(theme: PreferencesTheme) {

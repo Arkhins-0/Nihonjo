@@ -1,5 +1,13 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.tabs
 
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.text.style.TextAlign
@@ -102,14 +110,14 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.general_d
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsGroup
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsTextButton
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.studyAndLook
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.forYou
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.VoiceSettingItem
 
 private const val ReleasesUrl = "https://nihonjo.arkhins.com/downloads/"
 private const val SponsorUrl = "https://github.com/sponsors/Arkhins-0"
 private const val CoffeeUrl = "https://buymeacoffee.com/Arkhins"
 
 /** The You card: Nihonjo red into a deep red. */
-private val YouCardGradient = Brush.linearGradient(listOf(Color(0xFFE8304F), Color(0xFF8A0E2E)))
 
 /** Settings, the account and everything about the app. */
 @Composable
@@ -199,54 +207,86 @@ fun YouScreen(
     }
     val settings by viewModel.state.collectAsState()
     val items = (settings as? SettingsScreenContract.ScreenState.Loaded)?.items.orEmpty()
+    val grouped = items.forYou()
 
     val open = page
     if (open != null) {
         MultiplatformBackHandler { page = null }
         EditorialPage(title = open.title, glyph = open.glyph, eyebrow = open.eyebrow, onBack = { page = null }) {
-            Column(Modifier.padding(horizontal = EditorialMargin - 4.dp)) {
+            Column {
                 when (open) {
-                    YouPage.Course -> SettingsGroup {
-                        SettingsTextButton(
-                            title = "Change level or date",
-                            subtitle = "Your JLPT goal, the exam date or your own pace"
-                        ) {
-                            page = null
-                            CourseRequests.pending.value = CourseRequest.ChangeSetup
-                            selectTab(HomeScreenTab.Study)
+                    // The level and exam date first, then the limits and the day's start; stopping is last.
+                    // Without a course only the limits and the day's start show: they work for your own decks too.
+                    YouPage.Course -> {
+                        val current = course
+                        SettingsGroup {
+                            if (current != null) {
+                                SettingsTextButton(
+                                    title = "Level and exam date",
+                                    subtitle = courseLine(current),
+                                    glyph = "級"
+                                ) {
+                                    page = null
+                                    CourseRequests.pending.value = CourseRequest.ChangeSetup
+                                    selectTab(HomeScreenTab.Study)
+                                }
+                            }
+                            SettingsTextButton(
+                                title = "Daily limits",
+                                subtitle = "Caps new cards and reviews in your own decks. The course keeps its own pace.",
+                                glyph = "日"
+                            ) { mainNavigationState.navigate(MainDestination.DailyLimit) }
+                            grouped.dayStart.forEach { it.content(mainNavigationState) }
+                            if (current != null) {
+                                SettingsTextButton(
+                                    title = "Stop course",
+                                    subtitle = "Ends the plan. Your decks and progress stay.",
+                                    glyph = "止"
+                                ) { confirmStop = true }
+                            }
                         }
-                        SettingsTextButton(
-                            title = "Stop course",
-                            subtitle = "Your decks and progress stay"
-                        ) { confirmStop = true }
                     }
 
-                    YouPage.Study -> SettingsGroup {
-                        items.studyAndLook().first.forEach { it.content(mainNavigationState) }
-                        SettingsTextButton(
-                            title = "Daily limits",
-                            subtitle = "New cards and reviews per day for your own decks. The course keeps its own pace."
-                        ) { mainNavigationState.navigate(MainDestination.DailyLimit) }
+                    // What changes how a lesson or a review behaves.
+                    YouPage.Lessons -> SettingsGroup {
+                        grouped.lessons.forEach { it.content(mainNavigationState) }
+                    }
+
+                    // The voice has its own card when the device has one; vibration and reminders follow.
+                    YouPage.Sound -> Column {
+                        val voiceItem = grouped.voice.firstOrNull() as? VoiceSettingItem
+                        val hasVoice = voiceItem?.hasRows() == true
+                        if (voiceItem != null && hasVoice) {
+                            EditorialSection("Voice", "声")
+                            SettingsGroup { voiceItem.content(mainNavigationState) }
+                            EditorialSection("Vibration and reminders", "振")
+                        }
+                        SettingsGroup {
+                            grouped.alerts.forEach { it.content(mainNavigationState) }
+                        }
                     }
 
                     YouPage.Look -> SettingsGroup {
-                        items.studyAndLook().second.forEach { it.content(mainNavigationState) }
+                        grouped.look.forEach { it.content(mainNavigationState) }
                     }
 
+                    // Who you are and where the data goes first, the copy you keep next, the record to look back on last.
                     YouPage.Data -> SettingsGroup {
-                        SettingsTextButton(
-                            glyph = "歴",
-                            title = "Your history",
-                            subtitle = "Everything you have studied since your first day, to look back on or share"
-                        ) { mainNavigationState.navigate(MainDestination.History) }
-                        SettingsBackupButton { mainNavigationState.navigate(MainDestination.Backup) }
                         // Account, sync and feedback stay; they will use Nihonjo's own server once it exists.
                         SettingsAccountButton { mainNavigationState.navigate(MainDestination.Account()) }
                         SettingsSyncButton { mainNavigationState.navigate(MainDestination.Sync) }
+                        SettingsBackupButton { mainNavigationState.navigate(MainDestination.Backup) }
+                        SettingsTextButton(
+                            glyph = "歴",
+                            title = "Your history",
+                            subtitle = "Everything you've studied, to look back on or share"
+                        ) { mainNavigationState.navigate(MainDestination.History) }
+                        grouped.data.forEach { it.content(mainNavigationState) }
                     }
 
-                    YouPage.Help -> SettingsGroup {
-                        SettingsTextButton(title = "Tutorial", subtitle = "How studying works") { showTutorial = true }
+                    YouPage.Help -> Column {
+                      SettingsGroup {
+                        SettingsTextButton(title = "Tutorial", subtitle = "A short tour of how studying works") { showTutorial = true }
                         SettingsTextButton(
                             glyph = "全",
                             title = "Everything in Nihonjo",
@@ -254,10 +294,14 @@ fun YouScreen(
                         ) { showGuide = true }
                         SettingsFeedbackButton { mainNavigationState.navigate(MainDestination.Feedback(FeedbackTopic.General)) }
                         SettingsAboutButton { mainNavigationState.navigate(MainDestination.About) }
+                      }
+                      EditorialSection("Links", "網")
+                      SettingsGroup {
                         SettingsTextButton(title = "Downloads", subtitle = "nihonjo.arkhins.com/downloads") { uriHandler.openUri(ReleasesUrl) }
                         SettingsTextButton(title = "Website", subtitle = "nihonjo.arkhins.com") {
                             uriHandler.openUri("https://nihonjo.arkhins.com/")
                         }
+                      }
                     }
                 }
             }
@@ -273,7 +317,6 @@ fun YouScreen(
             title = "You",
             glyph = "",
             eyebrow = "Settings and account",
-            margin = 4.dp,
             trailing = {
                 AppIconMark(
                     size = 80.dp,
@@ -288,7 +331,7 @@ fun YouScreen(
         if (query.isNotBlank()) {
             val found = searchYou(query, hasCourse = course != null)
             if (found.isEmpty()) {
-                Column(Modifier.fillMaxWidth().padding(vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("No settings match", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     Text(
                         "Try another word, like voice, theme or backup.",
@@ -297,16 +340,13 @@ fun YouScreen(
                     )
                 }
             } else {
-                Column(
-                    modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
+                ListGroup(Modifier.padding(vertical = 8.dp)) {
                     found.forEach { f ->
-                        PartRow(
+                        ListRow(
                             glyph = f.page.glyph,
                             title = f.title,
                             detail = "You › ${f.page.title}",
-                            tint = f.page.tint,
+                            color = f.page.tint.block,
                             onClick = {
                                 query = ""
                                 when (f.action) {
@@ -329,32 +369,33 @@ fun YouScreen(
                 text = message,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp)
+                modifier = Modifier.padding(start = EditorialMargin, end = EditorialMargin, top = 8.dp)
             )
         }
 
-        Column(
-            modifier = Modifier.padding(horizontal = 4.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
+        EditorialSection("Settings", "設定")
+        ListGroup {
             YouPage.entries.forEach { entry ->
-                if (entry == YouPage.Course && course == null) return@forEach
-                PartRow(
+                ListRow(
                     glyph = entry.glyph,
                     title = entry.title,
-                    detail = entry.detail,
-                    tint = entry.tint,
+                    detail = if (entry == YouPage.Course && course == null) "Daily limits and when the day starts" else entry.detail,
+                    color = entry.tint.block,
                     onClick = { page = entry }
                 )
             }
         }
 
         // Updates: the button says the app icon's long press does the same.
-        OutlinedButton(
-            onClick = { checkForUpdates(fromButton = true) },
-            shape = RoundedCornerShape(18.dp),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp).heightIn(min = 52.dp)
-        ) { Text("Check for updates", fontWeight = FontWeight.Bold) }
+        Spacer(Modifier.height(10.dp))
+        Box(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp)
+                .heightIn(min = 54.dp)
+                .clip(CircleShape)
+                .background(plainCardColor())
+                .clickable { checkForUpdates(fromButton = true) },
+            contentAlignment = Alignment.Center
+        ) { Text("Check for updates", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }
         SupportButtons(
             onSponsor = { uriHandler.openUri(SponsorUrl) },
             onCoffee = { uriHandler.openUri(CoffeeUrl) }
@@ -373,28 +414,45 @@ fun YouScreen(
 private enum class YouAction { Tutorial, Guide, Updates }
 
 /** A setting a search can find: its page, other words for it, and what it does. */
-private class YouFindable(val title: String, val page: YouPage, val words: String = "", val action: YouAction? = null)
+private class YouFindable(
+    val title: String,
+    val page: YouPage,
+    val words: String = "",
+    val action: YouAction? = null,
+    /** Only there while a course runs. */
+    val needsCourse: Boolean = false
+)
 
 private val YouFindables = listOf(
-    YouFindable("Change level or date", YouPage.Course, "jlpt goal exam date pace n5 n4 n3 n2 n1 level"),
-    YouFindable("Stop course", YouPage.Course, "end quit course"),
-    YouFindable("Voice", YouPage.Study, "speech tts read aloud female male audio sound"),
-    YouFindable("Writing hints", YouPage.Study, "strokes handwriting draw writing"),
-    YouFindable("Vibration", YouPage.Study, "haptics vibrate buzz touch feedback"),
-    YouFindable("Reminders", YouPage.Study, "notification reminder alarm daily time"),
-    YouFindable("Daily limits", YouPage.Study, "new cards reviews per day limit"),
-    YouFindable("Theme", YouPage.Look, "dark light mode colour color appearance black"),
-    YouFindable("When the day starts", YouPage.Look, "day start reset time midnight"),
-    YouFindable("Font", YouPage.Look, "system font text typeface"),
+    YouFindable("Level and exam date", YouPage.Course, "jlpt goal target change exam date pace own pace n5 n4 n3 n2 n1 level", needsCourse = true),
+    YouFindable("Daily limits", YouPage.Course, "new cards reviews per day limit cap own decks"),
+    YouFindable("When the day starts", YouPage.Course, "day start reset time midnight new day streak"),
+    YouFindable("Stop course", YouPage.Course, "end quit stop course", needsCourse = true),
+    YouFindable("Readings over kanji", YouPage.Lessons, "furigana ruby reading hiragana kana always never"),
+    YouFindable("Writing hint", YouPage.Lessons, "strokes handwriting draw trace writing memory"),
+    YouFindable("Pitch line", YouPage.Lessons, "pitch accent line kana voice high low"),
+    YouFindable("Japanese voice", YouPage.Sound, "speech tts read aloud audio sound install hear"),
+    YouFindable("Speak slowly", YouPage.Sound, "slow speed rate speech"),
+    YouFindable("Play words in practice", YouPage.Sound, "autoplay audio say word aloud practice"),
+    YouFindable("Women's voice", YouPage.Sound, "female woman voice hana yui"),
+    YouFindable("Men's voice", YouPage.Sound, "male man voice ren sota"),
+    YouFindable("Anime style", YouPage.Sound, "anime women voice higher quicker"),
+    YouFindable("Online voices", YouPage.Sound, "google online internet voices offline"),
+    YouFindable("Vibration", YouPage.Sound, "haptics vibrate buzz touch feedback strength"),
+    YouFindable("Daily reminder", YouPage.Sound, "notification reminder alarm daily time"),
+    YouFindable("Theme", YouPage.Look, "dark light mode colour color appearance black amoled"),
+    YouFindable("Accent colour", YouPage.Look, "accent colour color rose blue green purple pink gold theme tint"),
+    YouFindable("Device font", YouPage.Look, "system font text typeface"),
     YouFindable("First tab", YouPage.Look, "home tab start opening"),
-    YouFindable("Your history", YouPage.Data, "history archive all time stats records milestones activity share"),
-    YouFindable("Backup", YouPage.Data, "backup restore export import file save"),
-    YouFindable("Account", YouPage.Data, "sign in login account"),
+    YouFindable("Account", YouPage.Data, "sign in login account name photo"),
     YouFindable("Sync", YouPage.Data, "sync devices cloud"),
+    YouFindable("Backup", YouPage.Data, "backup restore export import file save progress"),
+    YouFindable("Your history", YouPage.Data, "history archive all time stats records milestones activity share"),
+    YouFindable("Dictionary on mobile data", YouPage.Data, "dictionary download wifi wi-fi mobile data cellular update"),
     YouFindable("Tutorial", YouPage.Help, "how help guide start", YouAction.Tutorial),
     YouFindable("Everything in Nihonjo", YouPage.Help, "features guide all tour preview", YouAction.Guide),
-    YouFindable("Feedback", YouPage.Help, "bug report idea contact"),
-    YouFindable("About", YouPage.Help, "version licences libraries"),
+    YouFindable("Feedback", YouPage.Help, "bug report idea contact problem"),
+    YouFindable("About", YouPage.Help, "version licences libraries credits what's new"),
     YouFindable("Check for updates", YouPage.Help, "update new version download", YouAction.Updates),
     YouFindable("Downloads", YouPage.Help, "github releases apk"),
     YouFindable("Website", YouPage.Help, "site web link"),
@@ -405,7 +463,7 @@ private fun searchYou(query: String, hasCourse: Boolean): List<YouFindable> {
     val q = query.trim().lowercase()
     if (q.isEmpty()) return emptyList()
     val words = q.split(" ").filter { it.isNotEmpty() }
-    return YouFindables.filter { hasCourse || it.page != YouPage.Course }.mapNotNull { f ->
+    return YouFindables.filter { hasCourse || !it.needsCourse }.mapNotNull { f ->
         val title = f.title.lowercase()
         val hay = "$title ${f.page.title.lowercase()} ${f.words}"
         if (!words.all { it in hay }) return@mapNotNull null
@@ -436,8 +494,7 @@ private fun SupportButtons(onSponsor: () -> Unit, onCoffee: () -> Unit) {
             modifier = Modifier
                 .height(48.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(StudyTint.Kanji.soft)
-                .border(1.5.dp, red.copy(alpha = 0.4f), RoundedCornerShape(12.dp))
+                .background(StudyTint.Kanji.block)
                 .clickable(onClickLabel = "Sponsor Nihonjo on GitHub", onClick = onSponsor)
                 .padding(horizontal = 18.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -446,13 +503,13 @@ private fun SupportButtons(onSponsor: () -> Unit, onCoffee: () -> Unit) {
             Icon(
                 painter = painterResource(Res.drawable.github_mark),
                 contentDescription = null,
-                tint = red,
+                tint = Color.White,
                 modifier = Modifier.size(18.dp)
             )
             // The font sits a little low in its line; lift the word so it centres on the logo.
             Text(
                 text = "Sponsor",
-                color = red,
+                color = Color.White,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.ExtraBold,
                 modifier = Modifier.offset(y = (-1).dp)
@@ -479,11 +536,10 @@ private fun YouSearchField(query: String, onChange: (String) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = 8.dp)
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 8.dp)
             .height(52.dp)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(plainCardColor())
             .padding(start = 16.dp, end = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -520,71 +576,75 @@ private enum class YouPage(
     val detail: String,
     val tint: StudyTint
 ) {
-    Course("講", "Course", "Your JLPT course", "Your JLPT goal, the exam date, or stopping", StudyTint.Kanji),
-    Study("設", "Study", "How studying works for you", "Voice, writing, vibration, reminders and daily limits", StudyTint.Words),
-    Look("表", "Look", "How Nihonjo looks", "Theme, when the day starts, font and the first tab", StudyTint.Dialogue),
-    Data("記", "Data and account", "Your data", "Your history, backup, account and sync", StudyTint.Sentences),
-    Help("案", "Help and links", "Help, feedback and links", "Tutorial, everything in Nihonjo, feedback and links", StudyTint.Grammar)
+    Course("講", "Course", "Your JLPT course", "Level, exam date, daily limits and when the day starts", StudyTint.Kanji),
+    Lessons("習", "Lessons and practice", "How lessons and reviews work", "Readings, writing hint and pitch line", StudyTint.Grammar),
+    Sound("音", "Sound and alerts", "Voice, vibration and reminders", "Japanese voice, vibration and the daily reminder", StudyTint.Dialogue),
+    Look("表", "Look", "How Nihonjo looks", "Theme, accent colour, font and the first tab", StudyTint.Skill),
+    Data("記", "Data and account", "Your account and data", "Account, sync, backup, history and downloads", StudyTint.Words),
+    Help("案", "Help and links", "Help, feedback and links", "Tutorial, feedback, about and links", StudyTint.Sentences)
+}
+
+/** The course on one line: where you are going and when, for the Course page. */
+private fun courseLine(course: CourseDashboard): String {
+    val level = if (course.currentLevel != course.target) "${course.currentLevel.label} to ${course.target.label}"
+    else course.target.label
+    val pace = if (course.plan.ownPace) "your own pace" else "exam on ${course.examDate.courseFormat()}"
+    return "$level, $pace"
 }
 
 /**
- * The red card at the top of You: a round 日 for the learner, the study plan, a line about
- * the streak and exam, and the sync button in white.
+ * The hero of You: what you are studying, the streak and the exam as big figures, and the sync
+ * button, on one flat block in the accent.
  */
 @Composable
 private fun YouCard(course: CourseDashboard?, syncButton: @Composable () -> Unit) {
     val plan = when {
         course == null -> "Nihonjo"
-        course.currentLevel != course.target -> "Studying ${course.currentLevel.label} → ${course.target.label}"
-        else -> "Studying ${course.target.label}"
+        course.currentLevel != course.target -> "${course.currentLevel.label} → ${course.target.label}"
+        else -> course.target.label
     }
-    val detail = if (course == null) {
-        "Sync keeps your study on every device"
-    } else {
-        listOfNotNull(
-            course.streak.takeIf { it > 0 }?.let { "$it-day streak" },
-            if (course.plan.ownPace) "your own pace" else "exam ${course.examDate.courseFormat()}"
-        ).joinToString(" · ").replaceFirstChar { it.uppercase() }
-    }
-    Row(
-        modifier = Modifier.fillMaxWidth()
-            .padding(horizontal = 4.dp, vertical = 4.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .background(YouCardGradient)
-            .padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    val soft = Color.White.copy(alpha = 0.82f)
+    HeroBlock(
+        color = accentBlockColor(),
+        art = "日",
+        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
     ) {
-        Box(
-            modifier = Modifier.size(54.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = "日",
-                fontFamily = MaterialTheme.japaneseFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 24.sp,
-                color = Color.White
-            )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                BlockEyebrow(if (course == null) "Your account" else "You are studying")
+                Text(
+                    text = plan,
+                    fontSize = 34.sp,
+                    lineHeight = 38.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.8).sp,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            // The sync button keeps its own state dot; its icon turns white on the block.
+            CompositionLocalProvider(LocalContentColor provides Color.White) { syncButton() }
         }
-        Column(Modifier.weight(1f)) {
+        if (course == null) {
             Text(
-                text = plan,
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.White,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                text = "Sync keeps your study on every device",
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = soft,
+                modifier = Modifier.padding(top = 10.dp)
             )
-            Text(
-                text = detail,
-                style = MaterialTheme.typography.bodyMedium,
-                color = Color.White.copy(alpha = 0.9f),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
+        } else {
+            Row(Modifier.padding(top = 18.dp), horizontalArrangement = Arrangement.spacedBy(32.dp)) {
+                Figure(course.streak.toString(), "day streak", color = Color.White, labelColor = soft, size = 32.sp)
+                Figure(
+                    value = if (course.plan.ownPace) "Own pace" else course.examDate.courseFormat(),
+                    label = if (course.plan.ownPace) "no exam date" else "exam day",
+                    color = Color.White,
+                    labelColor = soft,
+                    size = 32.sp
+                )
+            }
         }
-        // The sync button keeps its own state dot; its icon turns white on the red.
-        CompositionLocalProvider(LocalContentColor provides Color.White) { syncButton() }
     }
 }

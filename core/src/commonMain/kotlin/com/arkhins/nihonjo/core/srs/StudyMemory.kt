@@ -139,7 +139,8 @@ class StudyMemory(
     private val appPreferences: PreferencesContract.AppPreferences,
     private val timeUtils: TimeUtils,
     private val appDataRepository: AppDataRepository,
-    private val courseWordForms: CourseWordForms
+    private val courseWordForms: CourseWordForms,
+    private val comingUp: ComingUp
 ) {
 
     /** The state of a kanji or kana, or null when it is in no deck and was never studied. */
@@ -324,7 +325,8 @@ class StudyMemory(
     }
 
     /**
-     * Every card still reviewed, on the study day it is next due (anything overdue counts as today), for
+     * Every card still reviewed, on the study day it comes up (see [ComingUp]: anything overdue counts
+     * as today, first word quizzes are paced, and a course word waiting for a kanji is on no day), for
      * the Reviews ahead page. Items marked as known are left out, as they are from reviews.
      */
     suspend fun reviewSchedule(): ReviewSchedule = withContext(Dispatchers.IO) {
@@ -332,15 +334,14 @@ class StudyMemory(
         val resetTime = appPreferences.dailyResetTime.get()
         val today = now.studyDate(resetTime)
         val known = appPreferences.knownItems.get()
-        val cards = srsCardRepository.getAll().reviewed(appPreferences.courseSettings.get())
         val letterDecks = letterSrsManager.getDecks().decks
         val wordCards = vocabRepository.getAllCards().associateBy { it.cardId }
         val wordView = courseWordForms.load()
         val meanings = HashMap<String, String>()
-        val due = cards.entries.mapNotNull { (key, card) ->
+        val due = comingUp.cards().mapNotNull { (key, card, cardDay) ->
             val part = ChartPart.of(key.practiceType) ?: return@mapNotNull null
             val next = card.expectedReview ?: return@mapNotNull null
-            val day = next.studyDate(resetTime).let { if (it < today) today else it }
+            val day = if (cardDay < today) today else cardDay
             val type = SrsPracticeType.entries.first { it.value == key.practiceType }
             val item = when (part) {
                 ChartPart.Kanji -> {

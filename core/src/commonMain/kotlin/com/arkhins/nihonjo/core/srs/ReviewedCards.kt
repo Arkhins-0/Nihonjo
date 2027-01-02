@@ -23,6 +23,18 @@ fun Map<SrsCardKey, SrsCard>.reviewed(settings: CourseSettings?): Map<SrsCardKey
     return filterKeys { it.isReviewed(settings, quizzed) }
 }
 
+/**
+ * These cards without those of the course words waiting for a kanji ([held], by card id: see
+ * CourseWordForms.heldWords). Such a word keeps its cards and its memory, but its quiz waits until
+ * its kanji are learned, so it is due on no day: every count of reviews to come leaves it out.
+ */
+fun Map<SrsCardKey, SrsCard>.withoutHeld(held: Set<Long>): Map<SrsCardKey, SrsCard> {
+    if (held.isEmpty()) return this
+    val wordTypes = VocabPracticeType.srsPracticeTypeValues.toSet()
+    val heldKeys = held.mapTo(HashSet()) { it.toString() }
+    return filterKeys { it.practiceType !in wordTypes || it.itemKey !in heldKeys }
+}
+
 /** True when [key] is still asked in reviews: see [reviewed]. [quizzed]: the words with a quiz card. */
 fun SrsCardKey.isReviewed(settings: CourseSettings?, quizzed: Set<String>): Boolean = when (practiceType) {
     SrsPracticeType.Grammar.value -> false

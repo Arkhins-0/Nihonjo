@@ -1,8 +1,15 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
-import androidx.compose.foundation.border
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.PracticePrompt
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import com.arkhins.nihonjo.core.kanji.AncientKanjiForms
+import com.arkhins.nihonjo.core.kanji.BookPicture
+import com.arkhins.nihonjo.core.kanji.KanjiBookPictures
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.font.FontWeight
@@ -83,7 +90,9 @@ data class WritingPracticeInfoSectionData(
     val characterData: LetterPracticeItemData.WritingData,
     val isStudyMode: Boolean,
     val revealCharacter: Boolean,
-    val layoutConfiguration: LetterPracticeLayoutConfiguration.WritingLayoutConfiguration
+    val layoutConfiguration: LetterPracticeLayoutConfiguration.WritingLayoutConfiguration,
+    /** This review is asked as "write from the picture". */
+    val fromPicture: Boolean = false
 )
 
 @Composable
@@ -102,7 +111,8 @@ fun State<LetterPracticeReviewState.Writing>.asInfoSectionState(
                         characterData = currentState.itemData,
                         isStudyMode = false,
                         revealCharacter = revealCharacter,
-                        layoutConfiguration = layoutConfiguration
+                        layoutConfiguration = layoutConfiguration,
+                        fromPicture = currentState.fromPicture
                     )
                 }
 
@@ -111,7 +121,8 @@ fun State<LetterPracticeReviewState.Writing>.asInfoSectionState(
                         characterData = currentState.itemData,
                         isStudyMode = configuration.isStudyMode,
                         revealCharacter = revealCharacter,
-                        layoutConfiguration = layoutConfiguration
+                        layoutConfiguration = layoutConfiguration,
+                        fromPicture = currentState.fromPicture && !configuration.isStudyMode
                     )
                 }
             }
@@ -163,13 +174,26 @@ fun LetterPracticeWritingInfoSection(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
 
+            // Write from the picture: the picture the kanji was learned with (a book's, else its
+            // oldest written form), for the reviews asked that way and the kanji that have one.
+            val character = currentSectionData.characterData.character
+            val picture by produceState<BookPicture?>(null, character, currentSectionData.fromPicture) {
+                value = if (currentSectionData.fromPicture && !currentSectionData.layoutConfiguration.noTranslationsLayout &&
+                    currentSectionData.characterData is LetterPracticeItemData.KanjiWritingData
+                ) KanjiBookPictures.of(character).firstOrNull() ?: AncientKanjiForms.of(character)
+                else null
+            }
+
             PracticePrompt(
                 when (currentSectionData.characterData) {
                     is LetterPracticeItemData.KanaWritingData ->
                         if (currentSectionData.isStudyMode) "Learn this kana" else "Write the kana"
 
-                    is LetterPracticeItemData.KanjiWritingData ->
-                        if (currentSectionData.isStudyMode) "Learn this kanji" else "Write the kanji"
+                    is LetterPracticeItemData.KanjiWritingData -> when {
+                        currentSectionData.isStudyMode -> "Learn this kanji"
+                        picture != null -> "Write it from the picture"
+                        else -> "Write the kanji"
+                    }
                 }
             )
 
@@ -194,7 +218,8 @@ fun LetterPracticeWritingInfoSection(
                         shouldHighlightRadicals = highlightRadicals,
                         toggleRadicalsHighlight = {
                             highlightRadicals.value = highlightRadicals.value.not()
-                        }
+                        },
+                        picture = picture
                     )
                 }
             }
@@ -267,6 +292,8 @@ private fun ColumnScope.KanjiDetails(
     noTranslationsLayout: Boolean,
     shouldHighlightRadicals: State<Boolean>,
     toggleRadicalsHighlight: () -> Unit,
+    /** Write from the picture: shown beside the meaning while the kanji is being written. */
+    picture: BookPicture? = null,
 ) {
 
     when {
@@ -298,13 +325,22 @@ private fun ColumnScope.KanjiDetails(
                         shouldHighlightRadicals = shouldHighlightRadicals,
                         toggleRadicalsHighlight = toggleRadicalsHighlight
                     )
+                } else if (picture != null) {
+                    BookPictureImage(picture, details.character, Modifier.weight(1f))
                 }
 
                 KanjiMeanings(
                     meanings = details.meanings,
-                    modifier = Modifier.weight(1f)
+                    modifier = if (picture != null && !isStudyMode) Modifier.weight(1f).align(Alignment.CenterVertically)
+                    else Modifier.weight(1f)
                 )
 
+            }
+            // The picture's own line, in English only: the Japanese under it would show the kanji.
+            if (!isStudyMode && picture != null) {
+                picture.hint?.lines()?.firstOrNull { it.isNotBlank() }
+                    ?.takeUnless { details.character in it }
+                    ?.let { BookDescription(it, StudyTint.Accent) }
             }
         }
     }
@@ -350,9 +386,7 @@ private fun AnimatedKanjiSection(
     radicalsTransition.AnimatedContent(
         modifier = modifier
             .size(84.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(StudyTint.Kanji.soft)
-            .border(1.dp, StudyTint.Kanji.color.copy(alpha = 0.22f), RoundedCornerShape(18.dp))
+            .plainCard(RoundedCornerShape(26.dp))
             .clickable(onClick = toggleRadicalsHighlight)
             .padding(6.dp),
         transitionSpec = { fadeIn() togetherWith fadeOut() }
@@ -417,23 +451,15 @@ private fun ExpressionsSection(
         modifier = modifier
             .fillMaxWidth()
             .padding(top = 4.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(StudyTint.Words.soft)
-            .border(1.dp, StudyTint.Words.color.copy(alpha = 0.22f), RoundedCornerShape(20.dp))
+            .plainCard(RoundedCornerShape(26.dp))
             .clickable(onClick = onClick)
-            .padding(start = 18.dp, top = 14.dp)
+            .padding(start = 16.dp, top = 14.dp)
     ) {
         // The examples in the word blue, as everywhere words are listed.
         val wordColor = StudyTint.Words.color
 
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                text = "例",
-                fontFamily = MaterialTheme.japaneseFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
-                color = wordColor
-            )
+            GlyphTile("例", StudyTint.Words.block, 28.dp, fontSize = 14.sp)
             Text(
                 text = "EXAMPLES",
                 style = MaterialTheme.typography.labelMedium,
@@ -446,7 +472,7 @@ private fun ExpressionsSection(
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surface)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                     .padding(horizontal = 8.dp, vertical = 2.dp)
             )
         }

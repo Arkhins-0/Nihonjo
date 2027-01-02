@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings
 
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.FuriganaSettingItem
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.animation.AnimatedContent
@@ -27,7 +28,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -74,6 +80,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.PitchLineSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.SystemFontSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.ThemeSettingItem
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.AccentSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.VoiceSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.WritingHintSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_common.DisplayableEnum
@@ -130,7 +137,7 @@ fun SettingsScreenUI(
                         Column(
                             Modifier.fillMaxSize()
                                 .verticalScroll(rememberScrollState())
-                                .padding(horizontal = 20.dp)
+                                .padding(horizontal = 4.dp)
                         ) {
                             pageHeader()
                             Row(horizontalArrangement = Arrangement.spacedBy(WideColumnGap)) {
@@ -176,7 +183,6 @@ fun SettingsContent(
             .wrapContentWidth()
             .verticalScroll(rememberScrollState())
             .widthIn(max = 600.dp)
-            .padding(horizontal = 20.dp)
     ) {
 
         val orientation = LocalOrientation.current
@@ -191,65 +197,68 @@ fun SettingsContent(
 }
 
 /**
- * The settings split in two for the You page. Study: voice, writing, vibration, then any the
- * platform adds (reminders). Look: theme, day start, font and home tab.
+ * The settings items laid out for the You pages, each in the page it belongs to and in the order
+ * a learner reaches for it: the most used first, related ones side by side.
+ *  - [dayStart]: on the Course page, with the level and the limits.
+ *  - [lessons]: how a lesson or a review behaves.
+ *  - [voice]: the Japanese voice and everything that changes how it sounds.
+ *  - [alerts]: vibration, then what the platform adds (the daily reminder).
+ *  - [look]: how Nihonjo looks and where it opens.
+ *  - [data]: the dictionary download, which sits with the account and backup rows.
  */
-fun List<SettingsScreenContract.ListItem>.studyAndLook():
-        Pair<List<SettingsScreenContract.ListItem>, List<SettingsScreenContract.ListItem>> {
-    fun lookOrder(item: SettingsScreenContract.ListItem): Int = when (item) {
-        is ThemeSettingItem -> 0
-        is DailyResetTimeSettingItem -> 1
-        is SystemFontSettingItem -> 2
-        is DefaultHomeTabSettingItem -> 3
-        is FuriganaSettingItem -> 4
-        is PitchLineSettingItem -> 5
+class YouSettingItems(
+    val dayStart: List<SettingsScreenContract.ListItem>,
+    val lessons: List<SettingsScreenContract.ListItem>,
+    val voice: List<SettingsScreenContract.ListItem>,
+    val alerts: List<SettingsScreenContract.ListItem>,
+    val look: List<SettingsScreenContract.ListItem>,
+    val data: List<SettingsScreenContract.ListItem>
+)
+
+fun List<SettingsScreenContract.ListItem>.forYou(): YouSettingItems {
+    fun lessonsOrder(item: SettingsScreenContract.ListItem): Int = when (item) {
+        is FuriganaSettingItem -> 0
+        is WritingHintSettingItem -> 1
+        is PitchLineSettingItem -> 2
         else -> -1
     }
-    fun studyOrder(item: SettingsScreenContract.ListItem): Int = when (item) {
-        is VoiceSettingItem -> 0
-        is WritingHintSettingItem -> 1
-        is HapticsSettingItem -> 2
-        is DictionaryDataSettingItem -> 4
-        else -> 3
+    fun lookOrder(item: SettingsScreenContract.ListItem): Int = when (item) {
+        is ThemeSettingItem -> 0
+        is AccentSettingItem -> 1
+        is SystemFontSettingItem -> 2
+        is DefaultHomeTabSettingItem -> 3
+        else -> -1
     }
-    val (look, study) = partition { lookOrder(it) >= 0 }
-    return study.sortedBy { studyOrder(it) } to look.sortedBy { lookOrder(it) }
+    fun isKnown(item: SettingsScreenContract.ListItem): Boolean =
+        lessonsOrder(item) >= 0 || lookOrder(item) >= 0 || item is VoiceSettingItem ||
+            item is HapticsSettingItem || item is DailyResetTimeSettingItem || item is DictionaryDataSettingItem
+    return YouSettingItems(
+        dayStart = filterIsInstance<DailyResetTimeSettingItem>(),
+        lessons = filter { lessonsOrder(it) >= 0 }.sortedBy { lessonsOrder(it) },
+        voice = filterIsInstance<VoiceSettingItem>(),
+        // Vibration first, then what the platform adds (the reminder) in the order it came.
+        alerts = filterIsInstance<HapticsSettingItem>() + filter { !isKnown(it) },
+        look = filter { lookOrder(it) >= 0 }.sortedBy { lookOrder(it) },
+        data = filterIsInstance<DictionaryDataSettingItem>()
+    )
 }
 
-/** Settings cards sit on the same margin as the page's section labels. */
-private val SettingsRowMargin = 4.dp
-
-/** Where the line between two rows starts: just past the icon tile. */
-private val SettingsDividerInset = 60.dp
-
 /**
- * A rounded card holding settings rows, with a thin line between rows. Each row draws a line
- * above itself; the card hides the first one, so a row that shows nothing leaves no gap.
+ * A flat plain card holding settings rows. No border and no lines between rows: the rows
+ * breathe with their own spacing. The card sits at the page's card margin.
  */
 @Composable
 fun SettingsGroup(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(22.dp)
     Column(
         modifier = modifier.fillMaxWidth()
-            .padding(horizontal = SettingsRowMargin, vertical = 4.dp)
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
-    ) {
-        Column(
-            modifier = Modifier.layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                val hidden = 1.dp.roundToPx()
-                layout(placeable.width, (placeable.height - hidden).coerceAtLeast(0)) {
-                    placeable.place(0, -hidden)
-                }
-            },
-            content = content
-        )
-    }
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
+            .plainCard(RoundedCornerShape(26.dp))
+            .padding(vertical = 6.dp),
+        content = content
+    )
 }
 
 /**
@@ -267,31 +276,15 @@ fun SettingsRow(
     trailing: (@Composable () -> Unit)? = null
 ) {
     val haptic = rememberHaptic()
-    val line = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
     Row(
         modifier = Modifier.fillMaxWidth()
-            .drawBehind {
-                val y = 0.5.dp.toPx()
-                drawLine(line, Offset(SettingsDividerInset.toPx(), y), Offset(size.width, y), 1.dp.toPx())
-            }
             .then(if (onClick != null) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
-            .heightIn(min = 56.dp)
-            .padding(horizontal = 14.dp, vertical = 11.dp),
+            .heightIn(min = 64.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Box(
-            modifier = Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(tint),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = glyph,
-                fontFamily = MaterialTheme.japaneseFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
-                color = Color.White
-            )
-        }
+        GlyphTile(glyph, tint, 40.dp, fontSize = 18.sp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 text = title,
@@ -317,12 +310,12 @@ fun SettingsRow(
                 if (value != null) {
                     Text(
                         text = value,
-                        style = MaterialTheme.typography.labelLarge,
+                        style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
                         // The current choice in the row's own colour.
                         color = tint,
                         maxLines = 1,
-                        modifier = Modifier.widthIn(max = 120.dp)
+                        modifier = Modifier.widthIn(max = 120.dp).padding(end = 4.dp)
                     )
                 }
                 Icon(Icons.Rounded.ChevronRight, null, Modifier.size(20.dp), MaterialTheme.colorScheme.outline)
@@ -361,8 +354,9 @@ fun SettingsSwitchRow(
 @Composable
 fun SettingsBackupButton(onClick: () -> Unit) {
     SettingsTextButton(
-        title = "Export and import progress",
-        subtitle = "Save everything to a .nihonjo file, or load one on another device",
+        title = resolveString { settings.backupTitle },
+        subtitle = "Save your progress to a file, or load one",
+        glyph = "記",
         onClick = onClick
     )
 }
@@ -371,6 +365,8 @@ fun SettingsBackupButton(onClick: () -> Unit) {
 fun SettingsAccountButton(onClick: () -> Unit) {
     SettingsTextButton(
         title = resolveString { settings.account },
+        subtitle = "Sign in, your name and photo",
+        glyph = "人",
         onClick = onClick
     )
 }
@@ -379,6 +375,8 @@ fun SettingsAccountButton(onClick: () -> Unit) {
 fun SettingsSyncButton(onClick: () -> Unit) {
     SettingsTextButton(
         title = resolveString { settings.sync },
+        subtitle = "Keep your progress the same on every device",
+        glyph = "同",
         onClick = onClick
     )
 }
@@ -387,6 +385,8 @@ fun SettingsSyncButton(onClick: () -> Unit) {
 fun SettingsFeedbackButton(onClick: () -> Unit) {
     SettingsTextButton(
         title = resolveString { settings.feedbackTitle },
+        subtitle = "Report a problem or share an idea",
+        glyph = "声",
         onClick = onClick
     )
 }
@@ -395,6 +395,8 @@ fun SettingsFeedbackButton(onClick: () -> Unit) {
 fun SettingsAboutButton(onClick: () -> Unit) {
     SettingsTextButton(
         title = resolveString { settings.aboutTitle },
+        subtitle = "Version, what's new and credits",
+        glyph = "情",
         onClick = onClick
     )
 }
@@ -458,7 +460,11 @@ fun settingsTint(glyph: String): Color = when (glyph) {
     "音", "遅", "聞" -> StudyTint.Dialogue.light
     "書" -> StudyTint.Kanji.light
     "振" -> StudyTint.Words.light
-    "日", "鈴", "声" -> StudyTint.Grammar.light
+    "日", "鈴", "声", "速" -> StudyTint.Grammar.light
+    "級", "止" -> StudyTint.Kanji.light
+    "辞" -> StudyTint.Words.light
+    "萌" -> StudyTint.Dialogue.light
+    "全" -> StudyTint.Skill.light
     "色", "情", "計", "析" -> SettingsGrey
     "時", "同" -> StudyTint.Skill.light
     "字", "案", "読" -> StudyTint.Sentences.light
@@ -491,32 +497,31 @@ fun <T> SettingsPreferencePickerDialog(
         onDismissRequest = onDismissRequest,
         title = { Text(title) },
         content = {
-            // Settings are teal: the picked option is a soft teal card with a tick, the others outlined.
+            // Settings are teal: the picked option is filled teal at low strength with a solid check.
             options.forEach {
                 val isOptionSelected = selected == it
-                val shape = RoundedCornerShape(16.dp)
                 Row(
                     modifier = Modifier.fillMaxWidth()
                         .padding(vertical = 3.dp)
-                        .clip(shape)
-                        .background(if (isOptionSelected) StudyTint.Skill.soft else Color.Transparent)
-                        .border(
-                            1.dp,
-                            if (isOptionSelected) StudyTint.Skill.color.copy(alpha = 0.35f) else MaterialTheme.colorScheme.outlineVariant,
-                            shape
-                        )
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(if (isOptionSelected) StudyTint.Skill.soft else plainCardColor())
                         .clickable { selected = it }
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                        .padding(horizontal = 18.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         text = resolveString(it.titleResolver),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = if (isOptionSelected) FontWeight.Bold else null,
-                        color = if (isOptionSelected) StudyTint.Skill.color else MaterialTheme.colorScheme.onSurface,
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.weight(1f)
                     )
-                    if (isOptionSelected) Icon(Icons.Default.Check, null, tint = StudyTint.Skill.color)
+                    if (isOptionSelected) {
+                        Box(
+                            Modifier.size(26.dp).clip(CircleShape).background(StudyTint.Skill.block),
+                            contentAlignment = Alignment.Center
+                        ) { Icon(Icons.Default.Check, null, Modifier.size(16.dp), Color.White) }
+                    }
                 }
             }
         },

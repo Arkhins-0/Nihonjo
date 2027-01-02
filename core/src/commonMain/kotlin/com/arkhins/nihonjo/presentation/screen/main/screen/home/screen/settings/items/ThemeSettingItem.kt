@@ -54,6 +54,12 @@ class ThemeSettingItem(
 
         SettingsTextButton(
             title = resolveString { settings.themeTitle },
+            subtitle = when (currentTheme) {
+                DisplayableTheme.System -> "Light or dark, as your device is set"
+                DisplayableTheme.Light -> "Always light"
+                DisplayableTheme.Dark -> "Always dark"
+                DisplayableTheme.Amoled -> "Pure black, easy on OLED screens"
+            },
             glyph = "色",
             value = resolveString(currentTheme.titleResolver),
             onClick = { showPicker = true }

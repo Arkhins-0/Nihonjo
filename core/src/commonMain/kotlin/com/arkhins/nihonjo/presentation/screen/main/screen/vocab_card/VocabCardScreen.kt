@@ -3,7 +3,15 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.vocab_card
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.SwitchDefaults
-import com.arkhins.nihonjo.presentation.common.editorial.softCard
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
@@ -16,7 +24,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material3.Switch
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.border
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -136,17 +143,20 @@ private fun ScreenUI(
 
         ScreenContent(it, screenState) { screenState ->
 
-            // The word's fields on soft blue cards, the colour of words, like Feedback's yellow fields.
+            // The word's fields sit inset on plain cards.
             @Composable
-            fun fieldModifier() = Modifier.fillMaxWidth().softCard(StudyTint.Words, FieldShape)
+            fun fieldModifier() = Modifier.fillMaxWidth().clip(FieldShape).background(MaterialTheme.colorScheme.surface)
 
-            CompactCheckBoxRow(
-                text = stringResource(Res.string.vocab_card_kanji),
-                checked = screenState.kanjiEnabled,
-                tint = StudyTint.Words
-            )
+            // The word as it will read once saved, on one blue block.
+            WordPreview(screenState)
 
-            Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 6.dp)) {
+            EditorialSection(english = "Word", japanese = "語")
+            FormCard {
+                CompactCheckBoxRow(
+                    text = stringResource(Res.string.vocab_card_kanji),
+                    checked = screenState.kanjiEnabled
+                )
+
                 AppTextField(
                     value = screenState.kanji.value,
                     onValueChange = { screenState.kanji.value = it },
@@ -161,11 +171,9 @@ private fun ScreenUI(
                     },
                     modifier = fieldModifier()
                 )
-            }
 
-            FieldLabel(stringResource(Res.string.vocab_card_kana), StudyTint.Words)
+                FieldLabel(stringResource(Res.string.vocab_card_kana))
 
-            Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)) {
                 AppTextField(
                     value = screenState.kana.value,
                     onValueChange = { screenState.kana.value = it },
@@ -181,9 +189,10 @@ private fun ScreenUI(
                 )
             }
 
-            FieldLabel(stringResource(Res.string.vocab_card_meaning), StudyTint.Words)
+            EditorialSection(english = "Meaning", japanese = "意")
+            FormCard {
+                FieldLabel(stringResource(Res.string.vocab_card_meaning))
 
-            Box(Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)) {
                 val meaning = screenState.meaningData.selectedMeaning
                 val readOnly = screenState.meaningData.useDictionaryMeaning.value
                 AppTextField(
@@ -199,17 +208,14 @@ private fun ScreenUI(
                     },
                     modifier = fieldModifier()
                 )
-            }
 
-            if (screenState.meaningData.dictionaryMeaning != null) {
-                CompactCheckBoxRow(
-                    text = stringResource(Res.string.vocab_card_dictionary_meaning),
-                    checked = screenState.meaningData.useDictionaryMeaning,
-                    tint = StudyTint.Words,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
+                if (screenState.meaningData.dictionaryMeaning != null) {
+                    CompactCheckBoxRow(
+                        text = stringResource(Res.string.vocab_card_dictionary_meaning),
+                        checked = screenState.meaningData.useDictionaryMeaning
+                    )
+                }
             }
-
 
             Spacer(Modifier.weight(1f))
 
@@ -277,47 +283,109 @@ private fun ScreenUI(
 
 }
 
-/** A yes-or-no about the word on a soft card in the field's colour, with a switch at the end. */
+/** The card the fields of one part of the word sit on. */
+@Composable
+private fun FormCard(content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp)
+            .plainCard()
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        content = content
+    )
+}
+
+/** The word as it will read, big on a blue block: the kanji (or kana), its reading and its meaning. */
+@Composable
+private fun WordPreview(state: ScreenState.Loaded) {
+    val kanji = state.kanji.value.takeIf { state.kanjiEnabled.value && it.isNotBlank() }
+    val kana = state.kana.value.takeIf { it.isNotBlank() }
+    val meaning = state.meaningData.selectedMeaning.value.takeIf { it.isNotBlank() }
+    val written = kanji ?: kana
+    HeroBlock(
+        color = StudyTint.Words.block,
+        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
+    ) {
+        BlockEyebrow("Preview")
+        Text(
+            text = written ?: "—",
+            fontFamily = MaterialTheme.japaneseFontFamily,
+            fontSize = 48.sp,
+            lineHeight = 58.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.White.copy(alpha = if (written != null) 1f else 0.5f),
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 2.dp)
+        )
+        if (kanji != null && kana != null) {
+            Text(
+                text = kana,
+                fontFamily = MaterialTheme.japaneseFontFamily,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White.copy(alpha = 0.9f)
+            )
+        }
+        if (meaning != null) {
+            Text(
+                text = meaning,
+                fontSize = 18.sp,
+                lineHeight = 24.sp,
+                fontWeight = FontWeight.Bold,
+                color = Color.White,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 6.dp)
+            )
+        }
+    }
+}
+
+/** A yes-or-no about the word with a switch at the end, inside its card. */
 @Composable
 private fun CompactCheckBoxRow(
     text: String,
     checked: MutableState<Boolean>,
-    tint: StudyTint,
     modifier: Modifier = Modifier
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = EditorialMargin)
-            .softCard(tint, FieldShape)
+            .clip(FieldShape)
             .clickable { checked.value = checked.value.not() }
-            .padding(start = 14.dp, end = 10.dp, top = 4.dp, bottom = 4.dp)
+            .padding(start = 4.dp)
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
-            color = tint.color,
+            color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f)
         )
         Switch(
             checked = checked.value,
             onCheckedChange = { checked.value = it },
-            colors = SwitchDefaults.colors(checkedTrackColor = tint.color)
+            colors = SwitchDefaults.colors(
+                checkedTrackColor = MaterialTheme.colorScheme.primary,
+                checkedThumbColor = MaterialTheme.colorScheme.onPrimary
+            )
         )
     }
 }
 
-/** The name over a field, in the field's colour. */
+/** The name over a field. */
 @Composable
-private fun FieldLabel(text: String, tint: StudyTint) {
+private fun FieldLabel(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.Bold,
-        color = tint.color,
-        modifier = Modifier.padding(start = EditorialMargin, end = EditorialMargin, top = 14.dp, bottom = 2.dp)
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.padding(start = 4.dp)
     )
 }
 
@@ -395,7 +463,7 @@ private fun MeaningSuggestionButton(
 
 private val FieldShape = RoundedCornerShape(18.dp)
 
-/** The small button at the end of a field that opens its suggestions: a soft chip in the tint, grey when there are none. */
+/** The small button at the end of a field that opens its suggestions: a flat chip, grey when there are none. */
 @Composable
 private fun SuggestionChip(enabled: Boolean, tint: StudyTint, onClick: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
@@ -405,8 +473,7 @@ private fun SuggestionChip(enabled: Boolean, tint: StudyTint, onClick: () -> Uni
             .padding(end = 8.dp)
             .size(36.dp)
             .then(
-                if (enabled) Modifier.clip(shape).background(MaterialTheme.colorScheme.surface)
-                    .border(1.dp, tint.color.copy(alpha = 0.35f), shape)
+                if (enabled) Modifier.clip(shape).background(MaterialTheme.colorScheme.surfaceContainerHigh)
                     .clickable(onClick = onClick)
                 else Modifier
             )
@@ -432,8 +499,8 @@ private fun SuggestionOption(text: String, picked: Boolean, tint: StudyTint, onC
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 4.dp)
             .then(
-                if (picked) Modifier.clip(shape).background(tint.color)
-                else Modifier.softCard(tint, shape)
+                if (picked) Modifier.clip(shape).background(tint.block)
+                else Modifier.plainCard(shape)
             )
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp)

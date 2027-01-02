@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseBackButton
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.dashboard_common.deckGlyph
 import androidx.compose.animation.AnimatedContent
@@ -226,11 +229,12 @@ private fun ToolbarActions(
 /** A toolbar action as a quiet rounded square like the back button: neutral, the icon in the page's text colour. */
 @Composable
 private fun ToolbarAction(icon: ImageVector, onClick: () -> Unit) {
+    val haptic = rememberHaptic()
     Box(
-        // A soft neutral tile, so each button reads as one, with a small gap between them.
-        modifier = Modifier.padding(horizontal = 3.dp).size(44.dp).clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-            .clickable(onClick = onClick),
+        // A plain 44dp tile, flat and borderless, with a small gap between them.
+        modifier = Modifier.padding(horizontal = 3.dp).size(44.dp).clip(RoundedCornerShape(14.dp))
+            .background(plainCardColor())
+            .clickable { haptic(Haptic.Tick); onClick() },
         contentAlignment = Alignment.Center
     ) {
         Icon(

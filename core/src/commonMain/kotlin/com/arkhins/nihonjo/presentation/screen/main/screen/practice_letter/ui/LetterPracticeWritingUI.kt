@@ -43,7 +43,12 @@ import com.arkhins.nihonjo.presentation.common.collectAsState
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.background
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
@@ -344,30 +349,32 @@ private fun AnswerButtons(
 
                 LetterWritingButtonsState.StudyButtons -> {
                     PracticeAnswerButtonsContainer {
+                        // The one action once the character is learned: a full-width accent pill.
+                        val haptic = rememberHaptic()
                         Row(
                             modifier = Modifier
-                                .padding(AppListItemDefaults.ListItemDefaultPaddings)
-                                .clip(MaterialTheme.shapes.medium)
-                                .clickable(studyCompleted)
-                                .width(400.dp)
-                                .padding(Dimens.SpacingBig),
+                                .padding(horizontal = 16.dp)
+                                .fillMaxWidth()
+                                .sizeIn(maxWidth = 400.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary)
+                                .clickable { haptic(Haptic.Press); studyCompleted() }
+                                .padding(horizontal = 24.dp, vertical = 18.dp),
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(Dimens.SpacingMid)
+                            horizontalArrangement = Arrangement.Center
                         ) {
-                            Spacer(Modifier.weight(1f))
                             Text(
                                 text = resolveString { letterPractice.studyFinishedButton },
-                                modifier = Modifier,
-                                style = MaterialTheme.typography.bodyLarge.copyCentered(),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimary,
                                 textAlign = TextAlign.Center
                             )
                             Icon(
                                 imageVector = Icons.AutoMirrored.Default.NavigateNext,
                                 contentDescription = null,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .defaultMinSize(24.dp, 24.dp)
-                                    .wrapContentSize(Alignment.CenterStart)
+                                tint = MaterialTheme.colorScheme.onPrimary,
+                                modifier = Modifier.padding(start = 6.dp).defaultMinSize(24.dp, 24.dp)
                             )
                         }
                     }

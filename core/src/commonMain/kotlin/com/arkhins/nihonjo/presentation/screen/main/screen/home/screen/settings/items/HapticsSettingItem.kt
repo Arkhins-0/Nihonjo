@@ -10,7 +10,7 @@ import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsScreenContract
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.SettingsTextButton
 
-/** Vibration on touch: opens the Vibration page (strength, and which moments vibrate). */
+/** Vibration: opens the Vibration page (strength, and which moments vibrate). */
 class HapticsSettingItem(private val haptics: AppHaptics) : SettingsScreenContract.ListItem {
 
     @Composable
@@ -19,10 +19,10 @@ class HapticsSettingItem(private val haptics: AppHaptics) : SettingsScreenContra
         val momentsOff = haptics.momentsOff.collectAsState().value
         val all = HapticMoment.entries.size
         SettingsTextButton(
-            title = "Vibration on touch",
+            title = "Vibration",
             subtitle = when {
-                strength == HapticStrength.Off -> "No vibration"
-                momentsOff.isEmpty() -> "How strong it is, and which moments vibrate"
+                strength == HapticStrength.Off -> "Off: nothing vibrates"
+                momentsOff.isEmpty() -> "All $all moments vibrate"
                 else -> "${all - momentsOff.size} of $all moments vibrate"
             },
             glyph = "振",

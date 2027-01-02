@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nihonjo · A little Japanese a day</title>
-  <meta name="description" content="Nihonjo is a free, open-source app for learning Japanese a little each day, from N5 to N1: write kana and more than 6,000 kanji stroke by stroke, learn words and grammar, listen, and take a mock JLPT. Study offline on Android, Windows, macOS and Linux; it goes online when it opens for new lessons and updates.">
+  <meta name="description" content="Nihonjo is a free, open-source app for learning Japanese a little each day, from N5 to N1: write kana and the 2,383 kanji of the JLPT stroke by stroke, learn words and grammar, listen, and take a mock JLPT. Study offline on Android, Windows, macOS and Linux; it goes online when it opens for new lessons and updates.">
   <meta name="theme-color" content="#9e0f28">
   <link rel="canonical" href="https://nihonjo.arkhins.com/">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
@@ -86,9 +86,9 @@
 
     <section class="stats" aria-label="Nihonjo at a glance">
       <div class="container stats-grid">
-        <div class="stat k"><b>6,000+</b><span>kanji to write</span></div>
-        <div class="stat g"><b>N5 → N1</b><span>JLPT courses</span></div>
-        <div class="stat w"><b>4</b><span>Android, Windows, macOS, Linux</span></div>
+        <div class="stat k"><b>2,383</b><span>kanji to write, N5 to N1</span></div>
+        <div class="stat w"><b>7,900+</b><span>words in the five levels</span></div>
+        <div class="stat g"><b>650+</b><span>grammar points</span></div>
         <div class="stat l"><b>Offline</b><span>study without internet</span></div>
         <div class="stat a"><b>Free</b><span>no ads, nothing to unlock</span></div>
       </div>
@@ -154,7 +154,7 @@
           <article class="vignette a">
             <div class="vignette-ui" aria-hidden="true">
               <div class="ui-more">
-                <p class="ui-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Today's study is done</p>
+                <p class="ui-done"><span class="ui-stamp" lang="ja">済</span>Today's study is done</p>
                 <span class="ui-more-btn">Study more<small>+8 new · about 16 more reviews this week</small></span>
               </div>
             </div>
@@ -175,13 +175,13 @@
         </header>
         <div class="parts">
           <article class="part a"><span class="glyph-tile jp" aria-hidden="true">あ</span><h3>Kana</h3><p>Hiragana and katakana, written stroke by stroke.</p></article>
-          <article class="part k"><span class="glyph-tile jp" aria-hidden="true">字</span><h3>Kanji</h3><p>More than 6,000, taught in themes, with readings, meanings and example words.</p></article>
+          <article class="part k"><span class="glyph-tile jp" aria-hidden="true">字</span><h3>Kanji</h3><p>2,383 across the five levels, taught in themes, with readings, meanings and example words.</p></article>
           <article class="part w"><span class="glyph-tile jp" aria-hidden="true">語</span><h3>Words</h3><p>Word decks with readings and example sentences, as flashcards or by writing.</p></article>
           <article class="part g"><span class="glyph-tile jp" aria-hidden="true">文</span><h3>Grammar</h3><p>A grammar course for every JLPT level, N5 to N1.</p></article>
           <article class="part t"><span class="glyph-tile jp" aria-hidden="true">読</span><h3>Reading</h3><p>Reading practice for every level, alongside the grammar.</p></article>
           <article class="part l"><span class="glyph-tile jp" aria-hidden="true">聴</span><h3>Listening</h3><p>Words, numbers, sentences and conversations, spoken, then a question.</p></article>
           <article class="part k"><span class="glyph-tile jp" aria-hidden="true">試</span><h3>Mock exam</h3><p>A JLPT-style test with a score and pass or fail.</p></article>
-          <article class="part w"><span class="glyph-tile jp" aria-hidden="true">辞</span><h3>Dictionary</h3><p>Look up any kanji or word, or find a kanji by its radicals.</p></article>
+          <article class="part w"><span class="glyph-tile jp" aria-hidden="true">辞</span><h3>Dictionary</h3><p>Look up any of 6,400 kanji and 38,000 words, or find a kanji by its radicals.</p></article>
         </div>
       </div>
     </section>
@@ -199,7 +199,7 @@
           <div class="level" style="--c:var(--n4)" data-glyph="四"><b>N4</b><span>Elementary<small>169 new kanji</small></span></div>
           <div class="level" style="--c:var(--n3)" data-glyph="三"><b>N3</b><span>Intermediate<small>387 new kanji</small></span></div>
           <div class="level" style="--c:var(--n2)" data-glyph="二"><b>N2</b><span>Upper intermediate<small>398 new kanji</small></span></div>
-          <div class="level" style="--c:var(--n1)" data-glyph="一"><b>N1</b><span>Advanced<small>1,344 new kanji</small></span></div>
+          <div class="level" style="--c:var(--n1)" data-glyph="一"><b>N1</b><span>Advanced<small>1,345 new kanji</small></span></div>
         </div>
         <p class="levels-note">The JLPT has no official lists, so the levels follow the community lists on the <a href="/credits/">credits page</a>.</p>
       </div>
@@ -261,8 +261,8 @@
           <details>
             <summary>What happens to my progress when I sign in or out?</summary>
             <div class="answer">
-              <p>Signing in syncs right away: a new phone downloads your progress, and a phone with progress uploads it. If the phone and the cloud both changed, the app asks which to keep. The app also syncs each time it opens.</p>
-              <p>Signing out syncs first, then clears the progress from that phone, so the next account starts clean. Your progress is safe in your account and comes back when you sign in again.</p>
+              <p>Signing in syncs right away: a new device downloads your progress, and a device with progress uploads it. If the device and the cloud both changed, the app asks which to keep. The app also syncs each time it opens.</p>
+              <p>Signing out syncs first, then clears the progress from that device, so the next account starts clean. Your progress is safe in your account and comes back when you sign in again.</p>
             </div>
           </details>
           <details>
@@ -340,7 +340,7 @@
       </div>
       <div class="footer-legal">
         <a class="footer-maker" href="https://arkhins.com" rel="noopener"><img src="/assets/img/arkhins.svg" alt="" width="30" height="30">Arkhins Studio</a>
-        <p>© 2026 Arkhins. All rights reserved.</p>
+        <p>© 2027 Arkhins. All rights reserved.</p>
       </div>
     </div>
   </footer>

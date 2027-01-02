@@ -10,7 +10,7 @@ data class AssetLocation(
 object AppAssets {
 
     // Managed by the dictionary tool (dictionary/dictionary.py build); it raises this when the dictionary changes.
-    const val AppDataDatabaseVersion = 5
+    const val AppDataDatabaseVersion = 6
     const val AppDataAssetFileName = "nihonjo-data-base-v$AppDataDatabaseVersion.sql"
 
     // The dictionary's table layout the app's queries expect. Raise it by hand when the tables change

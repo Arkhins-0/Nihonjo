@@ -1,5 +1,15 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.lookalikes
 
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.tintCard
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.foundation.layout.Arrangement
 import com.arkhins.nihonjo.presentation.common.editorial.levelTint
 import com.arkhins.nihonjo.presentation.common.editorial.PartRow
@@ -11,6 +21,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -74,27 +86,39 @@ fun LookalikesScreen(mainNavigationState: MainNavigationState) {
         onBack = { mainNavigationState.navigateBack() }
     ) {
         val list = groups ?: return@EditorialPage
-        EditorialNote(
-            "Each set puts the patterns side by side with one rule each and their scenes, then asks which " +
-                    "one fits, as the JLPT's grammar questions do."
-        )
+        HeroBlock(
+            color = StudyTint.Grammar.block,
+            art = "似",
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
+        ) {
+            BlockEyebrow("Grammar that gets mixed up")
+            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                Figure("${list.size}", "sets", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f), size = 38.sp)
+                Figure("${list.sumOf { it.members.size }}", "patterns", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f), size = 38.sp)
+                Figure("${list.sumOf { it.drill.size }}", "questions", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f), size = 38.sp)
+            }
+            Text(
+                text = "Each set puts the patterns side by side with one rule each and their scenes, then asks which " +
+                        "one fits, as the JLPT's grammar questions do.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.White.copy(alpha = 0.9f),
+                modifier = Modifier.padding(top = 14.dp)
+            )
+        }
         JlptLevel.entries.forEach { level ->
             val ofLevel = list.filter { it.jlpt == level }
             if (ofLevel.isEmpty()) return@forEach
             EditorialSection(level.label, "似")
-            Column(
-                modifier = Modifier.padding(horizontal = EditorialMargin),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
+            ListGroup {
                 ofLevel.forEach { group ->
-                    PartRow(
+                    ListRow(
                         // The title's first kanji, else its first kana: 何 for 何か or 何も, ば for ば, たら…
                         glyph = stripFuriganaMarkup(group.title).let { t ->
                             t.firstOrNull { it in '\u4E00'..'\u9FFF' } ?: t.firstOrNull { it in '\u3041'..'\u30FF' } ?: t.first()
                         }.toString(),
                         title = group.title,
                         detail = "${group.members.size} patterns · ${group.drill.size} questions",
-                        tint = levelTint(level.label),
+                        color = levelTint(level.label).block,
                         onClick = { mainNavigationState.navigate(MainDestination.LookalikeGroup(group.id)) }
                     )
                 }
@@ -119,6 +143,18 @@ fun LookalikeGroupScreen(groupId: String, mainNavigationState: MainNavigationSta
         onBack = { mainNavigationState.navigateBack() }
     ) {
         val (group, points) = loaded ?: return@EditorialPage
+        HeroBlock(
+            color = StudyTint.Grammar.block,
+            art = "似",
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
+        ) {
+            BlockEyebrow("${group.jlpt.label} look-alikes")
+            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                Figure("${group.members.size}", "patterns", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f), size = 38.sp)
+                Figure("${group.drill.size}", "questions", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f), size = 38.sp)
+            }
+        }
+        Spacer(Modifier.height(12.dp))
         Column(
             modifier = Modifier.padding(horizontal = EditorialMargin),
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -136,16 +172,14 @@ fun LookalikeGroupScreen(groupId: String, mainNavigationState: MainNavigationSta
 private fun MemberCard(group: LookalikeGroup, index: Int, point: GrammarPoint?, nav: MainNavigationState) {
     val member = group.members[index]
     val tint = memberTint(index)
-    val shape = RoundedCornerShape(24.dp)
     Column(
-        modifier = Modifier.fillMaxWidth().clip(shape).background(tint.soft)
-            .border(1.dp, tint.color.copy(alpha = 0.22f), shape)
+        modifier = Modifier.fillMaxWidth().plainCard(RoundedCornerShape(26.dp))
             .padding(16.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Box(
-                    modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(tint.color)
+                    modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(tint.block)
                         .padding(horizontal = 14.dp, vertical = 6.dp),
                     contentAlignment = Alignment.Center
                 ) {
@@ -236,9 +270,8 @@ private fun LookalikeDrillCard(group: LookalikeGroup, modifier: Modifier = Modif
         )
         val answered = picked != null
         Box(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(StudyTint.Grammar.soft)
-                .border(1.dp, StudyTint.Grammar.color.copy(alpha = 0.22f), RoundedCornerShape(22.dp))
-                .padding(horizontal = 16.dp, vertical = 18.dp)
+            Modifier.fillMaxWidth().plainCard(RoundedCornerShape(26.dp))
+                .padding(horizontal = 18.dp, vertical = 22.dp)
         ) {
             GrammarSentence(
                 markup = item.ja,
@@ -304,7 +337,7 @@ private fun LookalikeDrillCard(group: LookalikeGroup, modifier: Modifier = Modif
                 text = if (index == group.drill.lastIndex) "See how it went" else "Next",
                 onClick = { index++ },
                 modifier = Modifier.fillMaxWidth(),
-                color = StudyTint.Grammar.light
+                color = StudyTint.Grammar.block
             )
         }
     }

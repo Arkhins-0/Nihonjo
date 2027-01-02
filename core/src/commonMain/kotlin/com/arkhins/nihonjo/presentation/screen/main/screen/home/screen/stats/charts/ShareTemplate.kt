@@ -2,7 +2,6 @@ package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ch
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,7 +49,8 @@ import com.arkhins.nihonjo.arkhins_logo
 import com.arkhins.nihonjo.presentation.common.MultiplatformDialog
 import com.arkhins.nihonjo.presentation.common.SheetButton
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
-import com.arkhins.nihonjo.presentation.common.editorial.softCard
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.share.rememberImageSharer
@@ -70,6 +70,8 @@ class ChartSpec(
     val glyph: String,
     val tint: StudyTint,
     val summary: String,
+    /** The chart's key number, set big in the card's heading ("62%", "+140"); null for none. */
+    val figure: String? = null,
     /** The file name of the shared picture, without ".png". */
     val fileName: String,
     /** The eyebrow of the shared picture: the page the chart comes from. */
@@ -79,9 +81,9 @@ class ChartSpec(
 )
 
 /**
- * One chart on the Progress tab: a soft card in the chart's study colour with its kanji tile,
- * title and one plain line, the chart, and a share button in the corner (where the device can
- * share pictures).
+ * One chart on the Progress tab: a plain card with the chart's kanji tile, its title, its key
+ * number big in the study colour and one plain line, then the chart, and a share button in the
+ * corner (where the device can share pictures).
  */
 @Composable
 fun ChartCard(spec: ChartSpec, modifier: Modifier = Modifier) {
@@ -90,13 +92,24 @@ fun ChartCard(spec: ChartSpec, modifier: Modifier = Modifier) {
     val haptic = rememberHaptic()
     Column(
         modifier.fillMaxWidth()
-            .softCard(spec.tint, ChartCardShape)
+            .plainCard(ChartCardShape)
             .padding(16.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            GlyphTile(spec.glyph, spec.tint.color, 40.dp)
+        Row(verticalAlignment = Alignment.Top) {
+            GlyphTile(spec.glyph, spec.tint.block, 40.dp)
             Column(Modifier.weight(1f).padding(start = 12.dp)) {
                 Text(spec.title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                if (spec.figure != null) {
+                    Text(
+                        spec.figure,
+                        fontSize = 32.sp,
+                        lineHeight = 36.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.8).sp,
+                        color = spec.tint.color,
+                        maxLines = 1
+                    )
+                }
                 Text(
                     spec.summary,
                     style = MaterialTheme.typography.bodySmall,
@@ -109,7 +122,7 @@ fun ChartCard(spec: ChartSpec, modifier: Modifier = Modifier) {
                 Box(
                     Modifier.size(40.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.7f))
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest)
                         .clickable { haptic(Haptic.Tick); sharing = true },
                     contentAlignment = Alignment.Center
                 ) {
@@ -153,7 +166,7 @@ fun ShareChartSheet(spec: ChartSpec, onDismiss: () -> Unit) {
         ShareTemplate(eyebrow = spec.eyebrow, eyebrowJapanese = spec.eyebrowJapanese, title = spec.title, glyph = spec.glyph, summary = spec.summary) {
             Column(
                 Modifier.fillMaxWidth()
-                    .softCard(spec.tint, ChartCardShape)
+                    .plainCard(ChartCardShape)
                     .padding(16.dp)
             ) { spec.chart(this) }
         }
@@ -216,7 +229,6 @@ fun ShareTemplate(
         Modifier.fillMaxWidth()
             .clip(RoundedCornerShape(24.dp))
             .background(MaterialTheme.colorScheme.background)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), RoundedCornerShape(24.dp))
             .padding(20.dp)
     ) {
         Box(Modifier.fillMaxWidth()) {
@@ -259,14 +271,15 @@ fun ShareTemplate(
                     fontWeight = FontWeight.Bold,
                     letterSpacing = (-0.8).sp,
                     color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(top = 4.dp, end = 64.dp)
+                    modifier = Modifier.padding(top = 4.dp, end = if (glyph.isEmpty()) 0.dp else 64.dp)
                 )
                 if (summary != null) {
                     Text(
                         summary,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp, end = 40.dp)
+                        // Clear of the faint kanji, which the words used to run into.
+                        modifier = Modifier.padding(top = 4.dp, end = if (glyph.isEmpty()) 0.dp else 88.dp)
                     )
                 }
             }

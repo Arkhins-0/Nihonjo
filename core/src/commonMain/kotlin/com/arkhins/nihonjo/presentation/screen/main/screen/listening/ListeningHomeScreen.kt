@@ -1,27 +1,20 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.listening
 
-import com.arkhins.nihonjo.presentation.common.editorial.PartRow
-import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.levelChipColors
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,9 +26,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.CoroutineScope
@@ -57,7 +50,18 @@ import com.arkhins.nihonjo.core.listening.skillCounts
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBlock
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.ProgressRing
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.levelTint
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
@@ -66,12 +70,10 @@ import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.TileState
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
-import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
 import com.arkhins.nihonjo.presentation.screen.main.MainDestination
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
-import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.courseChipColors
 
 // region Contract and view model
 
@@ -194,6 +196,23 @@ fun ListeningHomeScreen(
     }
     val level = JlptLevel.of(current.levelNumber)
     val ready = availability == SpeechAvailability.Ready
+    val cardMargin = EditorialMargin - 8.dp
+
+    val start: (ListeningDrill, ListeningSkill?) -> Unit = { drill, skill ->
+        mainNavigationState.navigate(
+            MainDestination.ListeningSession(
+                ListeningConfig(
+                    drill = drill,
+                    levelNumber = current.levelNumber,
+                    questionCount = current.questionCount,
+                    pool = current.pool,
+                    skill = skill?.key
+                )
+            )
+        )
+    }
+    val open: (ListeningDrill) -> Unit = { drill -> start(drill, null) }
+    val openList: () -> Unit = { mainNavigationState.navigate(MainDestination.ListeningList(level.number)) }
 
     EditorialPage(
         title = "Listening",
@@ -214,14 +233,15 @@ fun ListeningHomeScreen(
                     "The drills are spoken by your device's Japanese voice, and it isn't installed yet. " +
                             "It's a free download from your device's text-to-speech settings."
                 )
-                PartRow(
-                    glyph = "声",
-                    tint = StudyTint.Dialogue,
-                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
-                    title = "Install the Japanese voice",
-                    detail = "Opens your device's voice settings. Come back here when it's done.",
-                    onClick = viewModel::installVoice
-                )
+                ListGroup {
+                    ListRow(
+                        glyph = "声",
+                        title = "Install the Japanese voice",
+                        detail = "Opens your device's voice settings. Come back here when it's done.",
+                        color = StudyTint.Dialogue.block,
+                        onClick = viewModel::installVoice
+                    )
+                }
             }
 
             SpeechAvailability.Unavailable -> EditorialNote(
@@ -229,54 +249,115 @@ fun ListeningHomeScreen(
             )
         }
 
-        // The level's items one by one, ticked as they are finished, like the grammar list. First on the
-        // page, so it is found without scrolling; the level below changes which list it opens.
+        // The hero: how much of the level's listening is done, and the way to carry on.
+        val done = listProgress.first
+        val total = listProgress.second
+        val fraction = if (total > 0) done.toFloat() / total else 0f
+        val heroAction: (() -> Unit)? = if (ready && jlptTypes.isNotEmpty()) {
+            { open(ListeningDrill.JlptMix) }
+        } else if (total > 0) {
+            openList
+        } else null
+        HeroBlock(
+            color = StudyTint.Dialogue.block,
+            modifier = Modifier.padding(horizontal = cardMargin).padding(top = 6.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    BlockEyebrow(levelSpeedLabel(level))
+                    Text(
+                        text = done.toString(),
+                        fontSize = 56.sp,
+                        lineHeight = 60.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-1.5).sp,
+                        color = Color.White,
+                        maxLines = 1
+                    )
+                    Text(
+                        text = "of $total recordings done",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White.copy(alpha = 0.9f)
+                    )
+                }
+                ProgressRing(
+                    fraction = fraction,
+                    color = Color.White,
+                    track = Color.White.copy(alpha = 0.25f),
+                    size = 92.dp,
+                    stroke = 9.dp
+                ) {
+                    Text(
+                        text = "${(fraction * 100).toInt()}%",
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+            }
+            if (heroAction != null) {
+                HeroPill(
+                    text = "Continue",
+                    modifier = Modifier.padding(top = 18.dp),
+                    onClick = heroAction
+                )
+            }
+        }
+
+        // The level's items one by one, ticked as they are finished, like the grammar list. First under the
+        // hero, so it is found without scrolling; the level below changes which list it opens.
         if (listProgress.second > 0) {
             EditorialSection("Your list", "一覧")
-            PartRow(
-                glyph = level.label,
-                title = "All ${level.label} listening",
-                detail = "${listProgress.first} of ${listProgress.second} done · change the level under Set up",
-                tint = StudyTint.Dialogue,
-                modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp),
-                onClick = { mainNavigationState.navigate(MainDestination.ListeningList(level.number)) }
-            )
+            ListGroup {
+                ListRow(
+                    glyph = level.label,
+                    title = "All ${level.label} listening",
+                    detail = "$done of $total done · change the level under Set up",
+                    color = StudyTint.Dialogue.block,
+                    value = "$done/$total",
+                    onClick = openList
+                )
+            }
         }
 
         EditorialSection("Set up", "設定")
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = cardMargin).plainCard().padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             SetupLabel("Level")
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 JlptLevel.entries.forEach { option ->
-                    FilterChip(
+                    SetupPill(
+                        text = option.label,
                         selected = level == option,
-                        onClick = { viewModel.change(current.copy(levelNumber = option.number)) },
-                        label = { Text(option.label) }, colors = levelChipColors(option)
+                        color = levelTint(option.label).block,
+                        onClick = { viewModel.change(current.copy(levelNumber = option.number)) }
                     )
                 }
             }
 
             SetupLabel("Questions")
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(10, 20).forEach { option ->
-                    FilterChip(
+                    SetupPill(
+                        text = "$option",
                         selected = current.questionCount == option,
-                        onClick = { viewModel.change(current.copy(questionCount = option)) },
-                        label = { Text("$option") }, colors = courseChipColors(StudyTint.Dialogue)
+                        color = accentBlockColor(),
+                        onClick = { viewModel.change(current.copy(questionCount = option)) }
                     )
                 }
             }
 
             SetupLabel("Words and grammar from")
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 ExamPool.entries.forEach { option ->
-                    FilterChip(
+                    SetupPill(
+                        text = option.label,
                         selected = current.pool == option,
-                        onClick = { viewModel.change(current.copy(pool = option)) },
-                        label = { Text(option.label) }, colors = courseChipColors(StudyTint.Dialogue)
+                        color = accentBlockColor(),
+                        onClick = { viewModel.change(current.copy(pool = option)) }
                     )
                 }
             }
@@ -287,21 +368,6 @@ fun ListeningHomeScreen(
             )
         }
 
-        val start: (ListeningDrill, ListeningSkill?) -> Unit = { drill, skill ->
-            mainNavigationState.navigate(
-                MainDestination.ListeningSession(
-                    ListeningConfig(
-                        drill = drill,
-                        levelNumber = current.levelNumber,
-                        questionCount = current.questionCount,
-                        pool = current.pool,
-                        skill = skill?.key
-                    )
-                )
-            )
-        }
-        val open: (ListeningDrill) -> Unit = { drill -> start(drill, null) }
-
         if (jlptTypes.isNotEmpty()) {
             EditorialSection("JLPT questions", "聴解")
             EditorialNote(
@@ -311,7 +377,7 @@ fun ListeningHomeScreen(
                     "They need a Japanese voice on the device."
                 }
             )
-            ListeningDrill.entries.filter { it.jlpt }.forEach { drill ->
+            val visible = ListeningDrill.entries.filter { it.jlpt }.mapNotNull { drill ->
                 // A type the level's paper has, but with nothing written for it yet, is left out.
                 val written = when {
                     drill == ListeningDrill.Pictures -> PictureItemsKey in jlptTypes
@@ -322,33 +388,60 @@ fun ListeningHomeScreen(
                     drill == ListeningDrill.Pictures -> jlptCounts[PictureItemsKey]
                     drill.type == null -> jlptCounts.filterKeys { it != PictureItemsKey }.values.sum()
                     else -> drill.type?.let { jlptCounts[it.key] }
-                }
-                if (written || !drill.opensAt(level)) {
-                    DrillRow(drill, level, ready, count = count?.takeIf { it > 0 }, onOpen = { open(drill) })
-                }
+                }?.takeIf { it > 0 }
+                if (written || !drill.opensAt(level)) drill to count else null
             }
-            if (skills.isNotEmpty()) {
-                PartRow(
-                    glyph = "技",
-                    title = "Train a skill",
-                    detail = "One thing the paper tests at a time: ${skills.size} skills at ${level.label} · " +
-                            if (showSkills) "tap to hide" else "tap to show",
-                    tint = StudyTint.Dialogue,
-                    state = if (ready) TileState.Open else TileState.Locked,
-                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp),
+            // The full paper is the one wide block; each question type is a row under it.
+            visible.firstOrNull { it.first == ListeningDrill.JlptMix }?.let { (drill, count) ->
+                ColorBlock(
+                    glyph = drill.glyph,
+                    title = drill.title,
+                    detail = drill.detail,
+                    color = StudyTint.Dialogue.block,
+                    figure = count?.toString(),
+                    minHeight = 132.dp,
+                    modifier = Modifier.padding(horizontal = cardMargin).fillMaxWidth()
+                        .alpha(if (ready) 1f else 0.45f),
                     onClick = if (ready) {
-                        { showSkills = !showSkills }
+                        { open(drill) }
                     } else null
                 )
-                if (showSkills && ready) skills.forEach { (skill, count) ->
-                    PartRow(
-                        glyph = skill.glyph,
-                        title = skill.title,
-                        detail = "${skill.detail} · $count",
-                        tint = StudyTint.Dialogue,
-                        modifier = Modifier.padding(start = EditorialMargin + 8.dp, end = EditorialMargin - 8.dp, top = 4.dp, bottom = 4.dp),
-                        onClick = { start(ListeningDrill.JlptMix, skill) }
-                    )
+            }
+            val rows = visible.filter { it.first != ListeningDrill.JlptMix }
+            if (rows.isNotEmpty() || skills.isNotEmpty()) {
+                Spacer(Modifier.height(10.dp))
+                ListGroup {
+                    rows.forEach { (drill, count) ->
+                        DrillListRow(drill, level, ready, StudyTint.Dialogue.block, count) { open(drill) }
+                    }
+                    if (skills.isNotEmpty()) {
+                        ListRow(
+                            glyph = "技",
+                            title = "Train a skill",
+                            detail = "One thing the paper tests at a time: ${skills.size} skills at ${level.label} · " +
+                                    if (showSkills) "tap to hide" else "tap to show",
+                            color = StudyTint.Skill.block,
+                            state = if (ready) TileState.Open else TileState.Locked,
+                            onClick = if (ready) {
+                                { showSkills = !showSkills }
+                            } else null
+                        )
+                    }
+                }
+            }
+            if (skills.isNotEmpty() && showSkills && ready) {
+                Spacer(Modifier.height(10.dp))
+                ListGroup {
+                    skills.forEach { (skill, count) ->
+                        ListRow(
+                            glyph = skill.glyph,
+                            title = skill.title,
+                            detail = skill.detail,
+                            color = StudyTint.Skill.block,
+                            value = "$count",
+                            onClick = { start(ListeningDrill.JlptMix, skill) }
+                        )
+                    }
                 }
             }
         }
@@ -356,86 +449,86 @@ fun ListeningHomeScreen(
         // These are made on the spot from the word lists, so only a voice can say them.
         if (availability != SpeechAvailability.Unavailable) {
             EditorialSection("Words and sentences", "練習")
-            ListeningDrill.entries.filter { it.usesPool }.forEach { drill ->
-                DrillRow(drill, level, ready, onOpen = { open(drill) })
+            val poolDrills = ListeningDrill.entries.filter { it.usesPool }
+            poolDrills.chunked(2).forEach { pair ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = cardMargin).padding(bottom = 10.dp)
+                        .height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    pair.forEach { drill ->
+                        ColorBlock(
+                            glyph = drill.glyph,
+                            title = drill.title,
+                            detail = drill.detail,
+                            color = poolTint(drill).block,
+                            modifier = Modifier.weight(1f).fillMaxHeight().alpha(if (ready) 1f else 0.45f),
+                            onClick = if (ready) {
+                                { open(drill) }
+                            } else null
+                        )
+                    }
+                    if (pair.size == 1) Spacer(Modifier.weight(1f))
+                }
             }
 
             EditorialSection("Sounds of spoken Japanese", "音")
             EditorialNote("These don't depend on what you've studied: they train the ear for the level you picked.")
-            ListeningDrill.entries.filter { !it.usesPool && !it.jlpt }.forEach { drill ->
-                DrillRow(drill, level, ready, onOpen = { open(drill) })
+            ListGroup {
+                ListeningDrill.entries.filter { !it.usesPool && !it.jlpt }.forEach { drill ->
+                    DrillListRow(drill, level, ready, StudyTint.Skill.block, null) { open(drill) }
+                }
             }
         }
     }
 }
 
-/** A drill as a card: a violet kanji tile, its name and what it asks, and how many items it has. */
+/** Words read blue, sentences green, a passage violet. */
+private fun poolTint(drill: ListeningDrill): StudyTint = when (drill) {
+    ListeningDrill.WhichWord, ListeningDrill.WordMeaning -> StudyTint.Words
+    ListeningDrill.SentenceMeaning, ListeningDrill.Dictation -> StudyTint.Sentences
+    else -> StudyTint.Dialogue
+}
+
+/** A drill as a row: its kanji tile, its name and what it asks, and how many items it has. */
 @Composable
-private fun DrillRow(drill: ListeningDrill, level: JlptLevel, ready: Boolean, count: Int? = null, onOpen: () -> Unit) {
-    val haptic = rememberHaptic()
+private fun DrillListRow(
+    drill: ListeningDrill,
+    level: JlptLevel,
+    ready: Boolean,
+    color: Color,
+    count: Int?,
+    onOpen: () -> Unit
+) {
     val opens = drill.opensAt(level)
     val open = opens && ready
-    val violet = StudyTint.Dialogue
-    val shape = RoundedCornerShape(20.dp)
-    Row(
-        modifier = Modifier.fillMaxWidth()
-            .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
-            .clip(shape)
-            .background(if (open) violet.soft else MaterialTheme.colorScheme.surfaceContainerLow)
-            .border(
-                1.dp,
-                if (open) violet.color.copy(alpha = 0.22f) else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f),
-                shape
-            )
-            .then(if (open) Modifier.clickable { haptic(Haptic.Tick); onOpen() } else Modifier)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Box(
-            modifier = Modifier.size(46.dp).clip(RoundedCornerShape(14.dp))
-                .background(if (open) violet.color else MaterialTheme.colorScheme.surfaceContainer),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = drill.glyph,
-                fontFamily = MaterialTheme.japaneseFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
-                color = if (open) Color.White else MaterialTheme.colorScheme.outline
-            )
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                text = drill.title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = if (open) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = drill.detail,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-        when {
-            !opens -> EditorialChip("From ${drill.fromLevel.label}")
-            !ready -> Icon(Icons.Rounded.Lock, "Locked", Modifier.size(18.dp), MaterialTheme.colorScheme.outline)
-            count != null -> Text(
-                text = "$count",
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold,
-                color = violet.color,
-                modifier = Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.surface).padding(horizontal = 9.dp, vertical = 4.dp)
-            )
-            else -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), violet.color)
-        }
-    }
+    ListRow(
+        glyph = drill.glyph,
+        title = drill.title,
+        detail = drill.detail,
+        color = color,
+        value = count?.takeIf { open }?.toString(),
+        state = if (open) TileState.Open else TileState.Locked,
+        onClick = onOpen,
+        trailing = if (!opens) ({ EditorialChip("From ${drill.fromLevel.label}") }) else null
+    )
+}
+
+/** One choice of the set-up card: a pill, solid in its colour once picked. */
+@Composable
+private fun SetupPill(text: String, selected: Boolean, color: Color, onClick: () -> Unit) {
+    val haptic = rememberHaptic()
+    Text(
+        text = text,
+        fontSize = 15.sp,
+        fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+        color = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        modifier = Modifier.clip(CircleShape)
+            .background(if (selected) color else MaterialTheme.colorScheme.surfaceContainerHighest)
+            .clickable { haptic(Haptic.Tick); onClick() }
+            .padding(horizontal = 18.dp, vertical = 9.dp)
+    )
 }
 
 @Composable
@@ -444,7 +537,8 @@ private fun SetupLabel(text: String) {
         text = text.uppercase(),
         style = MaterialTheme.typography.labelMedium,
         fontWeight = FontWeight.Bold,
-        color = MaterialTheme.colorScheme.primary,
+        letterSpacing = 1.sp,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(top = 4.dp)
     )
 }

@@ -50,6 +50,8 @@ import com.arkhins.nihonjo.core.course.stripFuriganaMarkup
 import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
 import com.arkhins.nihonjo.presentation.common.PlayButton
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
@@ -168,7 +170,7 @@ private fun LessonStep(step: GrammarStep.Lesson, showFurigana: Boolean, onNext: 
             text = if (step.recap) "Continue" else "Practise it",
             onClick = onNext,
             modifier = Modifier.padding(horizontal = 16.dp),
-            color = StudyTint.Grammar.light
+            color = StudyTint.Grammar.block
         )
     }
 }
@@ -241,8 +243,8 @@ private fun QuizStep(
         else ChoiceQuiz(step, quiz, showFurigana, result, answered)
 
         result?.let { correct ->
-            QuizFeedback(step, correct, picked)
-            CoursePrimaryButton("Next", onNext, color = StudyTint.Grammar.light)
+            QuizFeedback(step, correct, picked, showFurigana)
+            CoursePrimaryButton("Next", onNext, color = StudyTint.Grammar.block)
         }
     }
 }
@@ -259,13 +261,12 @@ private fun ChoiceQuiz(
     val amber = StudyTint.Grammar
 
     // The sentence on its card, the blank underlined in amber; once answered, the pick is in it.
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(28.dp)
     Box(
         modifier = Modifier.fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f), shape)
-            .padding(horizontal = 18.dp, vertical = 22.dp),
+            .background(plainCardColor())
+            .padding(horizontal = 20.dp, vertical = 28.dp),
         contentAlignment = Alignment.Center
     ) {
         GrammarSentence(
@@ -325,18 +326,14 @@ private fun ChoiceTile(
     onClick: () -> Unit
 ) {
     val colors = courseChoiceColors(state, StudyTint.Grammar)
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(22.dp)
     Box(
         modifier = modifier
-            .heightIn(min = 64.dp)
+            .heightIn(min = 68.dp)
             .clip(shape)
-            .background(if (state == ChoiceState.Idle) MaterialTheme.colorScheme.surfaceContainerLowest else colors.container)
-            .border(
-                1.5.dp,
-                if (state == ChoiceState.Idle || state == ChoiceState.Dimmed) MaterialTheme.colorScheme.outlineVariant
-                else colors.border,
-                shape
-            )
+            .background(colors.container)
+            // A border only says what happened: picked, right or wrong.
+            .border(1.5.dp, if (state == ChoiceState.Idle || state == ChoiceState.Dimmed) Color.Transparent else colors.border, shape)
             .clickable(onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center
@@ -424,7 +421,7 @@ private fun OrderingQuiz(
             text = "Check",
             enabled = order.size == quiz.parts.size,
             onClick = { onAnswered(order.toList() == quiz.parts.indices.toList(), null) },
-            color = StudyTint.Grammar.light
+            color = StudyTint.Grammar.block
         )
     } else {
         Text(
@@ -438,7 +435,7 @@ private fun OrderingQuiz(
 }
 
 @Composable
-private fun QuizFeedback(step: GrammarStep.Quiz, correct: Boolean, picked: Int?) {
+private fun QuizFeedback(step: GrammarStep.Quiz, correct: Boolean, picked: Int?, showFurigana: Boolean) {
     val accent = if (correct) StudyTint.Sentences.color else WrongRed
     CourseCard {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -465,7 +462,8 @@ private fun QuizFeedback(step: GrammarStep.Quiz, correct: Boolean, picked: Int?)
                 reasons = step.quiz.reasons,
                 why = step.quiz.why,
                 wrongColor = WrongRed,
-                modifier = Modifier.padding(top = 6.dp)
+                modifier = Modifier.padding(top = 6.dp),
+                showFurigana = showFurigana
             )
         }
     }

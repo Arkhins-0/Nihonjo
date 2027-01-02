@@ -27,6 +27,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -43,9 +44,13 @@ import com.arkhins.nihonjo.core.srs.MemoryBand
 import com.arkhins.nihonjo.core.srs.ProgressCharts
 import com.arkhins.nihonjo.core.srs.ProgressChartsData
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
 import com.arkhins.nihonjo.presentation.common.editorial.PartRow
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.presentation.common.editorial.levelTint
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.SideGroup
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.cardSide
 import org.koin.compose.koinInject
 
 internal val Months = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
@@ -67,8 +72,8 @@ internal val MemoryBand.tint: StudyTint
     }
 
 /**
- * "図表 Charts" on the Progress tab: memory, strength per part, what is completed, growth,
- * reviews coming up, your week, study time and test scores, each on its own card with a share button. Reloaded after
+ * "図表 Charts" on the Progress tab: reviews coming up, memory, what is completed, growth,
+ * strength per part, your week, study time and test scores, each on its own card with a share button. Reloaded after
  * every practice, as the rest of the tab is.
  */
 @Composable
@@ -88,24 +93,27 @@ fun ChartsSection(
     }
     Column {
         EditorialSection("Charts", "図表", margin = margin)
-        // One way in to the Charts page, where growth, reviews ahead, your week and study time can be
-        // stretched over the whole record or any range.
-        if (onOpenAll != null) {
-            PartRow(
-                glyph = "全",
-                title = "See every day",
-                detail = "Growth, reviews ahead, your week and study time over any range",
-                tint = StudyTint.Words,
-                modifier = Modifier.padding(start = (margin - 4.dp).coerceAtLeast(0.dp), end = (margin - 4.dp).coerceAtLeast(0.dp), bottom = 12.dp),
-                onClick = onOpenAll
-            )
+        val side = cardSide(margin)
+        data?.let { loaded ->
+            Column(
+                Modifier.padding(horizontal = side),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                chartSpecs(loaded, course, onOpenMemory, onOpenReviews).forEach { ChartCard(it) }
+            }
         }
-        val loaded = data ?: return@Column
-        Column(
-            Modifier.padding(horizontal = (margin - 4.dp).coerceAtLeast(0.dp)),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            chartSpecs(loaded, course, onOpenMemory, onOpenReviews).forEach { ChartCard(it) }
+        // Closing the cards: the one way in to the Charts page, where growth, reviews ahead, your week
+        // and study time can be stretched over the whole record or any range. Shown while the cards load too.
+        if (onOpenAll != null) {
+            SideGroup(side, Modifier.padding(top = if (data == null) 0.dp else 12.dp)) {
+                ListRow(
+                    glyph = "全",
+                    title = "All charts",
+                    detail = "Growth, reviews ahead, your week and study time over any range",
+                    color = StudyTint.Words.block,
+                    onClick = onOpenAll
+                )
+            }
         }
     }
 }
@@ -117,11 +125,12 @@ private fun chartSpecs(
     onOpenMemory: ((MemoryBand?) -> Unit)?,
     onOpenReviews: (() -> Unit)?
 ): List<ChartSpec> = buildList {
+    // What comes back first, then how well it is held, how far the course is, and the habits.
+    add(upcomingSpec(data, onOpenReviews))
     add(memorySpec(data, onOpenMemory))
-    add(strengthSpec(data))
     add(completedSpec(course))
     add(growthSpec(data, course))
-    add(upcomingSpec(data, onOpenReviews))
+    add(strengthSpec(data))
     add(weekdaySpec(data))
     add(studyTimeSpec(data))
     if (data.exams.isNotEmpty()) add(examSpec(data))
@@ -151,7 +160,7 @@ internal val MemoryBand.range: String
     }
 
 /**
- * One memory band as a small tile: its colour, count, name and range. It opens the Memory page at
+ * One memory band as a solid tile in its colour: count, name and range. It opens the Memory page at
  * that band where [onClick] is given; [selected] rings it, on the Memory page.
  */
 @Composable
@@ -163,26 +172,26 @@ internal fun MemoryBandTile(
     onClick: (() -> Unit)? = null
 ) {
     val haptic = rememberHaptic()
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(18.dp)
     Column(
         modifier.clip(shape)
-            .background(if (selected) band.tint.soft else MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.7f))
-            .border(if (selected) 1.5.dp else 1.dp, if (selected) band.tint.color else band.tint.color.copy(alpha = 0.18f), shape)
+            .background(band.tint.block)
+            // The ring only marks the chosen band, on the Memory page.
+            .then(if (selected) Modifier.border(2.5.dp, MaterialTheme.colorScheme.onSurface, shape) else Modifier)
             .then(if (onClick != null) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
-            .padding(horizontal = 10.dp, vertical = 10.dp)
+            .padding(horizontal = 10.dp, vertical = 12.dp)
     ) {
-        Box(Modifier.size(8.dp).clip(CircleShape).background(band.tint.color))
         Text(
             count.toString(),
-            fontSize = 20.sp,
+            fontSize = 26.sp,
+            lineHeight = 30.sp,
             fontWeight = FontWeight.Bold,
-            letterSpacing = (-0.4).sp,
-            color = band.tint.color,
-            maxLines = 1,
-            modifier = Modifier.padding(top = 4.dp)
+            letterSpacing = (-0.6).sp,
+            color = Color.White,
+            maxLines = 1
         )
-        Text(band.label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
-        Text(band.range, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+        Text(band.label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 1)
+        Text(band.range, style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.86f), maxLines = 1)
     }
 }
 
@@ -194,6 +203,7 @@ private fun memorySpec(data: ProgressChartsData, onOpen: ((MemoryBand?) -> Unit)
         title = "Memory",
         glyph = "記",
         tint = StudyTint.Skill,
+        figure = if (total == 0) null else "${held * 100 / total}%",
         summary = if (total == 0) "How much would stay with you a month from now"
         else "${held * 100 / total}% of $total items would still be held in a month",
         fileName = "nihonjo-memory"
@@ -291,6 +301,7 @@ private fun strengthSpec(data: ProgressChartsData): ChartSpec {
         title = "Strength by part",
         glyph = "力",
         tint = StudyTint.Dialogue,
+        figure = measured.takeIf { it.isNotEmpty() }?.let { list -> "${list.sumOf { it.percent!! } / list.size}%" },
         summary = when {
             measured.size < 2 -> "Kanji and words from your memory; the rest from your tests"
             else -> "Strongest in ${best!!.label.lowercase()}, weakest in ${worst!!.label.lowercase()}"
@@ -345,6 +356,7 @@ private fun completedSpec(course: CourseDashboard): ChartSpec {
         title = "Completed",
         glyph = "完",
         tint = StudyTint.Sentences,
+        figure = if (total == 0) null else "${done * 100 / total}%",
         summary = if (total == 0) "What you have covered of each level" else "${done * 100 / total}% of the ${course.target.label} course · $done of $total",
         fileName = "nihonjo-completed"
     ) {
@@ -459,6 +471,7 @@ private fun growthSpec(data: ProgressChartsData, course: CourseDashboard): Chart
         title = "Growth",
         glyph = "伸",
         tint = StudyTint.Words,
+        figure = if (total == 0) null else "+$started",
         summary = if (total == 0) "How much of each part of your course you have started"
         else "+$started started in ${data.growth.size} days · share of your ${course.target.label} course",
         fileName = "nihonjo-growth"
@@ -510,6 +523,7 @@ private fun upcomingSpec(data: ProgressChartsData, onOpen: (() -> Unit)?): Chart
         title = "Coming up",
         glyph = "先",
         tint = StudyTint.Sentences,
+        figure = if (all == 0) null else "$today",
         summary = if (all == 0) "Reviews due over the next two weeks"
         else "$today due today · $all in the next two weeks",
         fileName = "nihonjo-coming-up"
@@ -559,6 +573,7 @@ private fun weekdaySpec(data: ProgressChartsData): ChartSpec {
         title = "Your week",
         glyph = "週",
         tint = StudyTint.Grammar,
+        figure = best?.let { WeekdayNames[it] },
         summary = best?.let { "You review most on ${WeekdayFull[it]}" } ?: "Reviews on each day of the week",
         fileName = "nihonjo-week"
     ) {
@@ -599,6 +614,7 @@ private fun studyTimeSpec(data: ProgressChartsData): ChartSpec {
         title = "Study time",
         glyph = "時",
         tint = StudyTint.Skill,
+        figure = if (total == 0) null else minutesLabel(average),
         summary = if (total == 0) "Minutes studied each day"
         else "${minutesLabel(average)} a day on average · ${minutesLabel(week)} this week",
         fileName = "nihonjo-study-time"
@@ -632,6 +648,7 @@ private fun examSpec(data: ProgressChartsData): ChartSpec {
         title = "Test scores",
         glyph = "試",
         tint = StudyTint.Kanji,
+        figure = "${last.percent}%",
         summary = "Last ${last.levelLabel} test ${last.percent}%${if (last.passed) ", passed" else ""} · passed $passed of ${data.exams.size}",
         fileName = "nihonjo-tests"
     ) {

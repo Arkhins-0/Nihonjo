@@ -13,7 +13,19 @@ fun Module.addCourseDefinitions() {
 
     factory { KnownKanji(appPreferences = get(), srsCardRepository = get(), appDataRepository = get()) }
 
-    factory { CourseWordForms(appPreferences = get(), knownKanji = get()) }
+    factory { CourseWordForms(appPreferences = get(), knownKanji = get(), vocabRepository = get()) }
+
+    factory {
+        WaitingWords(
+            courseWordForms = get(),
+            courseManager = get(),
+            vocabRepository = get(),
+            srsCardRepository = get(),
+            letterSrsManager = get(),
+            appDataRepository = get(),
+            appPreferences = get()
+        )
+    }
 
     single { KnownWords(appPreferences = get(), srsCardRepository = get(), appDataRepository = get()) }
 

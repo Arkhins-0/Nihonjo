@@ -1,6 +1,5 @@
 package com.arkhins.nihonjo.presentation.common.ui.kanji
 
-import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -122,9 +121,8 @@ private fun ReadingsRow(readings: List<String>) {
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier
                     .clip(RoundedCornerShape(10.dp))
-                    // White with an edge, so the chips stand out on the tinted answer cards too.
+                    // A flat light chip, so it stands out on the answer cards too.
                     .background(MaterialTheme.colorScheme.surface)
-                    .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(10.dp))
                     .padding(horizontal = 10.dp, vertical = 4.dp),
                 maxLines = 1
             )

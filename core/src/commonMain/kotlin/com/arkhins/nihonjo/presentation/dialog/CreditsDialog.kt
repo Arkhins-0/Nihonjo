@@ -17,6 +17,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -45,57 +49,67 @@ fun CreditsDialog(
             Column(
                 modifier = Modifier.weight(1f, fill = false)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = EditorialMargin),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                    .padding(horizontal = EditorialMargin - 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    AppIconMark(size = 64.dp)
-                    Spacer(Modifier.width(16.dp))
-                    Column {
-                        Text(
-                            text = "Nihonjo",
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = "Version ${appVersionLabel()}",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary
-                        )
+                HeroBlock(color = accentBlockColor(), art = "日") {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AppIconMark(size = 64.dp)
+                        Spacer(Modifier.width(16.dp))
+                        Column {
+                            Text(
+                                text = "Nihonjo",
+                                fontSize = 30.sp,
+                                lineHeight = 34.sp,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = (-0.6).sp,
+                                color = Color.White
+                            )
+                            Text(
+                                text = "Version ${appVersionLabel()}",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White.copy(alpha = 0.85f)
+                            )
+                        }
                     }
                 }
 
-                Paragraph(
-                    "Nihonjo is a free, open-source app for learning Japanese a little each day, from N5 to N1. " +
-                            "You write kana and kanji stroke by stroke, learn words and grammar from lessons that " +
-                            "build on each other, listen to conversations, and take mock JLPT tests laid out like " +
-                            "the real exam. It works offline and only goes online for new lessons and updates."
-                )
-
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Image(
-                        painter = painterResource(Res.drawable.arkhins_logo),
-                        contentDescription = "Arkhins Studio logo",
-                        modifier = Modifier.size(40.dp)
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Text(
-                        text = "Arkhins Studio",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold
+                Column(Modifier.fillMaxWidth().plainCard().padding(18.dp)) {
+                    Paragraph(
+                        "Nihonjo is a free, open-source app for learning Japanese a little each day, from N5 to N1. " +
+                                "You write kana and kanji stroke by stroke, learn words and grammar from lessons that " +
+                                "build on each other, listen to conversations, and take mock JLPT tests laid out like " +
+                                "the real exam. It works offline and only goes online for new lessons and updates."
                     )
                 }
 
-                Paragraph(
-                    "Nihonjo is designed and built at Arkhins Studio, the studio of Arkhins, who owns and " +
-                            "maintains the app. Nihonjo is open source: anyone can read its code or report a " +
-                            "problem on GitHub."
-                )
+                Column(Modifier.fillMaxWidth().plainCard().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Image(
+                            painter = painterResource(Res.drawable.arkhins_logo),
+                            contentDescription = "Arkhins Studio logo",
+                            modifier = Modifier.size(40.dp)
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        Text(
+                            text = "Arkhins Studio",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
 
-                Paragraph(
-                    "The dictionary, the kanji strokes and the other open data Nihonjo uses are made by many " +
-                            "people and projects. They are thanked by name on the website."
-                )
+                    Paragraph(
+                        "Nihonjo is designed and built at Arkhins Studio, the studio of Arkhins, who owns and " +
+                                "maintains the app. Nihonjo is open source: anyone can read its code or report a " +
+                                "problem on GitHub."
+                    )
+
+                    Paragraph(
+                        "The dictionary, the kanji strokes and the other open data Nihonjo uses are made by many " +
+                                "people and projects. They are thanked by name on the website."
+                    )
+                }
             }
 
             Row(

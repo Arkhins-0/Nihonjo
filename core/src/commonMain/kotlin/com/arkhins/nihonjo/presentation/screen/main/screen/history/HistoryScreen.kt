@@ -52,13 +52,14 @@ import com.arkhins.nihonjo.core.srs.ProgressArchiveData
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ChartCard
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ChartSpec
-import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.GlyphTile
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.Months
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.ProgressRowBar
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.charts.minutesLabel
@@ -115,7 +116,7 @@ fun HistoryScreen(mainNavigationState: MainNavigationState) {
             )
             return@EditorialPage
         }
-        val cards = Modifier.padding(horizontal = EditorialMargin - 4.dp)
+        val cards = Modifier.padding(horizontal = EditorialMargin - 8.dp)
 
         EditorialSection("All time", "総計")
         ChartCard(overviewSpec(loaded), cards)
@@ -142,11 +143,13 @@ private fun historySpec(
     tint: StudyTint,
     summary: String,
     fileName: String,
+    figure: String? = null,
     chart: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) = ChartSpec(
     title = title,
     glyph = glyph,
     tint = tint,
+    figure = figure,
     summary = summary,
     fileName = fileName,
     eyebrow = "History",
@@ -161,22 +164,23 @@ private fun overviewSpec(data: ProgressArchiveData): ChartSpec = historySpec(
     glyph = "総",
     tint = StudyTint.Dialogue,
     summary = "Since ${data.firstDay!!.long()} · ${data.studiedDays.size} days studied",
-    fileName = "nihonjo-all-time"
+    fileName = "nihonjo-all-time",
+    figure = data.totalReviews.grouped()
 ) {
-    val tint = StudyTint.Dialogue
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatTile(data.totalReviews.grouped(), "Reviews", tint.color, Modifier.weight(1f))
-            StatTile(minutesLabel(data.totalMinutes), "Time studied", tint.color, Modifier.weight(1f))
+    // The totals as solid colour tiles: the two biggest first, then days and streak, then what was started.
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatTile(data.totalReviews.grouped(), "Reviews", StudyTint.Dialogue, Modifier.weight(1f), big = true)
+            StatTile(minutesLabel(data.totalMinutes), "Time studied", StudyTint.Skill, Modifier.weight(1f), big = true)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatTile(data.studiedDays.size.grouped(), "Days studied", tint.color, Modifier.weight(1f))
-            StatTile("${data.longestStreak?.length ?: 0}", "Longest streak", tint.color, Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatTile(data.studiedDays.size.grouped(), "Days studied", StudyTint.Sentences, Modifier.weight(1f))
+            StatTile("${data.longestStreak?.length ?: 0}", "Longest streak", StudyTint.Neutral, Modifier.weight(1f))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatTile(data.started[ChartPart.Kanji]?.grouped() ?: "0", "Kanji", StudyTint.Kanji.color, Modifier.weight(1f))
-            StatTile(data.started[ChartPart.Words]?.grouped() ?: "0", "Words", StudyTint.Words.color, Modifier.weight(1f))
-            StatTile(data.started[ChartPart.Grammar]?.grouped() ?: "0", "Grammar", StudyTint.Grammar.color, Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            StatTile(data.started[ChartPart.Kanji]?.grouped() ?: "0", "Kanji", StudyTint.Kanji, Modifier.weight(1f))
+            StatTile(data.started[ChartPart.Words]?.grouped() ?: "0", "Words", StudyTint.Words, Modifier.weight(1f))
+            StatTile(data.started[ChartPart.Grammar]?.grouped() ?: "0", "Grammar", StudyTint.Grammar, Modifier.weight(1f))
         }
     }
     Text(
@@ -187,29 +191,29 @@ private fun overviewSpec(data: ProgressArchiveData): ChartSpec = historySpec(
     )
 }
 
-/** A figure on a quiet tile: a big number over a small uppercase name. */
+/** A figure on a solid tile in its study colour: a big white number over its name. [big] sets it larger. */
 @Composable
-private fun StatTile(value: String, label: String, color: Color, modifier: Modifier = Modifier) {
+private fun StatTile(value: String, label: String, tint: StudyTint, modifier: Modifier = Modifier, big: Boolean = false) {
     Column(
-        modifier.clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest.copy(alpha = 0.7f))
-            .padding(horizontal = 12.dp, vertical = 10.dp)
+        modifier.clip(RoundedCornerShape(22.dp))
+            .background(tint.block)
+            .padding(horizontal = 14.dp, vertical = if (big) 16.dp else 12.dp)
     ) {
         Text(
             value,
-            fontSize = 22.sp,
-            lineHeight = 26.sp,
+            fontSize = if (big) 32.sp else 24.sp,
+            lineHeight = if (big) 36.sp else 28.sp,
             fontWeight = FontWeight.Bold,
-            letterSpacing = (-0.5).sp,
-            color = color,
+            letterSpacing = (-0.6).sp,
+            color = Color.White,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
         Text(
-            label.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
-            letterSpacing = 1.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            label,
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.SemiBold,
+            color = Color.White.copy(alpha = 0.86f),
             maxLines = 1
         )
     }
@@ -227,7 +231,8 @@ private fun activitySpec(data: ProgressArchiveData): ChartSpec {
         glyph = "日",
         tint = StudyTint.Sentences,
         summary = "${data.studiedDays.size} days studied · ${data.currentStreak}-day streak now",
-        fileName = "nihonjo-every-day"
+        fileName = "nihonjo-every-day",
+        figure = data.studiedDays.size.grouped()
     ) {
         var selected by remember { mutableStateOf(data.today) }
         ActivityGrid(data, selected, onSelect = { selected = it })
@@ -391,7 +396,8 @@ private fun monthsSpec(data: ProgressArchiveData): ChartSpec {
         tint = StudyTint.Words,
         summary = best?.let { "Best month: ${Months[it.month - 1]} ${it.year}, ${it.reviews.grouped()} reviews" }
             ?: "Reviews and time in each month",
-        fileName = "nihonjo-months"
+        fileName = "nihonjo-months",
+        figure = best?.reviews?.grouped()
     ) {
         val max = (data.months.maxOfOrNull { it.reviews } ?: 0).coerceAtLeast(1)
         data.months.forEachIndexed { index, month ->
@@ -429,7 +435,8 @@ private fun recordsSpec(data: ProgressArchiveData): ChartSpec = historySpec(
     glyph = "記",
     tint = StudyTint.Grammar,
     summary = "Your best so far",
-    fileName = "nihonjo-records"
+    fileName = "nihonjo-records",
+    figure = data.bestDay?.value?.grouped()
 ) {
     val streak = data.longestStreak
     val rows = buildList {
@@ -443,7 +450,7 @@ private fun recordsSpec(data: ProgressArchiveData): ChartSpec = historySpec(
         add(Triple("Streak now", "${data.currentStreak} ${if (data.currentStreak == 1) "day" else "days"}", null))
     }
     rows.forEachIndexed { index, (label, value, detail) ->
-        if (index > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = StudyTint.Grammar.color.copy(alpha = 0.22f))
+        if (index > 0) Spacer(Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
@@ -453,7 +460,8 @@ private fun recordsSpec(data: ProgressArchiveData): ChartSpec = historySpec(
             }
             Text(
                 value,
-                style = MaterialTheme.typography.titleMedium,
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold,
                 color = StudyTint.Grammar.color,
                 textAlign = TextAlign.End,
                 modifier = Modifier.padding(start = 12.dp)
@@ -475,7 +483,8 @@ private fun milestonesSpec(data: ProgressArchiveData): ChartSpec = historySpec(
         1 -> "1 reached · the next ones below"
         else -> "$n reached · the next ones below"
     },
-    fileName = "nihonjo-milestones"
+    fileName = "nihonjo-milestones",
+    figure = data.milestones.size.toString()
 ) {
     data.milestones.forEachIndexed { index, milestone ->
         if (index > 0) Spacer(Modifier.height(10.dp))
@@ -501,7 +510,7 @@ private fun MilestoneRow(milestone: ArchiveMilestone) {
     val tint = milestone.kind.tint
     val reached = milestone.reachedOn != null
     Row(verticalAlignment = Alignment.CenterVertically) {
-        GlyphTile(milestone.kind.japanese, if (reached) tint.color else tint.color.copy(alpha = 0.35f), 34.dp)
+        GlyphTile(milestone.kind.japanese, tint.block, 40.dp, locked = !reached)
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
             Text(milestone.title(), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurface)
             if (!reached) {

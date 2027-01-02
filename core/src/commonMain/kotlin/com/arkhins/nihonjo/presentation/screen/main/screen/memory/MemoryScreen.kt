@@ -45,7 +45,8 @@ import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialTabs
-import com.arkhins.nihonjo.presentation.common.editorial.softCard
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
@@ -134,7 +135,7 @@ fun MemoryScreen(bandName: String?, mainNavigationState: MainNavigationState) {
         // The bands, as on the chart: tap one to show only it, tap it again to show all.
         Row(
             Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp, vertical = 10.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             MemoryBand.entries.forEach { b ->
                 MemoryBandTile(
@@ -150,21 +151,46 @@ fun MemoryScreen(bandName: String?, mainNavigationState: MainNavigationState) {
             when {
                 shown.isEmpty() -> "No ${shownPart!!.label.lowercase()} ${shownBand?.label?.lowercase()?.let { "are $it" } ?: "yet"}. " +
                         "Tap the band again to see them all."
-                shownBand == null -> "All ${shown.size}, the weakest first. Tap a band to show only it."
-                else -> "${shown.size} ${shownBand.label.lowercase()}, the weakest first."
+                shownBand == null -> "All ${shown.size}, the weakest first. The ring is what is left in a month with no reviews. Tap a band to show only it."
+                else -> "${shown.size} ${shownBand.label.lowercase()}, the weakest first. The ring is what is left in a month with no reviews."
             },
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 2.dp)
         )
         val now = remember(loaded) { timeUtils.now() }
+        // Grouped by band, weakest first, each group under its name; one band on its own needs no heading.
+        val groups = shown.groupBy { it.band }.toList()
         LazyColumn(
             modifier = Modifier.fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(top = 6.dp, bottom = 12.dp)
         ) {
-            items(shown, key = { "${it.part}:${it.key}" }) { item ->
-                MemoryRow(item, now) {
-                    mainNavigationState.navigate(MainDestination.Info(infoOf(item)))
+            groups.forEach { (groupBand, list) ->
+                if (shownBand == null) {
+                    item(key = "band:${groupBand.name}") {
+                        EditorialSection(
+                            english = groupBand.label,
+                            japanese = when (groupBand) {
+                                MemoryBand.Strong -> "強"
+                                MemoryBand.Good -> "良"
+                                MemoryBand.Fading -> "薄"
+                                MemoryBand.Weak -> "弱"
+                            },
+                            trailing = {
+                                Text(
+                                    text = list.size.toString(),
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = groupBand.tint.color
+                                )
+                            }
+                        )
+                    }
+                }
+                items(list, key = { "${it.part}:${it.key}" }) { item ->
+                    MemoryRow(item, now) {
+                        mainNavigationState.navigate(MainDestination.Info(infoOf(item)))
+                    }
                 }
             }
         }
@@ -207,16 +233,20 @@ private fun startReview(navigation: MainNavigationState, type: SrsPracticeType, 
     }
 }
 
-/** When the item comes back next, in plain words. */
+/**
+ * How firmly it is held today and a month from now (the ring's number, which sets its band), and
+ * when it comes back next, in plain words. Both figures are named: they are two different days.
+ */
 private fun nextLine(item: MemoryItem, now: kotlinx.datetime.Instant): String {
-    val next = item.nextReview ?: return "Held ${item.nowPercent}% today"
+    val held = "${item.nowPercent}% today, ${item.percent}% in a month"
+    val next = item.nextReview ?: return held
     val days = ((next - now).inWholeHours + 12) / 24
     val due = when {
         days <= 0 -> "due now"
-        days == 1L -> "next review tomorrow"
-        else -> "next review in $days days"
+        days == 1L -> "review tomorrow"
+        else -> "review in $days days"
     }
-    return "${item.nowPercent}% today · $due"
+    return "$held · $due"
 }
 
 @Composable
@@ -225,15 +255,15 @@ private fun MemoryRow(item: MemoryItem, now: kotlinx.datetime.Instant, onClick: 
     val tint = item.band.tint
     Row(
         modifier = Modifier.fillMaxWidth()
-            .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
-            .softCard(tint, RoundedCornerShape(18.dp))
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 3.dp)
+            .plainCard(RoundedCornerShape(22.dp))
             .clickable { haptic(Haptic.Tick); onClick() }
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (item.part == ChartPart.Kanji) {
             Box(
-                Modifier.size(48.dp).background(MaterialTheme.colorScheme.surfaceContainerLowest, RoundedCornerShape(14.dp)),
+                Modifier.size(48.dp).background(MaterialTheme.colorScheme.surfaceContainerHighest, RoundedCornerShape(14.dp)),
                 contentAlignment = Alignment.Center
             ) {
                 Text(item.written, fontFamily = MaterialTheme.japaneseFontFamily, fontWeight = FontWeight.Bold, fontSize = 26.sp, color = MaterialTheme.colorScheme.onSurface)

@@ -21,7 +21,7 @@ val statsScreenModule = module {
             reviewHistoryRepository = get(),
             timeUtils = get(),
             appPreferences = get(),
-            srsCardRepository = get()
+            comingUp = get()
         )
     }
 

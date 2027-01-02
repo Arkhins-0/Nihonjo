@@ -28,10 +28,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.daysUntil
@@ -48,7 +50,12 @@ import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
-import com.arkhins.nihonjo.presentation.common.editorial.softCard
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialTabs
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
@@ -116,13 +123,62 @@ fun ChartsScreen(mainNavigationState: MainNavigationState) {
             )
             return@EditorialPage
         }
-        val cards = Modifier.padding(horizontal = EditorialMargin - 4.dp)
+        val cards = Modifier.padding(horizontal = EditorialMargin - 8.dp)
 
         // ---- Looking back: the first day to today
         val backSpan = firstDay.daysUntil(loaded.today) + 1
         var back by remember(backSpan) { mutableStateOf(defaultRange(backSpan, fromEnd = true, days = 30)) }
         val backFrom = firstDay.plusDays(back.first)
         val backTo = firstDay.plusDays(back.last)
+
+        // The key numbers of the range picked below, on one block.
+        val rangeReviews = remember(loaded, back) {
+            (0..backFrom.daysUntil(backTo)).sumOf { loaded.reviews[backFrom.plusDays(it)] ?: 0 }
+        }
+        val rangeMillis = remember(loaded, back) {
+            (0..backFrom.daysUntil(backTo)).sumOf { loaded.millis[backFrom.plusDays(it)] ?: 0L }
+        }
+        val backDays = back.last - back.first + 1
+        Spacer(Modifier.height(16.dp))
+        HeroBlock(
+            color = StudyTint.Skill.block,
+            modifier = cards,
+            art = "図"
+        ) {
+            BlockEyebrow("Looking back")
+            Row(
+                modifier = Modifier.padding(top = 2.dp),
+                verticalAlignment = Alignment.Bottom,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    text = rangeReviews.toString(),
+                    fontSize = 64.sp,
+                    lineHeight = 68.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = (-2).sp,
+                    color = Color.White,
+                    maxLines = 1
+                )
+                Text(
+                    text = if (rangeReviews == 1) "review" else "reviews",
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White.copy(alpha = 0.9f),
+                    modifier = Modifier.padding(bottom = 12.dp)
+                )
+            }
+            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(36.dp)) {
+                Figure(
+                    minutesLabel(((rangeMillis + 30_000) / 60_000).toInt()), "Study time",
+                    color = Color.White, labelColor = Color.White.copy(alpha = 0.86f)
+                )
+                Figure(
+                    backDays.toString(), if (backDays == 1) "Day" else "Days",
+                    color = Color.White, labelColor = Color.White.copy(alpha = 0.86f)
+                )
+            }
+        }
 
         EditorialSection("Looking back", "過去")
         RangeControl(
@@ -206,27 +262,26 @@ private fun RangeControl(
         add("All" to (0..(span - 1)))
     }
 
-    Column(modifier.fillMaxWidth().softCard(tint, RoundedCornerShape(20.dp)).padding(14.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            choices.forEach { (label, choice) ->
-                RangeChip(label, selected = shown == choice, tint = tint) {
-                    haptic(Haptic.Tick)
-                    onChange(choice)
-                }
-            }
-        }
-        Text(
-            "${dateAt(shown.first).full()} to ${dateAt(shown.last).full()}",
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(top = 12.dp)
-        )
+    Column(Modifier.fillMaxWidth()) {
+    // The quick choices as pill tabs; none is picked while the slider holds another range.
+    EditorialTabs(
+        options = choices.indices.toList(),
+        selected = choices.indexOfFirst { it.second == shown },
+        label = { choices[it].first },
+        onSelect = { onChange(choices[it].second) }
+    )
+    Spacer(Modifier.height(8.dp))
+    Column(modifier.fillMaxWidth().plainCard(RoundedCornerShape(26.dp)).padding(16.dp)) {
         val count = shown.last - shown.first + 1
-        Text(
-            if (count == 1) "1 day" else "$count days",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                "${dateAt(shown.first).full()} to ${dateAt(shown.last).full()}",
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f)
+            )
+            Figure(count.toString(), if (count == 1) "day" else "days", color = tint.color, size = 28.sp)
+        }
         if (span > 1) {
             RangeSlider(
                 value = shown.first.toFloat()..shown.last.toFloat(),
@@ -261,26 +316,6 @@ private fun RangeControl(
             }
         }
     }
-}
-
-@Composable
-private fun RangeChip(text: String, selected: Boolean, tint: StudyTint, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(10.dp)
-    Box(
-        Modifier.heightIn(min = 40.dp)
-            .clip(shape)
-            .background(if (selected) tint.soft else MaterialTheme.colorScheme.surfaceContainerHigh)
-            .then(if (selected) Modifier.border(1.dp, tint.color.copy(alpha = 0.45f), shape) else Modifier)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text,
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = if (selected) tint.color else MaterialTheme.colorScheme.onSurface
-        )
     }
 }
 
@@ -366,6 +401,7 @@ private fun growthSpec(t: ChartTimeline, from: LocalDate, to: LocalDate, course:
         title = "Growth",
         glyph = "伸",
         tint = StudyTint.Words,
+        figure = if (total == 0) null else "+$started",
         summary = if (total == 0) "How much of each part of your course you have started"
         else "+$started started in this range · share of your ${course.target.label} course",
         fileName = "nihonjo-growth-range"
@@ -418,6 +454,7 @@ private fun weekSpec(t: ChartTimeline, from: LocalDate, to: LocalDate): ChartSpe
         title = "Your week",
         glyph = "週",
         tint = StudyTint.Grammar,
+        figure = best?.let { Weekdays[it] },
         summary = best?.let { "You review most on ${names[it]} in this range" } ?: "Reviews on each day of the week",
         fileName = "nihonjo-week-range"
     ) {
@@ -451,6 +488,7 @@ private fun studyTimeSpec(t: ChartTimeline, from: LocalDate, to: LocalDate): Cha
         title = "Study time",
         glyph = "時",
         tint = StudyTint.Skill,
+        figure = if (totalMinutes == 0) null else minutesLabel(totalMinutes),
         summary = if (totalMinutes == 0) "Minutes studied in this range"
         else "${minutesLabel(average)} a day on average · ${minutesLabel(totalMinutes)} in all",
         fileName = "nihonjo-study-time-range"
@@ -476,6 +514,7 @@ private fun upcomingSpec(t: ChartTimeline, from: LocalDate, to: LocalDate): Char
         title = "Coming up",
         glyph = "先",
         tint = StudyTint.Sentences,
+        figure = if (all == 0) null else "$all",
         summary = if (all == 0) "Reviews due in this range"
         else "$all reviews due in ${if (days == 1) "this day" else "these $days days"}",
         fileName = "nihonjo-coming-up-range"

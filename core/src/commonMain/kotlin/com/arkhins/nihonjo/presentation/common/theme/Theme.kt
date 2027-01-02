@@ -37,6 +37,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.material3.ColorScheme
+import com.arkhins.nihonjo.core.theme_manager.AccentColor
 import com.arkhins.nihonjo.presentation.common.resources.string.LocalStrings
 import com.arkhins.nihonjo.presentation.common.resources.string.getStrings
 import com.arkhins.nihonjo.presentation.common.ui.LocalOrientation
@@ -181,6 +185,7 @@ fun AppTheme(
     useAmoledTheme: Boolean = false,
     orientation: Orientation = Orientation.Portrait,
     useSystemFont: Boolean = false,
+    accent: AccentColor = AccentColor.Rose,
     content: @Composable () -> Unit
 ) {
     val textFont = if (useSystemFont) FontFamily.Default else plusJakartaSans()
@@ -194,8 +199,11 @@ fun AppTheme(
         DarkThemeColors to DarkExtraColorScheme
     }
 
+    val dark = useAmoledTheme || useDarkTheme
+    val accented = remember(colors, accent, dark) { colors.withAccent(accent, dark) }
+
     MaterialTheme(
-        colorScheme = colors,
+        colorScheme = accented,
         typography = remember(textFont, japaneseFont) { appTypography(textFont, japaneseFont) },
         shapes = AppShapes,
         content = {
@@ -211,6 +219,27 @@ fun AppTheme(
         }
     )
 }
+
+/**
+ * The scheme with its accent swapped: the main colour and the roles made from it. Pages, cards
+ * and text keep their own tones, so every accent sits on the same warm paper or black.
+ */
+private fun ColorScheme.withAccent(accent: AccentColor, dark: Boolean): ColorScheme {
+    if (accent == AccentColor.Rose) return this
+    val main = Color(if (dark) accent.dark else accent.light)
+    return copy(
+        primary = main,
+        onPrimary = if (dark) lerp(main, Color.Black, 0.8f) else Color.White,
+        primaryContainer = if (dark) lerp(main, Color.Black, 0.55f) else lerp(main, Color.White, 0.82f),
+        onPrimaryContainer = if (dark) lerp(main, Color.White, 0.7f) else lerp(main, Color.Black, 0.7f),
+        inversePrimary = Color(if (dark) accent.light else accent.dark)
+    )
+}
+
+/** The accent's own shade for this page: deep on light, bright on dark. */
+@Composable
+fun AccentColor.color(): Color =
+    Color(if (MaterialTheme.colorScheme.background.luminance() < 0.5f) dark else light)
 
 @Composable
 private fun neutralTextSelectionColors() = TextSelectionColors(

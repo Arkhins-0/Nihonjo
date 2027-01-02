@@ -1,23 +1,27 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_picker
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.text.ClickableText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -34,16 +38,24 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.app_data.WordClassification
 import com.arkhins.nihonjo.core.japanese.CharacterClassification
 import com.arkhins.nihonjo.presentation.common.detectUrlClick
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
-import com.arkhins.nihonjo.presentation.common.editorial.PartCard
-import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.presentation.common.jsonSaver
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseBackButton
@@ -56,9 +68,8 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.deck_picker.data.Voca
 private val ContentMaxWidth = 640.dp
 
 /**
- * Making a new deck: start empty, or from a ready list grouped by category
- * (kana, JLPT, school grade, WaniKani, word lists). Set in the editorial style
- * of the rest of the app.
+ * Making a new deck: start empty with the hero block, or from a ready list, each category a
+ * grouped card that opens to its lists. Set in the same blocks as the rest of the app.
  */
 @Composable
 fun DeckPickerScreenUI(
@@ -117,50 +128,75 @@ private fun LoadedState(
                 )
             }
 
+            // The hero: the plain way, an empty deck you fill yourself.
             item {
-                PartCard(
-                    glyph = "空",
-                    title = "Empty deck",
-                    detail = if (kanji) "Pick your own kanji, one by one" else "Pick your own words, one by one",
-                    tint = if (kanji) StudyTint.Kanji else StudyTint.Words,
+                HeroBlock(
+                    color = (if (kanji) StudyTint.Kanji else StudyTint.Words).block,
+                    art = "空",
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
                     onClick = createEmpty
-                )
+                ) {
+                    BlockEyebrow(if (kanji) "Kanji deck" else "Word deck")
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = "Empty deck",
+                        fontSize = 30.sp,
+                        lineHeight = 34.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.8).sp,
+                        color = Color.White
+                    )
+                    Text(
+                        text = if (kanji) "Pick your own kanji, one by one" else "Pick your own words, one by one",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White.copy(alpha = 0.88f),
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                    Spacer(Modifier.height(18.dp))
+                    HeroPill("Start empty")
+                }
             }
 
             item { EditorialSection("Ready-made lists", "一覧") }
 
             screenState.categories.forEachIndexed { index, category ->
                 val isExpanded = expanded[index] == true
-                item(key = "$index header") {
-                    CategoryRow(
-                        category = category,
-                        tint = categoryTint(index),
-                        isExpanded = isExpanded,
-                        onToggle = { expanded = expanded + (index to !isExpanded) },
-                        modifier = Modifier.animateItem()
-                    )
-                }
-                if (isExpanded) {
-                    item(key = "$index description") {
-                        val description = resolveString(category.description)
-                        ClickableText(
-                            text = description,
-                            onClick = { position -> description.detectUrlClick(position, onLinkClick) },
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            ),
-                            modifier = Modifier.animateItem()
-                                .padding(start = EditorialMargin + 8.dp, end = EditorialMargin, top = 4.dp, bottom = 6.dp)
+                val tint = categoryTint(index)
+                // Each category is one grouped card: its row, and its lists unfolding under it.
+                item(key = "$index category") {
+                    ListGroup(Modifier.animateItem().padding(bottom = 10.dp)) {
+                        CategoryRow(
+                            category = category,
+                            tint = tint,
+                            isExpanded = isExpanded,
+                            onToggle = { expanded = expanded + (index to !isExpanded) }
                         )
-                    }
-                    itemsIndexed(category.items, key = { i, _ -> "$index $i" }) { _, deck ->
-                        DeckRow(
-                            deck = deck,
-                            tint = categoryTint(index),
-                            onLetterDeckClick = onLetterDeckClick,
-                            onVocabDeckClick = onVocabDeckClick,
-                            modifier = Modifier.animateItem().padding(start = 16.dp)
-                        )
+                        AnimatedVisibility(
+                            visible = isExpanded,
+                            enter = expandVertically() + fadeIn(),
+                            exit = shrinkVertically() + fadeOut()
+                        ) {
+                            Column {
+                                val description = resolveString(category.description)
+                                ClickableText(
+                                    text = description,
+                                    onClick = { position -> description.detectUrlClick(position, onLinkClick) },
+                                    style = MaterialTheme.typography.bodyMedium.copy(
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    ),
+                                    modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 2.dp, bottom = 6.dp)
+                                )
+                                category.items.forEach { deck ->
+                                    DeckRow(
+                                        deck = deck,
+                                        tint = tint,
+                                        onLetterDeckClick = onLetterDeckClick,
+                                        onVocabDeckClick = onVocabDeckClick
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -185,28 +221,27 @@ private fun LoadedState(
     }
 }
 
+/** A category as the first row of its card: its mark, its name and how many lists, and an arrow that says it opens. */
 @Composable
 private fun CategoryRow(
     category: DeckPickerCategory,
     tint: StudyTint,
     isExpanded: Boolean,
-    onToggle: () -> Unit,
-    modifier: Modifier
+    onToggle: () -> Unit
 ) {
     val title = resolveString(category.title)
-    PartCard(
+    ListRow(
         glyph = categoryGlyph(title),
         title = title,
         detail = if (category.items.size == 1) "1 list" else "${category.items.size} lists",
-        tint = tint,
+        color = tint.block,
         onClick = onToggle,
-        modifier = modifier,
         trailing = {
             Icon(
                 imageVector = if (isExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
                 contentDescription = if (isExpanded) "Collapse" else "Expand",
                 modifier = Modifier.size(24.dp),
-                tint = tint.color
+                tint = MaterialTheme.colorScheme.outline
             )
         }
     )
@@ -217,12 +252,10 @@ private fun DeckRow(
     deck: DeckPickerDeck,
     tint: StudyTint,
     onLetterDeckClick: (classification: CharacterClassification, title: String) -> Unit,
-    onVocabDeckClick: (classification: WordClassification, title: String) -> Unit,
-    modifier: Modifier
+    onVocabDeckClick: (classification: WordClassification, title: String) -> Unit
 ) {
     val title = resolveString(deck.title)
-    PartCard(
-        tint = tint,
+    ListRow(
         glyph = when (deck) {
             is LetterDeckPickerDeck -> deck.previewText
             is VocabDeckPickerDeck -> "語"
@@ -232,13 +265,13 @@ private fun DeckRow(
             is LetterDeckPickerDeck -> null
             is VocabDeckPickerDeck -> resolveString { deckPicker.vocabDeckItemWordsCountLabel(deck.wordsCount) }
         },
+        color = tint.block,
         onClick = {
             when (deck) {
                 is LetterDeckPickerDeck -> onLetterDeckClick(deck.classification, title)
                 is VocabDeckPickerDeck -> onVocabDeckClick(deck.classification, title)
             }
-        },
-        modifier = modifier
+        }
     )
 }
 

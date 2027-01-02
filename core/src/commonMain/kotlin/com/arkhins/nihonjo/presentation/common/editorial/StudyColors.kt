@@ -48,10 +48,20 @@ enum class StudyTint(val light: Color, val dark: Color) {
     Grammar(Color(0xFFE09400), Color(0xFFFFC24A)),
     Dialogue(Color(0xFF8A5CF6), Color(0xFFA98BFF)),
     Skill(Color(0xFF0FA9A2), Color(0xFF3FD9D2)),
-    Neutral(Color(0xFF6E5F66), Color(0xFFB4A4AC));
+    Neutral(Color(0xFF6E5F66), Color(0xFFB4A4AC)),
+
+    /**
+     * The accent the user chose, for a page that should follow it instead of a study colour:
+     * the practice sessions. Its shades come from the theme; the two here only stand in.
+     */
+    Accent(Color(0xFFC2102F), Color(0xFFFF4F6D));
 
     val color: Color
-        @Composable get() = if (isDarkPage()) dark else light
+        @Composable get() = when {
+            this == Accent -> MaterialTheme.colorScheme.primary
+            isDarkPage() -> dark
+            else -> light
+        }
 
     /** The tint faintly over the page: the background of a tile. */
     val soft: Color
@@ -59,12 +69,10 @@ enum class StudyTint(val light: Color, val dark: Color) {
             .compositeOver(MaterialTheme.colorScheme.surface)
 }
 
-@Composable
-private fun isDarkPage(): Boolean = MaterialTheme.colorScheme.background.luminance() < 0.5f
-
 /**
- * A part of the day as a square tile, two to a row: a solid colour tile with the kanji, a tick,
- * lock or arrow in the corner, then the title and a line under it. Done parts are dimmed.
+ * A part of the day as a square tile, two to a row: a seal with the kanji, a stamp, lock or
+ * arrow in the corner, then the title and a line under it, with the kanji printed faint into
+ * the far corner. Done parts are dimmed.
  */
 @Composable
 fun PartTile(
@@ -77,74 +85,53 @@ fun PartTile(
     onClick: (() -> Unit)? = null
 ) {
     val haptic = rememberHaptic()
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(28.dp)
     val color = tint.color
     val locked = state == TileState.Locked
-    Column(
+    Box(
         modifier = modifier
-            .alpha(if (state == TileState.Done) 0.6f else 1f)
-            .clip(shape)
-            .background(if (locked) MaterialTheme.colorScheme.surfaceContainerLow else tint.soft)
-            .border(
-                1.dp,
-                if (locked) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f) else color.copy(alpha = 0.22f),
-                shape
-            )
+            .alpha(if (state == TileState.Done) 0.62f else 1f)
+            .then(if (locked) Modifier.lockedCard(shape) else Modifier.tintCard(color, shape))
             .then(if (onClick != null && !locked) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
-            .heightIn(min = 138.dp)
-            .padding(14.dp)
+            .heightIn(min = 142.dp)
     ) {
-        Row(verticalAlignment = Alignment.Top) {
-            Box(
-                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
-                    .background(if (locked) MaterialTheme.colorScheme.surfaceContainer else color),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = glyph,
-                    fontFamily = MaterialTheme.japaneseFontFamily,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 24.sp,
-                    color = if (locked) MaterialTheme.colorScheme.outline else Color.White
-                )
-            }
-            Box(Modifier.weight(1f), contentAlignment = Alignment.TopEnd) {
-                when {
-                    state == TileState.Done -> Box(
-                        Modifier.size(24.dp).clip(CircleShape).background(color),
-                        contentAlignment = Alignment.Center
-                    ) { Icon(Icons.Rounded.Check, "Done", Modifier.size(15.dp), Color.White) }
-
-                    locked -> Icon(Icons.Rounded.Lock, "Locked", Modifier.size(18.dp), MaterialTheme.colorScheme.outline)
-                    onClick != null -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), color)
+        Column(Modifier.padding(14.dp)) {
+            Row(verticalAlignment = Alignment.Top) {
+                GlyphTile(glyph, tint.block, 50.dp, locked = locked)
+                Box(Modifier.weight(1f), contentAlignment = Alignment.TopEnd) {
+                    when {
+                        state == TileState.Done -> DoneStamp(color)
+                        locked -> Icon(Icons.Rounded.Lock, "Locked", Modifier.size(18.dp), MaterialTheme.colorScheme.outline)
+                        onClick != null -> GoChip(color)
+                    }
                 }
             }
-        }
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = if (locked) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(top = 12.dp)
-        )
-        if (detail != null) {
             Text(
-                text = detail,
-                style = MaterialTheme.typography.bodySmall,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = if (locked) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 12.dp)
             )
+            if (detail != null) {
+                Text(
+                    text = detail,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
 
 /**
- * [PartTile] as a full-width row, for lists: the soft tinted card with its solid colour tile,
- * the title and a line under it, then a tick, lock or arrow in the tint.
+ * [PartTile] as a full-width row, for lists: the pressed-colour card with its seal, the title
+ * and a line under it, then a stamp, lock or arrow in the tint.
  */
 @Composable
 fun PartRow(
@@ -157,39 +144,19 @@ fun PartRow(
     onClick: (() -> Unit)? = null
 ) {
     val haptic = rememberHaptic()
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(24.dp)
     val color = tint.color
     val locked = state == TileState.Locked
     Row(
         modifier = modifier.fillMaxWidth()
-            .alpha(if (state == TileState.Done) 0.6f else 1f)
-            .clip(shape)
-            .background(if (locked) MaterialTheme.colorScheme.surfaceContainerLow else tint.soft)
-            .border(
-                1.dp,
-                if (locked) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f) else color.copy(alpha = 0.22f),
-                shape
-            )
+            .alpha(if (state == TileState.Done) 0.62f else 1f)
+            .then(if (locked) Modifier.lockedCard(shape) else Modifier.tintCard(color, shape))
             .then(if (onClick != null && !locked) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Box(
-            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(14.dp))
-                .background(if (locked) MaterialTheme.colorScheme.surfaceContainer else color),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = glyph,
-                fontFamily = MaterialTheme.japaneseFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 24.sp,
-                maxLines = 1,
-                softWrap = false,
-                color = if (locked) MaterialTheme.colorScheme.outline else Color.White
-            )
-        }
+        GlyphTile(glyph, tint.block, 48.dp, locked = locked)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = title,
@@ -211,13 +178,9 @@ fun PartRow(
             }
         }
         when {
-            state == TileState.Done -> Box(
-                Modifier.size(24.dp).clip(CircleShape).background(color),
-                contentAlignment = Alignment.Center
-            ) { Icon(Icons.Rounded.Check, "Done", Modifier.size(15.dp), Color.White) }
-
+            state == TileState.Done -> DoneStamp(color)
             locked -> Icon(Icons.Rounded.Lock, "Locked", Modifier.size(18.dp), MaterialTheme.colorScheme.outline)
-            onClick != null -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), color)
+            onClick != null -> GoChip(color)
         }
     }
 }
@@ -233,8 +196,8 @@ fun levelTint(label: String): StudyTint = when (label) {
 }
 
 /**
- * A part of the day as a card: a tinted kanji tile, title and detail, then a tick, lock or
- * chevron. Parts done today are dimmed; locked ones can't be opened.
+ * A part of the day as a card: a seal with the kanji, title and detail, then a stamp, lock or
+ * arrow. Parts done today are dimmed; locked ones can't be opened.
  */
 @Composable
 fun PartCard(
@@ -247,7 +210,7 @@ fun PartCard(
     /** 0f to 1f when the part shows how far it has come; null for no bar. */
     progress: Float? = null,
     onClick: (() -> Unit)? = null,
-    /** In place of the chevron, such as an arrow that opens and closes a list. */
+    /** In place of the arrow, such as one that opens and closes a list. */
     trailing: (@Composable () -> Unit)? = null
 ) {
     val haptic = rememberHaptic()
@@ -257,32 +220,14 @@ fun PartCard(
     Row(
         modifier = modifier.fillMaxWidth()
             .padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp)
-            .alpha(if (state == TileState.Done) 0.6f else 1f)
-            .clip(shape)
-            .background(if (locked) MaterialTheme.colorScheme.surfaceContainerLow else tint.soft)
-            .border(
-                1.dp,
-                if (locked) MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f) else color.copy(alpha = 0.22f),
-                shape
-            )
+            .alpha(if (state == TileState.Done) 0.62f else 1f)
+            .then(if (locked) Modifier.lockedCard(shape) else Modifier.tintCard(color, shape))
             .then(if (onClick != null && !locked) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Box(
-            modifier = Modifier.size(52.dp).clip(RoundedCornerShape(15.dp))
-                .background(if (locked) MaterialTheme.colorScheme.surfaceContainer else color),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = glyph,
-                fontFamily = MaterialTheme.japaneseFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 26.sp,
-                color = if (locked) MaterialTheme.colorScheme.outline else Color.White
-            )
-        }
+        GlyphTile(glyph, tint.block, 52.dp, locked = locked)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = title,
@@ -303,22 +248,21 @@ fun PartCard(
             }
             if (progress != null) {
                 Box(
-                    Modifier.padding(top = 6.dp).fillMaxWidth().height(5.dp).clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerLowest)
+                    Modifier.padding(top = 6.dp).fillMaxWidth().height(6.dp).clip(CircleShape)
+                        .background(color.copy(alpha = 0.16f))
                 ) {
-                    Box(Modifier.fillMaxWidth(progress.coerceIn(0f, 1f)).height(5.dp).clip(CircleShape).background(color))
+                    Box(
+                        Modifier.fillMaxWidth(progress.coerceIn(0f, 1f)).height(6.dp).clip(CircleShape)
+                            .background(color)
+                    )
                 }
             }
         }
         when {
             trailing != null -> trailing()
-            state == TileState.Done -> Box(
-                Modifier.size(26.dp).clip(CircleShape).background(color),
-                contentAlignment = Alignment.Center
-            ) { Icon(Icons.Rounded.Check, "Done", Modifier.size(16.dp), Color.White) }
-
+            state == TileState.Done -> DoneStamp(color)
             locked -> Icon(Icons.Rounded.Lock, "Locked", Modifier.size(18.dp), MaterialTheme.colorScheme.outline)
-            onClick != null -> Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), color)
+            onClick != null -> GoChip(color)
         }
     }
 }
@@ -326,7 +270,7 @@ fun PartCard(
 /** The tint's soft card by hand, as a modifier: background, a faint border in the colour, and the shape. */
 @Composable
 fun Modifier.softCard(tint: StudyTint, shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(16.dp)): Modifier =
-    clip(shape).background(tint.soft).border(1.dp, tint.color.copy(alpha = 0.22f), shape)
+    tintCard(tint.color, shape)
 
 /** A short note on a soft card in the tint: a warning in red, a tip in teal. */
 @Composable

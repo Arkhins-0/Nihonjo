@@ -40,6 +40,9 @@ import com.arkhins.nihonjo.core.course.KanjiTheme
 import com.arkhins.nihonjo.core.srs.SrsItemStatus
 import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import androidx.compose.ui.unit.dp
 import com.arkhins.nihonjo.presentation.common.CollapsibleContainer
@@ -188,8 +191,8 @@ private fun WordItem(
 
     Row(
         modifier = modifier
-            .clip(MaterialTheme.shapes.medium)
-            .background(group.theme?.let { themeTint(it).soft } ?: MaterialTheme.colorScheme.surfaceVariant)
+            .clip(RoundedCornerShape(18.dp))
+            .background(plainCardColor())
             .combinedClickable(onClick = onClick, onLongClick = { haptic(Haptic.Tick); onLongClick() })
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -253,18 +256,7 @@ private fun ThemeHeader(
         modifier = modifier.fillMaxWidth().padding(bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier.size(44.dp).clip(RoundedCornerShape(13.dp)).background(tint.soft),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = items.firstOrNull()?.character.orEmpty(),
-                fontFamily = MaterialTheme.japaneseFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 22.sp,
-                color = tint.color
-            )
-        }
+        GlyphTile(items.firstOrNull()?.character.orEmpty(), tint.block, 44.dp)
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
             Text(
                 text = resolveString { deckDetails.themeName(theme.name, theme.japaneseName) },

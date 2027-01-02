@@ -1,10 +1,12 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items
 
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -130,25 +132,14 @@ internal fun SettingsDialogTitle(glyph: String, title: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Box(
-            modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(settingsTint(glyph)),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = glyph,
-                fontFamily = MaterialTheme.japaneseFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 19.sp,
-                color = Color.White
-            )
-        }
+        GlyphTile(glyph, settingsTint(glyph), 40.dp, fontSize = 19.sp)
         Text(title)
     }
 }
 
 /**
  * A settings choice in a pull-up: one soft row per option in the setting's own colour (the
- * colour of its tile, from [glyph]); the picked one filled soft with a tick, the others outlined.
+ * colour of its tile, from [glyph]); the picked one filled soft with a solid tick, the others plain.
  * Apply keeps the choice, Cancel leaves it.
  */
 @Composable
@@ -158,7 +149,11 @@ internal fun <T> SettingsTintPickerDialog(
     glyph: String,
     options: EnumEntries<T>,
     defaultSelected: T,
-    onSelected: (T) -> Unit
+    onSelected: (T) -> Unit,
+    /** A quiet line under an option's name, when it needs one. */
+    detailOf: ((T) -> String?)? = null,
+    /** One plain line over the options, when the setting needs explaining. */
+    note: String? = null
 ) where T : DisplayableEnum, T : Enum<T> {
 
     var selected by remember { mutableStateOf(defaultSelected) }
@@ -170,6 +165,14 @@ internal fun <T> SettingsTintPickerDialog(
         onDismissRequest = onDismissRequest,
         title = { SettingsDialogTitle(glyph, title) },
         content = {
+            note?.let { line ->
+                Text(
+                    text = line,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(bottom = 8.dp)
+                )
+            }
             options.forEach {
                 val picked = selected == it
                 val shape = RoundedCornerShape(18.dp)
@@ -177,33 +180,33 @@ internal fun <T> SettingsTintPickerDialog(
                     modifier = Modifier.fillMaxWidth()
                         .padding(vertical = 4.dp)
                         .clip(shape)
-                        .background(if (picked) soft else Color.Transparent)
-                        .border(
-                            1.dp,
-                            if (picked) color.copy(alpha = 0.45f) else MaterialTheme.colorScheme.outlineVariant,
-                            shape
-                        )
+                        .background(if (picked) soft else com.arkhins.nihonjo.presentation.common.editorial.plainCardColor())
                         .clickable { haptic(Haptic.Tick); selected = it }
                         .padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = resolveString(it.titleResolver),
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = if (picked) FontWeight.Bold else FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f)
-                    )
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            text = resolveString(it.titleResolver),
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = if (picked) FontWeight.Bold else FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        detailOf?.invoke(it)?.let { detail ->
+                            Text(
+                                text = detail,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                     if (picked) {
                         Box(
                             Modifier.size(24.dp).clip(CircleShape).background(color),
                             contentAlignment = Alignment.Center
                         ) { Icon(Icons.Rounded.Check, null, Modifier.size(15.dp), Color.White) }
                     } else {
-                        Box(
-                            Modifier.size(24.dp).clip(CircleShape)
-                                .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
-                        )
+                        Box(Modifier.size(24.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest))
                     }
                 }
             }

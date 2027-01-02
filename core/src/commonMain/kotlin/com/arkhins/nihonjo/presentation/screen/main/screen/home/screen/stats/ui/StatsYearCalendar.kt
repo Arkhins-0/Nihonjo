@@ -63,7 +63,7 @@ fun StatsYearCalendar(
     val initialScrollDp = calendarWidth * (today.dayOfYear / totalDays.toFloat()) - 200.dp
     val initialScrollPx = with(LocalDensity.current) { initialScrollDp.roundToPx() }
 
-    val emptyColor = MaterialTheme.colorScheme.surfaceContainerHigh
+    val emptyColor = MaterialTheme.colorScheme.surfaceContainerHighest
     // Studied days in green shades, the Sentences colour.
     val studiedColor = StudyTint.Sentences.color
     val todayColor = MaterialTheme.colorScheme.onSurface
@@ -111,12 +111,15 @@ fun StatsYearCalendar(
                     cornerRadius = CornerRadius(3.dp.toPx())
                 )
                 if (day == today) {
+                    // Drawn inside the square: on the square's edge, half the line fell outside
+                    // the calendar in the first week of the year and was cut off.
+                    val line = 1.5.dp.toPx()
                     drawRoundRect(
                         color = todayColor,
-                        topLeft = dayOffset,
-                        size = size,
-                        cornerRadius = CornerRadius(3.dp.toPx()),
-                        style = Stroke(width = 1.5.dp.toPx())
+                        topLeft = Offset(dayOffset.x + line / 2, dayOffset.y + line / 2),
+                        size = Size(size.width - line, size.height - line),
+                        cornerRadius = CornerRadius(3.dp.toPx() - line / 2),
+                        style = Stroke(width = line)
                     )
                 }
             }

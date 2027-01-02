@@ -1,11 +1,30 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.exam
 
-import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.levelChipColors
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.levelTint
-import com.arkhins.nihonjo.presentation.common.editorial.PartRow
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBlock
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
+import com.arkhins.nihonjo.presentation.common.theme.extraColorScheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import kotlinx.datetime.Clock
 import kotlinx.coroutines.delay
 import com.arkhins.nihonjo.core.exam.InProgressExam
@@ -14,8 +33,6 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,16 +72,13 @@ import com.arkhins.nihonjo.core.speech.SpeechAvailability
 import org.koin.compose.koinInject
 import com.arkhins.nihonjo.presentation.common.InvertedButton
 import com.arkhins.nihonjo.presentation.common.PullUpSheet
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialChip
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialNote
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
-import com.arkhins.nihonjo.presentation.common.editorial.EditorialRow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.editorial.TileState
 import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
 import com.arkhins.nihonjo.presentation.screen.main.MainDestination
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
-import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.courseChipColors
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.courseFormat
 
 // region Contract and view model
@@ -136,6 +150,7 @@ fun ExamHomeScreen(
     val listeningAt: (JlptLevel) -> Boolean = { voice == SpeechAvailability.Ready }
     val listening = JlptLevel.entries.any(listeningAt)
 
+    var heroLevel by remember { mutableStateOf(JlptLevel.N5) }
     var mockLevel by remember { mutableStateOf<JlptLevel?>(null) }
     var examDayLevel by remember { mutableStateOf<JlptLevel?>(null) }
     var showCustom by remember { mutableStateOf(false) }
@@ -174,64 +189,75 @@ fun ExamHomeScreen(
 
         unfinished?.let { saved ->
             EditorialSection("Unfinished", "続き")
-            ExamRows {
-                PartRow(
-                    glyph = "続",
-                    title = "Continue ${saved.exam.config.title}",
-                    detail = "${saved.answeredCount} of ${saved.exam.questions.size} answered" +
-                            unfinishedTimeText(saved.exam.config.minutes, saved.startedAt, now),
-                    tint = levelTint(saved.exam.config.level.label),
-                    onClick = { mainNavigationState.navigate(MainDestination.ExamSession(saved.exam.config)) }
-                )
-            }
+            ColorBlock(
+                glyph = "続",
+                title = "Continue ${saved.exam.config.title}",
+                detail = "answered" + unfinishedTimeText(saved.exam.config.minutes, saved.startedAt, now),
+                color = levelTint(saved.exam.config.level.label).block,
+                figure = "${saved.answeredCount}/${saved.exam.questions.size}",
+                minHeight = 132.dp,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp),
+                onClick = { mainNavigationState.navigate(MainDestination.ExamSession(saved.exam.config)) }
+            )
             EditorialNote("Starting another test asks before throwing this one away.")
         }
 
+        // The hero: a mock exam at the level picked, with its time and size, and the way to start it.
         EditorialSection("Mock exam", "模試")
+        val heard = listeningAt(heroLevel)
+        val heroConfig = ExamConfig.mock(heroLevel, heard)
+        val heroQuestions = MockShape.vocabulary + MockShape.grammar + if (heard) MockShape.listening(heroLevel) else 0
+        val heroInk = Color.White.copy(alpha = 0.85f)
+        HeroBlock(
+            color = StudyTint.Kanji.block,
+            art = "試",
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
+        ) {
+            BlockEyebrow("Pick a level")
+            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                JlptLevel.entries.forEach { option ->
+                    HeroLevelPill(option.label, option == heroLevel, Modifier.weight(1f)) { heroLevel = option }
+                }
+            }
+            Row(Modifier.padding(top = 18.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                Figure(heroLevel.label, "Level", color = Color.White, labelColor = heroInk, size = 40.sp)
+                Figure(heroConfig.minutes?.toString() ?: "-", "Minutes", color = Color.White, labelColor = heroInk, size = 40.sp)
+                Figure("$heroQuestions", "Questions", color = Color.White, labelColor = heroInk, size = 40.sp)
+            }
+            HeroPill("Start a test", Modifier.padding(top = 18.dp)) { mockLevel = heroLevel }
+        }
         val parts = if (listening) "vocabulary, grammar, reading and listening" else "vocabulary, grammar and reading"
         EditorialNote(
             "A shorter test laid out like the JLPT: $parts, timed. " +
                     "You get a score, a percentage and an estimated pass or fail."
         )
-        ExamRows {
-            JlptLevel.entries.forEach { level ->
-                val heard = listeningAt(level)
-                val levelParts = if (heard) "Vocabulary, grammar, reading and listening" else "Vocabulary, grammar and reading"
-                PartRow(
-                    glyph = level.label,
-                    title = "${level.label} mock exam",
-                    detail = "$levelParts · ${ExamConfig.mock(level, heard).minutes} min",
-                    tint = levelTint(level.label),
-                    onClick = { mockLevel = level }
-                )
-            }
-        }
 
         EditorialSection("Exam day", "本番")
         EditorialNote(
             "The whole paper as it is sat: the real test's parts and timings, a break between parts, " +
                     "no going back to a finished part, and a mark sheet."
         )
-        ExamRows {
+        ListGroup {
             JlptLevel.entries.forEach { level ->
                 val config = ExamConfig.examDay(level, listeningAt(level))
-                PartRow(
+                ListRow(
                     glyph = level.label,
                     title = "${level.label} exam day",
                     detail = "${config.periods.size} parts · ${config.minutes} min, plus breaks",
-                    tint = levelTint(level.label),
+                    color = levelTint(level.label).block,
+                    value = "${config.minutes} min",
                     onClick = { examDayLevel = level }
                 )
             }
         }
 
         EditorialSection("Custom test", "自作")
-        ExamRows {
-            PartRow(
+        ListGroup {
+            ListRow(
                 glyph = "選",
                 title = "Build a test",
                 detail = "Pick the level, the parts, how many questions and a timer",
-                tint = StudyTint.Skill,
+                color = StudyTint.Skill.block,
                 onClick = { showCustom = true }
             )
         }
@@ -249,16 +275,17 @@ fun ExamHomeScreen(
                 "Questions you got wrong, asked again without a timer. " +
                         "Each one leaves once you get it right ${com.arkhins.nihonjo.core.exam.MistakeBank.RightToClear} times."
             )
-            ExamRows {
+            ListGroup {
                 withMistakes.forEach { level ->
                     val count = bank.count(level.number)
                     val asked = minOf(count, com.arkhins.nihonjo.core.exam.MistakeBank.TestSize)
-                    PartRow(
+                    ListRow(
                         glyph = level.label,
                         title = "${level.label} mistakes",
                         detail = if (count == 1) "1 question waiting" else "$count questions waiting" +
                                 if (asked < count) " · $asked at a time" else "",
-                        tint = levelTint(level.label),
+                        color = levelTint(level.label).block,
+                        value = "$count",
                         onClick = { start(ExamConfig.redo(level)) }
                     )
                 }
@@ -272,8 +299,29 @@ fun ExamHomeScreen(
         when {
             attempts == null -> Unit
             attempts.isEmpty() -> EditorialNote("Your finished tests show here, newest first.")
-            else -> attempts.forEach { attempt -> AttemptRow(attempt) }
+            else -> ListGroup { attempts.forEach { attempt -> AttemptRow(attempt) } }
         }
+    }
+}
+
+/** One level of the hero's picker: a white pill once picked, a faint white one otherwise. */
+@Composable
+private fun HeroLevelPill(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val haptic = rememberHaptic()
+    Box(
+        modifier = modifier.clip(CircleShape)
+            .background(if (selected) Color.White else Color.White.copy(alpha = 0.2f))
+            .clickable { haptic(Haptic.Tick); onClick() }
+            .padding(vertical = 9.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = text,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            color = if (selected) Color(0xFF1E1A1C) else Color.White,
+            maxLines = 1
+        )
     }
 }
 
@@ -290,54 +338,57 @@ private fun PassPredictorSection(attempts: List<ExamAttempt>) {
         "From your last ${PassPredictor.Window} mock exams at each level, the newest counting most, " +
                 "on the JLPT's scale: each part out of 60 and a minimum of ${JlptScale.partMinimum} in every part."
     )
-    predictions.forEach { prediction ->
-        val parts = prediction.parts.joinToString(" · ") { part ->
-            val score = part.points?.let { "$it/${part.max}" } ?: "not tested"
-            val low = if (part.underMinimum) " (under ${part.minimum})" else ""
-            "${part.label} $score$low"
-        }
-        val total = if (prediction.untested.isEmpty()) {
-            "${prediction.total} of ${JlptScale.max}, pass ${prediction.passTotal}"
-        } else {
-            "${prediction.total} of ${prediction.testedMax} tested, about ${prediction.needed} needed"
-        }
-        val mocks = if (prediction.mocks == 1) "1 mock" else "${prediction.mocks} mocks"
-        val likely = prediction.chance == PassChance.Likely
-        ExamRows {
-            PartRow(
+    ListGroup {
+        predictions.forEach { prediction ->
+            val parts = prediction.parts.joinToString(" · ") { part ->
+                val score = part.points?.let { "$it/${part.max}" } ?: "not tested"
+                val low = if (part.underMinimum) " (under ${part.minimum})" else ""
+                "${part.label} $score$low"
+            }
+            val total = if (prediction.untested.isEmpty()) {
+                "${prediction.total} of ${JlptScale.max}, pass ${prediction.passTotal}"
+            } else {
+                "${prediction.total} of ${prediction.testedMax} tested, about ${prediction.needed} needed"
+            }
+            val mocks = if (prediction.mocks == 1) "1 mock" else "${prediction.mocks} mocks"
+            val likely = prediction.chance == PassChance.Likely
+            ListRow(
                 glyph = prediction.level.label,
                 title = "${prediction.level.label} · ${prediction.chance.label}",
                 detail = "$total · $parts · $mocks",
-                tint = levelTint(prediction.level.label),
+                color = levelTint(prediction.level.label).block,
+                value = "${prediction.total}",
                 state = if (likely) TileState.Done else TileState.Open
             )
         }
     }
 }
 
+/** A finished test: its percentage big, and pass or fail as a small stamp. */
 @Composable
 private fun AttemptRow(attempt: ExamAttempt) {
     val date = Instant.fromEpochMilliseconds(attempt.finishedAt)
         .toLocalDateTime(TimeZone.currentSystemDefault()).date.courseFormat()
     val level = JlptLevel.of(attempt.levelNumber).label
-    ExamRows {
-        PartRow(
-            glyph = level,
-            title = "${attempt.title} · ${attempt.percent}%",
-            detail = "${attempt.correct}/${attempt.total} · ${if (attempt.passed) "Passed" else "Not passed"} · $date",
-            tint = levelTint(level),
-            state = if (attempt.passed) TileState.Done else TileState.Open
-        )
-    }
-}
-
-/** Colourful rows on the page's margin, a little apart. */
-@Composable
-private fun ExamRows(content: @Composable () -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 5.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) { content() }
+    val verdict = if (attempt.passed) MaterialTheme.extraColorScheme.success else MaterialTheme.colorScheme.error
+    ListRow(
+        glyph = level,
+        title = attempt.title,
+        detail = "${attempt.correct}/${attempt.total} · $date",
+        color = levelTint(level).block,
+        value = "${attempt.percent}%",
+        trailing = {
+            Text(
+                text = if (attempt.passed) "Passed" else "Not passed",
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                color = verdict,
+                maxLines = 1,
+                modifier = Modifier.clip(CircleShape).background(verdict.copy(alpha = 0.16f))
+                    .padding(horizontal = 10.dp, vertical = 4.dp)
+            )
+        }
+    )
 }
 
 @Composable
@@ -446,60 +497,41 @@ private fun CustomTestSheet(listeningAt: (JlptLevel) -> Boolean, onDismiss: () -
     PullUpSheet(onDismiss = onDismiss, title = "Custom test") {
 
         SetupLabel("Level")
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             JlptLevel.entries.forEach { option ->
-                FilterChip(
-                    selected = level == option, onClick = { level = option },
-                    label = { Text(option.label) }, colors = levelChipColors(option)
-                )
+                ChoicePill(option.label, level == option, levelTint(option.label).block) { level = option }
             }
         }
 
         SetupLabel("Parts")
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             parts.forEach { section ->
                 val on = section in sections
-                FilterChip(
-                    selected = on,
-                    // At least one part stays on.
-                    onClick = { if (on) { if (chosen.size > 1) sections.remove(section) } else sections.add(section) },
-                    label = { Text(section.label) },
-                    // Each part in its own colour, as in the test.
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = section.tint.soft,
-                        selectedLabelColor = section.tint.color
-                    )
-                )
+                // At least one part stays on; each part in its own colour, as in the test.
+                ChoicePill(section.label, on, section.tint.block) {
+                    if (on) { if (chosen.size > 1) sections.remove(section) } else sections.add(section)
+                }
             }
         }
 
         SetupLabel("Questions")
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(10, 20, 30, 50).forEach { option ->
-                FilterChip(
-                    selected = count == option, onClick = { count = option },
-                    label = { Text("$option") }, colors = courseChipColors()
-                )
+                ChoicePill("$option", count == option, accentBlockColor()) { count = option }
             }
         }
 
         SetupLabel("Timer")
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf<Int?>(null, 10, 20, 30, 45).forEach { option ->
-                FilterChip(
-                    selected = minutes == option, onClick = { minutes = option },
-                    label = { Text(option?.let { "$it min" } ?: "Off") }, colors = courseChipColors()
-                )
+                ChoicePill(option?.let { "$it min" } ?: "Off", minutes == option, accentBlockColor()) { minutes = option }
             }
         }
 
         SetupLabel("Questions from")
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             ExamPool.entries.forEach { option ->
-                FilterChip(
-                    selected = pool == option, onClick = { pool = option },
-                    label = { Text(option.label) }, colors = courseChipColors()
-                )
+                ChoicePill(option.label, pool == option, accentBlockColor()) { pool = option }
             }
         }
         Text(pool.detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -533,6 +565,23 @@ private fun CustomTestSheet(listeningAt: (JlptLevel) -> Boolean, onDismiss: () -
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
         ) { Text("Start the test") }
     }
+}
+
+/** One choice of the custom test: a pill, solid in its colour once picked. */
+@Composable
+private fun ChoicePill(text: String, selected: Boolean, color: Color, onClick: () -> Unit) {
+    val haptic = rememberHaptic()
+    Text(
+        text = text,
+        fontSize = 15.sp,
+        fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+        color = if (selected) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 1,
+        modifier = Modifier.clip(CircleShape)
+            .background(if (selected) color else MaterialTheme.colorScheme.surfaceContainerHighest)
+            .clickable { haptic(Haptic.Tick); onClick() }
+            .padding(horizontal = 18.dp, vertical = 9.dp)
+    )
 }
 
 @Composable

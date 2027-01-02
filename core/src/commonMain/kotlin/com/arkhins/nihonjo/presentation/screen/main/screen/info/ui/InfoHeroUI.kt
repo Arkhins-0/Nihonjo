@@ -10,10 +10,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
@@ -38,13 +38,16 @@ import org.koin.compose.koinInject
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.SpeakText
 import com.arkhins.nihonjo.core.speech.SpeechAvailability
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 
 /*
- * The coloured top of a word, kanji or kana page, in the part's soft colour:
- * back on the left, Add on the right, then the item itself set big and centred.
+ * The top of a word, kanji or kana page: the back arrow (and a small action) on the page, then one
+ * solid block in the part's colour holding the item itself, with white text on it.
  */
 
 @Composable
@@ -55,14 +58,9 @@ fun InfoHero(
     actions: @Composable RowScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Column(
-        modifier = modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))
-            .background(tint.soft)
-            .padding(bottom = 22.dp)
-    ) {
+    Column(modifier = modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 4.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -77,57 +75,56 @@ fun InfoHero(
             Spacer(Modifier.weight(1f))
             actions()
         }
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+        HeroBlock(
+            color = tint.block,
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
             content = content
         )
     }
 }
 
-/** A light pill on the hero, like "+ Add" or "Jisho". */
+/** A secondary pill on a solid block: a light tint of white with white words, like "Jisho". */
 @Composable
-fun HeroPill(
+fun GhostPill(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     icon: (@Composable (Color) -> Unit)? = null
 ) {
     val haptic = rememberHaptic()
-    val content = MaterialTheme.colorScheme.onSurface
     Row(
         modifier = modifier.clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.72f))
+            .background(Color.White.copy(alpha = 0.22f))
             .clickable { haptic(Haptic.Tick); onClick() }
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Text(text = text, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = content)
-        icon?.invoke(content)
+        Text(text = text, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = Color.White)
+        icon?.invoke(Color.White)
     }
 }
 
-/** A small fact on the hero: the level, part of speech, strokes. */
+/** A small fact on the block: the part of speech, the kana system. */
 @Composable
-fun HeroChip(text: String, color: Color = MaterialTheme.colorScheme.onSurface) {
+fun HeroChip(text: String) {
     Text(
         text = text,
         fontSize = 12.sp,
         fontWeight = FontWeight.Bold,
-        color = color,
+        color = Color.White,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier.clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.75f))
-            .padding(horizontal = 10.dp, vertical = 4.dp)
+            .background(Color.White.copy(alpha = 0.22f))
+            .padding(horizontal = 11.dp, vertical = 5.dp)
     )
 }
 
-/** "▶ Listen" filled in the part's colour; "■ Stop" while it speaks. Hidden without a voice. */
+/** "▶ Listen" as a ghost pill; "■ Stop" while it speaks. Hidden without a voice. */
 @Composable
-fun ListenPill(text: SpeakText, tint: StudyTint, label: String = "Listen") {
+fun ListenPill(text: SpeakText, label: String = "Listen") {
     val speech = koinInject<JapaneseSpeech>()
     val availability = speech.availability.collectAsState()
     if (availability.value != SpeechAvailability.Ready || text.isBlank) return
@@ -141,9 +138,10 @@ fun ListenPill(text: SpeakText, tint: StudyTint, label: String = "Listen") {
 
     Row(
         modifier = Modifier.clip(CircleShape)
-            .background(tint.color)
+            .background(Color.White.copy(alpha = 0.22f))
             .clickable { haptic(Haptic.Tick); speech.toggle(text) }
-            .padding(start = 12.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+            .heightIn(min = 48.dp)
+            .padding(start = 12.dp, end = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -151,18 +149,18 @@ fun ListenPill(text: SpeakText, tint: StudyTint, label: String = "Listen") {
             imageVector = if (isSpeaking) Icons.Default.Stop else Icons.Default.PlayArrow,
             contentDescription = null,
             tint = Color.White,
-            modifier = Modifier.size(18.dp)
+            modifier = Modifier.size(20.dp)
         )
         Text(
             text = if (isSpeaking) "Stop" else label,
-            fontSize = 13.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = Color.White
         )
     }
 }
 
-/** A round play button filled with [color], for a sentence card. Hidden without a voice. */
+/** A round play button filled with [color] (a block colour), for a sentence. Hidden without a voice. */
 @Composable
 fun TintedPlayButton(text: SpeakText, color: Color, size: Dp = 34.dp) {
     val speech = koinInject<JapaneseSpeech>()

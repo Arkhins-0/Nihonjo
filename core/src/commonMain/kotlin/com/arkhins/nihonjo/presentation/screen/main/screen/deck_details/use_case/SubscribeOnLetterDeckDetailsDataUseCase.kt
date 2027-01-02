@@ -9,18 +9,22 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import com.arkhins.nihonjo.core.RefreshableData
 import com.arkhins.nihonjo.core.app_data.AppDataRepository
+import com.arkhins.nihonjo.core.course.currentStudyDate
 import com.arkhins.nihonjo.core.logger.Logger
 import com.arkhins.nihonjo.core.refreshableDataFlow
 import com.arkhins.nihonjo.core.srs.LetterPracticeType
 import com.arkhins.nihonjo.core.srs.LetterSrsDeck
 import com.arkhins.nihonjo.core.srs.LetterSrsManager
 import com.arkhins.nihonjo.core.srs.SrsCardData
+import com.arkhins.nihonjo.core.time.TimeUtils
+import com.arkhins.nihonjo.core.user_data.preferences.PreferencesContract
 import com.arkhins.nihonjo.presentation.LifecycleState
 import com.arkhins.nihonjo.presentation.common.ScreenLetterPracticeType
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.DeckDetailsData
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.DeckDetailsItemData
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.DeckDetailsScreenConfiguration
 import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.PracticeItemSummary
+import com.arkhins.nihonjo.presentation.screen.main.screen.deck_details.data.deckItemStatus
 import kotlin.coroutines.CoroutineContext
 import kotlin.time.measureTime
 
@@ -34,6 +38,8 @@ interface SubscribeOnDeckDetailsDataUseCase {
 class DefaultSubscribeOnDeckDetailsDataUseCase(
     private val letterSrsManager: LetterSrsManager,
     private val appDataRepository: AppDataRepository,
+    private val appPreferences: PreferencesContract.AppPreferences,
+    private val timeUtils: TimeUtils,
     private val coroutineContext: CoroutineContext = Dispatchers.IO
 ) : SubscribeOnDeckDetailsDataUseCase {
 
@@ -71,17 +77,25 @@ class DefaultSubscribeOnDeckDetailsDataUseCase(
         Logger.d("timeToGetDeckInfo[$timeToGetDeckInfo]")
 
         val timeZone = TimeZone.currentSystemDefault()
+        val today = currentStudyDate(appPreferences, timeUtils)
 
         val items = deck.items.mapIndexed { index, character ->
 
             val writingCardData = writingMap.getValue(character)
+            // One status on both tabs (see deckItemStatus). The first review card of a kanji
+            // comes the day after it was written, as in the course.
+            val shownStatus = deckItemStatus(
+                learn = writingCardData.status,
+                review = readingMap.getValue(character).status,
+                firstReviewWaits = writingCardData.firstReviewSrsDate != today
+            )
             val writingSummary = PracticeItemSummary(
                 firstReviewDate = writingCardData.firstReview?.toLocalDateTime(timeZone),
                 lastReviewDate = writingCardData.lastReview?.toLocalDateTime(timeZone),
                 expectedReviewDate = writingCardData.expectedReviewDate,
                 lapses = writingCardData.lapses,
                 repeats = writingCardData.repeats,
-                srsItemStatus = writingCardData.status
+                srsItemStatus = shownStatus
             )
 
             val readingCardData = readingMap.getValue(character)
@@ -91,7 +105,7 @@ class DefaultSubscribeOnDeckDetailsDataUseCase(
                 expectedReviewDate = readingCardData.expectedReviewDate,
                 lapses = readingCardData.lapses,
                 repeats = readingCardData.repeats,
-                srsItemStatus = readingCardData.status
+                srsItemStatus = shownStatus
             )
 
             DeckDetailsItemData.LetterData(

@@ -13,6 +13,8 @@ import com.arkhins.nihonjo.core.app_data.AppDataRepository
 import com.arkhins.nihonjo.core.japanese.CharacterClassification
 import com.arkhins.nihonjo.core.japanese.isKanji
 import com.arkhins.nihonjo.core.srs.DailyLeftover
+import com.arkhins.nihonjo.core.srs.FirstQuizzesPerDay
+import com.arkhins.nihonjo.core.srs.paceFirstQuizzes
 import com.arkhins.nihonjo.core.srs.DefaultPracticeLimit
 import com.arkhins.nihonjo.core.srs.SrsDeckProgress
 import com.arkhins.nihonjo.core.srs.DailyLimitManager
@@ -257,6 +259,19 @@ class CourseManager(
     /** The kana of each word of the deck last read by [wordWritings], by card id. */
     private var wordKanaCache: Map<Long, String> = emptyMap()
 
+    /** The kanji form of every word of the course's word decks (null for kana-only), by card id. */
+    private var courseWordKanjiCache: Pair<List<Pair<Long, Int>>, Map<Long, String?>>? = null
+
+    /** [decks]: the id and size of each word deck of the course; read again when either changes. */
+    private suspend fun courseWordKanji(decks: List<Pair<Long, Int>>): Map<Long, String?> {
+        courseWordKanjiCache?.let { (key, map) -> if (key == decks) return map }
+        val ids = decks.map { it.first }.toSet()
+        val map = vocabRepository.getAllCards().filter { it.deckId in ids }
+            .associate { it.cardId to it.data.kanjiReading }
+        courseWordKanjiCache = decks to map
+        return map
+    }
+
     private suspend fun wordWritings(deckId: Long, deckSize: Int): Map<Long, String?> {
         wordWritingsCache?.let { (id, size, map) -> if (id == deckId && size == deckSize) return map }
         val cards = vocabRepository.getAllCards().filter { it.deckId == deckId }
@@ -273,6 +288,9 @@ class CourseManager(
         /** Words learned in kana brought back in a day to be taught again with their kanji. */
         const val KanjiAgainPerDay = 10
 
+        /** A new kanji is taught ahead of its theme when it opens at least this many waiting words. */
+        const val MinWordsOpened = 2
+
         /** Example sentences in a day's unit. */
         const val UnitSentenceCount = 3
 
@@ -287,6 +305,29 @@ class CourseManager(
     @Volatile
     private var repairingDecks = false
 
+    private var wordDecksTidied = false
+
+    /**
+     * Once each time the app runs: a course word deck drops a card that a corrected dictionary list
+     * no longer has, where the same word is in the deck with the right entry (see [supersededCards]).
+     * A course deck is made once from the list, so a fix to the list doesn't reach it by itself.
+     */
+    private suspend fun tidyWordDecks(settings: CourseSettings, levels: List<JlptLevel>) {
+        if (wordDecksTidied) return
+        wordDecksTidied = true
+        runCatching {
+            val cards = vocabRepository.getAllCards().groupBy { it.deckId }
+            for (level in levels) {
+                val deck = cards[settings.vocabDeckIds[level.number]] ?: continue
+                val listed = appDataRepository.getImportDeckWords(level.dbValue).map { it.id }.toSet()
+                supersededCards(
+                    deck = deck.map { DeckWord(it.cardId, it.data.kanjiReading, it.data.kanaReading, it.data.dictionaryId) },
+                    listed = listed
+                ).forEach { vocabRepository.deleteCard(it) }
+            }
+        }
+    }
+
     /** Today's plan and progress, or null when no course is running. */
     suspend fun dashboard(): CourseDashboard? = withContext(Dispatchers.IO) {
         content.kanjiOrder()
@@ -294,6 +335,8 @@ class CourseManager(
         val target = JlptLevel.of(settings.targetLevel)
         val examDate = LocalDate.parse(settings.examDate)
         val levels = settings.levels
+
+        tidyWordDecks(settings, levels)
 
         val letterData = letterSrsManager.getDecks()
         val vocabData = vocabSrsManager.getDecks()
@@ -409,12 +452,21 @@ class CourseManager(
         val vocabCourseDecks = levels.mapNotNull { settings.vocabDeckIds[it.number]?.let(vocabDecks::get) }
             .sortedByDescending { it.position }
 
+        // A course word with a kanji not learned yet is learned in kana, and the quiz leaves it out
+        // until every kanji of it is learned (CourseWordView.isKanaForNow, the same rule). It is no
+        // review until then: counted, the Study page showed 221 words to review over a session of 19,
+        // and the pile of them held new cards back as a catch-up day.
+        val knownNow: Set<Char> = knownKanji.get().orEmpty()
+        val wordKanji = courseWordKanji(vocabCourseDecks.map { it.id to it.items.size })
+        fun waitsForKanji(cardId: Long): Boolean = wordKanji[cardId]?.hasUnmetKanji(knownNow) == true
+
         // Words are learned on flashcards and reviewed in the reading quiz. A word learned on a
         // flashcard gets its first quiz when that flashcard comes due (a day after the lesson),
         // so words learned before the quiz took over come over at the pace they were due anyway.
         fun SrsDeckData<VocabPracticeType, Long>.firstWordQuizzes(): List<Long> {
             val learned = progressMap[VocabPracticeType.Flashcard]?.due.orEmpty().toSet()
-            return progressMap[VocabPracticeType.ReadingPicker]?.new.orEmpty().filter { it in learned }
+            return progressMap[VocabPracticeType.ReadingPicker]?.new.orEmpty()
+                .filter { it in learned && !waitsForKanji(it) }
         }
         val letterCurrentDeck = settings.letterDeckIds[currentLevel.number]?.let(letterDecks::get)
         val vocabCurrentDeck = settings.vocabDeckIds[currentLevel.number]?.let(vocabDecks::get)
@@ -447,7 +499,8 @@ class CourseManager(
             deck.progressMap[LetterPracticeType.Reading]?.due.orEmpty().size +
                     (if (settings.writes) deck.progressMap[LetterPracticeType.Writing]?.due.orEmpty().size else 0)
         } + vocabCourseDecks.sumOf { deck ->
-            (deck.progressMap[VocabPracticeType.ReadingPicker]?.due.orEmpty() + deck.firstWordQuizzes()).distinct().size
+            (deck.progressMap[VocabPracticeType.ReadingPicker]?.due.orEmpty().filterNot { waitsForKanji(it) } +
+                    deck.firstWordQuizzes()).distinct().size
         }
         // Grammar is learned once and never reviewed, so new grammar adds no reviews.
         val newPerDay = plan.kanjiPerDay * (if (settings.writes) 2 else 1) + plan.vocabPerDay
@@ -484,7 +537,7 @@ class CourseManager(
         val metKanji: Set<Char> = letterData.decks.asSequence()
             .flatMap { deck -> deck.progressMap.values.asSequence().flatMap { it.done.asSequence() + it.due.asSequence() } }
             .mapNotNull { it.singleOrNull() }
-            .toSet() + skippedLevelKanji(settings) + knownKanji.get().orEmpty()
+            .toSet() + skippedLevelKanji(settings) + knownNow
 
         // A passage opens once 95% of its kanji are met (see kanjiToGoBeforeReading). Only the
         // kanji of this level and the easier ones count; harder ones are read from their furigana.
@@ -504,10 +557,25 @@ class CourseManager(
         ) emptyList() else unreadReadingList
             .map { kanjiThatOpenReading(it.second.text, metKanji, levelKanji + metKanji) }
             .minByOrNull { it.size }.orEmpty().map { it.toString() }
+        // Kanji that open words. A word learned in kana waits for the kanji it lacks; a kanji that
+        // is the last one missing in several of them is taught ahead of its theme, the one that
+        // opens the most first, so the pile of waiting words goes down and each of those kanji is
+        // met together with words already known by ear. The rest keep the order of their themes.
+        val learnedWords: Set<Long> = vocabCourseDecks.flatMap { deck ->
+            listOf(VocabPracticeType.Flashcard, VocabPracticeType.ReadingPicker).flatMap { type ->
+                deck.progressMap[type]?.let { it.done + it.due }.orEmpty()
+            }
+        }.toSet()
+        val opensWords: Map<Char, Int> = wordsOpenedBy(
+            waiting = learnedWords.mapNotNull { wordKanji[it] }.filter { it.hasUnmetKanji(knownNow) },
+            known = knownNow
+        )
+        fun opened(letter: String): Int = letter.singleOrNull()?.let(opensWords::get) ?: 0
         fun SrsDeckData<LetterPracticeType, String>.courseNew(): List<String> {
             val new = learnNew()
             val first = readingFirst.filter { it in new }
-            return first + new.filterNot { it in first }
+            val openers = new.filter { it !in first && opened(it) >= MinWordsOpened }.sortedByDescending(::opened)
+            return first + openers + new.filterNot { it in first || it in openers }
         }
 
         // New cards come from the current level only; reviews from every course level.
@@ -578,14 +646,27 @@ class CourseManager(
         // Word reviews, in the reading quiz: those due, up to the day's limit, and each learned word's
         // first quiz. The limit counts only quiz cards already due, so the first quizzes come on top
         // of it: cut to it, a word learned yesterday never got its quiz while nothing else was due.
+        // They have a pace of their own, FirstQuizzesPerDay, the oldest first: all at once it was 282
+        // in a day, and a whole batch again each time a kanji freed the words waiting for it. Each
+        // "Study more" adds a day's worth. ComingUp paces them the same way for the charts.
+        val firstQuizDays: Map<Long, LocalDate> = paceFirstQuizzes(
+            due = vocabCourseDecks.flatMap { deck ->
+                val flashcards = deck.progressMap[VocabPracticeType.Flashcard]?.itemsData
+                deck.firstWordQuizzes().map { it to (flashcards?.get(it)?.expectedReviewDate ?: today) }
+            }.toMap(),
+            today = today,
+            leftToday = FirstQuizzesPerDay * dayShare -
+                    vocabCourseDecks.sumOf { it.progressMap[VocabPracticeType.ReadingPicker]?.newStartedToday ?: 0 }
+        )
         val vocabReview = VocabPracticeType.ReadingPicker.let { type ->
             val left = vocabData.dailyProgress.leftoversByPracticeTypeMap[type]
             val reviews = vocabCourseDecks.flatMap { deck ->
-                deck.progressMap[type]?.dailyDue.orEmpty().map { it to deck.id }
+                deck.progressMap[type]?.dailyDue.orEmpty().filterNot { waitsForKanji(it) }.map { it to deck.id }
             }.distinctBy { it.first }.take(left?.due ?: Int.MAX_VALUE)
             val reviewed = reviews.map { it.first }.toSet()
             val firstQuizzes = vocabCourseDecks.flatMap { deck -> deck.firstWordQuizzes().map { it to deck.id } }
-                .filter { it.first !in reviewed }.distinctBy { it.first }
+                .filter { it.first !in reviewed && firstQuizDays[it.first] == today }.distinctBy { it.first }
+                .sortedBy { it.first }
             TodayCards(new = emptyList(), due = reviews + firstQuizzes)
         }
 

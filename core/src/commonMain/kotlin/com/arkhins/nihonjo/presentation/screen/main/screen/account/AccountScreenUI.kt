@@ -5,6 +5,17 @@ import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.PartCard
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseTonalButton
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.GlyphTile
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.tintCard
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.font.FontWeight
@@ -125,10 +136,31 @@ fun AccountScreenSignedOut(
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
 
-        Text(
-            text = resolveString { account.loggedOutMessage },
-            modifier = Modifier.weight(1f).fillMaxWidth().wrapContentSize()
-        )
+        HeroBlock(
+            color = accentBlockColor(),
+            art = "人",
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
+        ) {
+            BlockEyebrow("Account")
+            Text(
+                text = "Signed out",
+                fontSize = 34.sp,
+                lineHeight = 38.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.8).sp,
+                color = Color.White,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+            Text(
+                text = resolveString { account.loggedOutMessage },
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White.copy(alpha = 0.88f),
+                modifier = Modifier.padding(top = 8.dp)
+            )
+        }
+
+        Spacer(Modifier.weight(1f))
 
         InvertedButton(
             onClick = startSignIn,
@@ -196,7 +228,7 @@ fun AccountScreenSignedIn(
                 text = shownMessage,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 6.dp)
+                modifier = Modifier.padding(horizontal = EditorialMargin, vertical = 10.dp)
             )
         }
 
@@ -272,6 +304,7 @@ private fun AccountOptionsSheet(
                 eyebrow = email,
                 topPadding = 0.dp
             )
+            ListGroup {
             if (changeName != null) AccountOptionRow(
                 glyph = "名",
                 title = "Change name",
@@ -281,7 +314,7 @@ private fun AccountOptionsSheet(
             if (changePhoto != null) AccountOptionRow(
                 glyph = "顔",
                 title = "Change photo",
-                detail = "Pick a photo from this phone",
+                detail = "Pick a photo from this device",
                 onClick = { closeThen(changePhoto) }
             )
             if (removePhoto != null) AccountOptionRow(
@@ -309,6 +342,7 @@ private fun AccountOptionsSheet(
                 danger = true,
                 onClick = { closeThen(deleteAccount) }
             )
+            }
         }
     }
 }
@@ -332,7 +366,6 @@ data class AccountProfile(
 @OptIn(org.jetbrains.compose.resources.ExperimentalResourceApi::class)
 @Composable
 private fun ProfileCard(email: String, profile: AccountProfile, onOptions: () -> Unit) {
-    val tint = StudyTint.Words
     val shown = profile.name.ifBlank { email.substringBefore("@") }
     val league = org.koin.compose.koinInject<com.arkhins.nihonjo.core.league.LeagueManager>()
     val photo by androidx.compose.runtime.produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, profile.photo) {
@@ -342,57 +375,63 @@ private fun ProfileCard(email: String, profile: AccountProfile, onOptions: () ->
             }
         }
     }
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin, vertical = 8.dp)
-            .clip(RoundedCornerShape(24.dp))
-            .background(tint.soft)
-            .padding(start = 18.dp, top = 16.dp, bottom = 16.dp, end = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    val soft = Color.White.copy(alpha = 0.82f)
+    HeroBlock(
+        color = accentBlockColor(),
+        art = "人",
+        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp, vertical = 8.dp)
     ) {
-        val avatar = Modifier.size(60.dp).clip(androidx.compose.foundation.shape.CircleShape)
-        val image = photo
-        if (image != null) {
-            androidx.compose.foundation.Image(
-                bitmap = image,
-                contentDescription = "Your photo",
-                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                modifier = avatar
-            )
-        } else {
-            androidx.compose.foundation.layout.Box(avatar.background(tint.color), contentAlignment = Alignment.Center) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            val avatar = Modifier.size(64.dp).clip(androidx.compose.foundation.shape.CircleShape)
+            val image = photo
+            if (image != null) {
+                androidx.compose.foundation.Image(
+                    bitmap = image,
+                    contentDescription = "Your photo",
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    modifier = avatar
+                )
+            } else {
+                androidx.compose.foundation.layout.Box(
+                    avatar.background(Color.White.copy(alpha = 0.22f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = shown.take(1).uppercase(),
+                        color = Color.White,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+            }
+            Column(Modifier.weight(1f)) {
+                BlockEyebrow("Signed in")
                 Text(
-                    text = shown.take(1).uppercase(),
-                    color = androidx.compose.ui.graphics.Color.White,
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.ExtraBold
+                    shown, fontSize = 26.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold,
+                    letterSpacing = (-0.6).sp, color = Color.White, maxLines = 1
                 )
             }
-        }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(shown, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.ExtraBold,
-                color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
-            Text(email, style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-            val how = when {
-                profile.hasGoogle && profile.hasPassword -> "Google + Email"
-                profile.hasGoogle -> "Google"
-                profile.hasPassword -> "Email"
-                else -> null
+            IconButton(onClick = onOptions) {
+                Icon(Icons.Outlined.MoreVert, "Account options", tint = Color.White)
             }
-            if (how != null) Text(
-                text = how,
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
-                color = tint.color,
-                modifier = Modifier.padding(top = 4.dp).clip(RoundedCornerShape(8.dp))
-                    .background(MaterialTheme.colorScheme.surface)
-                    .padding(horizontal = 8.dp, vertical = 2.dp)
-            )
         }
-        IconButton(onClick = onOptions) {
-            Icon(Icons.Outlined.MoreVert, "Account options", tint = MaterialTheme.colorScheme.outline)
+        Text(email, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold, color = soft, maxLines = 1,
+            modifier = Modifier.padding(top = 14.dp))
+        val how = when {
+            profile.hasGoogle && profile.hasPassword -> "Google + Email"
+            profile.hasGoogle -> "Google"
+            profile.hasPassword -> "Email"
+            else -> null
         }
+        if (how != null) Text(
+            text = how,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+            modifier = Modifier.padding(top = 10.dp).clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.22f))
+                .padding(horizontal = 12.dp, vertical = 4.dp)
+        )
     }
 }
 
@@ -423,7 +462,7 @@ private fun NameSheet(current: String, onDismiss: () -> Unit, onSave: (String) -
                     else "2 to 24 letters or numbers; spaces, _ - and . are fine too")
                 },
                 isError = !valid,
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(18.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             InvertedButton(
@@ -442,28 +481,43 @@ private fun AccountOptionRow(
     onClick: () -> Unit,
     danger: Boolean = false
 ) {
+    ListRow(
+        glyph = glyph,
+        title = title,
+        detail = detail,
+        color = if (danger) StudyTint.Kanji.block else StudyTint.Skill.block,
+        onClick = onClick
+    )
+}
+
+/** A problem or a stop: a faint red card with its glyph 注, the words, and an action mark if it has one. */
+@Composable
+private fun IssueCard(
+    title: String,
+    message: String,
+    onClick: (() -> Unit)? = null,
+    trailing: (@Composable () -> Unit)? = null
+) {
     Row(
         modifier = Modifier.fillMaxWidth()
-            .clickable(onClick)
-            .padding(horizontal = EditorialMargin, vertical = 10.dp),
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 6.dp)
+            .tintCard(StudyTint.Kanji.color, RoundedCornerShape(26.dp))
+            .then(if (onClick != null) Modifier.clickable(onClick) else Modifier)
+            .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        KanjiTile(glyph, if (danger) TileState.Locked else TileState.Open)
+        GlyphTile("注", StudyTint.Kanji.block, 44.dp)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
-            )
-            Text(
-                text = detail,
+                text = message,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        Icon(Icons.Rounded.ChevronRight, null, Modifier.size(22.dp), MaterialTheme.colorScheme.outline)
+        trailing?.invoke()
     }
 }
 
@@ -509,12 +563,7 @@ fun AccountScreenSignOutBlocked(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
 
-        PartCard(
-            glyph = "注",
-            title = "Couldn't sign out",
-            detail = message,
-            tint = StudyTint.Kanji
-        )
+        IssueCard(title = "Couldn't sign out", message = message)
 
         Spacer(modifier = Modifier.weight(1f))
 
@@ -571,13 +620,11 @@ private fun IssueListItem(
         }
     }
 
-    // A problem with the account: a red card, its glyph 注, and the sign-in arrow when that fixes it,
-    // white on a solid red circle like the tick on a done part.
-    PartCard(
-        glyph = "注",
+    // A problem with the account: a faint red card, and the sign-in arrow when that fixes it,
+    // white on a solid red circle.
+    IssueCard(
         title = title,
-        detail = message,
-        tint = StudyTint.Kanji,
+        message = message,
         onClick = action,
         trailing = if (trailingIcon == null) null else {
             {
@@ -586,7 +633,7 @@ private fun IssueListItem(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.size(32.dp)
                         .clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(StudyTint.Kanji.color)
+                        .background(StudyTint.Kanji.block)
                 ) {
                     Icon(icon, null, Modifier.size(18.dp), androidx.compose.ui.graphics.Color.White)
                 }

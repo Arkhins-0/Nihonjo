@@ -235,6 +235,12 @@ class AppPreferences(
         initialValue = { false }
     )
 
+    override val accentColor: SuspendedProperty<String> = createProperty(
+        type = StringSuspendedPropertyType,
+        key = "accent_color",
+        initialValue = { "rose" }
+    )
+
     override val courseSettings: SuspendedProperty<CourseSettings?> = createNullableProperty(
         type = jsonPojoSuspendedPropertyType(),
         key = "course_settings",

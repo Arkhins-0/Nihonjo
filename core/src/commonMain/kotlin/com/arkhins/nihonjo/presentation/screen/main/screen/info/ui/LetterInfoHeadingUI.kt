@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -38,18 +39,24 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filter
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.levelTint
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import com.arkhins.nihonjo.presentation.common.resolveString
 import com.arkhins.nihonjo.presentation.common.resources.icon.Copy
 import com.arkhins.nihonjo.presentation.common.resources.icon.ExtraIcons
@@ -59,6 +66,7 @@ import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
 import com.arkhins.nihonjo.presentation.common.ui.kanji.AnimatedKanji
 import com.arkhins.nihonjo.presentation.common.ui.kanji.KanjiBackground
 import com.arkhins.nihonjo.presentation.dialog.SaveLettersDialog
+import com.arkhins.nihonjo.core.kanji.AncientKanjiForms
 import com.arkhins.nihonjo.core.kanji.BookPicture
 import com.arkhins.nihonjo.core.kanji.KanjiBookPictures
 import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui.BookDescription
@@ -66,9 +74,9 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui.Bo
 import com.arkhins.nihonjo.presentation.screen.main.screen.info.LetterInfoData
 
 /*
- * The top of a kana or kanji page: a hero in the part's colour with the character
- * drawing itself, its meaning or romaji, and its facts as chips. Kanji get their
- * on and kun readings as two soft boxes under the hero.
+ * The top of a kana or kanji page: one solid block in the part's colour with the character
+ * drawing itself, its meaning or romaji big in white, and "Add to deck" as the main action.
+ * A kanji then has its key facts as figures on a plain card, and its readings as a grouped list.
  */
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -85,10 +93,10 @@ fun LetterInfoKanaHeading(data: LetterInfoData.Kana, onBack: () -> Unit) {
         character = data.character,
         strokes = data.strokes,
         onBack = onBack,
+        eyebrow = data.kanaSystem.resolveString().toString(),
         title = readings.joinToString(" · "),
         facts = listOf(
-            Pair<String, StudyTint?>(data.kanaSystem.resolveString().toString(), null),
-            Pair<String, StudyTint?>(resolveString { info.strokesMessage(data.strokes.size) }.toString(), null)
+            resolveString { info.strokesMessage(data.strokes.size) }.toString()
         )
     )
 
@@ -98,17 +106,9 @@ fun LetterInfoKanaHeading(data: LetterInfoData.Kana, onBack: () -> Unit) {
 @Composable
 fun LetterInfoKanjiHeading(data: LetterInfoData.Kanji, onBack: () -> Unit) {
 
-    val levelLabel = data.jlptLevel?.let { "N$it" }
-    val facts: List<Pair<String, StudyTint?>> = listOfNotNull(
-        levelLabel?.let { Pair<String, StudyTint?>(it, levelTint(it)) },
-        Pair<String, StudyTint?>(resolveString { info.strokesMessage(data.strokes.size) }.toString(), null),
-        data.grade?.let { Pair<String, StudyTint?>(resolveString { info.gradeMessage(it) }.toString(), null) },
-        data.frequency?.let { Pair<String, StudyTint?>(resolveString { info.frequencyMessage(it) }.toString(), null) }
-    )
-
     // The book's picture, where a book has the kanji (Look and Learn first, else Pict-O-Graphix), as in its lesson.
     val bookPicture by produceState<BookPicture?>(null, data.character) {
-        value = KanjiBookPictures.of(data.character).firstOrNull()
+        value = KanjiBookPictures.of(data.character).firstOrNull() ?: AncientKanjiForms.of(data.character)
     }
 
     Column {
@@ -117,11 +117,13 @@ fun LetterInfoKanjiHeading(data: LetterInfoData.Kanji, onBack: () -> Unit) {
             character = data.character,
             strokes = data.strokes,
             onBack = onBack,
+            eyebrow = "Kanji",
             title = data.meanings.joinToString(", ").ifEmpty { null },
-            facts = facts,
+            facts = emptyList(),
             picture = bookPicture
         )
-        KanjiReadingBoxes(on = data.on, kun = data.kun)
+        KanjiFactsCard(data)
+        KanjiReadingGroups(on = data.on, kun = data.kun)
     }
 
 }
@@ -133,9 +135,11 @@ private fun HeroLayout(
     character: String,
     strokes: List<Path>,
     onBack: () -> Unit,
+    eyebrow: String,
     title: String?,
-    facts: List<Pair<String, StudyTint?>>,
-    /** A book's picture of the kanji: shown on the left with the drawn kanji on the right, the book's words under them. */
+    /** Small facts as pills on the block; a kanji shows its facts as figures instead. */
+    facts: List<String>,
+    /** A book's picture of the kanji: shown on the left with the drawn kanji on the right. */
     picture: BookPicture? = null
 ) {
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
@@ -150,46 +154,53 @@ private fun HeroLayout(
     InfoHero(
         tint = tint,
         onBack = onBack,
-        actions = {
-            CopyButton(character)
-            HeroPill(text = "+ Add", onClick = { showAddDialog = true })
-        }
+        actions = { CopyButton(character) }
     ) {
+        BlockEyebrow(eyebrow)
+        if (title != null) {
+            Text(
+                text = title,
+                fontSize = 30.sp,
+                lineHeight = 36.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.6).sp,
+                color = Color.White,
+                modifier = Modifier.padding(top = 2.dp)
+            )
+        }
         if (picture != null) {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 BookPictureImage(picture, character, Modifier.weight(1.3f))
                 AnimatableCharacter(strokes, tint, Modifier.weight(1f).aspectRatio(1f))
             }
-            picture.hint?.takeIf { it.isNotBlank() }?.let { BookDescription(it, tint) }
+            // The book's own words for the picture, under it in the same block.
+            picture.hint?.takeIf { it.isNotBlank() }?.let { hint ->
+                Box(Modifier.fillMaxWidth().padding(top = 14.dp)) { BookDescription(hint, tint, onBlock = true) }
+            }
         } else {
-            AnimatableCharacter(strokes, tint, Modifier.padding(top = 4.dp).size(150.dp))
-        }
-        if (title != null) {
-            Text(
-                text = title,
-                fontSize = 22.sp,
-                lineHeight = 28.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = (-0.3).sp,
-                color = MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center
+            AnimatableCharacter(
+                strokes, tint,
+                Modifier.padding(top = 16.dp).size(160.dp).align(Alignment.CenterHorizontally)
             )
         }
         if (facts.isNotEmpty()) {
             FlowRow(
-                modifier = Modifier.padding(top = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+                modifier = Modifier.padding(top = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                facts.forEach { (text, factTint) ->
-                    HeroChip(text, factTint?.color ?: MaterialTheme.colorScheme.onSurface)
-                }
+                facts.forEach { HeroChip(it) }
             }
         }
+        HeroPill(
+            text = "Add to deck",
+            onClick = { showAddDialog = true },
+            modifier = Modifier.padding(top = 18.dp)
+        )
     }
 }
 
@@ -199,7 +210,7 @@ private fun AnimatableCharacter(strokes: List<Path>, tint: StudyTint, modifier: 
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(28.dp))
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.55f))
+            .background(Color.White)
     ) {
         KanjiBackground(Modifier.fillMaxSize(), lineColor = tint.color.copy(alpha = 0.25f))
         AnimatedKanji(
@@ -211,42 +222,107 @@ private fun AnimatableCharacter(strokes: List<Path>, tint: StudyTint, modifier: 
     }
 }
 
-/** On and kun readings side by side on two soft boxes; a dash where there are none. */
+/** A kanji's key facts as big figures on one plain card, with what grade and frequency mean under them. */
 @Composable
-private fun KanjiReadingBoxes(on: List<String>, kun: List<String>) {
-    if (on.isEmpty() && kun.isEmpty()) return
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp).padding(top = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
+private fun KanjiFactsCard(data: LetterInfoData.Kanji) {
+    val level = data.jlptLevel?.let { "N$it" }
+    val grade = data.grade
+    val frequency = data.frequency
+    Column(
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp)
+            .padding(top = 10.dp)
+            .plainCard()
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        ReadingBox(resolveString { onyomi }, on, Modifier.weight(1f))
-        ReadingBox(resolveString { kunyomi }, kun, Modifier.weight(1f))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Figure(data.strokes.size.toString(), "Strokes", Modifier.weight(1f), size = 26.sp)
+            if (level != null) {
+                Figure(level, "JLPT", Modifier.weight(1f), color = levelTint(level).color, size = 26.sp)
+            }
+            if (grade != null) {
+                Figure(
+                    value = when {
+                        grade <= 6 -> grade.toString()
+                        grade <= 8 -> "JH"
+                        else -> "名"
+                    },
+                    label = "Grade",
+                    modifier = Modifier.weight(1f),
+                    size = 26.sp
+                )
+            }
+            if (frequency != null) {
+                Figure("#$frequency", "Frequency", Modifier.weight(1f), size = 26.sp)
+            }
+        }
+        if (grade != null) {
+            Text(
+                text = resolveString { info.gradeMessage(grade) }.toString(),
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        if (frequency != null) {
+            Text(
+                text = resolveString { info.frequencyMessage(frequency) }.toString(),
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
     }
 }
 
+/** On and kun readings as two rows of one list, the readings large; a dash where there are none. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ReadingBox(label: String, readings: List<String>, modifier: Modifier) {
-    Column(
-        modifier = modifier.clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(horizontal = 12.dp, vertical = 10.dp)
+private fun KanjiReadingGroups(on: List<String>, kun: List<String>) {
+    if (on.isEmpty() && kun.isEmpty()) return
+    EditorialSection(english = "Readings", japanese = "読")
+    ListGroup {
+        ReadingRow(resolveString { onyomi }, on)
+        ReadingRow(resolveString { kunyomi }, kun)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ReadingRow(label: String, readings: List<String>) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = label.uppercase(),
-            style = MaterialTheme.typography.labelSmall,
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 1.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = StudyTint.Kanji.color,
+            modifier = Modifier.width(48.dp)
         )
-        Text(
-            text = readings.joinToString("、").ifEmpty { "—" },
-            fontFamily = MaterialTheme.japaneseFontFamily,
-            fontSize = 17.sp,
-            lineHeight = 24.sp,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.padding(top = 2.dp)
-        )
+        if (readings.isEmpty()) {
+            Text(text = "—", fontSize = 22.sp, color = MaterialTheme.colorScheme.outline)
+        } else {
+            FlowRow(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                readings.forEach {
+                    Text(
+                        text = it,
+                        fontFamily = MaterialTheme.japaneseFontFamily,
+                        fontSize = 22.sp,
+                        lineHeight = 30.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        }
     }
 }
 

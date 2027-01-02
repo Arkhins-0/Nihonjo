@@ -37,6 +37,17 @@ import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialPage
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
 import com.arkhins.nihonjo.presentation.common.editorial.SoftNote
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBlock
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialProgressBar
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.tintCard
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
 import com.arkhins.nihonjo.presentation.common.editorial.softCard
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
@@ -83,40 +94,66 @@ fun NumbersScreen(mainNavigationState: MainNavigationState) {
                 questions = questions,
                 onAgain = { drill = NumberDrill.questions(questions.map { it.set }.distinct(), withListening = canSpeak) },
                 onDone = { drill = null },
-                modifier = Modifier.padding(horizontal = EditorialMargin)
+                modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
             )
             return@EditorialPage
         }
 
-        EditorialSection("Drill", "練習")
-        Column(
-            modifier = Modifier.padding(horizontal = EditorialMargin),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+        // What this is and how much there is; the pill drills all of it.
+        HeroBlock(
+            color = StudyTint.Skill.block,
+            art = "数",
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
         ) {
-            val choices = listOf("Everything" to allSets) +
-                    NumberKind.entries.map { kind -> kind.title to allSets.filter { it.kind == kind } }
-            choices.filter { it.second.isNotEmpty() }.forEach { (title, sets) ->
-                val tint = sets.map { it.kind }.distinct().singleOrNull()?.tint() ?: StudyTint.Grammar
-                DrillChoice(
-                    title = title,
-                    detail = sets.joinToString("  ") { it.title },
-                    tint = tint,
-                    onClick = {
-                        drillTitle = title
-                        drill = NumberDrill.questions(sets, withListening = canSpeak)
-                    }
-                )
+            BlockEyebrow("Drill")
+            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                Figure("${allSets.size}", "counters", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f), size = 38.sp)
+                Figure("${allSets.sumOf { it.items.size }}", "readings", color = Color.White, labelColor = Color.White.copy(alpha = 0.82f), size = 38.sp)
             }
             Text(
                 text = "Ten questions: pick the reading, and every third one listen and pick what was said.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = Color.White.copy(alpha = 0.9f),
+                modifier = Modifier.padding(top = 12.dp)
             )
+            if (allSets.isNotEmpty()) {
+                HeroPill("Drill everything", Modifier.padding(top = 16.dp)) {
+                    drillTitle = "Everything"
+                    drill = NumberDrill.questions(allSets, withListening = canSpeak)
+                }
+            }
+        }
+
+        EditorialSection("Choose a kind", "種類")
+        Column(
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            val kinds = NumberKind.entries.map { kind -> kind to allSets.filter { it.kind == kind } }
+                .filter { it.second.isNotEmpty() }
+            kinds.chunked(2).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    row.forEach { (kind, sets) ->
+                        ColorBlock(
+                            glyph = kind.glyph(),
+                            title = kind.title,
+                            detail = sets.joinToString("  ") { it.title },
+                            color = kind.tint().block,
+                            modifier = if (row.size == 1) Modifier.fillMaxWidth() else Modifier.weight(1f),
+                            figure = "${sets.sumOf { it.items.size }}",
+                            onClick = {
+                                drillTitle = kind.title
+                                drill = NumberDrill.questions(sets, withListening = canSpeak)
+                            }
+                        )
+                    }
+                }
+            }
         }
 
         EditorialSection("The readings", "読み方")
         Column(
-            modifier = Modifier.padding(horizontal = EditorialMargin),
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             allSets.forEach { set -> ReadingsCard(set) }
@@ -124,24 +161,11 @@ fun NumbersScreen(mainNavigationState: MainNavigationState) {
     }
 }
 
-@Composable
-private fun DrillChoice(title: String, detail: String, tint: StudyTint, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().softCard(tint).clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = tint.color)
-            Text(
-                detail,
-                style = MaterialTheme.typography.bodyMedium,
-                fontFamily = MaterialTheme.japaneseFontFamily,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-        Text("Start", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = tint.color)
-    }
+/** The kanji that stands for a kind of number. */
+private fun NumberKind.glyph(): String = when (this) {
+    NumberKind.Counters -> "個"
+    NumberKind.Dates -> "日"
+    NumberKind.Times -> "時"
 }
 
 /** One counter: what it counts, its rule, and each number with its reading; tap one to hear it. */
@@ -151,7 +175,7 @@ private fun ReadingsCard(set: NumberSet) {
     val speech = koinInject<JapaneseSpeech>()
     val tint = set.kind.tint()
     Column(
-        modifier = Modifier.fillMaxWidth().softCard(tint).padding(16.dp),
+        modifier = Modifier.fillMaxWidth().plainCard().padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -168,7 +192,7 @@ private fun ReadingsCard(set: NumberSet) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             set.items.forEach { item ->
                 Column(
-                    modifier = Modifier.softCard(tint, RoundedCornerShape(12.dp))
+                    modifier = Modifier.tintCard(tint.color, RoundedCornerShape(14.dp))
                         .clickable { speech.speak(speakTextOfWord(item.reading, item.written)) }
                         .padding(horizontal = 10.dp, vertical = 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -207,21 +231,31 @@ private fun NumberDrillCard(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val question = questions.getOrNull(index)
         if (question == null) {
-            CourseCard(tint = StudyTint.Skill) {
-                Text(
-                    "$right of ${questions.size} right",
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.Bold
-                )
+            HeroBlock(color = StudyTint.Skill.block, art = "数") {
+                BlockEyebrow("Your score")
+                Row(
+                    modifier = Modifier.padding(top = 4.dp),
+                    verticalAlignment = Alignment.Bottom,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text("$right", fontSize = 56.sp, lineHeight = 60.sp, fontWeight = FontWeight.Bold, letterSpacing = (-1.5).sp, color = Color.White)
+                    Text(
+                        "of ${questions.size} right",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White.copy(alpha = 0.9f),
+                        modifier = Modifier.padding(bottom = 10.dp)
+                    )
+                }
                 Text(
                     if (right == questions.size) "Every one. These won't catch you out."
                     else "The readings are below the drill: the ones with a small っ are the ones to watch.",
                     style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp)
+                    color = Color.White.copy(alpha = 0.92f),
+                    modifier = Modifier.padding(top = 6.dp)
                 )
             }
-            CoursePrimaryButton(text = "Ten more", onClick = onAgain, modifier = Modifier.fillMaxWidth(), color = StudyTint.Skill.light)
+            CoursePrimaryButton(text = "Ten more", onClick = onAgain, modifier = Modifier.fillMaxWidth(), color = StudyTint.Skill.block)
             CourseTonalButton(text = "Back to the list", onClick = onDone)
             return@Column
         }
@@ -236,8 +270,9 @@ private fun NumberDrillCard(
             fontWeight = FontWeight.Bold,
             color = tint.color
         )
+        EditorialProgressBar(fraction = index.toFloat() / questions.size, height = 6, color = tint.block)
         Row(
-            modifier = Modifier.fillMaxWidth().softCard(tint, RoundedCornerShape(22.dp)).padding(horizontal = 16.dp, vertical = 18.dp),
+            modifier = Modifier.fillMaxWidth().plainCard(RoundedCornerShape(26.dp)).padding(horizontal = 18.dp, vertical = 22.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(Modifier.weight(1f)) {
@@ -304,7 +339,7 @@ private fun NumberDrillCard(
                 text = if (index == questions.lastIndex) "See how it went" else "Next",
                 onClick = { index++ },
                 modifier = Modifier.fillMaxWidth(),
-                color = tint.light
+                color = tint.block
             )
         }
     }

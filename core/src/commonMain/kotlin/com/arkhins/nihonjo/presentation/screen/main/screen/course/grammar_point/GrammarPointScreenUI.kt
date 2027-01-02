@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseBackButton
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseContentMaxWidth
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
@@ -95,7 +96,7 @@ fun GrammarPointScreenUI(
                             text = "Start lesson · ${current.point.lesson.size} pages",
                             onClick = { inLesson = true },
                             modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                            color = StudyTint.Grammar.light
+                            color = StudyTint.Grammar.block
                         )
                     }
                 }
@@ -114,7 +115,7 @@ fun GrammarPointScreenUI(
                             text = "Practise this point",
                             onClick = onPractise,
                             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp),
-                            color = StudyTint.Grammar.light
+                            color = StudyTint.Grammar.block
                         )
                     }
                 }

@@ -1,5 +1,29 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.course.home
 
+import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
+import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
+import com.arkhins.nihonjo.presentation.common.haptics.Haptic
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.accentBlockColor
+import com.arkhins.nihonjo.presentation.common.editorial.StepState
+import com.arkhins.nihonjo.presentation.common.editorial.PathStep
+import com.arkhins.nihonjo.presentation.common.editorial.ProgressRing
+import com.arkhins.nihonjo.presentation.common.editorial.BlockArt
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.HeroPill
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.alpha
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.clickable
+import com.arkhins.nihonjo.presentation.common.editorial.tintCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.clip
@@ -103,7 +127,8 @@ private data class StudyPart(
 private fun tintOf(glyph: String): StudyTint = when (glyph) {
     "あ", "か" -> StudyTint.Skill
     "書", "字", "自" -> StudyTint.Kanji
-    "語", "単" -> StudyTint.Words
+    // The word quiz reviews words, so it is blue with them (it used to fall through to grey).
+    "語", "単", "問" -> StudyTint.Words
     "文" -> StudyTint.Grammar
     "読" -> StudyTint.Sentences
     else -> StudyTint.Neutral
@@ -359,131 +384,184 @@ fun CourseDashboardUI(
     // The page in blocks, so a phone stacks them and a desktop window sets them in two columns.
     val header: @Composable () -> Unit = {
         EditorialHeader(
-            title = "Study", glyph = "学", eyebrow = today.courseFormat(),
+            title = "Study", glyph = "学習", eyebrow = today.courseFormat(),
             // A streak worth showing: two days or more in a row.
             badge = dashboard.streak.takeIf { it >= 2 }?.let { "連 $it days" }
         )
     }
 
-    // The goal in one card in the target level's colour: level, countdown and the path of levels.
-    val standfirst: @Composable () -> Unit = {
-        val goalTint = levelTint(dashboard.target.label)
-        val cardShape = RoundedCornerShape(24.dp)
-        Column(
-            Modifier.fillMaxWidth()
-                .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
-                .clip(cardShape)
-                .background(goalTint.soft)
-                .border(1.dp, goalTint.color.copy(alpha = 0.22f), cardShape)
-                .padding(horizontal = 18.dp, vertical = 16.dp)
-        ) {
-        Row(verticalAlignment = Alignment.Bottom) {
-            Text(
-                text = "JLPT ${dashboard.target.label}",
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.weight(1f)
-            )
-            Text(
-                text = "${plan.daysLeft}",
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                color = goalTint.color
-            )
-            Text(
-                text = when {
-                    plan.ownPace -> if (plan.daysLeft == 1) " day left at your pace" else " days left at your pace"
-                    dashboard.settings.ownDeadline -> if (plan.daysLeft == 1) " day to your date" else " days to your date"
-                    plan.daysLeft == 1 -> " day to the exam"
-                    else -> " days to the exam"
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 2.dp)
-            )
-        }
-        Spacer(Modifier.height(16.dp))
-        // A level opens its kanji, words and grammar.
-        LevelPath(
-            nodes = dashboard.levels.map { it.toNode(level) },
-            margins = false,
-            onClick = { index -> onOpenGrammarList(dashboard.levels[index].level) }
-        )
-        }
-        Spacer(Modifier.height(20.dp))
-    }
-
-    val startBlock: @Composable () -> Unit = {
-        val extraBatch = dashboard.nextExtraBatch
-        when {
-            next != null -> EditorialStartButton(
-                title = if (anyDone) "Continue" else "Start",
-                detail = when {
-                    partsLeft == 1 -> "${next.title} · ${next.detail}"
-                    else -> "${next.title} next · ${countOf(partsLeft, "part")} left"
-                },
-                onClick = { next.start() }
-            )
-
-            // Today's plan is done: offer another day's worth, which lightens the days after.
-            extraBatch != null -> {
-                EditorialNote(
-                    if (dashboard.extraBatchesToday == 0) "Today's plan is done. Keep going to get ahead:"
-                    else "${countOf(dashboard.extraBatchesToday, "extra day")} done today. One more?"
-                )
-                Spacer(Modifier.height(8.dp))
-                EditorialStartButton(
-                    title = "Study more",
-                    detail = extraBatch.describe(),
-                    onClick = onStudyMore
-                )
-            }
-
-            else -> EditorialStartButton(
-                title = "All done for today",
-                detail = "Come back tomorrow for your reviews",
-                onClick = {},
-                enabled = false
-            )
-        }
-    }
-
-    val partRow: @Composable (StudyPart) -> Unit = { part ->
-        PartCard(
-            glyph = part.glyph,
-            title = part.title,
-            detail = part.detail,
-            tint = part.tint,
-            state = when {
-                part.locked -> TileState.Locked
-                part.hasWork -> TileState.Open
-                // No reviews due isn't something done today: no tick.
-                part.reviewOnly -> TileState.Open
-                else -> TileState.Done
-            },
-            onClick = if (part.hasWork) part.start else null
-        )
-    }
-
     // Parts with nothing to do today ("Nothing to review now") are left out.
     val shownParts = parts.filterNot { it.reviewOnly && !it.hasWork && !it.locked }
+    val partsDone = shownParts.count { !it.hasWork && !it.locked }
+    val partsOpen = shownParts.count { !it.locked }
 
-    val partTile: @Composable (StudyPart, Modifier) -> Unit = { part, modifier ->
-        PartTile(
-            glyph = part.glyph,
-            title = part.title,
-            detail = part.detail,
-            tint = part.tint,
-            modifier = modifier,
+    // The goal: the level, the days left in the level's colour, and the path of levels.
+    val standfirst: @Composable () -> Unit = {
+        val goalTint = levelTint(dashboard.target.label)
+        Column(
+            Modifier.fillMaxWidth()
+                .padding(horizontal = EditorialMargin - 8.dp)
+                .padding(top = 10.dp)
+                .plainCard(RoundedCornerShape(28.dp))
+                .padding(horizontal = 18.dp, vertical = 16.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = "GOAL",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.2.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(text = "JLPT ${dashboard.target.label}", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                }
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(
+                        text = "${plan.daysLeft}",
+                        fontSize = 30.sp,
+                        lineHeight = 32.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.8).sp,
+                        color = goalTint.color
+                    )
+                    Text(
+                        text = when {
+                            plan.ownPace -> if (plan.daysLeft == 1) "day left at your pace" else "days left at your pace"
+                            dashboard.settings.ownDeadline -> if (plan.daysLeft == 1) "day to your date" else "days to your date"
+                            plan.daysLeft == 1 -> "day to the exam"
+                            else -> "days to the exam"
+                        },
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            Spacer(Modifier.height(16.dp))
+            // A level opens its kanji, words and grammar.
+            LevelPath(
+                nodes = dashboard.levels.map { it.toNode(level) },
+                margins = false,
+                onClick = { index -> onOpenGrammarList(dashboard.levels[index].level) }
+            )
+        }
+    }
+
+    // Today in one solid block: what comes next, how much is left, Start, and a ring for the day.
+    val startBlock: @Composable () -> Unit = {
+        val extraBatch = dashboard.nextExtraBatch
+        val unitKanji = dashboard.unitKanji.takeIf { it.isNotEmpty() }
+            ?.let { it.take(5).joinToString(" ") + if (it.size > 5) "…" else "" }
+        HeroBlock(
+            color = accentBlockColor(),
+            modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
+            onClick = when {
+                next != null -> next.start
+                extraBatch != null -> onStudyMore
+                else -> null
+            }
+        ) {
+            Row(verticalAlignment = Alignment.Top) {
+                Column(Modifier.weight(1f)) {
+                    BlockEyebrow(if (unitKanji != null) "Today · $unitKanji" else "Today")
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = when {
+                            next != null -> next.title
+                            extraBatch != null -> "Plan done"
+                            else -> "All done"
+                        },
+                        fontSize = 30.sp,
+                        lineHeight = 34.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.8).sp,
+                        color = Color.White,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = when {
+                            next != null && partsLeft == 1 -> next.detail
+                            next != null -> "${next.detail} · ${countOf(partsLeft, "part")} left"
+                            extraBatch != null ->
+                                if (dashboard.extraBatchesToday == 0) "Keep going to get ahead: ${extraBatch.describe()}"
+                                else "${countOf(dashboard.extraBatchesToday, "extra day")} done today. One more? ${extraBatch.describe()}"
+                            else -> "Come back tomorrow for your reviews"
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White.copy(alpha = 0.88f),
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+                Spacer(Modifier.width(14.dp))
+                ProgressRing(
+                    fraction = if (partsOpen == 0) 1f else partsDone.toFloat() / partsOpen,
+                    color = Color.White,
+                    track = Color.White.copy(alpha = 0.24f)
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = "$partsDone/$partsOpen",
+                            fontSize = 18.sp,
+                            lineHeight = 20.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
+                        )
+                        Text(
+                            text = "parts",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color.White.copy(alpha = 0.82f)
+                        )
+                    }
+                }
+            }
+            if (next != null || extraBatch != null) {
+                Spacer(Modifier.height(18.dp))
+                HeroPill(
+                    text = when {
+                        next == null -> "Study more"
+                        anyDone -> "Continue"
+                        else -> "Start"
+                    }
+                )
+            }
+        }
+    }
+
+    fun stateOf(part: StudyPart): TileState = when {
+        part.locked -> TileState.Locked
+        part.hasWork -> TileState.Open
+        // No reviews due isn't something done today: no tick.
+        part.reviewOnly -> TileState.Open
+        else -> TileState.Done
+    }
+
+    // One part of the day as a step on the path: the next one is a solid block in its colour,
+    // the others are plain rows, ticked once done.
+    val partStep: @Composable (Int, StudyPart, List<StudyPart>) -> Unit = { index, part, all ->
+        val state = stateOf(part)
+        val isNext = part === next
+        PathStep(
+            number = index + 1,
             state = when {
-                part.locked -> TileState.Locked
-                part.hasWork -> TileState.Open
-                part.reviewOnly -> TileState.Open
-                else -> TileState.Done
+                state == TileState.Locked -> StepState.Locked
+                state == TileState.Done -> StepState.Done
+                isNext -> StepState.Next
+                else -> StepState.Ahead
             },
-            onClick = if (part.hasWork) part.start else null
-        )
+            color = part.tint.block,
+            first = index == 0,
+            last = index == all.lastIndex
+        ) {
+            if (isNext) {
+                NextPartBlock(part.glyph, part.title, part.detail, part.tint.block, part.start)
+            } else {
+                PartStepRow(part.glyph, part.title, part.detail, part.tint, state, if (part.hasWork) part.start else null)
+            }
+        }
     }
 
     val readingLeft = dashboard.levels.firstOrNull { it.level == level }
@@ -559,20 +637,18 @@ fun CourseDashboardUI(
 
     WideLayout { wide ->
         if (wide) {
-            // Desktop: where the course stands and the Start button on the left,
-            // today's parts and the levels on the right.
+            // Desktop: today and the goal on the left, today's path and the levels on the right.
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
                 header()
                 Row(horizontalArrangement = Arrangement.spacedBy(WideColumnGap)) {
                     Column(Modifier.weight(1f)) {
-                        Spacer(Modifier.height(24.dp))
-                        standfirst()
                         startBlock()
+                        standfirst()
                         paceNote()
                     }
                     Column(Modifier.weight(1f)) {
                         EditorialSection(todayTitle, "今日")
-                        parts.forEach { part -> partRow(part) }
+                        parts.forEachIndexed { index, part -> partStep(index, part, parts) }
                         EditorialSection("Levels", "級")
                         dashboard.levels.forEach { progress -> levelRow(progress) }
                     }
@@ -587,26 +663,113 @@ fun CourseDashboardUI(
                     contentPadding = PaddingValues(bottom = 32.dp)
                 ) {
                     item { header() }
-                    item { standfirst() }
                     item { startBlock() }
-                    item { EditorialSection(todayTitle, "今日") }
-                    // Today's parts as colour tiles, two to a row.
-                    shownParts.chunked(2).forEachIndexed { row, pair ->
-                        item(key = "parts-$row") {
-                            Row(
-                                modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)
-                                    .padding(horizontal = EditorialMargin - 8.dp, vertical = 5.dp),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                pair.forEach { part -> partTile(part, Modifier.weight(1f).fillMaxHeight()) }
-                                if (pair.size == 1) Spacer(Modifier.weight(1f))
-                            }
-                        }
+                    item { standfirst() }
+                    item { EditorialSection("Today's path", "今日") }
+                    // Today's parts in the order Start runs them, as steps down a path.
+                    shownParts.forEachIndexed { index, part ->
+                        item(key = "part-${part.glyph}-${part.title}") { partStep(index, part, shownParts) }
                     }
                     item { paceNote() }
                 }
             }
         }
+    }
+}
+
+/** The next part of the day on the path: a solid block in its colour, with its kanji and an arrow. */
+@Composable
+internal fun NextPartBlock(glyph: String, title: String, detail: String, color: Color, onClick: () -> Unit) {
+    val haptic = rememberHaptic()
+    Box(
+        Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(24.dp))
+            .background(color)
+            .clickable { haptic(Haptic.Press); onClick() }
+    ) {
+        BlockArt(glyph, fontSize = 96.sp, alpha = 0.18f)
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Column(Modifier.weight(1f)) {
+                BlockEyebrow("Next")
+                Text(
+                    text = title,
+                    fontSize = 22.sp,
+                    lineHeight = 27.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = detail,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White.copy(alpha = 0.88f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Box(
+                Modifier.size(40.dp).clip(CircleShape).background(Color.White),
+                contentAlignment = Alignment.Center
+            ) { Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(22.dp), color) }
+        }
+    }
+}
+
+/** A part of the day on the path that isn't the next one: a plain row with its kanji in its colour. */
+@Composable
+internal fun PartStepRow(
+    glyph: String,
+    title: String,
+    detail: String,
+    tint: StudyTint,
+    state: TileState,
+    onClick: (() -> Unit)?
+) {
+    val haptic = rememberHaptic()
+    val locked = state == TileState.Locked
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .alpha(if (state == TileState.Done) 0.55f else 1f)
+            .plainCard(RoundedCornerShape(22.dp))
+            .then(if (onClick != null && !locked) Modifier.clickable { haptic(Haptic.Tick); onClick() } else Modifier)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = if (locked) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = detail,
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        Text(
+            text = glyph,
+            fontFamily = MaterialTheme.japaneseFontFamily,
+            fontWeight = FontWeight.Bold,
+            fontSize = 26.sp,
+            lineHeight = 30.sp,
+            maxLines = 1,
+            softWrap = false,
+            color = if (locked) MaterialTheme.colorScheme.outline else tint.color
+        )
     }
 }
 

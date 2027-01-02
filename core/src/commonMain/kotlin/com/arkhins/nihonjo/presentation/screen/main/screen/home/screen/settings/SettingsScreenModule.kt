@@ -7,6 +7,7 @@ import com.arkhins.nihonjo.presentation.multiplatformViewModel
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.DefaultHomeTabSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.SystemFontSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.ThemeSettingItem
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.AccentSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.VoiceSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.WritingHintSettingItem
 import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.settings.items.HapticsSettingItem
@@ -30,6 +31,7 @@ val settingsScreenModule = module {
     factory(defaultSettingItemsQualifier) {
         listOf(
             ThemeSettingItem(themeManager = get()),
+            AccentSettingItem(themeManager = get()),
             SystemFontSettingItem(themeManager = get()),
             DefaultHomeTabSettingItem(appPreferences = get()),
             FuriganaSettingItem(appPreferences = get()),

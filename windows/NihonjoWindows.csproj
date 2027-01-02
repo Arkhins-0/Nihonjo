@@ -34,5 +34,10 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Assets\icon.ico" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The app's two typefaces, the same files the phone app ships: linked from the shared resources, not copied. -->
+    <Content Include="..\core\src\commonMain\composeResources\font\jakarta.ttf;..\core\src\commonMain\composeResources\font\jakarta_semi_bold.ttf;..\core\src\commonMain\composeResources\font\jakarta_bold.ttf;..\core\src\commonMain\composeResources\font\noto_sans_jp.ttf"
+             Link="Assets\Fonts\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The website's public sign-in settings, read from the site's own file so they are written in one place only. -->
+    <EmbeddedResource Include="..\site\assets\js\firebase-config.js" LogicalName="firebase-config.js" Link="Assets\firebase-config.js" />
   </ItemGroup>
 </Project>

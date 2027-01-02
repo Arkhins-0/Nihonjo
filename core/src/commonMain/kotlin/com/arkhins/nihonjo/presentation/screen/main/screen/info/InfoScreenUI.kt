@@ -9,6 +9,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,7 +28,12 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddCircleOutline
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material3.IconButton
+import androidx.compose.ui.graphics.Shape
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -66,7 +72,6 @@ import com.arkhins.nihonjo.info_no_data_letter
 import com.arkhins.nihonjo.info_no_data_vocab
 import com.arkhins.nihonjo.presentation.common.ExtraListSpacerState
 import com.arkhins.nihonjo.presentation.common.FuriganaWordHeadline
-import com.arkhins.nihonjo.presentation.common.JapaneseWordUI
 import com.arkhins.nihonjo.presentation.common.PaginateableState
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialBackBar
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialCollapsibleSection
@@ -302,9 +307,12 @@ fun LazyListScope.infoScreenExpandableSection(
 
 private fun <T> LazyListScope.paginateableContent(
     paginateable: PaginateableState<T>,
-    item: @Composable (Int, T) -> Unit
+    item: @Composable (Int, T, Shape) -> Unit
 ) {
-    itemsIndexed(paginateable.list) { index, listItem -> item(index, listItem) }
+    // The loaded rows read as one grouped list: the first and the last have round outer corners.
+    itemsIndexed(paginateable.list) { index, listItem ->
+        item(index, listItem, groupShape(first = index == 0, last = index == paginateable.list.lastIndex && !paginateable.canLoadMore))
+    }
 
     if (paginateable.canLoadMore) {
         item {
@@ -315,6 +323,17 @@ private fun <T> LazyListScope.paginateableContent(
             )
         }
     }
+}
+
+private fun groupShape(first: Boolean, last: Boolean): Shape {
+    val big = 26.dp
+    val small = 6.dp
+    return RoundedCornerShape(
+        topStart = if (first) big else small,
+        topEnd = if (first) big else small,
+        bottomStart = if (last) big else small,
+        bottomEnd = if (last) big else small
+    )
 }
 
 /** The kanji set beside each section's English name. */
@@ -342,13 +361,18 @@ fun LazyListScope.infoScreenExpandableVocabSection(
         expandedContent = {
             paginateableContent(
                 paginateable = paginateable,
-                item = { index, word ->
-                    JapaneseWordUI(
-                        index = index,
-                        speakText = remember(word) {
-                            speakTextOfWord(word.reading.kanaReading, word.reading.kanjiReading)
-                        },
-                        headline = {
+                item = { _, word, shape ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth()
+                            .padding(horizontal = EditorialMargin - 8.dp, vertical = 1.dp)
+                            .clip(shape)
+                            .background(plainCardColor())
+                            .clickable { onWordClick(word) }
+                            .padding(start = 16.dp, end = 6.dp, top = 8.dp, bottom = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Box(Modifier.weight(1f)) {
                             SelectionContainer {
                                 FuriganaWordHeadline(
                                     reading = word.reading,
@@ -356,10 +380,15 @@ fun LazyListScope.infoScreenExpandableVocabSection(
                                     onFuriganaClick = onFuriganaClick
                                 )
                             }
-                        },
-                        onClick = { onWordClick(word) },
-                        addWordToVocabDeckClick = { addWordToVocabDeckClick(word) }
-                    )
+                        }
+                        TintedPlayButton(
+                            remember(word) { speakTextOfWord(word.reading.kanaReading, word.reading.kanjiReading) },
+                            StudyTint.Words.block
+                        )
+                        IconButton(onClick = { addWordToVocabDeckClick(word) }) {
+                            Icon(Icons.Default.AddCircleOutline, "Add to a deck", tint = StudyTint.Words.color)
+                        }
+                    }
                 }
             )
         }
@@ -367,7 +396,7 @@ fun LazyListScope.infoScreenExpandableVocabSection(
 
 }
 
-/** Example sentences as soft green cards, each with its own play button. */
+/** Example sentences as rows of one green-marked list, each with its own play button. */
 fun LazyListScope.infoScreenExpandableSentenceSection(
     expanded: MutableState<Boolean>,
     paginateable: PaginateableState<Sentence>,
@@ -381,7 +410,7 @@ fun LazyListScope.infoScreenExpandableSentenceSection(
         expandedContent = {
             paginateableContent(
                 paginateable = paginateable,
-                item = { _, sentence -> SentenceCard(sentence, onFuriganaClick) }
+                item = { _, sentence, shape -> SentenceCard(sentence, shape, onFuriganaClick) }
             )
         }
     )
@@ -389,14 +418,14 @@ fun LazyListScope.infoScreenExpandableSentenceSection(
 }
 
 @Composable
-private fun SentenceCard(sentence: Sentence, onFuriganaClick: (String) -> Unit) {
+private fun SentenceCard(sentence: Sentence, shape: Shape, onFuriganaClick: (String) -> Unit) {
     val tint = StudyTint.Sentences
     Row(
         modifier = Modifier.fillMaxWidth()
-            .padding(horizontal = EditorialMargin - 8.dp, vertical = 4.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(tint.soft)
-            .padding(start = 14.dp, end = 10.dp, top = 12.dp, bottom = 12.dp),
+            .padding(horizontal = EditorialMargin - 8.dp, vertical = 1.dp)
+            .clip(shape)
+            .background(plainCardColor())
+            .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -414,7 +443,7 @@ private fun SentenceCard(sentence: Sentence, onFuriganaClick: (String) -> Unit) 
                 )
             }
         }
-        TintedPlayButton(remember(sentence) { sentence.furigana.toSpeakText() }, tint.color)
+        TintedPlayButton(remember(sentence) { sentence.furigana.toSpeakText() }, tint.block)
     }
 }
 

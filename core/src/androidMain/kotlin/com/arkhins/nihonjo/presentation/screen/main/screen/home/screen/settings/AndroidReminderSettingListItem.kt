@@ -19,6 +19,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import com.arkhins.nihonjo.presentation.common.SheetButton
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -116,11 +117,7 @@ fun SettingsReminderNotification(
 
     val strings = resolveString { settings }
     val message = configuration.run {
-        val statusMessage = if (enabled)
-            strings.reminderEnabled
-        else strings.reminderDisabled
-        val timeMessage = time.prettyFormatted()
-        listOf(statusMessage, timeMessage).joinToString()
+        if (enabled) "Every day at ${time.prettyFormatted()}" else "Off"
     }
 
     SettingsTextButton(
@@ -178,8 +175,9 @@ private fun ReminderDialog(
 
         },
         buttons = {
-            TextButton(onDismissRequest) { Text(strings.cancelButton) }
-            TextButton(
+            SheetButton(false, onDismissRequest) { Text(strings.cancelButton) }
+            SheetButton(
+                true,
                 onClick = {
                     val updatedConfiguration = ReminderNotificationConfiguration(
                         enabled = notificationEnabled,

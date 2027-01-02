@@ -112,7 +112,8 @@ class ProgressCharts(
     private val srsCardRepository: SrsCardRepository,
     private val reviewHistory: ReviewHistoryRepository,
     private val appPreferences: PreferencesContract.AppPreferences,
-    private val timeUtils: TimeUtils
+    private val timeUtils: TimeUtils,
+    private val comingUp: ComingUp
 ) {
 
     suspend fun load(): ProgressChartsData = withContext(Dispatchers.IO) {
@@ -128,8 +129,6 @@ class ProgressCharts(
         // writing) is as strong as its weakest one. Only cards still reviewed count: a card left
         // behind (grammar, a word's flashcard once its quiz took over) fades without telling anything.
         // The Memory page reads the very same list (StudyMemory.memoryReport), so the counts agree.
-        val settings = appPreferences.courseSettings.get()
-        val cards = srsCardRepository.getAll().reviewed(settings)
         val report = studyMemory.memoryReport()
         val memory = ChartPart.entries.associateWith { part ->
             val bands = report.items.filter { it.part == part }.groupingBy { it.band }.eachCount()
@@ -199,11 +198,11 @@ class ProgressCharts(
         }
         val studyMinutes = millis.map { ((it + 30_000) / 60_000).toInt() }
 
-        // Coming up: when each card still reviewed is next due, by study day, from today.
-        val dueDays = cards.entries.mapNotNull { (key, card) ->
+        // Coming up: the study day each card still reviewed comes up, from today, the way the course
+        // hands them out (see ComingUp: words waiting for a kanji on no day, first quizzes paced).
+        val dueDays = comingUp.cards().mapNotNull { (key, _, day) ->
             val part = ChartPart.of(key.practiceType) ?: return@mapNotNull null
-            val due = card.expectedReview ?: return@mapNotNull null
-            val offset = (due.studyDate(resetTime).toEpochDays() - studyToday.toEpochDays()).coerceAtLeast(0)
+            val offset = (day.toEpochDays() - studyToday.toEpochDays()).coerceAtLeast(0)
             if (offset >= AheadDays) null else part to offset
         }
         val upcoming = ChartPart.entries.associateWith { part ->
@@ -263,14 +262,12 @@ class ProgressCharts(
             perDay
         }
 
-        // Coming up: every card still reviewed, on the study day it is next due (overdue counts as today).
-        val cards = srsCardRepository.getAll().reviewed(appPreferences.courseSettings.get())
+        // Coming up: every card still reviewed, on the study day it comes up (see ComingUp).
         val due = ChartPart.entries.associateWith { HashMap<LocalDate, Int>() }
         var lastDue = today
-        cards.entries.forEach { (key, card) ->
+        comingUp.cards().forEach { (key, _, cardDay) ->
             val part = ChartPart.of(key.practiceType) ?: return@forEach
-            val expected = card.expectedReview ?: return@forEach
-            val day = expected.studyDate(resetTime, zone).let { if (it < today) today else it }
+            val day = if (cardDay < today) today else cardDay
             val perDay = due.getValue(part)
             perDay[day] = (perDay[day] ?: 0) + 1
             if (day > lastDue) lastDue = day

@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.sp
 import com.arkhins.nihonjo.core.srs.SrsAnswer
 import com.arkhins.nihonjo.presentation.common.resources.string.resolveString
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import kotlin.time.Duration
 
 data class PracticeAnswers(
@@ -241,8 +242,8 @@ fun FlashcardPracticeAnswerButtonsRow(
                 .padding(top = 6.dp)
                 .graphicsLayer { alpha = if (shown) 1f else 0f }
                 .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh)
-                .then(if (shown) Modifier.clickable(onClick = onHideAnswerClick) else Modifier)
+                .background(plainCardColor())
+                .then(if (shown) Modifier.clickable { haptic(Haptic.Tick); onHideAnswerClick() } else Modifier)
                 .padding(horizontal = 16.dp, vertical = 8.dp)
         )
     }
@@ -339,7 +340,7 @@ fun FlashcardLessonButtonRow(onGotItClick: () -> Unit, color: Color? = null, tex
 fun LessonPrompt(
     what: String,
     modifier: Modifier = Modifier,
-    tint: StudyTint = StudyTint.Kanji,
+    tint: StudyTint = StudyTint.Accent,
     detail: String? = null
 ) {
     Text(
@@ -367,10 +368,10 @@ fun RowScope.SrsAnswerButton(
         verticalArrangement = Arrangement.spacedBy(2.dp),
         modifier = Modifier
             .weight(1f)
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(22.dp))
             .background(color)
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 12.dp)
+            .padding(horizontal = 12.dp, vertical = 14.dp)
     ) {
         Text(
             text = label,
@@ -384,7 +385,7 @@ fun RowScope.SrsAnswerButton(
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.SemiBold,
             textAlign = TextAlign.Center,
-            color = Color.White.copy(alpha = 0.85f),
+            color = Color.White.copy(alpha = 0.9f),
             maxLines = 1
         )
     }

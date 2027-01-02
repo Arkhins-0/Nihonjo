@@ -1,6 +1,13 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.feedback
 
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialBackBar
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
@@ -152,20 +159,34 @@ fun FeedbackScreenUI(
 
                 val topicString = strings.resolveTopicString(feedbackTopic)
 
-                TextField(
-                    value = topicString,
-                    onValueChange = { },
-                    enabled = false,
-                    maxLines = 1,
-                    label = { Text(strings.topicTitle) },
-                    colors = softFieldColors(),
-                    shape = RoundedCornerShape(18.dp),
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = EditorialMargin)
-                )
-
                 val message = rememberSaveable { mutableStateOf("") }
                 val isMessageError = remember {
                     derivedStateOf { message.value.length > MaxFeedbackMessageLength }
+                }
+
+                // The topic and how much is written, as the block that opens the page.
+                HeroBlock(
+                    color = StudyTint.Grammar.block,
+                    art = "声",
+                    modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp)
+                ) {
+                    BlockEyebrow(strings.topicTitle)
+                    Text(
+                        text = topicString,
+                        fontSize = 26.sp,
+                        lineHeight = 31.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = (-0.5).sp,
+                        color = Color.White,
+                        modifier = Modifier.padding(top = 4.dp, bottom = 14.dp)
+                    )
+                    Figure(
+                        value = "${message.value.length}/$MaxFeedbackMessageLength",
+                        label = "letters written",
+                        color = Color.White,
+                        labelColor = Color.White.copy(alpha = 0.85f),
+                        size = 26.sp
+                    )
                 }
 
                 TextField(
@@ -182,8 +203,8 @@ fun FeedbackScreenUI(
                         )
                     },
                     colors = softFieldColors(),
-                    shape = RoundedCornerShape(18.dp),
-                    modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = EditorialMargin)
+                    shape = RoundedCornerShape(26.dp),
+                    modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = EditorialMargin - 8.dp)
                 )
 
                 val sendButtonEnabled = message.value.isNotEmpty() &&
@@ -211,22 +232,25 @@ fun FeedbackScreenUI(
 
 }
 
-/** Soft rounded fields with no underline, in the yellow of Feedback on the You tab. */
+/** Flat rounded fields with no underline, on a plain card fill, in the yellow of Feedback on the You tab. */
 @Composable
-private fun softFieldColors() = TextFieldDefaults.colors(
-    focusedContainerColor = StudyTint.Grammar.soft,
-    unfocusedContainerColor = StudyTint.Grammar.soft,
-    disabledContainerColor = StudyTint.Grammar.soft,
-    errorContainerColor = StudyTint.Grammar.soft,
-    focusedLabelColor = StudyTint.Grammar.color,
-    cursorColor = StudyTint.Grammar.color,
-    focusedIndicatorColor = Color.Transparent,
-    unfocusedIndicatorColor = Color.Transparent,
-    disabledIndicatorColor = Color.Transparent,
-    errorIndicatorColor = Color.Transparent,
-    disabledTextColor = MaterialTheme.colorScheme.onSurface,
-    disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
-)
+private fun softFieldColors(): androidx.compose.material3.TextFieldColors {
+    val fill = plainCardColor()
+    return TextFieldDefaults.colors(
+        focusedContainerColor = fill,
+        unfocusedContainerColor = fill,
+        disabledContainerColor = fill,
+        errorContainerColor = fill,
+        focusedLabelColor = StudyTint.Grammar.color,
+        cursorColor = StudyTint.Grammar.color,
+        focusedIndicatorColor = Color.Transparent,
+        unfocusedIndicatorColor = Color.Transparent,
+        disabledIndicatorColor = Color.Transparent,
+        errorIndicatorColor = Color.Transparent,
+        disabledTextColor = MaterialTheme.colorScheme.onSurface,
+        disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant
+    )
+}
 
 @Composable
 private fun FeedbackStrings.resolveTopicString(topic: FeedbackTopic) = when (topic) {

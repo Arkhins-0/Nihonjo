@@ -25,9 +25,8 @@ import com.arkhins.nihonjo.core.refreshableDataFlow
 import com.arkhins.nihonjo.core.srs.LetterPracticeType
 import com.arkhins.nihonjo.core.course.studyDate
 import com.arkhins.nihonjo.core.srs.LetterSrsManager
-import com.arkhins.nihonjo.core.srs.SrsCardRepository
 import com.arkhins.nihonjo.core.srs.VocabPracticeType
-import com.arkhins.nihonjo.core.srs.reviewed
+import com.arkhins.nihonjo.core.srs.ComingUp
 import com.arkhins.nihonjo.core.time.TimeUtils
 import com.arkhins.nihonjo.core.user_data.database.ReviewHistoryRepository
 import com.arkhins.nihonjo.core.user_data.database.currentStreak
@@ -54,7 +53,7 @@ class DefaultSubscribeOnStatsDataUseCase(
     private val reviewHistoryRepository: ReviewHistoryRepository,
     private val timeUtils: TimeUtils,
     private val appPreferences: PreferencesContract.AppPreferences,
-    private val srsCardRepository: SrsCardRepository
+    private val comingUp: ComingUp
 ) : SubscribeOnStatsDataUseCase {
 
     override fun invoke(
@@ -119,13 +118,13 @@ class DefaultSubscribeOnStatsDataUseCase(
 
     /**
      * The next review of every card still reviewed, by study day; anything already overdue is due
-     * today. Cards left behind (grammar, a word's flashcard once its quiz took over) never come up.
+     * today. Cards left behind (grammar, a word's flashcard once its quiz took over) never come up,
+     * a course word waiting for a kanji comes up on no day, and first quizzes are paced (see ComingUp).
      */
     private suspend fun getForecast(today: LocalDate, resetTime: LocalTime): List<ForecastDay> {
         val days = (0 until ForecastDays).map { today.plus(it, DateTimeUnit.DAY) }
-        val counts = srsCardRepository.getAll().reviewed(appPreferences.courseSettings.get()).values
-            .mapNotNull { it.expectedReview }
-            .map { it.studyDate(resetTime).coerceAtLeast(today) }
+        val counts = comingUp.cards()
+            .map { it.day.coerceAtLeast(today) }
             .groupingBy { it }
             .eachCount()
         return days.map { ForecastDay(date = it, due = counts[it] ?: 0) }

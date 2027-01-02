@@ -14144,6 +14144,120 @@
       }
     ]
   },
+  "1182880": {
+    "kanji": [
+      {
+        "reading": "牡丹",
+        "priority": 14749,
+        "tags": [
+          "news2",
+          "nf30"
+        ],
+        "info": []
+      }
+    ],
+    "kana": [
+      {
+        "reading": "ぼたん",
+        "priority": 14749,
+        "no_kanji": false,
+        "restrict_to": [],
+        "tags": [
+          "news2",
+          "nf30"
+        ],
+        "info": []
+      },
+      {
+        "reading": "ぼうたん",
+        "priority": null,
+        "no_kanji": false,
+        "restrict_to": [],
+        "tags": [],
+        "info": []
+      },
+      {
+        "reading": "ボタン",
+        "priority": null,
+        "no_kanji": true,
+        "restrict_to": [],
+        "tags": [],
+        "info": []
+      }
+    ],
+    "senses": [
+      {
+        "glosses": [
+          "tree peony (Paeonia suffruticosa)",
+          "moutan"
+        ],
+        "pos": [
+          "n"
+        ],
+        "kanji_only": [],
+        "kana_only": [],
+        "xref": [],
+        "antonym": [],
+        "field": [],
+        "misc": [
+          "uk"
+        ],
+        "dialect": [],
+        "info": [],
+        "examples": []
+      },
+      {
+        "glosses": [
+          "wild boar (meat)"
+        ],
+        "pos": [
+          "n"
+        ],
+        "kanji_only": [],
+        "kana_only": [
+          "ぼたん"
+        ],
+        "xref": [],
+        "antonym": [],
+        "field": [],
+        "misc": [],
+        "dialect": [],
+        "info": [],
+        "examples": []
+      }
+    ],
+    "furigana": [
+      {
+        "text": "牡丹",
+        "reading": "ぼたん",
+        "parts": [
+          {
+            "t": "牡",
+            "a": "ぼ"
+          },
+          {
+            "t": "丹",
+            "a": "たん"
+          }
+        ]
+      },
+      {
+        "text": "牡丹",
+        "reading": "ぼうたん",
+        "parts": [
+          {
+            "t": "牡",
+            "a": "ぼう"
+          },
+          {
+            "t": "丹",
+            "a": "たん"
+          }
+        ]
+      }
+    ],
+    "decks": []
+  },
   "1184160": {
     "kanji": [
       {

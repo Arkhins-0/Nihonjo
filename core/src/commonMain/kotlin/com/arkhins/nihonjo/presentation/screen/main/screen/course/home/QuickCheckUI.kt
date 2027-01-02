@@ -35,6 +35,9 @@ import com.arkhins.nihonjo.core.course.JlptLevel
 import com.arkhins.nihonjo.core.course.PlacementCheck
 import com.arkhins.nihonjo.core.course.PlacementQuestion
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import androidx.compose.ui.graphics.Color
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
@@ -153,9 +156,8 @@ fun QuickCheck(target: JlptLevel, onDone: (QuickCheckState.Done) -> Unit) {
         }
         Column(
             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-                .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(24.dp))
-                .padding(vertical = 20.dp),
+                .background(plainCardColor())
+                .padding(vertical = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -200,7 +202,7 @@ fun QuickCheck(target: JlptLevel, onDone: (QuickCheckState.Done) -> Unit) {
 private fun AnswerRow(text: String, right: Boolean?, enabled: Boolean, onClick: () -> Unit) {
     val green = StudyTint.Sentences.color
     val red = MaterialTheme.colorScheme.error
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(20.dp)
     val color = when (right) {
         true -> green
         false -> red
@@ -212,10 +214,11 @@ private fun AnswerRow(text: String, right: Boolean?, enabled: Boolean, onClick: 
                 when (right) {
                     true -> green.copy(alpha = 0.12f)
                     false -> red.copy(alpha = 0.12f)
-                    null -> MaterialTheme.colorScheme.surfaceContainerLowest
+                    null -> plainCardColor()
                 }
             )
-            .border(1.5.dp, if (right == null) MaterialTheme.colorScheme.outlineVariant else color, shape)
+            // The line only marks a right or wrong answer.
+            .border(1.5.dp, if (right == null) Color.Transparent else color, shape)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 13.dp)
     ) {

@@ -24,7 +24,7 @@ class SystemFontSettingItem(
         val useSystemFont = themeManager.useSystemFont.value
         // "Phone" reads wrong on a computer, so the wording says "device".
         SettingsSwitchRow(
-            title = "Use device font",
+            title = "Device font",
             message = if (useSystemFont) "Your device's own font" else "Noto Sans JP, built into Nihonjo",
             isEnabled = useSystemFont,
             onToggled = { themeManager.changeUseSystemFont(!useSystemFont) }

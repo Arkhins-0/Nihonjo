@@ -1,5 +1,6 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.practice_letter.ui
 
+import com.arkhins.nihonjo.presentation.common.editorial.solid
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -45,18 +46,18 @@ import androidx.compose.ui.unit.dp
 import com.arkhins.nihonjo.core.app_data.data.KanjiPart
 import com.arkhins.nihonjo.core.kanji.BookPicture
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
-import androidx.compose.ui.composed
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import com.arkhins.nihonjo.core.kanji.KanjiPicture
 import com.arkhins.nihonjo.core.kanji.SceneColors
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.common.theme.japaneseFontFamily
@@ -99,7 +100,7 @@ fun KanjiPictureCard(
     }
 
     Box(
-        modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(tint.soft)
+        modifier = modifier.fillMaxWidth().plainCard(RoundedCornerShape(28.dp))
             .clickable { haptic(Haptic.Tick); showPicture = !showPicture }
             .padding(12.dp),
         contentAlignment = Alignment.Center
@@ -133,8 +134,8 @@ fun KanjiPictureCard(
             modifier = Modifier.align(Alignment.TopEnd).clip(CircleShape)
                 .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)).padding(3.dp)
         ) {
-            SwitchLabel("Picture", showPicture, tintColor)
-            SwitchLabel("Kanji", !showPicture, tintColor)
+            SwitchLabel("Picture", showPicture, tint.solid)
+            SwitchLabel("Kanji", !showPicture, tint.solid)
         }
     }
 }
@@ -180,7 +181,7 @@ fun SideBySidePictureCard(
     }
     val shape = RoundedCornerShape(28.dp)
     Column(
-        modifier = modifier.fillMaxWidth().clip(shape).softCardBorder(tint, shape).background(tint.soft).padding(14.dp),
+        modifier = modifier.fillMaxWidth().plainCard(shape).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -221,15 +222,20 @@ fun BookPictureImage(picture: BookPicture, character: String, modifier: Modifier
  * stars ("the shape of the **sun**"); the lines after it the Japanese.
  */
 @Composable
-fun BookDescription(description: String, tint: StudyTint) {
+fun BookDescription(
+    description: String,
+    tint: StudyTint,
+    /** Set on a solid colour block: white words, with the marked ones in gold. */
+    onBlock: Boolean = false
+) {
     val lines = description.lines().map { it.trim() }.filter { it.isNotEmpty() }
     val english = lines.firstOrNull() ?: return
-    val highlight = SpanStyle(fontWeight = FontWeight.Bold, color = tint.color)
+    val highlight = SpanStyle(fontWeight = FontWeight.Bold, color = if (onBlock) Color(0xFFFFE08A) else tint.color)
     Column(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
             text = remember(english, highlight) { boldMarked(english, highlight) },
             style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = if (onBlock) Color.White else MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
@@ -238,7 +244,7 @@ fun BookDescription(description: String, tint: StudyTint) {
                 text = japanese,
                 style = MaterialTheme.typography.bodyMedium,
                 fontFamily = MaterialTheme.japaneseFontFamily,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (onBlock) Color.White.copy(alpha = 0.86f) else MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -272,8 +278,7 @@ fun BookPicturesSection(pictures: List<BookPicture>, tint: StudyTint, modifier: 
             val bitmap = remember(picture) { runCatching { picture.image.decodeToImageBitmap() }.getOrNull() }
             val shape = RoundedCornerShape(22.dp)
             Column(
-                modifier = Modifier.fillMaxWidth().clip(shape).softCardBorder(tint, shape)
-                    .background(tint.soft).padding(12.dp),
+                modifier = Modifier.fillMaxWidth().plainCard(shape).padding(12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
@@ -299,10 +304,6 @@ fun BookPicturesSection(pictures: List<BookPicture>, tint: StudyTint, modifier: 
             }
         }
     }
-}
-
-private fun Modifier.softCardBorder(tint: StudyTint, shape: RoundedCornerShape): Modifier = composed {
-    border(1.dp, tint.color.copy(alpha = 0.22f), shape)
 }
 
 /** The hint, with each part named in it shown in its own colour. */

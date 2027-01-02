@@ -57,7 +57,16 @@ import com.arkhins.nihonjo.presentation.common.editorial.EditorialStatCard
 import com.arkhins.nihonjo.presentation.common.editorial.PartRow
 import com.arkhins.nihonjo.presentation.common.editorial.SoftNote
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
-import com.arkhins.nihonjo.presentation.common.editorial.softCard
+import com.arkhins.nihonjo.presentation.common.editorial.BlockEyebrow
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.tintCard
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.SideGroup
+import com.arkhins.nihonjo.presentation.screen.main.screen.home.screen.stats.ui.cardSide
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.screen.main.MainDestination
@@ -145,23 +154,24 @@ fun LeagueScreen(mainNavigationState: MainNavigationState) {
 /** The way into the league from Progress, under "Your weeks". */
 @Composable
 fun LeagueEntryRow(margin: Dp, onClick: () -> Unit) {
-    PartRow(
-        glyph = "競",
-        title = "Weekly league",
-        detail = "Your reviews this week beside up to 29 other learners",
-        tint = LeagueTint,
-        modifier = Modifier.padding(start = margin, end = margin, top = 12.dp),
-        onClick = onClick
-    )
+    SideGroup(cardSide(margin), Modifier.padding(top = 12.dp)) {
+        ListRow(
+            glyph = "競",
+            title = "Weekly league",
+            detail = "Your reviews this week beside up to 29 other learners",
+            color = LeagueTint.block,
+            onClick = onClick
+        )
+    }
 }
 
 @Composable
 private fun SignedOutCard(onAccount: () -> Unit) {
     EditorialSection("Join", "参加")
     Column(
-        modifier = Modifier.padding(horizontal = EditorialMargin).fillMaxWidth()
-            .softCard(LeagueTint, RoundedCornerShape(18.dp))
-            .padding(16.dp),
+        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp).fillMaxWidth()
+            .plainCard(RoundedCornerShape(26.dp))
+            .padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
@@ -185,9 +195,9 @@ private fun JoinCard(joined: Boolean, onChange: () -> Unit) {
     val haptic = rememberHaptic()
     EditorialSection(if (joined) "Your place" else "Join", "参加")
     Row(
-        modifier = Modifier.padding(horizontal = EditorialMargin).fillMaxWidth()
-            .softCard(LeagueTint, RoundedCornerShape(18.dp))
-            .padding(16.dp),
+        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp).fillMaxWidth()
+            .plainCard(RoundedCornerShape(26.dp))
+            .padding(18.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -237,14 +247,27 @@ private fun Standings(table: ApiLeague, league: LeagueManager) {
         lastSeenRank = table.endsAt to rank
     }
 
-    EditorialStatCard(
-        stats = listOf(
-            (me?.let { "#${it.rank}" } ?: "–") to "Rank",
-            "${me?.points ?: 0}" to "Points",
-            timeLeft
-        ),
-        modifier = Modifier.padding(top = 4.dp)
-    )
+    // The hero: my rank very big, with my points and the time left beside it.
+    HeroBlock(
+        color = LeagueTint.block,
+        modifier = Modifier.padding(horizontal = EditorialMargin - 8.dp),
+        art = "競"
+    ) {
+        BlockEyebrow("Your rank")
+        Text(
+            text = me?.let { "#${it.rank}" } ?: "–",
+            fontSize = 76.sp,
+            lineHeight = 80.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = (-2.5).sp,
+            color = Color.White,
+            maxLines = 1
+        )
+        Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(36.dp)) {
+            Figure("${me?.points ?: 0}", "Points", color = Color.White, labelColor = Color.White.copy(alpha = 0.86f))
+            Figure(timeLeft.first, timeLeft.second, color = Color.White, labelColor = Color.White.copy(alpha = 0.86f))
+        }
+    }
 
     EditorialSection(
         english = "This week's league",
@@ -259,10 +282,7 @@ private fun Standings(table: ApiLeague, league: LeagueManager) {
         EditorialNote("You join this week's league with your first review of the week. It $endsAt.")
         return
     }
-    Column(
-        modifier = Modifier.padding(horizontal = EditorialMargin),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
+    ListGroup {
         table.members.forEach { member -> MemberRow(member, league) }
     }
     EditorialNote(
@@ -274,14 +294,13 @@ private fun Standings(table: ApiLeague, league: LeagueManager) {
 
 @Composable
 private fun MemberRow(member: ApiLeagueMember, league: LeagueManager) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(18.dp)
+    // My own row stands out on a faint wash of the league's colour; the others sit on the card.
     Row(
         modifier = Modifier.fillMaxWidth()
-            .then(
-                if (member.me) Modifier.softCard(LeagueTint, shape)
-                else Modifier.clip(shape).background(MaterialTheme.colorScheme.surfaceContainerLow)
-            )
-            .padding(horizontal = 12.dp, vertical = 8.dp),
+            .padding(horizontal = 6.dp)
+            .then(if (member.me) Modifier.tintCard(LeagueTint.color, shape) else Modifier)
+            .padding(horizontal = 8.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -309,7 +328,7 @@ private fun MemberRow(member: ApiLeagueMember, league: LeagueManager) {
         )
         Text(
             text = "${member.points}",
-            fontSize = 16.sp,
+            fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             color = if (member.me) LeagueTint.color else MaterialTheme.colorScheme.onSurface
         )
@@ -338,7 +357,7 @@ private fun Avatar(member: ApiLeagueMember, league: LeagueManager) {
         val tint = if (member.me) LeagueTint else StudyTint.Neutral
         Box(
             modifier = Modifier.size(size).clip(CircleShape)
-                .background(if (member.me) tint.color else tint.color.copy(alpha = 0.18f)),
+                .background(if (member.me) tint.block else tint.color.copy(alpha = 0.18f)),
             contentAlignment = Alignment.Center
         ) {
             Text(

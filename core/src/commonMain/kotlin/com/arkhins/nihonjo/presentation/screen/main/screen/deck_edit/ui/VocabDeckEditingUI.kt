@@ -1,7 +1,9 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.deck_edit.ui
 
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
-import com.arkhins.nihonjo.presentation.common.editorial.PartRow
+import com.arkhins.nihonjo.presentation.common.editorial.ColorBlock
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -72,11 +74,14 @@ fun VocabDeckEditingUI(
     ) {
 
         item(span = { GridItemSpan(maxLineSpan) }) {
-            PartRow(
+            // The one main action of the page: a wide block in the words' blue.
+            ColorBlock(
                 glyph = "語",
                 title = "Add a word",
                 detail = "Type its kanji, reading and meaning",
-                tint = StudyTint.Words,
+                color = StudyTint.Words.block,
+                minHeight = 110.dp,
+                modifier = Modifier.fillMaxWidth(),
                 onClick = addWord
             )
         }
@@ -123,13 +128,11 @@ private fun WordCard(
     val reading = data.kanaReading.takeIf { data.kanjiReading != null && it != data.kanjiReading }
     val meaning = item.meaning.collectAsState()
     val removed = item.action.value == DeckEditItemAction.Remove
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(22.dp)
 
     Row(
         modifier = Modifier.fillMaxWidth()
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f), shape)
+            .plainCard(shape)
             .clickable(onClick = onClick)
             .padding(start = 16.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,

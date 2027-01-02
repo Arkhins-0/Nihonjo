@@ -60,6 +60,8 @@ import com.arkhins.nihonjo.core.course.LessonPage
 import com.arkhins.nihonjo.core.speech.JapaneseSpeech
 import com.arkhins.nihonjo.core.speech.speakTextOfMarkup
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.block
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import com.arkhins.nihonjo.presentation.common.haptics.Haptic
 import com.arkhins.nihonjo.presentation.common.haptics.rememberHaptic
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.scenes.GrammarScenePlayer
@@ -171,7 +173,7 @@ private fun LessonPages(
                     else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
                 },
                 modifier = Modifier.weight(if (pager.currentPage > 0) 2f else 1f),
-                color = amber.light
+                color = amber.block
             )
         }
     }
@@ -334,12 +336,11 @@ private fun SentenceCard(
     val pieces = remember(ja, keys, known, met) { scenePieces(ja, keys, known, met) }
     val speech = koinInject<JapaneseSpeech>()
     val speakText = remember(ja) { speakTextOfMarkup(ja) }
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(24.dp)
     Column(
         modifier = Modifier.fillMaxWidth().enter(clock, at)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.5.dp, StudyTint.Grammar.color.copy(alpha = 0.3f), shape)
+            .background(plainCardColor())
             .clickable { speech.speak(speakText) }
             .padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 14.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -377,8 +378,7 @@ private fun BuildStep(ja: String, note: String, last: Boolean, showFurigana: Boo
     val shape = RoundedCornerShape(18.dp)
     Row(
         modifier = modifier.fillMaxWidth().clip(shape)
-            .background(if (last) amber.soft else MaterialTheme.colorScheme.surfaceContainerLowest)
-            .border(1.5.dp, if (last) amber.color.copy(alpha = 0.5f) else MaterialTheme.colorScheme.outlineVariant, shape)
+            .background(if (last) amber.soft else plainCardColor())
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -484,7 +484,8 @@ private fun CheckPage(page: LessonPage, showFurigana: Boolean, clock: Animatable
             reasons = page.reasons,
             why = page.why,
             wrongColor = WrongRed,
-            modifier = Modifier.padding(horizontal = 8.dp)
+            modifier = Modifier.padding(horizontal = 8.dp),
+            showFurigana = showFurigana
         )
         page.en?.let { PageText(it, false, quiet = true) }
     }

@@ -6,6 +6,9 @@ import com.arkhins.nihonjo.presentation.common.editorial.EditorialTabs
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialStartButton
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
 import com.arkhins.nihonjo.presentation.common.editorial.EditorialHeader
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.plainCard
+import com.arkhins.nihonjo.presentation.common.editorial.plainCardColor
 import kotlinx.coroutines.launch
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.ImeAction
@@ -276,11 +279,39 @@ private fun Toolbar(
             topPadding = 0.dp
         )
         val loaded = state.value as? ScreenState.Loaded
-        if (loaded != null) DeckNameField(loaded.title)
+        if (loaded != null) {
+            DeckNameField(loaded.title)
+            DeckCounts(loaded, isVocab)
+        }
     }
 }
 
-/** The deck's name, in a rounded field like the dictionary's search. */
+/**
+ * What the deck holds as big numbers on one plain card: how many stay, how many are added and how
+ * many are set to go, so the effect of saving shows before it is saved.
+ */
+@Composable
+private fun DeckCounts(loaded: ScreenState.Loaded, isVocab: Boolean) {
+    val list = loaded.getCurrentList()
+    val kept = list.count { it.action.value != DeckEditItemAction.Remove }
+    val added = list.count { it.action.value == DeckEditItemAction.Add }
+    val removed = list.count { it.action.value == DeckEditItemAction.Remove }
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = EditorialMargin - 8.dp)
+            .padding(top = 2.dp, bottom = 10.dp)
+            .plainCard(RoundedCornerShape(26.dp))
+            .padding(horizontal = 22.dp, vertical = 16.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Figure(kept.toString(), if (isVocab) "words" else "kanji")
+        Figure(added.toString(), "added", color = StudyTint.Sentences.color)
+        Figure(removed.toString(), "to remove", color = StudyTint.Kanji.color)
+    }
+}
+
+/** The deck's name, in a rounded field like the dictionary's search: a text field keeps its outline. */
 @Composable
 private fun DeckNameField(title: MutableState<String>) {
     val shape = RoundedCornerShape(22.dp)
@@ -289,7 +320,7 @@ private fun DeckNameField(title: MutableState<String>) {
         modifier = Modifier.fillMaxWidth()
             .padding(horizontal = EditorialMargin - 8.dp, vertical = 8.dp)
             .clip(shape)
-            .background(MaterialTheme.colorScheme.surface)
+            .background(plainCardColor())
             .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, shape)
             .padding(horizontal = 18.dp, vertical = 14.dp)
     ) {

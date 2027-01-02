@@ -5,6 +5,7 @@ import com.arkhins.nihonjo.presentation.screen.main.screen.league.LeagueScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.charts.ChartsScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.memory.MemoryScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.memory.ReviewsAheadScreen
+import com.arkhins.nihonjo.presentation.screen.main.screen.memory.WaitingWordsScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamSessionScreen
 import com.arkhins.nihonjo.presentation.screen.main.screen.exam.ExamHomeScreen
 import com.arkhins.nihonjo.core.exam.ExamConfig
@@ -529,6 +530,19 @@ interface MainDestination {
 
     }
 
+    /** Waiting for kanji: the words learned in kana, by the kanji they wait for, opened from Progress. */
+    @Serializable
+    data object WaitingWords : MainDestination {
+
+        override val analyticsName: String = "waiting_words"
+
+        @Composable
+        override fun Content(state: MainNavigationState) {
+            WaitingWordsScreen(mainNavigationState = state)
+        }
+
+    }
+
     /** Your history: everything studied since the first day, opened from You > Data and account. */
     @Serializable
     data object History : MainDestination {
@@ -680,4 +694,5 @@ val defaultMainDestinations: List<MainDestinationConfiguration<*>> = listOf(
     MainDestination.Charts.configuration(),
     MainDestination.Memory::class.configuration(),
     MainDestination.ReviewsAhead.configuration(),
+    MainDestination.WaitingWords.configuration(),
 )

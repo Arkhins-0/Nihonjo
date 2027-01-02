@@ -1,12 +1,17 @@
 package com.arkhins.nihonjo.presentation.screen.main.screen.listening
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material3.Icon
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,13 +30,20 @@ import com.arkhins.nihonjo.core.exam.ExamPool
 import com.arkhins.nihonjo.core.listening.ListeningConfig
 import com.arkhins.nihonjo.core.listening.ListeningDrill
 import com.arkhins.nihonjo.core.listening.ListeningType
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialMargin
+import com.arkhins.nihonjo.presentation.common.editorial.EditorialSection
+import com.arkhins.nihonjo.presentation.common.editorial.Figure
+import com.arkhins.nihonjo.presentation.common.editorial.HeroBlock
+import com.arkhins.nihonjo.presentation.common.editorial.ListGroup
+import com.arkhins.nihonjo.presentation.common.editorial.ListRow
 import com.arkhins.nihonjo.presentation.common.editorial.StudyTint
+import com.arkhins.nihonjo.presentation.common.editorial.TileState
+import com.arkhins.nihonjo.presentation.common.editorial.block
 import com.arkhins.nihonjo.presentation.getMultiplatformViewModel
 import com.arkhins.nihonjo.presentation.screen.main.MainDestination
 import com.arkhins.nihonjo.presentation.screen.main.MainNavigationState
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseLoading
 import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CoursePage
-import com.arkhins.nihonjo.presentation.screen.main.screen.course.common.CourseRow
 
 // region Contract and view model
 
@@ -114,6 +126,7 @@ fun ListeningListScreen(
     val level = JlptLevel.of(levelNumber)
     LaunchedEffect(Unit) { viewModel.load(level) }
     val loaded = viewModel.state.collectAsState().value as? ListeningListScreenContract.ScreenState.Loaded
+    val cardMargin = EditorialMargin - 8.dp
 
     CoursePage(
         title = "${level.label} listening",
@@ -134,43 +147,74 @@ fun ListeningListScreen(
             }
 
             else -> {
+                // The figures: how many are done, how many are left, how many there are.
+                item {
+                    val total = loaded.items.size
+                    val done = loaded.doneCount
+                    HeroBlock(
+                        color = StudyTint.Dialogue.block,
+                        modifier = Modifier.padding(horizontal = cardMargin)
+                    ) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+                            Figure("$done", "Done", color = Color.White, labelColor = Color.White.copy(alpha = 0.85f), size = 40.sp)
+                            Figure("${total - done}", "To go", color = Color.White, labelColor = Color.White.copy(alpha = 0.85f), size = 40.sp)
+                            Figure("$total", "In all", color = Color.White, labelColor = Color.White.copy(alpha = 0.85f), size = 40.sp)
+                        }
+                        Box(
+                            Modifier.padding(top = 18.dp).fillMaxWidth().height(8.dp).clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.25f))
+                        ) {
+                            Box(
+                                Modifier.fillMaxWidth(if (total > 0) done.toFloat() / total else 0f).height(8.dp)
+                                    .clip(CircleShape).background(Color.White)
+                            )
+                        }
+                    }
+                }
                 item {
                     Text(
                         text = "A recording counts as done once you have answered all its questions. Open one to hear it again.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 32.dp, end = 32.dp, bottom = 8.dp)
+                        modifier = Modifier.padding(start = EditorialMargin, end = EditorialMargin, top = 14.dp, bottom = 8.dp)
                     )
                 }
-                items(loaded.items, key = { it.id }) { item ->
-                    CourseRow(
-                        title = item.situation,
-                        description = item.typeTitle,
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                        glyph = item.typeGlyph,
-                        tint = StudyTint.Dialogue,
-                        onClick = {
-                            mainNavigationState.navigate(
-                                MainDestination.ListeningSession(
-                                    ListeningConfig(
-                                        drill = ListeningDrill.Point,
-                                        levelNumber = level.number,
-                                        questionCount = 1,
-                                        pool = ExamPool.Studied,
-                                        itemId = item.id
+                // One group for each run of the same kind, in the list's order.
+                val runs = mutableListOf<List<ListeningListScreenContract.ListeningListItem>>()
+                loaded.items.forEach { item ->
+                    val last = runs.lastOrNull()
+                    if (last != null && last.first().typeTitle == item.typeTitle) {
+                        runs[runs.lastIndex] = last + item
+                    } else {
+                        runs.add(listOf(item))
+                    }
+                }
+                items(runs, key = { it.first().id }) { run ->
+                    EditorialSection(run.first().typeTitle, "")
+                    ListGroup {
+                        run.forEach { item ->
+                            ListRow(
+                                glyph = item.typeGlyph,
+                                title = item.situation,
+                                detail = null,
+                                color = StudyTint.Dialogue.block,
+                                state = if (item.done) TileState.Done else TileState.Open,
+                                onClick = {
+                                    mainNavigationState.navigate(
+                                        MainDestination.ListeningSession(
+                                            ListeningConfig(
+                                                drill = ListeningDrill.Point,
+                                                levelNumber = level.number,
+                                                questionCount = 1,
+                                                pool = ExamPool.Studied,
+                                                itemId = item.id
+                                            )
+                                        )
                                     )
-                                )
-                            )
-                        },
-                        trailing = {
-                            Icon(
-                                imageVector = if (item.done) Icons.Rounded.Check else Icons.Rounded.ChevronRight,
-                                contentDescription = if (item.done) "Done" else null,
-                                modifier = Modifier.size(24.dp),
-                                tint = StudyTint.Dialogue.color
+                                }
                             )
                         }
-                    )
+                    }
                 }
             }
         }
