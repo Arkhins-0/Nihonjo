@@ -9,6 +9,7 @@
   var MATCHERS = {
     "apk": function (n) { return /\.apk$/i.test(n) && !/debug/i.test(n); },
     "msi": function (n) { return /\.msi$/i.test(n); },
+    "win-zip": function (n) { return /windows.*\.zip$/i.test(n); },
     "dmg-arm": function (n) { return /-arm.*\.dmg$/i.test(n); },
     "dmg-intel": function (n) { return /-intel.*\.dmg$/i.test(n); },
     "appimage": function (n) { return /\.appimage$/i.test(n); }

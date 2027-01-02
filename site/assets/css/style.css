@@ -393,6 +393,7 @@ code {
 .dl-row h2 { font-size: 22px; font-weight: 800; }
 .dl-row p { color: var(--muted); font-size: 15px; margin-top: 4px; }
 .dl-row .btn { grid-column: 1 / -1; }
+.dl-actions { grid-column: 1 / -1; display: grid; gap: 8px; }
 /* The one solid block of the page: the download most people want. It sits over the band's edge,
    so it is in the ink colour, not the band's rose. */
 .dl-row.featured { grid-column: 1 / -1; grid-template-columns: auto 1fr auto; padding: 30px; background: var(--ink); color: #fff; }

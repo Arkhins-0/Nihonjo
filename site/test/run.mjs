@@ -6,6 +6,7 @@ import { Readable } from "node:stream";
 import { setDeps } from "../api/_lib/deps.js";
 import { HttpError } from "../api/_lib/http.js";
 import { parseMultipart } from "../api/_lib/multipart.js";
+import { fullReleaseAssets, pickAsset } from "../api/download.js";
 import { capPoints, firstName, MAX_POINTS, photoUrl, pickLeague, standings, weekEnd, weekKey } from "../api/_lib/league.js";
 
 // ---------------------------------------------------------------- fakes
@@ -203,6 +204,25 @@ test("sync/delete removes only the backup", async () => {
 const json = (res) => JSON.parse(res.body.toString());
 const sendPoints = (uid, points, week = weekKey(clock)) => call("v2/league/points", {
   method: "POST", token: `token-${uid}`, headers: { "content-type": "application/json" }, body: JSON.stringify({ week, points }),
+});
+
+test("downloads: each button finds its release file; the Windows zip may come from an older full release", () => {
+  const latest = [
+    { name: "Nihonjo-1.2.0.0.msi" }, { name: "nihonjo-release.apk" }, { name: "Nihonjo-arm-1.2.0.0.dmg" },
+    { name: "Nihonjo-intel-1.2.0.0.dmg" }, { name: "Nihonjo-x86_64.AppImage" }, { name: "SHA256SUMS" },
+  ];
+  assert.equal(pickAsset(latest, "msi").name, "Nihonjo-1.2.0.0.msi");
+  assert.equal(pickAsset(latest, "apk").name, "nihonjo-release.apk");
+  assert.equal(pickAsset(latest, "win-zip"), null);
+  assert.equal(pickAsset(latest, "nothing"), null);
+  const older = fullReleaseAssets([
+    { assets: latest },
+    { prerelease: true, assets: [{ name: "Nihonjo-Windows-0.3.0.zip" }] },
+    { draft: true, assets: [{ name: "Nihonjo-Windows-0.4.0.zip" }] },
+    { assets: [{ name: "Nihonjo-1.1.0.0.msi" }, { name: "Nihonjo-Windows-0.1.0.zip" }] },
+  ]);
+  assert.equal(pickAsset(older, "win-zip").name, "Nihonjo-Windows-0.1.0.zip");
+  assert.equal(pickAsset(older, "msi").name, "Nihonjo-1.2.0.0.msi");
 });
 
 test("week keys are ISO weeks, Monday to Sunday in UTC", () => {
